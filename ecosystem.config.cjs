@@ -1,0 +1,18 @@
+module.exports = {
+  apps: [{
+    name: "nova-ax",
+    script: "npx",
+    args: "tsx src/index.ts",
+    cwd: "/Users/nova-ai/project/nova-ax",
+    env: { NODE_ENV: "production", PORT: 6300 },
+    instances: 1,
+    autorestart: true,
+    max_restarts: 10,
+    restart_delay: 3000,
+    watch: false,
+    max_memory_restart: "512M",
+    error_file: "./logs/error.log",
+    out_file: "./logs/out.log",
+    log_date_format: "YYYY-MM-DD HH:mm:ss",
+  }]
+};

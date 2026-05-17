@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova-AX 대시보드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <style>
+    [x-cloak]{display:none!important}
+    @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
+    .pulse-dot{animation:pulse-dot 1.5s infinite}
+    @keyframes slide-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+    .slide-in{animation:slide-in .3s ease-out}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:#374151;border-radius:3px}
+    @media(max-width:768px){.desktop-flex{flex-direction:column!important} .side-panel{width:100%!important;max-height:40vh;border:none!important;border-bottom:1px solid #1f2937!important} .grid-cols-5,.grid-cols-6{grid-template-columns:repeat(3,1fr)!important}}
+    @media(max-width:480px){.grid-cols-5,.grid-cols-6{grid-template-columns:repeat(2,1fr)!important} .hide-mobile{display:none!important}}
+    .tab-active{border-bottom:2px solid #3b82f6;color:#fff}
+    .tab-inactive{border-bottom:2px solid transparent;color:#6b7280}
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen" x-data="dashboard()" x-init="init()">
+
+  <!-- 헤더 -->
+  <header class="border-b border-gray-800/60 px-6 py-3 flex items-center justify-between sticky top-0 bg-gray-950/95 backdrop-blur z-50">
+    <div class="flex items-center gap-3">
+      <div class="w-2.5 h-2.5 rounded-full bg-green-500 pulse-dot"></div>
+      <h1 class="text-lg font-bold tracking-tight">Nova-AX</h1>
+      <span class="text-[10px] text-gray-600 hidden sm:inline">AI 자율 기업 시스템</span>
+    </div>
+    <div class="flex items-center gap-5 text-xs text-gray-400">
+      <span>에이전트 <strong class="text-white" x-text="agents.length"></strong></span>
+      <span>활성 <strong class="text-green-400" x-text="activeCount"></strong></span>
+      <span>완료 <strong class="text-blue-400" x-text="metrics.completedToday"></strong></span>
+      <span class="font-mono text-gray-600 text-[11px]" x-text="clock"></span>
+    </div>
+  </header>
+
+  <div class="flex h-[calc(100vh-53px)] desktop-flex">
+
+    <!-- 좌측: 에이전트 -->
+    <aside class="w-56 border-r border-gray-800/40 overflow-y-auto flex-shrink-0 side-panel">
+      <div class="p-3 pb-1">
+        <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">에이전트</h2>
+        <template x-for="group in agentGroups" :key="group.layer">
+          <div class="mb-2">
+            <div class="text-[9px] font-bold uppercase tracking-wider mb-1 pl-1" :class="layerColor(group.layer)" x-text="group.label"></div>
+            <template x-for="agent in group.agents" :key="agent.id">
+              <div class="mb-1 p-2 rounded-lg hover:bg-gray-800/60 cursor-pointer transition-all"
+                   :class="selectedAgent?.id===agent.id?'bg-gray-800 ring-1 ring-blue-500/50':'bg-gray-900/50'"
+                   @click="selectedAgent=agent;activeTab='detail'">
+                <div class="flex items-center justify-between">
+                  <span class="font-medium text-[11px] truncate" x-text="agent.name"></span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded-full font-medium ml-1 flex-shrink-0"
+                        :class="statusStyle(agent.status)" x-text="statusKo(agent.status)"></span>
+                </div>
+                <div class="flex items-center justify-between mt-0.5">
+                  <span class="text-[10px] text-gray-600" x-text="roleKo(agent.role)"></span>
+                  <span class="text-[10px] text-gray-700" x-text="agent.score+'점'"></span>
+                </div>
+                <div x-show="agent.currentTask" x-cloak class="mt-1 text-[10px] text-blue-400/80 truncate" x-text="agent.currentTask"></div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </div>
+      <div class="p-3 border-t border-gray-800/40">
+        <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-1.5">전문가 생성</h3>
+        <input x-model="newDomain" placeholder="예: 블록체인, 보안..."
+               class="w-full bg-gray-900/80 border border-gray-800 rounded-lg px-2.5 py-1.5 text-xs outline-none mb-2"
+               @keydown.enter="createExpert()">
+        <button @click="createExpert()" :disabled="!newDomain"
+                class="w-full bg-blue-600/80 hover:bg-blue-500 disabled:bg-gray-800 disabled:text-gray-600 text-xs py-1.5 rounded-lg font-medium">+ 생성</button>
+      </div>
+    </aside>
+
+    <!-- 중앙: 메인 -->
+    <main class="flex-1 overflow-y-auto p-4">
+
+      <!-- 지표 -->
+      <div class="grid grid-cols-6 gap-2 mb-4">
+        <div class="bg-gray-900/60 rounded-xl p-2.5 text-center border border-gray-800/30">
+          <div class="text-lg font-bold" x-text="metrics.totalTasksToday">0</div>
+          <div class="text-[9px] text-gray-500">전체 태스크</div>
+        </div>
+        <div class="bg-gray-900/60 rounded-xl p-2.5 text-center border border-gray-800/30">
+          <div class="text-lg font-bold text-green-400" x-text="metrics.completedToday">0</div>
+          <div class="text-[9px] text-gray-500">완료</div>
+        </div>
+        <div class="bg-gray-900/60 rounded-xl p-2.5 text-center border border-gray-800/30">
+          <div class="text-lg font-bold text-red-400" x-text="metrics.failedToday||0">0</div>
+          <div class="text-[9px] text-gray-500">실패</div>
+        </div>
+        <div class="bg-gray-900/60 rounded-xl p-2.5 text-center border border-gray-800/30">
+          <div class="text-lg font-bold text-purple-400" x-text="metrics.decisions||0">0</div>
+          <div class="text-[9px] text-gray-500">의사결정</div>
+        </div>
+        <div class="bg-gray-900/60 rounded-xl p-2.5 text-center border border-gray-800/30">
+          <div class="text-lg font-bold text-blue-400" x-text="activeCount">0</div>
+          <div class="text-[9px] text-gray-500">활성 에이전트</div>
+        </div>
+        <div class="bg-gray-900/60 rounded-xl p-2.5 text-center border border-gray-800/30">
+          <div class="text-lg font-bold text-amber-400" x-text="fmtUp(metrics.uptime)">0분</div>
+          <div class="text-[9px] text-gray-500">가동 시간</div>
+        </div>
+      </div>
+
+      <!-- 탭 네비게이션 -->
+      <div class="flex gap-4 mb-3 border-b border-gray-800/30">
+        <button @click="mainTab='work'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='work'?'tab-active':'tab-inactive'">작업 내역</button>
+        <button @click="mainTab='timeline'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='timeline'?'tab-active':'tab-inactive'">활동 타임라인</button>
+        <button @click="mainTab='kanban'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='kanban'?'tab-active':'tab-inactive'">칸반 보드</button>
+      </div>
+
+      <!-- 탭: 작업 내역 (신규) -->
+      <div x-show="mainTab==='work'" x-cloak>
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex gap-2">
+            <button @click="workFilter='all'" class="text-[10px] px-2 py-0.5 rounded-full" :class="workFilter==='all'?'bg-blue-600 text-white':'bg-gray-800 text-gray-400'">전체</button>
+            <button @click="workFilter='done'" class="text-[10px] px-2 py-0.5 rounded-full" :class="workFilter==='done'?'bg-green-600 text-white':'bg-gray-800 text-gray-400'">완료</button>
+            <button @click="workFilter='running'" class="text-[10px] px-2 py-0.5 rounded-full" :class="workFilter==='running'?'bg-amber-600 text-white':'bg-gray-800 text-gray-400'">진행중</button>
+            <button @click="workFilter='failed'" class="text-[10px] px-2 py-0.5 rounded-full" :class="workFilter==='failed'?'bg-red-600 text-white':'bg-gray-800 text-gray-400'">실패</button>
+          </div>
+          <span class="text-[10px] text-gray-600" x-text="filteredWork.length+'건'"></span>
+        </div>
+        <div class="space-y-1.5 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
+          <template x-for="task in filteredWork" :key="task.id">
+            <div class="p-3 bg-gray-900/40 rounded-xl border border-gray-800/20 hover:bg-gray-800/40 transition-colors slide-in cursor-pointer"
+                 @click="selectedTask=selectedTask?.id===task.id?null:task">
+              <div class="flex items-center gap-2">
+                <!-- 상태 아이콘 -->
+                <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px]"
+                     :class="{'bg-green-500/20 text-green-400':task.status==='done','bg-amber-500/20 text-amber-400':task.status==='running','bg-red-500/20 text-red-400':task.status==='failed'}">
+                  <span x-text="task.status==='done'?'✓':task.status==='running'?'▶':'✗'"></span>
+                </div>
+                <!-- 에이전트 -->
+                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-gray-800/60 flex-shrink-0" x-text="task.agentName"></span>
+                <!-- 제목 -->
+                <span class="text-[11px] text-gray-200 truncate flex-1" x-text="task.title"></span>
+                <!-- 시간 -->
+                <span class="text-[10px] text-gray-600 flex-shrink-0" x-text="task.duration?(task.duration/1000).toFixed(1)+'초':''"></span>
+                <span class="text-[10px] text-gray-700 flex-shrink-0" x-text="fmtTime(task.completedAt||task.startedAt||'')"></span>
+              </div>
+              <!-- 상세 (펼침) -->
+              <div x-show="selectedTask?.id===task.id" x-cloak class="mt-2 pl-7 space-y-1 text-[10px]">
+                <div x-show="task.result" class="text-gray-400">
+                  <span class="text-gray-600">결과:</span> <span x-text="task.result"></span>
+                </div>
+                <div x-show="task.startedAt" class="text-gray-500">시작: <span x-text="fmtDateTime(task.startedAt)"></span></div>
+                <div x-show="task.completedAt" class="text-gray-500">완료: <span x-text="fmtDateTime(task.completedAt)"></span></div>
+                <div class="text-gray-500">에이전트: <span x-text="task.agent"></span></div>
+              </div>
+            </div>
+          </template>
+          <div x-show="filteredWork.length===0" class="text-center text-gray-700 py-10 text-xs">작업 내역이 없습니다.</div>
+        </div>
+      </div>
+
+      <!-- 탭: 활동 타임라인 -->
+      <div x-show="mainTab==='timeline'" x-cloak>
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[10px] text-gray-500" x-text="filtered.length+'건'"></span>
+          <select x-model="filter" class="bg-gray-900/60 border border-gray-800/30 text-xs rounded-lg px-2 py-1 outline-none">
+            <option value="all">전체</option><option value="task_start">시작</option><option value="task_complete">완료</option><option value="task_fail">실패</option><option value="decision">의사결정</option><option value="discussion">토론</option>
+          </select>
+        </div>
+        <div class="space-y-1 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
+          <template x-for="log in filtered" :key="log.id">
+            <div class="flex items-start gap-2 p-2 bg-gray-900/40 rounded-lg border border-gray-800/20 slide-in">
+              <div class="w-2 h-2 mt-1.5 rounded-full flex-shrink-0" :class="actionColor(log.action)"></div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] font-semibold" x-text="log.agentName"></span>
+                  <span class="text-[9px] px-1.5 py-0.5 rounded-md bg-gray-800/60 text-gray-400" x-text="actionKo(log.action)"></span>
+                  <span class="text-[10px] text-gray-700 ml-auto" x-text="fmtTime(log.timestamp)"></span>
+                </div>
+                <p class="text-[11px] text-gray-300 mt-0.5" x-text="log.description"></p>
+                <p x-show="log.result" x-cloak class="text-[10px] text-gray-500 mt-0.5">결과: <span x-text="log.result"></span></p>
+              </div>
+              <span x-show="log.duration" x-cloak class="text-[10px] text-gray-700 mt-1 font-mono" x-text="log.duration?(log.duration/1000).toFixed(1)+'초':''"></span>
+            </div>
+          </template>
+          <div x-show="filtered.length===0" class="text-center text-gray-700 py-10 text-xs">활동 없음</div>
+        </div>
+      </div>
+
+      <!-- 탭: 칸반 -->
+      <div x-show="mainTab==='kanban'" x-cloak>
+        <div class="grid grid-cols-4 gap-2">
+          <template x-for="col in kanbanCols" :key="col.key">
+            <div class="bg-gray-900/40 rounded-xl p-2 min-h-[150px] border border-gray-800/20">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="text-[10px] font-bold uppercase" :class="col.color" x-text="col.label"></h3>
+                <span class="text-[9px] bg-gray-800/50 px-1.5 rounded-full" x-text="(kanban[col.key]||[]).length"></span>
+              </div>
+              <template x-for="(item,i) in kanban[col.key]" :key="i">
+                <div class="bg-gray-800/50 rounded-lg p-2 mb-1.5 text-[10px] text-gray-300 border border-gray-700/30">
+                  <span x-text="item"></span>
+                </div>
+              </template>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- 명령어 가이드 -->
+      <div class="mt-4 bg-gray-900/30 rounded-xl p-3 border border-gray-800/20">
+        <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-2">명령어</h3>
+        <div class="grid grid-cols-3 gap-2 text-[10px]">
+          <div><code class="text-blue-400">/nco-conductor</code> <span class="text-gray-600">자동 배정</span></div>
+          <div><code class="text-purple-400">/nco-commander</code> <span class="text-gray-600">4-Layer</span></div>
+          <div><code class="text-green-400">/nco-hive</code> <span class="text-gray-600">전원 동시</span></div>
+          <div><code class="text-amber-400">/nco-solve</code> <span class="text-gray-600">원키 해결</span></div>
+          <div><code class="text-cyan-400">/nco-discuss</code> <span class="text-gray-600">토론</span></div>
+          <div><code class="text-pink-400">/nco-kanban</code> <span class="text-gray-600">보드</span></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 우측: 에이전트 상세 -->
+    <aside class="w-72 border-l border-gray-800/40 overflow-y-auto flex-shrink-0 side-panel" :class="selectedAgent?'block':'hidden'">
+      <div class="p-4" x-show="selectedAgent" x-cloak>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-bold text-sm" x-text="selectedAgent?.name"></h2>
+          <button @click="selectedAgent=null" class="text-gray-600 hover:text-white w-6 h-6 flex items-center justify-center rounded hover:bg-gray-800">&times;</button>
+        </div>
+        <div class="bg-gray-900/50 rounded-xl p-3 mb-3 border border-gray-800/20 space-y-2 text-xs">
+          <div class="flex justify-between"><span class="text-gray-500">역할</span><span x-text="roleKo(selectedAgent?.role)"></span></div>
+          <div class="flex justify-between"><span class="text-gray-500">유형</span><span x-text="typeKo(selectedAgent?.type)"></span></div>
+          <div class="flex justify-between"><span class="text-gray-500">모델</span><span class="text-[10px] text-gray-400 max-w-[130px] truncate text-right" x-text="selectedAgent?.model"></span></div>
+          <div class="flex justify-between"><span class="text-gray-500">점수</span><span class="font-bold" x-text="selectedAgent?.score"></span></div>
+          <div class="flex justify-between"><span class="text-gray-500">레이어</span><span x-text="layerKo(selectedAgent?.layer)"></span></div>
+          <div class="flex justify-between"><span class="text-gray-500">상태</span><span class="font-medium" :class="statusTextColor(selectedAgent?.status)" x-text="statusKo(selectedAgent?.status)"></span></div>
+        </div>
+        <div class="bg-gray-900/50 rounded-xl p-3 mb-3 border border-gray-800/20">
+          <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-2">성과</h3>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex justify-between"><span class="text-gray-500">성공률</span><span class="font-bold" :class="(selectedAgent?.successRate||0)>=0.8?'text-green-400':'text-amber-400'" x-text="((selectedAgent?.successRate||0)*100).toFixed(0)+'%'"></span></div>
+            <div class="bg-gray-800/50 rounded-full h-1.5 mt-1"><div class="h-1.5 rounded-full transition-all" :class="(selectedAgent?.successRate||0)>=0.8?'bg-green-500':'bg-amber-500'" :style="'width:'+((selectedAgent?.successRate||0)*100)+'%'"></div></div>
+            <div class="flex justify-between"><span class="text-gray-500">태스크</span><span x-text="(selectedAgent?.totalTasks||0)+'건'"></span></div>
+          </div>
+        </div>
+        <div class="bg-gray-900/50 rounded-xl p-3 mb-3 border border-gray-800/20">
+          <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-2">보유 능력</h3>
+          <div class="flex flex-wrap gap-1">
+            <template x-for="cap in (selectedAgent?.capabilities||[])" :key="cap">
+              <span class="text-[10px] bg-gray-800/60 border border-gray-700/40 px-1.5 py-0.5 rounded-md" x-text="cap"></span>
+            </template>
+          </div>
+        </div>
+        <!-- 이 에이전트의 작업 내역 -->
+        <div class="bg-gray-900/50 rounded-xl p-3 border border-gray-800/20">
+          <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-2">작업 이력</h3>
+          <div class="space-y-1.5">
+            <template x-for="task in agentWork" :key="task.id">
+              <div class="flex items-start gap-1.5 text-[10px]">
+                <span class="flex-shrink-0" :class="task.status==='done'?'text-green-400':task.status==='failed'?'text-red-400':'text-amber-400'" x-text="task.status==='done'?'✓':task.status==='running'?'▶':'✗'"></span>
+                <div class="min-w-0">
+                  <div class="text-gray-300 truncate" x-text="task.title"></div>
+                  <div x-show="task.result" class="text-gray-600 truncate" x-text="task.result"></div>
+                </div>
+              </div>
+            </template>
+            <div x-show="agentWork.length===0" class="text-[10px] text-gray-700">작업 이력 없음</div>
+          </div>
+        </div>
+        <div x-show="selectedAgent?.type==='dynamic'" x-cloak class="mt-3">
+          <button @click="deleteAgent(selectedAgent.id)" class="w-full bg-red-900/30 hover:bg-red-800/50 text-red-400 text-xs py-2 rounded-lg border border-red-800/30">해제</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+  function dashboard(){
+    return{
+      agents:[],activity:[],workHistory:[],kanban:{inProgress:[],done:[],failed:[]},
+      metrics:{totalTasksToday:0,completedToday:0,failedToday:0,decisions:0,discussions:0,activeAgents:0,uptime:0},
+      selectedAgent:null,selectedTask:null,filter:'all',workFilter:'all',newDomain:'',clock:'',
+      mainTab:'work',
+      kanbanCols:[
+        {key:'inProgress',label:'진행 중',color:'text-amber-400'},
+        {key:'done',label:'완료',color:'text-green-400'},
+        {key:'failed',label:'실패',color:'text-red-400'},
+        {key:'backlog',label:'대기',color:'text-gray-500'},
+      ],
+      get activeCount(){return this.agents.filter(a=>a.status==='active').length},
+      get filtered(){
+        const l=this.filter==='all'?this.activity:this.activity.filter(x=>x.action===this.filter);
+        return[...l].reverse().slice(0,100);
+      },
+      get filteredWork(){
+        const l=this.workFilter==='all'?this.workHistory:this.workHistory.filter(t=>t.status===this.workFilter);
+        return[...l].reverse();
+      },
+      get agentWork(){
+        if(!this.selectedAgent)return[];
+        return this.workHistory.filter(t=>t.agent===this.selectedAgent.id).reverse().slice(0,15);
+      },
+      get agentGroups(){
+        const order=['management','information','execution','quality'];
+        const labels={management:'경영진',information:'정보팀',execution:'실행팀',quality:'품질팀'};
+        return order.map(l=>({layer:l,label:labels[l],agents:this.agents.filter(a=>a.layer===l)})).filter(g=>g.agents.length>0);
+      },
+      async init(){await this.refresh();this.sse();setInterval(()=>{this.clock=new Date().toLocaleTimeString('ko-KR')},1000);setInterval(()=>this.refresh(),10000)},
+      async refresh(){try{const r=await fetch('/api/dashboard');const d=await r.json();this.agents=d.agents||[];this.activity=d.recentActivity||[];this.workHistory=d.workHistory||[];this.kanban=d.kanban||this.kanban;this.metrics=d.metrics||this.metrics}catch(e){}},
+      sse(){const es=new EventSource('/api/stream');
+        es.addEventListener('activity',e=>{const log=JSON.parse(e.data);this.activity.push(log);if(this.activity.length>300)this.activity=this.activity.slice(-300);
+          const ag=this.agents.find(a=>a.id===log.agentId);if(ag){if(log.action==='task_start'){ag.status='active';ag.currentTask=log.description}else if(log.action==='task_complete'||log.action==='task_fail'){ag.status='idle';ag.currentTask=null}}
+          // 작업 내역 실시간 업데이트
+          if(log.action==='task_start')this.workHistory.push({id:log.id,title:log.description,agent:log.agentId,agentName:log.agentName,status:'running',startedAt:log.timestamp});
+          else if(log.action==='task_complete'){const t=this.workHistory.find(w=>w.agent===log.agentId&&w.status==='running');if(t){t.status='done';t.completedAt=log.timestamp;t.duration=log.duration;t.result=log.result}else this.workHistory.push({id:log.id,title:log.description,agent:log.agentId,agentName:log.agentName,status:'done',completedAt:log.timestamp,duration:log.duration,result:log.result})}
+          else if(log.action==='task_fail'){const t=this.workHistory.find(w=>w.agent===log.agentId&&w.status==='running');if(t){t.status='failed';t.result=log.result}else this.workHistory.push({id:log.id,title:log.description,agent:log.agentId,agentName:log.agentName,status:'failed',result:log.result})}
+        });
+        es.addEventListener('agent_created',e=>{const ag=JSON.parse(e.data);this.agents.push({...ag,successRate:0,totalTasks:0,currentTask:null})});
+        es.addEventListener('agent_destroyed',e=>{const{id}=JSON.parse(e.data);this.agents=this.agents.filter(a=>a.id!==id)});
+        es.onerror=()=>setTimeout(()=>this.sse(),3000);
+      },
+      getAuthToken(){return sessionStorage.getItem('ax_token')||''},
+      async createExpert(){if(!this.newDomain)return;const t=this.getAuthToken();if(!t){alert('토큰이 설정되지 않았습니다. sessionStorage에 ax_token을 설정하세요.');return}await fetch('/api/agents/create-expert',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({domain:this.newDomain,expertise:[this.newDomain.toLowerCase()]})});this.newDomain=''},
+      async deleteAgent(id){const t=this.getAuthToken();if(!t)return;await fetch('/api/agents/'+id,{method:'DELETE',headers:{'Authorization':'Bearer '+t}});this.selectedAgent=null},
+      statusKo(s){return{active:'작업중',idle:'대기',failed:'실패',blocked:'차단',hibernating:'절전'}[s]||s},
+      statusStyle(s){return{active:'bg-green-500/20 text-green-400',idle:'bg-gray-700/40 text-gray-500',failed:'bg-red-500/20 text-red-400',blocked:'bg-amber-500/20 text-amber-400'}[s]||''},
+      statusTextColor(s){return{active:'text-green-400',idle:'text-gray-500',failed:'text-red-400',blocked:'text-amber-400'}[s]||''},
+      roleKo(r){return{ceo:'최고경영자',architect:'아키텍트',analyst:'분석가',designer:'디자이너',developer:'개발자',reviewer:'리뷰어',researcher:'리서처',generalist:'제너럴리스트','git-manager':'Git관리자','discussion-lead':'토론진행자',collaborator:'협업관리자','docs-manager':'문서관리자','domain-expert':'전문가'}[r]||r},
+      typeKo(t){return{native:'네이티브',orchestrated:'오케스트레이션',api:'API',virtual:'가상',dynamic:'동적'}[t]||t},
+      layerKo(l){return{management:'경영진',information:'정보팀',execution:'실행팀',quality:'품질팀'}[l]||l},
+      layerColor(l){return{management:'text-purple-500',information:'text-blue-500',execution:'text-amber-500',quality:'text-green-500'}[l]||''},
+      actionKo(a){return{task_start:'시작',task_complete:'완료',task_fail:'실패',decision:'의사결정',discussion:'토론',deploy:'배포'}[a]||a},
+      actionColor(a){return{task_start:'bg-blue-500',task_complete:'bg-green-500',task_fail:'bg-red-500',decision:'bg-purple-500',discussion:'bg-amber-500',deploy:'bg-cyan-500'}[a]||'bg-gray-500'},
+      fmtTime(ts){if(!ts)return'';return new Date(ts).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'})},
+      fmtDateTime(ts){if(!ts)return'';return new Date(ts).toLocaleString('ko-KR',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})},
+      fmtUp(ms){if(!ms)return'0분';const h=Math.floor(ms/3600000),m=Math.floor((ms%3600000)/60000);return h>0?h+'시간 '+m+'분':m+'분'},
+    }
+  }
+  </script>
+</body>
+</html>
