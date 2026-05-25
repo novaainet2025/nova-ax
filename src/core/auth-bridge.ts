@@ -70,7 +70,7 @@ export class AuthBridge {
     const payload = `${method.toUpperCase()}:${path}:${timestamp}:${nonce}:${body || ""}`;
     const expected = crypto.createHmac("sha256", this.secret).update(payload).digest("hex");
 
-    if (!crypto.timingSafeEqual(Buffer.from(signature, "hex"), Buffer.from(expected, "hex"))) {
+    if (!crypto.timingSafeEqual(new Uint8Array(Buffer.from(signature, "hex")), new Uint8Array(Buffer.from(expected, "hex")))) {
       return { valid: false, error: "Invalid signature" };
     }
 

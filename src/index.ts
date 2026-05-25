@@ -1,3 +1,4 @@
+import "dotenv/config";
 import Fastify from "fastify";
 import fastifyStatic from "@fastify/static";
 import { fileURLToPath } from "url";
@@ -34,6 +35,17 @@ import { SecurityLayer } from "./core/security-layer.js";
 import { Logger } from "./core/logger.js";
 import { MetricsEngine } from "./core/metrics-engine.js";
 import { DBMaintenance } from "./core/db-maintenance.js";
+import { HREngine } from "./core/hr-engine.js";
+import { FinanceEngine } from "./core/finance-engine.js";
+import { LegalEngine } from "./core/legal-engine.js";
+import { MarketingEngine } from "./core/marketing-engine.js";
+import { SalesEngine } from "./core/sales-engine.js";
+import { SupportEngine } from "./core/support-engine.js";
+import { AnalyticsEngine } from "./core/analytics-engine.js";
+import { GovernanceEngine } from "./core/governance-engine.js";
+import { InfraEngine } from "./core/infra-engine.js";
+import { AutonomyEngine } from "./core/autonomy-engine.js";
+import { CommsEngine } from "./core/comms-engine.js";
 
 const API_TOKEN = process.env.AX_API_TOKEN;
 if (!API_TOKEN) {
@@ -124,20 +136,29 @@ const CORE_AGENTS: Agent[] = [
   { id:"ax-collab", name:"Collaboration Agent", role:"collaborator", type:"virtual", model:"claude-code", score:85, layer:"management", capabilities:["dependency-resolution","workload-balance","conflict-prevention"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
   { id:"ax-docs", name:"Docs & Spec Agent", role:"docs-manager", type:"virtual", model:"copilot+mlx", score:77, layer:"information", capabilities:["spec-tracking","changelog-monitoring","api-review","migration-guide"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
   { id:"ax-security", name:"Security Agent", role:"reviewer", type:"virtual", model:"claude-code", score:90, layer:"quality", capabilities:["vulnerability-scan","dependency-audit","code-analysis","compliance","penetration-testing"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  // ── 부서 에이전트 (10개) ──
+  { id:"hr-director", name:"HR Director", role:"hr-director", type:"virtual", model:"internal", score:85, layer:"management", capabilities:["recruitment","performance-management","culture","hr-policy","team-building"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"cfo", name:"Chief Financial Officer", role:"cfo", type:"virtual", model:"internal", score:88, layer:"management", capabilities:["financial-planning","budgeting","forecasting","cost-optimization","reporting"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"legal-counsel", name:"Legal Counsel", role:"legal-counsel", type:"virtual", model:"internal", score:85, layer:"management", capabilities:["compliance","contract-review","ip-protection","risk-assessment","regulatory"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"marketing-lead", name:"Marketing Lead", role:"marketing-lead", type:"virtual", model:"internal", score:82, layer:"execution", capabilities:["campaigns","brand-strategy","content-marketing","analytics","growth"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"sales-director", name:"Sales Director", role:"sales-director", type:"virtual", model:"internal", score:83, layer:"execution", capabilities:["pipeline-management","client-relations","revenue-growth","negotiation","crm"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"support-lead", name:"Support Lead", role:"support-lead", type:"virtual", model:"internal", score:80, layer:"execution", capabilities:["customer-support","escalation","knowledge-base","satisfaction","ticketing"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"analytics-lead", name:"Analytics Lead", role:"analytics-lead", type:"virtual", model:"internal", score:84, layer:"information", capabilities:["data-analysis","bi-reporting","kpi-tracking","insights","visualization"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"governance-officer", name:"Governance Officer", role:"governance-officer", type:"virtual", model:"internal", score:86, layer:"quality", capabilities:["policy-enforcement","audit","risk-management","ethics","compliance"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"infra-engineer", name:"Infrastructure Engineer", role:"infra-engineer", type:"virtual", model:"internal", score:82, layer:"execution", capabilities:["cloud-infrastructure","devops","monitoring","security-ops","scaling"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"autonomy-controller", name:"Autonomy Controller", role:"autonomy-controller", type:"virtual", model:"internal", score:90, layer:"management", capabilities:["ai-coordination","resource-allocation","autonomy-policy","agent-oversight","decision-arbitration"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
 ];
 
 // DB에서 에이전트 로드 또는 시딩
 function loadAgents(): Agent[] {
-  const count = db.prepare("SELECT COUNT(*) as c FROM agents").get() as any;
-  if (count.c === 0) {
-    const insert = db.prepare(`INSERT OR REPLACE INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
-    const tx = db.transaction(() => {
-      for (const a of CORE_AGENTS) {
-        insert.run(a.id, a.name, a.role, a.type, a.model, a.score, a.layer, JSON.stringify(a.capabilities), a.status, a.currentTask, a.successRate, a.totalTasks);
-      }
-    });
-    tx();
-  }
+  // INSERT OR IGNORE: 기존 에이전트 유지, 신규 에이전트만 추가
+  const insert = db.prepare(`INSERT OR IGNORE INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const tx = db.transaction(() => {
+    for (const a of CORE_AGENTS) {
+      insert.run(a.id, a.name, a.role, a.type, a.model, a.score, a.layer, JSON.stringify(a.capabilities), a.status, a.currentTask, a.successRate, a.totalTasks);
+    }
+  });
+  tx();
   const rows = db.prepare("SELECT * FROM agents ORDER BY score DESC").all() as any[];
   return rows.map(r => ({
     id: r.id, name: r.name, role: r.role, type: r.type, model: r.model,
@@ -252,6 +273,19 @@ webSearch.autoConfigureFromEnv();
 const logger = new Logger("nova-ax", (process.env.AX_LOG_LEVEL as any) || "info");
 const metricsEngine = new MetricsEngine();
 const dbMaintenance = new DBMaintenance(db, 30);
+
+// ── Unicorn 부서 엔진 ──
+const hrEngine = new HREngine(db);
+const financeEngine = new FinanceEngine(db);
+const legalEngine = new LegalEngine(db);
+const marketingEngine = new MarketingEngine(db);
+const salesEngine = new SalesEngine(db);
+const supportEngine = new SupportEngine(db);
+const analyticsEngine = new AnalyticsEngine(db);
+const governanceEngine = new GovernanceEngine(db);
+const infraEngine = new InfraEngine(db);
+const autonomyEngine = new AutonomyEngine(db);
+const commsEngine = new CommsEngine(db);
 dbMaintenance.startAutoMaintenance(6 * 3600_000); // 6시간 간격
 
 // Curator 자동 큐레이션 시작
@@ -336,8 +370,10 @@ app.addHook("onRequest", async (req, reply) => {
     return;
   }
 
-  // 인증 없음 — GET은 허용, 나머지 거부
-  if (req.method !== "GET") {
+  // 인증 없음 — localhost는 허용, 외부는 거부
+  const clientIpAuth = req.ip || "";
+  const isLocal = clientIpAuth === "127.0.0.1" || clientIpAuth === "::1";
+  if (!isLocal) {
     reply.status(401).send({ error: "Unauthorized", hint: "Bearer token or HMAC signature required" });
   }
 });
@@ -546,9 +582,10 @@ app.get("/api/statusline", async () => {
   const failed = agents.filter(a => a.status === "failed" || a.status === "error");
   const offline = agents.filter(a => a.status === "offline");
   const total = agents.length;
-  const completed = activityLog.filter(l => l.action === "task_complete" || l.action === "task_completed").length;
-  const fails = activityLog.filter(l => l.action === "task_fail" || l.action === "task_failed").length;
-  const decisions = activityLog.filter(l => l.action === "decision").length;
+  const sessionStart = new Date(startTime).toISOString();
+  const completed = activityLog.filter(l => (l.action === "task_complete" || l.action === "task_completed") && l.timestamp >= sessionStart).length;
+  const fails = activityLog.filter(l => (l.action === "task_fail" || l.action === "task_failed") && l.timestamp >= sessionStart).length;
+  const decisions = activityLog.filter(l => l.action === "decision" && l.timestamp >= sessionStart).length;
   const lastLog = activityLog[activityLog.length - 1];
   const upMs = Date.now() - startTime;
   const upH = Math.floor(upMs / 3600000), upM = Math.floor((upMs % 3600000) / 60000);
@@ -835,10 +872,119 @@ async function shutdown(signal: string) {
 process.on("SIGINT", () => shutdown("SIGINT"));
 process.on("SIGTERM", () => shutdown("SIGTERM"));
 
+// ── Unicorn 부서 API 라우트 ──
+app.get("/api/engines/hr/stats", async () => hrEngine.getStats());
+app.get("/api/engines/hr/headcount", async () => hrEngine.getHeadcount());
+app.get("/api/engines/hr/burnout", async () => hrEngine.detectBurnout());
+app.post("/api/engines/hr/register", async (req) => { const { agentId, name, role, department } = req.body as any; return hrEngine.registerEmployee(agentId, name, role, department); });
+app.post("/api/engines/hr/review", async (req) => { const { agentId, reviewer, score, period, feedback } = req.body as any; return hrEngine.conductReview(agentId, reviewer, score, period, feedback); });
+app.get("/api/engines/finance/stats", async () => financeEngine.getStats());
+app.get("/api/engines/finance/report", async (req) => financeEngine.generateFinancialReport((req.query as any).period));
+app.post("/api/engines/finance/cost", async (req) => { const { agentId, model, tokensInput, tokensOutput, costUsd } = req.body as any; return { id: financeEngine.recordCost(agentId, model, tokensInput, tokensOutput, costUsd) }; });
+app.post("/api/engines/finance/budget", async (req) => { const { department, period, allocated } = req.body as any; financeEngine.setBudget(department, period, allocated); return { ok: true }; });
+app.get("/api/engines/legal/stats", async () => legalEngine.getStats());
+app.get("/api/engines/legal/compliance", async (req) => legalEngine.getComplianceReport(Number((req.query as any).days) || 30));
+app.get("/api/engines/legal/risks", async () => legalEngine.getRiskMatrix());
+app.post("/api/engines/legal/check", async (req) => { const { type, target, checkedBy } = req.body as any; return legalEngine.checkCompliance(type, target, checkedBy); });
+app.get("/api/engines/marketing/stats", async () => marketingEngine.getStats());
+app.post("/api/engines/marketing/campaign", async (req) => { const { name, type, channel, audience, budget, startDate, endDate } = req.body as any; return { id: marketingEngine.createCampaign(name, type, channel, audience, budget, startDate, endDate) }; });
+app.get("/api/engines/sales/stats", async () => salesEngine.getStats());
+app.get("/api/engines/sales/pipeline", async () => salesEngine.getPipelineValue());
+app.post("/api/engines/sales/lead", async (req) => { const { name, source } = req.body as any; return { id: salesEngine.createLead(name, source) }; });
+app.post("/api/engines/sales/deal", async (req) => { const { leadId, title, value, owner, closeDate } = req.body as any; return { id: salesEngine.createDeal(leadId, title, value, owner, closeDate) }; });
+app.get("/api/engines/support/stats", async () => supportEngine.getStats());
+app.get("/api/engines/support/sla", async () => supportEngine.checkSLACompliance());
+app.post("/api/engines/support/ticket", async (req) => { const { subject, description, priority } = req.body as any; return { id: supportEngine.createTicket(subject, description, priority) }; });
+app.get("/api/engines/support/faq/search", async (req) => supportEngine.searchFAQ((req.query as any).q || ""));
+app.get("/api/engines/analytics/stats", async () => analyticsEngine.getStats());
+app.get("/api/engines/analytics/kpi", async () => analyticsEngine.getKPISummary());
+app.post("/api/engines/analytics/metric", async (req) => { const { name, value, unit } = req.body as any; analyticsEngine.recordMetric(name, value, unit); return { ok: true }; });
+app.get("/api/engines/governance/stats", async () => governanceEngine.getStats());
+app.get("/api/engines/governance/compliance", async () => ({ score: governanceEngine.getComplianceScore() }));
+app.get("/api/engines/governance/audit", async (req) => governanceEngine.getAuditTrail(req.query as any));
+app.post("/api/engines/governance/policy", async (req) => { const { name, category, rules } = req.body as any; return { id: governanceEngine.createPolicy(name, category, rules) }; });
+app.get("/api/engines/infra/stats", async () => infraEngine.getStats());
+app.get("/api/engines/infra/incidents", async () => infraEngine.getActiveIncidents());
+app.post("/api/engines/infra/incident", async (req) => { const { service, severity, description } = req.body as any; return { id: infraEngine.reportIncident(service, severity, description) }; });
+app.get("/api/engines/autonomy/stats", async () => autonomyEngine.getStats());
+app.get("/api/engines/autonomy/level", async () => autonomyEngine.getAutonomyLevel());
+app.post("/api/engines/autonomy/goal", async (req) => { const { title, description, priority, deadline } = req.body as any; return { id: autonomyEngine.setGoal(title, description, priority, deadline) }; });
+
+// ── Communications 부서 엔진 ──
+app.get("/api/engines/comms/stats", async () => commsEngine.getStats());
+// Announcements
+app.get("/api/engines/comms/announcements", async (req) => {
+  const { audience, priority, pinned, activeOnly, limit } = req.query as any;
+  return commsEngine.getAnnouncements({ audience, priority, pinned: pinned !== undefined ? pinned === "true" : undefined, activeOnly: activeOnly === "true", limit: limit ? Number(limit) : undefined });
+});
+app.post("/api/engines/comms/announcements", async (req) => {
+  const { title, content, author, priority, audience, pinned, expiresAt } = req.body as any;
+  return { id: commsEngine.createAnnouncement(title, content, author, { priority, audience, pinned, expiresAt }) };
+});
+app.post("/api/engines/comms/announcements/:id/read", async (req) => {
+  const { agentId } = req.body as any;
+  return { ok: commsEngine.markRead((req.params as any).id, agentId) };
+});
+app.post("/api/engines/comms/announcements/:id/pin", async (req) => {
+  const { pinned } = req.body as any;
+  return { ok: commsEngine.pinAnnouncement((req.params as any).id, pinned !== false) };
+});
+app.delete("/api/engines/comms/announcements/:id", async (req) => ({ ok: commsEngine.deleteAnnouncement((req.params as any).id) }));
+app.post("/api/engines/comms/broadcast", async (req) => {
+  const { message, author } = req.body as any;
+  return { id: commsEngine.broadcast(message, author) };
+});
+app.get("/api/engines/comms/unread/:agentId", async (req) => commsEngine.getUnread((req.params as any).agentId));
+// Meetings
+app.get("/api/engines/comms/meetings", async (req) => {
+  const { status, organizer, from, to, limit } = req.query as any;
+  return commsEngine.getMeetings({ status, organizer, from, to, limit: limit ? Number(limit) : undefined });
+});
+app.get("/api/engines/comms/meetings/upcoming", async (req) => {
+  const { hours } = req.query as any;
+  return commsEngine.getUpcomingMeetings(hours ? Number(hours) : 24);
+});
+app.post("/api/engines/comms/meetings", async (req) => {
+  const { title, organizer, scheduledAt, description, participants, durationMin, location, agenda } = req.body as any;
+  return { id: commsEngine.scheduleMeeting(title, organizer, scheduledAt, { description, participants, durationMin, location, agenda }) };
+});
+app.post("/api/engines/comms/meetings/:id/participant", async (req) => {
+  const { agentId } = req.body as any;
+  return { ok: commsEngine.addParticipant((req.params as any).id, agentId) };
+});
+app.post("/api/engines/comms/meetings/:id/start", async (req) => ({ ok: commsEngine.startMeeting((req.params as any).id) }));
+app.post("/api/engines/comms/meetings/:id/complete", async (req) => {
+  const { notes } = req.body as any;
+  return { ok: commsEngine.completeMeeting((req.params as any).id, notes || "") };
+});
+app.post("/api/engines/comms/meetings/:id/cancel", async (req) => ({ ok: commsEngine.cancelMeeting((req.params as any).id) }));
+// Newsletters
+app.get("/api/engines/comms/newsletters", async (req) => {
+  const { status, audience, limit } = req.query as any;
+  return commsEngine.getNewsletters({ status, audience, limit: limit ? Number(limit) : undefined });
+});
+app.post("/api/engines/comms/newsletters", async (req) => {
+  const { title, content, author, audience, tags, draft } = req.body as any;
+  return { id: commsEngine.createNewsletter(title, content, author, { audience, tags, draft }) };
+});
+app.post("/api/engines/comms/newsletters/:id/send", async (req) => ({ ok: commsEngine.sendNewsletter((req.params as any).id) }));
+app.post("/api/engines/comms/newsletters/:id/archive", async (req) => ({ ok: commsEngine.archiveNewsletter((req.params as any).id) }));
+app.post("/api/engines/comms/newsletters/:id/open", async (req) => { commsEngine.recordOpen((req.params as any).id); return { ok: true }; });
+// 팀 알림
+app.post("/api/engines/comms/notify", async (req) => {
+  const { targetAgentId, message, fromAgent } = req.body as any;
+  return { id: commsEngine.notify(targetAgentId, message, fromAgent) };
+});
+
 // ── Start ──
 
 await app.listen({ port: Number(process.env.AX_PORT || 6300), host: process.env.AX_HOST || "127.0.0.1" });
 stateSync.start();
+
+// ── Phase 2: 자율 운영 엔진 활성화 ──
+autonomyEngine.start24x7Loop(60_000); // 1분 간격 heartbeat
+curator.startAutoTick(300_000); // 5분 간격 스킬 큐레이션
+logger.child("autonomy").info(`Autonomy engine activated (level: ${autonomyEngine.getAutonomyLevel().label})`);
 
 // ── S2: 자체 문서 RAG 자동 인제스트 ──
 async function selfIngestDocs() {
