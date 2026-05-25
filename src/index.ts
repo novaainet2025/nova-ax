@@ -28,6 +28,8 @@ import { MediaEngine } from "./core/media-engine.js";
 import { PluginSystem } from "./core/plugin-system.js";
 import { SkillsFramework } from "./core/skills-framework.js";
 import { MemorySystem } from "./core/memory-system.js";
+import { SmartRouter } from "./core/smart-router.js";
+import { Observability } from "./core/observability.js";
 import { MCPServer } from "./core/mcp-server.js";
 import { ContextEngine } from "./core/context-engine.js";
 import { ProviderRuntime } from "./core/provider-runtime.js";
@@ -260,6 +262,8 @@ const mediaEngine = new MediaEngine();
 const pluginSystem = new PluginSystem();
 const skillsFramework = new SkillsFramework();
 const memorySystem = new MemorySystem(db);
+const smartRouter = new SmartRouter(db);
+const observability = new Observability(db, smartRouter);
 const mcpServer = new MCPServer({ name: "nova-ax", version: "1.1.0" });
 const contextEngine = new ContextEngine();
 const providerRuntime = new ProviderRuntime();
@@ -775,8 +779,22 @@ app.post("/api/engines/skills/match", async (req) => { const { query } = req.bod
 app.get("/api/engines/memory/stats", async () => memorySystem.getStats());
 app.post("/api/engines/memory/store", async (req) => { const { content, type, tags, importance } = req.body as any; return { id: memorySystem.store({ content, type: type || "knowledge", tags: tags || [], importance: importance || 0.5, source: "api" }) }; });
 app.post("/api/engines/memory/recall", async (req) => { const { query, types, limit } = req.body as any; return memorySystem.recall({ query, types, limit }); });
+app.post("/api/engines/memory/recall-embedding", async (req) => { const { query, limit } = req.body as any; return memorySystem.recallWithEmbedding(query, limit); });
+app.post("/api/engines/memory/reindex", async () => memorySystem.reindexEmbeddings());
 app.delete("/api/engines/memory/:id", async (req) => ({ ok: memorySystem.forget((req.params as any).id) }));
 app.post("/api/engines/memory/cleanup", async () => ({ removed: memorySystem.cleanup() }));
+
+// Smart Router (capability+success_rate+load+score 가중치 기반 agent 선택 + errors→router 피드백)
+app.post("/api/engines/router/select", async (req) => smartRouter.select(req.body as any || {}));
+app.post("/api/engines/router/penalize", async (req) => { const { agentId, reason } = req.body as any; return smartRouter.penalize(agentId, reason || "unspecified"); });
+app.post("/api/engines/router/reward", async (req) => { const { agentId } = req.body as any; return smartRouter.reward(agentId); });
+app.get("/api/engines/router/stats", async () => smartRouter.getStats());
+
+// Observability (errors → router 자동 피드백 루프)
+app.post("/api/engines/observability/track-error", async (req) => observability.trackError(req.body as any));
+app.post("/api/engines/observability/track-success", async (req) => observability.trackSuccess(req.body as any));
+app.post("/api/engines/observability/resolve/:incidentId", async (req) => ({ ok: observability.resolveIncident((req.params as any).incidentId, (req.body as any)?.resolution) }));
+app.get("/api/engines/observability/stats", async () => observability.getStats());
 
 // MCP Server
 app.get("/api/engines/mcp-server/stats", async () => mcpServer.getStats());

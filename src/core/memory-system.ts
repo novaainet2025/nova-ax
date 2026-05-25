@@ -124,9 +124,102 @@ export class MemorySystem {
   getStats() {
     const total = (this.db.prepare("SELECT COUNT(*) as c FROM memories").get() as any).c;
     const byType = this.db.prepare("SELECT type, COUNT(*) as c FROM memories GROUP BY type").all() as any[];
+    const withEmb = (this.db.prepare("SELECT COUNT(*) as c FROM memories WHERE embedding IS NOT NULL").get() as any)?.c || 0;
     return {
       totalMemories: total,
       byType: Object.fromEntries(byType.map(r => [r.type, r.c])),
+      withEmbedding: withEmb,
     };
+  }
+
+  // ─── Embedding (자체 TF 벡터 — 외부 API 의존 없음) ──────────────
+  /** 한국어/영어 혼합: 단어 + 음절 ngram(2~3) 합성으로 다국어 fuzzy 매칭 강화 */
+  private tokenize(text: string): string[] {
+    const norm = text.toLowerCase().replace(/[^\w\sㄱ-ㅎ가-힣]/g, " ");
+    const words = norm.split(/\s+/).filter(w => w.length >= 2);
+    const ngrams: string[] = [];
+    for (const w of words) {
+      // 한국어 음절 또는 영어 문자열에서 2-gram / 3-gram 생성
+      if (w.length <= 6) ngrams.push(w);
+      for (let i = 0; i < w.length - 1; i++) ngrams.push("_" + w.slice(i, i + 2));
+      if (w.length >= 4) for (let i = 0; i < w.length - 2; i++) ngrams.push("__" + w.slice(i, i + 3));
+    }
+    return [...words, ...ngrams];
+  }
+
+  private termFreq(tokens: string[]): Record<string, number> {
+    const tf: Record<string, number> = {};
+    for (const t of tokens) tf[t] = (tf[t] || 0) + 1;
+    const total = tokens.length || 1;
+    for (const k in tf) tf[k] = tf[k] / total;
+    return tf;
+  }
+
+  private cosine(a: Record<string, number>, b: Record<string, number>): number {
+    const keys = new Set([...Object.keys(a), ...Object.keys(b)]);
+    let dot = 0, magA = 0, magB = 0;
+    for (const k of keys) {
+      const va = a[k] || 0, vb = b[k] || 0;
+      dot += va * vb;
+      magA += va * va;
+      magB += vb * vb;
+    }
+    return magA && magB ? dot / (Math.sqrt(magA) * Math.sqrt(magB)) : 0;
+  }
+
+  /** memory 저장 시 embedding 계산 + BLOB 저장 */
+  computeAndStoreEmbedding(id: string, content: string, model = "tf-v1"): void {
+    const tf = this.termFreq(this.tokenize(content));
+    const blob = Buffer.from(JSON.stringify(tf));
+    try {
+      this.db.prepare("UPDATE memories SET embedding = ?, embedding_model = ? WHERE id = ?").run(blob, model, id);
+    } catch { /* embedding 컬럼 없으면 무시 */ }
+  }
+
+  /** embedding 기반 recall (cosine 유사도) — 기존 recall()과 hybrid */
+  recallWithEmbedding(query: string, limit = 10): Array<MemoryEntry & { similarity: number }> {
+    const qTf = this.termFreq(this.tokenize(query));
+    let rows: any[];
+    try {
+      rows = this.db.prepare("SELECT * FROM memories WHERE embedding IS NOT NULL").all() as any[];
+    } catch { rows = []; }
+
+    if (rows.length === 0) {
+      // embedding 데이터 없으면 일반 recall로 fallback
+      return this.recall({ query, limit }).map(m => ({ ...m, similarity: 0 }));
+    }
+
+    const scored = rows.map(r => {
+      let memTf: Record<string, number> = {};
+      try { memTf = JSON.parse(r.embedding.toString()); } catch { /* skip */ }
+      return { row: r, similarity: this.cosine(qTf, memTf) };
+    }).filter(s => s.similarity > 0)
+      .sort((a, b) => b.similarity - a.similarity)
+      .slice(0, limit);
+
+    // 접근 카운터 증가
+    for (const s of scored) {
+      this.db.prepare("UPDATE memories SET access_count = access_count + 1, last_accessed_at = datetime('now') WHERE id = ?").run(s.row.id);
+    }
+
+    return scored.map(s => ({
+      id: s.row.id, type: s.row.type, content: s.row.content, source: s.row.source,
+      tags: JSON.parse(s.row.tags), importance: s.row.importance, accessCount: s.row.access_count,
+      createdAt: s.row.created_at, lastAccessedAt: s.row.last_accessed_at, expiresAt: s.row.expires_at,
+      similarity: Number(s.similarity.toFixed(4)),
+    }));
+  }
+
+  /** 모든 memory에 embedding 일괄 계산 (기존 데이터 활성화) */
+  reindexEmbeddings(): { processed: number } {
+    let rows: any[];
+    try { rows = this.db.prepare("SELECT id, content FROM memories WHERE embedding IS NULL").all() as any[]; }
+    catch { return { processed: 0 }; }
+    let n = 0;
+    for (const r of rows) {
+      this.computeAndStoreEmbedding(r.id, r.content);
+      n++;
+    }
+    return { processed: n };
   }
 }
