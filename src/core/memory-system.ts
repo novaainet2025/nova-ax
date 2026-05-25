@@ -167,8 +167,44 @@ export class MemorySystem {
     return magA && magB ? dot / (Math.sqrt(magA) * Math.sqrt(magB)) : 0;
   }
 
-  /** memory 저장 시 embedding 계산 + BLOB 저장 */
-  computeAndStoreEmbedding(id: string, content: string, model = "tf-v1"): void {
+  /** OpenAI text-embedding-3-small (1536 dim) — env OPENAI_API_KEY 필요 */
+  private async fetchOpenAIEmbedding(text: string): Promise<number[] | null> {
+    const key = process.env.OPENAI_API_KEY;
+    if (!key) return null;
+    try {
+      const res = await fetch("https://api.openai.com/v1/embeddings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${key}` },
+        body: JSON.stringify({ model: "text-embedding-3-small", input: text.slice(0, 8000) }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json() as any;
+      return data?.data?.[0]?.embedding || null;
+    } catch { return null; }
+  }
+
+  /** memory 저장 시 embedding 계산 + BLOB 저장 (OpenAI 우선, fallback TF) */
+  async computeAndStoreEmbeddingAsync(id: string, content: string): Promise<{ model: string; dim: number }> {
+    const openai = await this.fetchOpenAIEmbedding(content);
+    if (openai) {
+      const blob = Buffer.from(JSON.stringify({ vector: openai }));
+      try {
+        this.db.prepare("UPDATE memories SET embedding = ?, embedding_model = ? WHERE id = ?")
+          .run(blob, "openai-text-embedding-3-small", id);
+      } catch {}
+      return { model: "openai-text-embedding-3-small", dim: openai.length };
+    }
+    // fallback to TF
+    const tf = this.termFreq(this.tokenize(content));
+    const blob = Buffer.from(JSON.stringify(tf));
+    try {
+      this.db.prepare("UPDATE memories SET embedding = ?, embedding_model = ? WHERE id = ?").run(blob, "tf-v2-ngram", id);
+    } catch {}
+    return { model: "tf-v2-ngram", dim: Object.keys(tf).length };
+  }
+
+  /** Sync 버전 (호환): TF 벡터만 사용 */
+  computeAndStoreEmbedding(id: string, content: string, model = "tf-v2-ngram"): void {
     const tf = this.termFreq(this.tokenize(content));
     const blob = Buffer.from(JSON.stringify(tf));
     try {

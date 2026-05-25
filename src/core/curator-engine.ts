@@ -4,6 +4,7 @@
  * 유사 스킬은 클러스터링하여 상위 스킬로 통합한다.
  */
 import Database from "better-sqlite3";
+import type { SkillsFramework } from "./skills-framework.js";
 
 export interface Skill {
   id: string;
@@ -20,9 +21,11 @@ export interface Skill {
 export class CuratorEngine {
   private db: Database.Database;
   private tickInterval: NodeJS.Timeout | null = null;
+  private skillsFramework?: SkillsFramework;
 
-  constructor(db: Database.Database) {
+  constructor(db: Database.Database, skillsFramework?: SkillsFramework) {
     this.db = db;
+    this.skillsFramework = skillsFramework;
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS skills (
         id TEXT PRIMARY KEY,
@@ -51,7 +54,25 @@ export class CuratorEngine {
       "INSERT INTO skills (id,name,category,state,created_by,content,use_count,last_used_at) VALUES (?,?,?,?,?,?,0,datetime('now'))"
     ).run(id, name, category, "active", agentId, content);
 
-    return { id, name, category, state: "active", createdBy: agentId, content, useCount: 0, lastUsedAt: new Date().toISOString(), createdAt: new Date().toISOString() };
+    const skill: Skill = { id, name, category, state: "active", createdBy: agentId, content, useCount: 0, lastUsedAt: new Date().toISOString(), createdAt: new Date().toISOString() };
+
+    // 자가 진화: SkillsFramework에 동적 등록 (선택적 의존)
+    if (this.skillsFramework) {
+      try {
+        this.skillsFramework.register({
+          id: skill.id,
+          name: skill.name,
+          description: skill.content.slice(0, 200),
+          version: "1.0.0",
+          category: skill.category as any,
+          triggers: { commands: [skill.name.toLowerCase().split(/\s+/)[0]] },
+          enabled: true,
+          source: "curator",
+        } as any);
+      } catch { /* SkillsFramework register 시그너처 차이 무시 */ }
+    }
+
+    return skill;
   }
 
   // 스킬 사용 기록

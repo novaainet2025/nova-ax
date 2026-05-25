@@ -240,7 +240,8 @@ const stateSync = new StateSyncEngine({
 
 // ── D1: 엔진 인스턴스 생성 ─────────────────────────────────────
 
-const curator = new CuratorEngine(db);
+// curator는 skillsFramework가 필요. skillsFramework는 line 261에 생성되므로 forward-decl 후 link.
+let curator: CuratorEngine;
 const credentialPool = new CredentialPool();
 const flowEngine = new FlowEngine();
 const mcpClient = new MCPClient();
@@ -264,6 +265,32 @@ const skillsFramework = new SkillsFramework();
 const memorySystem = new MemorySystem(db);
 const smartRouter = new SmartRouter(db);
 const observability = new Observability(db, smartRouter);
+// curator: skillsFramework 주입 (자가 진화: 새 skill 생성 시 SkillsFramework에 자동 등록)
+curator = new CuratorEngine(db, skillsFramework);
+
+// NCOClient: observability hook 자동 연결 (NCO 위임 실패 시 자동 trackError)
+ncoClient.setHooks({
+  onError: (info) => {
+    if (info.agentId) {
+      observability.trackError({
+        agentId: info.agentId,
+        service: `nco:${info.path}`,
+        severity: info.status >= 500 ? "high" : "medium",
+        description: `NCO ${info.method} ${info.path} → ${info.status}`,
+        rootCause: `HTTP ${info.status}`,
+      });
+    }
+  },
+  onSuccess: (info) => {
+    if (info.agentId && info.durationMs > 0) {
+      observability.trackSuccess({
+        agentId: info.agentId,
+        action: `nco:${info.path}`,
+        durationMs: info.durationMs,
+      });
+    }
+  },
+});
 const mcpServer = new MCPServer({ name: "nova-ax", version: "1.1.0" });
 const contextEngine = new ContextEngine();
 const providerRuntime = new ProviderRuntime();
@@ -789,6 +816,11 @@ app.post("/api/engines/router/select", async (req) => smartRouter.select(req.bod
 app.post("/api/engines/router/penalize", async (req) => { const { agentId, reason } = req.body as any; return smartRouter.penalize(agentId, reason || "unspecified"); });
 app.post("/api/engines/router/reward", async (req) => { const { agentId } = req.body as any; return smartRouter.reward(agentId); });
 app.get("/api/engines/router/stats", async () => smartRouter.getStats());
+app.post("/api/engines/router/select-by-task", async (req) => { const { text, capabilities } = req.body as any; return smartRouter.selectByTaskKeywords(text || "", capabilities); });
+app.get("/api/engines/router/infer-dept", async (req) => { const text = (req.query as any).text || ""; return { department: smartRouter.inferDepartment(text) }; });
+
+// Memory embedding (OpenAI fallback 지원)
+app.post("/api/engines/memory/embed-async", async (req) => { const { id, content } = req.body as any; return memorySystem.computeAndStoreEmbeddingAsync(id, content); });
 
 // Observability (errors → router 자동 피드백 루프)
 app.post("/api/engines/observability/track-error", async (req) => observability.trackError(req.body as any));

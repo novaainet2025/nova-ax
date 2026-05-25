@@ -163,6 +163,43 @@ export class SmartRouter {
     return { changes: 0 };
   }
 
+  /** task 텍스트에서 부서 자동 추론 (키워드 기반) */
+  inferDepartment(text: string): string | null {
+    const lower = text.toLowerCase();
+    const map: Array<[RegExp, string]> = [
+      [/예산|재무|비용|회계|invoice|budget|finance|cfo/i, "finance"],
+      [/채용|온보딩|인사|hr\b|hiring|recruit|onboard/i, "hr"],
+      [/법무|계약|컴플라이언스|legal|contract|compliance|gdpr/i, "legal"],
+      [/마케팅|캠페인|광고|seo|marketing|campaign|brand/i, "marketing"],
+      [/영업|deal|lead|매출|sales/i, "sales"],
+      [/지원|ticket|incident|cs\b|support/i, "support"],
+      [/분석|리포트|kpi|analytics|metric|report/i, "analytics"],
+      [/거버넌스|정책|policy|governance|audit/i, "governance"],
+      [/인프라|배포|deploy|infra|scaling|kubernetes/i, "infra"],
+      [/자율|자동화|autonomy|automation|workflow/i, "autonomy"],
+      [/공지|broadcast|communication|comms|notify/i, "comms"],
+      [/보안|취약점|security|vuln|cve/i, "security"],
+      [/리뷰|review|quality|qa\b/i, "quality"],
+      [/문서|docs|wiki|guide|readme/i, "docs"],
+      [/연구|research|paper|논문/i, "research"],
+      [/설계|architecture|design|engineering|구현|coding/i, "engineering"],
+    ];
+    for (const [re, dept] of map) if (re.test(lower)) return dept;
+    return null;
+  }
+
+  /** task 텍스트 → 부서 자동 추론 → select (dept_id 기반 워크플로우 라우팅) */
+  selectByTaskKeywords(text: string, capabilities?: string[]): RouterSelection & { inferredDepartment: string | null } {
+    const dept = this.inferDepartment(text);
+    const selection = this.select({ department: dept || undefined, capabilities, excludeOffline: false });
+    if (!selection) {
+      // fallback: dept 무시하고 capability만으로 다시 시도
+      const noDept = this.select({ capabilities, excludeOffline: false });
+      return { ...(noDept as RouterSelection), inferredDepartment: dept };
+    }
+    return { ...selection, inferredDepartment: dept };
+  }
+
   getStats() {
     const total = (this.db.prepare("SELECT COUNT(*) as c FROM audit_trail WHERE actor='smart-router' AND action='select'").get() as any)?.c || 0;
     const top = this.db.prepare(`SELECT resource as agent_id, COUNT(*) as c FROM audit_trail

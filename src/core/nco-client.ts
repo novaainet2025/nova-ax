@@ -5,8 +5,18 @@
 
 import type { AuthBridge } from "./auth-bridge.js";
 
+export interface NCOHooks {
+  onError?: (info: { method: string; path: string; status: number; agentId?: string; body?: any }) => void;
+  onSuccess?: (info: { method: string; path: string; agentId?: string; durationMs: number }) => void;
+}
+
 export class NCOClient {
-  constructor(private base = "http://localhost:6200", private auth?: AuthBridge) {}
+  private hooks: NCOHooks = {};
+  constructor(private base = "http://localhost:6200", private auth?: AuthBridge, hooks?: NCOHooks) {
+    if (hooks) this.hooks = hooks;
+  }
+
+  setHooks(hooks: NCOHooks) { this.hooks = { ...this.hooks, ...hooks }; }
 
   private async req<T=any>(method: string, path: string, body?: unknown): Promise<T> {
     const bodyStr = body ? JSON.stringify(body) : undefined;
@@ -19,8 +29,14 @@ export class NCOClient {
       },
     };
     if (bodyStr) opts.body = bodyStr;
+    const t0 = Date.now();
     const res = await fetch(`${this.base}${path}`, opts);
-    if (!res.ok) throw new Error(`NCO ${method} ${path} → ${res.status}`);
+    const agentId = (body as any)?.agent || (body as any)?.ai || undefined;
+    if (!res.ok) {
+      try { this.hooks.onError?.({ method, path, status: res.status, agentId, body }); } catch {}
+      throw new Error(`NCO ${method} ${path} → ${res.status}`);
+    }
+    try { this.hooks.onSuccess?.({ method, path, agentId, durationMs: Date.now() - t0 }); } catch {}
     return res.json() as Promise<T>;
   }
   private get<T=any>(p: string) { return this.req<T>("GET", p); }
