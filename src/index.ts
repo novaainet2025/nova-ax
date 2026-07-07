@@ -317,10 +317,10 @@ const governanceEngine = new GovernanceEngine(db);
 const infraEngine = new InfraEngine(db);
 const autonomyEngine = new AutonomyEngine(db);
 const commsEngine = new CommsEngine(db);
-dbMaintenance.startAutoMaintenance(6 * 3600_000); // 6시간 간격
+try { dbMaintenance.startAutoMaintenance(6 * 3600_000); } catch (e) { console.warn("[WARN] DB maintenance scheduler failed to start:", e); }
 
 // Curator 자동 큐레이션 시작
-curator.startAutoTick(300000); // 5분
+try { curator.startAutoTick(300000); } catch (e) { console.warn("[WARN] Curator auto-tick failed to start:", e); }
 
 // ── Server ─────────────────────────────────────────────────────
 
@@ -1029,12 +1029,16 @@ app.post("/api/engines/comms/notify", async (req) => {
 // ── Start ──
 
 await app.listen({ port: Number(process.env.AX_PORT || 6300), host: process.env.AX_HOST || "127.0.0.1" });
-stateSync.start();
+try { stateSync.start(); } catch (e) { console.warn("[WARN] StateSync start failed (NCO may be offline):", (e as Error).message); }
 
 // ── Phase 2: 자율 운영 엔진 활성화 ──
-autonomyEngine.start24x7Loop(60_000); // 1분 간격 heartbeat
-curator.startAutoTick(300_000); // 5분 간격 스킬 큐레이션
-logger.child("autonomy").info(`Autonomy engine activated (level: ${autonomyEngine.getAutonomyLevel().label})`);
+try {
+  autonomyEngine.start24x7Loop(60_000); // 1분 간격 heartbeat
+  curator.startAutoTick(300_000); // 5분 간격 스킬 큐레이션
+  logger.child("autonomy").info(`Autonomy engine activated (level: ${autonomyEngine.getAutonomyLevel().label})`);
+} catch (e) {
+  console.warn("[WARN] Phase 2 engine activation partially failed:", (e as Error).message);
+}
 
 // ── S2: 자체 문서 RAG 자동 인제스트 ──
 async function selfIngestDocs() {

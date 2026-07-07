@@ -169,6 +169,17 @@ export class AgentRegistry {
         capabilities: ["general", "routing", "cost-efficient", "fallback"],
         status: "idle",
       },
+      {
+        id: "higgsfield",
+        name: "Higgsfield AI",
+        role: "media",
+        type: "cli",
+        model: "higgsfield",
+        score: 70,
+        layer: "media",
+        capabilities: ["image-generation", "video-generation", "media", "creative"],
+        status: "idle",
+      },
     ];
 
     for (const agent of coreAgents) {
