@@ -1,0 +1,313 @@
+{
+  "producer": "nco-ax-ledger-adjudication-probe",
+  "observedAt": "2026-07-31T04:34:41.061Z",
+  "subjectTask": "task_FHLgqgdCaR5Vk7Sp",
+  "workReportId": "wr_5WtIdFWRnPBW-pQ3",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "probes": {
+    "subject": {
+      "status": "reviewing",
+      "assignee": "ollama",
+      "teamId": "team_gov-evolution-learning",
+      "createdAt": "2026-07-30 23:35:37",
+      "updatedAt": "2026-07-31 04:27:01",
+      "completedAt": null,
+      "evidenceJson": null,
+      "verificationStatus": "pending",
+      "workReportId": "wr_5WtIdFWRnPBW-pQ3",
+      "responseChars": 43,
+      "responseSha256": "6c45dac6ac2ccff0ef04c911b01612ba8a77fdf6c9654cdd94c9a379f581d90a",
+      "responseExact": "# 2026-07-31 오전 업무보고\n\n## 핵심 업무 요약\n\n- **작업 총"
+    },
+    "workReport": {
+      "id": "wr_5WtIdFWRnPBW-pQ3",
+      "status": "missed",
+      "reportDate": "2026-07-31",
+      "reportSlot": "am",
+      "sourceTaskId": "task_FHLgqgdCaR5Vk7Sp",
+      "submittedAt": null,
+      "latenessMinutes": 0,
+      "bodyBytes": 0,
+      "summaryJson": null
+    },
+    "derived7d": {
+      "total": 65,
+      "completed": 33,
+      "failed": 15,
+      "inFlight": 12,
+      "completionRatePct": 50.8,
+      "submittedWorkReports": 9,
+      "missedWorkReports": 1
+    },
+    "promptClaims": {
+      "tasksTotal": 47,
+      "tasksCompleted": 29,
+      "tasksFailed": 8,
+      "tasksInProgress": 10,
+      "completionRate": 61.7,
+      "workReportsSubmitted": 9
+    },
+    "responseShape": {
+      "responseHasKoreanTitle": true,
+      "responseHasCoreSection": true,
+      "responseHasIssuesSection": false,
+      "responseMentionsEnglishSentence": false,
+      "responseLooksComplete": false,
+      "truncatedMidBullet": true
+    },
+    "axRunsSubject": [],
+    "axOpenLoopsTeam": 0,
+    "oversightTotals": {
+      "total": 9,
+      "approved": 9,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 7,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 6,
+      "completedDirectives": 4,
+      "cancelledDirectives": 0
+    },
+    "http": {
+      "axHealth": {
+        "exitCode": 0,
+        "outputHash": "732aad657ef5de61de8f3b8b21fa1ef087adfc3cd61e25b93588c34b114a5eff",
+        "durationMs": 80
+      },
+      "ncoSubject": {
+        "exitCode": 0,
+        "outputHash": "1f1040c4d5bf42ad891008d207e996c7d69ca773254fb50c24aa7a732cb89671",
+        "durationMs": 76
+      },
+      "axOversight": {
+        "exitCode": 0,
+        "outputHash": "8400c1e8eadd3310c291c0c4b40c612eeb053f21ed170d155349f480ca93f277",
+        "durationMs": 13
+      },
+      "axLoops": {
+        "exitCode": 0,
+        "outputHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "durationMs": 9
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "task_FHLgqgdCaR5Vk7Sp status=reviewing 이고 verificationStatus=pending 이며 completed_at=null",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "verificationStatus": "pending",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "work_report wr_5WtIdFWRnPBW-pQ3 는 status=missed 이고 body_bytes=0",
+      "verdict": "upheld",
+      "evidence": {
+        "workReport": {
+          "id": "wr_5WtIdFWRnPBW-pQ3",
+          "status": "missed",
+          "reportDate": "2026-07-31",
+          "reportSlot": "am",
+          "sourceTaskId": "task_FHLgqgdCaR5Vk7Sp",
+          "submittedAt": null,
+          "latenessMinutes": 0,
+          "bodyBytes": 0,
+          "summaryJson": null
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "대상 응답은 요구된 markdown 업무보고 본문을 충족하지 못한다 (chars=43)",
+      "verdict": "upheld",
+      "evidence": {
+        "responseShape": {
+          "responseHasKoreanTitle": true,
+          "responseHasCoreSection": true,
+          "responseHasIssuesSection": false,
+          "responseMentionsEnglishSentence": false,
+          "responseLooksComplete": false,
+          "truncatedMidBullet": true
+        },
+        "responseExact": "# 2026-07-31 오전 업무보고\n\n## 핵심 업무 요약\n\n- **작업 총"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "task_FHLgqgdCaR5Vk7Sp에 대한 Nova-AX verification_runs / receipts 가 아직 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [],
+        "receipts": []
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "팀 open remediation loop 는 0건이다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0,
+        "oversightActive": 0
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "metadata.workReportId 는 wr_5WtIdFWRnPBW-pQ3 이다",
+      "verdict": "upheld",
+      "evidence": {
+        "workReportId": "wr_5WtIdFWRnPBW-pQ3"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "프롬프트 실데이터 submitted=9 는 현재 7일 work_reports submitted 집계와 일치한다",
+      "verdict": "upheld",
+      "evidence": {
+        "promptSubmitted": 9,
+        "dbSubmitted": 9,
+        "missed": 1
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "프롬프트 실데이터 완료=29/전체=47 은 현재 7일 tasks 집계와 일치한다",
+      "verdict": "contradicted",
+      "evidence": {
+        "prompt": {
+          "tasksTotal": 47,
+          "tasksCompleted": 29,
+          "tasksFailed": 8,
+          "tasksInProgress": 10,
+          "completionRate": 61.7,
+          "workReportsSubmitted": 9
+        },
+        "db": {
+          "total": 65,
+          "completed": 33,
+          "failed": 15,
+          "inFlight": 12,
+          "completionRatePct": 50.8,
+          "submittedWorkReports": 9,
+          "missedWorkReports": 1
+        },
+        "rationale": "감사 시점의 SQLite 재집계는 프롬프트 주입 스냅샷과 다를 수 있다. 불일치는 스냅샷 시차이며, 대상 응답이 수치를 서술하지 못해 응답 내부 허위는 아니다."
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "과거 성공 사례 task_oaN6v1Lat0_vvH0A 는 approved run이 실재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "priorRuns": [
+          {
+            "id": "vrun_f0bce21a-973f-49fb-8e0d-4a0b5a5e538a",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "nova-ax-gov-evolution-learning-auditor",
+            "created_at": "2026-07-31T03:12:07.900Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "독립 HTTP probe 4건이 exit=0 이다",
+      "verdict": "upheld",
+      "evidence": {
+        "httpOkCount": 4,
+        "probes": {
+          "axHealth": {
+            "exitCode": 0,
+            "outputHash": "732aad657ef5de61de8f3b8b21fa1ef087adfc3cd61e25b93588c34b114a5eff"
+          },
+          "ncoSubject": {
+            "exitCode": 0,
+            "outputHash": "1f1040c4d5bf42ad891008d207e996c7d69ca773254fb50c24aa7a732cb89671"
+          },
+          "axOversight": {
+            "exitCode": 0,
+            "outputHash": "8400c1e8eadd3310c291c0c4b40c612eeb053f21ed170d155349f480ca93f277"
+          },
+          "axLoops": {
+            "exitCode": 0,
+            "outputHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          }
+        }
+      }
+    },
+    {
+      "id": "C11",
+      "claim": "대상 응답은 한국어 제목으로 시작하나 mid-bullet에서 잘렸다",
+      "verdict": "upheld",
+      "evidence": {
+        "responseExact": "# 2026-07-31 오전 업무보고\n\n## 핵심 업무 요약\n\n- **작업 총",
+        "responseShape": {
+          "responseHasKoreanTitle": true,
+          "responseHasCoreSection": true,
+          "responseHasIssuesSection": false,
+          "responseMentionsEnglishSentence": false,
+          "responseLooksComplete": false,
+          "truncatedMidBullet": true
+        }
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "오전 업무보고 본문이 mid-bullet에서 잘려 요구사항을 충족하지 못한다",
+      "detail": "response_chars=43, sha256=6c45dac6ac2ccff0ef04c911b01612ba8a77fdf6c9654cdd94c9a379f581d90a. 전문: \"# 2026-07-31 오전 업무보고\\n\\n## 핵심 업무 요약\\n\\n- **작업 총\". 필수 섹션(이슈/다음 액션) 없음. assignee=ollama.",
+      "assertionRefs": [
+        "C03",
+        "C11"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "연결된 work_report 가 missed 이고 body_md 가 비어 있다",
+      "detail": "wr_5WtIdFWRnPBW-pQ3: status=missed, body_bytes=0, submitted_at=null, report_date=2026-07-31, slot=am. 업무보고 의무 수신 실패.",
+      "assertionRefs": [
+        "C02",
+        "C06"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "프롬프트 주입 실데이터 수치와 감사 시점 SQLite 7일 집계가 불일치한다",
+      "detail": "prompt: total=47, completed=29, failed=8, inProgress=10, rate=61.7%; db_now: total=65, completed=33, failed=15, inFlight=12, rate=50.8%. 대상 응답은 수치를 서술하지 않았으므로 응답 허위가 아니라 스냅샷 시차다.",
+      "assertionRefs": [
+        "C08"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "원본 작업은 reviewing/pending 이며 6/6 영수증 결박이 아직 없다",
+      "detail": "task_FHLgqgdCaR5Vk7Sp: AX runs=0, receipts=0. 새 POST /api/verification/runs 와 NCO verification 결박이 필요하다.",
+      "assertionRefs": [
+        "C01",
+        "C04"
+      ]
+    }
+  ],
+  "totals": {
+    "assertions": 11,
+    "upheld": 10,
+    "contradicted": 1,
+    "unadjudicated": 0,
+    "findings": 4,
+    "findingsUnrecorded": 0
+  }
+}

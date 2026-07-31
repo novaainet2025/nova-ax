@@ -1,0 +1,24 @@
+$ npx vitest run src/core/task-queue.attempt-history.test.ts
+
+ RUN  v4.1.10 /Users/nova-ai/project/nco
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  19:54:43
+   Duration  1.63s (transform 667ms, setup 167ms, import 1.22s, tests 5ms, environment 0ms)
+
+
+[10:54:44] [32mINFO[39m: [36mSQLite connected (WAL mode)[39m
+    [35mmodule[39m: "database"
+    [35mpath[39m: "/Users/nova-ai/project/nco/db/nco.db"
+[10:54:44] [34mDEBUG[39m: [36mAll migrations up to date[39m
+    [35mmodule[39m: "database"
+[10:54:44] [32mINFO[39m: [36mSQLite closed[39m
+    [35mmodule[39m: "database"
+[10:54:45] [33mWARN[39m: [36mFailed to log decision[39m
+    [35mmodule[39m: "decision-log"
+    err: "no such table: decision_log"
+[10:54:45] [33mWARN[39m: [36mFailed to log decision[39m
+    [35mmodule[39m: "decision-log"
+    err: "no such table: decision_log"

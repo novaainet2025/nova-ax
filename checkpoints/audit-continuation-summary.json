@@ -1,0 +1,47 @@
+{
+  "auditContinuedAt": "2026-07-30T04:27:03.382Z",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-verification",
+  "steps": [
+    {
+      "step": 1,
+      "method": "GET",
+      "url": "/api/verification/runs/vrun_94a7ef3e-0ac2-4e71-a49d-d633bc8d6277",
+      "httpStatus": 200,
+      "savedTo": "checkpoints/run-approved-institutions.json",
+      "resultsSummary": "checkpoints/run-approved-results-summary.json"
+    },
+    {
+      "step": 2,
+      "method": "GET",
+      "url": "/api/verification/loops/vloop_0c12c8d0-2fc4-4f63-b7ba-8b0962231064",
+      "httpStatus": 200,
+      "savedTo": "checkpoints/loop-detail.json"
+    },
+    {
+      "step": 2,
+      "method": "POST",
+      "url": "/api/verification/loops/vloop_0c12c8d0-2fc4-4f63-b7ba-8b0962231064/attempts",
+      "httpStatus": 200,
+      "payload": "checkpoints/loop-attempt-payload.json",
+      "response": "checkpoints/loop-attempt-response.json",
+      "loopStatus": "completed"
+    },
+    {
+      "step": 3,
+      "method": "GET",
+      "url": "/api/verification/loops/vloop_0c12c8d0-2fc4-4f63-b7ba-8b0962231064",
+      "httpStatus": 200,
+      "savedTo": "checkpoints/loop-after-attempt.json",
+      "verifiedStatus": "completed"
+    },
+    {
+      "step": 4,
+      "method": "POST",
+      "url": "/api/activity",
+      "httpStatus": 200,
+      "payload": "checkpoints/activity-payload.json",
+      "response": "checkpoints/activity-response.json"
+    }
+  ]
+}

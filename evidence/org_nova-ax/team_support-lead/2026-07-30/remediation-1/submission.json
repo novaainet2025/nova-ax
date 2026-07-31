@@ -1,0 +1,171 @@
+{
+  "taskId": "task_JGJqGh0ww2zf_5Z3",
+  "companyId": "org_nova-ax",
+  "teamId": "team_support-lead",
+  "actorId": "hermes-agent",
+  "taskType": "general",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_support-lead/2026-07-30/remediation-1/audit-artifact.md",
+    "expectedSha256": "941aacf3d6837e8a5d3bf3f9edc776b4d83762aa1fd7126d225f86b053dc95ce",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "941aacf3d6837e8a5d3bf3f9edc776b4d83762aa1fd7126d225f86b053dc95ce",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-support-scope-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:43:45.725Z",
+      "evidenceHash": "515bfe9614ea7069d84e48cf4e3b0d31d07365856134a7d2df9de4851285e266"
+    }
+  },
+  "measurements": [
+    {
+      "name": "bundle-evidence-hash-mismatches",
+      "unit": "failures",
+      "baseline": 10,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-ax-support-scope-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:43:45.728Z",
+        "evidenceHash": "a82747f124f32e81f56d3816c10b936e6cea6c20237dafd783c0a785f756c5cc"
+      }
+    },
+    {
+      "name": "future-dated-evidence-provenances",
+      "unit": "failures",
+      "baseline": 6,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-ax-support-scope-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:43:45.729Z",
+        "evidenceHash": "c872815fc80c343d01710c07eb77ffa7ab44b5294c0ba0fd914e47b7683a4980"
+      }
+    },
+    {
+      "name": "unobservable-artifact-references",
+      "unit": "failures",
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-ax-support-scope-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:43:45.729Z",
+        "evidenceHash": "57c27a168c6ed040962e064e13363829abfd8737ad5acd3fbe7140c7fb0ced44"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 7234,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "b97107eb435a52902ab857b1d4dd07eb6dd4a9d351f1b65e52008fc7b66d1abd",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-support-scope-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:43:45.724Z",
+        "evidenceHash": "f51cb0d9b10d949399625c218412d010ac0faead145bbc742fd681156faa9cef"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "a149905ae8c5ea765d99104cd86317ef48fa2af47b2d6b964f5ae33ffd880395",
+    "provenance": {
+      "kind": "ci",
+      "producer": "nova-ax-support-scope-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:43:45.726Z",
+      "evidenceHash": "a149905ae8c5ea765d99104cd86317ef48fa2af47b2d6b964f5ae33ffd880395"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-scope-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2035e621ac224088662acf155769ef1bcc23852932bbc4842fdb340605c8658"
+      ]
+    },
+    {
+      "id": "req-final-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "941aacf3d6837e8a5d3bf3f9edc776b4d83762aa1fd7126d225f86b053dc95ce"
+      ]
+    },
+    {
+      "id": "req-independent-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "515bfe9614ea7069d84e48cf4e3b0d31d07365856134a7d2df9de4851285e266"
+      ]
+    },
+    {
+      "id": "req-hash-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3246edcc55b80df279aa48a756f479200fae481d3c058dfb6fc4cd5bd137fbf8"
+      ]
+    },
+    {
+      "id": "req-executed-tests",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f51cb0d9b10d949399625c218412d010ac0faead145bbc742fd681156faa9cef",
+        "b97107eb435a52902ab857b1d4dd07eb6dd4a9d351f1b65e52008fc7b66d1abd"
+      ]
+    },
+    {
+      "id": "req-regression-guard",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a149905ae8c5ea765d99104cd86317ef48fa2af47b2d6b964f5ae33ffd880395"
+      ]
+    },
+    {
+      "id": "req-independent-goal-attestation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2eb3d2ee8c821b191d0514f6ee661560f4614be3b58541b0aab54033ea0127c"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-support-scope-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:43:45.729Z",
+      "evidenceHash": "a2eb3d2ee8c821b191d0514f6ee661560f4614be3b58541b0aab54033ea0127c"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "산출물은 브라우저 UI가 없는 순수 텍스트 감사 기록(text/markdown)이다.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-support-scope-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:43:45.726Z",
+      "evidenceHash": "7f426ee4dfb8c794021746d980dd38673cbebdb01124b0bcf98ae1a122c89a79"
+    }
+  }
+}

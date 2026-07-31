@@ -1,0 +1,551 @@
+{
+  "submittedAt": "2026-07-30T12:13:17.085Z",
+  "databasePath": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "payloadPath": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_content-strategy-2026/vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5/attempt-1/verification-payload.json",
+  "verification": {
+    "statusCode": 200,
+    "body": {
+      "runId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "requiredInstitutions": 6,
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+            "ba8b987073574fba7463a5a04fa02d0364745bccfeb08a99c96b11fad866a046",
+            "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33",
+            "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377",
+            "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d",
+            "7cfa3cd50ef57533d9b8447a6f3c6ba13bb7323a6f182d8395805a39af4995b7",
+            "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+          ]
+        }
+      ],
+      "evidenceDigest": "67973ef375a709cdc90bed5935e9bfd4cb9487be138e6604ab9635a66beed004",
+      "receiptId": "vrcpt_669b56d6-84a6-4fd9-ab8d-498b4e1d8797",
+      "issuedAt": "2026-07-30T12:13:17.069Z"
+    }
+  },
+  "loopAttempt": {
+    "statusCode": 200,
+    "body": {
+      "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+      "originalRunId": "vrun_0100e7df-c162-4e6e-b6a0-abdb0afe274b",
+      "taskId": "probe",
+      "ownerCompanyId": "org_sns-blog",
+      "ownerTeamId": "team_content-strategy-2026",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+      "createdAt": "2026-07-30T04:29:05.340Z",
+      "updatedAt": "2026-07-30T12:13:17.080Z",
+      "actions": [
+        {
+          "id": "vaction_78234a9e5792f95b12340cf632804b16",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "goal",
+          "failure": "at least one requirement is required",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: at least one requirement is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_e1839bee2e931da1b68966ea18f38f36",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "inspection",
+          "failure": "artifact observation failed: artifact path is outside approved verification roots",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "measurement",
+          "failure": "at least one measured KPI is required",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: at least one measured KPI is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_afeb9b7affb261032dbb04d539b49521",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "optimization",
+          "failure": "optimization requires baseline measurements",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: optimization requires baseline measurements",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_b8dae836093c744c053ef71b433ce8bc",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "performance",
+          "failure": "at least one executed test is required",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_d02555cc-c1d4-45c0-9e19-5aa9b2b5f01b",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+          "criteria": [
+            {
+              "actionId": "vaction_78234a9e5792f95b12340cf632804b16",
+              "evidenceHashes": [
+                "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+              ]
+            },
+            {
+              "actionId": "vaction_e1839bee2e931da1b68966ea18f38f36",
+              "evidenceHashes": [
+                "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+              ]
+            },
+            {
+              "actionId": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+              "evidenceHashes": [
+                "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+              ]
+            },
+            {
+              "actionId": "vaction_afeb9b7affb261032dbb04d539b49521",
+              "evidenceHashes": [
+                "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+              ]
+            },
+            {
+              "actionId": "vaction_b8dae836093c744c053ef71b433ce8bc",
+              "evidenceHashes": [
+                "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+              ]
+            },
+            {
+              "actionId": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+              "evidenceHashes": [
+                "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T12:13:17.080Z"
+        }
+      ]
+    }
+  },
+  "completionEvent": {
+    "statusCode": 200,
+    "body": {
+      "ok": true,
+      "id": "617a969e-f388-4ebf-b15c-6188906b6994",
+      "status": "task_complete"
+    }
+  },
+  "verifiedRun": {
+    "statusCode": 200,
+    "body": {
+      "id": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+      "sequence": 225,
+      "taskId": "probe",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-strategy-2026",
+      "actorId": "cursor-agent",
+      "taskType": "operations",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "evidenceDigest": "67973ef375a709cdc90bed5935e9bfd4cb9487be138e6604ab9635a66beed004",
+      "evidenceSummary": {
+        "artifact": {
+          "sha256": "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+          "byteSize": 1113,
+          "visibleCharacters": 970,
+          "contentType": "application/octet-stream",
+          "statusCode": 200,
+          "observedAt": "2026-07-30T12:13:17.077Z",
+          "draftSignals": []
+        },
+        "claimedArtifactHash": "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+        "measurementEvidence": [
+          "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+        ],
+        "testEvidence": [
+          "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+        ],
+        "requirementEvidence": [
+          "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+          "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+          "ba8b987073574fba7463a5a04fa02d0364745bccfeb08a99c96b11fad866a046",
+          "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33",
+          "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377",
+          "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d",
+          "7cfa3cd50ef57533d9b8447a6f3c6ba13bb7323a6f182d8395805a39af4995b7",
+          "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+        ],
+        "uiInspection": {
+          "required": false,
+          "reason": "The observed operational JSON probe has no interactive user interface.",
+          "provenance": {
+            "kind": "independent_verifier",
+            "producer": "probe-ui-presence-classifier",
+            "machineProduced": true,
+            "observedAt": "2026-07-30T12:12:49.297Z",
+            "evidenceHash": "7cfa3cd50ef57533d9b8447a6f3c6ba13bb7323a6f182d8395805a39af4995b7"
+          },
+          "artifactSignalsUi": false,
+          "workEvidenceDigest": null
+        },
+        "ignoredClaims": {
+          "selfReportedScorePresent": false,
+          "workJournalPresent": false
+        }
+      },
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+            "ba8b987073574fba7463a5a04fa02d0364745bccfeb08a99c96b11fad866a046",
+            "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33",
+            "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377",
+            "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d",
+            "7cfa3cd50ef57533d9b8447a6f3c6ba13bb7323a6f182d8395805a39af4995b7",
+            "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+          ]
+        }
+      ],
+      "createdAt": "2026-07-30T12:13:17.069Z",
+      "requiredInstitutions": 6
+    }
+  },
+  "verifiedLoop": {
+    "statusCode": 200,
+    "body": {
+      "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+      "originalRunId": "vrun_0100e7df-c162-4e6e-b6a0-abdb0afe274b",
+      "taskId": "probe",
+      "ownerCompanyId": "org_sns-blog",
+      "ownerTeamId": "team_content-strategy-2026",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+      "createdAt": "2026-07-30T04:29:05.340Z",
+      "updatedAt": "2026-07-30T12:13:17.080Z",
+      "actions": [
+        {
+          "id": "vaction_78234a9e5792f95b12340cf632804b16",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "goal",
+          "failure": "at least one requirement is required",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: at least one requirement is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_e1839bee2e931da1b68966ea18f38f36",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "inspection",
+          "failure": "artifact observation failed: artifact path is outside approved verification roots",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "measurement",
+          "failure": "at least one measured KPI is required",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: at least one measured KPI is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_afeb9b7affb261032dbb04d539b49521",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "optimization",
+          "failure": "optimization requires baseline measurements",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: optimization requires baseline measurements",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_b8dae836093c744c053ef71b433ce8bc",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "performance",
+          "failure": "at least one executed test is required",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-strategy-2026",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_d02555cc-c1d4-45c0-9e19-5aa9b2b5f01b",
+          "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+          "criteria": [
+            {
+              "actionId": "vaction_78234a9e5792f95b12340cf632804b16",
+              "evidenceHashes": [
+                "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+              ]
+            },
+            {
+              "actionId": "vaction_e1839bee2e931da1b68966ea18f38f36",
+              "evidenceHashes": [
+                "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+              ]
+            },
+            {
+              "actionId": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+              "evidenceHashes": [
+                "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+              ]
+            },
+            {
+              "actionId": "vaction_afeb9b7affb261032dbb04d539b49521",
+              "evidenceHashes": [
+                "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+              ]
+            },
+            {
+              "actionId": "vaction_b8dae836093c744c053ef71b433ce8bc",
+              "evidenceHashes": [
+                "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+              ]
+            },
+            {
+              "actionId": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+              "evidenceHashes": [
+                "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T12:13:17.080Z"
+        }
+      ]
+    }
+  }
+}

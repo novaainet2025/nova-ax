@@ -1,0 +1,88 @@
+{
+  "schema": "nova-ax.gov-command-strategic-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:45:00.000Z",
+  "scope": {
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-strategic",
+    "teamName": "Strategic Command",
+    "directiveTaskId": "task_g5WKmJbBssZxTGyN",
+    "directiveId": "vdir_274c0083-4ea7-4eb4-b5d5-ad2c371ded78"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-command&teamId=team_gov-command-strategic",
+    "observedAt": "2026-07-30T04:45:00.000Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "strategic-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-Strategic-Command-오후.md",
+      "evidenceTier": "T1",
+      "finding": "Latest afternoon strategic command report with 7-day metrics and agent performance table"
+    },
+    {
+      "type": "strategic-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-Strategic-Command-오전.md",
+      "evidenceTier": "T1",
+      "finding": "Morning report with cross-day delta verification against prior report"
+    },
+    {
+      "type": "orchestration-policy",
+      "path": "/Users/nova-ai/project/nco/src/core/company-orchestrator.ts",
+      "evidenceTier": "T1",
+      "finding": "nco-command pipeline declares gov-command-strategic as first stage in company orchestration policy"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_LK2Rsv8WxlCK90i8.md",
+      "reportDate": "2026-07-29",
+      "slot": "pm",
+      "note": "work journal — not used as sole verification evidence per policy"
+    }
+  ],
+  "strategicCommandFindings": {
+    "operationalMetrics": {
+      "tasksLast7Days": 14,
+      "completedLast7Days": 10,
+      "failedLast7Days": 4,
+      "completionRate": 71.4,
+      "workReportsLast7Days": 6,
+      "source": "REPORTS/2026-07-29-Strategic-Command-오후.md"
+    },
+    "agentPerformanceSummary": {
+      "rows": 9,
+      "topPerformer": "cursor-agent/code",
+      "topSuccessRate": 100.0,
+      "topQuality": 98.42,
+      "source": "REPORTS/2026-07-29-Strategic-Command-오후.md agent table"
+    },
+    "pipelinePosition": {
+      "company": "nco-command",
+      "stage": "gov-command-strategic",
+      "stageOrder": 1,
+      "source": "company-orchestrator.ts nco-command policy"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, artifact file hashes, and verification suite exit code collected independently"
+    }
+  ]
+}

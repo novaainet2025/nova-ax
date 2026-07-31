@@ -1,0 +1,193 @@
+{
+  "subject": "task_a2gMIKPrdiSRdTMm",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-audit",
+  "workReportId": "wr_EB1sQzuFl2KKeGE9",
+  "auditedAt": "2026-07-31T03:36:10.019Z",
+  "totals": {
+    "upheld": 10,
+    "contradicted": 0,
+    "unadjudicated": 0,
+    "findings": 3
+  },
+  "adjudications": [
+    {
+      "id": "C01",
+      "claim": "원본 작업 status=reviewing 이고 completed_at=null 이며 verificationStatus=pending",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "completedAt": null,
+        "verificationStatus": "pending",
+        "source": "nco.db tasks"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "workReportId=wr_EB1sQzuFl2KKeGE9 가 metadata에 기록되어 있다",
+      "verdict": "upheld",
+      "evidence": {
+        "workReportId": "wr_EB1sQzuFl2KKeGE9",
+        "source": "nco.db tasks.metadata_json"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "업무보고 원장이 수신되어 body가 비어 있지 않다 (status in submitted|late)",
+      "verdict": "upheld",
+      "evidence": {
+        "id": "wr_EB1sQzuFl2KKeGE9",
+        "status": "submitted",
+        "bodyLen": 329,
+        "submittedAt": "2026-07-31T03:33:28.754Z",
+        "latenessMinutes": 64,
+        "source": "nco.db work_reports"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "업무보고 bodyMd는 원본 tasks.response와 길이·접두가 일치한다",
+      "verdict": "upheld",
+      "evidence": {
+        "responseLen": 329,
+        "bodyLen": 329,
+        "bodyPrefix": "# 2026-07-31 오전 Evidence Audit and Compliance 팀 업무 보고서\n\n## 1. 오늘 수행한 핵심 업무\n- 최근 7일간 총 17건의 태스크 중 16건 완료 (완료율 94.1%), 1건 ",
+        "responseSha256": "8478ab31fc569fa24cbbe8db7ce2d9204de95aabb9b9093ef36bbad9ad71f380",
+        "source": "nco.db cross-check"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "task_a2gMIKPrdiSRdTMm에 대한 Nova-AX verification_runs 행이 없다 (감사 전 상태)",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [],
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "팀·대상에 열린 remediation loop가 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0,
+        "loops": [
+          {
+            "id": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "status": "completed",
+            "task_id": "task_WH4nxdKJTjAdqTjb",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7",
+            "created_at": "2026-07-30T06:01:55.169Z",
+            "updated_at": "2026-07-30T06:03:14.768Z"
+          }
+        ],
+        "source": "nova-ax.db verification_loops"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "대상 응답은 제공된 실데이터 수치(17/16/1/94.1%/9)를 그대로 인용했다",
+      "verdict": "upheld",
+      "evidence": {
+        "claims": {
+          "claimsTasks17": true,
+          "claimsCompleted16": true,
+          "claimsFailed1": true,
+          "claimsCompletionRate941": true,
+          "claimsWorkReports9": true,
+          "claimsHermesZero": true,
+          "claimsCursor100": true,
+          "claimsNextAction": true
+        },
+        "note": "실데이터는 프롬프트 스냅샷; 현재 재조회 수치는 스냅샷 이후 변동 가능",
+        "source": "tasks.response regex"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "감사 지시가 subjectTaskId로 원장에 존재한다 (status/dispatch는 관측값으로 기록)",
+      "verdict": "upheld",
+      "evidence": {
+        "directive": {
+          "id": "vdir_d3bfee45-313c-4e09-9c83-0002c7462f7d",
+          "status": "queued",
+          "task_id": null,
+          "work_report_id": "completion_audit_task_a2gMIKPrdiSRdTMm",
+          "subject_task_id": "task_a2gMIKPrdiSRdTMm",
+          "type": "audit_required",
+          "dispatched_at": null,
+          "attempt_count": 8,
+          "last_error": "NCO audit task status unavailable: fetch failed"
+        },
+        "expectedAuditTask": "task_l3Z3jpbWDkBNwaL3",
+        "source": "nova-ax.db verification_directives"
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "대상 응답이 cursor-agent 100%·hermes 0%와 다음 액션(검증 영수증 재검토)을 명시했다",
+      "verdict": "upheld",
+      "evidence": {
+        "claims": {
+          "claimsTasks17": true,
+          "claimsCompleted16": true,
+          "claimsFailed1": true,
+          "claimsCompletionRate941": true,
+          "claimsWorkReports9": true,
+          "claimsHermesZero": true,
+          "claimsCursor100": true,
+          "claimsNextAction": true
+        },
+        "source": "tasks.response"
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "live HTTP로 subject·oversight·work-reports 조회가 성공했다",
+      "verdict": "upheld",
+      "evidence": {
+        "task": {
+          "exitCode": 0,
+          "outputHash": "28f40b753052f7a800324a56fcacd00b50eeb10ee022b211d0c54e2bfe1a9e15"
+        },
+        "oversight": {
+          "exitCode": 0,
+          "outputHash": "fd5adbb513de548af25452833b19acc1d3525fb64a330ef43a08b6629fdeda6b"
+        },
+        "workReports": {
+          "exitCode": 0,
+          "outputHash": "6e314264ffd19141d187333bc9cce7ecfbb098493b6cb14bc6bc7267701c3837"
+        },
+        "source": "curl HTTP probes"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "업무보고가 due 이후 수신됐다 (was_missed→submitted)",
+      "detail": "wr=wr_EB1sQzuFl2KKeGE9 status=submitted lateness_minutes=64 due_at=2026-07-31T02:30:00.000Z submitted_at=2026-07-31T03:33:28.754Z.",
+      "claims": [
+        "C03"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "대상 task에 대한 Nova-AX 검증 실행이 아직 없다",
+      "detail": "task_a2gMIKPrdiSRdTMm verification_runs=0. 6/6 통과를 위해 새 POST /api/verification/runs 가 필요하다.",
+      "claims": [
+        "C05"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "원본 작업이 reviewing/pending — 영수증 결박 필요",
+      "detail": "task_a2gMIKPrdiSRdTMm completed_at=null, evidence_json=null. NCO POST /api/tasks/task_a2gMIKPrdiSRdTMm/verification 결박이 필요하다.",
+      "claims": [
+        "C01"
+      ]
+    }
+  ]
+}

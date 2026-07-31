@@ -1,0 +1,171 @@
+{
+  "taskId": "task_Z6gfmfEVrGGA5w-N",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "actorId": "nova-ax-gov-evolution-learning-auditor",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/task_Z6gfmfEVrGGA5w-N/audit-artifact.md",
+    "expectedSha256": "19ab902f8d655ae2181deff5e9a156213560a9c09a21c71f78183588ce99b0dc",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "19ab902f8d655ae2181deff5e9a156213560a9c09a21c71f78183588ce99b0dc",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-artifact-hash-observer",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:33:53.503Z",
+      "evidenceHash": "19ab902f8d655ae2181deff5e9a156213560a9c09a21c71f78183588ce99b0dc"
+    }
+  },
+  "measurements": [
+    {
+      "name": "subject-report-assertions-unadjudicated",
+      "unit": "assertions",
+      "baseline": 14,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 14,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-subject-report-claim-adjudicator",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:33:53.503Z",
+        "evidenceHash": "b88be7d7aed2092049fc9ddee826ac533b1578a02293bf6d34f98b65236ab687"
+      }
+    },
+    {
+      "name": "audit-findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-audit-finding-recorder",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:33:53.503Z",
+        "evidenceHash": "b71abbb0cd4ca8e64c8c5a7265037314d3852c5b94b06654b599f6bbe2e5de77"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defects",
+      "baseline": 24,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 24,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-bundle-selfcheck",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:33:53.503Z",
+        "evidenceHash": "86db0a94f91c5acd5a587db2bf56df1e2c382930763c3fc6be3d3428051a7afb"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "subject-claim-readjudication",
+      "exitCode": 0,
+      "durationMs": 1565,
+      "commandHash": "1c9a923f5983371724833226b533219f11f6bccbe34bcc17f3d912f748616e12",
+      "outputHash": "9740b7172064cbdf2c683009afbec48ffa520c4f316f997d8b803b4408c98985",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:33:53.503Z",
+        "evidenceHash": "9740b7172064cbdf2c683009afbec48ffa520c4f316f997d8b803b4408c98985"
+      }
+    },
+    {
+      "name": "evidence-bundle-selfcheck",
+      "exitCode": 0,
+      "durationMs": 139,
+      "commandHash": "86f5e6a9d77f93d65b57791214179287e65ee5357526414b3c2c26266788df58",
+      "outputHash": "86db0a94f91c5acd5a587db2bf56df1e2c382930763c3fc6be3d3428051a7afb",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:33:53.503Z",
+        "evidenceHash": "86db0a94f91c5acd5a587db2bf56df1e2c382930763c3fc6be3d3428051a7afb"
+      }
+    },
+    {
+      "name": "ax-ledger-invariant-probe",
+      "exitCode": 0,
+      "durationMs": 169,
+      "commandHash": "c15625f2f9a9b5deb1274856fe275cdde79d406560f834845d8183b30d38ce70",
+      "outputHash": "a782bf961ed6977381b8a33c487a09ef4c15b6adfc6c8f6f0eb4e6d09015b4e8",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:33:53.503Z",
+        "evidenceHash": "a782bf961ed6977381b8a33c487a09ef4c15b6adfc6c8f6f0eb4e6d09015b4e8"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "64f15007570224378ee68e06a6bd155c9b0faea88aa7a89ee806e2a6ff0e02bb",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-regression-guard-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:33:53.503Z",
+      "evidenceHash": "64f15007570224378ee68e06a6bd155c9b0faea88aa7a89ee806e2a6ff0e02bb"
+    }
+  },
+  "requirements": [
+    {
+      "id": "subject-report-assertions-fully-adjudicated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b88be7d7aed2092049fc9ddee826ac533b1578a02293bf6d34f98b65236ab687"
+      ]
+    },
+    {
+      "id": "audit-findings-recorded-in-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b71abbb0cd4ca8e64c8c5a7265037314d3852c5b94b06654b599f6bbe2e5de77",
+        "19ab902f8d655ae2181deff5e9a156213560a9c09a21c71f78183588ce99b0dc"
+      ]
+    },
+    {
+      "id": "evidence-bundle-binding-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "86db0a94f91c5acd5a587db2bf56df1e2c382930763c3fc6be3d3428051a7afb"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-requirement-evidence-linker",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:33:53.503Z",
+      "evidenceHash": "4d64beeb22a06eb347ff44af0f485f32ce08e561b35d94a4de175efc26bba770"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The deliverable is a Markdown audit record with no interactive interface; the audited surfaces are a SQLite ledger, a REST ledger and a process supervisor, all examined at the data layer.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-artifact-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:33:53.503Z",
+      "evidenceHash": "d81b82a6ab655fabd5936033e09a7619cc43483eca53ac4f29a1d86b53ff0294"
+    }
+  }
+}

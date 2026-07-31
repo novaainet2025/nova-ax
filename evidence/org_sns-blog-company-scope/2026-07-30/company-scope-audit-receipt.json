@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-company-scope-six-institution-audit-receipt",
+  "generatedAt": "2026-07-30T04:56:13.000Z",
+  "scope": {
+    "companyId": "org_sns-blog",
+    "teamId": "company-scope",
+    "scopeType": "company"
+  },
+  "verification": {
+    "runId": "vrun_d1f192d3-c41a-458c-a2b1-bba53033aa52",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_11a900c2-62d4-40cf-a174-023a4ed13b8e",
+    "evidenceDigest": "225cd03463b47d1e0e3812d0b5ed7a34a911c5d5e8304c9a3207f1895a26a6e8",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36",
+          "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "72119add58f396845a4a8d430c66e785e253b252cf99a25b7012dcb32d811884"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c",
+          "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36",
+          "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8",
+          "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+        ]
+      }
+    ]
+  },
+  "completionBinding": {
+    "eventId": "ef5c277b-782b-43a0-8241-293039dd8daa",
+    "action": "task_complete",
+    "taskId": "task_jFQCfn9jJluzvOBl",
+    "agentId": "nova-ax-verification-commander",
+    "httpStatus": 200,
+    "receiptConsumed": true,
+    "consumptionRow": "vuse_4b35edf1-6b0f-42c9-aab8-9874a579ab54"
+  },
+  "auditDirective": {
+    "id": "vdir_0e98ee96-7f03-415c-aa8c-7781baec515c",
+    "type": "audit_required",
+    "status": "completed"
+  },
+  "companyScopeOversight": {
+    "total": 22,
+    "approved": 11,
+    "rejected": 11,
+    "consumedReceipts": 11,
+    "activeScopes": 4,
+    "compliantScopes": 1,
+    "unverifiedScopes": 3,
+    "failedScopes": 3,
+    "activeRemediationLoops": 8,
+    "completedRemediationLoops": 3,
+    "exhaustedRemediationLoops": 0,
+    "completedDirectives": 4
+  },
+  "openItemsOutsideThisScope": [
+    {
+      "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+      "teamId": "team_content-strategy-2026",
+      "taskId": "task_trend_collector",
+      "actorId": "cursor-agent",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+      "teamId": "team_content-strategy-2026",
+      "taskId": "hash-probe",
+      "actorId": "cursor-agent",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+      "teamId": "team_content-strategy-2026",
+      "taskId": "probe",
+      "actorId": "cursor-agent",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+      "teamId": "team_sns",
+      "taskId": "sns-blog-publish-358633405030996903-20260730",
+      "actorId": "sns-blog-publisher",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_b2c4196d-2acb-4372-b681-8fe381e538d4",
+      "teamId": "team_content-quality",
+      "taskId": "pub_224134937926692968",
+      "actorId": "sys_auto",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_5f36f705-5b7b-4769-8024-980f59bf4109",
+      "teamId": "team_content-quality",
+      "taskId": "pub_3394211178661849875",
+      "actorId": "sys_auto",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_6778f824-a59a-4ac4-b737-17e2f79611ae",
+      "teamId": "team_content-quality",
+      "taskId": "pub_2105630616789044400",
+      "actorId": "sys_auto",
+      "status": "action_required",
+      "iteration": "1/5"
+    },
+    {
+      "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+      "teamId": "team_content-quality",
+      "taskId": "pub_358633405030996903",
+      "actorId": "sys_auto",
+      "status": "action_required",
+      "iteration": "1/5"
+    }
+  ],
+  "evidenceManifest": [
+    {
+      "file": "company-scope-audit-report.json",
+      "sha256": "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e",
+      "byteSize": 5137
+    },
+    {
+      "file": "live-surface-observation.json",
+      "sha256": "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c",
+      "byteSize": 6081
+    },
+    {
+      "file": "company-kpi-measurement.json",
+      "sha256": "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36",
+      "byteSize": 1359
+    },
+    {
+      "file": "optimization-regression-guard.json",
+      "sha256": "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266",
+      "byteSize": 742
+    },
+    {
+      "file": "performance-test-run.json",
+      "sha256": "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8",
+      "byteSize": 608
+    },
+    {
+      "file": "independent-integrity-attestation.json",
+      "sha256": "342c4fe010a714ce48e4ae3b20d5d6c566fbd390974c64c9100197360f926876",
+      "byteSize": 575
+    },
+    {
+      "file": "goal-attestation.json",
+      "sha256": "5b62453b09853001e7e160d60d1547a2ac96eb50bfccfa1976ff56dc3268efa2",
+      "byteSize": 2127
+    },
+    {
+      "file": "verification-submission.json",
+      "sha256": "26898b3734f7a976ea165c76e8b4b4672f10cc0cf7936b74ac3e1e0e3b86cbfa",
+      "byteSize": 4505
+    },
+    {
+      "file": "verification-decision.json",
+      "sha256": "a8e5f5b9d6c0cea6d25cf0e56decbd6693d49c0e4da6272fc3e905266bfdc736",
+      "byteSize": 2269
+    },
+    {
+      "file": "verification-suite-output.log",
+      "sha256": "72119add58f396845a4a8d430c66e785e253b252cf99a25b7012dcb32d811884",
+      "byteSize": 3558
+    },
+    {
+      "file": "collector-manifest.json",
+      "sha256": "f5b5562186d8ea72e510f8702a4053f032f58ec2d6cd76e49a191a595766a6bf",
+      "byteSize": 6035
+    },
+    {
+      "file": "collect-company-scope-audit.mjs",
+      "sha256": "6b42e4e115d275b9f66de0b6ca01e69b79bf978c82ef4371137116a394df4261",
+      "byteSize": 12490
+    },
+    {
+      "file": "attest-artifact-integrity.mjs",
+      "sha256": "e7dfd0651be46a9f112d9d3bcbc90585666e50ba1e9f44abffe53566ef292c02",
+      "byteSize": 1353
+    },
+    {
+      "file": "submit-company-scope-audit.mjs",
+      "sha256": "c8d2cc1e6f60034d76d0c3eaca3cf3b7cf42efd0a567af891921e7b332e4b50c",
+      "byteSize": 7467
+    }
+  ]
+}

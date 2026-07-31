@@ -1,0 +1,228 @@
+{
+  "producer": "post-binding-state-probe",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T15:58:35.142Z",
+  "run": {
+    "id": "vrun_dc92c0b7-8796-4bf7-bc62-5f1c1a50e0a9",
+    "task_id": "task_audit_6",
+    "company_id": "org_nco-command",
+    "team_id": "team_gov-command-routing",
+    "actor_id": "smarty",
+    "task_type": "operations",
+    "status": "approved",
+    "passed_institutions": 6,
+    "evidence_digest": "e447b58052bf4fd90d5801435dc7a1fcb39ebb4852762431df2b50109b8dc081",
+    "created_at": "2026-07-30T15:56:38.121Z"
+  },
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "receipt": {
+    "id": "vrcpt_4cc77321-23e4-417a-b76a-215920814347",
+    "run_id": "vrun_dc92c0b7-8796-4bf7-bc62-5f1c1a50e0a9",
+    "task_id": "task_audit_6",
+    "actor_id": "smarty",
+    "evidence_digest": "e447b58052bf4fd90d5801435dc7a1fcb39ebb4852762431df2b50109b8dc081",
+    "issued_at": "2026-07-30T15:56:38.121Z"
+  },
+  "consumption": [
+    {
+      "id": "vuse_b5482539-a5e5-40af-b2a0-a5d0d4acf0e9",
+      "receipt_id": "vrcpt_4cc77321-23e4-417a-b76a-215920814347",
+      "event_id": "a026d49c-1ebf-4516-a83f-75e7a20f2836",
+      "consumed_at": "2026-07-30T15:56:58.572Z"
+    }
+  ],
+  "completionEvents": [
+    {
+      "event_type": "completion_accepted",
+      "run_id": "vrun_dc92c0b7-8796-4bf7-bc62-5f1c1a50e0a9",
+      "receipt_id": "vrcpt_4cc77321-23e4-417a-b76a-215920814347",
+      "actor_id": "smarty",
+      "created_at": "2026-07-30T15:56:58.574Z"
+    },
+    {
+      "event_type": "completion_rejected",
+      "run_id": "vrun_dc92c0b7-8796-4bf7-bc62-5f1c1a50e0a9",
+      "receipt_id": "vrcpt_4cc77321-23e4-417a-b76a-215920814347",
+      "actor_id": "smarty",
+      "created_at": "2026-07-30T15:57:16.270Z"
+    },
+    {
+      "event_type": "completion_rejected",
+      "run_id": null,
+      "receipt_id": "vrcpt_4cc77321-23e4-417a-b76a-215920814347",
+      "actor_id": "smarty",
+      "created_at": "2026-07-30T15:57:16.271Z"
+    },
+    {
+      "event_type": "completion_audit_queued",
+      "run_id": null,
+      "receipt_id": null,
+      "actor_id": null,
+      "created_at": "2026-07-30T15:57:16.271Z"
+    }
+  ],
+  "completionActivity": [
+    {
+      "id": "a026d49c-1ebf-4516-a83f-75e7a20f2836",
+      "action": "task_complete",
+      "agent_id": "smarty",
+      "task_id": "task_audit_6",
+      "receipt_id": "vrcpt_4cc77321-23e4-417a-b76a-215920814347",
+      "timestamp": "2026-07-30T15:56:58.449Z"
+    }
+  ],
+  "loop": {
+    "id": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+    "status": "completed",
+    "current_iteration": 1,
+    "max_iterations": 5,
+    "latest_run_id": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+    "updated_at": "2026-07-30T15:07:12.768Z"
+  },
+  "loopAttempts": [
+    {
+      "id": "vattempt_52066c67-0d12-4e3f-9237-f447d07d31d4",
+      "iteration": 1,
+      "run_id": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+      "decision": "approved",
+      "created_at": "2026-07-30T15:07:12.768Z"
+    }
+  ],
+  "remediationActions": [
+    {
+      "institution": "goal",
+      "status": "resolved",
+      "actions": 2
+    },
+    {
+      "institution": "inspection",
+      "status": "resolved",
+      "actions": 1
+    },
+    {
+      "institution": "measurement",
+      "status": "resolved",
+      "actions": 2
+    },
+    {
+      "institution": "optimization",
+      "status": "resolved",
+      "actions": 2
+    },
+    {
+      "institution": "performance",
+      "status": "resolved",
+      "actions": 2
+    },
+    {
+      "institution": "validation",
+      "status": "resolved",
+      "actions": 4
+    }
+  ],
+  "openLoopsInScope": [],
+  "latestRunPerTaskInScope": [
+    {
+      "task_id": "task_audit_6",
+      "status": "approved",
+      "created_at": "2026-07-30T15:56:38.121Z"
+    },
+    {
+      "task_id": "task_UcTeoNlvuMZLj8DH",
+      "status": "approved",
+      "created_at": "2026-07-30T15:41:12.413Z"
+    }
+  ],
+  "scopeDirectives": [
+    {
+      "id": "vdir_582eb0e4-3e54-4c45-8304-7bc3b7c27fc4",
+      "type": "audit_required",
+      "status": "dispatched",
+      "subject_task_id": "task_audit_6",
+      "task_id": "task_LhgtYld8Rws-HjXJ",
+      "last_error": null,
+      "updated_at": "2026-07-30T15:57:27.185Z"
+    },
+    {
+      "id": "vdir_0e94f6bf-2a28-4342-8517-6ccf39e0b2a1",
+      "type": "audit_required",
+      "status": "completed",
+      "subject_task_id": "task_UcTeoNlvuMZLj8DH",
+      "task_id": "task_4Y88_Pny7U5aizc2",
+      "last_error": null,
+      "updated_at": "2026-07-30T15:56:38.121Z"
+    },
+    {
+      "id": "vdir_08516362-f9af-466a-ae9b-5fcd49572ab9",
+      "type": "remediation",
+      "status": "completed",
+      "subject_task_id": null,
+      "task_id": "task_Xv0lYMj1WsOIzfed",
+      "last_error": null,
+      "updated_at": "2026-07-30T15:07:12.768Z"
+    },
+    {
+      "id": "vdir_aff5466a-10a7-41d9-b2d2-88aca3fbfceb",
+      "type": "audit_required",
+      "status": "completed",
+      "subject_task_id": null,
+      "task_id": null,
+      "last_error": "NCO audit task status unavailable: fetch failed",
+      "updated_at": "2026-07-30T14:33:43.186Z"
+    }
+  ],
+  "unconsumedReceiptsForTask": [
+    {
+      "id": "vrcpt_dd1c2035-7bf7-4d97-921f-ed72a6ed9ed5",
+      "run_id": "vrun_93bd2a2f-a362-4c03-a5d4-a1ba158dac12",
+      "issued_at": "2026-07-30T14:33:43.186Z"
+    },
+    {
+      "id": "vrcpt_a1d37e26-74a8-4493-95ed-ae1b8b716530",
+      "run_id": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+      "issued_at": "2026-07-30T15:07:12.730Z"
+    }
+  ],
+  "verdict": {
+    "newRunApproved": true,
+    "allSixInstitutionsPassed": true,
+    "receiptConsumed": true,
+    "completionAccepted": true,
+    "loopCompleted": true,
+    "allRemediationActionsResolved": true,
+    "noOpenLoopsInScope": true,
+    "noRejectedLatestRunInScope": true,
+    "allPassed": true
+  }
+}

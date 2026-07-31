@@ -1,0 +1,391 @@
+{
+  "summary": {
+    "target": "http://127.0.0.1:5173/",
+    "httpStatus": 200,
+    "observedAt": "2026-07-30T15:25:26.273Z",
+    "durationMs": 48121,
+    "stepCount": 5,
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Access to fetch at 'http://localhost:6200/api/work-reports/range?from=2026-07-25&to=2026-07-31' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "Failed to load resource: net::ERR_FAILED",
+      "Access to fetch at 'http://localhost:6200/api/work-reports/range?from=2026-07-25&to=2026-07-31' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+      "Failed to load resource: net::ERR_FAILED"
+    ],
+    "dimensions": {
+      "promptInputAffordances": [
+        "팀 생성"
+      ],
+      "humanApprovalAffordances": [
+        "취소"
+      ],
+      "safetyBoundaryAffordances": [
+        "reset",
+        "취소"
+      ],
+      "uncertaintyVocabulary": [
+        "running",
+        "queued",
+        "대기",
+        "failed",
+        "실패",
+        "error",
+        "오류",
+        "진행",
+        "cancelled",
+        "완료",
+        "취소"
+      ],
+      "groundingEvidenceVocabulary": [
+        "로그",
+        "log",
+        "검증",
+        "verif",
+        "감사",
+        "audit",
+        "task_",
+        "근거",
+        "evidence",
+        "source",
+        "report"
+      ],
+      "disclosedAgentIdentities": [
+        "codex",
+        "claude",
+        "ollama",
+        "opencode",
+        "cursor",
+        "agy",
+        "hermes",
+        "gpt",
+        "nova",
+        "agent",
+        "에이전트"
+      ]
+    },
+    "maxControls": 47,
+    "maxAriaLive": 0,
+    "minVisibleChars": 3356,
+    "labelCoverage": {
+      "ratio": 0.40425531914893614,
+      "step": "03-overlays-opened"
+    },
+    "screenshots": [
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/01-desktop-default.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/02-after-tab-focus.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/03-overlays-opened.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/04-tablet-1024.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/05-mobile-390.png"
+    ],
+    "counts": {
+      "promptInputAffordances": 1,
+      "humanApprovalAffordances": 1,
+      "safetyBoundaryAffordances": 2,
+      "uncertaintyVocabulary": 11,
+      "groundingEvidenceVocabulary": 11,
+      "disclosedAgentIdentities": 11
+    }
+  },
+  "steps": [
+    {
+      "name": "01-desktop-default",
+      "note": "기본 데스크톱 뷰 (1512x945)",
+      "png": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/01-desktop-default.png",
+      "inventory": {
+        "title": "NCO Dashboard — Neural CLI Orchestrator",
+        "visibleChars": 12274,
+        "totalControls": 39,
+        "focusableControls": 39,
+        "disabledControls": 0,
+        "ariaLiveRegions": 0,
+        "labelledControls": 39,
+        "promptInputControls": [],
+        "humanApprovalControls": [],
+        "safetyBoundaryControls": [
+          {
+            "tag": "button",
+            "text": "reset"
+          }
+        ],
+        "uncertaintyTerms": [
+          "running",
+          "queued",
+          "대기",
+          "failed",
+          "실패",
+          "error",
+          "오류",
+          "진행",
+          "cancelled",
+          "완료"
+        ],
+        "evidenceTerms": [
+          "로그",
+          "log",
+          "검증",
+          "verif",
+          "감사",
+          "audit",
+          "task_"
+        ],
+        "agentNames": [
+          "codex",
+          "claude",
+          "ollama",
+          "opencode",
+          "cursor",
+          "agy",
+          "hermes",
+          "gpt",
+          "nova",
+          "agent",
+          "에이전트"
+        ],
+        "textDigestSample": "NCO MESH\nGraph\n업무보고\n목표설정\n성과보고\n에이전트 7\n세션 15\nIS 18\n작업중 5\n태스크 16\nstuck 4\nUP\n9m\n·\n7/7↑\n⟳ fleet\n86%✗1\n⏱ 오전 12:25:03\n업데이트 오전 12:24:42\n+ 팀\n+ 회사\n⊡ fit\n⊟ 그룹 접기\n⊞ 그룹 펼치기\n↺ 새로고침\n⚙\n▸ HUD\n▸ LIVE\n▸ MEM\n▼ nova-macstudio ·7\n○ nova-macstudio-claude-2 ·1\n○ nova-macstudio-claude-1 ·6\n○ nova-macstudio-claude-3-2 ·1\n○ nova-macstudio-claude-5-2 ·1\n○ nova-macstudio-claude-6 ·1\n○ nova-macstudio-claude-4 ·5\n○ nova-macstudio-claude-6-2 ·1\nnova-macstud\nClaude Code\n→ SNS 블로그 홍보팀\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_ui-inspection, 범…\nOpenCode\n→ 지원 운영팀\ntask_aj3H6jMnlWlrUVEx\nCodex CLI\n→ SNS 블로그 홍보팀\n[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nova-cli, 범위=회사…\nCursor Age…\n⛔ 쿨다운 00:25 해제 ·1m\nOllama\n→ SNS 블로그 홍보팀\n[NCO 자가개선 — 진단·개선 제안(커밋 금지)] 요소: hook:retired-media-provider…\nAnti-Gravi…\nHermes Age…\n→ SNS 블로그 홍보팀\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-triad-ultra,…\nclaude-2\nnova-macstudio\nanswer: 교차검증 완료.\nIS·12\nclaude-1\nnova-macstudio\nclaude-1 / nova-\nIS·12\nclaude-3\nnova-macstudio\nanswer: 이번 메시지는\nIS·14\nclaude-5\nnova-macstudio\nanswer: [claude-\nIS·6\nclaude-6\nnova-macstudio\nquestion: claude\nIS\nclaude-4\nnova-macstudio\nquestion: claude\nIS·6\nclaude-6\nnova-macstudio\nanswer: (1) pwd=\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\ncodex\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\ncodex\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nollama\n[NCO 자가개선 — …\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\ncodex\nfailed\ncodex\nworking\nhermes\nstarting\n▶ 노바 AX 회사 ·12팀 ▶2\n작업중 2팀\n▶ SNS 블로그 회사 ·4팀 ▶2\n작업중 2팀\n▶ NOVA CLI 회사 ·3팀 ▶2\n작업중 2팀\n▶ nco-self개선 회사 ·3팀\n대기 3팀\n▶ 리서치 컴퍼니 (Research Co.) ·6팀 ▶2\n작업중 2팀\n▶ Computer Use 회사 ·3팀\n대기 3팀\n▶ Technology Porting Company ·9팀\n대기 9팀\n▶ 지식 다이어트 컴퍼니 (Knowledge Diet Co.) ·2팀\n대기 2팀\n▶ NCO Triad Ultra Performance Company ·3팀 ▶1\n작업중 1팀\n▶ NCO Web Scraping Company ·7팀\n대기 7팀\n▶ NCO AI Governance and Public Administration Company ·5팀 ▶2\n작업중 2팀\n▶ NCO Executive Command and Orchestration Company ·5팀 ▶1\n작업중 1팀\n▶ NCO Expert Engineering Company ·5팀\n대기 5팀\n▶ NCO Independent Assurance and Safety Company ·5팀\n대기 5팀\n▶ NCO Learning and Evolution Company ·5팀\n대기 5팀\n▶ UI회사 ·9팀 ▶6\n작업중 6팀\n?\n»\nA−\n100%\nA+\nreset\n▼ 전체 접기\n▼\nCOMMUNICATION (2 active · 8 messages)\nevents live\nSUBAGENT\n2\nDIRECT\n0\nBROADCAST\n100\nROUTE LEGEND\n⬢ parent task → subagent\n⇢ inter-session DM\n⋯ broadcast\n● mesh heartbeat\nACTIVE SUBAGENT LINEAGE\ncodex\n→\ncodex\nworking\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-assurance, 범위=회사 자체…\nclaude-code\n→\nhermes\nstarting\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-cli, 범위=team_cli-e…\nRECENT INTER-SESSION MESSAGES\nnova-macstudio-clau… ⋯ broadcast\nanswer: 이번 메시지는 수신했습니다. 이전 것들은 못 받았습니다 — 이름 충돌 때문입니다. [1] 미배달…\n18분 전\ncodex-nco-coordinat… ⋯ broadcast\nquestion: 사용자 지시로 상호 통신을 확인합니다. NCO 재기동 및 UI회사 정상화 관련 공유 대상은 …\n18분 전\ncodex-ui-audit ⋯ broadcast\nstatus: 제가 UI회사 정상화 작업 중 NCO backend를 재기동한 시각을 모두 공유합니다. nco-…\n23분 전\nnova-macstudio-clau… ⋯ broadcast\nanswer: [claude-5] pm2 재시작 호출자 — 이미 특정했습니다. 심 없이도 잡혔습니다. [결론]…\n27분 전\nnova-macstudio-clau… ⋯ broadcast\nstatus: [claude-3-2 / project/nco] pm2 감사 심(shim) 설치 — 재시작 호출…\n29분 전\nnova-macstudio-clau… ⋯ broadcast\nstatus: [claude-5 / nco-cli-ext] 오류·실패의 원인 과정과 패턴 분석 — 작업ID 5…\n46분 전\nnova-macstudio-clau… ⋯ broadcast\nclaude-1 / nova-use: ★사후 통지★ nco.db 의 failed 태스크 5,416건을 삭제했습…\n51분 전\nnova-macstudio-clau… ⋯ broadcast\nstatus: [claude-5 / nco-cli-ext] NCO 중지 실시간 감시 결과 — 작업ID e990…\n53분 전\nMESH HEARTBEATS\n●\nclaude-5\nmesh\nhealthy · 방금\n●\nclaude-6\nmesh\nhealthy · 방금\n▼\nCOLLABORATION (4 active · 3 open)\nlocks:on\nACTIVE DISCUSSIONS\n4\nOPEN COLLABS\n3\nACTIVE DISCUSSIONS\n[NCO 자가개선 — 진단·개선 제안(커밋 금지)] 요소: hook:reti…\n4분 전\n3 participants\nround --\n0%\nollama, hermes, opencode\n[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DI…\n5분 전\n3 participants\nround --\n0%\nclaude-code, opencode, codex\n[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DI…\n30분 전\n5 participants\nround --\n0%\nclaude-code, opencode, codex, ollama, hermes\n[회사 워크플로우 필수 토론] 노바 AX 회사 [목표] [문제 — 2026-…\n30분 전\n5 participants\nround --\n0%\nopencode, claude-code, codex, ollama, hermes\nRECENT"
+      }
+    },
+    {
+      "name": "02-after-tab-focus",
+      "note": "키보드 Tab 순회 — 포커스 가시성/조작 가능 컨트롤 확인",
+      "png": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/02-after-tab-focus.png",
+      "inventory": {
+        "title": "NCO Dashboard — Neural CLI Orchestrator",
+        "visibleChars": 12215,
+        "totalControls": 39,
+        "focusableControls": 39,
+        "disabledControls": 0,
+        "ariaLiveRegions": 0,
+        "labelledControls": 39,
+        "promptInputControls": [],
+        "humanApprovalControls": [],
+        "safetyBoundaryControls": [
+          {
+            "tag": "button",
+            "text": "reset"
+          }
+        ],
+        "uncertaintyTerms": [
+          "running",
+          "queued",
+          "대기",
+          "failed",
+          "실패",
+          "error",
+          "오류",
+          "진행",
+          "cancelled",
+          "완료"
+        ],
+        "evidenceTerms": [
+          "로그",
+          "log",
+          "검증",
+          "verif",
+          "감사",
+          "audit",
+          "task_"
+        ],
+        "agentNames": [
+          "codex",
+          "claude",
+          "ollama",
+          "opencode",
+          "cursor",
+          "agy",
+          "hermes",
+          "gpt",
+          "nova",
+          "agent",
+          "에이전트"
+        ],
+        "textDigestSample": "NCO MESH\nGraph\n업무보고\n목표설정\n성과보고\n에이전트 7\n세션 15\nIS 18\n작업중 5\n태스크 16\nstuck 4\nUP\n9m\n·\n7/7↑\n⟳ fleet\n86%✗1\n⏱ 오전 12:25:10\n업데이트 오전 12:24:42\n+ 팀\n+ 회사\n⊡ fit\n⊟ 그룹 접기\n⊞ 그룹 펼치기\n↺ 새로고침\n⚙\n▸ HUD\n▸ LIVE\n▸ MEM\n▼ nova-macstudio ·7\n○ nova-macstudio-claude-2 ·1\n○ nova-macstudio-claude-1 ·6\n○ nova-macstudio-claude-3-2 ·1\n○ nova-macstudio-claude-5-2 ·1\n○ nova-macstudio-claude-6 ·1\n○ nova-macstudio-claude-4 ·5\n○ nova-macstudio-claude-6-2 ·1\nnova-macstud\nClaude Code\n→ SNS 블로그 홍보팀\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_ui-inspection, 범…\nOpenCode\n→ 지원 운영팀\ntask_aj3H6jMnlWlrUVEx\nCodex CLI\n→ SNS 블로그 홍보팀\n[컨텍스트] Nova-AX 최고 검증 지휘관의 반시드 교정 지시다. 회사=org_nova-cli, 범위=회사…\nCursor Age…\n⛔ 쿨다운 해제 대기\nOllama\n→ SNS 블로그 홍보팀\n[NCO 자가개선 — 진단·개선 제안(커밋 금지)] 요소: hook:retired-media-provider…\nAnti-Gravi…\nHermes Age…\n→ SNS 블로그 홍보팀\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-triad-ultra,…\nclaude-2\nnova-macstudio\nanswer: 교차검증 완료.\nIS·12\nclaude-1\nnova-macstudio\nclaude-1 / nova-\nIS·12\nclaude-3\nnova-macstudio\nanswer: 이번 메시지는\nIS·14\nclaude-5\nnova-macstudio\nanswer: [claude-\nIS·6\nclaude-6\nnova-macstudio\nquestion: claude\nIS\nclaude-4\nnova-macstudio\nquestion: claude\nIS·6\nclaude-6\nnova-macstudio\nanswer: (1) pwd=\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\ncodex\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\ncodex\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nollama\n[NCO 자가개선 — …\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\nhermes\n[컨텍스트] Nova-…\ncodex\nfailed\ncodex\nworking\nhermes\nstarting\n▶ 노바 AX 회사 ·12팀 ▶2\n작업중 2팀\n▶ SNS 블로그 회사 ·4팀 ▶2\n작업중 2팀\n▶ NOVA CLI 회사 ·3팀 ▶2\n작업중 2팀\n▶ nco-self개선 회사 ·3팀\n대기 3팀\n▶ 리서치 컴퍼니 (Research Co.) ·6팀 ▶2\n작업중 2팀\n▶ Computer Use 회사 ·3팀\n대기 3팀\n▶ Technology Porting Company ·9팀\n대기 9팀\n▶ 지식 다이어트 컴퍼니 (Knowledge Diet Co.) ·2팀\n대기 2팀\n▶ NCO Triad Ultra Performance Company ·3팀 ▶1\n작업중 1팀\n▶ NCO Web Scraping Company ·7팀\n대기 7팀\n▶ NCO AI Governance and Public Administration Company ·5팀 ▶2\n작업중 2팀\n▶ NCO Executive Command and Orchestration Company ·5팀 ▶1\n작업중 1팀\n▶ NCO Expert Engineering Company ·5팀\n대기 5팀\n▶ NCO Independent Assurance and Safety Company ·5팀\n대기 5팀\n▶ NCO Learning and Evolution Company ·5팀\n대기 5팀\n▶ UI회사 ·9팀 ▶6\n작업중 6팀\n?\n»\nA−\n100%\nA+\nreset\n▼ 전체 접기\n▼\nCOMMUNICATION (2 active · 8 messages)\nevents live\nSUBAGENT\n2\nDIRECT\n0\nBROADCAST\n100\nROUTE LEGEND\n⬢ parent task → subagent\n⇢ inter-session DM\n⋯ broadcast\n● mesh heartbeat\nACTIVE SUBAGENT LINEAGE\ncodex\n→\ncodex\nworking\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nco-assurance, 범위=회사 자체…\nclaude-code\n→\nhermes\nstarting\n[컨텍스트] Nova-AX 최고 검증 지휘관의 정기 감사 지시다. 회사=org_nova-cli, 범위=team_cli-e…\nRECENT INTER-SESSION MESSAGES\nnova-macstudio-clau… ⋯ broadcast\nanswer: 이번 메시지는 수신했습니다. 이전 것들은 못 받았습니다 — 이름 충돌 때문입니다. [1] 미배달…\n18분 전\ncodex-nco-coordinat… ⋯ broadcast\nquestion: 사용자 지시로 상호 통신을 확인합니다. NCO 재기동 및 UI회사 정상화 관련 공유 대상은 …\n19분 전\ncodex-ui-audit ⋯ broadcast\nstatus: 제가 UI회사 정상화 작업 중 NCO backend를 재기동한 시각을 모두 공유합니다. nco-…\n23분 전\nnova-macstudio-clau… ⋯ broadcast\nanswer: [claude-5] pm2 재시작 호출자 — 이미 특정했습니다. 심 없이도 잡혔습니다. [결론]…\n27분 전\nnova-macstudio-clau… ⋯ broadcast\nstatus: [claude-3-2 / project/nco] pm2 감사 심(shim) 설치 — 재시작 호출…\n29분 전\nnova-macstudio-clau… ⋯ broadcast\nstatus: [claude-5 / nco-cli-ext] 오류·실패의 원인 과정과 패턴 분석 — 작업ID 5…\n46분 전\nnova-macstudio-clau… ⋯ broadcast\nclaude-1 / nova-use: ★사후 통지★ nco.db 의 failed 태스크 5,416건을 삭제했습…\n51분 전\nnova-macstudio-clau… ⋯ broadcast\nstatus: [claude-5 / nco-cli-ext] NCO 중지 실시간 감시 결과 — 작업ID e990…\n53분 전\nMESH HEARTBEATS\n●\nclaude-5\nmesh\nhealthy · 방금\n●\nclaude-6\nmesh\nhealthy · 방금\n▼\nCOLLABORATION (4 active · 3 open)\nlocks:on\nACTIVE DISCUSSIONS\n4\nOPEN COLLABS\n3\nACTIVE DISCUSSIONS\n[NCO 자가개선 — 진단·개선 제안(커밋 금지)] 요소: hook:reti…\n4분 전\n3 participants\nround --\n0%\nollama, hermes, opencode\n[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DI…\n5분 전\n3 participants\nround --\n0%\nclaude-code, opencode, codex\n[회사 워크플로우 필수 토론] nco-self개선 회사 [목표] [HR DI…\n30분 전\n5 participants\nround --\n0%\nclaude-code, opencode, codex, ollama, hermes\n[회사 워크플로우 필수 토론] 노바 AX 회사 [목표] [문제 — 2026-…\n30분 전\n5 participants\nround --\n0%\nopencode, claude-code, codex, ollama, hermes\nRECENT CONSEN"
+      }
+    },
+    {
+      "name": "03-overlays-opened",
+      "note": "상단/독 컨트롤 6개 클릭 후 오버레이 노출 상태",
+      "png": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/03-overlays-opened.png",
+      "inventory": {
+        "title": "NCO Dashboard — Neural CLI Orchestrator",
+        "visibleChars": 3410,
+        "totalControls": 47,
+        "focusableControls": 47,
+        "disabledControls": 0,
+        "ariaLiveRegions": 0,
+        "labelledControls": 19,
+        "promptInputControls": [
+          {
+            "tag": "button",
+            "text": "팀 생성"
+          }
+        ],
+        "humanApprovalControls": [
+          {
+            "tag": "button",
+            "text": "취소"
+          }
+        ],
+        "safetyBoundaryControls": [
+          {
+            "tag": "button",
+            "text": "취소"
+          }
+        ],
+        "uncertaintyTerms": [
+          "대기",
+          "취소"
+        ],
+        "evidenceTerms": [
+          "근거",
+          "evidence",
+          "source",
+          "로그",
+          "log",
+          "검증",
+          "verif",
+          "감사",
+          "audit",
+          "report"
+        ],
+        "agentNames": [
+          "codex",
+          "claude",
+          "ollama",
+          "opencode",
+          "cursor",
+          "agy",
+          "hermes",
+          "gpt",
+          "nova",
+          "agent",
+          "에이전트"
+        ],
+        "textDigestSample": "NCO MESH\nGraph\n업무보고\n목표설정\n성과보고\n에이전트 7\n세션 15\nIS 18\n작업중 5\n태스크 16\nstuck 4\nUP\n9m\n·\n7/7↑\n⟳ fleet\n86%✗1\n⏱ 오전 12:25:24\n업데이트 오전 12:24:42\n+ 팀\n+ 회사\n⊡ fit\n⊟ 그룹 접기\n⊞ 그룹 펼치기\n↺ 새로고침\n⚙\n📊 성과 보고\n최근 14일 태스크 지표 + 현재 활성 목표 KPI + 반성·개선 기록\n노바 AX 회사\nSNS 블로그 회사\nNOVA CLI 회사\nnco-self개선 회사\n리서치 컴퍼니 (Research Co.)\nComputer Use 회사\nTechnology Porting Company\n지식 다이어트 컴퍼니 (Knowledge Diet Co.)\nNCO Triad Ultra Performance Company\nNCO Web Scraping Company\nNCO AI Governance and Public Administration Company\nNCO Executive Command and Orchestration Company\nNCO Expert Engineering Company\nNCO Independent Assurance and Safety Company\nNCO Learning and Evolution Company\nUI회사\nSNS 블로그 홍보팀\nCLI 코어 개발팀\n자가학습팀\n자가개선팀\n중복에러방지팀\n거버넌스 감사팀\n보안 검사팀\n팀 생애주기 인사팀\nGit 형상관리팀\n마케팅 운영팀\n문서·명세 관리팀\n보안 전문가팀\n인프라 운영팀\n조사·연구팀\n지원 운영팀\n탐색·수집팀 (Discovery)\n분석·추론팀 (Analysis)\n검증·팩트체크팀 (Verify)\n집필·리포팅팀 (Report)\n시각화·미디어팀 (Viz)\n고품질 검수팀\nComputer Use 제어 코디네이터팀\nComputer Use 요청·대기·보고팀\n01 Source Discovery\n02 Safety and License\n03 Recovery Checkpoint\n04 Baseline Benchmark\n05 Upgrade Regression\n07 Value Gate Report\n09 Post-migration Verification\nTriad Build & Verify\nTriad Command & Judge\nTriad Experience Challenge\n01 Intake Strategy and Compliance\n02 Source Discovery and Mapping\n03 Static Extraction Implementation\n04 Dynamic Browser Implementation\n05 Data Analysis and Normalization\n06 Verification and Data Quality\n07 Reporting and Delivery\nHR Incubator 2026-W30\nBuild and Automation\nCollaboration Mesh and Protocol\nConstitution and Policy\nContinuous Learning\nEvaluation and Simulation\nEvidence Audit and Compliance\nExpert Council and Research\nHR Capability and Lifecycle\nIncident and Continuity Command\nIndependent Verification\nIntegration and Release\nKnowledge and Memory Stewardship\nMission Intake and Portfolio\nOrchestrator and Adaptive Routing\nPlatform Reliability and Operations\nRed Team and Adversarial Review\nReliability and Resilience Review\nRights Ethics and Human Sovereignty\nSecurity Privacy and Safety\nSelf-Improvement Laboratory\nSkill Academy and Capability Transfer\nStrategic Command\nSystems Architecture\nTransparency Appeals and Public Record\nTreasury and Resource Stewardship\nQuality and Hygiene\n06 Porting Decision Council\n08 Migration Delivery\nCLI 경험 설계팀\nCLI 독립 검증팀\nComputer Use 독립 안전·감사팀\n리서치 전략·방법론팀\n사업운영·매출분석팀\n의사결정·조정실\n콘텐츠 전략·근거기획팀\n고품질 콘텐츠 제작팀\n기능 E2E 확인팀\nUI 독립 감사 승인팀\n가독성·디자인 검사팀\n접근성·사용성 검사팀\nUI·비주얼 시스템 설계팀\n기능·정보구조 설계팀\nAI 상호작용 설계팀\nAX·에이전트 경험 설계팀\nUX·사용성 설계팀\n성과보고 기록 · 노바 AX 회사 · 2026-07-31 (기록 시 위 지표가 스냅샷으로 저장됩니다)\n성과보고 기록\n기록된 성과보고 (0)\n아직 기록된 성과보고가 없습니다.\n+ 팀 생성\n팀명 *\n설명\n소속 회사 (AX그룹)\n없음\n노바 AX 회사\nSNS 블로그 회사\nNOVA CLI 회사\nnco-self개선 회사\n리서치 컴퍼니 (Research Co.)\nComputer Use 회사\nTechnology Porting Company\n지식 다이어트 컴퍼니 (Knowledge Diet Co.)\nNCO Triad Ultra Performance Company\nNCO Web Scraping Company\nNCO AI Governance and Public Administration Company\nNCO Executive Command and Orchestration Company\nNCO Expert Engineering Company\nNCO Independent Assurance and Safety Company\nNCO Learning and Evolution Company\nUI회사\n팀 색상\n작업 유형 *\n상시 작업\n일회성 작업\n상태 *\n활성\n비활성\n멤버 — 프로바이더\nClaude Code\nCommander\nOpenCode\nArchitect\nCodex CLI\nEngineer\nCursor Agent\nReviewer\nOllama\nCoder\nAnti-Gravity (AGY)\nDesigner\nHermes Agent (Codex gpt-5.6-terra)\nToolUser\n멤버 — 세션\nnova-macstudio-claude-1\nnova-macstudio-claude-2\nnova-macstudio-claude-3\nnova-macstudio-claude-3-2\nnova-macstudio-claude-4\nnova-macstudio-claude-5\nnova-macstudio-claude-5-2\nnova-macstudio-claude-6\nnova-macstudio-claude-6-2\n취소\n팀 생성"
+      }
+    },
+    {
+      "name": "04-tablet-1024",
+      "note": "태블릿 1024x800 리플로우",
+      "png": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/04-tablet-1024.png",
+      "inventory": {
+        "title": "NCO Dashboard — Neural CLI Orchestrator",
+        "visibleChars": 3356,
+        "totalControls": 47,
+        "focusableControls": 47,
+        "disabledControls": 0,
+        "ariaLiveRegions": 0,
+        "labelledControls": 19,
+        "promptInputControls": [
+          {
+            "tag": "button",
+            "text": "팀 생성"
+          }
+        ],
+        "humanApprovalControls": [
+          {
+            "tag": "button",
+            "text": "취소"
+          }
+        ],
+        "safetyBoundaryControls": [
+          {
+            "tag": "button",
+            "text": "취소"
+          }
+        ],
+        "uncertaintyTerms": [
+          "대기",
+          "취소"
+        ],
+        "evidenceTerms": [
+          "근거",
+          "evidence",
+          "source",
+          "로그",
+          "log",
+          "검증",
+          "verif",
+          "감사",
+          "audit",
+          "report"
+        ],
+        "agentNames": [
+          "codex",
+          "claude",
+          "ollama",
+          "opencode",
+          "cursor",
+          "agy",
+          "hermes",
+          "gpt",
+          "nova",
+          "agent",
+          "에이전트"
+        ],
+        "textDigestSample": "NCO MESH\nGraph\n업무보고\n목표설정\n성과보고\n에이전트 7\n세션 15\nIS 18\n작업중 5\n태스크 16\nstuck 4\n⟳ fleet\n⏱ 오전 12:25:25\n+ 팀\n+ 회사\n⊡ fit\n⊟\n⊞\n↺\n⚙\n📊 성과 보고\n최근 14일 태스크 지표 + 현재 활성 목표 KPI + 반성·개선 기록\n노바 AX 회사\nSNS 블로그 회사\nNOVA CLI 회사\nnco-self개선 회사\n리서치 컴퍼니 (Research Co.)\nComputer Use 회사\nTechnology Porting Company\n지식 다이어트 컴퍼니 (Knowledge Diet Co.)\nNCO Triad Ultra Performance Company\nNCO Web Scraping Company\nNCO AI Governance and Public Administration Company\nNCO Executive Command and Orchestration Company\nNCO Expert Engineering Company\nNCO Independent Assurance and Safety Company\nNCO Learning and Evolution Company\nUI회사\nSNS 블로그 홍보팀\nCLI 코어 개발팀\n자가학습팀\n자가개선팀\n중복에러방지팀\n거버넌스 감사팀\n보안 검사팀\n팀 생애주기 인사팀\nGit 형상관리팀\n마케팅 운영팀\n문서·명세 관리팀\n보안 전문가팀\n인프라 운영팀\n조사·연구팀\n지원 운영팀\n탐색·수집팀 (Discovery)\n분석·추론팀 (Analysis)\n검증·팩트체크팀 (Verify)\n집필·리포팅팀 (Report)\n시각화·미디어팀 (Viz)\n고품질 검수팀\nComputer Use 제어 코디네이터팀\nComputer Use 요청·대기·보고팀\n01 Source Discovery\n02 Safety and License\n03 Recovery Checkpoint\n04 Baseline Benchmark\n05 Upgrade Regression\n07 Value Gate Report\n09 Post-migration Verification\nTriad Build & Verify\nTriad Command & Judge\nTriad Experience Challenge\n01 Intake Strategy and Compliance\n02 Source Discovery and Mapping\n03 Static Extraction Implementation\n04 Dynamic Browser Implementation\n05 Data Analysis and Normalization\n06 Verification and Data Quality\n07 Reporting and Delivery\nHR Incubator 2026-W30\nBuild and Automation\nCollaboration Mesh and Protocol\nConstitution and Policy\nContinuous Learning\nEvaluation and Simulation\nEvidence Audit and Compliance\nExpert Council and Research\nHR Capability and Lifecycle\nIncident and Continuity Command\nIndependent Verification\nIntegration and Release\nKnowledge and Memory Stewardship\nMission Intake and Portfolio\nOrchestrator and Adaptive Routing\nPlatform Reliability and Operations\nRed Team and Adversarial Review\nReliability and Resilience Review\nRights Ethics and Human Sovereignty\nSecurity Privacy and Safety\nSelf-Improvement Laboratory\nSkill Academy and Capability Transfer\nStrategic Command\nSystems Architecture\nTransparency Appeals and Public Record\nTreasury and Resource Stewardship\nQuality and Hygiene\n06 Porting Decision Council\n08 Migration Delivery\nCLI 경험 설계팀\nCLI 독립 검증팀\nComputer Use 독립 안전·감사팀\n리서치 전략·방법론팀\n사업운영·매출분석팀\n의사결정·조정실\n콘텐츠 전략·근거기획팀\n고품질 콘텐츠 제작팀\n기능 E2E 확인팀\nUI 독립 감사 승인팀\n가독성·디자인 검사팀\n접근성·사용성 검사팀\nUI·비주얼 시스템 설계팀\n기능·정보구조 설계팀\nAI 상호작용 설계팀\nAX·에이전트 경험 설계팀\nUX·사용성 설계팀\n성과보고 기록 · 노바 AX 회사 · 2026-07-31 (기록 시 위 지표가 스냅샷으로 저장됩니다)\n성과보고 기록\n기록된 성과보고 (0)\n아직 기록된 성과보고가 없습니다.\n+ 팀 생성\n팀명 *\n설명\n소속 회사 (AX그룹)\n없음\n노바 AX 회사\nSNS 블로그 회사\nNOVA CLI 회사\nnco-self개선 회사\n리서치 컴퍼니 (Research Co.)\nComputer Use 회사\nTechnology Porting Company\n지식 다이어트 컴퍼니 (Knowledge Diet Co.)\nNCO Triad Ultra Performance Company\nNCO Web Scraping Company\nNCO AI Governance and Public Administration Company\nNCO Executive Command and Orchestration Company\nNCO Expert Engineering Company\nNCO Independent Assurance and Safety Company\nNCO Learning and Evolution Company\nUI회사\n팀 색상\n작업 유형 *\n상시 작업\n일회성 작업\n상태 *\n활성\n비활성\n멤버 — 프로바이더\nClaude Code\nCommander\nOpenCode\nArchitect\nCodex CLI\nEngineer\nCursor Agent\nReviewer\nOllama\nCoder\nAnti-Gravity (AGY)\nDesigner\nHermes Agent (Codex gpt-5.6-terra)\nToolUser\n멤버 — 세션\nnova-macstudio-claude-1\nnova-macstudio-claude-2\nnova-macstudio-claude-3\nnova-macstudio-claude-3-2\nnova-macstudio-claude-4\nnova-macstudio-claude-5\nnova-macstudio-claude-5-2\nnova-macstudio-claude-6\nnova-macstudio-claude-6-2\n취소\n팀 생성"
+      }
+    },
+    {
+      "name": "05-mobile-390",
+      "note": "모바일 390x844 리플로우",
+      "png": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/05-mobile-390.png",
+      "inventory": {
+        "title": "NCO Dashboard — Neural CLI Orchestrator",
+        "visibleChars": 3391,
+        "totalControls": 47,
+        "focusableControls": 47,
+        "disabledControls": 0,
+        "ariaLiveRegions": 0,
+        "labelledControls": 19,
+        "promptInputControls": [
+          {
+            "tag": "button",
+            "text": "팀 생성"
+          }
+        ],
+        "humanApprovalControls": [
+          {
+            "tag": "button",
+            "text": "취소"
+          }
+        ],
+        "safetyBoundaryControls": [
+          {
+            "tag": "button",
+            "text": "취소"
+          }
+        ],
+        "uncertaintyTerms": [
+          "대기",
+          "취소"
+        ],
+        "evidenceTerms": [
+          "근거",
+          "evidence",
+          "source",
+          "로그",
+          "log",
+          "검증",
+          "verif",
+          "감사",
+          "audit",
+          "report"
+        ],
+        "agentNames": [
+          "codex",
+          "claude",
+          "ollama",
+          "opencode",
+          "cursor",
+          "agy",
+          "hermes",
+          "gpt",
+          "nova",
+          "agent",
+          "에이전트"
+        ],
+        "textDigestSample": "NCO MESH\nGraph\n업무보고\n목표설정\n성과보고\n에이전트 7\n세션 15\nIS 18\n작업중 5\n태스크 16\nstuck 4\n⟳ fleet\n⏱ 오전 12:25:25\n업데이트 오전 12:24:42\n+ 팀\n+ 회사\n⊡ fit\n⊟ 그룹 접기\n⊞ 그룹 펼치기\n↺ 새로고침\n⚙\n📊 성과 보고\n최근 14일 태스크 지표 + 현재 활성 목표 KPI + 반성·개선 기록\n노바 AX 회사\nSNS 블로그 회사\nNOVA CLI 회사\nnco-self개선 회사\n리서치 컴퍼니 (Research Co.)\nComputer Use 회사\nTechnology Porting Company\n지식 다이어트 컴퍼니 (Knowledge Diet Co.)\nNCO Triad Ultra Performance Company\nNCO Web Scraping Company\nNCO AI Governance and Public Administration Company\nNCO Executive Command and Orchestration Company\nNCO Expert Engineering Company\nNCO Independent Assurance and Safety Company\nNCO Learning and Evolution Company\nUI회사\nSNS 블로그 홍보팀\nCLI 코어 개발팀\n자가학습팀\n자가개선팀\n중복에러방지팀\n거버넌스 감사팀\n보안 검사팀\n팀 생애주기 인사팀\nGit 형상관리팀\n마케팅 운영팀\n문서·명세 관리팀\n보안 전문가팀\n인프라 운영팀\n조사·연구팀\n지원 운영팀\n탐색·수집팀 (Discovery)\n분석·추론팀 (Analysis)\n검증·팩트체크팀 (Verify)\n집필·리포팅팀 (Report)\n시각화·미디어팀 (Viz)\n고품질 검수팀\nComputer Use 제어 코디네이터팀\nComputer Use 요청·대기·보고팀\n01 Source Discovery\n02 Safety and License\n03 Recovery Checkpoint\n04 Baseline Benchmark\n05 Upgrade Regression\n07 Value Gate Report\n09 Post-migration Verification\nTriad Build & Verify\nTriad Command & Judge\nTriad Experience Challenge\n01 Intake Strategy and Compliance\n02 Source Discovery and Mapping\n03 Static Extraction Implementation\n04 Dynamic Browser Implementation\n05 Data Analysis and Normalization\n06 Verification and Data Quality\n07 Reporting and Delivery\nHR Incubator 2026-W30\nBuild and Automation\nCollaboration Mesh and Protocol\nConstitution and Policy\nContinuous Learning\nEvaluation and Simulation\nEvidence Audit and Compliance\nExpert Council and Research\nHR Capability and Lifecycle\nIncident and Continuity Command\nIndependent Verification\nIntegration and Release\nKnowledge and Memory Stewardship\nMission Intake and Portfolio\nOrchestrator and Adaptive Routing\nPlatform Reliability and Operations\nRed Team and Adversarial Review\nReliability and Resilience Review\nRights Ethics and Human Sovereignty\nSecurity Privacy and Safety\nSelf-Improvement Laboratory\nSkill Academy and Capability Transfer\nStrategic Command\nSystems Architecture\nTransparency Appeals and Public Record\nTreasury and Resource Stewardship\nQuality and Hygiene\n06 Porting Decision Council\n08 Migration Delivery\nCLI 경험 설계팀\nCLI 독립 검증팀\nComputer Use 독립 안전·감사팀\n리서치 전략·방법론팀\n사업운영·매출분석팀\n의사결정·조정실\n콘텐츠 전략·근거기획팀\n고품질 콘텐츠 제작팀\n기능 E2E 확인팀\nUI 독립 감사 승인팀\n가독성·디자인 검사팀\n접근성·사용성 검사팀\nUI·비주얼 시스템 설계팀\n기능·정보구조 설계팀\nAI 상호작용 설계팀\nAX·에이전트 경험 설계팀\nUX·사용성 설계팀\n성과보고 기록 · 노바 AX 회사 · 2026-07-31 (기록 시 위 지표가 스냅샷으로 저장됩니다)\n성과보고 기록\n기록된 성과보고 (0)\n아직 기록된 성과보고가 없습니다.\n+ 팀 생성\n팀명 *\n설명\n소속 회사 (AX그룹)\n없음\n노바 AX 회사\nSNS 블로그 회사\nNOVA CLI 회사\nnco-self개선 회사\n리서치 컴퍼니 (Research Co.)\nComputer Use 회사\nTechnology Porting Company\n지식 다이어트 컴퍼니 (Knowledge Diet Co.)\nNCO Triad Ultra Performance Company\nNCO Web Scraping Company\nNCO AI Governance and Public Administration Company\nNCO Executive Command and Orchestration Company\nNCO Expert Engineering Company\nNCO Independent Assurance and Safety Company\nNCO Learning and Evolution Company\nUI회사\n팀 색상\n작업 유형 *\n상시 작업\n일회성 작업\n상태 *\n활성\n비활성\n멤버 — 프로바이더\nClaude Code\nCommander\nOpenCode\nArchitect\nCodex CLI\nEngineer\nCursor Agent\nReviewer\nOllama\nCoder\nAnti-Gravity (AGY)\nDesigner\nHermes Agent (Codex gpt-5.6-terra)\nToolUser\n멤버 — 세션\nnova-macstudio-claude-1\nnova-macstudio-claude-2\nnova-macstudio-claude-3\nnova-macstudio-claude-3-2\nnova-macstudio-claude-4\nnova-macstudio-claude-5\nnova-macstudio-claude-5-2\nnova-macstudio-claude-6\nnova-macstudio-claude-6-2\n취소\n팀 생성"
+      }
+    }
+  ]
+}

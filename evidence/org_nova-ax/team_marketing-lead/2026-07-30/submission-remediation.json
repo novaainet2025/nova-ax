@@ -1,0 +1,137 @@
+{
+  "taskId": "task_6ri7yR6wsyJxciMd",
+  "companyId": "org_nova-ax",
+  "teamId": "team_marketing-lead",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_marketing-lead/2026-07-30/audit-scope-remediation.json",
+    "expectedSha256": "1c8e32f8421861b9143e8ed1d7de8cdc5ae563f49f596152947c2243e557bdc6",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "1c8e32f8421861b9143e8ed1d7de8cdc5ae563f49f596152947c2243e557bdc6",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-remediation-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:54:43Z",
+      "evidenceHash": "1c8e32f8421861b9143e8ed1d7de8cdc5ae563f49f596152947c2243e557bdc6"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "marketing-lead-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:45:20.762Z",
+        "evidenceHash": "c23525dab3ff80fcb986598b2f97dcbd741fca469a2137644cb75f624eabd8da"
+      }
+    },
+    {
+      "name": "korean-characters",
+      "unit": "characters",
+      "baseline": 0,
+      "current": 686,
+      "target": 200,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "ci",
+        "producer": "marketing-lead-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:45:20.762Z",
+        "evidenceHash": "a088bee03491c220c660aef068ff13a3c59c5e129117c46184da8cc0c4633976"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 15735.6685,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "eb27f7da606d7108bc891cf8f88973f3621a991a011599eb406f5c3010305474",
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-remediation-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:54:43Z",
+        "evidenceHash": "eb27f7da606d7108bc891cf8f88973f3621a991a011599eb406f5c3010305474"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "89948edf6e7702a01a9d36e4905984b2c1d21ce795c2f1f2a868ee6ac812e9c8",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "marketing-lead-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:45:20.762Z",
+      "evidenceHash": "89948edf6e7702a01a9d36e4905984b2c1d21ce795c2f1f2a868ee6ac812e9c8"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1c8e32f8421861b9143e8ed1d7de8cdc5ae563f49f596152947c2243e557bdc6",
+        "756e452926ed2a19beec657744482bf271f8043d8da358b2ade551a5e8ca49b6",
+        "6d7d17cea48f2c4d8b89fc38afd8ef13cac9aea5caf20ac7e23b3700cd7fa86c"
+      ]
+    },
+    {
+      "id": "verification-suite-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "eb27f7da606d7108bc891cf8f88973f3621a991a011599eb406f5c3010305474"
+      ]
+    },
+    {
+      "id": "machine-metrics-meet-targets",
+      "satisfied": true,
+      "evidenceHashes": [
+        "671426e35f7a9aee5eef7db273d1ddd4da0a12d47e22028bc7db23f0f6ef3c24",
+        "c23525dab3ff80fcb986598b2f97dcbd741fca469a2137644cb75f624eabd8da",
+        "a088bee03491c220c660aef068ff13a3c59c5e129117c46184da8cc0c4633976"
+      ]
+    },
+    {
+      "id": "regression-guard-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "89948edf6e7702a01a9d36e4905984b2c1d21ce795c2f1f2a868ee6ac812e9c8"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-remediation-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:54:43Z",
+      "evidenceHash": "1c8e32f8421861b9143e8ed1d7de8cdc5ae563f49f596152947c2243e557bdc6"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Final artifact is JSON audit evidence with no user interface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-remediation-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:54:43Z",
+      "evidenceHash": "1c8e32f8421861b9143e8ed1d7de8cdc5ae563f49f596152947c2243e557bdc6"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "taskId": "task_Z55VUS68zSp7itqY",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "actorId": "codex-independent-ui-auditor",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/dist/ui-evidence.txt",
+    "expectedSha256": "64f02d6e07610e093bb75efa38bd5b7898a079169f677b657b2f16b932f9f658",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "64f02d6e07610e093bb75efa38bd5b7898a079169f677b657b2f16b932f9f658",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:58:30.274Z",
+      "evidenceHash": "64f02d6e07610e093bb75efa38bd5b7898a079169f677b657b2f16b932f9f658"
+    }
+  },
+  "measurements": [
+    {
+      "name": "independent-ui-binding-checks",
+      "unit": "passed-checks",
+      "baseline": 0,
+      "current": 9,
+      "target": 9,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "sqlite-ui-binding-metrics-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:58:30.274Z",
+        "evidenceHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "visual-ui-evidence-binding-check",
+      "exitCode": 0,
+      "durationMs": 78,
+      "commandHash": "19b791a11bf6da1f6ce9d1ea487bae2122dd4373c8fb87327ee91c912380d79d",
+      "outputHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-ui-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:58:30.274Z",
+        "evidenceHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "ui-evidence-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:58:30.274Z",
+      "evidenceHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ui_independent_artifact_binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "64f02d6e07610e093bb75efa38bd5b7898a079169f677b657b2f16b932f9f658",
+        "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d",
+        "01dbf77b4d8e06157475886ff662a627d70dd57c6005cbf9c0ecedcd4e759da1"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-binding-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:58:30.274Z",
+      "evidenceHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Independent machine probe verified the UI-classified work artifact, six-of-six run, completed loop, resolved actions, and unconsumed work receipt.",
+    "workEvidenceDigest": "01dbf77b4d8e06157475886ff662a627d70dd57c6005cbf9c0ecedcd4e759da1",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-inspection-approval-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:58:30.274Z",
+      "evidenceHash": "ec60b171f94ef7b9d5aac0984096ec3760049a83a7af7789ae791b9f882f921d"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "team": "team_gov-command-incident",
+  "companyId": "org_nco-command",
+  "producer": "optimization-regression-monitor",
+  "groundTruthSources": [
+    "/Users/nova-ai/project/nco/db/nco.db",
+    "baseline-claim-verification.json",
+    "claim-verification.json",
+    "negative-control.json"
+  ],
+  "checks": [
+    {
+      "name": "report-claims-unverified-against-nco-db",
+      "direction": "lower_is_better",
+      "reported": {
+        "baseline": 1,
+        "current": 0
+      },
+      "independentlyRecomputed": {
+        "baseline": 1,
+        "current": 0
+      },
+      "collectorAgrees": true,
+      "delta": 1,
+      "noRegression": true,
+      "targetMet": true,
+      "ok": true
+    },
+    {
+      "name": "report-claims-verified-against-nco-db",
+      "direction": "higher_is_better",
+      "reported": {
+        "baseline": 11,
+        "current": 14
+      },
+      "independentlyRecomputed": {
+        "baseline": 11,
+        "current": 14
+      },
+      "collectorAgrees": true,
+      "delta": 3,
+      "noRegression": true,
+      "targetMet": true,
+      "ok": true
+    },
+    {
+      "name": "verifier-mutation-detection-rate",
+      "direction": "higher_is_better",
+      "reported": {
+        "baseline": 0,
+        "current": 7
+      },
+      "independentlyRecomputed": {
+        "baseline": 0,
+        "current": 7
+      },
+      "collectorAgrees": true,
+      "delta": 7,
+      "noRegression": true,
+      "targetMet": true,
+      "ok": true
+    },
+    {
+      "name": "team-7day-task-completion-rate",
+      "direction": "higher_is_better",
+      "reported": {
+        "baseline": 69.2,
+        "current": 75
+      },
+      "independentlyRecomputed": {
+        "baseline": 69.2,
+        "current": 75
+      },
+      "collectorAgrees": true,
+      "delta": 5.799999999999997,
+      "noRegression": true,
+      "targetMet": true,
+      "ok": true
+    }
+  ],
+  "regressions": [],
+  "collectorDisagreements": [],
+  "carriedForwardRisk": {
+    "note": "failure-like task count did not improve; tracked, not claimed as fixed",
+    "baselineFailedLike": 4,
+    "currentFailedLike": 4,
+    "improved": false
+  },
+  "regressionGuardPassed": true,
+  "observedAt": "2026-07-30T06:01:41.376Z",
+  "verdict": "PASS"
+}

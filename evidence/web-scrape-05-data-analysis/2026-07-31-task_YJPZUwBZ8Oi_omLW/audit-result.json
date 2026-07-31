@@ -1,0 +1,122 @@
+{
+  "outcome": "approved_bound_consumed",
+  "runId": "vrun_0ed5778d-b907-48cf-b854-19d468e09c93",
+  "receiptId": "vrcpt_a072e089-88a3-42f9-bad5-8dde9c50291c",
+  "passedInstitutions": 6,
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "7b872d932edab2a4355ec17852c930d09b40c711a30698d729350f04c4d628ba"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "7b872d932edab2a4355ec17852c930d09b40c711a30698d729350f04c4d628ba"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "1b68531617ca97486330dddd2062805244c738b4c303d663e26cf4ee9d4cd440"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "ef7b71f000dcd4f4a52d0033f0f7e4e86794dd75640cb16441d1bd687ee9682c"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "e8b60ffeb9b865613ee1f24344999f0fe4a6f5720d5f1ab9054b726ed30a8ecd"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "7b872d932edab2a4355ec17852c930d09b40c711a30698d729350f04c4d628ba",
+        "1b68531617ca97486330dddd2062805244c738b4c303d663e26cf4ee9d4cd440",
+        "ef7b71f000dcd4f4a52d0033f0f7e4e86794dd75640cb16441d1bd687ee9682c",
+        "e8b60ffeb9b865613ee1f24344999f0fe4a6f5720d5f1ab9054b726ed30a8ecd",
+        "19d003cf111605ccc09aa05318529aaabdf202e199687c5c504982bd9c77b803"
+      ]
+    }
+  ],
+  "binding": {
+    "ok": true,
+    "status": 200,
+    "startedAt": "2026-07-31T03:37:01.674Z",
+    "finishedAt": "2026-07-31T03:37:01.741Z",
+    "body": {
+      "ok": true,
+      "taskId": "task_YJPZUwBZ8Oi_omLW",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_a072e089-88a3-42f9-bad5-8dde9c50291c"
+    }
+  },
+  "db": {
+    "run": {
+      "id": "vrun_0ed5778d-b907-48cf-b854-19d468e09c93",
+      "task_id": "task_YJPZUwBZ8Oi_omLW",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-05-data-analysis",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "fbf3e7bfc24b8ecd510ba055110d343ea611648b29c411ceb4c85cf9fd952bc0",
+      "created_at": "2026-07-31T03:37:01.603Z"
+    },
+    "receipt": {
+      "id": "vrcpt_a072e089-88a3-42f9-bad5-8dde9c50291c",
+      "run_id": "vrun_0ed5778d-b907-48cf-b854-19d468e09c93",
+      "task_id": "task_YJPZUwBZ8Oi_omLW",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-05-data-analysis",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-31T03:37:01.603Z"
+    },
+    "consumption": {
+      "id": "vuse_4c1bf5c2-c996-490f-8000-2f71d2c3ed4b",
+      "receipt_id": "vrcpt_a072e089-88a3-42f9-bad5-8dde9c50291c",
+      "event_id": "nco-audit-approved:task_YJPZUwBZ8Oi_omLW:1785469021689",
+      "consumed_at": "2026-07-31T03:37:01.692Z"
+    },
+    "directive": {
+      "id": "vdir_58babc25-90e1-4159-85d1-9df8face4b3f",
+      "type": "audit_required",
+      "status": "queued",
+      "subject_task_id": "task_YJPZUwBZ8Oi_omLW",
+      "task_id": null,
+      "work_report_id": "completion_audit_task_YJPZUwBZ8Oi_omLW",
+      "attempt_count": 5,
+      "dispatched_at": null,
+      "updated_at": "2026-07-31T03:37:01.764Z"
+    },
+    "openLoops": []
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-05-data-analysis/2026-07-31-task_YJPZUwBZ8Oi_omLW",
+  "artifactPath": "/Users/nova-ai/project/nova-ax/team_web-scrape-05-data-analysis-2026-07-31-am.md",
+  "artifactHash": "7b872d932edab2a4355ec17852c930d09b40c711a30698d729350f04c4d628ba"
+}

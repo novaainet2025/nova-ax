@@ -1,0 +1,230 @@
+{
+  "schema": "nova-ax.axdesign-final-reaudit-report.v1",
+  "generatedAt": "2026-07-31T03:15:20.648Z",
+  "subject": {
+    "taskId": "task_9ICApsTF7zYQYKnc",
+    "auditTaskId": "task_pKbVDr-Z1ChJrcHx",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design",
+    "actorId": "cursor-agent",
+    "directiveId": "vdir_f7df008f-ae1b-4548-a047-0eb652cbea0f"
+  },
+  "verificationRun": {
+    "id": "vrun_c9f5fc37-4da7-40bc-9065-d6df29763054",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "actorId": "cursor-agent",
+    "evidenceDigest": "23cf1c39410dcc1c64599cf2da818a05285dbe7d53bf1eec537c566b7046a3f2",
+    "createdAt": "2026-07-31T03:13:57.924Z"
+  },
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "07a3192dadf0c776ae86d023f341823a30132d2f97c808e241bacec77bb6307d"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "07a3192dadf0c776ae86d023f341823a30132d2f97c808e241bacec77bb6307d"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "f4f9c24a7f2cb9c4ee861d089280c86dca89eba4f6f8ce4afbe13ba6b5ca7cd4"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "f4f9c24a7f2cb9c4ee861d089280c86dca89eba4f6f8ce4afbe13ba6b5ca7cd4"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "f4f9c24a7f2cb9c4ee861d089280c86dca89eba4f6f8ce4afbe13ba6b5ca7cd4"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "f4f9c24a7f2cb9c4ee861d089280c86dca89eba4f6f8ce4afbe13ba6b5ca7cd4",
+        "d554a7afa3e3c862c596829a6018978c8ec861431a324cbbdc5946ca5d166bc6",
+        "07a3192dadf0c776ae86d023f341823a30132d2f97c808e241bacec77bb6307d"
+      ]
+    }
+  ],
+  "receipt": {
+    "id": "vrcpt_4bb2a26a-92a0-4483-a8ef-1b2b2577e049",
+    "run_id": "vrun_c9f5fc37-4da7-40bc-9065-d6df29763054",
+    "task_id": "task_9ICApsTF7zYQYKnc",
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-ax-design",
+    "actor_id": "cursor-agent",
+    "evidence_digest": "23cf1c39410dcc1c64599cf2da818a05285dbe7d53bf1eec537c566b7046a3f2",
+    "issued_at": "2026-07-31T03:13:57.924Z",
+    "signature": "4fbf5f7695bffc15eddfdf0fdd0c12af5dc727c692c2e92eda0ebb79757b8a2d"
+  },
+  "receiptConsumption": {
+    "id": "vuse_f2cc68a1-ef96-4530-922b-7b2487231373",
+    "receipt_id": "vrcpt_4bb2a26a-92a0-4483-a8ef-1b2b2577e049",
+    "event_id": "nco-audit-reaudit-approved:task_9ICApsTF7zYQYKnc:1785467637930",
+    "consumed_at": "2026-07-31T03:13:57.932Z"
+  },
+  "auditDirective": {
+    "id": "vdir_f7df008f-ae1b-4548-a047-0eb652cbea0f",
+    "type": "audit_required",
+    "status": "completed",
+    "subject_task_id": "task_9ICApsTF7zYQYKnc",
+    "task_id": "task_pKbVDr-Z1ChJrcHx",
+    "updated_at": "2026-07-31T03:13:57.924Z"
+  },
+  "ncoSubject": {
+    "taskId": "task_9ICApsTF7zYQYKnc",
+    "status": "completed",
+    "completedAt": "2026-07-31 01:34:14",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_680b1436-bb7f-49d4-9dc4-b20df7454906",
+    "note": "Subject was already NCO-completed before this re-audit; NCO POST /verification returned 409 task_not_waiting_for_verification. New receipt was consumed via Nova-AX /api/activity, which closed the re-queued audit_required directive."
+  },
+  "ncoBindingAttempt": {
+    "statusCode": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "completed"
+    }
+  },
+  "activityConsumption": {
+    "statusCode": 200,
+    "body": {
+      "ok": true,
+      "id": "nco-audit-reaudit-approved:task_9ICApsTF7zYQYKnc:1785467637930",
+      "status": "task_complete"
+    }
+  },
+  "remediation": {
+    "openLoopsInScope": 0,
+    "openLoopIds": []
+  },
+  "submissionArtifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_pKbVDr-Z1ChJrcHx/audit-deliverable.json",
+    "expectedSha256": "07a3192dadf0c776ae86d023f341823a30132d2f97c808e241bacec77bb6307d"
+  },
+  "bundleFiles": [
+    {
+      "name": "audit-deliverable.json",
+      "byteSize": 9477,
+      "sha256": "07a3192dadf0c776ae86d023f341823a30132d2f97c808e241bacec77bb6307d",
+      "modifiedAt": "2026-07-31T03:13:57.916Z"
+    },
+    {
+      "name": "ax-activity-consumption.json",
+      "byteSize": 801,
+      "sha256": "4bcea48006972eb9eb01b2228453571390df5642312ba5c867a42578d652249b",
+      "modifiedAt": "2026-07-31T03:13:57.949Z"
+    },
+    {
+      "name": "collect-and-submit.mjs",
+      "byteSize": 13684,
+      "sha256": "ec41d600ddee821f93d2b63cee36ea056145c0a2f1b363427799ab6c3aa3ddb6",
+      "modifiedAt": "2026-07-31T03:13:14.201Z"
+    },
+    {
+      "name": "machine-probe.json",
+      "byteSize": 9506,
+      "sha256": "3a1636b28d6635de1cf74fa26ce7de478ab10ed16667f0a9bea24381bda90116",
+      "modifiedAt": "2026-07-31T03:13:57.914Z"
+    },
+    {
+      "name": "nco-binding-response.json",
+      "byteSize": 117,
+      "sha256": "95d2d25c487cfddb8e7bb0d0868bf3004e92a6ad91ba7a9df642487079d757b4",
+      "modifiedAt": "2026-07-31T03:13:57.953Z"
+    },
+    {
+      "name": "postcondition.json",
+      "byteSize": 870,
+      "sha256": "3a6a77aa6848fae1faabeda47c0fe4a31320a1de9f3770bb0416ef7979dbb391",
+      "modifiedAt": "2026-07-31T03:13:57.967Z"
+    },
+    {
+      "name": "probe.cjs",
+      "byteSize": 12790,
+      "sha256": "c49f32322acee689f165389c61a6001c7606a8b5fe16adb439dcf6602667d435",
+      "modifiedAt": "2026-07-31T03:12:26.704Z"
+    },
+    {
+      "name": "run-detail.json",
+      "byteSize": 4781,
+      "sha256": "dd4e05ade8f1f829b8c98602e3395a4f8b4234d4bcfba8e358f79e0098cb41e7",
+      "modifiedAt": "2026-07-31T03:13:57.956Z"
+    },
+    {
+      "name": "scope-sync-response.json",
+      "byteSize": 78,
+      "sha256": "0e6bedd3c51674f4a6868eb282d6ebeb9ab94ed19185c9710050ee8fa49e223f",
+      "modifiedAt": "2026-07-31T03:13:48.287Z"
+    },
+    {
+      "name": "submission.json",
+      "byteSize": 6335,
+      "sha256": "029f98d091c0411dc2a6fc427c3fdd96f0647920d12c9a3a082b5777d34e18fa",
+      "modifiedAt": "2026-07-31T03:13:57.917Z"
+    },
+    {
+      "name": "submit-stdout.log",
+      "byteSize": 1930,
+      "sha256": "738e822b162a80d895e0403d2fd59207a81ecc3194427fbcbbf57b1506ba3161",
+      "modifiedAt": "2026-07-31T03:13:57.967Z"
+    },
+    {
+      "name": "verification-response.json",
+      "byteSize": 2065,
+      "sha256": "713ddbaa752bdd690075fd308cb6284e5528d1a8bc32c841bc400cb21b07cee6",
+      "modifiedAt": "2026-07-31T03:13:57.930Z"
+    },
+    {
+      "name": "write-final-report.cjs",
+      "byteSize": 6140,
+      "sha256": "36678e2d751e338dffdaaeecd179e6955456f6645f758f1ebc54a8d7deb5ec22",
+      "modifiedAt": "2026-07-31T03:14:41.659Z"
+    }
+  ],
+  "gate": {
+    "newRunApprovedSixOfSix": true,
+    "everyInstitutionPassedWithNoFailures": true,
+    "runScopeMatches": true,
+    "receiptIssuedAndChained": true,
+    "receiptConsumed": true,
+    "consumptionBindsThisTask": true,
+    "auditDirectiveCompleted": true,
+    "noOpenRemediationLoopsInScope": true,
+    "ncoSubjectRemainsCompletedApproved": true,
+    "activityHttpAccepted": true,
+    "ncoVerificationPostObserved": true
+  },
+  "gatePassed": true,
+  "gatePassedCount": 11,
+  "gateTotal": 11
+}

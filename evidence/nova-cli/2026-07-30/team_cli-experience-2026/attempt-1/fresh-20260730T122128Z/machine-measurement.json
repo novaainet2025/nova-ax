@@ -1,0 +1,168 @@
+{
+  "schema": "nova-cli-remediation-measurement.v2",
+  "generatedAt": "2026-07-30T12:22:29.654Z",
+  "subject": {
+    "taskId": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-experience-2026",
+    "actorId": "nova-ax-cli-auditor",
+    "loopId": "vloop_898eeda0-6f08-425c-bf06-32aafb3039f0",
+    "sourceRunId": "vrun_49a70380-4184-4ba1-8090-b70fb277da3d",
+    "repository": "/Users/nova-ai/project/nova-cli",
+    "head": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+    "branch": "feat/local-model-custom-commands"
+  },
+  "repositoryState": {
+    "trackedModified": 98,
+    "untracked": 120,
+    "remoteCount": 0,
+    "ciWorkflowExists": true,
+    "ciWorkflowTracked": false
+  },
+  "mandatoryTests": {
+    "command": "npm test",
+    "exitCode": 0,
+    "durationMs": 7790,
+    "passedTestFiles": 63,
+    "totalTestFiles": 63,
+    "passedTests": 596,
+    "totalTests": 596,
+    "baselinePassed": 595,
+    "targetPassed": 596,
+    "targetMet": true
+  },
+  "typecheck": {
+    "command": "npm run typecheck",
+    "exitCode": 0,
+    "durationMs": 3360,
+    "targetMet": true
+  },
+  "fullQa": {
+    "command": "npm run qa:all",
+    "exitCode": 1,
+    "durationMs": 32501,
+    "targetExitCode": 0,
+    "targetMet": false
+  },
+  "models": {
+    "source": "/Users/nova-ai/project/nova-cli/docs/qa-2026-07-29/evidence/model-availability.json",
+    "generatedAt": "2026-07-29T03:50:20.965Z",
+    "ageHours": 32.53574694444445,
+    "total": 572,
+    "counts": {
+      "verified": 223,
+      "unavailable": 10,
+      "catalog-only": 339,
+      "byProvider": {
+        "claude-code": {
+          "total": 4,
+          "verified": 4,
+          "unavailable": 0,
+          "catalog-only": 0
+        },
+        "opencode": {
+          "total": 346,
+          "verified": 7,
+          "unavailable": 0,
+          "catalog-only": 339
+        },
+        "codex": {
+          "total": 7,
+          "verified": 7,
+          "unavailable": 0,
+          "catalog-only": 0
+        },
+        "cursor-agent": {
+          "total": 193,
+          "verified": 183,
+          "unavailable": 10,
+          "catalog-only": 0
+        },
+        "ollama": {
+          "total": 2,
+          "verified": 2,
+          "unavailable": 0,
+          "catalog-only": 0
+        },
+        "agy": {
+          "total": 11,
+          "verified": 11,
+          "unavailable": 0,
+          "catalog-only": 0
+        },
+        "hermes": {
+          "total": 1,
+          "verified": 1,
+          "unavailable": 0,
+          "catalog-only": 0
+        },
+        "higgsfield": {
+          "total": 1,
+          "verified": 1,
+          "unavailable": 0,
+          "catalog-only": 0
+        },
+        "nvidia": {
+          "total": 7,
+          "verified": 7,
+          "unavailable": 0,
+          "catalog-only": 0
+        }
+      }
+    },
+    "currentVerified": 223,
+    "targetVerified": 572,
+    "freshAndCompleteLiveInferenceReceipts": false
+  },
+  "commands": {
+    "liveSource": "/Users/nova-ai/project/nova-cli/docs/qa-2026-07-29/evidence/shell-live-readonly.json",
+    "liveGeneratedAt": "2026-07-29T03:50:01.849Z",
+    "discovered": 35,
+    "liveExecuted": 21,
+    "livePassed": 21,
+    "fixtureSource": "/Users/nova-ai/project/nova-cli/docs/qa-2026-07-29/evidence/shell-deterministic.json",
+    "fixtureExecuted": 35,
+    "completeLiveOutcomeEvidence": false
+  },
+  "release": {
+    "prepack": "npm run build",
+    "prepublishOnly": null,
+    "releaseGateIncludesQaAll": false,
+    "ciAndReleaseGatesEnforced": false,
+    "tarball": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/nova-cli/2026-07-30/team_cli-experience-2026/attempt-1/fresh-20260730T122128Z/> tsc",
+      "sha256": null
+    },
+    "isolatedInstall": {
+      "root": "/var/folders/qm/z0r7tnzn2ts_kwzg0btt_8hc0000gn/T/nova-cli-release-install-67oAzY",
+      "exitCode": null,
+      "packedDistSha256": "16d1d8d3e0ce49ffd375eb790e9e09d4ccc01a52c43a9d1bc1c4be1a365753e3",
+      "installedDistSha256": null,
+      "immutableReleaseCandidate": false
+    },
+    "activeInstallation": {
+      "binary": "/Users/nova-ai/.local/bin/nova",
+      "binaryLink": "../lib/node_modules/nova-cli/dist/index.js",
+      "binaryRealpath": "/Users/nova-ai/project/nova-cli/dist/index.js",
+      "package": "/Users/nova-ai/.local/lib/node_modules/nova-cli",
+      "packageLink": "/Users/nova-ai/project/nova-cli",
+      "packageRealpath": "/Users/nova-ai/project/nova-cli",
+      "binarySha256": "16d1d8d3e0ce49ffd375eb790e9e09d4ccc01a52c43a9d1bc1c4be1a365753e3",
+      "immutableReleaseInstallation": false
+    }
+  },
+  "requirements": {
+    "all-mandatory-tests-pass": true,
+    "advertised-command-surface-has-live-outcome-evidence": false,
+    "advertised-models-have-live-inference-receipts": false,
+    "installed-cli-is-an-immutable-release-artifact": false,
+    "ci-and-release-gates-are-enforced": false
+  },
+  "optimization": {
+    "readinessRequirementsBaselinePassed": 0,
+    "readinessRequirementsCurrentPassed": 1,
+    "readinessRequirementsTargetPassed": 5,
+    "measuredImprovement": true,
+    "regressionGuardPassed": false
+  }
+}

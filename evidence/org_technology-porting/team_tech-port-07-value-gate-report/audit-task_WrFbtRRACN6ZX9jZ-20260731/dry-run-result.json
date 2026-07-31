@@ -1,0 +1,35 @@
+{
+  "generatedAt": "2026-07-31T00:37:20.719Z",
+  "armA_asBuilt": {
+    "status": "approved",
+    "passed": 6,
+    "institutions": {
+      "inspection": "passed",
+      "validation": "passed",
+      "measurement": "passed",
+      "performance": "passed",
+      "optimization": "passed",
+      "goal": "passed"
+    }
+  },
+  "armB_counterfactual_currentRevertedToBaseline_allRequirementsForcedTrue": {
+    "status": "rejected",
+    "passed": 4,
+    "institutions": {
+      "inspection": "passed",
+      "validation": "passed",
+      "measurement": [
+        "scope-integrity-assertions-unadjudicated: target not met",
+        "audit-findings-unrecorded-in-artifact: target not met",
+        "evidence-bundle-binding-defects: target not met"
+      ],
+      "performance": "passed",
+      "optimization": [
+        "no measured improvement over baseline"
+      ],
+      "goal": "passed"
+    }
+  },
+  "interpretation": "requirement boolean 조작만으로는 통과 불가 — Arm A의 통과는 측정 KPI가 지탱한다",
+  "safeToSubmitLive": true
+}

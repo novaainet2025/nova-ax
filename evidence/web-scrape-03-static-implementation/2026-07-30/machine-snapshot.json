@@ -1,0 +1,56 @@
+{
+  "source": "/Users/nova-ai/project/nco/db/nco.db",
+  "team": {
+    "id": "team_web-scrape-03-static-implementation",
+    "organization_id": "org_web-scraping",
+    "name": "03 Static Extraction Implementation",
+    "slug": "web-scrape-03-static-implementation",
+    "description": "Build fast static extraction with bounded selectors and safe redirects.",
+    "lead": "codex",
+    "charter": "Scrapling Fetcher를 이용해 정적 페이지를 먼저 구현한다. CSS ::text/::attr 선택자, 명시적 필드, safe redirect, 시간·항목·출력 상한을 사용하고 쿠키·토큰·원문 전체를 저장하지 않는다.",
+    "is_active": 1
+  },
+  "taskCounts": [
+    {
+      "status": "cancelled",
+      "count": 2
+    },
+    {
+      "status": "completed",
+      "count": 22
+    },
+    {
+      "status": "failed",
+      "count": 12
+    },
+    {
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "workReportCounts": [
+    {
+      "status": "late",
+      "count": 1
+    },
+    {
+      "status": "missed",
+      "count": 2
+    },
+    {
+      "status": "submitted",
+      "count": 11
+    }
+  ],
+  "baselineCompletedFromArtifact": 17,
+  "currentCompletedFromDb": 22,
+  "totalTasksFromDb": 37,
+  "implementationPaths": [
+    "/Users/nova-ai/project/nco/src/services/webScrapingService.ts",
+    "/Users/nova-ai/project/nco/integrations/scrapling/nco_scrapling/runner.py",
+    "/Users/nova-ai/project/nco/integrations/scrapling/nco_scrapling/policy.py",
+    "/Users/nova-ai/project/nco/integrations/scrapling/tests/test_runner.py",
+    "/Users/nova-ai/project/nco/integrations/scrapling/tests/test_policy.py"
+  ],
+  "observedAt": "2026-07-30T11:56:14.887Z"
+}

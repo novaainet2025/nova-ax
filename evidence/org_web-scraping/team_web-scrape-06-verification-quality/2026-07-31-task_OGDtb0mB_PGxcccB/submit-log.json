@@ -1,0 +1,258 @@
+{
+  "startedAt": "2026-07-31T04:26:48.301Z",
+  "dryRun": {
+    "status": "approved",
+    "passed": 6,
+    "required": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_b2e11f0d-1cc2-4ecd-a621-29bd791552ab",
+        "originalRunId": "vrun_19913bd7-0703-4407-a79f-0ca899a37c8f",
+        "taskId": "task_ClPopi8Dip7KkWKc",
+        "ownerCompanyId": "org_web-scraping",
+        "ownerTeamId": "team_web-scrape-06-verification-quality",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_04c72116-bbcc-44b2-8968-ef6e8a5671c6",
+        "createdAt": "2026-07-30T10:58:36.593Z",
+        "updatedAt": "2026-07-30T10:59:47.739Z",
+        "actions": [
+          {
+            "id": "vaction_d34f4538425d9049774593b417a53784",
+            "loopId": "vloop_b2e11f0d-1cc2-4ecd-a621-29bd791552ab",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-06-verification-quality",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_66a2aa99-e645-4c49-bb7a-0c02dc2f17c7",
+            "loopId": "vloop_b2e11f0d-1cc2-4ecd-a621-29bd791552ab",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_04c72116-bbcc-44b2-8968-ef6e8a5671c6",
+            "criteria": [
+              {
+                "actionId": "vaction_d34f4538425d9049774593b417a53784",
+                "evidenceHashes": [
+                  "df5a65c308e2c2eaeea33406d7fbd26fc8aa7e1c7e97dcfe1ddf2efa6414e88a"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:59:47.739Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_8e4fe584-e2bd-4dc1-8ad6-507ae008b0d8",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_60ca2605-4e49-4a0f-a379-96283bdf0f7c",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_OGDtb0mB_PGxcccB",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_60ca2605-4e49-4a0f-a379-96283bdf0f7c"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_b2e11f0d-1cc2-4ecd-a621-29bd791552ab",
+        "originalRunId": "vrun_19913bd7-0703-4407-a79f-0ca899a37c8f",
+        "taskId": "task_ClPopi8Dip7KkWKc",
+        "ownerCompanyId": "org_web-scraping",
+        "ownerTeamId": "team_web-scrape-06-verification-quality",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_04c72116-bbcc-44b2-8968-ef6e8a5671c6",
+        "createdAt": "2026-07-30T10:58:36.593Z",
+        "updatedAt": "2026-07-30T10:59:47.739Z",
+        "actions": [
+          {
+            "id": "vaction_d34f4538425d9049774593b417a53784",
+            "loopId": "vloop_b2e11f0d-1cc2-4ecd-a621-29bd791552ab",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-06-verification-quality",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_66a2aa99-e645-4c49-bb7a-0c02dc2f17c7",
+            "loopId": "vloop_b2e11f0d-1cc2-4ecd-a621-29bd791552ab",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_04c72116-bbcc-44b2-8968-ef6e8a5671c6",
+            "criteria": [
+              {
+                "actionId": "vaction_d34f4538425d9049774593b417a53784",
+                "evidenceHashes": [
+                  "df5a65c308e2c2eaeea33406d7fbd26fc8aa7e1c7e97dcfe1ddf2efa6414e88a"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:59:47.739Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 3,
+      "approved": 2,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 3,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "failureQueue": []
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_OGDtb0mB_PGxcccB",
+    "status": "completed",
+    "completed_at": "2026-07-31 04:26:55",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_60ca2605-4e49-4a0f-a379-96283bdf0f7c"
+  },
+  "scope": {
+    "taskId": "task_OGDtb0mB_PGxcccB",
+    "companyId": "org_web-scraping",
+    "teamId": "team_web-scrape-06-verification-quality",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_web-scraping/team_web-scrape-06-verification-quality/2026-07-31-task_OGDtb0mB_PGxcccB",
+  "artifactSha256": "5a71477cb631a98888012742341dac09d241f4f1193b227ea7ef19f9c84610ac",
+  "finishedAt": "2026-07-31T04:26:55.064Z"
+}

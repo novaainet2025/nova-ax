@@ -1,0 +1,208 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T03:54:43.206Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "work-report-received-with-body: target not met",
+            "subject-response-bound-to-work-report: target not met",
+            "open-remediation-loops: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "1d9af63bdf8a13138dd1276e64df5a14816629f2d631f99a35ab42cd19152c1f",
+    "exitCode": 0,
+    "durationMs": 881,
+    "adjTotals": {
+      "upheld": 10,
+      "contradicted": 0,
+      "unadjudicated": 0,
+      "findings": 3
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": []
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_fe6cc34e-c6f9-4088-b040-8bce7ff2f48b",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_7962670b-e427-4792-8076-205cb46fc8d3",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_NfzJke1JQnn5WHG2",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_7962670b-e427-4792-8076-205cb46fc8d3"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": []
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 2,
+      "approved": 2,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 1,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_nco-assurance",
+        "teamId": "team_gov-assurance-resilience",
+        "total": 2,
+        "approved": 2,
+        "rejected": 0
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_NfzJke1JQnn5WHG2",
+    "status": "completed",
+    "completed_at": "2026-07-31 03:54:58",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": false,
+      "workReportId": "wr_OtZqCwSlzRfJUGlo",
+      "subjectKind": "team",
+      "subjectId": "team_gov-assurance-resilience",
+      "organizationId": "org_nco-assurance",
+      "teamId": "team_gov-assurance-resilience",
+      "workflowRunId": "wfr_eRg1cas9Lq3oM5m1",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nco-assurance",
+      "auditPriority": 10,
+      "requestedProvider": "ollama",
+      "promptGate": {
+        "score": 0,
+        "missing": [
+          "컨텍스트",
+          "목표",
+          "제약",
+          "출력형식",
+          "검증기준"
+        ],
+        "enriched": true
+      },
+      "attemptedAgents": [
+        "ollama",
+        "hermes"
+      ],
+      "reassignedFrom": "ollama",
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T03:49:43.391Z",
+      "verificationReceiptId": "vrcpt_7962670b-e427-4792-8076-205cb46fc8d3",
+      "verificationApprovedAt": "2026-07-31T03:54:58.875Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_NfzJke1JQnn5WHG2",
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-resilience",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-assurance/team_gov-assurance-resilience/2026-07-31/task_NfzJke1JQnn5WHG2"
+}

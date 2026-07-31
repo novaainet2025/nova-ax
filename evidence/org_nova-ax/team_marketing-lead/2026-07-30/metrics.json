@@ -1,0 +1,43 @@
+{
+  "producer": "marketing-lead-metrics-collector",
+  "observedAt": "2026-07-30T07:45:20.762Z",
+  "source": "team-runner deliverables",
+  "metrics": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2
+    },
+    {
+      "name": "korean-characters",
+      "unit": "characters",
+      "baseline": 0,
+      "current": 686,
+      "target": 200,
+      "direction": "higher_is_better",
+      "sampleSize": 1
+    }
+  ],
+  "regressionGuard": {
+    "producer": "marketing-lead-optimization-monitor",
+    "checks": [
+      {
+        "name": "deliverables-cataloged",
+        "delta": 2,
+        "regressed": false,
+        "targetMet": true
+      },
+      {
+        "name": "korean-characters",
+        "delta": 686,
+        "regressed": false,
+        "targetMet": true
+      }
+    ],
+    "passed": true
+  }
+}

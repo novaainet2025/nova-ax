@@ -1,0 +1,102 @@
+{
+  "producer": "codex-machine-auditor",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T16:11:26.409Z",
+  "database": "db/nova-ax.db",
+  "task": {
+    "taskId": "task_KWLJPApZhax6BnTg",
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-business-operations-2026",
+    "actorId": "agy",
+    "originalRun": {
+      "id": "vrun_6b431537-cf1d-4997-b200-94cc22c24583",
+      "status": "rejected",
+      "passedInstitutions": 0,
+      "evidenceDigest": "52b2e506985b0df062f9665f8118e8b1185671aa3fa8bc38ff6d00325fd553aa",
+      "createdAt": "2026-07-30T13:02:25.277Z"
+    },
+    "loop": {
+      "loopId": "vloop_7757e849-10cd-468e-99f4-5e64a9d335c3",
+      "originalRunId": "vrun_6b431537-cf1d-4997-b200-94cc22c24583",
+      "latestRunId": null,
+      "taskId": "task_KWLJPApZhax6BnTg",
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-business-operations-2026",
+      "actorId": "agy",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "createdAt": "2026-07-30T13:02:25.304Z",
+      "updatedAt": "2026-07-30T13:02:25.304Z"
+    },
+    "pendingActions": [
+      {
+        "id": "vaction_64e6767f22043f3f8ca6383fcb131491",
+        "institution": "goal",
+        "failure": "evidence is not independently produced",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_47bcb0998b1ef715bf188a92c299583d",
+        "institution": "inspection",
+        "failure": "artifact is not in a final state",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_87cd064e725a760a328424e4d3fb3c94",
+        "institution": "inspection",
+        "failure": "artifact observation failed: artifact path is outside approved verification roots",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_1f74e042d4eadf5201975104b9c0f6db",
+        "institution": "measurement",
+        "failure": "Audit Validation: evidence is not independently produced",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_8d3b9bdbc0dfb9ae1f7192158efeb823",
+        "institution": "optimization",
+        "failure": "evidence is not independently produced",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_b28dcd9b9d5cec0bb3082363e2cd3dd5",
+        "institution": "performance",
+        "failure": "Validation Check: evidence is not independently produced",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_dc6b17e3e308e66932881854d9c1ad1c",
+        "institution": "validation",
+        "failure": "UI inspection classification: evidence is not independently produced",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_64de0c1316cc6adf083d85d8fe5413d9",
+        "institution": "validation",
+        "failure": "evidence is not independently produced",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_616a53c26f12be27e0389c908b7fa822",
+        "institution": "validation",
+        "failure": "independent attestation does not match the observed artifact",
+        "status": "pending"
+      }
+    ],
+    "activeScope": {
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-business-operations-2026",
+      "teamName": "사업운영·매출분석팀",
+      "active": 1,
+      "lastSeenAt": "2026-07-30T16:07:33.172Z"
+    }
+  },
+  "oversightDisclosure": {
+    "activeScopes": 101,
+    "compliantScopes": 81,
+    "unverifiedScopes": 20,
+    "failedScopes": 8
+  }
+}

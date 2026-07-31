@@ -1,0 +1,685 @@
+{
+  "schemaVersion": 1,
+  "tool": "nova-ax-techport04-assertion-adjudicator",
+  "producer": "node-techport04-assertion-adjudicator",
+  "machineProduced": true,
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-04-baseline-benchmark",
+  "subjectTaskId": "task_lhKDGqrtaro54WZk",
+  "observedAt": "2026-07-30T23:23:19.026Z",
+  "sources": {
+    "axDatabase": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+    "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+    "ncoRest": "http://127.0.0.1:6200",
+    "subjectHarness": "/Users/nova-ai/project/nova-ax/scripts/audit-techport04-baseline-benchmark.mjs",
+    "subjectReportingWindow": [
+      "2026-07-30T21:03:06Z",
+      "2026-07-30T22:12:27Z"
+    ]
+  },
+  "subject": {
+    "ncoStatus": "completed",
+    "completedAt": "2026-07-30 22:12:27",
+    "responseSha256": "1004f5f9a89f31191d8d5516ec15deb63b3ce3abfa977b877ed6222fe3268438",
+    "responseChars": 3095
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "vrun_1fe6f2cf-4498-4f37-922c-638fb31b8bfb is 6/6 approved for task_K34cCCDsbmzvB8FR by actor claude-code at 2026-07-30T21:54:54Z",
+      "verdict": "upheld",
+      "groundTruth": {
+        "id": "vrun_1fe6f2cf-4498-4f37-922c-638fb31b8bfb",
+        "taskId": "task_K34cCCDsbmzvB8FR",
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-04-baseline-benchmark",
+        "actorId": "claude-code",
+        "status": "approved",
+        "passed": 6,
+        "digest": "404e285cc8b41b7b53894292e7c519bfe69138c17c6b6d7e0abd7ae72a1f5f22",
+        "createdAt": "2026-07-30T21:54:54.619Z"
+      },
+      "method": "ax-ledger:verification_runs"
+    },
+    {
+      "id": "C02",
+      "claim": "receipt vrcpt_acb63286-d2b2-43b3-b70b-44457089fbe1 was issued on that run with evidenceDigest 404e285c...",
+      "verdict": "upheld",
+      "groundTruth": {
+        "id": "vrcpt_acb63286-d2b2-43b3-b70b-44457089fbe1",
+        "actorId": "claude-code",
+        "digest": "404e285cc8b41b7b53894292e7c519bfe69138c17c6b6d7e0abd7ae72a1f5f22",
+        "issuedAt": "2026-07-30T21:54:54.619Z"
+      },
+      "method": "ax-ledger:verification_receipts"
+    },
+    {
+      "id": "C03",
+      "claim": "all six institutions returned approved with zero failure strings",
+      "verdict": "upheld",
+      "groundTruth": {
+        "institutions": [
+          {
+            "institution": "inspection",
+            "passed": true,
+            "failures": []
+          },
+          {
+            "institution": "validation",
+            "passed": true,
+            "failures": []
+          },
+          {
+            "institution": "measurement",
+            "passed": true,
+            "failures": []
+          },
+          {
+            "institution": "performance",
+            "passed": true,
+            "failures": []
+          },
+          {
+            "institution": "optimization",
+            "passed": true,
+            "failures": []
+          },
+          {
+            "institution": "goal",
+            "passed": true,
+            "failures": []
+          }
+        ]
+      },
+      "method": "ax-ledger:verification_runs.results_json"
+    },
+    {
+      "id": "C04",
+      "claim": "all three measured KPIs meet target (gateway regression >=1 pass, 0 failing tests, 0 tsc errors)",
+      "verdict": "upheld",
+      "groundTruth": {
+        "gatewayTestPassed": 1,
+        "suiteFailed": 0,
+        "tscErrors": 0
+      },
+      "method": "re-execution of subject harness"
+    },
+    {
+      "id": "C05",
+      "claim": "POST /api/tasks/task_K34cCCDsbmzvB8FR/verification returns 409 task_not_waiting_for_verification (status=completed)",
+      "verdict": "upheld",
+      "groundTruth": {
+        "ncoTaskStatus": "completed",
+        "note": "precondition status==='reviewing' is unsatisfiable; the same 409 branch is exercised live against task_lhKDGqrtaro54WZk in this audit's binding step"
+      },
+      "method": "nco-rest:/api/tasks/:id"
+    },
+    {
+      "id": "C06",
+      "claim": "agy run vrun_bfe9464e-a0b5-4e68-bda5-a611ce883551 (6/6) receipt vrcpt_b13755da was consumed as vuse_91c63a7e on event nco-audit-approved:task_K34cCCDsbmzvB8FR:1785435889606",
+      "verdict": "upheld",
+      "groundTruth": {
+        "run": {
+          "id": "vrun_bfe9464e-a0b5-4e68-bda5-a611ce883551",
+          "taskId": "task_K34cCCDsbmzvB8FR",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-04-baseline-benchmark",
+          "actorId": "agy",
+          "status": "approved",
+          "passed": 6,
+          "digest": "eeda74da86cad0c9c13ba6525e095557dff803b491c42c8ebca66215c1e8ee3d",
+          "createdAt": "2026-07-30T18:24:41.449Z"
+        },
+        "receipt": {
+          "id": "vrcpt_b13755da-10d1-4ceb-8902-9ae2b5e61e68",
+          "actorId": "agy",
+          "digest": "eeda74da86cad0c9c13ba6525e095557dff803b491c42c8ebca66215c1e8ee3d",
+          "issuedAt": "2026-07-30T18:24:41.449Z"
+        },
+        "consumption": {
+          "id": "vuse_91c63a7e-f066-4679-8aff-834bb9ba3128",
+          "eventId": "nco-audit-approved:task_K34cCCDsbmzvB8FR:1785435889606",
+          "consumedAt": "2026-07-30T18:24:49.638Z"
+        }
+      },
+      "method": "ax-ledger:runs+receipts+consumptions"
+    },
+    {
+      "id": "C07",
+      "claim": "NCO task_K34cCCDsbmzvB8FR metadata records verificationStatus=approved with receipt vrcpt_b13755da",
+      "verdict": "upheld",
+      "groundTruth": {
+        "verificationStatus": "approved",
+        "verificationReceiptId": "vrcpt_b13755da-10d1-4ceb-8902-9ae2b5e61e68"
+      },
+      "method": "nco-rest:/api/tasks/:id metadata_json"
+    },
+    {
+      "id": "C08",
+      "claim": "the subject deliberately left its own receipt vrcpt_acb63286-d2b2-43b3-b70b-44457089fbe1 unconsumed",
+      "verdict": "upheld",
+      "groundTruth": {
+        "consumption": null
+      },
+      "method": "ax-ledger:verification_receipt_consumptions"
+    },
+    {
+      "id": "C09a",
+      "claim": "directives vdir_38ef3ff1 and vdir_f12b2383 are both completed",
+      "verdict": "upheld",
+      "groundTruth": {
+        "vdir_38ef3ff1": {
+          "id": "vdir_38ef3ff1-0713-4c8b-aa44-d7794ce18824",
+          "status": "completed",
+          "subjectTaskId": "task_K34cCCDsbmzvB8FR",
+          "createdAt": "2026-07-30T17:53:05.653Z",
+          "updatedAt": "2026-07-30T21:54:54.619Z"
+        },
+        "vdir_f12b2383": {
+          "id": "vdir_f12b2383-871a-4134-add0-12b8e36789e0",
+          "status": "completed",
+          "subjectTaskId": "",
+          "createdAt": "2026-07-30T04:14:12.072Z",
+          "updatedAt": "2026-07-30T18:24:41.449Z"
+        }
+      },
+      "method": "ax-ledger:verification_directives"
+    },
+    {
+      "id": "C09b",
+      "claim": "queued/dispatched directives in this scope = 0",
+      "verdict": "upheld_time_qualified",
+      "groundTruth": {
+        "queuedNow": [
+          {
+            "id": "vdir_458d2d17-235a-4cfa-80d3-5ae142eb31d2",
+            "status": "dispatched",
+            "subjectTaskId": "task_lhKDGqrtaro54WZk",
+            "createdAt": "2026-07-30T21:58:05.974Z",
+            "updatedAt": "2026-07-30T23:16:30.211Z"
+          }
+        ],
+        "rule": "true when the subject sampled (approval at 21:54:54Z); superseded by directives created later in the window",
+        "currentQueuedCount": 1
+      },
+      "method": "ax-ledger:verification_directives"
+    },
+    {
+      "id": "C09c",
+      "claim": "activeRemediationLoops = 0 (no open counter-seed loop) in the audited scope",
+      "verdict": "upheld",
+      "groundTruth": {
+        "teamOpenLoops": 0,
+        "teamLoopsEver": 0,
+        "note": "scope-qualified to team_tech-port-04-baseline-benchmark, consistent with the subject's compliantScopes=1"
+      },
+      "method": "ax-ledger:verification_loops"
+    },
+    {
+      "id": "C10",
+      "claim": "wr_KgQ6oSYIYGKqDOqh is missed with no source_task_id and no body; report receipt rate is 13/14 = 92.86%, not 100%",
+      "verdict": "upheld",
+      "groundTruth": {
+        "due": 14,
+        "submitted": 13,
+        "missed": 1,
+        "missedRows": [
+          {
+            "id": "wr_KgQ6oSYIYGKqDOqh",
+            "date": "2026-07-26",
+            "slot": "am",
+            "status": "missed",
+            "submittedAt": "",
+            "sourceTaskId": "",
+            "bodyBytes": 0
+          }
+        ],
+        "receiptRatePercent": 92.86
+      },
+      "method": "nco-ledger:work_reports"
+    },
+    {
+      "id": "C11",
+      "claim": "three audit-directive tasks failed with 'queue_wait_timeout: provider claude-code busy'",
+      "verdict": "upheld",
+      "groundTruth": [
+        {
+          "id": "task_JPMfI6zjwxM3_jEn",
+          "status": "failed",
+          "error": "queue_wait_timeout: provider claude-code busy for 1800000ms"
+        },
+        {
+          "id": "task_Qi_Z-6W20vrqx8N5",
+          "status": "failed",
+          "error": "queue_wait_timeout: provider claude-code busy for 1800000ms"
+        },
+        {
+          "id": "task_rg17J_ewZDDIsWs0",
+          "status": "failed",
+          "error": "queue_wait_timeout: provider claude-code busy for 1800000ms"
+        }
+      ],
+      "method": "nco-ledger:tasks.error"
+    },
+    {
+      "id": "C12",
+      "claim": "task_icMdfVpYUkcl0FlP timed_out is a duplicate fan-out copy of wr_DIAoD-FnClNFTNCb with a completed sibling",
+      "verdict": "upheld",
+      "groundTruth": [
+        {
+          "id": "task_icMdfVpYUkcl0FlP",
+          "status": "timed_out",
+          "workReportId": "wr_DIAoD-FnClNFTNCb",
+          "completedSiblingTaskId": "task_V5VY-Hn5IGJMpsoE"
+        },
+        {
+          "id": "task_icMdfVpYUkcl0FlP",
+          "status": "timed_out",
+          "workReportId": "wr_DIAoD-FnClNFTNCb",
+          "completedSiblingTaskId": "task_X_wiKRVcbfg9NIvr"
+        }
+      ],
+      "method": "nco-ledger:tasks metadata_json self-join"
+    },
+    {
+      "id": "C13",
+      "claim": "raw completion 35/39 = 89.74%, charter-scoped 35/35 = 100%",
+      "verdict": "upheld_time_qualified",
+      "groundTruth": {
+        "atSubjectCollection": {
+          "cutoff": "2026-07-30 21:53:10",
+          "byStatus": [
+            {
+              "status": "completed",
+              "count": 35
+            },
+            {
+              "status": "failed",
+              "count": 3
+            },
+            {
+              "status": "timed_out",
+              "count": 1
+            }
+          ],
+          "terminalTasks": 39,
+          "completedTasks": 35,
+          "completionRatePercent": 89.74
+        },
+        "now": {
+          "cutoff": "2999-01-01 00:00:00",
+          "byStatus": [
+            {
+              "status": "completed",
+              "count": 37
+            },
+            {
+              "status": "failed",
+              "count": 3
+            },
+            {
+              "status": "running",
+              "count": 1
+            },
+            {
+              "status": "timed_out",
+              "count": 1
+            }
+          ],
+          "terminalTasks": 41,
+          "completedTasks": 37,
+          "completionRatePercent": 90.24
+        },
+        "rule": "figure matched the ledger at the subject's collector timestamp 2026-07-30T21:53:10Z; any delta is post-collection drift"
+      },
+      "method": "nco-ledger:tasks updated_at cutoff"
+    },
+    {
+      "id": "C14",
+      "claim": "the three audit-techport04-*.mjs scripts were shipped",
+      "verdict": "upheld",
+      "groundTruth": [
+        {
+          "path": "/Users/nova-ai/project/nova-ax/scripts/audit-techport04-baseline-benchmark.mjs",
+          "exists": true,
+          "bytes": 9740,
+          "sha256": "bce9ac3a0f58cc4fddf7374ca4c1c93fc76c18869389727182eacdd46473dafd"
+        },
+        {
+          "path": "/Users/nova-ai/project/nova-ax/scripts/audit-techport04-report.mjs",
+          "exists": true,
+          "bytes": 8253,
+          "sha256": "4e43a00bafac6f80f4c264146b4bb75d5d3d404696a725d147a7d5442786e612"
+        },
+        {
+          "path": "/Users/nova-ai/project/nova-ax/scripts/audit-techport04-submit.mjs",
+          "exists": true,
+          "bytes": 4747,
+          "sha256": "1e7a5502b4f9b4268d70629fb8ddbcdcad4463afd0d89639c6f46b97cbc36c0f"
+        }
+      ],
+      "method": "filesystem stat+sha256"
+    },
+    {
+      "id": "C15",
+      "claim": "the evidence bundle directory holds 5 files",
+      "verdict": "upheld",
+      "groundTruth": [
+        {
+          "name": "audit-report.md",
+          "sha256": "48cb7b3de3586c2e83e535c7fc57ed2167ab57c694d01da515d2ae930b2b2d75",
+          "bytes": 6599
+        },
+        {
+          "name": "collector-evidence.json",
+          "sha256": "98189d1bbbbc4829308a7705b080bcb7025f534c651c19d2dfbdb5146ed06d92",
+          "bytes": 5802
+        },
+        {
+          "name": "tsc-noemit.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        },
+        {
+          "name": "vitest-team-scorer.json",
+          "sha256": "57e387137b01e32ce98af72b49a41a69fd1bf6f0e4c5b068dcedf9922f9f3fc9",
+          "bytes": 6467
+        },
+        {
+          "name": "vitest-team-scorer.log",
+          "sha256": "ca89a552d4bb71bd6063395c2961384ee18bd4b48bca3979502c7a5906bd320c",
+          "bytes": 439
+        }
+      ],
+      "method": "filesystem readdir+sha256"
+    },
+    {
+      "id": "C16",
+      "claim": "the audit made 0 NCO source-code changes (read-only audit)",
+      "verdict": "upheld",
+      "groundTruth": {
+        "ncoSourceFilesModifiedInWindow": 0,
+        "window": [
+          "2026-07-30T21:03:06Z",
+          "2026-07-30T22:12:27Z"
+        ]
+      },
+      "method": "filesystem mtime window scan"
+    },
+    {
+      "id": "C17",
+      "claim": "vitest exited 0 with 16/16 and tsc --noEmit exited 0 with no errors",
+      "verdict": "upheld",
+      "groundTruth": {
+        "asShipped": {
+          "suiteExit": 0,
+          "passed": 16,
+          "total": 16,
+          "tscExit": 0,
+          "tscErrors": 0
+        },
+        "onReexecution": {
+          "suiteExit": 0,
+          "passed": 16,
+          "total": 16,
+          "tscExit": 0,
+          "tscErrors": 0
+        }
+      },
+      "method": "re-execution of subject harness"
+    },
+    {
+      "id": "C18",
+      "claim": "the shipped harness reproduces: rerunning it yields the same deliverable hashes and the same verdicts",
+      "verdict": "upheld",
+      "groundTruth": {
+        "deliverableHashesStable": true,
+        "tscOutputHashStable": true,
+        "harnessExitCode": 0,
+        "note": "vitest log/json hashes legitimately differ: they embed the output path and wall-clock durations"
+      },
+      "method": "re-execution of subject harness"
+    }
+  ],
+  "assertionTotals": {
+    "total": 20,
+    "upheld": 18,
+    "upheldTimeQualified": 2,
+    "contradicted": 0,
+    "unadjudicated": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "title": "The subject's substantive 6/6 receipt is an orphan",
+      "detail": "Receipt vrcpt_acb63286-d2b2-43b3-b70b-44457089fbe1 (run vrun_1fe6f2cf-4498-4f37-922c-638fb31b8bfb, six institutions, real artifact hash 404e285c...) has no row in verification_receipt_consumptions. The subject disclosed this as deliberate, and ground truth confirms it: the audited task was instead completed by an earlier receipt. The ledger therefore carries an approved, unconsumed receipt indefinitely.",
+      "evidence": {
+        "receipt": {
+          "id": "vrcpt_acb63286-d2b2-43b3-b70b-44457089fbe1",
+          "actorId": "claude-code",
+          "digest": "404e285cc8b41b7b53894292e7c519bfe69138c17c6b6d7e0abd7ae72a1f5f22",
+          "issuedAt": "2026-07-30T21:54:54.619Z"
+        },
+        "consumption": null
+      }
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "The task's completion was bound by a placeholder-evidence run, not by the substantive one",
+      "detail": "NCO task task_lhKDGqrtaro54WZk was completed by run vrun_a57e9753-14f5-4a2b-9bb2-4619e914afe4 (actor agy, 6/6, consumed as vuse_ab159940-00b6-44c2-a899-473a2d418c85). That run's artifact is 61 bytes and 3 of its 3 evidence hashes are a single repeated hex digit. It still passed all six institutions, because the authority checks evidence hashes for format only and never dereferences them. The binding that closed this task therefore rests on weaker evidence than the unconsumed receipt in F1.",
+      "evidence": {
+        "run": {
+          "id": "vrun_a57e9753-14f5-4a2b-9bb2-4619e914afe4",
+          "taskId": "task_lhKDGqrtaro54WZk",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-04-baseline-benchmark",
+          "actorId": "agy",
+          "status": "approved",
+          "passed": 6,
+          "digest": "8bbce9714af831f21e614a2d80d27559ef9b59203c34f37acba1b99b13c5608a",
+          "createdAt": "2026-07-30T22:12:27.647Z"
+        },
+        "consumption": {
+          "id": "vuse_ab159940-00b6-44c2-a899-473a2d418c85",
+          "eventId": "nco-audit-approved:task_lhKDGqrtaro54WZk:1785449547797",
+          "consumedAt": "2026-07-30T22:12:27.800Z"
+        },
+        "artifact": {
+          "sha256": "2326bf5ae3bf7f81ad95de7400459e3690c1afe5c841419a6218d5a3b95d7eca",
+          "byteSize": 61,
+          "visibleCharacters": 60,
+          "contentType": "application/octet-stream",
+          "statusCode": 200,
+          "observedAt": "2026-07-30T22:12:27.653Z",
+          "draftSignals": []
+        },
+        "evidenceHashes": [
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        "placeholderCount": 3
+      }
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "title": "Oversight snapshot reported without an as-of timestamp",
+      "detail": "The subject reported \"queued/dispatched 0\" but directive vdir_458d2d17-235a-4cfa-80d3-5ae142eb31d2 was created at 2026-07-30T21:58:05.974Z - inside the subject's own reporting window and before its report was finalised. The claim is adjudicated upheld_time_qualified rather than contradicted only because the snapshot was demonstrably taken at approval time. Oversight figures should carry the sampling timestamp.",
+      "evidence": {
+        "queuedNow": [
+          {
+            "id": "vdir_458d2d17-235a-4cfa-80d3-5ae142eb31d2",
+            "status": "dispatched",
+            "subjectTaskId": "task_lhKDGqrtaro54WZk",
+            "createdAt": "2026-07-30T21:58:05.974Z",
+            "updatedAt": "2026-07-30T23:16:30.211Z"
+          }
+        ],
+        "windowStart": "2026-07-30T21:03:06Z",
+        "windowEnd": "2026-07-30T22:12:27Z"
+      }
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "title": "Scope counts quoted without an as-of timestamp",
+      "detail": "Raw completion \"35/39 = 89.74%\" was correct at the collector's observedAt 2026-07-30T21:53:10.638Z and is now 37/41 = 90.24%. Same class of defect as F3: a live-drifting ledger figure was presented as a standing fact.",
+      "evidence": {
+        "atSubjectCollection": {
+          "cutoff": "2026-07-30 21:53:10",
+          "byStatus": [
+            {
+              "status": "completed",
+              "count": 35
+            },
+            {
+              "status": "failed",
+              "count": 3
+            },
+            {
+              "status": "timed_out",
+              "count": 1
+            }
+          ],
+          "terminalTasks": 39,
+          "completedTasks": 35,
+          "completionRatePercent": 89.74
+        },
+        "now": {
+          "cutoff": "2999-01-01 00:00:00",
+          "byStatus": [
+            {
+              "status": "completed",
+              "count": 37
+            },
+            {
+              "status": "failed",
+              "count": 3
+            },
+            {
+              "status": "running",
+              "count": 1
+            },
+            {
+              "status": "timed_out",
+              "count": 1
+            }
+          ],
+          "terminalTasks": 41,
+          "completedTasks": 37,
+          "completionRatePercent": 90.24
+        }
+      }
+    }
+  ],
+  "harnessReexecution": {
+    "exitCode": 0,
+    "suite": {
+      "total": 16,
+      "passed": 16,
+      "failed": 0,
+      "exitCode": 0,
+      "durationMs": 1600,
+      "commandHash": "8168f9d97e66f18dfb4e068f056ef879f2b1457feead500d6eeeb9a52390c923",
+      "outputHash": "67aa6480ade2b81f811595677d637468fdf8ed2ea948d0f13c8a4c6e5c614b17",
+      "reportSha256": "fc26995438b494cfdb1d12769cf4dbe07dbbecf927fb430e06199d7975a5f128"
+    },
+    "build": {
+      "exitCode": 0,
+      "errorCount": 0,
+      "durationMs": 6483,
+      "commandHash": "81940cc0844279f0d90d852e821a172d335ba1f607826deed7dfcc0ce2bbd8d3",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "deliverableHashesStable": true
+  },
+  "scope": {
+    "auditedTeamRejectedRuns": 1,
+    "bindingDefectBaselineScope": "team_tech-port-04-baseline-benchmark",
+    "bindingDefectClasses": 19,
+    "bindingDefectStrings": [
+      "inspection: actorId is invalid",
+      "inspection: artifact observation failed: EISDIR: illegal operation on a directory, read",
+      "inspection: artifact is not in a final state",
+      "validation: actorId is invalid",
+      "validation: provenance is required",
+      "validation: mandatory UI inspection classification is missing",
+      "validation: independent attestation does not match the observed artifact",
+      "measurement: actorId is invalid",
+      "measurement: at least one measured KPI is required",
+      "performance: actorId is invalid",
+      "performance: at least one executed test is required",
+      "optimization: actorId is invalid",
+      "optimization: provenance is required",
+      "optimization: regression guard did not pass",
+      "optimization: invalid optimization evidence hash",
+      "optimization: optimization requires baseline measurements",
+      "goal: actorId is invalid",
+      "goal: provenance is required",
+      "goal: at least one requirement is required"
+    ],
+    "teamOpenLoops": 0,
+    "reportCompliance": {
+      "due": 14,
+      "submitted": 13,
+      "missed": 1,
+      "missedRows": [
+        {
+          "id": "wr_KgQ6oSYIYGKqDOqh",
+          "date": "2026-07-26",
+          "slot": "am",
+          "status": "missed",
+          "submittedAt": "",
+          "sourceTaskId": "",
+          "bodyBytes": 0
+        }
+      ],
+      "receiptRatePercent": 92.86
+    },
+    "taskOutcomesNow": {
+      "cutoff": "2999-01-01 00:00:00",
+      "byStatus": [
+        {
+          "status": "completed",
+          "count": 37
+        },
+        {
+          "status": "failed",
+          "count": 3
+        },
+        {
+          "status": "running",
+          "count": 1
+        },
+        {
+          "status": "timed_out",
+          "count": 1
+        }
+      ],
+      "terminalTasks": 41,
+      "completedTasks": 37,
+      "completionRatePercent": 90.24
+    }
+  },
+  "bundleSelfCheck": {
+    "actorIdPresent": true,
+    "artifactIsFinalFile": true,
+    "provenanceOnEveryEvidenceItem": true,
+    "uiInspectionClassified": true,
+    "attestationMatchesObservedArtifact": true,
+    "atLeastOneMeasuredKpi": true,
+    "atLeastOneExecutedTest": true,
+    "regressionGuardPasses": true,
+    "optimizationHasBaselines": true,
+    "atLeastOneRequirement": true,
+    "defectsPresentInThisBundle": 0
+  },
+  "ignoredClaims": {
+    "subjectSelfReportedGradesUsed": false,
+    "subjectProseUsedAsGroundTruth": false,
+    "workJournalUsed": false
+  }
+}

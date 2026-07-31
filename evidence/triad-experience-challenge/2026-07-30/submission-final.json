@@ -1,0 +1,87 @@
+{
+  "taskId": "task_iHg_Nl9p62dNCZJj",
+  "companyId": "org_nco-triad-ultra",
+  "teamId": "team_triad-experience-challenge",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/triad-experience-challenge/2026-07-30/audit-artifact.json",
+    "expectedSha256": "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "triad-experience-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:04:20.924Z",
+      "evidenceHash": "9e9b22c0c931661405d486967e55fb0f73d2ea83f8e354b369e8b159c4292183"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-experience-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:04:20.924Z",
+        "evidenceHash": "4fadde1515c23fd61e7f914cfd9b02648af39b8d3d47215a3824217bd6a1303a"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 10887,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "ce9d5d0e422838f27a3a62299a68be154eb943df6b2cc715d66571b7b30ccfb4",
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-experience-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:04:20.924Z",
+        "evidenceHash": "6cea804a5c335df55e9be5f5ae91710bb7f36ab537e9d8ae4c9aa56744245291"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854",
+    "provenance": {
+      "kind": "ci",
+      "producer": "triad-experience-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:04:20.924Z",
+      "evidenceHash": "aa42df0489e91355b54161e00e14da2795be126e79f9c2ae1abeeb472c8dd117"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f",
+        "4fadde1515c23fd61e7f914cfd9b02648af39b8d3d47215a3824217bd6a1303a",
+        "6cea804a5c335df55e9be5f5ae91710bb7f36ab537e9d8ae4c9aa56744245291"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "triad-experience-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:04:20.924Z",
+      "evidenceHash": "716353009bac75323cbf3ec147827465b1d93e5c82e1c61793ac3b754c05a6ef"
+    }
+  }
+}

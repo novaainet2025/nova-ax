@@ -1,0 +1,199 @@
+{
+  "schema": "nova-ax.gov-engineering-reliability-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T05:27:25.202Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-reliability",
+    "teamName": "Platform Reliability and Operations",
+    "directiveTaskId": "task_xRquRKC-rQLLSEMA",
+    "directiveId": "vdir_3db34246-42ef-4ecb-882f-25a993c454ea",
+    "actorId": "codex"
+  },
+  "groundTruthAtStart": {
+    "sqliteIntegrityCheck": "ok",
+    "scope": {
+      "company_id": "org_nco-engineering",
+      "team_id": "team_gov-engineering-reliability",
+      "team_name": "Platform Reliability and Operations",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-07-30T05:24:15.100Z"
+    },
+    "directive": {
+      "id": "vdir_3db34246-42ef-4ecb-882f-25a993c454ea",
+      "type": "audit_required",
+      "status": "dispatched",
+      "work_report_id": "audit_req_org_nco-engineering_team_gov-engineering-reliability",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "loop_id": "",
+      "dispatched_at": "2026-07-30T04:20:17.238Z",
+      "last_error": null,
+      "attempt_count": 1,
+      "created_at": "2026-07-30T04:14:12.072Z",
+      "updated_at": "2026-07-30T04:20:17.238Z"
+    },
+    "priorVerificationRuns": [],
+    "priorAcceptedCompletion": null,
+    "activeRemediationLoops": []
+  },
+  "repository": {
+    "gitHead": "7644131db39062ffad62f0a1a61cf55c32bc9ab1",
+    "dirty": true,
+    "statusShort": [
+      "M ecosystem.config.cjs",
+      " M package.json",
+      " M src/agents/registry.ts",
+      " M src/core/governance-engine.ts",
+      " M src/core/memory-system.ts",
+      " M src/core/nco-client.ts",
+      " M src/dashboard/public/index.html",
+      " M src/index.ts",
+      " M src/test.ts",
+      "?? .diag-output/",
+      "?? .tmp-build-payload.py",
+      "?? .tmp-hash.ts",
+      "?? .tmp-loops.json",
+      "?? .tmp-oversight.json",
+      "?? .tmp-run-verification-queries.sh",
+      "?? .tmp-test-end.txt",
+      "?? .tmp-test-start.txt",
+      "?? .tmp-verification-payload.json",
+      "?? checkpoints/",
+      "?? db/",
+      "?? docs/10-verification-authority.md",
+      "?? evidence.txt",
+      "?? evidence/",
+      "?? nova-ax.db",
+      "?? nova-ax.db.cognee-bak",
+      "?? overnight-report.md",
+      "?? porting-decision.md",
+      "?? src/core/verification-authority.test.ts",
+      "?? src/core/verification-authority.ts",
+      "?? src/mcp/",
+      "?? src/submit-research-audit.ts",
+      "?? src/test-verification-debug.ts",
+      "?? src/test-verification-debug2.ts",
+      "?? src/test-verification-http.ts",
+      "?? src/test-verification-loop-http.ts",
+      "?? src/test-verification-loop.ts",
+      "?? src/test-verification-readiness-http.ts",
+      "?? src/test-verification.ts",
+      "?? test-plan.md"
+    ]
+  },
+  "runtimeObservation": {
+    "evidenceTier": "T2-process-listener",
+    "command": "lsof -nP -iTCP:6300 -sTCP:LISTEN",
+    "exitCode": 0,
+    "output": "COMMAND  PID    USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME\nnode    5700 nova-ai   26u  IPv4 0xeef92a04885b2d1d      0t0  TCP 127.0.0.1:6300 (LISTEN)"
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nova-ax/ecosystem.config.cjs",
+      "relativePath": "ecosystem.config.cjs",
+      "byteSize": 478,
+      "sha256": "56111ce868f4f200592ae43cf33119db53f7e3c3319cf01d3a78ad87186b0aba",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/package.json",
+      "relativePath": "package.json",
+      "byteSize": 1091,
+      "sha256": "2b3d281a8c89782260b28df25199f1e61a301d0f496c7ca2ae8d6866cc171028",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/index.ts",
+      "relativePath": "src/index.ts",
+      "byteSize": 80574,
+      "sha256": "cda23bca1a91324007a0c2fde58c15083e4f9762c79fa421659da178846b5447",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/core/db-maintenance.ts",
+      "relativePath": "src/core/db-maintenance.ts",
+      "byteSize": 4574,
+      "sha256": "085b0830c9719dff99567432017efa951c4600844cc09396a2fb9dae38e52dac",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/core/infra-engine.ts",
+      "relativePath": "src/core/infra-engine.ts",
+      "byteSize": 5426,
+      "sha256": "dd83287f22f75053395dc3972d493b3d7a441062240eb1c299c0ea2a2bc50cc1",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/core/metrics-engine.ts",
+      "relativePath": "src/core/metrics-engine.ts",
+      "byteSize": 5616,
+      "sha256": "6c633f3f033501684b0c76dbc64dcf0a0accf27a42296144c032eb83e7b46f81",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/core/verification-authority.ts",
+      "relativePath": "src/core/verification-authority.ts",
+      "byteSize": 105051,
+      "sha256": "fb5cbc59803dd9e96c20fcfde9466c8ed036b97e735eef363baa5a808ccb3d06",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/core/verification-authority.test.ts",
+      "relativePath": "src/core/verification-authority.test.ts",
+      "byteSize": 20929,
+      "sha256": "8cbe7e44400ea5d43073cf20a844fe95e4161bd6f1cc8152d2732b0545a4c29b",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/docs/10-verification-authority.md",
+      "relativePath": "docs/10-verification-authority.md",
+      "byteSize": 12501,
+      "sha256": "0ff5169872fd1e4500194e1219ea61af76bf37f319551b527097b00a736062a7",
+      "evidenceTier": "T1-file-bytes"
+    }
+  ],
+  "machineChecks": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 3165,
+      "outputSha256": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/build.log"
+    },
+    "verificationSuite": {
+      "command": "npm run test:verification",
+      "exitCode": 0,
+      "durationMs": 3938,
+      "outputSha256": "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/verification-suite.log"
+    }
+  },
+  "reliabilityMeasurement": {
+    "name": "independently-verified-reliability-controls",
+    "unit": "controls",
+    "baseline": 0,
+    "current": 12,
+    "target": 12,
+    "sampleSize": 12,
+    "definition": "Nine file-byte controls plus SQLite integrity, TypeScript build, and verification-suite controls."
+  },
+  "requirements": [
+    {
+      "id": "active-scope-and-dispatched-directive",
+      "satisfied": true
+    },
+    {
+      "id": "repository-reliability-deliverables-observed",
+      "satisfied": true
+    },
+    {
+      "id": "build-and-verification-suite-pass",
+      "satisfied": true
+    },
+    {
+      "id": "no-duplicate-completion",
+      "satisfied": true
+    }
+  ]
+}

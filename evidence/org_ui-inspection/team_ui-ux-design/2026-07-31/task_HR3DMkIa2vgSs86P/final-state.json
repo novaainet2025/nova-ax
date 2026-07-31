@@ -1,0 +1,122 @@
+{
+  "observedAt": "2026-07-30T17:51:26.581Z",
+  "evidenceTier": 1,
+  "novaAx": {
+    "run": {
+      "id": "vrun_bed29207-afc9-4e6c-8dae-558b4e113e38",
+      "task_id": "task_HR3DMkIa2vgSs86P",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ux-design",
+      "actor_id": "codex",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "afd98c200d65c9e441f0cde7b1a64a260cde0d82b57b693229f4c94bfa1bcef0",
+      "created_at": "2026-07-30T17:50:09.034Z",
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "6a396cf57bdd61a009ae0f6f2d93e50882aa5de7d808f74c736a0859dd830952"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "6a396cf57bdd61a009ae0f6f2d93e50882aa5de7d808f74c736a0859dd830952"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "3831730dc0afbe7195fa6161d9c27f7c678e84f4187dea2ccd458f9c904e9684"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "bc7d0b470a434eca6843fe2c3fd8d61d1c24daaa832ac31e2497b80c6c524951"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "eb03e971f1aae8c76c716c789300bdd8a6e2859427bd8419fe520d6e01f179c9"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "6a396cf57bdd61a009ae0f6f2d93e50882aa5de7d808f74c736a0859dd830952",
+            "bc7d0b470a434eca6843fe2c3fd8d61d1c24daaa832ac31e2497b80c6c524951",
+            "18d468b3ab2889036ea8a23e45937aee6470dc81b6afad80e4cac2fde2f81065"
+          ]
+        }
+      ]
+    },
+    "receipt": {
+      "id": "vrcpt_09d493c0-1581-401a-8c00-74c18c501f99",
+      "run_id": "vrun_bed29207-afc9-4e6c-8dae-558b4e113e38",
+      "task_id": "task_HR3DMkIa2vgSs86P",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ux-design",
+      "actor_id": "codex",
+      "evidence_digest": "afd98c200d65c9e441f0cde7b1a64a260cde0d82b57b693229f4c94bfa1bcef0",
+      "issued_at": "2026-07-30T17:50:09.034Z",
+      "event_id": null,
+      "consumed_at": null
+    },
+    "loops": [],
+    "openLoops": []
+  },
+  "nco": {
+    "task": {
+      "id": "task_HR3DMkIa2vgSs86P",
+      "status": "cancelled",
+      "completed_at": null,
+      "updated_at": "2026-07-30 16:46:37",
+      "verification_status": "pending",
+      "verification_receipt_id": null
+    },
+    "bindingAttempt": {
+      "attemptedAt": "2026-07-30T17:50:22.401Z",
+      "url": "/api/tasks/task_HR3DMkIa2vgSs86P/verification",
+      "requestBody": {
+        "receiptId": "vrcpt_09d493c0-1581-401a-8c00-74c18c501f99",
+        "actorId": "codex"
+      },
+      "transportError": {
+        "name": "TypeError",
+        "message": "fetch failed",
+        "cause": "Error: connect EPERM 127.0.0.1:6200 - Local (0.0.0.0:0)"
+      }
+    },
+    "connectorAttempt": {
+      "status": "cancelled",
+      "exactOutput": "user cancelled MCP tool call"
+    }
+  },
+  "completion": {
+    "sixOfSixApproved": true,
+    "noOpenRemediationLoops": true,
+    "receiptConsumed": false,
+    "ncoTaskCompleted": false
+  }
+}

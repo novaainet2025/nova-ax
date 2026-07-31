@@ -1,0 +1,39 @@
+{
+  "producedBy": "techport07-report-reception-collector",
+  "observedAt": "2026-07-31T03:52:31.335Z",
+  "definition": "received = work_reports.status IN ('submitted','late'); denominator = rows whose due_at <= now",
+  "allTime": {
+    "due": 15,
+    "received": 13,
+    "missed": [
+      {
+        "id": "wr_BZMjyQlMeMMCQBXF",
+        "date": "2026-07-25 pm"
+      },
+      {
+        "id": "wr__2dv6cYX9JvlSr6K",
+        "date": "2026-07-26 am"
+      }
+    ],
+    "receptionRatePct": 86.67
+  },
+  "baselineWindow": {
+    "dueReports": 10,
+    "received": 8,
+    "receptionRatePct": 80,
+    "charterCompliant": 1,
+    "charterComplianceRatePct": 10,
+    "protocolLeaks": 2,
+    "protocolLeakRatePct": 20
+  },
+  "currentWindow": {
+    "dueReports": 5,
+    "received": 5,
+    "receptionRatePct": 100,
+    "charterCompliant": 5,
+    "charterComplianceRatePct": 100,
+    "protocolLeaks": 0,
+    "protocolLeakRatePct": 0
+  },
+  "notYetDue": []
+}

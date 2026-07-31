@@ -1,0 +1,60 @@
+{
+  "executions": [
+    {
+      "name": "curl-ax-health",
+      "command": "curl -sS http://127.0.0.1:6300/api/health",
+      "exitCode": 0,
+      "durationMs": 184,
+      "commandHash": "16cc08f1a89a45d31292359812d2b92bc3bdbc1ea5d6e30ac21cd8d0d4432b64",
+      "outputHash": "9bbb856a61f93310e98dd15d81353546eb71bf56d06a7abcce41076846668c52"
+    },
+    {
+      "name": "curl-nco-subject",
+      "command": "curl -sS http://127.0.0.1:6200/api/tasks/task_-bi52CeNx8JXBqox",
+      "exitCode": 0,
+      "durationMs": 1186,
+      "commandHash": "30f514e74e41b2c20165e90ce38208ed3e550e752640a2c2560c5ab65ee72298",
+      "outputHash": "2330038d0d642c37458f2f1e150b97bff70fa7c34c3c266079a6be001e2ede93"
+    },
+    {
+      "name": "curl-ax-oversight",
+      "command": "curl -sS http://127.0.0.1:6300/api/verification/oversight?companyId=org_nco-government&teamId=team_gov-government-treasury",
+      "exitCode": 0,
+      "durationMs": 40,
+      "commandHash": "2ea1e2f2a63254ed89668232c837deb9a64d737af6d4f715c1b8c308823287da",
+      "outputHash": "7976b3d1bc5b2af155bfd865d299b2f6ff483ee46d957dba6036ce12fd350466"
+    },
+    {
+      "name": "curl-ax-loops",
+      "command": "curl -sS http://127.0.0.1:6300/api/verification/loops?companyId=org_nco-government&teamId=team_gov-government-treasury",
+      "exitCode": 0,
+      "durationMs": 140,
+      "commandHash": "dc52ceba0ac39c842a5872544e34a1303f6bb5a929079faad293eb847b0ce152",
+      "outputHash": "0ad353b9baf59464d60e826edde50048bd563b0c09b936b38e5343a83fcbd8dd"
+    },
+    {
+      "name": "sqlite-task-counts",
+      "command": "sqlite3 /Users/nova-ai/project/nco/db/nco.db SELECT status, COUNT(*) FROM tasks WHERE team_id='team_gov-government-treasury' AND created_at >= datetime('now','-7 days') GROUP BY status;",
+      "exitCode": 0,
+      "durationMs": 42,
+      "commandHash": "1363ba0283a248ab47ba3fcc262f4b2ba904beb811a849228109a698cd5f1c1d",
+      "outputHash": "f085c5ab71c1cd7b4f1fdb6a92171dbb9362f8789e91c9f14d1543e5bef61c71"
+    },
+    {
+      "name": "sqlite-subject",
+      "command": "sqlite3 /Users/nova-ai/project/nco/db/nco.db SELECT id, status, completed_at, json_extract(metadata_json,'$.verificationStatus'), json_extract(metadata_json,'$.verificationReceiptId') FROM tasks WHERE id='task_-bi52CeNx8JXBqox';",
+      "exitCode": 0,
+      "durationMs": 63,
+      "commandHash": "e90d81898fd45c560956bcd7717462385ed385db3376a2814b7cada7ac5f66f1",
+      "outputHash": "9a7a1325ab2efcfb40047cb1c66d433a9b022e3365a8887bd264a548ed31d4fb"
+    },
+    {
+      "name": "sqlite-directive",
+      "command": "sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db SELECT id, status, last_error, attempt_count FROM verification_directives WHERE id='vdir_bfba73ba-4ec5-4661-89c9-d633bdd842c7';",
+      "exitCode": 0,
+      "durationMs": 10,
+      "commandHash": "012bab62ed4cfe42005680cffc33313fce4dc85327152415067609c43989b1f8",
+      "outputHash": "7f31ccdd87ff442f92c1403434bbbb13349655474cdcfb627c4f8834a2d75016"
+    }
+  ]
+}

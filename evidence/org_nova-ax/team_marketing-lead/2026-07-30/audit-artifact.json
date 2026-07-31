@@ -1,0 +1,71 @@
+{
+  "schema": "nova-ax.marketing-lead-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T07:45:20.762Z",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_marketing-lead",
+    "teamName": "Marketing Lead (marketing-lead)",
+    "directiveTaskId": "task_6ri7yR6wsyJxciMd",
+    "directiveId": "vdir_8fea6dfa-8dfa-4bfb-ab03-72eb019c8dfe",
+    "workReportId": "audit_req_org_nova-ax_team_marketing-lead",
+    "directiveType": "audit_required"
+  },
+  "deliverables": [
+    {
+      "type": "team-work-report",
+      "slot": "2026-07-30",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_marketing-lead-2026-07-30.md",
+      "byteSize": 3056,
+      "sha256": "756e452926ed2a19beec657744482bf271f8043d8da358b2ade551a5e8ca49b6",
+      "modifiedAt": "2026-07-29T17:37:32.901Z",
+      "koreanCharacters": 686,
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "team-runner-pointer",
+      "slot": "latest",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_marketing-lead.last",
+      "byteSize": 11,
+      "sha256": "6d7d17cea48f2c4d8b89fc38afd8ef13cac9aea5caf20ac7e23b3700cd7fa86c",
+      "modifiedAt": "2026-07-29T17:37:32.902Z",
+      "koreanCharacters": 0,
+      "evidenceTier": "T1"
+    }
+  ],
+  "independentEvidence": [
+    {
+      "producer": "marketing-lead-report-integrity-checker",
+      "output": "report-integrity.log",
+      "sha256": "d9ba6506ae9ac59dd41457cc5c47cdd74a0a59f5251b1a5949c020f23a5619ea",
+      "verdict": "PASS"
+    },
+    {
+      "producer": "marketing-lead-metrics-collector",
+      "output": "metrics.json",
+      "sha256": "671426e35f7a9aee5eef7db273d1ddd4da0a12d47e22028bc7db23f0f6ef3c24"
+    },
+    {
+      "producer": "marketing-lead-test-runner",
+      "output": "verification-suite.log",
+      "sha256": "67b361d943a17a423d588a1fd0f0c585c37eb52c09d6f4cf6806f1808e3c8386",
+      "exitCode": 1
+    },
+    {
+      "producer": "marketing-lead-optimization-monitor",
+      "output": "regression-guard.json",
+      "sha256": "89948edf6e7702a01a9d36e4905984b2c1d21ce795c2f1f2a868ee6ac812e9c8",
+      "passed": true
+    },
+    {
+      "producer": "marketing-lead-goal-verifier",
+      "output": "goal-attestation.json",
+      "sha256": "851fbb359aba830e43ce211be4546642ff6cfef4aaf6899b2d2156d38078ed94",
+      "verdict": "PASS"
+    }
+  ],
+  "metricEvidenceHashes": {
+    "deliverables-cataloged": "c23525dab3ff80fcb986598b2f97dcbd741fca469a2137644cb75f624eabd8da",
+    "korean-characters": "a088bee03491c220c660aef068ff13a3c59c5e129117c46184da8cc0c4633976"
+  }
+}

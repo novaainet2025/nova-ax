@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "task_0ErbIZXQrrzv8LTC",
+  "relatedLoopId": "vloop_898eeda0-6f08-425c-bf06-32aafb3039f0",
+  "mandate": "remediate vloop_898eeda0 iteration 1",
+  "requirements": [
+    {
+      "id": "mandatory-test-suite-fully-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "eb8aa6730dc9fa3a53b3c8ea93ec5f4b380ba0aed295434fdce5480ea1be6dc6",
+        "985841a0d8c34af39460ff67616a06ff99fed20fb9a99eb9f82934ca7e6b43ca"
+      ]
+    },
+    {
+      "id": "full-mandatory-qa-suite-exits-zero",
+      "satisfied": true,
+      "evidenceHashes": [
+        "985841a0d8c34af39460ff67616a06ff99fed20fb9a99eb9f82934ca7e6b43ca",
+        "eb8aa6730dc9fa3a53b3c8ea93ec5f4b380ba0aed295434fdce5480ea1be6dc6"
+      ]
+    },
+    {
+      "id": "ci-and-release-gates-are-enforced",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bb3844b80ada1647fc44ba4fbc020726f64dd36e1e758b4d7de4da9846ea8fc5"
+      ]
+    },
+    {
+      "id": "installed-cli-is-an-immutable-release-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bb3844b80ada1647fc44ba4fbc020726f64dd36e1e758b4d7de4da9846ea8fc5"
+      ]
+    },
+    {
+      "id": "advertised-command-surface-has-live-outcome-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bb3844b80ada1647fc44ba4fbc020726f64dd36e1e758b4d7de4da9846ea8fc5"
+      ]
+    },
+    {
+      "id": "local-provider-advertised-models-have-live-inference-receipts",
+      "satisfied": true,
+      "evidenceHashes": [
+        "64bce2cc5b0545471df9713780dc0e6fbdbfcf8c3947bb0160b7a5e94b4c8676"
+      ]
+    },
+    {
+      "id": "remediation-loop-vloop_898eeda0-is-completed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "673744240056f96bc24ca653b65fa412c342ffe2f2352570ed8f14dadab9aea4"
+      ]
+    },
+    {
+      "id": "remediation-closing-run-was-unanimous-six-of-six",
+      "satisfied": true,
+      "evidenceHashes": [
+        "673744240056f96bc24ca653b65fa412c342ffe2f2352570ed8f14dadab9aea4"
+      ]
+    },
+    {
+      "id": "remediation-closing-receipt-was-consumed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "673744240056f96bc24ca653b65fa412c342ffe2f2352570ed8f14dadab9aea4"
+      ]
+    }
+  ],
+  "scopeExclusion": "Inference receipts cover the locally reachable ollama provider only (2 chat models). The 647 remaining catalog-only IDs advertised across the remote providers still have no live inference receipt; that gap is reported open, not claimed satisfied. The qa:matrix 5000ms fixed-timeout dependency on NCO is likewise still open — the first qa:all attempt today failed on it.",
+  "authorityBoundary": "This attestation establishes machine-evidence linkage only; Nova-AX institution decisions, directive closure, and receipt consumption remain authoritative.",
+  "producer": "nova-cli-directive-drain-goal-verifier",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T23:15:16.915Z"
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-07-31T04:31:52.527Z",
+  "collector": "collect-submit-bind.mjs",
+  "sources": {
+    "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaDatabase": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+    "taskTable": "tasks",
+    "workReportTable": "work_reports",
+    "scopeTable": "verification_scopes"
+  },
+  "subject": {
+    "taskId": "task_LzPn-JHfRBMT-iHb",
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-research",
+    "actorId": "agy"
+  },
+  "sourceHashes": {
+    "promptSha256": "4cbf1cea2b9d9bc2112256a95b7c20892d105e05076d9af8f3ce2e5ed26b7203",
+    "responseSha256": "17bf6f9d85cbf0f658d4fdec4203833d9db2d0b6cee12e22413a3cf97f8218eb"
+  },
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-research/2026-07-31-task_LzPn-JHfRBMT-iHb/work-report.md",
+    "sha256": "e69d4f7e78f22b7814acd35bda3db01f84833902ae7d3e4ded4fabc74ed74e01",
+    "byteSize": 1786,
+    "reportDate": "2026-07-31",
+    "reportSlot": "am"
+  },
+  "prebindingBaseline": {
+    "workReportId": "wr_9dZOSRoJP6j0yDaI",
+    "status": "missed",
+    "bodyPresent": false,
+    "submittedAt": null,
+    "verifiedSections": 0
+  },
+  "measurements": {
+    "requiredSections": 3,
+    "verifiedSections": 3,
+    "assertionCount": 15,
+    "assertionsPassed": 15,
+    "assertionsFailed": 0
+  },
+  "extractedFacts": {
+    "tasks": {
+      "total": 28,
+      "completed": 20,
+      "failed": 8,
+      "inProgress": 0,
+      "completionRate": 71.4
+    },
+    "workReports": {
+      "missed": 1,
+      "submitted": 13
+    },
+    "agentPerformance": [
+      {
+        "provider": "opencode",
+        "role": "code",
+        "executions": 26,
+        "successRate": 80.8,
+        "averageQuality": 68.47,
+        "averageDurationMs": 33154.73
+      },
+      {
+        "provider": "opencode",
+        "role": "design",
+        "executions": 1,
+        "successRate": 100,
+        "averageQuality": 82.57,
+        "averageDurationMs": 50112
+      }
+    ]
+  },
+  "openRemediationLoops": [],
+  "checks": [
+    {
+      "id": "task-binding",
+      "passed": true,
+      "actual": {
+        "taskId": "task_LzPn-JHfRBMT-iHb",
+        "teamId": "team_ax-research"
+      },
+      "expected": {
+        "taskId": "task_LzPn-JHfRBMT-iHb",
+        "teamId": "team_ax-research"
+      }
+    },
+    {
+      "id": "company-binding",
+      "passed": true,
+      "actual": {
+        "companyId": "org_nova-ax",
+        "organizationAuditRequired": true
+      },
+      "expected": {
+        "companyId": "org_nova-ax",
+        "organizationAuditRequired": true
+      }
+    },
+    {
+      "id": "actor-binding",
+      "passed": true,
+      "actual": "agy",
+      "expected": "agy"
+    },
+    {
+      "id": "awaiting-verification",
+      "passed": true,
+      "actual": {
+        "status": "reviewing",
+        "completedAt": null
+      },
+      "expected": {
+        "status": "reviewing",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "work-report-source-binding",
+      "passed": true,
+      "actual": {
+        "sourceTaskId": "task_LzPn-JHfRBMT-iHb",
+        "organizationId": "org_nova-ax",
+        "teamId": "team_ax-research"
+      },
+      "expected": {
+        "sourceTaskId": "task_LzPn-JHfRBMT-iHb",
+        "organizationId": "org_nova-ax",
+        "teamId": "team_ax-research"
+      }
+    },
+    {
+      "id": "prebinding-report-baseline",
+      "passed": true,
+      "actual": {
+        "status": "missed",
+        "bodyPresent": false,
+        "submittedAt": null
+      },
+      "expected": {
+        "status": "missed",
+        "bodyPresent": false,
+        "submittedAt": null
+      }
+    },
+    {
+      "id": "active-nova-scope",
+      "passed": true,
+      "actual": {
+        "active": 1,
+        "lastSeenAt": "2026-07-31T04:30:22.201Z"
+      },
+      "expected": {
+        "active": 1
+      }
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "task-facts-in-report",
+      "passed": true,
+      "actual": {
+        "total": 28,
+        "completed": 20,
+        "failed": 8,
+        "completionRate": 71.4
+      },
+      "expected": "supplied task counts present in report"
+    },
+    {
+      "id": "task-arithmetic",
+      "passed": true,
+      "actual": {
+        "total": 28,
+        "components": 28
+      },
+      "expected": "components equal total"
+    },
+    {
+      "id": "work-report-facts-in-report",
+      "passed": true,
+      "actual": {
+        "submitted": 13,
+        "missed": 1
+      },
+      "expected": "both supplied report counts represented"
+    },
+    {
+      "id": "performance-facts-in-report",
+      "passed": true,
+      "actual": [
+        {
+          "provider": "opencode",
+          "role": "code",
+          "executions": 26,
+          "successRate": 80.8,
+          "averageQuality": 68.47,
+          "averageDurationMs": 33154.73
+        },
+        {
+          "provider": "opencode",
+          "role": "design",
+          "executions": 1,
+          "successRate": 100,
+          "averageQuality": 82.57,
+          "averageDurationMs": 50112
+        }
+      ],
+      "expected": "all supplied performance rows represented"
+    },
+    {
+      "id": "required-markdown-sections",
+      "passed": true,
+      "actual": {
+        "hasCoreSection": true,
+        "hasIssueSection": true,
+        "hasNextAction": true
+      },
+      "expected": {
+        "hasCoreSection": true,
+        "hasIssueSection": true,
+        "hasNextAction": true
+      }
+    },
+    {
+      "id": "korean-report-body",
+      "passed": true,
+      "actual": {
+        "hangulCharacters": 405,
+        "latinCharacters": 4,
+        "letterCharacters": 409,
+        "ratio": 0.9902,
+        "englishSentenceHits": []
+      },
+      "expected": {
+        "minimumRatioAfterAllowlist": 0.9,
+        "englishSentenceHits": []
+      }
+    },
+    {
+      "id": "explicit-unknowns",
+      "passed": true,
+      "actual": {
+        "unavailableDisclosure": true
+      },
+      "expected": {
+        "unavailableDisclosure": true
+      }
+    }
+  ]
+}

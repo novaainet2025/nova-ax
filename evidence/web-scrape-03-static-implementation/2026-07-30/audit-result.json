@@ -1,0 +1,651 @@
+{
+  "outcome": "approved_and_receipt_consumed",
+  "evidence": {
+    "artifactPath": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-03-static-implementation-2026-07-30.md",
+    "artifactHash": "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+    "ncoDbPath": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaDbPath": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+    "machineSnapshot": {
+      "source": "/Users/nova-ai/project/nco/db/nco.db",
+      "team": {
+        "id": "team_web-scrape-03-static-implementation",
+        "organization_id": "org_web-scraping",
+        "name": "03 Static Extraction Implementation",
+        "slug": "web-scrape-03-static-implementation",
+        "description": "Build fast static extraction with bounded selectors and safe redirects.",
+        "lead": "codex",
+        "charter": "Scrapling Fetcher를 이용해 정적 페이지를 먼저 구현한다. CSS ::text/::attr 선택자, 명시적 필드, safe redirect, 시간·항목·출력 상한을 사용하고 쿠키·토큰·원문 전체를 저장하지 않는다.",
+        "is_active": 1
+      },
+      "taskCounts": [
+        {
+          "status": "cancelled",
+          "count": 2
+        },
+        {
+          "status": "completed",
+          "count": 22
+        },
+        {
+          "status": "failed",
+          "count": 12
+        },
+        {
+          "status": "running",
+          "count": 1
+        }
+      ],
+      "workReportCounts": [
+        {
+          "status": "late",
+          "count": 1
+        },
+        {
+          "status": "missed",
+          "count": 2
+        },
+        {
+          "status": "submitted",
+          "count": 11
+        }
+      ],
+      "baselineCompletedFromArtifact": 17,
+      "currentCompletedFromDb": 22,
+      "totalTasksFromDb": 37,
+      "implementationPaths": [
+        "/Users/nova-ai/project/nco/src/services/webScrapingService.ts",
+        "/Users/nova-ai/project/nco/integrations/scrapling/nco_scrapling/runner.py",
+        "/Users/nova-ai/project/nco/integrations/scrapling/nco_scrapling/policy.py",
+        "/Users/nova-ai/project/nco/integrations/scrapling/tests/test_runner.py",
+        "/Users/nova-ai/project/nco/integrations/scrapling/tests/test_policy.py"
+      ],
+      "observedAt": "2026-07-30T11:56:14.887Z"
+    },
+    "machineSnapshotHash": "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a",
+    "vitestCommand": "DATABASE_PATH=<isolated-temp-db> NO_COLOR=1 vitest run --configLoader runner --no-cache src/services/webScrapingService.test.ts",
+    "vitestExitCode": 0,
+    "vitestDurationMs": 1191,
+    "vitestOutputHash": "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+    "pythonCommand": "/Users/nova-ai/project/nco/integrations/scrapling/.venv/bin/python3 -m unittest discover -s tests -p test_*.py",
+    "pythonExitCode": 0,
+    "pythonDurationMs": 106,
+    "pythonOutputHash": "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+    "testSummary": {
+      "vitestFilesPassed": 1,
+      "vitestTestsPassed": 1
+    },
+    "evidencePaths": {
+      "artifact": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-03-static-implementation-2026-07-30.md",
+      "submission": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/submission-payload.json",
+      "machineSnapshot": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/machine-snapshot.json",
+      "vitestOutput": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/vitest-output.txt",
+      "pythonOutput": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/scrapling-static-output.txt",
+      "oversightBefore": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/oversight-before.json",
+      "oversightAfter": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/oversight-after.json",
+      "auditResult": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-03-static-implementation/2026-07-30/audit-result.json"
+    }
+  },
+  "runId": "vrun_af5efa46-be9d-4849-8b19-8597093f0c56",
+  "receiptId": "vrcpt_5652d4fc-b4b0-4679-8f54-e5db52d92970",
+  "passedInstitutions": 6,
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+        "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+        "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a",
+        "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+        "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+        "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3",
+        "b566a76e0a5bf2871b7f1269d8fcbaabaf4138e82ab448a8db954eff996f5417"
+      ]
+    }
+  ],
+  "failures": [],
+  "loopAttempt": null,
+  "preOversight": {
+    "statusCode": 200,
+    "body": {
+      "commander": "Supreme Verification Commander",
+      "topPriority": {
+        "rank": 1,
+        "absolute": true,
+        "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+        "ncoPriority": 10
+      },
+      "institutions": [
+        {
+          "id": "inspection",
+          "name": "검사기관",
+          "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+        },
+        {
+          "id": "validation",
+          "name": "검증기관",
+          "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+        },
+        {
+          "id": "measurement",
+          "name": "실측기관",
+          "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+        },
+        {
+          "id": "performance",
+          "name": "성능테스트기관",
+          "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+        },
+        {
+          "id": "optimization",
+          "name": "최적화기관",
+          "mandate": "기준선 대비 개선과 무회귀를 검증"
+        },
+        {
+          "id": "goal",
+          "name": "목표달성 체크기관",
+          "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+        }
+      ],
+      "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+      "totals": {
+        "total": 1,
+        "approved": 1,
+        "rejected": 0,
+        "pending": 0,
+        "consumedReceipts": 1,
+        "activeScopes": 1,
+        "compliantScopes": 1,
+        "unverifiedScopes": 0,
+        "failedScopes": 0,
+        "activeRemediationLoops": 0,
+        "completedRemediationLoops": 0,
+        "exhaustedRemediationLoops": 0,
+        "queuedDirectives": 0,
+        "dispatchedDirectives": 0,
+        "completedDirectives": 1,
+        "cancelledDirectives": 0
+      },
+      "scopes": [
+        {
+          "companyId": "org_web-scraping",
+          "teamId": "team_web-scrape-03-static-implementation",
+          "total": 1,
+          "approved": 1,
+          "rejected": 0
+        }
+      ],
+      "historicalRejectedRuns": [],
+      "failureQueue": [],
+      "unverifiedScopeQueue": [],
+      "remediationLoops": [],
+      "nextActions": [],
+      "directives": [
+        {
+          "id": "vdir_85bd03b9-ee7f-414a-9b91-fd17e71a4aa0",
+          "companyId": "org_web-scraping",
+          "teamId": "team_web-scrape-03-static-implementation",
+          "subjectTaskId": null,
+          "loopId": "",
+          "type": "audit_required",
+          "status": "completed",
+          "workReportId": "audit_req_org_web-scraping_team_web-scrape-03-static-implementation",
+          "taskId": "task_z2viGvP1rgiuuTZ9",
+          "dispatchedAt": "2026-07-30T11:30:30.711Z",
+          "lastError": null,
+          "attemptCount": 4,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        }
+      ],
+      "enforcement": {
+        "mandatory": true,
+        "failClosed": true,
+        "priority": 10,
+        "unverifiedScopes": 0,
+        "coveredByDirectiveOrLoop": 0,
+        "uncoveredScopes": 0,
+        "coverageComplete": true
+      },
+      "runtime": {
+        "scopeRegistryReady": true,
+        "scopeRegistryLastSyncedAt": null,
+        "scopeRegistryCoverage": {
+          "complete": true,
+          "expectedActiveScopes": 0,
+          "registeredActiveScopes": 0,
+          "missingScopes": [],
+          "unexpectedScopes": [],
+          "error": null
+        },
+        "enforcementActive": true
+      }
+    }
+  },
+  "preLoops": {
+    "statusCode": 200,
+    "body": []
+  },
+  "submission": {
+    "statusCode": 200,
+    "body": {
+      "runId": "vrun_af5efa46-be9d-4849-8b19-8597093f0c56",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "requiredInstitutions": 6,
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+            "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+            "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a",
+            "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+            "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+            "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3",
+            "b566a76e0a5bf2871b7f1269d8fcbaabaf4138e82ab448a8db954eff996f5417"
+          ]
+        }
+      ],
+      "evidenceDigest": "4c60d317aeec6a1597a8b5574d969ec4389073774829a0731a05d9a0e9bf76f2",
+      "receiptId": "vrcpt_5652d4fc-b4b0-4679-8f54-e5db52d92970",
+      "issuedAt": "2026-07-30T11:56:15.236Z"
+    }
+  },
+  "completion": {
+    "statusCode": 200,
+    "body": {
+      "ok": true,
+      "id": "d50cada5-3669-4a33-be33-edf4ad0a499e",
+      "status": "task_complete"
+    }
+  },
+  "runDetail": {
+    "statusCode": 200,
+    "body": {
+      "id": "vrun_af5efa46-be9d-4849-8b19-8597093f0c56",
+      "sequence": 221,
+      "taskId": "task_z2viGvP1rgiuuTZ9",
+      "companyId": "org_web-scraping",
+      "teamId": "team_web-scrape-03-static-implementation",
+      "actorId": "cursor-agent",
+      "taskType": "operations",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "evidenceDigest": "4c60d317aeec6a1597a8b5574d969ec4389073774829a0731a05d9a0e9bf76f2",
+      "evidenceSummary": {
+        "artifact": {
+          "sha256": "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+          "byteSize": 3023,
+          "visibleCharacters": 1573,
+          "contentType": "application/octet-stream",
+          "statusCode": 200,
+          "observedAt": "2026-07-30T11:56:15.246Z",
+          "draftSignals": []
+        },
+        "claimedArtifactHash": "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+        "measurementEvidence": [
+          "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a"
+        ],
+        "testEvidence": [
+          "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+          "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8"
+        ],
+        "requirementEvidence": [
+          "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+          "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a",
+          "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+          "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+          "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3",
+          "b566a76e0a5bf2871b7f1269d8fcbaabaf4138e82ab448a8db954eff996f5417"
+        ],
+        "uiInspection": {
+          "required": false,
+          "reason": "Static extraction audit deliverable is markdown plus backend static-engine tests; no browser UI surface.",
+          "provenance": {
+            "kind": "independent_verifier",
+            "producer": "web-scrape-03-ui-presence-classifier",
+            "machineProduced": true,
+            "observedAt": "2026-07-30T11:56:14.887Z",
+            "evidenceHash": "8c036a118224a3e13426e328f19bb95cc07f2514277576e18a7d51cf320e777b"
+          },
+          "artifactSignalsUi": false,
+          "workEvidenceDigest": null
+        },
+        "ignoredClaims": {
+          "selfReportedScorePresent": false,
+          "workJournalPresent": false
+        }
+      },
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+            "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+            "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a",
+            "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+            "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+            "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3",
+            "b566a76e0a5bf2871b7f1269d8fcbaabaf4138e82ab448a8db954eff996f5417"
+          ]
+        }
+      ],
+      "createdAt": "2026-07-30T11:56:15.236Z",
+      "requiredInstitutions": 6
+    }
+  },
+  "postLoops": {
+    "statusCode": 200,
+    "body": []
+  },
+  "postOversight": {
+    "statusCode": 200,
+    "body": {
+      "commander": "Supreme Verification Commander",
+      "topPriority": {
+        "rank": 1,
+        "absolute": true,
+        "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+        "ncoPriority": 10
+      },
+      "institutions": [
+        {
+          "id": "inspection",
+          "name": "검사기관",
+          "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+        },
+        {
+          "id": "validation",
+          "name": "검증기관",
+          "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+        },
+        {
+          "id": "measurement",
+          "name": "실측기관",
+          "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+        },
+        {
+          "id": "performance",
+          "name": "성능테스트기관",
+          "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+        },
+        {
+          "id": "optimization",
+          "name": "최적화기관",
+          "mandate": "기준선 대비 개선과 무회귀를 검증"
+        },
+        {
+          "id": "goal",
+          "name": "목표달성 체크기관",
+          "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+        }
+      ],
+      "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+      "totals": {
+        "total": 2,
+        "approved": 2,
+        "rejected": 0,
+        "pending": 0,
+        "consumedReceipts": 2,
+        "activeScopes": 1,
+        "compliantScopes": 1,
+        "unverifiedScopes": 0,
+        "failedScopes": 0,
+        "activeRemediationLoops": 0,
+        "completedRemediationLoops": 0,
+        "exhaustedRemediationLoops": 0,
+        "queuedDirectives": 0,
+        "dispatchedDirectives": 0,
+        "completedDirectives": 1,
+        "cancelledDirectives": 0
+      },
+      "scopes": [
+        {
+          "companyId": "org_web-scraping",
+          "teamId": "team_web-scrape-03-static-implementation",
+          "total": 2,
+          "approved": 2,
+          "rejected": 0
+        }
+      ],
+      "historicalRejectedRuns": [],
+      "failureQueue": [],
+      "unverifiedScopeQueue": [],
+      "remediationLoops": [],
+      "nextActions": [],
+      "directives": [
+        {
+          "id": "vdir_85bd03b9-ee7f-414a-9b91-fd17e71a4aa0",
+          "companyId": "org_web-scraping",
+          "teamId": "team_web-scrape-03-static-implementation",
+          "subjectTaskId": null,
+          "loopId": "",
+          "type": "audit_required",
+          "status": "completed",
+          "workReportId": "audit_req_org_web-scraping_team_web-scrape-03-static-implementation",
+          "taskId": "task_z2viGvP1rgiuuTZ9",
+          "dispatchedAt": "2026-07-30T11:30:30.711Z",
+          "lastError": null,
+          "attemptCount": 4,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        }
+      ],
+      "enforcement": {
+        "mandatory": true,
+        "failClosed": true,
+        "priority": 10,
+        "unverifiedScopes": 0,
+        "coveredByDirectiveOrLoop": 0,
+        "uncoveredScopes": 0,
+        "coverageComplete": true
+      },
+      "runtime": {
+        "scopeRegistryReady": true,
+        "scopeRegistryLastSyncedAt": null,
+        "scopeRegistryCoverage": {
+          "complete": true,
+          "expectedActiveScopes": 0,
+          "registeredActiveScopes": 0,
+          "missingScopes": [],
+          "unexpectedScopes": [],
+          "error": null
+        },
+        "enforcementActive": true
+      }
+    }
+  },
+  "database": {
+    "run": {
+      "id": "vrun_af5efa46-be9d-4849-8b19-8597093f0c56",
+      "task_id": "task_z2viGvP1rgiuuTZ9",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-03-static-implementation",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "4c60d317aeec6a1597a8b5574d969ec4389073774829a0731a05d9a0e9bf76f2",
+      "created_at": "2026-07-30T11:56:15.236Z"
+    },
+    "receipt": {
+      "id": "vrcpt_5652d4fc-b4b0-4679-8f54-e5db52d92970",
+      "run_id": "vrun_af5efa46-be9d-4849-8b19-8597093f0c56",
+      "task_id": "task_z2viGvP1rgiuuTZ9",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-03-static-implementation",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-30T11:56:15.236Z"
+    },
+    "consumption": {
+      "id": "vuse_c2eea257-9e5d-41d7-8ba4-2724f737e603",
+      "receipt_id": "vrcpt_5652d4fc-b4b0-4679-8f54-e5db52d92970",
+      "event_id": "d50cada5-3669-4a33-be33-edf4ad0a499e",
+      "consumed_at": "2026-07-30T11:56:15.256Z"
+    },
+    "activity": {
+      "id": "d50cada5-3669-4a33-be33-edf4ad0a499e",
+      "agent_id": "cursor-agent",
+      "action": "task_complete",
+      "task_id": "task_z2viGvP1rgiuuTZ9",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-03-static-implementation",
+      "receipt_id": "vrcpt_5652d4fc-b4b0-4679-8f54-e5db52d92970",
+      "created_at": "2026-07-30 11:56:15"
+    },
+    "directive": {
+      "id": "vdir_85bd03b9-ee7f-414a-9b91-fd17e71a4aa0",
+      "type": "audit_required",
+      "status": "completed",
+      "task_id": "task_z2viGvP1rgiuuTZ9",
+      "work_report_id": "audit_req_org_web-scraping_team_web-scrape-03-static-implementation",
+      "attempt_count": 4,
+      "dispatched_at": "2026-07-30T11:30:30.711Z",
+      "updated_at": "2026-07-30T11:56:04.326Z"
+    },
+    "loops": []
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "httpStatus": 200,
+  "submittedAt": "2026-07-30T14:17:02.713Z",
+  "hashes": {
+    "artifact": "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2",
+    "sourceObservation": "dd540f49bb3dc4b288fa27620a9c18e1f953fde6b9a9c476210ab44db231228f",
+    "measurement": "6299a107f74d97014d0d7626c59fbad5665c25c4b9a52666136b2b69e89f0ae5",
+    "performance": "cf75fc225ac663f3826050d941d253a34c79bf0362e4b68e93d898b18293488b",
+    "testOutput": "030ca98d9a531e75072b76d0dbf14d2124a59711063eb45ed9428c1e7021f9f6",
+    "optimization": "81aea41ca70dd291094a8bab6edae96d41b3ca2a558eec23ca37689ec2b886d9",
+    "integrity": "0507880941433ebd2cc39fed7c726cf8258199095f7fc8463778c3d6ad0e105d",
+    "goal": "f0a54c8d7560d99f4a7ebc3572d3c8c50ba64ab3fa6a6b2627579a10e1c81731"
+  },
+  "decision": {
+    "runId": "vrun_51aa91e2-c7c1-48ee-9e8b-21a8c3f32b34",
+    "status": "rejected",
+    "passedInstitutions": 5,
+    "requiredInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "6299a107f74d97014d0d7626c59fbad5665c25c4b9a52666136b2b69e89f0ae5"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "030ca98d9a531e75072b76d0dbf14d2124a59711063eb45ed9428c1e7021f9f6"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "81aea41ca70dd291094a8bab6edae96d41b3ca2a558eec23ca37689ec2b886d9"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": false,
+        "failures": [
+          "queue-integrity-attested is not satisfied"
+        ],
+        "evidenceRefs": [
+          "dd540f49bb3dc4b288fa27620a9c18e1f953fde6b9a9c476210ab44db231228f",
+          "6299a107f74d97014d0d7626c59fbad5665c25c4b9a52666136b2b69e89f0ae5",
+          "cf75fc225ac663f3826050d941d253a34c79bf0362e4b68e93d898b18293488b",
+          "030ca98d9a531e75072b76d0dbf14d2124a59711063eb45ed9428c1e7021f9f6",
+          "81aea41ca70dd291094a8bab6edae96d41b3ca2a558eec23ca37689ec2b886d9",
+          "0507880941433ebd2cc39fed7c726cf8258199095f7fc8463778c3d6ad0e105d",
+          "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2",
+          "f0a54c8d7560d99f4a7ebc3572d3c8c50ba64ab3fa6a6b2627579a10e1c81731"
+        ]
+      }
+    ],
+    "evidenceDigest": "039e35ce37f3e2f761f4059cdec69b0303aef5e57996680061e401a8364c5a9a",
+    "remediationLoop": {
+      "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+      "originalRunId": "vrun_72e45ff3-f6c7-4e4f-9b54-20efaf1d69b6",
+      "taskId": "task_computer-use-queue-audit",
+      "ownerCompanyId": "org_computer-use",
+      "ownerTeamId": "team_computer-use-queue",
+      "actorId": "nco-designer",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "createdAt": "2026-07-30T14:01:45.983Z",
+      "updatedAt": "2026-07-30T14:01:45.983Z",
+      "actions": [
+        {
+          "id": "vaction_bfd9cde24c9e1b39043efe4b30cdb734",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "goal",
+          "failure": "evidence timestamp is in the future",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_9655de7c0b25e940ac54a7bc39b6ca69",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "inspection",
+          "failure": "artifact observation failed: artifact path is outside approved verification roots",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_17cf6507cd88ffcbe6760315efe7a6f7",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "measurement",
+          "failure": "coverage: evidence timestamp is in the future",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: coverage: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_d862a9b80f8a967731f1feb6059652f4",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "optimization",
+          "failure": "evidence timestamp is in the future",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_3f801b23dd9ddb150004f77f158cccd7",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "performance",
+          "failure": "unit-tests: evidence timestamp is in the future",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: unit-tests: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_20bf03d6f21762c996369fd47b32392b",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "validation",
+          "failure": "UI inspection classification: evidence timestamp is in the future",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_438153eab6d24bda38e3c6a7f6d718a4",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "validation",
+          "failure": "evidence timestamp is in the future",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_1e31b2b9917122716064eef1c19ef60f",
+          "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+          "iteration": 1,
+          "ownerCompanyId": "org_computer-use",
+          "ownerTeamId": "team_computer-use-queue",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "attempts": []
+    }
+  }
+}

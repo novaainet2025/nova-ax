@@ -1,0 +1,90 @@
+{
+  "schema": "nova-ax.audit-source-snapshot.v1",
+  "collectedAt": "2026-07-30T06:35:13.384Z",
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "team_triad-build-verify",
+    "novaAxScope": {
+      "company_id": "org_nco-triad-ultra",
+      "team_id": "team_triad-build-verify",
+      "team_name": "Triad Build & Verify",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-07-30T06:34:47.099Z"
+    },
+    "team": {
+      "id": "team_triad-build-verify",
+      "organization_id": "org_nco-triad-ultra",
+      "name": "Triad Build & Verify",
+      "description": "Scoped implementation, tests, refactoring, integration, and evidence collection.",
+      "lead": "codex",
+      "charter": "선언된 plannedPaths만 구현한다. 동시 작업은 격리 worktree 또는 서로 겹치지 않는 파일 소유권에서만 수행하고 빌드·테스트·행동 프로브 영수증을 남긴다.",
+      "is_active": 1
+    }
+  },
+  "directiveTask": {
+    "id": "task_wDTvWo6OrBVEIiZP",
+    "status": "running",
+    "assigned_to": "codex",
+    "team_id": "team_triad-build-verify",
+    "priority": 5,
+    "created_at": "2026-07-30 04:21:23",
+    "updated_at": "2026-07-30 06:34:53"
+  },
+  "latestSubmittedWorkReport": {
+    "id": "wr_0-1uA5a8cgYPkeE9",
+    "report_date": "2026-07-30",
+    "report_slot": "pm",
+    "status": "submitted",
+    "source_task_id": "task_mubFj8P27RVnWmOM",
+    "submitted_at": "2026-07-30T06:29:52.000Z",
+    "title": "2026년 7월 30일 오후 업무보고",
+    "summary_json": "{\"source\":\"auto-ingest\",\"task_id\":\"task_mubFj8P27RVnWmOM\"}",
+    "created_at": "2026-07-30 05:01:11",
+    "updated_at": "2026-07-30 06:30:32",
+    "bodySha256": "9cda0a381ee6fafa24726f69e382c7e86fc9d7d0ec466bf7a5c3f91f4f502d2d",
+    "bodyBytes": 6530
+  },
+  "taskStatusCounts": [
+    {
+      "status": "cancelled",
+      "count": 2
+    },
+    {
+      "status": "completed",
+      "count": 20
+    },
+    {
+      "status": "failed",
+      "count": 25
+    },
+    {
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "teamRunner": {
+    "path": "/Users/nova-ai/project/nco/data/team-runner/team_triad-build-verify-2026-07-30.md",
+    "sha256": "602846cd824d9afc67a599d2e8198b7f2b41d95a420147dd6b5015b0927c049a",
+    "bytes": 3007
+  },
+  "verificationStateBefore": {
+    "priorRuns": [],
+    "openRemediationLoops": [],
+    "directives": [
+      {
+        "id": "vdir_4912ffe3-5833-4dff-8827-cea2c7d362de",
+        "type": "audit_required",
+        "status": "dispatched",
+        "loop_id": "",
+        "work_report_id": "audit_req_org_nco-triad-ultra_team_triad-build-verify",
+        "task_id": "task_wDTvWo6OrBVEIiZP",
+        "attempt_count": 1,
+        "dispatched_at": "2026-07-30T04:21:23.874Z",
+        "last_error": null,
+        "created_at": "2026-07-30T04:14:12.072Z",
+        "updated_at": "2026-07-30T04:21:23.874Z"
+      }
+    ]
+  }
+}

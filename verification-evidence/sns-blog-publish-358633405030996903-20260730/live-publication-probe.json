@@ -1,0 +1,81 @@
+{
+  "assertions": {
+    "all_kpi_targets_met": true,
+    "artifact_non_empty": true,
+    "live_http_200": true,
+    "live_title_matches_current_manuscript": true,
+    "no_draft_marker": true,
+    "no_kpi_regression": true,
+    "no_noindex": true,
+    "public_content_substantial": true,
+    "retracted_earnings_claim_absent_from_public_surface": true,
+    "retracted_earnings_claim_reduced_vs_baseline": true,
+    "title_exact_match": true
+  },
+  "baseline": {
+    "retracted_claim_occurrences": 3,
+    "sha256": "0e0572a31000042f1763b4ed30a5bd70ec0cc95c62ae472ae088f0b5f00023a9",
+    "source": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/before-patch/358633405030996903.json",
+    "title": "How to Turn ChatGPT into a $1,200/Month Side Hustle (2026)",
+    "visible_characters": 5735
+  },
+  "current_manuscript": {
+    "retracted_claim_occurrences": 0,
+    "sha256": "ae933871bf3645a26c5b44b5e42cd0e6413a6cea0098e3a84fb3a3717c2759c8",
+    "source": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-30/before-permalink-migration/358633405030996903.json",
+    "title": "How to Validate an AI-Assisted Side Hustle Before You Scale It",
+    "visible_characters": 17657
+  },
+  "known_unresolved": [
+    {
+      "detail": "Public permalink slug still contains '1200month'; Blogger permalinks are immutable after publication. Not asserted as satisfied by this probe.",
+      "id": "permalink-slug-retains-retracted-claim",
+      "url": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html"
+    }
+  ],
+  "kpis": [
+    {
+      "baseline": 3,
+      "current": 0,
+      "delta_toward_target": 3,
+      "direction": "lower_is_better",
+      "name": "retracted_earnings_claim_occurrences",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 0,
+      "target_met": true,
+      "unit": "occurrences"
+    },
+    {
+      "baseline": 5735,
+      "current": 17657,
+      "delta_toward_target": 11922,
+      "direction": "higher_is_better",
+      "name": "manuscript_visible_characters",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 1200,
+      "target_met": true,
+      "unit": "characters"
+    }
+  ],
+  "live": {
+    "byte_size": 137443,
+    "content_type": "text/html; charset=UTF-8",
+    "draft_markers": [],
+    "http_status": 200,
+    "noindex": false,
+    "request_duration_ms": 690,
+    "retracted_claim_occurrences": 0,
+    "sha256": "572d2ad638ec4fe830d1fe27b4c4278ab535fd7c8c46990a10e9938349e13c9c",
+    "title": "How to Validate an AI-Assisted Side Hustle Before You Scale It",
+    "visible_characters": 18133
+  },
+  "observed_at": "2026-07-31T01:44:24.505598+00:00",
+  "passed": true,
+  "post_id": "358633405030996903",
+  "probe": "nova-sns-live-publication-probe",
+  "regression_guard_passed": true,
+  "url": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html",
+  "version": "1.0"
+}

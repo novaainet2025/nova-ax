@@ -1,0 +1,80 @@
+{
+  "producer": "kd-qh-audit3-closeout-kpi-collector",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T10:56:56.570Z",
+  "metrics": [
+    {
+      "name": "kd_qh_enforcement_controls_verified",
+      "unit": "controls",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "source": "signature recomputation, replay rejection, event binding, and single consumption row, each executed in THIS run",
+      "delta": 4,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_receipt_signature_mismatches",
+      "unit": "receipts",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "HMAC-SHA256 over the canonical receipt fields vs the stored signature",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_receipt_replay_acceptances",
+      "unit": "events",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "second spend attempt of the consumed receipt against POST /api/activity",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unbound_completion_events",
+      "unit": "events",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "activity_log row for the completion event, read back from the database",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unresolved_scope_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "source": "latest verification run per task in this scope over the last 30 days",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_open_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "verification_loops for this scope with a non-terminal status",
+      "delta": 0,
+      "targetMet": true
+    }
+  ]
+}

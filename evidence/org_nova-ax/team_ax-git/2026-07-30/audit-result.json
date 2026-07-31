@@ -1,0 +1,212 @@
+{
+  "auditCompletedAt": "2026-07-30T11:07:01.145Z",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-git",
+    "taskId": "task_KfXlqhioqNP3Om1-"
+  },
+  "verificationRun": {
+    "httpStatus": 200,
+    "runId": "vrun_a085a4db-bf08-4e46-a5db-defd756c6213",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_84abe0d7-1523-42d0-9aa0-03746aac0757",
+    "issuedAt": "2026-07-30T11:07:01.002Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "268d095381508eef25f869dac4966aa9207d139555009c7a4801b162b152c633"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f99be22c02e92d389a60a8f9d703755a6fd05dcba30f0fe2611bfcb5fd8a53f5"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "73b63c9b844a2e05ffa234a33e218baa5d4bc2107d2218d53538ca9d018428d0"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159",
+          "268d095381508eef25f869dac4966aa9207d139555009c7a4801b162b152c633",
+          "67fc7845c7ed6b7f03a1cc3c2100dbbe76757d2430c6de0d4897bdc124e5b7e2"
+        ]
+      }
+    ],
+    "failures": [],
+    "remediationLoop": null
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/audit-artifact.json",
+  "artifactSha256": "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159",
+  "testExitCode": 0,
+  "testDurationMs": 24691,
+  "completionEvent": {
+    "httpStatus": 200,
+    "activityId": "e9e819b7-acfe-4acf-9572-1acc6c5b5549",
+    "receiptConsumed": true,
+    "body": {
+      "ok": true,
+      "id": "e9e819b7-acfe-4acf-9572-1acc6c5b5549",
+      "status": "task_complete"
+    }
+  },
+  "loopStatus": null,
+  "loopAttempt": null,
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 1,
+      "approved": 1,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 1,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nova-ax",
+        "teamId": "team_ax-git",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0
+      }
+    ],
+    "historicalRejectedRuns": [],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_ae0d245e-44ed-4fb0-a786-613aa335c705",
+        "companyId": "org_nova-ax",
+        "teamId": "team_ax-git",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nova-ax_team_ax-git",
+        "taskId": "task_4-5jfxSshArmpNvo",
+        "dispatchedAt": "2026-07-30T10:45:59.067Z",
+        "lastError": null,
+        "attemptCount": 2,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coveredByDirectiveOrLoop": 0,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T11:06:00.608Z",
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 101,
+        "registeredActiveScopes": 101,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  },
+  "evidencePaths": {
+    "artifact": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/audit-artifact.json",
+    "submission": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/submission-final.json",
+    "auditResult": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/audit-result.json",
+    "verificationSuiteLog": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/verification-suite.log"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "nova-ax.task-audit-evidence-test.v1",
+  "taskId": "task_5l5MQ3MW2SL9tvk4",
+  "producer": "readonly-sqlite-audit-test-runner",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T18:35:12.928Z",
+  "command": "readonly SQLite assertions: task completion + receipt consumption + loop completion",
+  "exitCode": 0,
+  "durationMs": 1,
+  "assertions": [
+    {
+      "id": "target-task-is-completed",
+      "passed": true,
+      "observed": {
+        "status": "completed",
+        "completedAt": "2026-07-30 17:11:34"
+      }
+    },
+    {
+      "id": "target-task-has-approved-verification-metadata",
+      "passed": true,
+      "observed": {
+        "verificationStatus": "approved",
+        "verificationReceiptId": "vrcpt_3dbafc62-f410-4755-9118-9739c2cbcb79"
+      }
+    },
+    {
+      "id": "primary-receipt-is-consumed",
+      "passed": true,
+      "observed": {
+        "receipt_id": "vrcpt_3dbafc62-f410-4755-9118-9739c2cbcb79",
+        "run_id": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+        "task_id": "task_5l5MQ3MW2SL9tvk4",
+        "company_id": "org_sns-blog",
+        "team_id": "team_content-quality",
+        "actor_id": "cursor-agent",
+        "evidence_digest": "b01e64b87d830f2f2c23ef9411b0c074b818d11f532879f11c7682e6214361fb",
+        "issued_at": "2026-07-30T17:08:55.773Z",
+        "consumption_id": "vuse_80cfeb8d-ebf6-4ad7-a8aa-03a0d9e00a7c",
+        "event_id": "nco-audit-approved:task_5l5MQ3MW2SL9tvk4:1785431494350",
+        "consumed_at": "2026-07-30T17:11:34.352Z"
+      }
+    },
+    {
+      "id": "ui-receipt-is-consumed",
+      "passed": true,
+      "observed": {
+        "receipt_id": "vrcpt_f9d829f1-709b-41d0-b5b4-4a5390cf7e22",
+        "run_id": "vrun_56711f34-26d8-4df0-bfa7-3755a5a14d41",
+        "task_id": "task_5l5MQ3MW2SL9tvk4",
+        "company_id": "org_ui-inspection",
+        "team_id": "team_ui-audit-approval",
+        "actor_id": "gemini",
+        "evidence_digest": "dd32c84bf65326aeed528e1d4a3f7185427e6036ae8caa3d3862b6ed828ecefc",
+        "issued_at": "2026-07-30T17:11:33.723Z",
+        "consumption_id": "vuse_f09bab76-eeb1-42a8-baa4-58f27acea0c1",
+        "event_id": "nco-audit-approved:task_5l5MQ3MW2SL9tvk4:1785431494350:ui",
+        "consumed_at": "2026-07-30T17:11:34.352Z"
+      }
+    },
+    {
+      "id": "latest-primary-run-is-six-of-six",
+      "passed": true,
+      "observed": {
+        "id": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+        "task_id": "task_5l5MQ3MW2SL9tvk4",
+        "company_id": "org_sns-blog",
+        "team_id": "team_content-quality",
+        "actor_id": "cursor-agent",
+        "task_type": "blog",
+        "status": "approved",
+        "passed_institutions": 6,
+        "evidence_digest": "b01e64b87d830f2f2c23ef9411b0c074b818d11f532879f11c7682e6214361fb",
+        "created_at": "2026-07-30T17:08:55.773Z"
+      }
+    },
+    {
+      "id": "all-primary-remediation-loops-are-completed",
+      "passed": true,
+      "observed": [
+        {
+          "id": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+          "original_run_id": "vrun_e812d2ab-2495-422e-8504-d9ae064d5809",
+          "task_id": "task_5l5MQ3MW2SL9tvk4",
+          "company_id": "org_sns-blog",
+          "team_id": "team_content-quality",
+          "source_actor_id": "cursor-agent",
+          "status": "completed",
+          "current_iteration": 1,
+          "max_iterations": 5,
+          "latest_run_id": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+          "created_at": "2026-07-30T17:08:39.876Z",
+          "updated_at": "2026-07-30T17:09:28.029Z"
+        }
+      ]
+    },
+    {
+      "id": "scope-is-active",
+      "passed": true,
+      "observed": {
+        "company_id": "org_sns-blog",
+        "team_id": "team_content-quality",
+        "team_name": "고품질 검수팀",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T18:32:33.479Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "probe": "sns-report-claim-probe",
+  "producer": "nco-sqlite-claim-probe",
+  "observedAt": "2026-07-31T04:38:04.156Z",
+  "taskId": "task_p3s0C_iUQh7JaCx4",
+  "companyId": "org_sns-blog",
+  "teamId": "team_sns",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/verification-evidence/task_p3s0C_iUQh7JaCx4/report-snapshot.md",
+    "sha256": "e27da6d433585f2ee695c4b9d3dd60ca444e63cb3969deb55cfa9f801fc8ab9e",
+    "bytes": 7235
+  },
+  "identifiersChecked": 9,
+  "fabricatedIdentifiers": 0,
+  "totalChecks": 16,
+  "passedChecks": 16,
+  "checks": [
+    {
+      "id": "artifact-nonempty",
+      "description": "report body has content",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "id": "artifact-no-draft-marker",
+      "description": "no draft/작성중 marker in report",
+      "expected": "true",
+      "actual": "true",
+      "passed": true
+    },
+    {
+      "id": "cited-task-exists:task_m7uQGK_d2rftepxa",
+      "description": "cited NCO task task_m7uQGK_d2rftepxa exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-task-exists:task_6uILhkP8bM6xsoqK",
+      "description": "cited NCO task task_6uILhkP8bM6xsoqK exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-task-exists:task_LbRihpM9jt3bsqsa",
+      "description": "cited NCO task task_LbRihpM9jt3bsqsa exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-task-exists:task_s1w-lH6yGYcyxdqM",
+      "description": "cited NCO task task_s1w-lH6yGYcyxdqM exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-task-exists:task_ruqUb_tn699d53Y_",
+      "description": "cited NCO task task_ruqUb_tn699d53Y_ exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-task-exists:task_SqJu12UrAV8OEbT2",
+      "description": "cited NCO task task_SqJu12UrAV8OEbT2 exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-loop-exists:vloop_f6f8a150",
+      "description": "cited AX verification loop vloop_f6f8a150 exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-loop-exists:vloop_88e62812",
+      "description": "cited AX verification loop vloop_88e62812 exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "cited-loop-exists:vloop_ac915746",
+      "description": "cited AX verification loop vloop_ac915746 exists",
+      "expected": "1",
+      "actual": "1",
+      "passed": true
+    },
+    {
+      "id": "agg-work-reports-missed",
+      "description": "7d work_reports missed matches report claim (2)",
+      "expected": "2",
+      "actual": "2",
+      "passed": true
+    },
+    {
+      "id": "agg-work-reports-submitted",
+      "description": "7d work_reports submitted matches report claim (14)",
+      "expected": "14",
+      "actual": "14",
+      "passed": true
+    },
+    {
+      "id": "agg-tasks-completed",
+      "description": "7d team_sns completed tasks matches report claim (45)",
+      "expected": "45",
+      "actual": "45",
+      "passed": true
+    },
+    {
+      "id": "traceability-source-task",
+      "description": "work report obligation links back to the audited task",
+      "expected": "task_p3s0C_iUQh7JaCx4",
+      "actual": "task_p3s0C_iUQh7JaCx4",
+      "passed": true
+    },
+    {
+      "id": "traceability-scope",
+      "description": "obligation scope is team_sns 2026-07-31 am",
+      "expected": "team_sns|2026-07-31|am",
+      "actual": "team_sns|2026-07-31|am",
+      "passed": true
+    }
+  ],
+  "diagnostics": {
+    "workReportId": "wr_4YI-JAnDN_euCbNq",
+    "workReportStatus": "missed",
+    "sourceTaskStatus": "reviewing",
+    "note": "ingestCompletedReportTasks() (src/core/work-report-scheduler.ts) only auto-submits when the source task is 'completed'; the task is held in 'reviewing' by organizationAuditRequired, so 'missed' is a downstream consequence of the pending audit, not an independent authoring failure."
+  }
+}

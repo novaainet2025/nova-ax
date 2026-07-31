@@ -1,0 +1,16 @@
+[컨텍스트]
+Nova-AX 최고 검증 지휘관의 정기 감사 지시다.
+회사=org_ui-inspection, 범위=team_ui-ax-design
+감사 대상 원본 작업=task_J4g18X1S58eCMt98
+[목표]
+최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.
+실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.
+[제약]
+자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.
+[조치]
+- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.
+[출력형식]
+검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.
+승인 후 NCO POST /api/tasks/task_J4g18X1S58eCMt98/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.
+[검증기준]
+Nova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.

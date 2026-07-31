@@ -1,0 +1,401 @@
+
+> nova-cli@1.0.0 qa:shell
+> npm run build && node tools/qa-shell-command-smoke.mjs
+
+
+> nova-cli@1.0.0 build
+> tsc
+
+{
+  "generatedAt": "2026-07-30T15:04:53.515Z",
+  "mode": "deterministic-http-fixture",
+  "discoveredShellCommands": 35,
+  "executed": 35,
+  "passed": 35,
+  "results": [
+    {
+      "command": "/nco-agent",
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "durationMs": 146,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/agent/sessions\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-broadcast",
+      "args": [
+        "qa broadcast"
+      ],
+      "code": 0,
+      "durationMs": 124,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/broadcast\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-collab",
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "durationMs": 66,
+      "outputMatched": true,
+      "output": "진행 중인 협업 없음",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-company-cancel",
+      "args": [
+        "qa-run"
+      ],
+      "code": 0,
+      "durationMs": 87,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/orchestrate/qa-run/cancel\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-company",
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "durationMs": 330,
+      "outputMatched": true,
+      "output": "회사 팀 86개:\n  [idle   ] SNS 블로그 홍보팀                lead=codex        상시   멤버:claude-code,codex,ollama,hermes\n           id=team_sns  slug=sns\n  [idle   ] CLI 코어 개발팀                 lead=codex        상시   멤버:codex,agy,claude-code\n           id=team_cli-core  slug=cli-core\n  [idle   ] 자가학습팀                      lead=agy          상시   멤버:agy,claude-code,opencode\n           id=team_self-learning  slug=self-learning\n  [idle   ] 자가개선팀                      lead=codex        상시   멤버:codex,claude-code,opencode\n           id=team_self-improvement  slug=self-improvement\n  [idle   ] 중복에러방지팀                    lead=cursor-agent 상시   멤버:cursor-agent,ollama,agy,hermes\n           id=team_error-prevention  slug=error-prevention\n  [idle   ] 거버넌스 감사팀                   lead=claude-code  상시   멤버:ollama,cursor-agent,agy,claude-code\n           id=team_governance-officer  slug=governance-officer\n  [idle   ] 보안 검사팀                     lead=claude-code  상시   멤버:claude-code,ollama,agy,hermes\n           id=team_ax-security  slug=ax-security\n  [idle   ] 팀 생애주기 인사팀                 lead=hermes       상시   멤버:hermes,agy,claude-code\n           id=team_hr-director  slug=hr-director\n  [idle   ] Git 형상관리팀                  lead=codex        상시   멤버:codex,agy,hermes\n           id=team_ax-git  slug=ax-git\n  [working] 마케팅 운영팀                    lead=agy          상시   멤버:claude-code,agy,opencode\n           id=team_marketing-lead  slug=marketing-lead\n  [idle   ] 문서·명세 관리팀                  lead=agy          상시   멤버:claude-code,opencode,agy\n           id=team_ax-docs  slug=ax-docs\n  [idle   ] 보안 전문가팀                    lead=agy          상시   멤버:claude-code,agy,opencode\n           id=team_ax-expert-security  slug=ax-expert-security\n  [idle   ] 인프라 운영팀                    lead=codex        상시   멤버:codex,opencode,agy\n           id=team_infra-engineer  slug=infra-engineer\n  [working] 조사·연구팀                     lead=agy          상시   멤버:claude-code,opencode,agy\n           id=team_ax-research  slug=ax-research\n  [idle   ] 지원 운영팀                     lead=claude-code  상시   멤버:ollama,claude-code,agy,opencode\n           id=team_support-lead  slug=support-lead\n  [idle   ] 탐색·수집팀 (Discovery)         lead=agy          상시   멤버:ollama,cursor-agent,agy,opencode\n           id=team_research-discovery  slug=research-discovery\n  [idle   ] 분석·추론팀 (Analysis)          lead=codex        상시   멤버:hermes,codex,ollama,agy\n           id=team_research-analysis  slug=research-analysis\n  [idle   ] 검증·팩트체크팀 (Verify)          lead=ollama       상시   멤버:cursor-agent,ollama,agy,claude-code\n           id=team_research-verification  slug=research-verification\n  [idle   ] 집필·리포팅팀 (Report)           lead=codex        상시   멤버:claude-code,codex,agy\n           id=team_research-writing  slug=research-writing\n  [idle   ] 시각화·미디어팀 (Viz)             lead=agy          상시   멤버:agy,hermes,ollama\n           id=team_research-visualization  slug=research-visualization\n  [idle   ] 고품질 검수팀                    lead=cursor-agent 상시   멤버:codex,cursor-agent,ollama,claude-code\n           id=team_content-quality  slug=content-quality\n  [idle   ] Computer Use 제어 코디네이터팀     lead=codex        -    멤버:codex,agy,opencode\n           id=team_computer-use-control  slug=computer-use-control\n  [idle   ] Computer Use 요청·대기·보고팀     lead=opencode     -    멤버:opencode,agy,claude-code\n           id=team_computer-use-queue  slug=computer-use-queue\n  [idle   ] 01 Source Discovery        lead=opencode     -    멤버:opencode,codex,ollama,cursor-agent\n           id=team_tech-port-01-source-discovery  slug=tech-port-01-source-discovery\n  [idle   ] 02 Safety and License      lead=codex        -    멤버:codex,hermes,cursor-agent\n           id=team_tech-port-02-safety-license  slug=tech-port-02-safety-license\n  [idle   ] 03 Recovery Checkpoint     lead=codex        -    멤버:cursor-agent,opencode,codex\n           id=team_tech-port-03-recovery-checkpoint  slug=tech-port-03-recovery-checkpoint\n  [idle   ] 04 Baseline Benchmark      lead=codex        -    멤버:hermes,codex,claude-code\n           id=team_tech-port-04-baseline-benchmark  slug=tech-port-04-baseline-benchmark\n  [idle   ] 05 Upgrade Regression      lead=codex        -    멤버:cursor-agent,codex,ollama,hermes\n           id=team_tech-port-05-upgrade-regression  slug=tech-port-05-upgrade-regression\n  [idle   ] 07 Value Gate Report       lead=codex        -    멤버:codex,hermes,opencode\n           id=team_tech-port-07-value-gate-report  slug=tech-port-07-value-gate-report\n  [idle   ] 09 Post-migration Verifica lead=cursor-agent -    멤버:codex,hermes,cursor-agent\n           id=team_tech-port-09-post-migration-verify  slug=tech-port-09-post-migration-verify\n  [idle   ] Triad Build & Verify       lead=codex        -    멤버:codex,codex-triad,opencode,agy\n           id=team_triad-build-verify  slug=triad-build-verify\n  [idle   ] Triad Command & Judge      lead=claude-code  -    멤버:claude-code,nova-macstudio-claude-4,hermes,agy\n           id=team_triad-command-judge  slug=triad-command-judge\n  [idle   ] Triad Experience Challenge lead=agy          -    멤버:agy,antigravity,claude-code,hermes\n           id=team_triad-experience-challenge  slug=triad-experience-challenge\n  [idle   ] 01 Intake Strategy and Com lead=codex        -    멤버:codex,hermes,agy\n           id=team_web-scrape-01-intake-strategy  slug=web-scrape-01-intake-strategy\n  [idle   ] 02 Source Discovery and Ma lead=opencode     -    멤버:opencode,agy,claude-code\n           id=team_web-scrape-02-source-discovery  slug=web-scrape-02-source-discovery\n  [idle   ] 03 Static Extraction Imple lead=codex        -    멤버:codex,hermes,agy\n           id=team_web-scrape-03-static-implementation  slug=web-scrape-03-static-implementation\n  [idle   ] 04 Dynamic Browser Impleme lead=codex        -    멤버:codex,opencode,agy\n           id=team_web-scrape-04-dynamic-implementation  slug=web-scrape-04-dynamic-implementation\n  [idle   ] 05 Data Analysis and Norma lead=codex        -    멤버:hermes,opencode,ollama,codex\n           id=team_web-scrape-05-data-analysis  slug=web-scrape-05-data-analysis\n  [idle   ] 06 Verification and Data Q lead=cursor-agent -    멤버:codex,cursor-agent,agy\n           id=team_web-scrape-06-verification-quality  slug=web-scrape-06-verification-quality\n  [idle   ] 07 Reporting and Delivery  lead=codex        -    멤버:codex,hermes,claude-code\n           id=team_web-scrape-07-report-delivery  slug=web-scrape-07-report-delivery\n  [idle   ] HR Incubator 2026-W30      lead=hermes       -    멤버:hermes,ollama,opencode,agy\n           id=team_hr-incubator-2026-w30  slug=hr-incubator-2026-w30\n  [idle   ] Build and Automation       lead=codex        -    멤버:codex,hermes,opencode\n           id=team_gov-engineering-build  slug=gov-engineering-build\n  [idle   ] Collaboration Mesh and Pro lead=ollama       상시   멤버:cursor-agent,hermes,ollama,opencode\n           id=team_gov-command-collaboration  slug=gov-command-collaboration\n  [idle   ] Constitution and Policy    lead=opencode     상시   멤버:claude-code,cursor-agent,opencode\n           id=team_gov-government-constitution  slug=gov-government-constitution\n  [idle   ] Continuous Learning        lead=ollama       상시   멤버:codex,ollama,cursor-agent,agy\n           id=team_gov-evolution-learning  slug=gov-evolution-learning\n  [idle   ] Evaluation and Simulation  lead=opencode     -    멤버:codex,cursor-agent,opencode\n           id=team_gov-evolution-evaluation  slug=gov-evolution-evaluation\n  [idle   ] Evidence Audit and Complia lead=ollama       상시   멤버:cursor-agent,hermes,ollama,agy\n           id=team_gov-assurance-audit  slug=gov-assurance-audit\n  [idle   ] Expert Council and Researc lead=opencode     -    멤버:hermes,opencode,cursor-agent\n           id=team_gov-engineering-experts  slug=gov-engineering-experts\n  [idle   ] HR Capability and Lifecycl lead=cursor-agent 상시   멤버:cursor-agent,hermes,ollama,claude-code\n           id=team_gov-government-hr  slug=gov-government-hr\n  [idle   ] Incident and Continuity Co lead=cursor-agent -    멤버:claude-code,codex,cursor-agent\n           id=team_gov-command-incident  slug=gov-command-incident\n  [idle   ] Independent Verification   lead=cursor-agent 상시   멤버:cursor-agent,ollama,hermes,claude-code\n           id=tea",
+      "outputTruncated": true,
+      "passed": true
+    },
+    {
+      "command": "/nco-consensus",
+      "args": [
+        "qa consensus"
+      ],
+      "code": 0,
+      "durationMs": 171,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/realtime/consensus\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-clear",
+      "args": [],
+      "code": 0,
+      "durationMs": 73,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 에러 초기화\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-errors",
+      "args": [],
+      "code": 0,
+      "durationMs": 177,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 최근 에러\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-recover-ctx",
+      "args": [],
+      "code": 0,
+      "durationMs": 59,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 컨텍스트 한계 재감지\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-recover-model",
+      "args": [],
+      "code": 0,
+      "durationMs": 105,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 모델 캐시 갱신\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-recover",
+      "args": [
+        "auto"
+      ],
+      "code": 0,
+      "durationMs": 60,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 자가 복구 (액션: auto)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  결과: ✗ 실패\n\n\n  사용 가능한 액션:\n    auto           — 모두 실행 (model_refresh + health_check + ctx_refresh)\n    model_refresh  — 모델 캐시 강제 갱신\n    health_check   — 프록시 헬스 확인\n    ctx_refresh    — 컨텍스트 한계 재감지\n    error_clear    — 에러 카운터 초기화\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-status",
+      "args": [],
+      "code": 0,
+      "durationMs": 59,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 상태\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  ✓ 프록시: 실행 중 (포트 4100)\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug-test",
+      "args": [],
+      "code": 0,
+      "durationMs": 55,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  프록시 디버그 — 추론 테스트\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  ◉ 요청 전송 중...\n  ✓ 응답: NOVA_QA_SENTINEL\n  ◉ 모델: ?\n  ◉ 토큰: 입력 1 / 출력 1\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-debug",
+      "args": [
+        "help"
+      ],
+      "code": 0,
+      "durationMs": 7,
+      "outputMatched": true,
+      "output": "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  nco-debug — Ollama 프록시 디버그 도구\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n  슬래시 명령 (/ 메뉴에서 직접 선택 가능):\n\n  /nco-debug-status              헬스 + 에러 통계\n  /nco-debug-errors              최근 에러 목록 (타입별 분류)\n  /nco-debug-recover             자가 복구 실행 (auto: 3단계 일괄)\n  /nco-debug-recover-model       모델 캐시 강제 갱신\n  /nco-debug-recover-ctx         컨텍스트 한계 재감지\n  /nco-debug-test                end-to-end 추론 테스트\n  /nco-debug-clear               에러 카운터 초기화\n\n  통합 명령 (이 파일):\n  /nco-debug status              위와 동일\n  /nco-debug errors\n  /nco-debug recover [액션]      액션: auto|model_refresh|health_check|ctx_refresh|error_clear\n  /nco-debug test\n  /nco-debug clear\n\n  프록시 HTTP 엔드포인트:\n  GET  http://localhost:4100/debug/status\n  POST http://localhost:4100/debug/recover  — body: {\"action\":\"auto\"}\n\n  MCP 도구 (Claude가 직접 호출):\n  nco_ollama_debug({ action: \"status|errors|test|recover\" })",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-delegate",
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "durationMs": 57,
+      "outputMatched": true,
+      "output": "=== 받은 위임 ===\n  (없음)\n\n=== 보낸 위임 ===\n  (없음)",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-do",
+      "args": [
+        "qa-plan",
+        "auto"
+      ],
+      "code": 0,
+      "durationMs": 91,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/plan/execute\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-inter-session",
+      "args": [
+        "status"
+      ],
+      "code": 0,
+      "durationMs": 522,
+      "outputMatched": true,
+      "output": "=== Inter-Session 연결 상태 ===\nnot connected\n\n=== 활성 연결 세션 ===\nnot connected; run /inter-session in this Claude Code session first\n서버 응답 없음",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-invocations",
+      "args": [],
+      "code": 0,
+      "durationMs": 61,
+      "outputMatched": true,
+      "output": "=== 활성 에이전트 호출 현황 ===\n  활성 호출 없음\n\n최근 완료: 0개",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-kanban",
+      "args": [],
+      "code": 0,
+      "durationMs": 101,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/kanban\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-leaderboard",
+      "args": [],
+      "code": 0,
+      "durationMs": 83,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/observability/leaderboard\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-learn",
+      "args": [
+        "qa"
+      ],
+      "code": 0,
+      "durationMs": 69,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/learn/query?keywords=qa\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-mesh",
+      "args": [],
+      "code": 0,
+      "durationMs": 110,
+      "outputMatched": true,
+      "output": "",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-metrics",
+      "args": [],
+      "code": 0,
+      "durationMs": 77,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/observability/metrics\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-plan",
+      "args": [
+        "qa plan"
+      ],
+      "code": 0,
+      "durationMs": 122,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/plan/create\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-providers",
+      "args": [],
+      "code": 0,
+      "durationMs": 34,
+      "outputMatched": true,
+      "output": "",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-safety",
+      "args": [],
+      "code": 0,
+      "durationMs": 112,
+      "outputMatched": true,
+      "output": "=== File Backups ===\n{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/safety/backups\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-security-scan",
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "durationMs": 3,
+      "outputMatched": true,
+      "output": "━━━ AI/LLM 보안 취약점 지식 베이스 ━━━\n로컬 보안 KB가 없습니다: /Users/nova-ai/projects/security-kb/vulnerabilities.md\nNCO_SECURITY_KB_DIR로 위치를 지정하거나 현재 프로젝트에서 /nco-security-scan을 실행하세요.",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-sessions",
+      "args": [],
+      "code": 0,
+      "durationMs": 36,
+      "outputMatched": true,
+      "output": "=== NCO 세션 목록 ===\n  (활성 세션 없음)",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-start",
+      "args": [],
+      "code": 0,
+      "durationMs": 92,
+      "outputMatched": true,
+      "output": "NCO already running on :6200\n{\n    \"status\": \"ok\",\n    \"redis\": \"connected\",\n    \"agents\": 9\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-status",
+      "args": [],
+      "code": 0,
+      "durationMs": 771,
+      "outputMatched": true,
+      "output": "=== NCO Health ===\n{\n    \"status\": \"ok\",\n    \"redis\": \"connected\",\n    \"agents\": 9\n}\n\n=== AI Providers ===\n{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/ai-providers/status\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-stop-1",
+      "args": [],
+      "code": 0,
+      "durationMs": 51,
+      "outputMatched": true,
+      "output": "NCO가 이미 중지되어 있습니다.",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-stop",
+      "args": [],
+      "code": 0,
+      "durationMs": 66,
+      "outputMatched": true,
+      "output": "NCO가 이미 중지되어 있습니다.",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-team-session",
+      "args": [
+        "list"
+      ],
+      "code": 0,
+      "durationMs": 308,
+      "outputMatched": true,
+      "output": "=== Inter-Session Team (v215956) ===\ncoordinator: nova-macstudio-claude-1\n\n[ 멤버 5명 ]\n  nova-macstudio-claude-1 role=worker       load=0 tags=[debug,devops,impl,javascript,react,shell,test,typescript]\n  claude-5             role=worker       load=0 tags=[]\n  nova-macstudio-claude-2 role=worker       load=0 tags=[api,debug,docker,docs,impl,javascript,nodejs,python,shell,sql,test,typescript]\n  claude-3             role=worker       load=0 tags=[api,debug,docker,docs,impl,javascript,nodejs,python,shell,sql,test,typescript]\n  claude-6             role=worker       load=0 tags=[]\n\n[ 태스크 없음 ]",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-team",
+      "args": [
+        "qa team"
+      ],
+      "code": 0,
+      "durationMs": 426,
+      "outputMatched": true,
+      "output": "{\n    \"ok\": true,\n    \"taskId\": \"qa-shell-task\",\n    \"sentinel\": \"NOVA_QA_SENTINEL\",\n    \"url\": \"http://localhost:6200/api/conductor\"\n}",
+      "outputTruncated": false,
+      "passed": true
+    },
+    {
+      "command": "/nco-verify",
+      "args": [],
+      "code": 0,
+      "durationMs": 1030,
+      "outputMatched": true,
+      "output": "=== NCO 설정 검증 ===\n\n[1/4] NCO 서버 헬스체크...\n  ✓ NCO 온라인 (:6200)\n{\n    \"status\": \"ok\",\n    \"redis\": \"connected\",\n    \"agents\": 9\n}\n\n[2/4] vLLM 헬스체크...\n  ✓ vLLM 온라인 (:8000)\n\n[3/4] vLLM 프록시 헬스체크...\n  ✗ 프록시 중지됨\n\n[4/4] AI 프로바이더 목록...\n{\n    \"providers\": []\n}",
+      "outputTruncated": false,
+      "passed": true
+    }
+  ],
+  "failures": []
+}

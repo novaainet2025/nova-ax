@@ -1,0 +1,161 @@
+{
+  "taskId": "task_YoFMQ5Y7gcLsb9dC",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-ax-design",
+  "actorId": "agy",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-axdesign-20260731/final-audit-report.json",
+    "expectedSha256": "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:39.878Z",
+      "evidenceHash": "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25"
+    }
+  },
+  "measurements": [
+    {
+      "name": "ax-design-deliverable-compliance-checks",
+      "unit": "passed-checks",
+      "baseline": 0,
+      "current": 10,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nco-sqlite-deliverable-check-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:39.878Z",
+        "evidenceHash": "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1"
+      }
+    },
+    {
+      "name": "ax-design-negative-control-detections",
+      "unit": "detected-mutations",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "deliverable-mutation-negative-control",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:39.878Z",
+        "evidenceHash": "309886217321190776a843fa61861d738485c187529a18791e1e37f6e7da317d"
+      }
+    },
+    {
+      "name": "ax-design-readonly-constraint-violations",
+      "unit": "violations",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "dashboard-filesystem-window-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:39.878Z",
+        "evidenceHash": "41e600d9084a414dc89c89b9cab949ab92b34de0e1eb45310c0d9374cb999139"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "ax-design-deliverable-compliance-suite",
+      "exitCode": 0,
+      "durationMs": 232,
+      "commandHash": "4a4ffcf23b0de00182a8cc67b55c286d72be2243e1a26425b15d7620313a90a8",
+      "outputHash": "b78c9b6621a00366524de09288ff7ac758f55808cd16b65cca297eda6e44fa46",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:39.878Z",
+        "evidenceHash": "b78c9b6621a00366524de09288ff7ac758f55808cd16b65cca297eda6e44fa46"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "ax-design-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:39.878Z",
+      "evidenceHash": "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ax_design_quantified_verification_criteria",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1",
+        "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25"
+      ]
+    },
+    {
+      "id": "ax_design_artifact_paths_with_extensions",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1",
+        "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25"
+      ]
+    },
+    {
+      "id": "ax_design_three_dissents_with_mitigations",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1",
+        "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25"
+      ]
+    },
+    {
+      "id": "ax_design_zero_filesystem_mutation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "41e600d9084a414dc89c89b9cab949ab92b34de0e1eb45310c0d9374cb999139",
+        "12a903cb6304cbdb25c44abc02e3f103f07af0db26af39ef9268f005778ceb25"
+      ]
+    },
+    {
+      "id": "ax_design_suite_is_non_vacuous",
+      "satisfied": true,
+      "evidenceHashes": [
+        "309886217321190776a843fa61861d738485c187529a18791e1e37f6e7da317d",
+        "ff46bbfb1336f4a45e756abdce468e3eb04b619995fa598fa505ce0a9040504e"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ax-design-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:39.878Z",
+      "evidenceHash": "0e24ce60fba84570d7dc31001652769da22bd4d12c190d5cad34335e601a88f1"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Audited deliverable is a read-only AX execution-design specification. Independent filesystem probe observed 0 declared artifacts created and 0 files mutated in the target UI repository during the execution window, so no UI artifact was produced or rendered by this task.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:39.878Z",
+      "evidenceHash": "41e600d9084a414dc89c89b9cab949ab92b34de0e1eb45310c0d9374cb999139"
+    }
+  }
+}

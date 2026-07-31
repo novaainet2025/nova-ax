@@ -1,0 +1,55 @@
+{
+  "statusCode": 200,
+  "body": {
+    "loopId": "vloop_2c60f2ed-6de1-40d3-bf5c-1cea8d3e5eae",
+    "originalRunId": "vrun_597b98f8-dcfc-40b2-a7aa-fd508517e81d",
+    "taskId": "task_WRgC_hc1GJAAlDpP",
+    "ownerCompanyId": "org_ui-inspection",
+    "ownerTeamId": "team_ui-audit-approval",
+    "actorId": "codex-independent-ui-auditor",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_454a0c07-f51d-41de-9298-b2dc6df951bd",
+    "createdAt": "2026-07-30T17:35:30.386Z",
+    "updatedAt": "2026-07-30T17:39:07.882Z",
+    "actions": [
+      {
+        "id": "vaction_662235460d6b67eea3375718c08c856f",
+        "loopId": "vloop_2c60f2ed-6de1-40d3-bf5c-1cea8d3e5eae",
+        "iteration": 1,
+        "ownerCompanyId": "org_ui-inspection",
+        "ownerTeamId": "team_ui-audit-approval",
+        "institution": "performance",
+        "failure": "UI independent approval requires browser or visual test evidence",
+        "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: UI independent approval requires browser or visual test evidence",
+        "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "test output SHA-256",
+          "new performance result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_2118157d-2d83-48a0-b79b-57813ac0a1e0",
+        "loopId": "vloop_2c60f2ed-6de1-40d3-bf5c-1cea8d3e5eae",
+        "iteration": 1,
+        "actorId": "codex-independent-ui-auditor",
+        "runId": "vrun_454a0c07-f51d-41de-9298-b2dc6df951bd",
+        "criteria": [
+          {
+            "actionId": "vaction_662235460d6b67eea3375718c08c856f",
+            "evidenceHashes": [
+              "efa318a78b1bd53ab7b14365c2a49f1476953a1e7c323e4ce07d118a084cdd5c"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T17:39:07.882Z"
+      }
+    ]
+  }
+}

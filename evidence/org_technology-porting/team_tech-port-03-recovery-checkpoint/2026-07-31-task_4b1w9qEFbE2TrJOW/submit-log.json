@@ -1,0 +1,385 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T04:21:53.291Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "work-report-received-with-body: target not met",
+            "subject-response-bound-to-work-report: target not met",
+            "open-remediation-loops: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "86295184bec8360609281accd51237dd207d50e07aa85e70a487dda74b897a79",
+    "exitCode": 0,
+    "durationMs": 1381,
+    "adjTotals": {
+      "upheld": 11,
+      "contradicted": 0,
+      "unadjudicated": 0,
+      "findings": 3
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+        "originalRunId": "vrun_1446c31f-6e6c-43df-a4ca-97c27fd14a93",
+        "taskId": "task_audit_tech_port_03",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+        "actorId": "agy",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_26b3cb27-2adc-444a-acb0-18e93d0a02f4",
+        "createdAt": "2026-07-30T08:20:45.485Z",
+        "updatedAt": "2026-07-30T08:22:08.564Z",
+        "actions": [
+          {
+            "id": "vaction_ab1eb7ddf45ab1e0040536fb34d955dc",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_b9b3c9dfd7fb32a7865d4386c0aa4757",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_af441efd9d972291f699dbc1a0812d30",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_0a06f286-9771-4b91-8e6d-b6cd6d4012b3",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "actorId": "agy",
+            "runId": "vrun_26b3cb27-2adc-444a-acb0-18e93d0a02f4",
+            "criteria": [
+              {
+                "actionId": "vaction_ab1eb7ddf45ab1e0040536fb34d955dc",
+                "evidenceHashes": [
+                  "2818d323be9397941569ffcde354df57ae5d78025c039e1de608ec6d5f710dda"
+                ]
+              },
+              {
+                "actionId": "vaction_b9b3c9dfd7fb32a7865d4386c0aa4757",
+                "evidenceHashes": [
+                  "2818d323be9397941569ffcde354df57ae5d78025c039e1de608ec6d5f710dda"
+                ]
+              },
+              {
+                "actionId": "vaction_af441efd9d972291f699dbc1a0812d30",
+                "evidenceHashes": [
+                  "2818d323be9397941569ffcde354df57ae5d78025c039e1de608ec6d5f710dda"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T08:22:08.564Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_292cadb6-2a62-426b-a632-e4c336e75225",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_a9b4a015-e8de-4872-ae7a-7e208b04f6fc",
+    "evidenceDigest": "e042a2e4367f6056a19c7985e6b4aa3afa4c00a43a091e8d607fcc36943c6a75",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_4b1w9qEFbE2TrJOW",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_a9b4a015-e8de-4872-ae7a-7e208b04f6fc"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+        "originalRunId": "vrun_1446c31f-6e6c-43df-a4ca-97c27fd14a93",
+        "taskId": "task_audit_tech_port_03",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+        "actorId": "agy",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_26b3cb27-2adc-444a-acb0-18e93d0a02f4",
+        "createdAt": "2026-07-30T08:20:45.485Z",
+        "updatedAt": "2026-07-30T08:22:08.564Z",
+        "actions": [
+          {
+            "id": "vaction_ab1eb7ddf45ab1e0040536fb34d955dc",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_b9b3c9dfd7fb32a7865d4386c0aa4757",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_af441efd9d972291f699dbc1a0812d30",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-03-recovery-checkpoint",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_0a06f286-9771-4b91-8e6d-b6cd6d4012b3",
+            "loopId": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+            "iteration": 1,
+            "actorId": "agy",
+            "runId": "vrun_26b3cb27-2adc-444a-acb0-18e93d0a02f4",
+            "criteria": [
+              {
+                "actionId": "vaction_ab1eb7ddf45ab1e0040536fb34d955dc",
+                "evidenceHashes": [
+                  "2818d323be9397941569ffcde354df57ae5d78025c039e1de608ec6d5f710dda"
+                ]
+              },
+              {
+                "actionId": "vaction_b9b3c9dfd7fb32a7865d4386c0aa4757",
+                "evidenceHashes": [
+                  "2818d323be9397941569ffcde354df57ae5d78025c039e1de608ec6d5f710dda"
+                ]
+              },
+              {
+                "actionId": "vaction_af441efd9d972291f699dbc1a0812d30",
+                "evidenceHashes": [
+                  "2818d323be9397941569ffcde354df57ae5d78025c039e1de608ec6d5f710dda"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T08:22:08.564Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 5,
+      "approved": 4,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 3,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 3,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "unverifiedScopeQueue": [],
+    "failureQueue": []
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_4b1w9qEFbE2TrJOW",
+    "status": "completed",
+    "completed_at": "2026-07-31 04:22:04",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": false,
+      "organizationId": "org_technology-porting",
+      "teamId": "team_tech-port-03-recovery-checkpoint",
+      "workReportId": "wr_a1mj5-8Pl0RksfhJ",
+      "workflowRunId": "wfr_ddDotYuRsuP74sbF",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_technology-porting",
+      "auditPriority": 10,
+      "requestedProvider": "cursor-agent",
+      "promptGate": {
+        "score": 100
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T04:13:59.496Z",
+      "verificationReceiptId": "vrcpt_a9b4a015-e8de-4872-ae7a-7e208b04f6fc",
+      "verificationApprovedAt": "2026-07-31T04:22:04.570Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_4b1w9qEFbE2TrJOW",
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-03-recovery-checkpoint",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-03-recovery-checkpoint/2026-07-31-task_4b1w9qEFbE2TrJOW"
+}

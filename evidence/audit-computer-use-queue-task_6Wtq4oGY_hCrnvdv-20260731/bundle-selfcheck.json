@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-07-31T00:32:23.976Z",
+  "excludedFromSelfcheck": [
+    "measurements.json",
+    "bundle-selfcheck.json",
+    "collector-output.log",
+    "submission-payload.json",
+    "verification-response.json",
+    "submit-log.json",
+    "dry-run-result.json"
+  ],
+  "excludedReason": "a measurement file cannot contain the hash of its own final bytes; submit/response artifacts are written after this check",
+  "files": [
+    {
+      "path": "audit-report.md",
+      "sha256": "60a532056e4edb253ca15d9c3444d64423341b8ea77eb544bc2f480528aa0e3d"
+    },
+    {
+      "path": "adjudication.json",
+      "sha256": "74977a297a46a356e557c4d4e6e8ce04dabba69906bc513a5e623f2c83a68dbf"
+    },
+    {
+      "path": "collector.mjs",
+      "sha256": "27f52dd30edb42e902bd39b7e4e2666e52862a2a8b67ec528acd483be81052d7"
+    },
+    {
+      "path": "build-submission.mjs",
+      "sha256": "26e66188f2152237877c329067a7b585916365c637f36e6d4836c7f95f99381a"
+    },
+    {
+      "path": "dry-run.mjs",
+      "sha256": "4c6baea812807773b687485ccd458f517162ad4ae3a6302af6fc744cfec56183"
+    },
+    {
+      "path": "submit.mjs",
+      "sha256": "57d1706388b8637994ddd5be3824cb94d26e9ee677f2e6cfc1da363a984b34d3"
+    }
+  ],
+  "defects": [],
+  "defectCount": 0
+}

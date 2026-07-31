@@ -1,0 +1,126 @@
+{
+  "taskId": "task_l9SOT0sLJ-0LhQtI",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-research",
+  "actorId": "designer",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/audit-ax-research-20260730/ax-research-work-report-20260728-pm.md",
+    "expectedSha256": "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f",
+    "status": "final",
+    "publishedAt": "2026-07-30T05:51:46.672Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:51:46.672Z",
+      "evidenceHash": "5029095e941a8b279cd0c015d71d0f3be24c39099dbef509b609ed0e897b2733"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content-quality-checks",
+      "unit": "passed-checks",
+      "baseline": 8,
+      "current": 10,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "content-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:51:46.672Z",
+        "evidenceHash": "63905b5fb79e23b4de8b4c00a5aaab4d2fd89e405f113053fce92e1b87680084"
+      }
+    },
+    {
+      "name": "visible-characters",
+      "unit": "characters",
+      "baseline": 1111,
+      "current": 2420,
+      "target": 1200,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "ci",
+        "producer": "content-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:51:46.672Z",
+        "evidenceHash": "63905b5fb79e23b4de8b4c00a5aaab4d2fd89e405f113053fce92e1b87680084"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "ax-research-work-report-acceptance",
+      "exitCode": 0,
+      "durationMs": 82,
+      "commandHash": "ec2e7b314e801f5fd5f55c03c3297315988dac57869f34958c732e11acb7a46a",
+      "outputHash": "f75d68129300d68bc57ed5581823763b3b8e2e5a7e0ad231a99743c9ce7eb72e",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:51:46.672Z",
+        "evidenceHash": "f75d68129300d68bc57ed5581823763b3b8e2e5a7e0ad231a99743c9ce7eb72e"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "c6dc24755728518d2319bb7fc3b239cdce2369da0e1489610eaeb5078a597e39",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:51:46.672Z",
+      "evidenceHash": "c6dc24755728518d2319bb7fc3b239cdce2369da0e1489610eaeb5078a597e39"
+    }
+  },
+  "requirements": [
+    {
+      "id": "work-report-meets-content-floor",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f",
+        "63905b5fb79e23b4de8b4c00a5aaab4d2fd89e405f113053fce92e1b87680084"
+      ]
+    },
+    {
+      "id": "work-report-kpis-traceable-to-source",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f75d68129300d68bc57ed5581823763b3b8e2e5a7e0ad231a99743c9ce7eb72e",
+        "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f"
+      ]
+    },
+    {
+      "id": "work-report-no-regression-vs-baseline",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c6dc24755728518d2319bb7fc3b239cdce2369da0e1489610eaeb5078a597e39"
+      ]
+    },
+    {
+      "id": "work-report-independently-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5029095e941a8b279cd0c015d71d0f3be24c39099dbef509b609ed0e897b2733",
+        "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "monitor",
+      "producer": "acceptance-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:51:46.672Z",
+      "evidenceHash": "2dfff6a2bec353131c925f013d0ebbbb514bd5e8f5b44b38adb7cfd133fe32c9"
+    }
+  }
+}

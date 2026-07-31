@@ -1,0 +1,18 @@
+{
+  "producer": "nova-ax-support-scope-collector",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T18:43:45.729Z",
+  "name": "future-dated-evidence-provenances",
+  "unit": "failures",
+  "baseline": 6,
+  "current": 0,
+  "target": 0,
+  "direction": "lower_is_better",
+  "sampleSize": 5,
+  "method": "compare every provenance observedAt against Date.now()+5min in UTC",
+  "derivedFrom": {
+    "baselineSource": "vrun_d904b441-3784-4cf9-96d1-9f852f6e3f43",
+    "currentSource": "bundle-selfcheck.json",
+    "selfCheckHash": "3246edcc55b80df279aa48a756f479200fae481d3c058dfb6fc4cd5bd137fbf8"
+  }
+}

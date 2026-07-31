@@ -1,0 +1,201 @@
+{
+  "submittedAt": "2026-07-30T17:37:20.989Z",
+  "scope": {
+    "COMPANY_ID": "org_nco-engineering",
+    "TEAM_ID": "team_gov-engineering-experts",
+    "TASK_ID": "task_Sn5uRUjFRQ6jQwUr",
+    "ACTOR_ID": "claude-code"
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-engineering/team_gov-engineering-experts/2026-07-30/task_Sn5uRUjFRQ6jQwUr/audit-artifact.json",
+  "artifactSha256": "c2569bedf013683ed6f2dd20cbcb9470e2d746cffe3ae35b46a0863dff7d75b9",
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_2904192b-ebbb-45cc-859e-0fe601e9ae73",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_86401e26-604b-4f37-b98b-5e8566d0b4d9",
+    "issuedAt": "2026-07-30T17:37:21.102Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "failures": [],
+    "remediationLoop": null
+  },
+  "openLoopFound": null,
+  "siblingLoops": [],
+  "binding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_Sn5uRUjFRQ6jQwUr",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_86401e26-604b-4f37-b98b-5e8566d0b4d9"
+    }
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 1,
+      "approved": 1,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 2,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-experts",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0
+      }
+    ],
+    "historicalRejectedRuns": [],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_535b6efa-1d8f-477c-b3d1-cc0924198d0f",
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-experts",
+        "subjectTaskId": "task_Sn5uRUjFRQ6jQwUr",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "completion_audit_task_Sn5uRUjFRQ6jQwUr",
+        "taskId": "task_tfdmqC1_tM1BBhbI",
+        "dispatchedAt": "2026-07-30T17:30:27.952Z",
+        "lastError": null,
+        "attemptCount": 2,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_9cbf0d4c-1de0-4d11-80f5-bc0f64d48c0d",
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-experts",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nco-engineering_team_gov-engineering-experts",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+        "attemptCount": 10,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coveredByDirectiveOrLoop": 0,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T17:27:35.319Z",
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 101,
+        "registeredActiveScopes": 101,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  }
+}

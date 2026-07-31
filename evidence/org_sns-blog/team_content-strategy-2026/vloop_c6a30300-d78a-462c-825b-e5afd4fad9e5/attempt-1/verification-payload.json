@@ -1,0 +1,133 @@
+{
+  "taskId": "probe",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-strategy-2026",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_content-strategy-2026/vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5/attempt-1/probe-artifact.json",
+    "expectedSha256": "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "darwin-shasum-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:12:49.297Z",
+      "evidenceHash": "ba8b987073574fba7463a5a04fa02d0364745bccfeb08a99c96b11fad866a046"
+    }
+  },
+  "measurements": [
+    {
+      "name": "directly-observed-artifact-bytes",
+      "unit": "bytes",
+      "baseline": 0,
+      "current": 1113,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "darwin-stat-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:12:49.297Z",
+        "evidenceHash": "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "probe-remediation-machine-check",
+      "exitCode": 0,
+      "durationMs": 71,
+      "commandHash": "943e142b82021692f15f54ad20b20385e7b8762e87ae6b660151eb182bf6bf1b",
+      "outputHash": "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-probe-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:12:49.297Z",
+        "evidenceHash": "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "probe-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:12:49.297Z",
+      "evidenceHash": "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+    }
+  },
+  "requirements": [
+    {
+      "id": "inspection_artifact_observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+      ]
+    },
+    {
+      "id": "validation_integrity_matched",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6",
+        "ba8b987073574fba7463a5a04fa02d0364745bccfeb08a99c96b11fad866a046"
+      ]
+    },
+    {
+      "id": "measurement_target_met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+      ]
+    },
+    {
+      "id": "performance_test_passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+      ]
+    },
+    {
+      "id": "optimization_regression_guard_passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+      ]
+    },
+    {
+      "id": "validation_ui_classified",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7cfa3cd50ef57533d9b8447a6f3c6ba13bb7323a6f182d8395805a39af4995b7",
+        "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:12:49.297Z",
+      "evidenceHash": "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The observed operational JSON probe has no interactive user interface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "probe-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:12:49.297Z",
+      "evidenceHash": "7cfa3cd50ef57533d9b8447a6f3c6ba13bb7323a6f182d8395805a39af4995b7"
+    }
+  }
+}

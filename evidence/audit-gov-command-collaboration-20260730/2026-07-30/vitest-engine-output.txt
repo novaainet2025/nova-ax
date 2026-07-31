@@ -1,0 +1,530 @@
+
+ RUN  v4.1.10 /Users/nova-ai/project/nco
+
+
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  21:04:46
+   Duration  880ms (transform 332ms, setup 1.07s, import 361ms, tests 39ms, environment 0ms)
+
+[12:04:46] [32mINFO[39m: [36mSQLite connected (WAL mode)[39m
+    [35mmodule[39m: "database"
+    [35mpath[39m: "/private/tmp/nco-collab-engine-9851.db"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "001_agents.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "002_agent_actions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "003_agent_messages.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "004_artifacts.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "005_tasks.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "006_discussions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "007_rate_limits.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "008_safety.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "009_agent_sessions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "010_plans_kanban.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "011_observability_learn.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "012_mesh.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "013_cli_sessions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "014_invocations.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "015_delegations.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "016_collaboration.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "017_improvements.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "017_usage_tokens.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "018_usage_tokens.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "019_discussions_updated_at.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "020_logs.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "021_knowledge_base_obsidian.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "022_attendance_records.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "023_company_definitions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "024_agent_performance.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "025_semantic_memory.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "026_benchmark_runs.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "027_cron_webhooks.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "028_skills_plugins_backup.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "029_false_reports.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "030_nova_identity.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "031_nova_economy.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "032_nova_governance.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "033_nova_domains.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "034_nova_marketplace.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "035_nova_audit.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "036_nova_citizen_grade.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "037_nova_burn_tracker.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "038_nova_citizen_activity.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "039_nova_diplomacy.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "040_nova_energy_expansion.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "040_nova_memory.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "041_copyright_disputes.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "041_nova_economy_nonce.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "042_advanced_disputes.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "042_nova_threat_restrictions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "043_nova_domain_auction.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "044_nova_domain_status_update.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "045_nova_grade_5tier.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "046_nova_ai_identity.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "046b_proposal_bond.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "047_nova_library.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "048_nova_government_agents.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "048b_nova_threat_levels.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "049_nova_tax_evasion.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "049b_nova_copyright_chain.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "049c_nova_citizen_activities.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "050_nova_civil_servant_salary.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "050b_nova_copyright_disputes.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "051_grade_demotion.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "052_civil_servant_digital_ranks.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "053_nova_labor_contracts.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "054_nova_donations.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "055_nova_energy_log.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "056_nova_research.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "057_nova_privacy.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "058_dashboard.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "059_circuit_states.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "060_dead_letter_tasks.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "061_retry_counts.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "062_fleet_push_reports.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "063_handoff_packets.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "064_verifier_gate.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "065_tasks_status_check_widen.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "066_tasks_last_activity.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "067_tasks_evidence_json.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "068_acquisitions.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "069_tasks_orphan_requeue.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "070_org_teams.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "071_team_charter_lead.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "072_work_reports.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "073_tasks_lease_tracking.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "074_decision_log.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "075_sns_content_quality_charters.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "076_team_org_schedule.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "077_team_goals.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "078_goal_direction_performance.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "078_nco_triad_ultra_company.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "079_nco_triad_reactive_only.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "080_technology_porting_company.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "081_web_scraping_company.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "082_web_scraping_authorizations.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "083_team_lifecycle_hr.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "084_hourly_role_goal_oversight.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "085_active_work_report_task_idempotency.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "086_nco_ai_government_foundation.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "086_tasks_assigned_created_idx.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "087_goal_performance_operating_system.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "088_work_report_redispatch_backoff.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "089_failure_reliability.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "090_durable_harness_runs.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "091_nco_capability_topology.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "092_work_event_ledger.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "093_team_successor_topology.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "094_subagent_runs.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "095_explicit_workflow_stages.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "096_repair_explicit_workflow_schema.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "097_content_quality_dedicated_runner.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "098_retire_nvidia_provider.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "099_retire_higgsfield_provider.sql"
+[12:04:46] [32mINFO[39m: [36mMigration applied[39m
+    [35mmodule[39m: "database"
+    [35mfile[39m: "100_tasks_team_score_indexes.sql"
+[12:04:46] [32mINFO[39m: [36mMigrations complete[39m
+    [35mmodule[39m: "database"
+    [35mcount[39m: 111
+    [35mtotal[39m: 111
+[12:04:46] [32mINFO[39m: [36mSQLite closed[39m
+    [35mmodule[39m: "database"
+[12:04:46] [32mINFO[39m: [36mSQLite connected (WAL mode)[39m
+    [35mmodule[39m: "database"
+    [35mpath[39m: "/private/tmp/nco-collab-engine-9851.db"
+[12:04:46] [34mDEBUG[39m: [36mAll migrations up to date[39m
+    [35mmodule[39m: "database"
+[12:04:46] [32mINFO[39m: [36mSQLite closed[39m
+    [35mmodule[39m: "database"
+[12:04:46] [32mINFO[39m: [36mSQLite connected (WAL mode)[39m
+    [35mmodule[39m: "database"
+    [35mpath[39m: "/private/tmp/nco-collab-engine-9851.db"
+[12:04:46] [34mDEBUG[39m: [36mAll migrations up to date[39m
+    [35mmodule[39m: "database"
+[12:04:46] [32mINFO[39m: [36mSQLite closed[39m
+    [35mmodule[39m: "database"
+[12:04:46] [32mINFO[39m: [36mCollaboration created[39m
+    [35mmodule[39m: "collaboration-engine"
+    [35mid[39m: "collab_-ZWTrTyl2KIq64VV"
+    [35mtitle[39m: "Delivery evidence"
+    [35mtype[39m: "brainstorm"
+    [35mcreatorAgentId[39m: "creator-agent"
+[12:04:46] [33mWARN[39m: [36mCOLLAB_INVITE was not queued[39m
+    [35mmodule[39m: "collaboration-engine"
+    [35mid[39m: "collab_-ZWTrTyl2KIq64VV"
+    [35mtargetSessionId[39m: "missing-session"
+    [35mdelivery[39m: {
+      "messageId": "msg_1",
+      "targetSessionId": "missing-session",
+      "status": "not_queued",
+      "queuedRecipients": 0,
+      "historyRecorded": true,
+      "acknowledged": false,
+      "reason": "recipient_unavailable"
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "b"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_cxH4uwTku097xyms",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [33mWARN[39m: [36mMesh message not queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "agent"
+    [35mto[39m: "target"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_I_5TQI1WTCj3AwMb",
+      "targetSessionId": "target",
+      "status": "not_queued",
+      "queuedRecipients": 0,
+      "historyRecorded": true,
+      "acknowledged": false,
+      "reason": "mesh_unavailable"
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "b"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_Q3PotGTXLK2ZxI7Y",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_Od6gbQkcInlD0YEn",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [33mWARN[39m: [36mMesh message blocked by collaboration-msg-loop guard[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_TD2fc-eovO9VydTP",
+      "targetSessionId": "target-session",
+      "status": "not_queued",
+      "queuedRecipients": 0,
+      "historyRecorded": false,
+      "acknowledged": false,
+      "reason": "collaboration_loop_blocked"
+    }
+    [35mloop[39m: {
+      "allowed": false,
+      "rule": "protocol-echo",
+      "reason": "identical protocol collaboration message repeated 2x within 60000ms",
+      "channel": "sender-a->target-session",
+      "repeats": 2,
+      "windowCount": 2,
+      "cooldownUntil": 1785413147047
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_t1137MZelq2SpUOV",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_nLR-ZP3sQDl0G5_s",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_8gb-pgixbEPuWF0a",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_dk8y_mH0d0mTU8bz",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [32mINFO[39m: [36mMesh message queued[39m
+    [35mmodule[39m: "cli-mesh"
+    [35mfrom[39m: "a"
+    [35mto[39m: "target-session"
+    [35mtype[39m: "info"
+    [35mdelivery[39m: {
+      "messageId": "msg_tgsSHUY08NBfr2qd",
+      "targetSessionId": "target-session",
+      "status": "queued",
+      "queuedRecipients": 1,
+      "historyRecorded": true,
+      "acknowledged": false
+    }
+[12:04:47] [33mWARN[39m: [36mOptimistic update retries exhausted; attempting final guarded update[39m
+    [35mmodule[39m: "optimistic-json"
+    [35mkey[39m: "nco:mesh:target-session"
+    [35moperation[39m: "sendMeshMessage"
+    [35mattempts[39m: 8

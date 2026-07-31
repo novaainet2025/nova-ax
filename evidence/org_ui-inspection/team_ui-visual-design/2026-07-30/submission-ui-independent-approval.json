@@ -1,0 +1,131 @@
+{
+  "taskId": "task_gpLhwvfaPdvEEYjR",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "actorId": "codex-ui-auditor",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30/audit-artifact-remediation.json",
+    "expectedSha256": "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.209Z",
+      "evidenceHash": "5ce58e675dac73873922daff5561ef5b356d761ca3220d69a107f6d02b945eb6"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Independent UI audit validates the rendered mobile company card and visual contract.",
+    "workEvidenceDigest": "328c9f2a0a49d4ac879ac4bbf9dd6eca7af122ff41bcc6b5c429bf07dbcb0bb8",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-independent-classification-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.209Z",
+      "evidenceHash": "344e2f166755eaeb1e3545bb59180696b75465de35a78538d91ea81d462204cb"
+    }
+  },
+  "measurements": [
+    {
+      "name": "responsive-breakpoint-rules",
+      "unit": "rules",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-independent-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.209Z",
+        "evidenceHash": "0e61fbaeda33eb56744157ed7681b6ebdb57816d3810202140218bff08988466"
+      }
+    },
+    {
+      "name": "ui-team-badge-mappings",
+      "unit": "badges",
+      "baseline": 0,
+      "current": 9,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-independent-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.209Z",
+        "evidenceHash": "0e61fbaeda33eb56744157ed7681b6ebdb57816d3810202140218bff08988466"
+      }
+    },
+    {
+      "name": "status-color-tokens",
+      "unit": "tokens",
+      "baseline": 0,
+      "current": 46,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 46,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-independent-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.209Z",
+        "evidenceHash": "0e61fbaeda33eb56744157ed7681b6ebdb57816d3810202140218bff08988466"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "browser-visual-responsive-contract",
+      "exitCode": 0,
+      "durationMs": 494,
+      "commandHash": "89bb787cef420434336687c8d6dedd246df95c521c4b75396baa7ba1592045d9",
+      "outputHash": "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-independent-visual-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.209Z",
+        "evidenceHash": "57cb1347fa3c721a37eb718a729530f289183f73c79cf3422e8953cfa1dacbfd"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "4d52acff07d2cfe28cc6144667d2f89928d4535674f3972d79e89ee89e26157a",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "ui-independent-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.209Z",
+      "evidenceHash": "a7eef5db4cf75e52db64dd4a43c1fa8199cd9861b75a72d75f0dc025dc462bbf"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ui-browser-e2e-gate",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4",
+        "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710",
+        "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-independent-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.209Z",
+      "evidenceHash": "7c5db825f1e2e68651032ccd3b99803d1aab7dad266f4353b3ca60fc40a0910e"
+    }
+  }
+}

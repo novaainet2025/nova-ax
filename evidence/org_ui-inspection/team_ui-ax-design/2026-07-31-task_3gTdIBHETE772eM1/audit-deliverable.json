@@ -1,0 +1,144 @@
+{
+  "schema": "nova-ax.axdesign-audit-deliverable.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T20:34:13.853Z",
+  "scope": {
+    "taskId": "task_3gTdIBHETE772eM1",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design",
+    "actorId": "hermes"
+  },
+  "auditedWorkProduct": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_WRgC_hc1GJAAlDpP/final-audit-report.json",
+    "sha256": "b8d3a2f09baa6d5945e0466880de71cedd6cc4f7ead0cd5f7f90d1f90657532e",
+    "byteSize": 86417,
+    "modifiedAt": "2026-07-30T17:39:07.894Z"
+  },
+  "groundTruth": {
+    "ncoTask": {
+      "id": "task_3gTdIBHETE772eM1",
+      "status": "reviewing",
+      "teamId": "team_ui-ax-design",
+      "assignedTo": "hermes",
+      "organizationId": "org_ui-inspection",
+      "completedAt": null,
+      "responseSha256": "8c523c7eeaf828ab112b0de8bb0d456919b1a801ee5d19687c8607d726040f7f"
+    },
+    "databaseIntegrity": {
+      "nco": {
+        "integrity_check": "ok"
+      },
+      "novaAx": {
+        "integrity_check": "ok"
+      }
+    },
+    "scopeRunTotals": {
+      "total": 11,
+      "approved": 6,
+      "rejected": 5
+    },
+    "approvedSubjectRuns": [
+      {
+        "id": "vrun_4a94f998-1289-4f6e-86b2-4dbd8bfd2cbb",
+        "task_id": "task_3gTdIBHETE772eM1",
+        "actor_id": "designer",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T19:25:19.573Z"
+      }
+    ],
+    "remediationLoop": {
+      "id": "vloop_8ecabc82-2d2a-439a-8151-2cf409a455e8",
+      "task_id": "task_3gTdIBHETE772eM1",
+      "status": "completed",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_4a94f998-1289-4f6e-86b2-4dbd8bfd2cbb"
+    },
+    "remediationLoopAttempts": [
+      {
+        "id": "vattempt_f2bef0d1-cc04-421e-8f45-ac880676639a",
+        "iteration": 1,
+        "run_id": "vrun_4a94f998-1289-4f6e-86b2-4dbd8bfd2cbb",
+        "decision": "approved"
+      }
+    ],
+    "openRemediationLoops": 0,
+    "unresolvedRemediationActions": 0,
+    "auditDirective": {
+      "id": "vdir_f06f4f25-c84a-4ba6-b03e-a1cce12f8dde",
+      "type": "audit_required",
+      "status": "dispatched",
+      "work_report_id": "completion_audit_task_3gTdIBHETE772eM1",
+      "task_id": "task_dIPG4q24hkunOiqI",
+      "subject_task_id": "task_3gTdIBHETE772eM1"
+    },
+    "verificationScopeActive": true
+  },
+  "machineChecks": {
+    "ncoTaskExists": true,
+    "ncoTaskScopeMatches": true,
+    "ncoTaskAwaitingVerification": true,
+    "ncoTaskNotYetBound": true,
+    "ncoDatabaseIntegrityOk": true,
+    "axDatabaseIntegrityOk": true,
+    "priorSixOfSixRunExists": true,
+    "remediationLoopCompleted": true,
+    "remediationLoopAttemptApproved": true,
+    "noOpenRemediationLoopsInScope": true,
+    "noUnresolvedRemediationActions": true,
+    "auditDirectiveBoundToSubject": true,
+    "verificationScopeActive": true,
+    "deliverableHasBytes": true,
+    "deliverableHashStable": true,
+    "negativeControlDetectsEveryMutation": true
+  },
+  "negativeControls": [
+    {
+      "name": "append-byte",
+      "detected": true,
+      "mutatedSha256": "c6c09affb1fbb92578d1cf0a02edbeff55116385491bec05fc2b478273ce7bea"
+    },
+    {
+      "name": "prepend-byte",
+      "detected": true,
+      "mutatedSha256": "affb15b5ff1945dfa65df1fee8d805599c86328bf2cd48c3739f4e34381ce45a"
+    },
+    {
+      "name": "flip-first-byte",
+      "detected": true,
+      "mutatedSha256": "38633cbe6690cc129d1c83d0e15672100266f3aeccd244cb5ecf25ce2058b030"
+    },
+    {
+      "name": "flip-last-byte",
+      "detected": true,
+      "mutatedSha256": "22d27e081ddb4b0c45841b7e360caa14837a7b99759edc175d7fc9b248647f34"
+    },
+    {
+      "name": "truncate-one",
+      "detected": true,
+      "mutatedSha256": "1708dc2dcd83a5d5c321941d9e79549271f54012737a5655e4f4c6292282f7b3"
+    },
+    {
+      "name": "zero-middle",
+      "detected": true,
+      "mutatedSha256": "e17d0742ce9ebea277129db647aeef05eaed70b4898cf3ffdd5a2361b192eb63"
+    },
+    {
+      "name": "duplicate-body",
+      "detected": true,
+      "mutatedSha256": "575379667283da3c9b72ee5ea2b5a143afc80bc014d7e3b3771b0588c8500c79"
+    }
+  ],
+  "probeEvidence": {
+    "commandSha256": "95eada726b5e564ad0682c536bd7ce519e4c7c184115df299a31e17974753336",
+    "outputSha256": "412f2924b275380aba54fb20969dcfd97b98489e5be9c9706868d72b56e792a3",
+    "exitCode": 0,
+    "durationMs": 20615
+  },
+  "excludedInputs": [
+    "self_report",
+    "work_log",
+    "llm_claim",
+    "self_assigned_score"
+  ]
+}

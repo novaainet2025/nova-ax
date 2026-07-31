@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-07-31T04:10:00.123Z",
+  "collector": "collect-and-build.mjs",
+  "sources": {
+    "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaDatabase": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+    "taskTable": "tasks",
+    "workReportTable": "work_reports",
+    "scopeTable": "verification_scopes"
+  },
+  "subject": {
+    "taskId": "task_srgP8u14RQlM6p2p",
+    "companyId": "org_nova-ax",
+    "teamId": "team_hr-director",
+    "actorId": "hermes"
+  },
+  "sourceHashes": {
+    "promptSha256": "8a012c29516bc5e83aa2119d1d424b740b1f72e1938a1f34fd4a4161ffbaa9b3",
+    "responseSha256": "74ad7d320424a481a02af6854321c1fddd7c476c8b73e52447cfae9533978c3d"
+  },
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/audit-evidence/task_srgP8u14RQlM6p2p/work-report.md",
+    "sha256": "adc8544c1aa58e5db54b32e34faf56048f601edbb1f96024a329435768c5ac5c",
+    "byteSize": 1943,
+    "reportDate": "2026-07-31",
+    "reportSlot": "am"
+  },
+  "prebindingBaseline": {
+    "workReportId": "wr_049FbRGfMOJ9zxRw",
+    "status": "missed",
+    "bodyPresent": false,
+    "submittedAt": null,
+    "verifiedSections": 0
+  },
+  "measurements": {
+    "requiredSections": 4,
+    "verifiedSections": 4,
+    "assertionCount": 14,
+    "assertionsPassed": 14,
+    "assertionsFailed": 0
+  },
+  "extractedFacts": {
+    "tasks": {
+      "total": 25,
+      "completed": 19,
+      "failed": 6,
+      "inProgress": 0,
+      "completionRate": 76
+    },
+    "workReports": {
+      "missed": 2,
+      "submitted": 12
+    },
+    "agentPerformance": [
+      {
+        "role": "code",
+        "executions": 5,
+        "successRate": 0,
+        "averageQuality": 0,
+        "averageDurationMs": 518.6
+      },
+      {
+        "role": "design",
+        "executions": 4,
+        "successRate": 0,
+        "averageQuality": 0,
+        "averageDurationMs": 0
+      },
+      {
+        "role": "research",
+        "executions": 3,
+        "successRate": 0,
+        "averageQuality": 0,
+        "averageDurationMs": 0
+      },
+      {
+        "role": "review",
+        "executions": 3,
+        "successRate": 0,
+        "averageQuality": 0,
+        "averageDurationMs": 0
+      },
+      {
+        "role": "verify",
+        "executions": 3,
+        "successRate": 0,
+        "averageQuality": 0,
+        "averageDurationMs": 0
+      },
+      {
+        "role": "ui",
+        "executions": 2,
+        "successRate": 0,
+        "averageQuality": 0,
+        "averageDurationMs": 0
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "task-binding",
+      "passed": true,
+      "actual": {
+        "taskId": "task_srgP8u14RQlM6p2p",
+        "teamId": "team_hr-director"
+      },
+      "expected": {
+        "taskId": "task_srgP8u14RQlM6p2p",
+        "teamId": "team_hr-director"
+      }
+    },
+    {
+      "id": "company-binding",
+      "passed": true,
+      "actual": {
+        "companyId": "org_nova-ax",
+        "organizationAuditRequired": true
+      },
+      "expected": {
+        "companyId": "org_nova-ax",
+        "organizationAuditRequired": true
+      }
+    },
+    {
+      "id": "actor-binding",
+      "passed": true,
+      "actual": "hermes",
+      "expected": "hermes"
+    },
+    {
+      "id": "awaiting-verification",
+      "passed": true,
+      "actual": {
+        "status": "reviewing",
+        "completedAt": null
+      },
+      "expected": {
+        "status": "reviewing",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "work-report-source-binding",
+      "passed": true,
+      "actual": {
+        "sourceTaskId": "task_srgP8u14RQlM6p2p",
+        "organizationId": "org_nova-ax",
+        "teamId": "team_hr-director"
+      },
+      "expected": {
+        "sourceTaskId": "task_srgP8u14RQlM6p2p",
+        "organizationId": "org_nova-ax",
+        "teamId": "team_hr-director"
+      }
+    },
+    {
+      "id": "prebinding-report-baseline",
+      "passed": true,
+      "actual": {
+        "status": "missed",
+        "bodyPresent": false,
+        "submittedAt": null
+      },
+      "expected": {
+        "status": "missed",
+        "bodyPresent": false,
+        "submittedAt": null
+      }
+    },
+    {
+      "id": "active-nova-scope",
+      "passed": true,
+      "actual": {
+        "active": 1,
+        "lastSeenAt": "2026-07-31T04:05:16.088Z"
+      },
+      "expected": {
+        "active": 1
+      }
+    },
+    {
+      "id": "task-facts-match",
+      "passed": true,
+      "actual": {
+        "total": 25,
+        "completed": 19,
+        "failed": 6,
+        "inProgress": 0,
+        "completionRate": 76
+      },
+      "expected": "all supplied task facts represented"
+    },
+    {
+      "id": "task-arithmetic",
+      "passed": true,
+      "actual": {
+        "total": 25,
+        "components": 25
+      },
+      "expected": "components equal total"
+    },
+    {
+      "id": "work-report-facts-match",
+      "passed": true,
+      "actual": {
+        "submitted": 12,
+        "missed": 2
+      },
+      "expected": "both supplied report counts represented"
+    },
+    {
+      "id": "performance-facts-match",
+      "passed": true,
+      "actual": [
+        {
+          "role": "code",
+          "executions": 5,
+          "successRate": 0,
+          "averageQuality": 0,
+          "averageDurationMs": 518.6
+        },
+        {
+          "role": "design",
+          "executions": 4,
+          "successRate": 0,
+          "averageQuality": 0,
+          "averageDurationMs": 0
+        },
+        {
+          "role": "research",
+          "executions": 3,
+          "successRate": 0,
+          "averageQuality": 0,
+          "averageDurationMs": 0
+        },
+        {
+          "role": "review",
+          "executions": 3,
+          "successRate": 0,
+          "averageQuality": 0,
+          "averageDurationMs": 0
+        },
+        {
+          "role": "verify",
+          "executions": 3,
+          "successRate": 0,
+          "averageQuality": 0,
+          "averageDurationMs": 0
+        },
+        {
+          "role": "ui",
+          "executions": 2,
+          "successRate": 0,
+          "averageQuality": 0,
+          "averageDurationMs": 0
+        }
+      ],
+      "expected": "six supplied role rows represented without changing their shared success/quality values"
+    },
+    {
+      "id": "required-markdown-sections",
+      "passed": true,
+      "actual": {
+        "present": [
+          "## 핵심 업무",
+          "## 진행 이슈",
+          "## 다음 조치",
+          "## 확인 불가 항목"
+        ]
+      },
+      "expected": [
+        "## 핵심 업무",
+        "## 진행 이슈",
+        "## 다음 조치",
+        "## 확인 불가 항목"
+      ]
+    },
+    {
+      "id": "korean-report-body",
+      "passed": true,
+      "actual": {
+        "hangulCharacters": 506,
+        "letterCharacters": 556,
+        "ratio": 0.9101
+      },
+      "expected": {
+        "minimumRatio": 0.8
+      }
+    },
+    {
+      "id": "explicit-unknowns",
+      "passed": true,
+      "actual": {
+        "unavailableDisclosure": true,
+        "missingDataDisclosure": true
+      },
+      "expected": "both unavailable-data disclosures present"
+    }
+  ]
+}

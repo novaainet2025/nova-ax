@@ -1,0 +1,70 @@
+{
+  "observedAt": "2026-07-31T02:41:32.870Z",
+  "sqliteIntegrityCheck": "ok",
+  "scope": {
+    "company_id": "org_technology-porting",
+    "team_id": "team_tech-port-05-upgrade-regression",
+    "team_name": "05 Upgrade Regression",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-31T02:40:15.570Z"
+  },
+  "directive": {
+    "id": "vdir_7b678295-e077-4158-8577-31645823ac0b",
+    "company_id": "org_technology-porting",
+    "team_id": "team_tech-port-05-upgrade-regression",
+    "subject_task_id": "task_Lc6M0v8dnAvDL5vI",
+    "loop_id": "",
+    "type": "audit_required",
+    "status": "queued",
+    "work_report_id": "completion_audit_task_Lc6M0v8dnAvDL5vI",
+    "task_id": null,
+    "dispatched_at": null,
+    "last_error": "NCO audit task status unavailable: fetch failed",
+    "attempt_count": 8,
+    "created_at": "2026-07-30T20:21:01.067Z",
+    "updated_at": "2026-07-31T01:50:24.459Z"
+  },
+  "priorRuns": [],
+  "priorCompletion": null,
+  "initialOpenLoops": [],
+  "predecessorLoop": {
+    "id": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+    "original_run_id": "vrun_4822538d-14fb-4e05-863d-601b17c71e17",
+    "task_id": "task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b",
+    "source_actor_id": "nova-ax-audit-commander",
+    "status": "completed",
+    "current_iteration": 1,
+    "max_iterations": 5,
+    "latest_run_id": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+    "created_at": "2026-07-30T17:49:10.565Z",
+    "updated_at": "2026-07-30T17:51:33.804Z"
+  },
+  "predecessorAttempt": {
+    "id": "vattempt_474ff3da-1c29-4ab5-8fb7-4d119e33660a",
+    "loop_id": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+    "iteration": 1,
+    "actor_id": "nova-ax-audit-commander",
+    "run_id": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+    "decision": "approved",
+    "created_at": "2026-07-30T17:51:33.804Z"
+  },
+  "nco": {
+    "sqliteIntegrityCheck": "ok",
+    "task": {
+      "id": "task_Lc6M0v8dnAvDL5vI",
+      "status": "reviewing",
+      "assignedTo": "agy",
+      "teamId": "team_tech-port-05-upgrade-regression",
+      "organizationId": "org_technology-porting",
+      "verificationStatus": "pending",
+      "responseSha256": "71e4aade102c7fe46f830deb32685b6f77b890e017ae963487377c8909ebb60a",
+      "reportedRunId": "vrun_83a1b41c-b2e1-4569-8bc3-ab4591a329d4",
+      "reportedRunExists": false,
+      "reportedReceiptId": "vrcpt_b1d8f54c-7c0b-4f9e-a0e6-e41c49b6d8a2",
+      "reportedReceiptExists": false,
+      "updatedAt": "2026-07-31 02:40:57",
+      "completedAt": null
+    }
+  }
+}

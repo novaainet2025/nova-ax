@@ -1,0 +1,401 @@
+{
+  "generatedAt": "2026-07-30T10:54:58.199Z",
+  "taskId": "task_F9mqqIHEz73t0gjO",
+  "companyId": "org_research",
+  "teamId": "team_research-discovery",
+  "runId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c",
+  "receiptId": "vrcpt_a6c23929-715d-4895-9853-acafe557810f",
+  "decision": "approved",
+  "passedInstitutions": 6,
+  "institutions": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "77f06d77d401b9377505b2738f633adb389494f266e834e2c760f9db9bd733c6"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "58d10406836003d682857f281f97649a0788d4ab38f6e13df8754f47df3f546a"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "b2bf77436cee4cc64464141db45214a39071058d2bd1d568f6bb9860498c3d64"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "29d081a2145104b091ed520ae6f612aa428a7a094680f7767bc59fb3989a48f0",
+        "58d10406836003d682857f281f97649a0788d4ab38f6e13df8754f47df3f546a",
+        "77f06d77d401b9377505b2738f633adb389494f266e834e2c760f9db9bd733c6",
+        "ddbb8c88922c70dfbb2067324fdc0b92670e9f4a559214e89f8dea79b12b4ae5",
+        "b2bf77436cee4cc64464141db45214a39071058d2bd1d568f6bb9860498c3d64",
+        "717b9f9f6ae036d9d2f73922a876a9499f951c4425ac3f578bd4e0cbb982744d",
+        "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3",
+        "6e865551678e178535d197baa37a11a44b400d09b160191f623c44e13e03040f"
+      ]
+    }
+  ],
+  "failures": [],
+  "oversightBefore": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 1,
+      "approved": 0,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 0,
+      "activeScopes": 1,
+      "compliantScopes": 0,
+      "unverifiedScopes": 1,
+      "failedScopes": 1,
+      "activeRemediationLoops": 1,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 2,
+      "completedDirectives": 0,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "total": 1,
+        "approved": 0,
+        "rejected": 1
+      }
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+        "taskId": "task_F9mqqIHEz73t0gjO",
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "actorId": "cursor-agent",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T10:53:55.395Z"
+      }
+    ],
+    "failureQueue": [
+      {
+        "runId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+        "taskId": "task_F9mqqIHEz73t0gjO",
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "actorId": "cursor-agent",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T10:53:55.395Z"
+      }
+    ],
+    "unverifiedScopeQueue": [
+      {
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "teamName": "탐색·수집팀 (Discovery)",
+        "scopeType": "team",
+        "latestStatus": "rejected",
+        "unresolvedFailures": 1,
+        "lastSeenAt": "2026-07-30T10:50:54.821Z"
+      }
+    ],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+        "originalRunId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+        "taskId": "task_F9mqqIHEz73t0gjO",
+        "ownerCompanyId": "org_research",
+        "ownerTeamId": "team_research-discovery",
+        "actorId": "cursor-agent",
+        "status": "action_required",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "createdAt": "2026-07-30T10:53:55.404Z",
+        "updatedAt": "2026-07-30T10:53:55.404Z",
+        "actions": [
+          {
+            "id": "vaction_b91a3daaf216cccc097f8596fa7810e6",
+            "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+            "iteration": 1,
+            "ownerCompanyId": "org_research",
+            "ownerTeamId": "team_research-discovery",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          }
+        ],
+        "attempts": []
+      }
+    ],
+    "nextActions": [
+      {
+        "id": "vaction_b91a3daaf216cccc097f8596fa7810e6",
+        "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+        "iteration": 1,
+        "ownerCompanyId": "org_research",
+        "ownerTeamId": "team_research-discovery",
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "pending"
+      }
+    ],
+    "directives": [
+      {
+        "id": "vdir_a2f81095-6182-4d02-97d3-b6128ed4c658",
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "subjectTaskId": null,
+        "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+        "type": "remediation",
+        "status": "dispatched",
+        "workReportId": "remediation_vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f_1",
+        "taskId": "task_vTjDFPbCGtc4g6JL",
+        "dispatchedAt": "2026-07-30T10:54:07.943Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_511882cf-723a-43c0-bb09-86bb8f326354",
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "dispatched",
+        "workReportId": "audit_req_org_research_team_research-discovery",
+        "taskId": "task_F9mqqIHEz73t0gjO",
+        "dispatchedAt": "2026-07-30T10:44:38.560Z",
+        "lastError": null,
+        "attemptCount": 2,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 1,
+      "coveredByDirectiveOrLoop": 1,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T10:50:54.823Z",
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 101,
+        "registeredActiveScopes": 101,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  },
+  "completionEvent": {
+    "httpStatus": 200,
+    "firstAttemptHttpStatus": 409,
+    "firstAttemptError": "active remediation loop must be completed before receipt consumption: vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+    "response": {
+      "ok": true,
+      "id": "0ab101ee-75ab-418c-a712-311e20a77692",
+      "status": "task_complete"
+    },
+    "remediationLoopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+    "loopAttemptRunId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c"
+  },
+  "rejectedRunId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+  "rejectedRunFailures": [
+    {
+      "institution": "validation",
+      "failure": "mandatory UI inspection classification is missing"
+    }
+  ],
+  "hashes": {
+    "artifact": "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3",
+    "sourceObservation": "29d081a2145104b091ed520ae6f612aa428a7a094680f7767bc59fb3989a48f0",
+    "measurement": "77f06d77d401b9377505b2738f633adb389494f266e834e2c760f9db9bd733c6",
+    "performance": "ddbb8c88922c70dfbb2067324fdc0b92670e9f4a559214e89f8dea79b12b4ae5",
+    "testOutput": "58d10406836003d682857f281f97649a0788d4ab38f6e13df8754f47df3f546a",
+    "guard": "b2bf77436cee4cc64464141db45214a39071058d2bd1d568f6bb9860498c3d64",
+    "integrity": "717b9f9f6ae036d9d2f73922a876a9499f951c4425ac3f578bd4e0cbb982744d",
+    "goal": "6e865551678e178535d197baa37a11a44b400d09b160191f623c44e13e03040f"
+  },
+  "evidencePaths": {
+    "sourceObservation": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/source-observation.json",
+    "measurement": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/machine-measurement.json",
+    "performance": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/performance-test-run.json",
+    "testOutput": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/artifact-verification-test.log",
+    "guard": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/optimization-regression-guard.json",
+    "auditArtifact": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/audit-artifact.json",
+    "integrity": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/independent-integrity-attestation.json",
+    "goal": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/goal-attestation.json"
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {"id": "inspection", "name": "검사기관", "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"},
+      {"id": "validation", "name": "검증기관", "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"},
+      {"id": "measurement", "name": "실측기관", "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"},
+      {"id": "performance", "name": "성능테스트기관", "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"},
+      {"id": "optimization", "name": "최적화기관", "mandate": "기준선 대비 개선과 무회귀를 검증"},
+      {"id": "goal", "name": "목표달성 체크기관", "mandate": "모든 요구사항과 실제 증거의 연결을 검증"}
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 2,
+      "approved": 1,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 3,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {"companyId": "org_research", "teamId": "team_research-discovery", "total": 2, "approved": 1, "rejected": 1}
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+        "taskId": "task_F9mqqIHEz73t0gjO",
+        "companyId": "org_research",
+        "teamId": "team_research-discovery",
+        "actorId": "cursor-agent",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T10:53:55.395Z"
+      }
+    ],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+        "status": "completed",
+        "latestRunId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c"
+      }
+    ],
+    "nextActions": [],
+    "directives": [
+      {"id": "vdir_5eacbf29-935f-467f-906d-72cc9c1cae37", "type": "audit_required", "status": "completed"},
+      {"id": "vdir_a2f81095-6182-4d02-97d3-b6128ed4c658", "type": "remediation", "status": "completed"},
+      {"id": "vdir_511882cf-723a-43c0-bb09-86bb8f326354", "type": "audit_required", "status": "completed"}
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "enforcementActive": true
+    }
+  }
+}

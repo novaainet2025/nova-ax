@@ -1,0 +1,265 @@
+{
+  "auditCompletedAt": "2026-07-30T09:52:30.193Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-architecture",
+    "taskId": "task_3tpMcA_3bdrVaA52"
+  },
+  "verificationRun": {
+    "httpStatus": 200,
+    "runId": "vrun_7a76316b-8081-490e-8302-2c595d2436d3",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_ac5b291d-c977-406e-873d-ec17ae2b84c8",
+    "issuedAt": "2026-07-30T09:52:30.131Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "6206b3e1bfa52050cf332ae50cc9900cd3e577e732e277e0960f63ae0be2a15d"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "fb47eb07f5b2c70652a38a6f7493cc1b982afa96919b1342a83bbfd2d01610c0"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "6a53e7dba0e7274db9795ab09e0e28142edf5d694bbf1309716a97fd4589507e"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9",
+          "6206b3e1bfa52050cf332ae50cc9900cd3e577e732e277e0960f63ae0be2a15d",
+          "7cd4559e67a1d0deab10a493c06fec7866cd0aad41232cc60bec0d090c12955c"
+        ]
+      }
+    ],
+    "failures": [],
+    "remediationLoop": null
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-architecture/2026-07-30/audit-artifact.json",
+  "artifactSha256": "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9",
+  "testExitCode": 0,
+  "testDurationMs": 4908,
+  "loopAttempt": {
+    "loopId": "vloop_dc5972f2-c9a0-4854-a690-69f830da766e",
+    "httpStatus": 200,
+    "status": "completed",
+    "currentIteration": 1,
+    "attempts": 1
+  },
+  "loopStatus": "completed",
+  "completionEvent": {
+    "httpStatus": 200,
+    "activityId": "97f37795-7154-4ef5-b39b-8a665131bb9f",
+    "receiptConsumed": true,
+    "body": {
+      "ok": true,
+      "id": "97f37795-7154-4ef5-b39b-8a665131bb9f",
+      "status": "task_complete"
+    }
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 4,
+      "approved": 3,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 2,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-architecture",
+        "total": 4,
+        "approved": 3,
+        "rejected": 1
+      }
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_59223700-9b24-46d4-940a-598db0977b80",
+        "taskId": "task_3tpMcA_3bdrVaA52",
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-architecture",
+        "actorId": "cursor-agent",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T09:50:52.017Z"
+      }
+    ],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_dc5972f2-c9a0-4854-a690-69f830da766e",
+        "originalRunId": "vrun_59223700-9b24-46d4-940a-598db0977b80",
+        "taskId": "task_3tpMcA_3bdrVaA52",
+        "ownerCompanyId": "org_nco-engineering",
+        "ownerTeamId": "team_gov-engineering-architecture",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_7a76316b-8081-490e-8302-2c595d2436d3",
+        "createdAt": "2026-07-30T09:50:52.019Z",
+        "updatedAt": "2026-07-30T09:52:30.197Z",
+        "actions": [
+          {
+            "id": "vaction_16e64d9d8e6aaa37170075e81a84e9ba",
+            "loopId": "vloop_dc5972f2-c9a0-4854-a690-69f830da766e",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-engineering",
+            "ownerTeamId": "team_gov-engineering-architecture",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_24327d4b-1a9b-4789-86db-141d8ecbc55a",
+            "loopId": "vloop_dc5972f2-c9a0-4854-a690-69f830da766e",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_7a76316b-8081-490e-8302-2c595d2436d3",
+            "criteria": [
+              {
+                "actionId": "vaction_16e64d9d8e6aaa37170075e81a84e9ba",
+                "evidenceHashes": [
+                  "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T09:52:30.197Z"
+          }
+        ]
+      }
+    ],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_b7b42096-4fe7-405c-9169-94635e07a5d6",
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-architecture",
+        "loopId": "vloop_dc5972f2-c9a0-4854-a690-69f830da766e",
+        "type": "remediation",
+        "status": "completed",
+        "workReportId": "remediation_vloop_dc5972f2-c9a0-4854-a690-69f830da766e_1",
+        "taskId": "task_ZC6uxpxg6wizUyTM",
+        "dispatchedAt": "2026-07-30T09:51:11.236Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_efa00c3c-e4e4-4991-8340-49a790112200",
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-architecture",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nco-engineering_team_gov-engineering-architecture",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": null,
+        "attemptCount": 0,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T09:51:12.308Z"
+    }
+  }
+}

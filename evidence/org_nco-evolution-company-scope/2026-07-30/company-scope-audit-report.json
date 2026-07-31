@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-company-scope-six-institution-audit",
+  "status": "final",
+  "commander": "Supreme Verification Commander",
+  "scope": {
+    "companyId": "org_nco-evolution",
+    "teamId": "company-scope",
+    "scopeType": "company",
+    "teams": [
+      "team_gov-evolution-learning",
+      "team_gov-evolution-memory",
+      "team_gov-evolution-evaluation",
+      "team_gov-evolution-improvement",
+      "team_gov-evolution-skills"
+    ]
+  },
+  "directive": {
+    "taskId": "task_gU6Yz0Otd_-Te2ex",
+    "directiveId": "vdir_83c953c9-397b-4041-b250-1be991a2352e"
+  },
+  "startedAt": "2026-07-30T11:53:38.559Z",
+  "completedAt": "2026-07-30T11:53:39.258Z",
+  "evidencePolicy": "machine evidence only; work reports and natural-language claims excluded from the evidence set",
+  "workProductSurface": {
+    "declaredCount": 37,
+    "presentAndNonEmptyCount": 37,
+    "draftFlaggedCount": 0,
+    "byTeam": [
+      {
+        "teamId": "team_gov-evolution-learning",
+        "count": 7,
+        "bytes": 64283
+      },
+      {
+        "teamId": "team_gov-evolution-memory",
+        "count": 7,
+        "bytes": 7294
+      },
+      {
+        "teamId": "team_gov-evolution-evaluation",
+        "count": 9,
+        "bytes": 19089
+      },
+      {
+        "teamId": "team_gov-evolution-improvement",
+        "count": 6,
+        "bytes": 118895
+      },
+      {
+        "teamId": "team_gov-evolution-skills",
+        "count": 7,
+        "bytes": 105304
+      },
+      {
+        "teamId": "company-scope",
+        "count": 1,
+        "bytes": 54255
+      }
+    ],
+    "evidenceSha256": "b121f6287889fcaf24a9e5ccf34fb03b38cd5d30ed0cab8148e63144b6725177"
+  },
+  "companyKpis": {
+    "metrics": [
+      {
+        "name": "nco_evolution_company_work_products_reobserved",
+        "unit": "artifacts",
+        "baseline": 0,
+        "current": 37,
+        "target": 37,
+        "direction": "higher_is_better",
+        "sampleSize": 37,
+        "source": "filesystem re-observation (sha256 recomputed per file)",
+        "delta": 37,
+        "targetMet": true
+      },
+      {
+        "name": "nco_evolution_company_completed_tasks",
+        "unit": "tasks",
+        "baseline": 68,
+        "current": 85,
+        "target": 68,
+        "direction": "higher_is_better",
+        "sampleSize": 85,
+        "source": "nco.db tasks (teams team_gov-evolution-learning, team_gov-evolution-memory, team_gov-evolution-evaluation, team_gov-evolution-improvement, team_gov-evolution-skills)",
+        "delta": 17,
+        "targetMet": true
+      },
+      {
+        "name": "nco_evolution_company_completed_remediation_loops",
+        "unit": "loops",
+        "baseline": 0,
+        "current": 6,
+        "target": 0,
+        "direction": "higher_is_better",
+        "sampleSize": 6,
+        "source": "nova-ax.db verification_loops completed for org_nco-evolution",
+        "delta": 6,
+        "targetMet": true
+      },
+      {
+        "name": "nco_evolution_team_scopes_six_of_six",
+        "unit": "teams",
+        "baseline": 0,
+        "current": 5,
+        "target": 5,
+        "direction": "higher_is_better",
+        "sampleSize": 5,
+        "source": "distinct evolution teams with approved 6/6 verification runs",
+        "delta": 5,
+        "targetMet": true
+      }
+    ],
+    "evidenceSha256": "b95749bcd1c35e3a49b936c0dc34f8013b7706465449a67939aab8fee4b956e9"
+  },
+  "executedTests": {
+    "runs": [
+      {
+        "name": "nova-ax-verification-gate-suite",
+        "exitCode": 0,
+        "durationMs": 7000
+      },
+      {
+        "name": "nco-evolution-json-work-product-integrity",
+        "exitCode": 0,
+        "durationMs": 208
+      }
+    ],
+    "evidenceSha256": "c9de99aae27fea00c86ee54bcde7ed1f68164ff44b8646822d622d4a0db54f02"
+  },
+  "verificationPosture": {
+    "activeScopes": [
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "company-scope",
+        "team_name": "NCO Learning and Evolution Company",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-evaluation",
+        "team_name": "Evaluation and Simulation",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-improvement",
+        "team_name": "Self-Improvement Laboratory",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-learning",
+        "team_name": "Continuous Learning",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-memory",
+        "team_name": "Knowledge and Memory Stewardship",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-skills",
+        "team_name": "Skill Academy and Capability Transfer",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      }
+    ],
+    "priorVerificationRuns": [
+      {
+        "id": "vrun_d9a2dcf1-2126-498e-bf7b-a02045b65b09",
+        "task_id": "task_gU6Yz0Otd_-Te2ex",
+        "team_id": "company-scope",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T11:39:20.487Z"
+      },
+      {
+        "id": "vrun_0915f4e1-bc81-4171-810c-e5f5c413310f",
+        "task_id": "task_gU6Yz0Otd_-Te2ex",
+        "team_id": "company-scope",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T11:39:18.433Z"
+      },
+      {
+        "id": "vrun_428f498e-2a84-4cfc-b711-008ae0c9d340",
+        "task_id": "task_gU6Yz0Otd_-Te2ex",
+        "team_id": "company-scope",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-07-30T11:37:41.263Z"
+      },
+      {
+        "id": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+        "task_id": "task_gU6Yz0Otd_-Te2ex",
+        "team_id": "company-scope",
+        "status": "rejected",
+        "passed_institutions": 2,
+        "created_at": "2026-07-30T11:34:54.175Z"
+      },
+      {
+        "id": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+        "task_id": "task_gU6Yz0Otd_-Te2ex",
+        "team_id": "company-scope",
+        "status": "rejected",
+        "passed_institutions": 2,
+        "created_at": "2026-07-30T11:34:52.755Z"
+      },
+      {
+        "id": "vrun_e0e627e6-1c3f-4df2-8e24-7fe502540cb9",
+        "task_id": "task__IhkK9T9s085QlyT",
+        "team_id": "team_gov-evolution-learning",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T11:32:03.572Z"
+      },
+      {
+        "id": "vrun_b8513ba6-d86c-4d06-be97-cc425946fb64",
+        "task_id": "task__IhkK9T9s085QlyT",
+        "team_id": "team_gov-evolution-learning",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T10:51:36.198Z"
+      },
+      {
+        "id": "vrun_cd11cf89-37ec-44b4-9123-c2bc21c00f2a",
+        "task_id": "task_gov_evolution_memory",
+        "team_id": "team_gov-evolution-memory",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T09:41:24.257Z"
+      },
+      {
+        "id": "vrun_b4d90b5f-8797-4a8e-a2e7-24057814aed0",
+        "task_id": "task_gov_evolution_memory",
+        "team_id": "team_gov-evolution-memory",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:49:38.588Z"
+      },
+      {
+        "id": "vrun_55336278-f40a-426a-9143-6facb2104b53",
+        "task_id": "task_gov_evolution_memory",
+        "team_id": "team_gov-evolution-memory",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-07-30T08:49:24.356Z"
+      },
+      {
+        "id": "vrun_97f607db-4aac-4078-9225-1a9b540b5008",
+        "task_id": "task_k3A4UTcYGBJpJZ_K",
+        "team_id": "team_gov-evolution-skills",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:11:05.774Z"
+      },
+      {
+        "id": "vrun_599e95c4-5ce2-40c4-acae-968a87d1a05b",
+        "task_id": "task_p7FNVqWeBQK7tu-i",
+        "team_id": "team_gov-evolution-improvement",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:03:22.698Z"
+      },
+      {
+        "id": "vrun_f86abfbf-b53a-41c3-ba61-5344c85564e7",
+        "task_id": "task_p7FNVqWeBQK7tu-i",
+        "team_id": "team_gov-evolution-improvement",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:03:04.224Z"
+      },
+      {
+        "id": "vrun_e6aea119-8a79-48b3-82f3-e9645834ed59",
+        "task_id": "task_yRDfIvg60k_d6nbN",
+        "team_id": "team_gov-evolution-evaluation",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:03:00.429Z"
+      },
+      {
+        "id": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+        "task_id": "task_yRDfIvg60k_d6nbN",
+        "team_id": "team_gov-evolution-evaluation",
+        "status": "rejected",
+        "passed_institutions": 3,
+        "created_at": "2026-07-30T08:01:55.893Z"
+      },
+      {
+        "id": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+        "task_id": "task_k3A4UTcYGBJpJZ_K",
+        "team_id": "team_gov-evolution-skills",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T07:57:09.874Z"
+      },
+      {
+        "id": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+        "task_id": "task_k3A4UTcYGBJpJZ_K",
+        "team_id": "team_gov-evolution-skills",
+        "status": "rejected",
+        "passed_institutions": 4,
+        "created_at": "2026-07-30T07:55:36.040Z"
+      },
+      {
+        "id": "vrun_9c1f4761-eab4-48f1-abb5-a7f1523d38ab",
+        "task_id": "task_gov_evolution_memory",
+        "team_id": "team_gov-evolution-memory",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T07:48:44.513Z"
+      },
+      {
+        "id": "vrun_10b80b5d-2008-4836-b0b4-021312666d63",
+        "task_id": "task_gov_evolution_memory",
+        "team_id": "team_gov-evolution-memory",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T07:43:02.976Z"
+      },
+      {
+        "id": "vrun_f5d4c876-f7d7-4805-a492-3766f9dc1cdd",
+        "task_id": "task_r2wmynbAjiwzvZmo",
+        "team_id": "team_gov-evolution-memory",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T07:43:02.962Z"
+      }
+    ],
+    "openRemediationLoops": [],
+    "consumedCompletionReceipts": 12
+  },
+  "regressionGuard": {
+    "passed": true,
+    "regressedTasks": [],
+    "evidenceSha256": "7c1c3b700a52267df8b0be8ed57abd14e006aa319c1153dea237457d13dc333b"
+  },
+  "requirements": [
+    {
+      "id": "nco-evolution-company-scope-work-products-observed",
+      "statement": "all 37 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b121f6287889fcaf24a9e5ccf34fb03b38cd5d30ed0cab8148e63144b6725177"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b95749bcd1c35e3a49b936c0dc34f8013b7706465449a67939aab8fee4b956e9"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c9de99aae27fea00c86ee54bcde7ed1f68164ff44b8646822d622d4a0db54f02"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-regression-free",
+      "statement": "no approval regression and no negative KPI delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7c1c3b700a52267df8b0be8ed57abd14e006aa319c1153dea237457d13dc333b"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-no-open-remediation-loop",
+      "statement": "no active remediation loop is open for this company-scope at submission time",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b95749bcd1c35e3a49b936c0dc34f8013b7706465449a67939aab8fee4b956e9",
+        "7c1c3b700a52267df8b0be8ed57abd14e006aa319c1153dea237457d13dc333b"
+      ]
+    }
+  ],
+  "overallMachineVerdict": "all-requirements-met"
+}

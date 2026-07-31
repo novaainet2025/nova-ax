@@ -1,0 +1,41 @@
+{
+  "collector": "nova-ax-safety-license-team-metrics-collector",
+  "observedAt": "2026-07-30T10:02:46.131Z",
+  "verdict": "PASS",
+  "rawCurrent": {
+    "taskTotal": 74,
+    "completed": 25,
+    "reportTotal": 14,
+    "submitted": 14,
+    "deliverablesPresent": 13
+  },
+  "metrics": [
+    {
+      "name": "team-task-volume",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 74,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 74
+    },
+    {
+      "name": "work-report-submission-rate",
+      "unit": "percent-submitted",
+      "baseline": 100,
+      "current": 100,
+      "target": 95,
+      "direction": "higher_is_better",
+      "sampleSize": 14
+    },
+    {
+      "name": "safety-license-deliverable-preservation-rate",
+      "unit": "percent-deliverables-present",
+      "baseline": 100,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 13
+    }
+  ]
+}

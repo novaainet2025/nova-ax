@@ -1,0 +1,34 @@
+{
+  "state": "final",
+  "scope": {
+    "companyId": "org_knowledge-diet",
+    "teamId": "team_kd-quality-hygiene"
+  },
+  "bindings": [
+    {
+      "requirement": "kd-corpus-hygiene-index-published",
+      "evidence": "kd-hygiene-report.json",
+      "sha256": "6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0"
+    },
+    {
+      "requirement": "kd-hygiene-scan-non-vacuous",
+      "evidence": "negative-control.stdout",
+      "sha256": "323ab043e68fd68d99efbf1886d69299fc05f712ed43e685640ee4c74cf44673"
+    },
+    {
+      "requirement": "kd-artifact-integrity-cross-tool",
+      "evidence": "integrity-attestation.txt",
+      "sha256": "dd92441f4fbeab410ec05ba8e3b84ee835a524fbf930bbeaa939a634083a5327"
+    },
+    {
+      "requirement": "kd-no-regression-determinism",
+      "evidence": "regression-guard.json",
+      "sha256": "5be278ed6ea4ebb22106fc969c5b1d7c61055b6473ac6d0d2152778fa2410b34"
+    },
+    {
+      "requirement": "kd-baseline-bound-to-machine-record",
+      "evidence": "scope-baseline.json",
+      "sha256": "744a2a7a86397b9d4dfba53318d6d162ab08ba8088afa94c4118d8ae50246533"
+    }
+  ]
+}

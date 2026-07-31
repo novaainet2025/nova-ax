@@ -1,0 +1,138 @@
+{
+  "taskId": "task_jFQCfn9jJluzvOBl",
+  "companyId": "org_sns-blog",
+  "teamId": "company-scope",
+  "actorId": "nova-ax-verification-commander",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog-company-scope/2026-07-30/company-scope-audit-report.json",
+    "expectedSha256": "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "company-scope-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:53:32.456Z",
+      "evidenceHash": "342c4fe010a714ce48e4ae3b20d5d6c566fbd390974c64c9100197360f926876"
+    }
+  },
+  "measurements": [
+    {
+      "name": "company_approved_verification_runs",
+      "unit": "runs",
+      "baseline": 7,
+      "current": 10,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:53:09.536Z",
+        "evidenceHash": "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+      }
+    },
+    {
+      "name": "company_completed_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 3,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:53:09.536Z",
+        "evidenceHash": "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+      }
+    },
+    {
+      "name": "company_live_publication_surface_reachable",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 11,
+      "target": 11,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "company-scope-live-surface-prober",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:53:08.989Z",
+        "evidenceHash": "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-gate-suite",
+      "exitCode": 0,
+      "durationMs": 12000,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "72119add58f396845a4a8d430c66e785e253b252cf99a25b7012dcb32d811884",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-verification-suite-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:53:09.538Z",
+        "evidenceHash": "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "company-scope-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:53:09.537Z",
+      "evidenceHash": "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+    }
+  },
+  "requirements": [
+    {
+      "id": "company-scope-live-publication-surface",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+      ]
+    },
+    {
+      "id": "company-scope-verification-kpi-improvement",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+      ]
+    },
+    {
+      "id": "company-scope-executed-test-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8"
+      ]
+    },
+    {
+      "id": "company-scope-regression-free",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "company-scope-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:54:55.103Z",
+      "evidenceHash": "5b62453b09853001e7e160d60d1547a2ac96eb50bfccfa1976ff56dc3268efa2"
+    }
+  }
+}

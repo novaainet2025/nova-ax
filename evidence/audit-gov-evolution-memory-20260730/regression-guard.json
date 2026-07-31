@@ -1,0 +1,29 @@
+{
+  "monitor": "optimization-regression-monitor",
+  "observedAt": "2026-07-30T06:40:43.622Z",
+  "regressionGuardPassed": true,
+  "baselineCapturedAt": "2026-07-30T06:36:22.077Z",
+  "observed": {
+    "documentRows": 36,
+    "distinctContent": 36,
+    "ftsRows": 36,
+    "ftsJoinable": 36,
+    "documentsMissingSource": 0,
+    "distinctSources": 7,
+    "memories": 5,
+    "integrity": "ok",
+    "liveRetrievalHits": 3,
+    "liveError": null
+  },
+  "checks": {
+    "no distinct knowledge lost": true,
+    "duplicate rows eliminated": true,
+    "provenance coverage did not regress": true,
+    "all sources still represented": true,
+    "search index in sync with documents": true,
+    "memories table untouched": true,
+    "database integrity ok": true,
+    "live retrieval still returns results": true
+  },
+  "regressions": []
+}

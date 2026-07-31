@@ -1,0 +1,75 @@
+{
+  "source": "/Users/nova-ai/project/nco/db/nco.db",
+  "team": {
+    "id": "team_gov-command-collaboration",
+    "organization_id": "org_nco-command",
+    "name": "Collaboration Mesh and Protocol",
+    "slug": "gov-command-collaboration",
+    "description": "Maintain handoffs, leases, shared context, conflict resolution, and inter-team protocols.",
+    "lead": "claude-code",
+    "charter": "팀 간 handoff 패킷, 파일 소유권·lease, 메시지 규약, 의사결정 로그와 충돌 해결을 관리한다. done/status/error 응답을 새 태스크로 재변환하지 않고, 출처와 책임자가 없는 합의를 승인으로 간주하지 않는다.",
+    "is_active": 1
+  },
+  "taskCounts": [
+    {
+      "status": "completed",
+      "count": 18
+    },
+    {
+      "status": "failed",
+      "count": 1
+    },
+    {
+      "status": "reviewing",
+      "count": 1
+    },
+    {
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "workReportCounts": [
+    {
+      "status": "missed",
+      "count": 1
+    },
+    {
+      "status": "submitted",
+      "count": 9
+    }
+  ],
+  "subject": {
+    "id": "task_RvTZYBC8A1BpvdHF",
+    "status": "reviewing",
+    "responseBytes": 290,
+    "responseSha256": "39244cc1173e838d1dcbccb64094c2e5c5e79cc0799dd79f4686b3b772d9a542"
+  },
+  "workReport": {
+    "id": "wr_DsXYzTbYKQ7xLS9z",
+    "status": "missed",
+    "submitted_at": null,
+    "lateness_minutes": 0,
+    "body_bytes": 0,
+    "source_task_id": "task_RvTZYBC8A1BpvdHF",
+    "report_date": "2026-07-31",
+    "report_slot": "am",
+    "was_missed": null
+  },
+  "failedTasks7d": [
+    {
+      "id": "task_dMSuEP_C3fEsa8Ic",
+      "status": "failed",
+      "assigned_to": "claude-code",
+      "error_head": "orphaned: server restart (poison — requeued 2x)",
+      "created_at": "2026-07-30 23:44:30"
+    }
+  ],
+  "baselineCompletedFromPrompt": 17,
+  "currentCompletedFromDb": 18,
+  "totalTasksFromDb": 21,
+  "openRemediationLoops": 0,
+  "independentHttpProbesOk": 5,
+  "directiveId": "vdir_d3c2084a-1761-4898-8abe-749b11671a6b",
+  "auditTaskId": "task_tSTzSl5zvEyT6nIg",
+  "observedAt": "2026-07-31T04:37:09.316Z"
+}

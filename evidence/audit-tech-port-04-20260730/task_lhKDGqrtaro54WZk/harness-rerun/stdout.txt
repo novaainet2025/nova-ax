@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "tool": "nova-ax-techport04-baseline-benchmark-audit",
+  "producer": "node-techport04-audit-collector",
+  "machineProduced": true,
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-04-baseline-benchmark",
+  "observedAt": "2026-07-30T23:16:20.539Z",
+  "sources": {
+    "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+    "ncoRepoHead": "1cbe199c362c7f81ceda71e2c0469400fe620200",
+    "gitDirty": "M src/core/team-scorer.test.ts\n M src/core/team-scorer.ts"
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/docs/self-improve/tech-port-04-baseline-benchmark-cycle2-2026-07-24.md",
+      "bytes": 10033,
+      "modifiedAt": "2026-07-29T12:15:08.548Z",
+      "sha256": "c385fe2d8a23b493bb963a3216a426d173172f1dc1517e844be96cb2bb987dd3"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/core/team-scorer.ts",
+      "bytes": 47255,
+      "modifiedAt": "2026-07-30T11:30:21.809Z",
+      "sha256": "c8402ffac000e9c582c3b82cd4f81fbea98850c4de561fdbb99a929e4528fc05"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/core/team-scorer.test.ts",
+      "bytes": 43347,
+      "modifiedAt": "2026-07-30T11:35:17.296Z",
+      "sha256": "bcc857f52b6015c8afe99ba0ed1941de54e2e083f53cd49668d46d0fe9b4d44e"
+    }
+  ],
+  "gatewayDownFix": {
+    "clausePresent": true,
+    "fixCommit": "8ed32bf1de76726b0efb758478b0f2ff03a69d17",
+    "fixCommittedAt": "2026-07-24T12:25:51+09:00",
+    "baselineCount": 0,
+    "currentCount": 1,
+    "gatewayTestPassed": 1
+  },
+  "suite": {
+    "name": "team-scorer-regression-suite",
+    "command": "npx vitest run src/core/team-scorer.test.ts --reporter=json --outputFile=/Users/nova-ai/project/nova-ax/evidence/audit-tech-port-04-20260730/task_lhKDGqrtaro54WZk/harness-rerun/vitest-team-scorer.json",
+    "commandHash": "8168f9d97e66f18dfb4e068f056ef879f2b1457feead500d6eeeb9a52390c923",
+    "exitCode": 0,
+    "durationMs": 1600,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/audit-tech-port-04-20260730/task_lhKDGqrtaro54WZk/harness-rerun/vitest-team-scorer.log",
+    "outputHash": "67aa6480ade2b81f811595677d637468fdf8ed2ea948d0f13c8a4c6e5c614b17",
+    "outputBytes": 443,
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "success": true,
+    "reportSha256": "fc26995438b494cfdb1d12769cf4dbe07dbbecf927fb430e06199d7975a5f128"
+  },
+  "build": {
+    "name": "typescript-noemit-build",
+    "command": "npx tsc --noEmit",
+    "commandHash": "81940cc0844279f0d90d852e821a172d335ba1f607826deed7dfcc0ce2bbd8d3",
+    "exitCode": 0,
+    "durationMs": 6483,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/audit-tech-port-04-20260730/task_lhKDGqrtaro54WZk/harness-rerun/tsc-noemit.log",
+    "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "outputBytes": 0,
+    "errorCount": 0
+  },
+  "reportCompliance": {
+    "due": 14,
+    "submitted": 13,
+    "late": 0,
+    "missed": 1,
+    "submittedWithBody": 13,
+    "outstanding": [
+      {
+        "id": "wr_KgQ6oSYIYGKqDOqh",
+        "date": "2026-07-26",
+        "slot": "am",
+        "status": "missed",
+        "submittedAt": "",
+        "bodyBytes": 0
+      }
+    ],
+    "receiptRatePercent": 92.86,
+    "bodyPersistenceRatePercent": 100
+  },
+  "taskOutcomes": {
+    "byStatus": [
+      {
+        "status": "completed",
+        "count": 37
+      },
+      {
+        "status": "failed",
+        "count": 3
+      },
+      {
+        "status": "running",
+        "count": 1
+      },
+      {
+        "status": "timed_out",
+        "count": 1
+      }
+    ],
+    "terminalTasks": 41,
+    "completedTasks": 37,
+    "completionRatePercent": 90.24,
+    "verificationDirectiveTasks": [
+      {
+        "id": "task_rg17J_ewZDDIsWs0",
+        "status": "failed"
+      },
+      {
+        "id": "task_Qi_Z-6W20vrqx8N5",
+        "status": "failed"
+      },
+      {
+        "id": "task_JPMfI6zjwxM3_jEn",
+        "status": "failed"
+      }
+    ],
+    "duplicateFanoutTasks": [
+      {
+        "id": "task_rg17J_ewZDDIsWs0",
+        "status": "failed",
+        "workReportId": "audit_req_org_technology-porting_team_tech-port-04-baseline-benchmark",
+        "completedSiblingTaskId": "task_wSUPzZfD7QaFTclL"
+      },
+      {
+        "id": "task_rg17J_ewZDDIsWs0",
+        "status": "failed",
+        "workReportId": "audit_req_org_technology-porting_team_tech-port-04-baseline-benchmark",
+        "completedSiblingTaskId": "task_QSHP2da0UJhc5fNp"
+      },
+      {
+        "id": "task_rg17J_ewZDDIsWs0",
+        "status": "failed",
+        "workReportId": "audit_req_org_technology-porting_team_tech-port-04-baseline-benchmark",
+        "completedSiblingTaskId": "task_C5mFFMboM3iKSU7Z"
+      },
+      {
+        "id": "task_rg17J_ewZDDIsWs0",
+        "status": "failed",
+        "workReportId": "audit_req_org_technology-porting_team_tech-port-04-baseline-benchmark",
+        "completedSiblingTaskId": "task_K34cCCDsbmzvB8FR"
+      },
+      {
+        "id": "task_Qi_Z-6W20vrqx8N5",
+        "status": "failed",
+        "workReportId": "completion_audit_task_K34cCCDsbmzvB8FR",
+        "completedSiblingTaskId": "task_7RGgMaipQ0TcMtAF"
+      },
+      {
+        "id": "task_Qi_Z-6W20vrqx8N5",
+        "status": "failed",
+        "workReportId": "completion_audit_task_K34cCCDsbmzvB8FR",
+        "completedSiblingTaskId": "task_lhKDGqrtaro54WZk"
+      },
+      {
+        "id": "task_JPMfI6zjwxM3_jEn",
+        "status": "failed",
+        "workReportId": "completion_audit_task_K34cCCDsbmzvB8FR",
+        "completedSiblingTaskId": "task_7RGgMaipQ0TcMtAF"
+      },
+      {
+        "id": "task_JPMfI6zjwxM3_jEn",
+        "status": "failed",
+        "workReportId": "completion_audit_task_K34cCCDsbmzvB8FR",
+        "completedSiblingTaskId": "task_lhKDGqrtaro54WZk"
+      },
+      {
+        "id": "task_icMdfVpYUkcl0FlP",
+        "status": "timed_out",
+        "workReportId": "wr_DIAoD-FnClNFTNCb",
+        "completedSiblingTaskId": "task_V5VY-Hn5IGJMpsoE"
+      },
+      {
+        "id": "task_icMdfVpYUkcl0FlP",
+        "status": "timed_out",
+        "workReportId": "wr_DIAoD-FnClNFTNCb",
+        "completedSiblingTaskId": "task_X_wiKRVcbfg9NIvr"
+      }
+    ],
+    "charterTerminalTasks": 37,
+    "charterCompletionRatePercent": 100
+  },
+  "selfSha256": "d67309db4a6ff8d6c9ef7825a7b148e686c57ecb094db380d82960c261d4712c"
+}
+
+EVIDENCE_PATH=/Users/nova-ai/project/nova-ax/evidence/audit-tech-port-04-20260730/task_lhKDGqrtaro54WZk/harness-rerun/collector-evidence.json
+EVIDENCE_SHA256=d67309db4a6ff8d6c9ef7825a7b148e686c57ecb094db380d82960c261d4712c

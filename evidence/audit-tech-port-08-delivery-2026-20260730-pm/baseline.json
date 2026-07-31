@@ -1,0 +1,131 @@
+{
+  "collector": "nova-ax-tech-port-08-delivery-source-of-truth-collector",
+  "observedAt": "2026-07-30T12:41:41.309Z",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-08-delivery-2026",
+  "sources": {
+    "ncoDb": "/Users/nova-ai/project/nco/db/nco.db",
+    "axDb": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+    "runnerDir": "/Users/nova-ai/project/nco/data/team-runner"
+  },
+  "team": {
+    "id": "team_tech-port-08-delivery-2026",
+    "name": "08 Migration Delivery",
+    "charter": "8단계 이식 구현팀. 직전 리포트에 PORT_DECISION: APPROVE가 없으면 코드·설정·DB를 변경하지 않는다. 승인 범위만 최소 변경하고 기존 사용자 변경과 비밀정보를 보존하며 테스트, 데이터 전환, 롤백 절차와 검증 영수증을 9단계 팀에 전달한다.",
+    "organization_id": "org_technology-porting",
+    "is_active": 1,
+    "created_at": "2026-07-28 07:47:31"
+  },
+  "tasks": {
+    "byStatus": {
+      "completed": 7,
+      "failed": 1,
+      "running": 1
+    },
+    "total": 9,
+    "completed": 7,
+    "failed": 1
+  },
+  "workReports": {
+    "total": 4,
+    "submitted": 4,
+    "late": 0,
+    "rows": [
+      {
+        "report_date": "2026-07-29",
+        "report_slot": "am",
+        "status": "submitted",
+        "lateness_minutes": 0
+      },
+      {
+        "report_date": "2026-07-29",
+        "report_slot": "pm",
+        "status": "submitted",
+        "lateness_minutes": 0
+      },
+      {
+        "report_date": "2026-07-30",
+        "report_slot": "am",
+        "status": "submitted",
+        "lateness_minutes": 0
+      },
+      {
+        "report_date": "2026-07-30",
+        "report_slot": "pm",
+        "status": "submitted",
+        "lateness_minutes": 0
+      }
+    ]
+  },
+  "deliverables": {
+    "discovered": 6,
+    "present": 6,
+    "totalBytes": 19761,
+    "items": [
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_tech-port-08-delivery-2026-2026-07-28.md",
+        "exists": true,
+        "byteSize": 2262,
+        "sha256": "349af395048b8acc09802ebcdab480c5fb23ca987b2939240cb0512a39189cae"
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_tech-port-08-delivery-2026-2026-07-29.md",
+        "exists": true,
+        "byteSize": 2616,
+        "sha256": "6092b8d324bba6c8f473cb4a1d5864233566c52f2125dc8534d5993a18847a18"
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_tech-port-08-delivery-2026-2026-07-30.md",
+        "exists": true,
+        "byteSize": 2630,
+        "sha256": "af0a0fe0cc2eb99bd3962c2215436ec4aadce27082d6e3f801c205bbd8907829"
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_tech-port-08-delivery-2026.last",
+        "exists": true,
+        "byteSize": 11,
+        "sha256": "6d7d17cea48f2c4d8b89fc38afd8ef13cac9aea5caf20ac7e23b3700cd7fa86c"
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/docs/self-improve/tech-port-08-migration-rootcause-2026-07-24.md",
+        "exists": true,
+        "byteSize": 12189,
+        "sha256": "112aebaa1485d7ad5b096e3b6f9e9321fe0e0d0d3ead33996402454aaf384b4c"
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/obsidian_vault/improvement_notes/tech-port-08_failure_pattern.txt",
+        "exists": true,
+        "byteSize": 53,
+        "sha256": "c89b017372fb71d183fa89d94baf3cffed299035c4b98572ce1ff23c32c1193b"
+      }
+    ]
+  },
+  "verification": {
+    "directive": {
+      "id": "vdir_c99dd8dd-ef85-4b3e-9013-6216839f99a7",
+      "work_report_id": "audit_req_org_technology-porting_team_tech-port-08-delivery-2026",
+      "type": "audit_required",
+      "status": "completed",
+      "subject_task_id": null,
+      "task_id": "task_rpStDW2ynsjm05Rq",
+      "created_at": "2026-07-30T04:14:12.072Z"
+    },
+    "directiveAt": "2026-07-30T04:14:12.072Z",
+    "approvedRunsAtDirectiveTime": 0,
+    "approvedRunsNow": 1,
+    "openRemediationLoops": []
+  },
+  "baselineAnchors": {
+    "teamCreatedAt": "2026-07-28 07:47:31",
+    "completedAtTeamCreation": 0,
+    "reportsAtTeamCreation": 0,
+    "note": "Baselines are counted from the source store at the team-creation timestamp; verification-coverage baseline is counted at the audit-directive timestamp."
+  },
+  "auditTask": {
+    "id": "task_rpStDW2ynsjm05Rq",
+    "status": "running",
+    "priority": 10,
+    "assigned_to": "claude-code",
+    "created_at": "2026-07-30 10:49:00"
+  }
+}

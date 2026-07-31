@@ -1,0 +1,99 @@
+{
+  "observedAt": "2026-07-31T04:11:28.375Z",
+  "scope": {
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-core"
+  },
+  "charter": "NCO/Nova-AX REST + WebSocket integration, multi-provider hotswap, config parsing, command-history autocomplete control",
+  "rest": {
+    "ncoHealth": {
+      "name": "nco-rest-health",
+      "url": "http://localhost:6200/health",
+      "ok": true,
+      "statusCode": 200,
+      "durationMs": 1702,
+      "bodyBytes": 216,
+      "bodySha256": "3b98af3ed1a65f0d45534c6fbc83007d47d2e299c6ffdf5f202fb61e5019a596",
+      "bodyHead": "{\"status\":\"healthy\",\"service\":\"nco-backend\",\"version\":\"1.0.0\",\"ports\":{\"api\":6200,\"ws\":6201},\"providerCount\":7,\"runtime\":{\"redis\":true,\"agentsOnline\":7,\"uptime\":1856.967578625},\"timestamp\":\"2026-07-31T04:11:30.044Z\"}"
+    },
+    "ncoAgents": {
+      "name": "nco-rest-agents",
+      "url": "http://localhost:6200/api/agents",
+      "ok": true,
+      "statusCode": 200,
+      "durationMs": 865,
+      "bodyBytes": 4236,
+      "bodySha256": "d43ba6cec1fecbb4f69b18a3014e992f86604dc8fcce02bb990527c4d3753a6f",
+      "bodyHead": "{\"agents\":[{\"id\":\"claude-code\",\"name\":\"Claude Code\",\"role\":\"Commander\",\"score\":95,\"running\":true,\"currentTask\":\"[회사 목표] UI회사 9개 팀이 /Users/nova-ai/project/nco-dashboard 및 http://127.0.0.1:5173의\",\"enabled\":true,\"taskCount\":1099,\"successRate\":57,\"avgDurationMs\":1300614,\"p95LatencyMs\":1065982,\"failedLast24h\":209,\"status\":\"working\",\"health\":{\"circuitState\":\"closed\",\"consecutiveFailures\":0,\"lastError\":\""
+    },
+    "ncoTasks": {
+      "name": "nco-rest-tasks",
+      "url": "http://localhost:6200/api/tasks",
+      "ok": true,
+      "statusCode": 200,
+      "durationMs": 142,
+      "bodyBytes": 315634,
+      "bodySha256": "beb6250e8b9f523bc79c6cbbeffbbc81fa7a78d1391bc014946b48b595145020",
+      "bodyHead": "{\"tasks\":[{\"id\":\"task_GKClGgworJtlsnvZ\",\"mode\":\"task\",\"prompt\":\"[회사 목표] UI회사 9개 팀이 /Users/nova-ai/project/nco-dashboard 및 http://127.0.0.1:5173의 기능·UI·UX·AX·AI 상호작용·E2E·시각 회귀·접근성·독립 감사를 읽기 전용으로 실제 실행한다. 파일 생성·수정·삭제·설치·build는 금지한다. 각 팀은 자신의 역할 범위에서 실제 소스·HTTP·브라우저 또는 기존 기계 증거를 확인하고, 첫 줄 done: 또는 status:로 T1 근거, PASS/FAIL, 발견 결함과 재검증 조건을 한국어로 보고한다. 연결 거부나 큐 혼잡은 동일 원인 무한 재시도 없이 bounded retry 근거로 보고한다"
+    },
+    "axRoute": {
+      "name": "nova-ax-rest-verification-oversight",
+      "url": "http://localhost:6300/api/verification/oversight",
+      "ok": true,
+      "statusCode": 200,
+      "durationMs": 132,
+      "bodyBytes": 402532,
+      "bodySha256": "c19caf6b97d3314ae9b564e3b762b7dcd108d67cc586fc93b74d5623d26e9950",
+      "bodyHead": "{\"commander\":\"Supreme Verification Commander\",\"topPriority\":{\"rank\":1,\"absolute\":true,\"rule\":\"전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지\",\"ncoPriority\":10},\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\""
+    }
+  },
+  "websocket": {
+    "host": "127.0.0.1",
+    "port": 6201,
+    "statusLine": "HTTP/1.1 101 Switching Protocols",
+    "statusCode": 101,
+    "switchingProtocols": true,
+    "acceptHeaderValid": true,
+    "headerSha256": "fdf4072ed61e9fa52a77d4a0c333382c531791ddb9f7db3b6c11fe992720bf25",
+    "durationMs": 197
+  },
+  "providerPool": {
+    "providerCount": 7,
+    "agentsOnline": 7,
+    "registeredAgents": 7
+  },
+  "configFacts": [
+    {
+      "path": "package.json",
+      "exists": true,
+      "parsed": true,
+      "byteSize": 1259,
+      "sha256": "d01ba435b898a2676c99334e7b15e34bbfcf6e647b1bd51d7bd5cf77af10ea63"
+    },
+    {
+      "path": "ecosystem.config.cjs",
+      "exists": true,
+      "parsed": true,
+      "byteSize": 478,
+      "sha256": "56111ce868f4f200592ae43cf33119db53f7e3c3319cf01d3a78ad87186b0aba"
+    },
+    {
+      "path": "tsconfig.json",
+      "exists": true,
+      "parsed": true,
+      "byteSize": 284,
+      "sha256": "6063d43d34da4ef53bef82654941baf559c752d60e3d3a339774ecac39731318"
+    }
+  ],
+  "assertions": {
+    "ncoRestHealthy": true,
+    "ncoRestAgentsReachable": true,
+    "ncoRestTasksReachable": true,
+    "novaAxRestReachable": true,
+    "ncoWebsocketHandshake101": true,
+    "ncoWebsocketAcceptValid": true,
+    "multiProviderPoolNonEmpty": true,
+    "configFilesParsed": true
+  },
+  "passed": true
+}

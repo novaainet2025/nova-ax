@@ -1,0 +1,98 @@
+{
+  "taskId": "task_opcJbXioZ_RdGex8",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-hr",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-government-hr/2026-07-30/audit-artifact.json",
+    "expectedSha256": "cd0b77eab861182a72c3271a3f66ca47e1005c2a7f6152742897694bae69f561",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "cd0b77eab861182a72c3271a3f66ca47e1005c2a7f6152742897694bae69f561",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-hr-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:41:38.118Z",
+      "evidenceHash": "ad0608da67d98c2043a062729bb6f2abce6f09f3b5d12461830e41b24606ad8f"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-hr-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:41:38.118Z",
+        "evidenceHash": "b093416a19c8c2921d3483cf80043081da14ebd22d95303719d91df22e39ce7d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 8659,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "e61fcfa4a18d3881c4377c288f5474b2ae34e0cf6a66d4260bdfae8b23f80aee",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-hr-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:41:38.118Z",
+        "evidenceHash": "6d1ad5159755ac5b161f47579979f036fb9099616bfbda03db5b6d207d69df2b"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "c2bf346b688a35683d3047c2eb226337fee92bdf4e0e203184119557b18edbfa",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-hr-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:41:38.118Z",
+      "evidenceHash": "90c7a83adab8b511af70a5290847da77409f93b0c8396aaf5d37505cf4c5c613"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cd0b77eab861182a72c3271a3f66ca47e1005c2a7f6152742897694bae69f561",
+        "b093416a19c8c2921d3483cf80043081da14ebd22d95303719d91df22e39ce7d",
+        "6d1ad5159755ac5b161f47579979f036fb9099616bfbda03db5b6d207d69df2b"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-hr-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:41:38.118Z",
+      "evidenceHash": "fb37f2ca7a1d4d3de6a3419e0438704478cd577d966be430578abbfe6108fd3b"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON HR audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:41:38.118Z",
+      "evidenceHash": "9662906efcbadcbb53b0c457d7a839bca8f6365080e023a4ba91630e42e09cbb"
+    }
+  }
+}

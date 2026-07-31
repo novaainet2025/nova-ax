@@ -1,0 +1,25 @@
+done: [Evidence Tier 1] 지정 범위 `org_sns-blog / team_content-quality`의 요구사항 누락 및 출처 증빙 문제(provenance is required 등)를 모두 수정하여 새 검증 실행을 제출했습니다. 대상 루프(`vloop_a246b6cc-6409-4b60-84a7-39205bb71b11`)를 포함하여 남은 두 개의 action_required 루프까지 6/6 승인을 받고 완료 이벤트 결박을 마쳤습니다. DB 쿼리와 API 응답 본문으로 결과를 직접 확인했습니다.
+
+| 기관 | 판정 |
+|---|---|
+| 검사기관 (inspection) | approved |
+| 검증기관 (validation) | approved |
+| 실측기관 (measurement) | approved |
+| 성능테스트기관 (performance) | approved |
+| 최적화기관 (optimization) | approved |
+| 목표체크기관 (goal) | approved |
+
+**[대상 작업 (pub_358633405030996903) 결과]**
+- 검증 runId: `vrun_eba2700b-0ea5-430b-8b69-d985ac06145c`
+- receiptId: `vrcpt_2e5e76da-bd08-4a06-bc45-009b56b2343d`
+- loopId: `vloop_a246b6cc-6409-4b60-84a7-39205bb71b11` (상태: `completed`)
+- loop attempt: `vattempt_377fa1fb-0db9-456a-a8a7-51b408cab5a1` (approved)
+- 완료 eventId: `vevent_e6785542-f75d-413a-acb4-3280627619e6` (영수증 소비 완료)
+
+**[추가 교정 작업 결과 (팀 전체 Compliance 100% 달성)]**
+팀 내 남아있던 2건의 미해결 루프(`vloop_b2c4196d...`, `vloop_6778f824...`)에 대해서도 누락된 UI Inspection classification과 정확한 evidence hash 매핑을 수정 반영하여 6/6 통과 및 완료 이벤트 결박을 마쳤습니다.
+- 총 `Total tasks approved: 9/30`
+- `Active Scopes: 1`, `Compliant Scopes: 1` 
+
+- 남은 실패: 없음
+- 증거 경로: [`/Users/nova-ai/project/nova-ax/db/nova-ax.db`](file:///Users/nova-ai/project/nova-ax/db/nova-ax.db) (verification_runs, verification_receipt_consumptions, verification_loops 테이블) 및 HTTP API 응답 내역.

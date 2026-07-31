@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "producer": "triad-company-scope-kpi-collector",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_nco-triad-ultra",
+  "teamId": "company-scope",
+  "teams": [
+    "team_triad-command-judge",
+    "team_triad-build-verify",
+    "team_triad-experience-challenge"
+  ],
+  "baselineCutoff": "2026-07-30 04:00:00 (UTC, nco.db local time format)",
+  "databases": {
+    "nco": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaAx": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "metrics": [
+    {
+      "name": "triad_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "source": "filesystem re-observation (sha256 recomputed per file)",
+      "delta": 7,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 61,
+      "current": 67,
+      "target": 61,
+      "direction": "higher_is_better",
+      "sampleSize": 67,
+      "source": "nco.db tasks (teams team_triad-command-judge, team_triad-build-verify, team_triad-experience-challenge)",
+      "delta": 6,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_task_failures_24h",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 45,
+      "source": "nco.db tasks, rolling 24h vs prior 24h window",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 33,
+      "current": 41,
+      "target": 33,
+      "direction": "higher_is_better",
+      "sampleSize": 41,
+      "source": "nco.db work_reports (submission state only, bodies not used as evidence)",
+      "delta": 8,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_approved_team_audits",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "source": "nova-ax.db verification_runs (team scope, approved 6/6)",
+      "delta": 2,
+      "targetMet": true
+    }
+  ],
+  "context": {
+    "failedAllTime": 45,
+    "failureWindow": {
+      "first_failure": "2026-07-24 00:35:31",
+      "last_failure": "2026-07-28 05:39:39"
+    },
+    "consumedCompletionReceipts": 4,
+    "priorVerificationRunCount": 6,
+    "openRemediationLoopCount": 0,
+    "approvedTeamRuns": [
+      {
+        "id": "vrun_23ce75e1-461e-49c7-8d37-b6b6c90f36bd",
+        "task_id": "task_wDTvWo6OrBVEIiZP",
+        "team_id": "team_triad-build-verify",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T06:36:03.021Z",
+        "receipt_id": "vrcpt_66053d76-ec1c-4b61-bbed-3a7b6adc8e67"
+      },
+      {
+        "id": "vrun_f003a582-3940-4c52-abcc-68b5756cc44d",
+        "task_id": "task_iHg_Nl9p62dNCZJj",
+        "team_id": "team_triad-experience-challenge",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T05:04:32.512Z",
+        "receipt_id": "vrcpt_2163146b-a4fe-4d04-9092-76728720095f"
+      }
+    ],
+    "activeScopes": [
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "company-scope",
+        "team_name": "NCO Triad Ultra Performance Company",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      },
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "team_triad-build-verify",
+        "team_name": "Triad Build & Verify",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      },
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "team_triad-command-judge",
+        "team_name": "Triad Command & Judge",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      },
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "team_triad-experience-challenge",
+        "team_name": "Triad Experience Challenge",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      }
+    ]
+  },
+  "observedAt": "2026-07-30T12:15:12.103Z"
+}

@@ -1,0 +1,78 @@
+{
+  "statusCode": 200,
+  "body": {
+    "loopId": "vloop_78ddb224-128e-47bf-b983-c6d8b5f0898e",
+    "originalRunId": "vrun_2be33ff9-db6e-4ea4-a5a5-8c3533fff7ef",
+    "taskId": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+    "ownerCompanyId": "org_nova-cli",
+    "ownerTeamId": "team_cli-experience-2026",
+    "actorId": "gemini",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_f8223ef2-d716-49ff-aefc-e118bb412a74",
+    "createdAt": "2026-07-30T13:16:42.007Z",
+    "updatedAt": "2026-07-30T16:08:17.964Z",
+    "actions": [
+      {
+        "id": "vaction_5e14c349fa8ef264339be2edca6d0fc4",
+        "loopId": "vloop_78ddb224-128e-47bf-b983-c6d8b5f0898e",
+        "iteration": 1,
+        "ownerCompanyId": "org_nova-cli",
+        "ownerTeamId": "team_cli-experience-2026",
+        "institution": "inspection",
+        "failure": "artifact observation failed: artifact path is outside approved verification roots",
+        "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+        "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "directly observed artifact SHA-256",
+          "new inspection result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_93a0a2cd2a285fde08d102c63188e6ab",
+        "loopId": "vloop_78ddb224-128e-47bf-b983-c6d8b5f0898e",
+        "iteration": 1,
+        "ownerCompanyId": "org_nova-cli",
+        "ownerTeamId": "team_cli-experience-2026",
+        "institution": "validation",
+        "failure": "independent attestation does not match the observed artifact",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_ac1b39d8-d1e0-43ec-bbc3-1edf62ba09a2",
+        "loopId": "vloop_78ddb224-128e-47bf-b983-c6d8b5f0898e",
+        "iteration": 1,
+        "actorId": "gemini",
+        "runId": "vrun_f8223ef2-d716-49ff-aefc-e118bb412a74",
+        "criteria": [
+          {
+            "actionId": "vaction_5e14c349fa8ef264339be2edca6d0fc4",
+            "evidenceHashes": [
+              "f023fb817b2179f9dd27f502bccb4075ffcbb49811d1325874da2fce15102dc4"
+            ]
+          },
+          {
+            "actionId": "vaction_93a0a2cd2a285fde08d102c63188e6ab",
+            "evidenceHashes": [
+              "f023fb817b2179f9dd27f502bccb4075ffcbb49811d1325874da2fce15102dc4"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T16:08:17.964Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "outcome": "approved_6_of_6",
+  "runId": "vrun_ec15c217-5052-4fbf-ad87-9f08eef8ce15",
+  "receiptId": "vrcpt_47086763-041b-4f38-87c2-caef40084529",
+  "status": "approved",
+  "passedInstitutions": 6,
+  "evidenceDigest": "a18c2511f42db03e8f0d0effe9d311b26f534534ec89c43ebc932a7ffe12482c",
+  "institutions": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "evidence": {
+    "artifact": "/Users/nova-ai/project/nco/data/team-runner/team_gov-command-collaboration-2026-07-30.md",
+    "artifactSha256": "748737e43f7f1553b0a81c33c1084e144da63ff2139576441d69d77cc2ab0247",
+    "ncoDb": "/Users/nova-ai/project/nco/db/nco.db",
+    "machineSnapshot": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-collaboration-20260730/2026-07-30/machine-snapshot.json",
+    "engineTestOutput": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-collaboration-20260730/2026-07-30/vitest-engine-output.txt",
+    "protocolTestOutput": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-collaboration-20260730/2026-07-30/vitest-protocol-output.txt",
+    "submissionPayload": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-collaboration-20260730/2026-07-30/submission-payload.json"
+  },
+  "before": {
+    "oversight": {
+      "commander": "Supreme Verification Commander",
+      "topPriority": {
+        "rank": 1,
+        "absolute": true,
+        "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+        "ncoPriority": 10
+      },
+      "institutions": [
+        {
+          "id": "inspection",
+          "name": "검사기관",
+          "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+        },
+        {
+          "id": "validation",
+          "name": "검증기관",
+          "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+        },
+        {
+          "id": "measurement",
+          "name": "실측기관",
+          "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+        },
+        {
+          "id": "performance",
+          "name": "성능테스트기관",
+          "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+        },
+        {
+          "id": "optimization",
+          "name": "최적화기관",
+          "mandate": "기준선 대비 개선과 무회귀를 검증"
+        },
+        {
+          "id": "goal",
+          "name": "목표달성 체크기관",
+          "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+        }
+      ],
+      "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+      "totals": {
+        "total": 0,
+        "approved": 0,
+        "rejected": 0,
+        "pending": 0,
+        "consumedReceipts": 0,
+        "activeScopes": 1,
+        "compliantScopes": 0,
+        "unverifiedScopes": 1,
+        "failedScopes": 0,
+        "activeRemediationLoops": 0,
+        "completedRemediationLoops": 0,
+        "exhaustedRemediationLoops": 0,
+        "queuedDirectives": 0,
+        "dispatchedDirectives": 1,
+        "completedDirectives": 0,
+        "cancelledDirectives": 0
+      },
+      "scopes": [],
+      "historicalRejectedRuns": [],
+      "failureQueue": [],
+      "unverifiedScopeQueue": [
+        {
+          "companyId": "org_nco-command",
+          "teamId": "team_gov-command-collaboration",
+          "teamName": "Collaboration Mesh and Protocol",
+          "scopeType": "team",
+          "latestStatus": null,
+          "unresolvedFailures": 0,
+          "lastSeenAt": "2026-07-30T12:00:57.974Z"
+        }
+      ],
+      "remediationLoops": [],
+      "nextActions": [],
+      "directives": [
+        {
+          "id": "vdir_322f0a18-7da2-47ad-9d08-590e24460114",
+          "companyId": "org_nco-command",
+          "teamId": "team_gov-command-collaboration",
+          "subjectTaskId": null,
+          "loopId": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "workReportId": "audit_req_org_nco-command_team_gov-command-collaboration",
+          "taskId": "task_z9pkC6stUMB93KKG",
+          "dispatchedAt": "2026-07-30T11:31:32.383Z",
+          "lastError": null,
+          "attemptCount": 3,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        }
+      ],
+      "enforcement": {
+        "mandatory": true,
+        "failClosed": true,
+        "priority": 10,
+        "unverifiedScopes": 1,
+        "coveredByDirectiveOrLoop": 1,
+        "uncoveredScopes": 0,
+        "coverageComplete": true
+      },
+      "runtime": {
+        "scopeRegistryReady": true,
+        "scopeRegistryLastSyncedAt": null,
+        "scopeRegistryCoverage": {
+          "complete": true,
+          "expectedActiveScopes": 0,
+          "registeredActiveScopes": 0,
+          "missingScopes": [],
+          "unexpectedScopes": [],
+          "error": null
+        },
+        "enforcementActive": true
+      }
+    },
+    "loops": []
+  }
+}

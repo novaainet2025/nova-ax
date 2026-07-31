@@ -1,0 +1,183 @@
+{
+  "taskId": "task_U9qo7xgewFqjLXvT",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-constitution",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/audit-gov-government-constitution-20260730/work-report.md",
+    "expectedSha256": "51c6caa030f3eba88c1b9b469565dad1d1dae318d449537006fee7dae6d1c5c6",
+    "status": "final",
+    "publishedAt": "2026-07-30T17:45:32Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "51c6caa030f3eba88c1b9b469565dad1d1dae318d449537006fee7dae6d1c5c6",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-openssl-cross-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:36.457Z",
+      "evidenceHash": "2e795e24620aaa278b39327524fffdf62be236e1982224b3bdba1168f3c80fc7"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Markdown operations report; no HTML/interactive UI",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:36.457Z",
+      "evidenceHash": "052e9b1cf82c8dcb2efb407f69448c0fc745d72ca0c1e6e96d193840e9ce9c28"
+    }
+  },
+  "measurements": [
+    {
+      "name": "team-task-volume",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 18,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 18,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-constitution-team-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:36.457Z",
+        "evidenceHash": "9060f8fdc84a0d85af3bfc558c3fcf854e7bc8816af9dfa947ebaf18231ba142"
+      }
+    },
+    {
+      "name": "work-report-submission-rate",
+      "unit": "percent-submitted",
+      "baseline": 100,
+      "current": 100,
+      "target": 95,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-constitution-team-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:36.457Z",
+        "evidenceHash": "9060f8fdc84a0d85af3bfc558c3fcf854e7bc8816af9dfa947ebaf18231ba142"
+      }
+    },
+    {
+      "name": "constitution-deliverable-preservation-rate",
+      "unit": "percent-deliverables-present",
+      "baseline": 100,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-constitution-team-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:36.457Z",
+        "evidenceHash": "9060f8fdc84a0d85af3bfc558c3fcf854e7bc8816af9dfa947ebaf18231ba142"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "work-report-claim-verification-vs-source-databases",
+      "exitCode": 0,
+      "durationMs": 200,
+      "commandHash": "6bb0a190811a65c1309c0d2795385784dbf03cbe08d6c5ea124106c6d4f60793",
+      "outputHash": "344027ff657e30724cd34b61d5c5b616cda4a9a8af8846ad02046e6ccebd2804",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:32.618Z",
+        "evidenceHash": "344027ff657e30724cd34b61d5c5b616cda4a9a8af8846ad02046e6ccebd2804"
+      }
+    },
+    {
+      "name": "claim-verifier-mutation-negative-control",
+      "exitCode": 0,
+      "durationMs": 1121,
+      "commandHash": "fcdc2b1d1c2ca0cf72bfb27e95af187ff0840c581a4f9df131bcc4b241684efd",
+      "outputHash": "011f330dc485251eeca39b070c3518d8e62da8026eaab1d2576f9b802b4148e7",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:34.583Z",
+        "evidenceHash": "011f330dc485251eeca39b070c3518d8e62da8026eaab1d2576f9b802b4148e7"
+      }
+    },
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 1870,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "a93c1db50001ad02d82adc48197f2277e573bfb95df3af453cef3b31708bde3b",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-verification-suite",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:36.457Z",
+        "evidenceHash": "a93c1db50001ad02d82adc48197f2277e573bfb95df3af453cef3b31708bde3b"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "5e8bae2bb17313691adab791acd96b5a36159084d2cd79541c2eef0551c981af",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "optimization-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:36.457Z",
+      "evidenceHash": "5e8bae2bb17313691adab791acd96b5a36159084d2cd79541c2eef0551c981af"
+    }
+  },
+  "requirements": [
+    {
+      "id": "collect-in-scope-work-results",
+      "satisfied": true,
+      "evidenceHashes": [
+        "51c6caa030f3eba88c1b9b469565dad1d1dae318d449537006fee7dae6d1c5c6",
+        "344027ff657e30724cd34b61d5c5b616cda4a9a8af8846ad02046e6ccebd2804"
+      ]
+    },
+    {
+      "id": "preserve-constitution-deliverables",
+      "satisfied": true,
+      "evidenceHashes": [
+        "98b7185ca2cca7a1f645597884a392f1863b0535195caa06d4ed3d3d47f5200b",
+        "6830a1bf4bb212cc27387d03e4385ffe41eab38b184993d2926d4dd0b7df0a27"
+      ]
+    },
+    {
+      "id": "constitution-operational-kpis-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9060f8fdc84a0d85af3bfc558c3fcf854e7bc8816af9dfa947ebaf18231ba142"
+      ]
+    },
+    {
+      "id": "independent-machine-evidence-only",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5e8bae2bb17313691adab791acd96b5a36159084d2cd79541c2eef0551c981af",
+        "011f330dc485251eeca39b070c3518d8e62da8026eaab1d2576f9b802b4148e7",
+        "2e795e24620aaa278b39327524fffdf62be236e1982224b3bdba1168f3c80fc7",
+        "51c6caa030f3eba88c1b9b469565dad1d1dae318d449537006fee7dae6d1c5c6"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "monitor",
+      "producer": "acceptance-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:36.457Z",
+      "evidenceHash": "c04f94815ddcc5f9da8b824458d127309740c068b72f2d7c95631f5e45cc39d8"
+    }
+  }
+}

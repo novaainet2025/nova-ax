@@ -1,0 +1,40 @@
+{
+  "taskId": "task_KpllPVFUyRYbrUfd",
+  "negativeControl": [
+    {
+      "mutation": "drop_section_7",
+      "targetCheck": "C1_sections",
+      "detected": true
+    },
+    {
+      "mutation": "strip_numbers_from_criteria",
+      "targetCheck": "C3_quantified_criteria",
+      "detected": true
+    },
+    {
+      "mutation": "drop_all_but_one_risk",
+      "targetCheck": "C4_dissent_with_mitigation",
+      "detected": true
+    },
+    {
+      "mutation": "remove_artifact_paths",
+      "targetCheck": "C2_artifact_paths",
+      "detected": true
+    },
+    {
+      "mutation": "pretend_artifacts_were_created",
+      "targetCheck": "C8_declared_artifacts_absent",
+      "detected": true
+    },
+    {
+      "mutation": "pretend_files_were_mutated",
+      "targetCheck": "C9_zero_fs_mutation_in_window",
+      "detected": true
+    },
+    {
+      "mutation": "pretend_verifier_failed",
+      "targetCheck": "C10_task_verifier_exit0",
+      "detected": true
+    }
+  ]
+}

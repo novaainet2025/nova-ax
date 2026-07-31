@@ -1,0 +1,88 @@
+{
+  "runner": "task-82az-independent-evidence-checker",
+  "machineProduced": true,
+  "observedAt": "2026-07-31T03:13:02.768Z",
+  "allChecksPassed": true,
+  "checks": [
+    {
+      "name": "artifact-source-binding",
+      "passed": true,
+      "details": {
+        "sourceTaskId": "task_82az-wSPSIjtQ-Ni",
+        "sourceResponseSha256": "7613f00672df69cd1e4e0c5f57d3403cc43dc2b8209c151ae8b87e736f7fb49c",
+        "artifactSha256": "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "extractionExact": true
+      },
+      "durationMs": 1,
+      "commandHash": "5ce5a40204647826b00bf1640d0ac2f159e8010ed311e51917b16768cd668e6f",
+      "outputHash": "6cf26dd892d4a7f378868c1374f2ac2db5001ff1345e1e54bbc6e03a2c199c03"
+    },
+    {
+      "name": "report-source-data-cross-check",
+      "passed": true,
+      "details": {
+        "assertions": [
+          {
+            "id": "task-counts-and-rate",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "submitted-work-reports",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "cursor-code",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "cursor-design",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "cursor-verify",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "cursor-review",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "codex-code",
+            "source": true,
+            "artifact": true
+          },
+          {
+            "id": "hermes-aggregate",
+            "source": true,
+            "artifact": true
+          }
+        ],
+        "passedAssertions": 8,
+        "totalAssertions": 8,
+        "unsupportedNumbers": []
+      },
+      "durationMs": 1,
+      "commandHash": "d4dba1a2be6e860c35010372b6c99e4643ab7b49cd95b118ffe6d62c9317018c",
+      "outputHash": "0aebd15a9b3ab802261202aaad0260006802cab4cb84e306230514d817a0ce6d"
+    },
+    {
+      "name": "korean-markdown-and-unknowns-check",
+      "passed": true,
+      "details": {
+        "markdownHeadings": 6,
+        "unexpectedLatinTokens": [],
+        "unknownDisclosures": 8,
+        "nextActionBullets": 4
+      },
+      "durationMs": 1,
+      "commandHash": "fc861c263a7cb053725105f5e8f607646a84b3d3787ee669ac25b20a3bd436c0",
+      "outputHash": "bb8f13b8995959990285b6d9a36c56200806152a2c5594f04e59bf00ab72a310"
+    }
+  ]
+}

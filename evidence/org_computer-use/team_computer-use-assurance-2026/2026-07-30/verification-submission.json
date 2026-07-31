@@ -1,0 +1,141 @@
+{
+  "taskId": "task_-QAHjHEzXtfREaqY",
+  "companyId": "org_computer-use",
+  "teamId": "team_computer-use-assurance-2026",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-assurance-2026/2026-07-30/audit-artifact.json",
+    "expectedSha256": "a53a8c8b9572878ce89e3a4fb9d63302a39d8c270573f710d979fd8d2116738c",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "a53a8c8b9572878ce89e3a4fb9d63302a39d8c270573f710d979fd8d2116738c",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-independent-integrity-attester",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:10:09.709Z",
+      "evidenceHash": "638dfbb7d8e7bc029028dde0325713a590623626315ad203da76cbe41a873b8f"
+    }
+  },
+  "measurements": [
+    {
+      "name": "assurance_daily_artifact_visible_characters",
+      "unit": "characters",
+      "baseline": 1179,
+      "current": 3569,
+      "target": 900,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "cursor-independent-artifact-metric-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:10:09.708Z",
+        "evidenceHash": "8eb048e66726fa283a801e01be7cae1ca0e7c5fcc0d9286b809f51949514e7ef"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "assurance-daily-artifact-fact-and-integrity-suite",
+      "exitCode": 0,
+      "durationMs": 704,
+      "commandHash": "f49c3dda787cb3434c3956860be201de384bd47c7df4338cce010f22b3649989",
+      "outputHash": "d4d23423eadcc97922e14dc14461120a43011f41d38daefc9f15184986c2308a",
+      "provenance": {
+        "kind": "ci",
+        "producer": "cursor-independent-artifact-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:10:09.708Z",
+        "evidenceHash": "174df873d396ce9a80f6661570b8b87405a4f964030f14545aff008809559e92"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "f17599fa0ada23554c65d0c214c0810164f66796301a223ebd972be86c6ed648",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "cursor-independent-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:10:09.709Z",
+      "evidenceHash": "f17599fa0ada23554c65d0c214c0810164f66796301a223ebd972be86c6ed648"
+    }
+  },
+  "requirements": [
+    {
+      "id": "cu-actual-source-artifact-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ec11544a51fdaa76791eed06296c6da3e4465bff811a7c491a7f507f6e6b60f9"
+      ]
+    },
+    {
+      "id": "cu-source-task-ground-truth-matched",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ec11544a51fdaa76791eed06296c6da3e4465bff811a7c491a7f507f6e6b60f9",
+        "d4d23423eadcc97922e14dc14461120a43011f41d38daefc9f15184986c2308a"
+      ]
+    },
+    {
+      "id": "cu-machine-measurement-target-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8eb048e66726fa283a801e01be7cae1ca0e7c5fcc0d9286b809f51949514e7ef"
+      ]
+    },
+    {
+      "id": "cu-executed-test-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "d4d23423eadcc97922e14dc14461120a43011f41d38daefc9f15184986c2308a",
+        "174df873d396ce9a80f6661570b8b87405a4f964030f14545aff008809559e92"
+      ]
+    },
+    {
+      "id": "cu-regression-guard-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f17599fa0ada23554c65d0c214c0810164f66796301a223ebd972be86c6ed648"
+      ]
+    },
+    {
+      "id": "cu-independent-integrity-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "638dfbb7d8e7bc029028dde0325713a590623626315ad203da76cbe41a873b8f",
+        "a53a8c8b9572878ce89e3a4fb9d63302a39d8c270573f710d979fd8d2116738c"
+      ]
+    },
+    {
+      "id": "cu-goal-machine-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1c19b29432fc78cdf4545b85b980ca788b21aa04150d924e72bf0fc6e7d07f37"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-independent-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:10:09.709Z",
+      "evidenceHash": "1c19b29432fc78cdf4545b85b980ca788b21aa04150d924e72bf0fc6e7d07f37"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The computer-use assurance daily deliverable is a non-interactive markdown document with no browser UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:10:09.709Z",
+      "evidenceHash": "c7ce6cdfbb7f4e090a408fdfa0a4cdfa827c3dacbf13e4521a248e2ae1802577"
+    }
+  }
+}

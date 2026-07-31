@@ -1,0 +1,281 @@
+{
+  "schemaVersion": "1.0",
+  "producer": "treasury-scope-state-collector",
+  "machineProduced": true,
+  "documentStatus": "final",
+  "observedAt": "2026-07-30T18:02:26.734Z",
+  "subject": {
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-treasury",
+    "auditTaskId": "task_M0FWfvo3IfcIOOy3",
+    "sourceOfTruth": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "scopeRegistration": {
+    "company_id": "org_nco-government",
+    "team_id": "team_gov-government-treasury",
+    "team_name": "Treasury and Resource Stewardship",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-30T17:57:33.599Z"
+  },
+  "totals": {
+    "verificationRuns": 7,
+    "approvedRuns": 4,
+    "rejectedRuns": 3,
+    "remediationLoops": 2,
+    "completedRemediationLoops": 2,
+    "openRemediationLoops": 0,
+    "remediationActions": 4,
+    "resolvedRemediationActions": 4,
+    "unresolvedRemediationActions": 0,
+    "loopAttempts": 2,
+    "approvedLoopAttempts": 2,
+    "issuedReceipts": 4,
+    "consumedReceipts": 2,
+    "priorVerificationRunsForAuditTask": 0
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_f3c50bb8-f311-4b4f-811a-684de6f02b6f",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "codex",
+      "status": "rejected",
+      "passed_institutions": 4,
+      "evidence_digest": "f98f92b3f5f5bfe5756ac5e9fdf6d41944d7f583ed65a4228a0bb3bcad4a79d0",
+      "created_at": "2026-07-30T10:05:54.904Z"
+    },
+    {
+      "id": "vrun_58c4b68a-8b17-4da8-976e-cb1d0746fa47",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "cursor-agent",
+      "status": "rejected",
+      "passed_institutions": 4,
+      "evidence_digest": "1d68bc6ac0eca4e1e3fc3f04082ff45d810e6e480d03f9dd423df1fecaf1b8ff",
+      "created_at": "2026-07-30T10:14:03.331Z"
+    },
+    {
+      "id": "vrun_66c75968-576b-43eb-812c-6f6dc1c388da",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "cursor-agent",
+      "status": "rejected",
+      "passed_institutions": 3,
+      "evidence_digest": "48994590891348d4b16ca968be97e2cbc236cd5c5c30671bab2e1993c2035f30",
+      "created_at": "2026-07-30T10:28:20.821Z"
+    },
+    {
+      "id": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "1d68bc6ac0eca4e1e3fc3f04082ff45d810e6e480d03f9dd423df1fecaf1b8ff",
+      "created_at": "2026-07-30T10:28:39.865Z"
+    },
+    {
+      "id": "vrun_765364eb-12ae-47f4-a49d-5667860aa809",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "1d68bc6ac0eca4e1e3fc3f04082ff45d810e6e480d03f9dd423df1fecaf1b8ff",
+      "created_at": "2026-07-30T10:28:40.932Z"
+    },
+    {
+      "id": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "codex",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "eaa81f93750b765411e2e8890f64c56192b32642b1170c5042a23a7307ec63be",
+      "created_at": "2026-07-30T10:29:32.460Z"
+    },
+    {
+      "id": "vrun_98b7bbae-1c74-4bd4-aec0-0340c5050148",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "codex",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "344541d5ba82be55a54e7b9df1e791e0364d3a5b1a3ffc11426f3ae1d2f0f3ce",
+      "created_at": "2026-07-30T11:15:08.680Z"
+    }
+  ],
+  "remediationLoops": [
+    {
+      "id": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "source_actor_id": "codex",
+      "status": "completed",
+      "current_iteration": 1,
+      "max_iterations": 5,
+      "original_run_id": "vrun_f3c50bb8-f311-4b4f-811a-684de6f02b6f",
+      "latest_run_id": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+      "created_at": "2026-07-30T10:05:54.907Z",
+      "updated_at": "2026-07-30T10:29:39.785Z"
+    },
+    {
+      "id": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "source_actor_id": "cursor-agent",
+      "status": "completed",
+      "current_iteration": 1,
+      "max_iterations": 5,
+      "original_run_id": "vrun_58c4b68a-8b17-4da8-976e-cb1d0746fa47",
+      "latest_run_id": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+      "created_at": "2026-07-30T10:14:03.333Z",
+      "updated_at": "2026-07-30T10:29:07.447Z"
+    }
+  ],
+  "remediationActions": [
+    {
+      "id": "vaction_3b68b2fa33cf70a7def7fd9140b59adb",
+      "loop_id": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+      "iteration": 1,
+      "institution": "inspection",
+      "status": "resolved",
+      "priority": "high"
+    },
+    {
+      "id": "vaction_0769ae6b1db69a4e38fc047bc3e9e53c",
+      "loop_id": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+      "iteration": 1,
+      "institution": "validation",
+      "status": "resolved",
+      "priority": "high"
+    },
+    {
+      "id": "vaction_d40ae61881a22a94978001ce85a90630",
+      "loop_id": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+      "iteration": 1,
+      "institution": "inspection",
+      "status": "resolved",
+      "priority": "high"
+    },
+    {
+      "id": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+      "loop_id": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+      "iteration": 1,
+      "institution": "validation",
+      "status": "resolved",
+      "priority": "high"
+    }
+  ],
+  "loopAttempts": [
+    {
+      "id": "vattempt_f39dcf96-b25c-48a4-acb4-e1acf9379845",
+      "loop_id": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+      "iteration": 1,
+      "actor_id": "cursor-agent",
+      "run_id": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+      "decision": "approved",
+      "created_at": "2026-07-30T10:29:07.447Z"
+    },
+    {
+      "id": "vattempt_58f61dd9-331b-41b1-bd79-7c1fcc0d3826",
+      "loop_id": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+      "iteration": 1,
+      "actor_id": "codex",
+      "run_id": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+      "decision": "approved",
+      "created_at": "2026-07-30T10:29:39.785Z"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "vrcpt_0411e8ff-f61d-46d4-bd9f-def46a9344c8",
+      "run_id": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-30T10:28:39.865Z",
+      "consumptions": 1
+    },
+    {
+      "id": "vrcpt_0f8881b0-758c-464a-952e-73063c40b242",
+      "run_id": "vrun_765364eb-12ae-47f4-a49d-5667860aa809",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-30T10:28:40.932Z",
+      "consumptions": 0
+    },
+    {
+      "id": "vrcpt_fe3037df-245c-4a5c-b296-5720bf561dc6",
+      "run_id": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "codex",
+      "issued_at": "2026-07-30T10:29:32.460Z",
+      "consumptions": 0
+    },
+    {
+      "id": "vrcpt_a0e4f47b-325a-460b-ae60-616372d7d300",
+      "run_id": "vrun_98b7bbae-1c74-4bd4-aec0-0340c5050148",
+      "task_id": "task_xvV9Pw13uv63Tn0v",
+      "actor_id": "codex",
+      "issued_at": "2026-07-30T11:15:08.680Z",
+      "consumptions": 1
+    }
+  ],
+  "directives": [
+    {
+      "id": "vdir_50a8536c-44af-4d93-915f-698d390fc69a",
+      "subject_task_id": "task_9-G30FU6ywX_Pjh8",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attempt_count": 3,
+      "last_error": null
+    },
+    {
+      "id": "vdir_5f6e3e83-0b38-4c9d-acd3-37fd934fab9f",
+      "subject_task_id": null,
+      "type": "audit_required",
+      "status": "completed",
+      "attempt_count": 1,
+      "last_error": null
+    },
+    {
+      "id": "vdir_9aed388b-9992-4859-a85b-759fe1790853",
+      "subject_task_id": null,
+      "type": "remediation",
+      "status": "completed",
+      "attempt_count": 1,
+      "last_error": null
+    },
+    {
+      "id": "vdir_ebd10a0d-fbe7-4825-ba4a-d515eca92474",
+      "subject_task_id": "task_M0FWfvo3IfcIOOy3",
+      "type": "audit_required",
+      "status": "queued",
+      "attempt_count": 8,
+      "last_error": "NCO audit task remained reviewing beyond 45 minutes"
+    },
+    {
+      "id": "vdir_f71ba439-dcca-43f8-a21d-f77f8e3bc40b",
+      "subject_task_id": "task_s_t-UZqUYNbsYXto",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attempt_count": 1,
+      "last_error": null
+    },
+    {
+      "id": "vdir_f7d4282f-f6ec-4f13-a8d9-88c4c1a406bb",
+      "subject_task_id": null,
+      "type": "remediation",
+      "status": "completed",
+      "attempt_count": 1,
+      "last_error": null
+    }
+  ],
+  "ncoAuditTask": {
+    "id": "task_M0FWfvo3IfcIOOy3",
+    "status": "reviewing",
+    "assignedTo": "cursor-agent",
+    "teamId": "team_gov-government-treasury",
+    "httpStatus": 200,
+    "updatedAt": "2026-07-30 17:58:26"
+  },
+  "findings": {
+    "scopeActive": true,
+    "allRemediationLoopsClosed": true,
+    "allRemediationActionsResolved": true,
+    "everyLoopAttemptApproved": true,
+    "auditTaskLacksVerificationRun": true
+  }
+}

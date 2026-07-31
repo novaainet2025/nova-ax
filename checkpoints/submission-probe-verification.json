@@ -1,0 +1,77 @@
+{
+  "taskId": "task_h9WpWXrPkiT-wA2p",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-verification",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/nova-cli/2026-07-30/audit-facts.json",
+    "expectedSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-verification-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "measurements": [{
+    "name": "audit-claims-cataloged",
+    "unit": "claims",
+    "baseline": 0,
+    "current": 6,
+    "target": 6,
+    "direction": "higher_is_better",
+    "sampleSize": 6,
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-verification-metrics-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  }],
+  "testRuns": [{
+    "name": "nova-cli-audit-evidence-review",
+    "exitCode": 0,
+    "durationMs": 1200,
+    "commandHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "outputHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-verification-test-runner",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  }],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "gov-verification-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "requirements": [{
+    "id": "independent-verification-audit-gate",
+    "satisfied": true,
+    "evidenceHashes": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+  }],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-verification-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "artifact": {
+    "name": "company-scope-audit-report.json",
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/company-scope-audit-report.json",
+    "sha256": "c6f72172dd5819ad1f0c539a71d508212f7ee852ff33ffe5d438cafeda54efbf",
+    "byteSize": 12926
+  },
+  "evidence": {
+    "surface": {
+      "name": "work-product-observation.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/work-product-observation.json",
+      "sha256": "b121f6287889fcaf24a9e5ccf34fb03b38cd5d30ed0cab8148e63144b6725177",
+      "byteSize": 19375
+    },
+    "kpi": {
+      "name": "company-kpi-measurement.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/company-kpi-measurement.json",
+      "sha256": "b95749bcd1c35e3a49b936c0dc34f8013b7706465449a67939aab8fee4b956e9",
+      "byteSize": 3941
+    },
+    "tests": {
+      "name": "performance-test-runs.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/performance-test-runs.json",
+      "sha256": "c9de99aae27fea00c86ee54bcde7ed1f68164ff44b8646822d622d4a0db54f02",
+      "byteSize": 3942
+    },
+    "guard": {
+      "name": "optimization-regression-guard.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/optimization-regression-guard.json",
+      "sha256": "7c1c3b700a52267df8b0be8ed57abd14e006aa319c1153dea237457d13dc333b",
+      "byteSize": 885
+    },
+    "uiClassification": {
+      "sha256": "eb9097e6b5153e980274bcd297bddb48a0a0ad74682c48fb13901d46e5edff68",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/ui-classification.json"
+    }
+  },
+  "metrics": [
+    {
+      "name": "nco_evolution_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 37,
+      "target": 37,
+      "direction": "higher_is_better",
+      "sampleSize": 37,
+      "source": "filesystem re-observation (sha256 recomputed per file)",
+      "delta": 37,
+      "targetMet": true
+    },
+    {
+      "name": "nco_evolution_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 68,
+      "current": 85,
+      "target": 68,
+      "direction": "higher_is_better",
+      "sampleSize": 85,
+      "source": "nco.db tasks (teams team_gov-evolution-learning, team_gov-evolution-memory, team_gov-evolution-evaluation, team_gov-evolution-improvement, team_gov-evolution-skills)",
+      "delta": 17,
+      "targetMet": true
+    },
+    {
+      "name": "nco_evolution_company_completed_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 6,
+      "target": 0,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "source": "nova-ax.db verification_loops completed for org_nco-evolution",
+      "delta": 6,
+      "targetMet": true
+    },
+    {
+      "name": "nco_evolution_team_scopes_six_of_six",
+      "unit": "teams",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "source": "distinct evolution teams with approved 6/6 verification runs",
+      "delta": 5,
+      "targetMet": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "nco-evolution-company-scope-work-products-observed",
+      "statement": "all 37 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b121f6287889fcaf24a9e5ccf34fb03b38cd5d30ed0cab8148e63144b6725177"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b95749bcd1c35e3a49b936c0dc34f8013b7706465449a67939aab8fee4b956e9"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c9de99aae27fea00c86ee54bcde7ed1f68164ff44b8646822d622d4a0db54f02"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-regression-free",
+      "statement": "no approval regression and no negative KPI delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7c1c3b700a52267df8b0be8ed57abd14e006aa319c1153dea237457d13dc333b"
+      ]
+    },
+    {
+      "id": "nco-evolution-company-scope-no-open-remediation-loop",
+      "statement": "no active remediation loop is open for this company-scope at submission time",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b95749bcd1c35e3a49b936c0dc34f8013b7706465449a67939aab8fee4b956e9",
+        "7c1c3b700a52267df8b0be8ed57abd14e006aa319c1153dea237457d13dc333b"
+      ]
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-gate-suite",
+      "command": "npm run test:verification",
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/verification-suite-output.log",
+      "outputHash": "6fe8c0caf76826fc45bab212fa3c0e106fd883fcfa0ef9d376881249def9cb6b",
+      "exitCode": 0,
+      "startedAt": "2026-07-30T11:53:31.000Z",
+      "endedAt": "2026-07-30T11:53:38.000Z",
+      "durationMs": 7000
+    },
+    {
+      "name": "nco-evolution-json-work-product-integrity",
+      "command": "node JSON.parse integrity check on 24 evolution json work products",
+      "commandHash": "aea7620660984683b4075d8eb74707236a03d1bc2ffcf91e7bde38931e21ddba",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/evolution-json-integrity-test.log",
+      "outputHash": "a10161c0d44b8e4eaf39b9328d14c2891874e87e6e3de8cc0128488fe73d5314",
+      "exitCode": 0,
+      "durationMs": 208,
+      "targets": [
+        "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-audit.json",
+        "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-gate-update-cycle3.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/baseline.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/dedup-run.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/metrics.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/integrity-attestation.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/claim-verification.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/negative-control.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/regression-guard.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/baseline.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/inventory-run.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/metrics.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/integrity-attestation.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/claim-verification.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/negative-control.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/regression-guard.json",
+        "/Users/nova-ai/project/nco/data/self-improve/status-latest.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-latest.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-improvement/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nco/config/patches/skill-acl-2026-07-28.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/machine-measurement.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json"
+      ]
+    }
+  ],
+  "regressionGuardPassed": true,
+  "openLoops": [],
+  "scope": {
+    "companyId": "org_nco-evolution",
+    "teamId": "company-scope",
+    "taskId": "task_gU6Yz0Otd_-Te2ex",
+    "directiveId": "vdir_83c953c9-397b-4041-b250-1be991a2352e"
+  }
+}

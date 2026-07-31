@@ -1,0 +1,202 @@
+{
+  "taskId": "task_wizYO7_5W_d8W6Gs",
+  "companyId": "org_nco-triad-ultra",
+  "teamId": "company-scope",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/company-scope-audit-report.json",
+    "expectedSha256": "6436d148136f280e3118d2e33523a32e7350f3149502fa32cf23d4dc11212421",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "6436d148136f280e3118d2e33523a32e7350f3149502fa32cf23d4dc11212421",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "triad-company-scope-integrity-attester",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:15:14.428Z",
+      "evidenceHash": "091f7bbbe16fbc858db29d2f8c891e30c9761f6cabf28f7461eac09670388cb5"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The submitted artifact is a parsed JSON audit report with no HTML document or interactive-form markers.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "triad-company-scope-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:15:14.428Z",
+      "evidenceHash": "b7fc0760efc2c151569bfaf9a0237a1b1687edef832ce1785ccf193656042dfc"
+    }
+  },
+  "measurements": [
+    {
+      "name": "triad_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:12.103Z",
+        "evidenceHash": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      }
+    },
+    {
+      "name": "triad_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 61,
+      "current": 67,
+      "target": 61,
+      "direction": "higher_is_better",
+      "sampleSize": 67,
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:12.103Z",
+        "evidenceHash": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      }
+    },
+    {
+      "name": "triad_company_task_failures_24h",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 45,
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:12.103Z",
+        "evidenceHash": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      }
+    },
+    {
+      "name": "triad_company_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 33,
+      "current": 41,
+      "target": 33,
+      "direction": "higher_is_better",
+      "sampleSize": 41,
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:12.103Z",
+        "evidenceHash": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      }
+    },
+    {
+      "name": "triad_company_approved_team_audits",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:12.103Z",
+        "evidenceHash": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "triad-verification-suite",
+      "exitCode": 0,
+      "durationMs": 2179,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "573f9eaa5965d104b748d2c29d93ebfe7d6958340a2c7ca834fff1a0483f2024",
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:14.345Z",
+        "evidenceHash": "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1"
+      }
+    },
+    {
+      "name": "triad-json-work-product-integrity",
+      "exitCode": 0,
+      "durationMs": 63,
+      "commandHash": "af0868a9c5326cc30fb326600de4cb0186cfe8658c00f8c7c9f4edba1be3366c",
+      "outputHash": "62de131259faadaabad027a90e8530ed0d9133fd3d048bee79d39e283fb07896",
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-company-scope-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:15:14.345Z",
+        "evidenceHash": "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "triad-company-scope-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:15:14.351Z",
+      "evidenceHash": "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5"
+    }
+  },
+  "requirements": [
+    {
+      "id": "triad-company-scope-work-products-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f012e274a0e9ab3eabb6301d92f945e0bfa0acbb822d64c59c18850c78af1ab7"
+      ]
+    },
+    {
+      "id": "triad-company-scope-kpi-targets-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      ]
+    },
+    {
+      "id": "triad-company-scope-executed-test-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1"
+      ]
+    },
+    {
+      "id": "triad-company-scope-regression-free",
+      "satisfied": true,
+      "evidenceHashes": [
+        "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5"
+      ]
+    },
+    {
+      "id": "triad-company-scope-team-audits-present",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "triad-company-scope-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:15:14.428Z",
+      "evidenceHash": "baeee809c98c1c67ae885e3276035a28dd0eaafd3d6643c31aa7ea88b2eaaadd"
+    }
+  }
+}

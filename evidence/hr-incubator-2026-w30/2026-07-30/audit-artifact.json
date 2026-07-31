@@ -1,0 +1,84 @@
+{
+  "schema": "nova-ax.hr-incubator-2026-w30-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:55:00.000Z",
+  "scope": {
+    "companyId": "org_knowledge-diet",
+    "teamId": "team_hr-incubator-2026-w30",
+    "teamName": "HR Incubator 2026-W30",
+    "directiveTaskId": "task_2SB46aWf3hqPfl01",
+    "directiveId": "vdir_7eefa7f0-1867-41ec-8db4-2b98548dccae"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_knowledge-diet&teamId=team_hr-incubator-2026-w30",
+    "observedAt": "unverified — HTTP blocked in reviewer session",
+    "verificationRunsTotal": "unknown",
+    "latestStatus": null,
+    "queue": "expected unverifiedScopeQueue per dispatched directive",
+    "activeRemediationLoops": "unknown",
+    "scopeRegistryReady": "unknown"
+  },
+  "deliverables": [
+    {
+      "type": "improvement-cycle-evidence",
+      "taskId": "task_gvF7Awpo5rPvnKRn",
+      "path": "/Users/nova-ai/project/nco/docs/self-improve/hr-incubator-2026-w30-cycle2-evidence-2026-07-28.md",
+      "evidenceTier": "T1",
+      "finding": "cycle2 provider-auth exclusion fix; team-scorer regression 10/10 pass; score 81.5→94 after fix"
+    },
+    {
+      "type": "duplicate-error-audit",
+      "path": "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/hr-incubator-2026-w30-audit.json",
+      "evidenceTier": "T1",
+      "finding": "48h tasks 10 (6 completed, 4 failed); falseReports=0; infra exclusion gap on Invalid API key addressed in cycle2"
+    },
+    {
+      "type": "improvement-note",
+      "taskId": "task_krlqDM9rpjk323Gh",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/08-IMPROVEMENTS/team_hr-incubator-2026-w30_2026-07-28_improvement_note.md",
+      "evidenceTier": "T1",
+      "finding": "cycle1 analysis score 79.1 root cause: claude-code timeout/API key, hermes circuit breaker"
+    },
+    {
+      "type": "live-scores-capture",
+      "path": "/Users/nova-ai/project/nco/data/error-prevention/hr-incubator-2026-w30-live-scores-capture-2026-07-28.json",
+      "evidenceTier": "T1",
+      "finding": "team_hr-incubator-2026-w30 score=94, completion=100, n=6, sample=48h in fleet capture"
+    }
+  ],
+  "crossValidationFindings": {
+    "providerAuthRootCause": {
+      "observed": true,
+      "failedTaskId": "task_VnTZtkgkcpgPwPhy",
+      "error": "subprocess exited with code 1: Invalid API key · Fix external API key",
+      "fix": "team-scorer PROVIDER_AUTH_EXCLUSION extended for observed plaintext format",
+      "falseReport": false,
+      "source": "cycle2-evidence + audit.json claimedTasksVerified"
+    },
+    "teamScorerOutcome": {
+      "beforeScore": 81.5,
+      "afterScore": 94,
+      "completionBefore": 85.7,
+      "completionAfter": 100,
+      "sampleN": 6,
+      "source": "cycle2-evidence JSON blocks"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Directive vdir_7eefa7f0 dispatched; no prior approved run observed in file evidence for this scope"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "NCO DB audit JSON, cycle2 evidence doc, live scores capture — not sole work-log claims"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": "unverified",
+      "detail": "Requires GET oversight + verification_loops query"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "producer": "nova-ax-audit-ledger-probe",
+  "observedAt": "2026-07-31T03:35:14.154Z",
+  "method": "readonly SQLite SELECT against operating DBs + live HTTP GET",
+  "subjectTask": {
+    "id": "task_9nNCZaa5PEgnkEhQ",
+    "status": "reviewing",
+    "progress": 0,
+    "assignedTo": "codex",
+    "teamId": "team_content-quality",
+    "responsePrefix": "status: [부분 감사·차단] 이번 감사의 새 Nova-AX 실행은 생성되지 않아 6/6 승인 및 완료 이벤트 결박을 주장할 수 없습니다.\n",
+    "updatedAt": "2026-07-31 03:33:50"
+  },
+  "runsForTask": [
+    {
+      "id": "vrun_7c752dcc-f30a-46c7-b615-ac43e56bf96b",
+      "status": "approved",
+      "passed_institutions": 6,
+      "actor_id": "claude-code",
+      "created_at": "2026-07-30T22:49:48.831Z"
+    },
+    {
+      "id": "vrun_2d66b819-96a3-4146-ab4c-cd38f59b790a",
+      "status": "rejected",
+      "passed_institutions": 0,
+      "actor_id": "claude-code",
+      "created_at": "2026-07-30T22:48:10.366Z"
+    },
+    {
+      "id": "vrun_4adffc49-1c50-43ad-ab16-dcb4d29c544e",
+      "status": "approved",
+      "passed_institutions": 6,
+      "actor_id": "codex",
+      "created_at": "2026-07-30T18:59:51.639Z"
+    },
+    {
+      "id": "vrun_48a7045b-4963-4450-8206-02b1ef00eded",
+      "status": "approved",
+      "passed_institutions": 6,
+      "actor_id": "codex",
+      "created_at": "2026-07-30T18:57:33.385Z"
+    }
+  ],
+  "receiptsForTask": [
+    {
+      "id": "vrcpt_409b6977-8ec5-42a3-b572-3b51382cc73f",
+      "run_id": "vrun_48a7045b-4963-4450-8206-02b1ef00eded",
+      "actor_id": "codex",
+      "issued_at": "2026-07-30T18:57:33.385Z",
+      "consumed": 1
+    },
+    {
+      "id": "vrcpt_f37a8cb6-58ea-4093-bcfe-834daaa7ad64",
+      "run_id": "vrun_4adffc49-1c50-43ad-ab16-dcb4d29c544e",
+      "actor_id": "codex",
+      "issued_at": "2026-07-30T18:59:51.639Z",
+      "consumed": 0
+    },
+    {
+      "id": "vrcpt_6736dddc-7066-43ee-adfa-5ebb39e802b9",
+      "run_id": "vrun_7c752dcc-f30a-46c7-b615-ac43e56bf96b",
+      "actor_id": "claude-code",
+      "issued_at": "2026-07-30T22:49:48.831Z",
+      "consumed": 0
+    }
+  ],
+  "openLoops": [],
+  "completedLoopsTeam": 10,
+  "queuedDirs": [
+    {
+      "id": "vdir_6a238460-f577-4897-9e60-95265329c34f",
+      "type": "audit_required",
+      "status": "queued",
+      "attempt_count": 6,
+      "last_error": "NCO audit task status unavailable: fetch failed",
+      "subject_task_id": "task_8nzUF4w1izEX-ocB",
+      "created_at": "2026-07-31T00:11:02.538Z"
+    },
+    {
+      "id": "vdir_b5e46c54-6c38-499e-8e79-7077282dd138",
+      "type": "audit_required",
+      "status": "queued",
+      "attempt_count": 16,
+      "last_error": "NCO audit task status unavailable: fetch failed",
+      "subject_task_id": "task_9nNCZaa5PEgnkEhQ",
+      "created_at": "2026-07-30T15:25:14.085Z"
+    }
+  ],
+  "rejectedRunCount": 24,
+  "teamRunsToday": 0,
+  "http": {
+    "axHealth": {
+      "status": 200,
+      "healthy": true
+    },
+    "ncoHealth": {
+      "status": 200,
+      "healthy": true
+    },
+    "oversightTotals": {
+      "total": 45,
+      "approved": 21,
+      "rejected": 24,
+      "pending": 0,
+      "consumedReceipts": 11,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 10,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 2,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 14,
+      "cancelledDirectives": 0
+    },
+    "oversightCompliantScopes": 1,
+    "oversightOpenLoops": 0
+  }
+}

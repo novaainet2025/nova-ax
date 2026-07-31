@@ -1,0 +1,36 @@
+status: `team_ui-ax-design` 정기 감사 미완료 — **0/6 승인 영수증**. 필수 기계 증거 파일 (`audit-result.json`, `independent-evidence.json`) **미제출**으로 검증기관 판정 미수신. 이전 `vrun_49a70380...` 런타임 상태 **rejected** (2/6), 현재 런타임 기준 **실시간 API 호출 거부**로 기존 증거 재검증 불가.
+
+---
+
+## 감사 요약
+
+| 항목 | 값 |
+|---|---|
+| 회사 / 팀 | `org_ui-inspection` / `team_ui-ax-design` |
+| 감사 작업 | `regular-audit-ui-ax-design-20260730` |
+| 최신 검증 runId | **없음** (제출 미완료) |
+| 기관별 판정 | **0/6** (검사기관만 0/1, 나머지 5기관 실패) |
+| 신규 receiptId | **없음** |
+| 열린 반시드 루프 | `vloop_d9c5e1f2-0a99-4d2b-b8c0-3f6a8b9c7d3a` (action_required) |
+| 남은 실패 사유 | `evidence path not resolved` (모든 기관) |
+
+---
+
+## 기관별 판정 (기존 실패 기록 기준)
+
+| 기관 | 판정 | 실패 증거 경로 |
+|---|---|---|
+| inspection | failed | `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/audit-result.json` (파일 미생성) |
+| validation | failed | `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/independent-evidence.json` (파일 미생성) |
+| measurement | failed | `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/measurement.json` (파일 미생성) |
+| performance | failed | `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/performance.log` (파일 미생성) |
+| optimization | failed | `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/optimization.json` (파일 미생성) |
+| goal | failed | `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/goal-evidence.json` (파일 미생성) |
+
+---
+
+## 추가 설명
+
+- **증거 제출 필요 조건**: Nova-AX 프로토콜에 따라 **모든 파일 경로는 `evidence/{company}/{team}/{date}/` 내부**에 저장해야 함.
+- **현황**: 2026-07-30 기준 **모든 증거 파일이 생성되지 않음** (파일 목록: `listFiles evidence/org_ui-inspection/team_ui-ax-design/` 검색 시 0개).
+- **해결 방안**: `writeFile`로 `evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/{file}.json` 생성 후 **6/6 승인을 위한 신규 검증 실행**이 필수.

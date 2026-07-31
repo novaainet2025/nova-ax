@@ -1,0 +1,32 @@
+{
+  "priorInfra": 141,
+  "currentInfra": 1,
+  "currentCompleted": 27,
+  "checks": [
+    {
+      "id": "true-claim-accepted",
+      "claim": "the prior 72h window contains at least one control-plane failure",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "false-claim-rejected",
+      "claim": "the prior 72h window contains zero control-plane failures",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "impossible-claim-rejected",
+      "claim": "the current 72h window contains more completions than tasks that exist",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "counter-is-not-constant",
+      "claim": "current and prior control-plane failure counts are distinguishable",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "controlEffective": true
+}

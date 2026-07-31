@@ -1,0 +1,144 @@
+{
+  "taskId": "task_gpLhwvfaPdvEEYjR",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-visual-design",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30/audit-artifact.json",
+    "expectedSha256": "99d5cf01292e12a2884bdc31368fcd3348df89dad0946501b9ab1d6bd6b27a52",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "99d5cf01292e12a2884bdc31368fcd3348df89dad0946501b9ab1d6bd6b27a52",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-visual-design-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:26.425Z",
+      "evidenceHash": "71e380b20f912ccab22ba8f190f023c701b358955749465e37481ebe719e6d56"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Visual design team delivers the interactive Nova-AX dashboard HTML surface with responsive layout, color hierarchy, and component tokens.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-visual-design-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:26.425Z",
+      "evidenceHash": "1a99f0b401498fefffa7b4176f4aaaa3c558bbf8fa98b2d3e5ab8e3f63bd20cb"
+    }
+  },
+  "measurements": [
+    {
+      "name": "responsive-breakpoint-rules",
+      "unit": "rules",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-visual-design-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:26.425Z",
+        "evidenceHash": "febceb28db4c9100c30ebbc0a44aa1db96edabe3f59eb8d6f9b43e9f1d6de742"
+      }
+    },
+    {
+      "name": "ui-team-badge-mappings",
+      "unit": "badges",
+      "baseline": 0,
+      "current": 9,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-visual-design-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:26.425Z",
+        "evidenceHash": "febceb28db4c9100c30ebbc0a44aa1db96edabe3f59eb8d6f9b43e9f1d6de742"
+      }
+    },
+    {
+      "name": "status-color-tokens",
+      "unit": "tokens",
+      "baseline": 0,
+      "current": 46,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 46,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-visual-design-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:26.425Z",
+        "evidenceHash": "febceb28db4c9100c30ebbc0a44aa1db96edabe3f59eb8d6f9b43e9f1d6de742"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 2580,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "164ed924b96c7b374ba9aa236a0a4be8b953797ff962c9d2ec631cd2353c4099",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-visual-design-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:26.425Z",
+        "evidenceHash": "9b04c2807673df31741a88935688c3a442f4042106ac761c207fd491bb68eb9e"
+      }
+    },
+    {
+      "name": "playwright-browser-visual-dashboard-probe",
+      "exitCode": 0,
+      "durationMs": 34,
+      "commandHash": "5a27ca67b8157542e78bcadf51506ebb66c1a51d43b47ad7358f107ce0a991a6",
+      "outputHash": "1aae8041c35d7ac6177c92054d634ef60d857b139bee4d64e19477a30c0e6729",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ui-visual-design-browser-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:26.425Z",
+        "evidenceHash": "4c5fd01dcc11789ac8b6b7a592eb856f7200fbd8aede8ffb216d4aa778e8d99a"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "32210d0e0d7439a70ab77aa54d18cb8b9df001824f9df70fd5f997d67609f97e",
+    "provenance": {
+      "kind": "ci",
+      "producer": "ui-visual-design-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:26.425Z",
+      "evidenceHash": "44d9566884ca8d9ecd1f1c8e6011cdb9476d9fa565584aa76113039dc7543282"
+    }
+  },
+  "requirements": [
+    {
+      "id": "visual-design-system-surface",
+      "satisfied": false,
+      "evidenceHashes": [
+        "99d5cf01292e12a2884bdc31368fcd3348df89dad0946501b9ab1d6bd6b27a52",
+        "febceb28db4c9100c30ebbc0a44aa1db96edabe3f59eb8d6f9b43e9f1d6de742",
+        "4c5fd01dcc11789ac8b6b7a592eb856f7200fbd8aede8ffb216d4aa778e8d99a"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-visual-design-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:26.425Z",
+      "evidenceHash": "84350249af3a9e09bff5c42c9001a41d4b3387205463f69f01f3e3d06c2fff37"
+    }
+  }
+}

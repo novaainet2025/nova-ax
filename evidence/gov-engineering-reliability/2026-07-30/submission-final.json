@@ -1,0 +1,124 @@
+{
+  "taskId": "task_xRquRKC-rQLLSEMA",
+  "companyId": "org_nco-engineering",
+  "teamId": "team_gov-engineering-reliability",
+  "actorId": "codex",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/audit-artifact.json",
+    "expectedSha256": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "openssl-sha256-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:27:25.445Z",
+      "evidenceHash": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+    }
+  },
+  "measurements": [
+    {
+      "name": "independently-verified-reliability-controls",
+      "unit": "controls",
+      "baseline": 0,
+      "current": 12,
+      "target": 12,
+      "direction": "higher_is_better",
+      "sampleSize": 12,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "reliability-control-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:27:25.445Z",
+        "evidenceHash": "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "typescript-production-build",
+      "exitCode": 0,
+      "durationMs": 3165,
+      "commandHash": "16c0e4305ac213dff39fc82b69b6e08aeeb8758e33cd72d7c409752a70e9f054",
+      "outputHash": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npm-build-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:27:25.445Z",
+        "evidenceHash": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae"
+      }
+    },
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 3938,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npm-verification-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:27:25.445Z",
+        "evidenceHash": "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "2bc9117329513068b8dc52b5ac42f37af4c9ed2514a96931d9dfcb925784da7c",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "reliability-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:27:25.445Z",
+      "evidenceHash": "2bc9117329513068b8dc52b5ac42f37af4c9ed2514a96931d9dfcb925784da7c"
+    }
+  },
+  "requirements": [
+    {
+      "id": "active-scope-and-dispatched-directive",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+        "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6"
+      ]
+    },
+    {
+      "id": "repository-reliability-deliverables-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+      ]
+    },
+    {
+      "id": "build-and-verification-suite-pass",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+        "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd"
+      ]
+    },
+    {
+      "id": "new-six-institution-run-and-completion-binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+        "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+        "1fa58113fbd2de1ca8aaaedf398859fe709c4458d90f02a63a1c2efc89d309df"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "reliability-audit-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:27:25.445Z",
+      "evidenceHash": "1fa58113fbd2de1ca8aaaedf398859fe709c4458d90f02a63a1c2efc89d309df"
+    }
+  }
+}

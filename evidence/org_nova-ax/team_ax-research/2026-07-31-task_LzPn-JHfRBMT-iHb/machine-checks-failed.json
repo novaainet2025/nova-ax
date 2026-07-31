@@ -1,0 +1,194 @@
+{
+  "observedAt": "2026-07-31T04:31:08.898Z",
+  "failures": [
+    {
+      "id": "korean-report-body",
+      "passed": false,
+      "actual": {
+        "hangulCharacters": 405,
+        "letterCharacters": 555,
+        "ratio": 0.7297
+      },
+      "expected": {
+        "minimumRatio": 0.8
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "task-binding",
+      "passed": true,
+      "actual": {
+        "taskId": "task_LzPn-JHfRBMT-iHb",
+        "teamId": "team_ax-research"
+      },
+      "expected": {
+        "taskId": "task_LzPn-JHfRBMT-iHb",
+        "teamId": "team_ax-research"
+      }
+    },
+    {
+      "id": "company-binding",
+      "passed": true,
+      "actual": {
+        "companyId": "org_nova-ax",
+        "organizationAuditRequired": true
+      },
+      "expected": {
+        "companyId": "org_nova-ax",
+        "organizationAuditRequired": true
+      }
+    },
+    {
+      "id": "actor-binding",
+      "passed": true,
+      "actual": "agy",
+      "expected": "agy"
+    },
+    {
+      "id": "awaiting-verification",
+      "passed": true,
+      "actual": {
+        "status": "reviewing",
+        "completedAt": null
+      },
+      "expected": {
+        "status": "reviewing",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "work-report-source-binding",
+      "passed": true,
+      "actual": {
+        "sourceTaskId": "task_LzPn-JHfRBMT-iHb",
+        "organizationId": "org_nova-ax",
+        "teamId": "team_ax-research"
+      },
+      "expected": {
+        "sourceTaskId": "task_LzPn-JHfRBMT-iHb",
+        "organizationId": "org_nova-ax",
+        "teamId": "team_ax-research"
+      }
+    },
+    {
+      "id": "prebinding-report-baseline",
+      "passed": true,
+      "actual": {
+        "status": "missed",
+        "bodyPresent": false,
+        "submittedAt": null
+      },
+      "expected": {
+        "status": "missed",
+        "bodyPresent": false,
+        "submittedAt": null
+      }
+    },
+    {
+      "id": "active-nova-scope",
+      "passed": true,
+      "actual": {
+        "active": 1,
+        "lastSeenAt": "2026-07-31T04:30:22.201Z"
+      },
+      "expected": {
+        "active": 1
+      }
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    },
+    {
+      "id": "task-facts-in-report",
+      "passed": true,
+      "actual": {
+        "total": 28,
+        "completed": 20,
+        "failed": 8,
+        "completionRate": 71.4
+      },
+      "expected": "supplied task counts present in report"
+    },
+    {
+      "id": "task-arithmetic",
+      "passed": true,
+      "actual": {
+        "total": 28,
+        "components": 28
+      },
+      "expected": "components equal total"
+    },
+    {
+      "id": "work-report-facts-in-report",
+      "passed": true,
+      "actual": {
+        "submitted": 13,
+        "missed": 1
+      },
+      "expected": "both supplied report counts represented"
+    },
+    {
+      "id": "performance-facts-in-report",
+      "passed": true,
+      "actual": [
+        {
+          "provider": "opencode",
+          "role": "code",
+          "executions": 26,
+          "successRate": 80.8,
+          "averageQuality": 68.47,
+          "averageDurationMs": 33154.73
+        },
+        {
+          "provider": "opencode",
+          "role": "design",
+          "executions": 1,
+          "successRate": 100,
+          "averageQuality": 82.57,
+          "averageDurationMs": 50112
+        }
+      ],
+      "expected": "all supplied performance rows represented"
+    },
+    {
+      "id": "required-markdown-sections",
+      "passed": true,
+      "actual": {
+        "hasCoreSection": true,
+        "hasIssueSection": true,
+        "hasNextAction": true
+      },
+      "expected": {
+        "hasCoreSection": true,
+        "hasIssueSection": true,
+        "hasNextAction": true
+      }
+    },
+    {
+      "id": "korean-report-body",
+      "passed": false,
+      "actual": {
+        "hangulCharacters": 405,
+        "letterCharacters": 555,
+        "ratio": 0.7297
+      },
+      "expected": {
+        "minimumRatio": 0.8
+      }
+    },
+    {
+      "id": "explicit-unknowns",
+      "passed": true,
+      "actual": {
+        "unavailableDisclosure": true
+      },
+      "expected": {
+        "unavailableDisclosure": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "attestation": "nova-ax-publication-attestation",
+  "company_id": "org_sns-blog",
+  "deliverable": {
+    "live_byte_size": 137443,
+    "live_http_status": 200,
+    "live_sha256_at_observation": "572d2ad638ec4fe830d1fe27b4c4278ab535fd7c8c46990a10e9938349e13c9c",
+    "live_sha256_is_reproducible": false,
+    "live_sha256_note": "Blogger injects a per-request 'zx' UUID and a '__wavt' auth token into every response, so the live HTML digest is not reproducible across requests. The verification artifact is therefore this byte-stable attestation bundle.",
+    "post_id": "358633405030996903",
+    "published_at": "2026-07-28T22:02:17-07:00",
+    "url": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html"
+  },
+  "evidence": {
+    "browser-visual-inspection.json": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242",
+    "browser-visual-inspection.png": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967",
+    "live-publication-probe.json": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8",
+    "regression-guard.json": "b0b50703f33b1903e25e11856f7228d13a2b910a842d4c431254662ecce152f1",
+    "requirements-attestation.json": "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+    "ui-surface-classification.json": "8215f49ca306e0dd0581732c9f8d645676390ad9c152a8e87f50520762cc2ff5"
+  },
+  "known_unresolved": [
+    {
+      "detail": "Public permalink slug still contains '1200month'; Blogger permalinks are immutable after publication. Not asserted as satisfied by this probe.",
+      "id": "permalink-slug-retains-retracted-claim",
+      "url": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html"
+    }
+  ],
+  "kpis": [
+    {
+      "baseline": 3,
+      "current": 0,
+      "delta_toward_target": 3,
+      "direction": "lower_is_better",
+      "name": "retracted_earnings_claim_occurrences",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 0,
+      "target_met": true,
+      "unit": "occurrences"
+    },
+    {
+      "baseline": 5735,
+      "current": 17657,
+      "delta_toward_target": 11922,
+      "direction": "higher_is_better",
+      "name": "manuscript_visible_characters",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 1200,
+      "target_met": true,
+      "unit": "characters"
+    }
+  ],
+  "live_assertions": {
+    "all_kpi_targets_met": true,
+    "artifact_non_empty": true,
+    "live_http_200": true,
+    "live_title_matches_current_manuscript": true,
+    "no_draft_marker": true,
+    "no_kpi_regression": true,
+    "no_noindex": true,
+    "public_content_substantial": true,
+    "retracted_earnings_claim_absent_from_public_surface": true,
+    "retracted_earnings_claim_reduced_vs_baseline": true,
+    "title_exact_match": true
+  },
+  "observed_at": "2026-07-31T01:44:33.076155+00:00",
+  "rendered_assertions": {
+    "all_rendered_kpi_targets_met": true,
+    "no_page_console_errors": true,
+    "no_rendered_kpi_regression": true,
+    "rendered_body_free_of_retracted_claim": true,
+    "rendered_body_text_substantial": true,
+    "rendered_document_title_exact": true,
+    "rendered_heading_matches_title": true,
+    "rendered_http_200": true,
+    "rendered_page_taller_than_viewport": true,
+    "rendered_title_free_of_retracted_claim": true
+  },
+  "task_id": "sns-blog-publish-358633405030996903-20260730",
+  "team_id": "team_sns",
+  "version": "1.0"
+}

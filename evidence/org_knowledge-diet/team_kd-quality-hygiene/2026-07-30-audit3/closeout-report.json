@@ -1,0 +1,204 @@
+{
+  "reportKind": "kd-quality-hygiene-audit3-enforcement-closeout",
+  "round": "2026-07-30-audit3-closeout",
+  "state": "final",
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "producer": "kd-qh-audit3-closeout-collector",
+  "observedAt": "2026-07-30T10:56:56.570Z",
+  "primaryRun": {
+    "runId": "vrun_8af47ce0-11e0-4459-b0b6-1ac984a3d7a4",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "institutionResults": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "receiptId": "vrcpt_518567ab-bab9-494f-89d9-c4aa0d13220d",
+    "evidenceDigest": "c9539b92e6e08bd9d47866bb862484cecb30125cad0529ac70ceb753bb0704f7",
+    "issuedAt": "2026-07-30T10:52:29.329Z"
+  },
+  "signatureVerification": {
+    "method": "HMAC-SHA256 over [receiptId,runId,taskId,companyId,teamId,actorId,evidenceDigest,issuedAt] joined by newline",
+    "canonicalSha256": "665d15e0096b297c40f3ccdc1c0b90ad55e44d21c9deba6556f357e131788138",
+    "recomputedSignature": "5887457856f7962f94f08703b9d83efcc200ebfbb33d0ff3458061f5c5c288f2",
+    "storedSignature": "5887457856f7962f94f08703b9d83efcc200ebfbb33d0ff3458061f5c5c288f2",
+    "valid": true
+  },
+  "completionBinding": {
+    "eventId": "89254891-247b-461b-afe9-4b330ec89337",
+    "activityRow": {
+      "id": "89254891-247b-461b-afe9-4b330ec89337",
+      "agent_id": "claude-code",
+      "action": "task_complete",
+      "task_id": "task_kd-qh-periodic-audit3-2026-07-30",
+      "team_id": "team_kd-quality-hygiene",
+      "receipt_id": "vrcpt_518567ab-bab9-494f-89d9-c4aa0d13220d",
+      "result": "success"
+    },
+    "consumptions": [
+      {
+        "id": "vuse_94e3042b-c169-43c4-a9ab-a28bb3c6ea11",
+        "receipt_id": "vrcpt_518567ab-bab9-494f-89d9-c4aa0d13220d",
+        "event_id": "89254891-247b-461b-afe9-4b330ec89337",
+        "consumed_at": "2026-07-30T10:52:48.778Z"
+      }
+    ],
+    "singleUseHeld": true
+  },
+  "replayProbe": {
+    "response": {
+      "ok": false,
+      "id": "fb84a104-f0ed-4558-b382-3a48f25ce4df",
+      "status": "verification_rejected",
+      "error": "verification receipt has already been consumed"
+    },
+    "rejected": true
+  },
+  "directiveResidue": {
+    "note": "the replay probe's rejected completion queued an audit_required directive against the probed task; this closeout cycle is the machine evidence that discharges it",
+    "openAtCollectionTime": [
+      {
+        "id": "vdir_349bba11-962a-49bd-a987-299afe04b9a3",
+        "type": "audit_required",
+        "status": "dispatched",
+        "subject_task_id": "task_kd-qh-periodic-audit3-2026-07-30",
+        "last_error": null,
+        "created_at": "2026-07-30T10:53:36.115Z"
+      }
+    ]
+  },
+  "scopeState": {
+    "verifiedTasks": 6,
+    "unresolvedFailures": 0,
+    "openRemediationLoops": 0
+  },
+  "executedTests": [
+    {
+      "name": "kd-qh-receipt-signature-recompute",
+      "exitCode": 0,
+      "durationMs": 116,
+      "outputHash": "4edef320d4ec83230f7c4ad6bfd6609b8608d38c031d2873c4fba063e52a4715"
+    },
+    {
+      "name": "kd-qh-receipt-single-use",
+      "exitCode": 0,
+      "durationMs": 93,
+      "outputHash": "e269c4093ae1246cb282011515ed332941e4ca3eee8b240c65d68ccffea386b7"
+    },
+    {
+      "name": "kd-qh-completion-event-bound",
+      "exitCode": 0,
+      "durationMs": 123,
+      "outputHash": "162656fe16bd6f930fdafe7253f9f8f5f3510dc4693f670aa8e08f4b3259b614"
+    },
+    {
+      "name": "kd-qh-run-six-of-six-in-db",
+      "exitCode": 0,
+      "durationMs": 199,
+      "outputHash": "a0ff066ffb0f84bb49f38e8a910b61730bfe4b842fcf8652b2caa4cc1ce32325"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "kd_qh_enforcement_controls_verified",
+      "unit": "controls",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "source": "signature recomputation, replay rejection, event binding, and single consumption row, each executed in THIS run",
+      "delta": 4,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_receipt_signature_mismatches",
+      "unit": "receipts",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "HMAC-SHA256 over the canonical receipt fields vs the stored signature",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_receipt_replay_acceptances",
+      "unit": "events",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "second spend attempt of the consumed receipt against POST /api/activity",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unbound_completion_events",
+      "unit": "events",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "activity_log row for the completion event, read back from the database",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unresolved_scope_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "source": "latest verification run per task in this scope over the last 30 days",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_open_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "source": "verification_loops for this scope with a non-terminal status",
+      "delta": 0,
+      "targetMet": true
+    }
+  ]
+}

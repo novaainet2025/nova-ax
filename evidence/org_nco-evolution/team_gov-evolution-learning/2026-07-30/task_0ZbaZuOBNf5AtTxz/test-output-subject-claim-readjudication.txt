@@ -1,0 +1,54 @@
+UPHELD      C01 [ledger] task_8Z0eCM6AeY7WtDk3 NCO status is "failed"
+             expected=failed observed=failed
+UPHELD      C02 [ledger] task_8Z0eCM6AeY7WtDk3 stored response contains the quoted PathGuard sentence verbatim
+             expected=true observed=true
+UPHELD      C03 [ledger] task_D4lykkvjOjq3Txlu NCO status is "failed"
+             expected=failed observed=failed
+UPHELD      C04 [ledger] task_D4lykkvjOjq3Txlu stored response contains the quoted curl :6300 failure line verbatim
+             expected=true observed=true
+UPHELD      C05 [ledger] learning event 4578 is a failover_dispatch whose auto_applied flag is 0
+             expected=failover_dispatch/0 observed=failover_dispatch/0
+UPHELD      C06 [ledger] learning event 4578 records retryCount=1
+             expected=1 observed=1
+UPHELD      C07 [ledger] learning event 4812 is a failover_dispatch whose auto_applied flag is 0
+             expected=failover_dispatch/0 observed=failover_dispatch/0
+UPHELD      C08 [ledger] learning event 4812 records retryCount=1
+             expected=1 observed=1
+UPHELD      C09 [ledger] task__IhkK9T9s085QlyT NCO status is "completed"
+             expected=completed observed=completed
+UPHELD      C10 [ledger] task__IhkK9T9s085QlyT carries no result_json
+             expected=true observed=true
+UPHELD      C11 [ledger] task__IhkK9T9s085QlyT carries no evidence_json
+             expected=true observed=true
+UPHELD      C12 [ledger] task_CoVxpQ6cOW_lrYoj NCO status is "completed"
+             expected=completed observed=completed
+UPHELD      C13 [ledger] task_CoVxpQ6cOW_lrYoj stored response is an unexecuted tool-call form, not a deliverable
+             expected=true observed=true
+UPHELD      C14 [ledger] task_CoVxpQ6cOW_lrYoj carries neither result_json nor evidence_json
+             expected=true observed=true
+UPHELD      C15 [arithmetic] the stated 7-day completion rate 68.0% is what 17/25 yields
+             expected=68 observed=68
+UPHELD      C16 [arithmetic] the stated cumulative completion rate 53.1% is what 17/32 yields
+             expected=53.1 observed=53.1
+CONTRADICTED C17 [quarantine] the runId asserted by task__IhkK9T9s085QlyT has no independent record, so it cannot be promoted
+             expected=no independent record observed=independent record exists — vrun_b8513ba6-d86c-4d06-be97-cc425946fb64 status=approved passed=6/6 actor=cursor-agent at 2026-07-30T10:51:36.198Z
+CONTRADICTED C18 [quarantine] the receiptId asserted by task__IhkK9T9s085QlyT has no independent record, so it cannot be promoted
+             expected=no independent record observed=independent record exists — vrcpt_dd571d8c-9535-4b72-bbab-dd31e964f53c issued 2026-07-30T10:51:36.198Z against run vrun_b8513ba6-d86c-4d06-be97-cc425946fb64
+CONTRADICTED C19 [quarantine] the completion-event binding asserted by task__IhkK9T9s085QlyT has no independent record, so it cannot be promoted
+             expected=no independent record observed=independent record exists — vuse_390b22e5-9782-4c3d-8695-b8d892d52fc1 consumed the receipt at 2026-07-30T10:51:36.209Z under event c0542a0d-6dde-48ce-bbc0-807da0170508
+CONTRADICTED C20 [aggregate] the team's cumulative task total is 32
+             expected=32 observed=26 at window open / 39 at window close
+CONTRADICTED C21 [aggregate] the team's cumulative completed count is 17
+             expected=17 observed=19 at window open / 23 at window close
+UPHELD      C22 [aggregate] the team's cumulative failed count is 3
+             expected=3 observed=3 at window open / 5 at window close
+UPHELD      C23 [filesystem] cited evidence path /Users/nova-ai/project/nco/db/nco.db exists and is non-empty
+             expected=true observed=true
+UPHELD      C24 [filesystem] cited evidence path /Users/nova-ai/project/nova-ax/db/nova-ax.db exists and is non-empty
+             expected=true observed=true
+NOT-ADJUDICABLE N01 the injected figure "cursor-agent 상태=error" described the agent at observation time
+             reason: the agents table keeps no status history; its updated_at is refreshed by every heartbeat (cursor-agent currently status=idle updated_at=2026-07-30 21:35:06), so the value at the subject's observation instant is not recoverable
+NOT-ADJUDICABLE N02 the injected per-agent success rates and 24-hour failure counts (codex 90%/13, cursor-agent 96%/0, ollama 88%/16, agy 87%/2)
+             reason: these are computed aggregates served by /api/agents and never persisted as a snapshot, so no retained row reproduces the values as of the subject's observation instant
+TOTALS extracted=24 adjudicated=24 unadjudicated=0 upheld=19 contradicted=5 statedLimits=2
+PASS every extracted assertion carries an independent verdict

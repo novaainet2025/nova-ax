@@ -1,0 +1,69 @@
+{
+  "producer": "kd-qh-audit3-corpus-scanner",
+  "scannerPath": "/Users/nova-ai/project/nova-ax/evidence/audit-kd-quality-hygiene-20260730/kd-hygiene-scan.mjs",
+  "scannerSha256": "c9c3f6037fc8721e15c19187704b5b8b01a2ac133f517e4e9bf419599e298202",
+  "corpusRoot": "/Users/nova-ai/.claude/projects",
+  "observedAt": "2026-07-30T10:51:03.854Z",
+  "certifiedBaseline": {
+    "source": "/Users/nova-ai/project/nova-ax/evidence/audit-kd-quality-hygiene-20260730/kd-hygiene-report.json",
+    "hygieneDefectsDetected": 21,
+    "memoryFilesScanned": 342
+  },
+  "current": {
+    "storesScanned": 15,
+    "memoryFilesScanned": 346,
+    "danglingIndexLinks": 0,
+    "unindexedOrphans": 10,
+    "invalidFrontmatter": 8,
+    "redundantDuplicateFiles": 3,
+    "hygieneDefectsDetected": 21
+  },
+  "openDefects": {
+    "unindexedOrphans": [
+      "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_error_patterns.md",
+      "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_improvement_log.md",
+      "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_shared_feedback.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/feedback_never_stop_without_instruction.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/project_nco_dashboard_attribution.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-cosyvoice2/memory/feedback_env_fixes.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-cosyvoice2/memory/project_cosyvoice2_context.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-cosyvoice2/memory/project_improvement_notes.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-nco/memory/project_circuit_halfopen_deadlock_fixed.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-nco/memory/project_ollama_restored_mlx_absent.md"
+    ],
+    "invalidFrontmatter": [
+      "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_error_patterns.md",
+      "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_improvement_log.md",
+      "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_shared_feedback.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/feedback_time_sensitive_search.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/fleet_error_patterns.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/fleet_improvement_log.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/fleet_shared_feedback.md",
+      "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/project_nova_cli_9pillars_complete.md"
+    ],
+    "duplicateGroups": [
+      {
+        "contentSha256": "53af6723b537e27248bf0cb124aacdff289147bbd55a420e548b3932ad4a81ed",
+        "copies": [
+          "memory/fleet_shared_feedback.md",
+          "memory/fleet_shared_feedback.md"
+        ]
+      },
+      {
+        "contentSha256": "c9582ca6be385c3100a27c57e9bc13bd6d2b1ed0ab4c7e6e905dc7e70fc63ad9",
+        "copies": [
+          "memory/fleet_improvement_log.md",
+          "memory/fleet_improvement_log.md"
+        ]
+      },
+      {
+        "contentSha256": "f43e01603ac4c77ff3f97e154a1be944504706c56383510b1857ab15821f7915",
+        "copies": [
+          "memory/fleet_error_patterns.md",
+          "memory/fleet_error_patterns.md"
+        ]
+      }
+    ]
+  },
+  "remediationOwner": "separate remediation directive (cross-project memory stores are not this audit's write scope)"
+}

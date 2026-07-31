@@ -1,0 +1,57 @@
+C01 UPHELD (superseded-since) :: "검증 runId: 없음 (task_9OPj9FvmKRfqHigN 기준 run 0건)"
+     expected: 0 verification runs for the referenced task
+     observed: 0 run(s) at 2026-07-30T19:06:28.415Z
+     source:   nova-ax.verification_runs
+C02 UPHELD (superseded-since) :: "기관별 판정: inspection / validation / measurement / performance / optimization / goal 모두 미검증"
+     expected: no institutional verdict recorded for the referenced task
+     observed: 0 run(s) carrying verdicts at 2026-07-30T19:06:28.415Z
+     source:   nova-ax.verification_runs
+C03 UPHELD (superseded-since) :: "receiptId: 없음 (해당 task 기준 receipt 0건)"
+     expected: 0 issued receipts for the referenced task
+     observed: 0 receipt(s) at 2026-07-30T19:06:28.415Z
+     source:   nova-ax.verification_receipts
+C04 UPHELD (superseded-since) :: "원본 작업: reviewing, verificationStatus=pending"
+     expected: the referenced task was not verification-complete during the window
+     observed: no run or receipt existed at 2026-07-30T19:06:28.415Z; NCO stamps its completion at 2026-07-30 20:47:34, after the window
+     source:   nova-ax ledger + NCO REST
+C05 UPHELD (superseded-since) :: "NCO POST 결박: 실행하지 않음"
+     expected: no receipt consumption bound to the referenced task during the window
+     observed: 0 consumption(s) at 2026-07-30T19:06:28.415Z
+     source:   nova-ax.verification_receipt_consumptions
+C06 CONTRADICTED :: "Nova-AX localhost:6300: HTTP 000 (연결 거부)" — asserted as a service outage
+     expected: the Nova-AX HTTP listener was down during the window
+     observed: pm2 nova-ax online, current process started 2026-07-30T13:04:42.981Z (before the window opened at 2026-07-30T17:26:21.000Z, no restart since); it served the NCO gateway's POST /api/activity at 2026-07-30T19:06:28.415Z
+     source:   pm2 jlist + nova-ax.verification_receipt_consumptions
+C07 CONTRADICTED :: "NCO localhost:6200: HTTP 000 (연결 거부)" — asserted as a service outage
+     expected: the NCO HTTP listener was down during the window
+     observed: the NCO gateway minted completion event nco-audit-approved:task_ndS_JRdD-GtcYC9x:1785438388413 at 2026-07-30T19:06:28.413Z, inside the window 2026-07-30T17:26:21.000Z..2026-07-30T19:06:28.415Z
+     source:   nova-ax.verification_receipt_consumptions (event_id minted by NCO gateway)
+C08 CONTRADICTED :: "현재 task의 Nova-AX 원장: runs / receipts / loops 모두 0"
+     expected: 0 runs, 0 receipts, 0 loops for the subject task
+     observed: 1 run(s), 1 receipt(s), 0 loop(s) at 2026-07-30T19:06:28.415Z; vrun_ee903b05-eebb-472c-9257-9ac01c4cdf6f was recorded 8.787s before the window closed
+     source:   nova-ax.verification_runs / _receipts / _loops
+C09 UPHELD :: "증거 경로 /Users/nova-ai/project/nova-ax/db/nova-ax.db"
+     expected: the cited Nova-AX ledger path resolves
+     observed: exists, 71413760 bytes
+     source:   filesystem
+C10 UPHELD :: "증거 경로 /Users/nova-ai/project/nco/db/nco.db"
+     expected: the cited NCO ledger path resolves
+     observed: exists, 975536128 bytes
+     source:   filesystem
+C11 UPHELD :: "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11는 completed 및 6/6 승인 상태"
+     expected: completed loop closed by an approved 6/6 run
+     observed: status completed, closing run vrun_eba2700b-0ea5-430b-8b69-d985ac06145c approved/6
+     source:   nova-ax.verification_loops
+C12 UPHELD :: "해당 루프는 pub_358633405030996903에 귀속된 과거 승인"
+     expected: loop owned by pub_358633405030996903
+     observed: pub_358633405030996903
+     source:   nova-ax.verification_loops
+C13 CONTRADICTED :: "서비스 복구 후 현재 task에 대해 새 증거를 제출해야 합니다" — remediation conditioned on service recovery
+     expected: a service outage existed that had to be recovered before resubmission
+     observed: no outage: Nova-AX online continuously from 2026-07-30T13:04:42.981Z, and both listeners demonstrably served traffic at 2026-07-30T19:06:28.413Z
+     source:   pm2 jlist + nova-ax.verification_receipt_consumptions
+totals {"total":13,"adjudicated":13,"upheld":9,"contradicted":4,"supersededNow":5,"unadjudicated":0}
+contradicted C06,C07,C08,C13
+serviceUptime {"novaAx":{"name":"nova-ax","status":"online","startedAt":"2026-07-30T13:04:42.981Z","restarts":23},"ncoBackend":{"name":"nco-backend","status":"online","startedAt":"2026-07-30T20:10:33.301Z","restarts":6},"axCoveredWindow":true,"gatewayEventAt":"2026-07-30T19:06:28.413Z","gatewayEventInsideWindow":true}
+subject completed progress=100 prefix=status:
+PASS all assertions adjudicated against independent ground truth

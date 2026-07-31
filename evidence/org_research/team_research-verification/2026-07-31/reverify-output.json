@@ -1,0 +1,67 @@
+{
+  "harness": "reverify-claims.mjs",
+  "subjectTask": "task_DXRPT_EtE8KpHmsK",
+  "companyId": "org_research",
+  "teamId": "team_research-verification",
+  "deliverableSha256": "62dc5e059322f5a8bcf083940e542054685939677c633a5413c5ee0b411bc124",
+  "checks": [
+    {
+      "id": "C3.submitted",
+      "ok": true,
+      "expected": 14,
+      "actual": 14,
+      "note": "team work_reports submitted"
+    },
+    {
+      "id": "C3.missed",
+      "ok": true,
+      "expected": 2,
+      "actual": 2,
+      "note": "team work_reports missed"
+    },
+    {
+      "id": "S1.no_pending_slots",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "note": "no pending report slots in window"
+    },
+    {
+      "id": "S2.claim_rows",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "N-vote rows = 10"
+    },
+    {
+      "id": "S3.source_task_exists",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "taskId=task_k_1zGiIhISeccLI7"
+    },
+    {
+      "id": "S3.source_task_team",
+      "ok": true,
+      "expected": "team_research-verification",
+      "actual": "team_research-verification",
+      "note": "task team scope"
+    },
+    {
+      "id": "S4.subject_team",
+      "ok": true,
+      "expected": "team_research-verification",
+      "actual": "team_research-verification",
+      "note": "subject task team"
+    },
+    {
+      "id": "S4.subject_org",
+      "ok": true,
+      "expected": "org_research",
+      "actual": "org_research",
+      "note": "subject org"
+    }
+  ],
+  "passed": 8,
+  "total": 8
+}

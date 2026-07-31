@@ -1,0 +1,177 @@
+{
+  "taskId": "task_XyzCpAkCMQjwbkot",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-ax-design",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_XyzCpAkCMQjwbkot/audit-deliverable.json",
+    "expectedSha256": "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:26:08.136Z",
+      "evidenceHash": "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+    }
+  },
+  "measurements": [
+    {
+      "name": "axdesign-workreport-prerequisite-checks",
+      "unit": "passed-checks",
+      "baseline": 0,
+      "current": 22,
+      "target": 22,
+      "direction": "higher_is_better",
+      "sampleSize": 22,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "sqlite-filesystem-workreport-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:26:08.136Z",
+        "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      }
+    },
+    {
+      "name": "axdesign-direct-prompt-claims-corroborated",
+      "unit": "corroborated-claims",
+      "baseline": 0,
+      "current": 10,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "prompt-claim-report-crosscheck",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:26:08.136Z",
+        "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      }
+    },
+    {
+      "name": "axdesign-evidence-mutation-detections",
+      "unit": "detected-mutations",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "deliverable-mutation-negative-control",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:26:08.136Z",
+        "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      }
+    },
+    {
+      "name": "axdesign-open-remediation-loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "verification-loop-state-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:26:08.136Z",
+        "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "axdesign-workreport-prerequisite-suite",
+      "exitCode": 0,
+      "durationMs": 28615,
+      "commandHash": "0c4e1e971ef682fceea3acf3a983cc55167e3487fb23b45991ade8df49484b81",
+      "outputHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-workreport-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:26:08.136Z",
+        "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "axdesign-workreport-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:26:08.136Z",
+      "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+    }
+  },
+  "requirements": [
+    {
+      "id": "axdesign_work_report_artifact_intact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "99d9b0013d00a85baf92ffd94fe2d6241145178df25762896c46494c1970e351"
+      ]
+    },
+    {
+      "id": "axdesign_direct_sildata_claims_corroborated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+      ]
+    },
+    {
+      "id": "axdesign_remediation_loops_closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+      ]
+    },
+    {
+      "id": "axdesign_audit_scope_binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+      ]
+    },
+    {
+      "id": "axdesign_evidence_independent_of_self_report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "axdesign-workreport-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:26:08.136Z",
+      "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited work product is a Korean markdown work report stored in the NCO tasks.response column and re-exported to the filesystem. The independent probe observed no HTML artifact, no browser-rendered surface, and no UI file mutated by this task, so no UI inspection surface exists.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:26:08.136Z",
+      "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+    }
+  }
+}

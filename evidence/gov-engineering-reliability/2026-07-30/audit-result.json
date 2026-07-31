@@ -1,0 +1,515 @@
+{
+  "schema": "nova-ax.gov-engineering-reliability-audit-result.v1",
+  "evidenceTier": "[Evidence Tier 1] file bytes, command outputs, Fastify route bodies, and SQLite rows verified",
+  "startedAt": "2026-07-30T05:27:17.313Z",
+  "completedAt": "2026-07-30T05:27:25.943Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-reliability",
+    "taskId": "task_xRquRKC-rQLLSEMA",
+    "actorId": "codex",
+    "directiveId": "vdir_3db34246-42ef-4ecb-882f-25a993c454ea"
+  },
+  "verificationRun": {
+    "httpStatus": 200,
+    "runId": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+    "evidenceDigest": "1fe05f68c336c1dcf77c17c76cbf12b599784431ace697df4aa8522ca9735d75",
+    "issuedAt": "2026-07-30T05:27:25.786Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+          "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "2bc9117329513068b8dc52b5ac42f37af4c9ed2514a96931d9dfcb925784da7c"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+          "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+          "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+          "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+          "1fa58113fbd2de1ca8aaaedf398859fe709c4458d90f02a63a1c2efc89d309df"
+        ]
+      }
+    ]
+  },
+  "remediation": {
+    "openAtStart": [],
+    "attemptResponse": null,
+    "finalLoops": [],
+    "openAfter": []
+  },
+  "completionEvent": {
+    "request": {
+      "id": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3",
+      "agentId": "codex",
+      "agentName": "Codex",
+      "action": "task_complete",
+      "taskId": "task_xRquRKC-rQLLSEMA",
+      "companyId": "org_nco-engineering",
+      "teamId": "team_gov-engineering-reliability",
+      "receiptId": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+      "description": "gov-engineering-reliability audit 6/6 independently verified",
+      "result": "machine evidence bound to approved Nova-AX verification run"
+    },
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3",
+      "status": "task_complete"
+    },
+    "receiptConsumption": {
+      "id": "vuse_d5d1ab14-0020-4420-843c-c08443dc6898",
+      "receipt_id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+      "event_id": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3",
+      "consumed_at": "2026-07-30T05:27:25.921Z"
+    },
+    "activityRow": {
+      "id": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3",
+      "timestamp": "2026-07-30T05:27:25.920Z",
+      "agent_id": "codex",
+      "agent_name": "Codex",
+      "action": "task_complete",
+      "description": "gov-engineering-reliability audit 6/6 independently verified",
+      "result": "machine evidence bound to approved Nova-AX verification run",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "company_id": "org_nco-engineering",
+      "team_id": "team_gov-engineering-reliability",
+      "receipt_id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+      "metadata_json": "{\"verificationRunId\":\"vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e\"}"
+    }
+  },
+  "directive": {
+    "before": {
+      "id": "vdir_3db34246-42ef-4ecb-882f-25a993c454ea",
+      "type": "audit_required",
+      "status": "dispatched",
+      "work_report_id": "audit_req_org_nco-engineering_team_gov-engineering-reliability",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "loop_id": "",
+      "dispatched_at": "2026-07-30T04:20:17.238Z",
+      "last_error": null,
+      "attempt_count": 1,
+      "created_at": "2026-07-30T04:14:12.072Z",
+      "updated_at": "2026-07-30T04:20:17.238Z"
+    },
+    "after": {
+      "id": "vdir_3db34246-42ef-4ecb-882f-25a993c454ea",
+      "type": "audit_required",
+      "status": "completed",
+      "work_report_id": "audit_req_org_nco-engineering_team_gov-engineering-reliability",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "loop_id": "",
+      "dispatched_at": "2026-07-30T04:20:17.238Z",
+      "last_error": null,
+      "attempt_count": 1,
+      "created_at": "2026-07-30T04:14:12.072Z",
+      "updated_at": "2026-07-30T05:27:25.786Z"
+    }
+  },
+  "routeVerification": {
+    "runDetail": {
+      "statusCode": 200,
+      "body": {
+        "id": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e",
+        "sequence": 65,
+        "taskId": "task_xRquRKC-rQLLSEMA",
+        "companyId": "org_nco-engineering",
+        "teamId": "team_gov-engineering-reliability",
+        "actorId": "codex",
+        "taskType": "operations",
+        "status": "approved",
+        "passedInstitutions": 6,
+        "evidenceDigest": "1fe05f68c336c1dcf77c17c76cbf12b599784431ace697df4aa8522ca9735d75",
+        "evidenceSummary": {
+          "artifact": {
+            "sha256": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+            "byteSize": 7093,
+            "visibleCharacters": 6072,
+            "contentType": "application/octet-stream",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T05:27:25.868Z",
+            "draftSignals": []
+          },
+          "claimedArtifactHash": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+          "measurementEvidence": [
+            "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6"
+          ],
+          "testEvidence": [
+            "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+            "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd"
+          ],
+          "requirementEvidence": [
+            "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+            "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+            "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+            "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+            "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+            "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+            "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+            "1fa58113fbd2de1ca8aaaedf398859fe709c4458d90f02a63a1c2efc89d309df"
+          ],
+          "ignoredClaims": {
+            "selfReportedScorePresent": false,
+            "workJournalPresent": false
+          }
+        },
+        "results": [
+          {
+            "institution": "inspection",
+            "name": "검사기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+            ]
+          },
+          {
+            "institution": "validation",
+            "name": "검증기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+            ]
+          },
+          {
+            "institution": "measurement",
+            "name": "실측기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6"
+            ]
+          },
+          {
+            "institution": "performance",
+            "name": "성능테스트기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+              "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd"
+            ]
+          },
+          {
+            "institution": "optimization",
+            "name": "최적화기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "2bc9117329513068b8dc52b5ac42f37af4c9ed2514a96931d9dfcb925784da7c"
+            ]
+          },
+          {
+            "institution": "goal",
+            "name": "목표달성 체크기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+              "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+              "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+              "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+              "1fa58113fbd2de1ca8aaaedf398859fe709c4458d90f02a63a1c2efc89d309df"
+            ]
+          }
+        ],
+        "createdAt": "2026-07-30T05:27:25.786Z",
+        "requiredInstitutions": 6
+      }
+    },
+    "oversight": {
+      "statusCode": 200,
+      "body": {
+        "commander": "Supreme Verification Commander",
+        "institutions": [
+          {
+            "id": "inspection",
+            "name": "검사기관",
+            "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+          },
+          {
+            "id": "validation",
+            "name": "검증기관",
+            "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+          },
+          {
+            "id": "measurement",
+            "name": "실측기관",
+            "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+          },
+          {
+            "id": "performance",
+            "name": "성능테스트기관",
+            "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+          },
+          {
+            "id": "optimization",
+            "name": "최적화기관",
+            "mandate": "기준선 대비 개선과 무회귀를 검증"
+          },
+          {
+            "id": "goal",
+            "name": "목표달성 체크기관",
+            "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+          }
+        ],
+        "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+        "totals": {
+          "total": 1,
+          "approved": 1,
+          "rejected": 0,
+          "pending": 0,
+          "consumedReceipts": 1,
+          "activeScopes": 1,
+          "compliantScopes": 1,
+          "unverifiedScopes": 0,
+          "failedScopes": 0,
+          "activeRemediationLoops": 0,
+          "completedRemediationLoops": 0,
+          "exhaustedRemediationLoops": 0,
+          "queuedDirectives": 0,
+          "dispatchedDirectives": 0,
+          "completedDirectives": 1,
+          "cancelledDirectives": 0
+        },
+        "scopes": [
+          {
+            "companyId": "org_nco-engineering",
+            "teamId": "team_gov-engineering-reliability",
+            "total": 1,
+            "approved": 1,
+            "rejected": 0
+          }
+        ],
+        "historicalRejectedRuns": [],
+        "failureQueue": [],
+        "unverifiedScopeQueue": [],
+        "remediationLoops": [],
+        "nextActions": [],
+        "directives": [
+          {
+            "id": "vdir_3db34246-42ef-4ecb-882f-25a993c454ea",
+            "companyId": "org_nco-engineering",
+            "teamId": "team_gov-engineering-reliability",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "completed",
+            "workReportId": "audit_req_org_nco-engineering_team_gov-engineering-reliability",
+            "taskId": "task_xRquRKC-rQLLSEMA",
+            "dispatchedAt": "2026-07-30T04:20:17.238Z",
+            "lastError": null,
+            "attemptCount": 1,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          }
+        ],
+        "runtime": {
+          "scopeRegistryReady": true,
+          "scopeRegistryLastSyncedAt": null
+        }
+      }
+    }
+  },
+  "databaseGroundTruth": {
+    "verificationRun": {
+      "id": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "company_id": "org_nco-engineering",
+      "team_id": "team_gov-engineering-reliability",
+      "actor_id": "codex",
+      "task_type": "operations",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "1fe05f68c336c1dcf77c17c76cbf12b599784431ace697df4aa8522ca9735d75",
+      "results_json": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+            "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "2bc9117329513068b8dc52b5ac42f37af4c9ed2514a96931d9dfcb925784da7c"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+            "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+            "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+            "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+            "1fa58113fbd2de1ca8aaaedf398859fe709c4458d90f02a63a1c2efc89d309df"
+          ]
+        }
+      ],
+      "created_at": "2026-07-30T05:27:25.786Z"
+    },
+    "receipt": {
+      "id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+      "run_id": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "company_id": "org_nco-engineering",
+      "team_id": "team_gov-engineering-reliability",
+      "actor_id": "codex",
+      "evidence_digest": "1fe05f68c336c1dcf77c17c76cbf12b599784431ace697df4aa8522ca9735d75",
+      "issued_at": "2026-07-30T05:27:25.786Z"
+    },
+    "receiptConsumption": {
+      "id": "vuse_d5d1ab14-0020-4420-843c-c08443dc6898",
+      "receipt_id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+      "event_id": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3",
+      "consumed_at": "2026-07-30T05:27:25.921Z"
+    },
+    "activity": {
+      "id": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3",
+      "timestamp": "2026-07-30T05:27:25.920Z",
+      "agent_id": "codex",
+      "agent_name": "Codex",
+      "action": "task_complete",
+      "description": "gov-engineering-reliability audit 6/6 independently verified",
+      "result": "machine evidence bound to approved Nova-AX verification run",
+      "task_id": "task_xRquRKC-rQLLSEMA",
+      "company_id": "org_nco-engineering",
+      "team_id": "team_gov-engineering-reliability",
+      "receipt_id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+      "metadata_json": {
+        "verificationRunId": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e"
+      }
+    },
+    "verificationAudit": [
+      {
+        "id": "vaud_eaf6a1e5-43dd-4d38-a05f-4782f076c0a7",
+        "event_type": "verification_approved",
+        "run_id": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e",
+        "receipt_id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+        "task_id": "task_xRquRKC-rQLLSEMA",
+        "company_id": "org_nco-engineering",
+        "team_id": "team_gov-engineering-reliability",
+        "actor_id": "codex",
+        "details_json": {
+          "passedInstitutions": 6,
+          "requiredInstitutions": 6,
+          "evidenceDigest": "1fe05f68c336c1dcf77c17c76cbf12b599784431ace697df4aa8522ca9735d75"
+        },
+        "created_at": "2026-07-30T05:27:25.870Z"
+      },
+      {
+        "id": "vaud_6e668022-4cb4-48ec-82a8-186e99606358",
+        "event_type": "completion_accepted",
+        "run_id": "vrun_a8c2b6aa-3297-4493-84c9-288d99c1db5e",
+        "receipt_id": "vrcpt_b6096bbb-6b3f-4c82-9981-5b242f99c1c5",
+        "task_id": "task_xRquRKC-rQLLSEMA",
+        "company_id": "org_nco-engineering",
+        "team_id": "team_gov-engineering-reliability",
+        "actor_id": "codex",
+        "details_json": {
+          "eventId": "evt_d2d81682-f272-4c9a-9d5a-f25efe8083c3"
+        },
+        "created_at": "2026-07-30T05:27:25.921Z"
+      }
+    ]
+  },
+  "evidence": {
+    "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/audit-artifact.json",
+    "artifactSha256": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+    "measurementPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/reliability-measurement.json",
+    "measurementSha256": "5b9274abc22f3a1bc5188ab39d0bbd3625844cd178d730c5bd032615d57316f6",
+    "buildLogPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/build.log",
+    "buildOutputSha256": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+    "verificationLogPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/verification-suite.log",
+    "verificationOutputSha256": "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+    "submissionPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/submission-final.json",
+    "resultPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/audit-result.json"
+  },
+  "remainingFailures": []
+}

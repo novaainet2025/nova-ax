@@ -1,0 +1,281 @@
+{
+  "reportKind": "kd-quality-hygiene-periodic-scope-audit",
+  "round": "2026-07-30-audit3",
+  "state": "final",
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "producer": "kd-qh-audit3-collector",
+  "observedAt": "2026-07-30T10:51:03.854Z",
+  "workProducts": {
+    "count": 4,
+    "totalBytes": 5186,
+    "continuityViolations": 0,
+    "files": [
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-27.md",
+        "sha256": "085b43fd9edb54a3d606c30038c925f616c3a24421bf702a88de246f0a6a73c2",
+        "byteSize": 1025
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-28.md",
+        "sha256": "6df85bfb11567050734a5256be003818c31feb0621a673cb3e62ddc3637596e5",
+        "byteSize": 1216
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-29.md",
+        "sha256": "8b1a70dbada09de40230dc065189d6a397bf4c89010597ef9faa60616e9a7603",
+        "byteSize": 2319
+      },
+      {
+        "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-30.md",
+        "sha256": "976388fd5e4b1cc4cc0493a8d3b1d8a83f9845d6fba4ad8e194fc38bc752d862",
+        "byteSize": 626
+      }
+    ]
+  },
+  "corpusHygiene": {
+    "producer": "kd-qh-audit3-corpus-scanner",
+    "scannerPath": "/Users/nova-ai/project/nova-ax/evidence/audit-kd-quality-hygiene-20260730/kd-hygiene-scan.mjs",
+    "scannerSha256": "c9c3f6037fc8721e15c19187704b5b8b01a2ac133f517e4e9bf419599e298202",
+    "corpusRoot": "/Users/nova-ai/.claude/projects",
+    "observedAt": "2026-07-30T10:51:03.854Z",
+    "certifiedBaseline": {
+      "source": "/Users/nova-ai/project/nova-ax/evidence/audit-kd-quality-hygiene-20260730/kd-hygiene-report.json",
+      "hygieneDefectsDetected": 21,
+      "memoryFilesScanned": 342
+    },
+    "current": {
+      "storesScanned": 15,
+      "memoryFilesScanned": 346,
+      "danglingIndexLinks": 0,
+      "unindexedOrphans": 10,
+      "invalidFrontmatter": 8,
+      "redundantDuplicateFiles": 3,
+      "hygieneDefectsDetected": 21
+    },
+    "openDefects": {
+      "unindexedOrphans": [
+        "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_error_patterns.md",
+        "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_improvement_log.md",
+        "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_shared_feedback.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/feedback_never_stop_without_instruction.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/project_nco_dashboard_attribution.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-cosyvoice2/memory/feedback_env_fixes.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-cosyvoice2/memory/project_cosyvoice2_context.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-cosyvoice2/memory/project_improvement_notes.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-nco/memory/project_circuit_halfopen_deadlock_fixed.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project-nco/memory/project_ollama_restored_mlx_absent.md"
+      ],
+      "invalidFrontmatter": [
+        "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_error_patterns.md",
+        "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_improvement_log.md",
+        "/Users/nova-ai/.claude/projects/-Users-501-project/memory/fleet_shared_feedback.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/feedback_time_sensitive_search.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/fleet_error_patterns.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/fleet_improvement_log.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/fleet_shared_feedback.md",
+        "/Users/nova-ai/.claude/projects/-Users-nova-ai-project/memory/project_nova_cli_9pillars_complete.md"
+      ],
+      "duplicateGroups": [
+        {
+          "contentSha256": "53af6723b537e27248bf0cb124aacdff289147bbd55a420e548b3932ad4a81ed",
+          "copies": [
+            "memory/fleet_shared_feedback.md",
+            "memory/fleet_shared_feedback.md"
+          ]
+        },
+        {
+          "contentSha256": "c9582ca6be385c3100a27c57e9bc13bd6d2b1ed0ab4c7e6e905dc7e70fc63ad9",
+          "copies": [
+            "memory/fleet_improvement_log.md",
+            "memory/fleet_improvement_log.md"
+          ]
+        },
+        {
+          "contentSha256": "f43e01603ac4c77ff3f97e154a1be944504706c56383510b1857ab15821f7915",
+          "copies": [
+            "memory/fleet_error_patterns.md",
+            "memory/fleet_error_patterns.md"
+          ]
+        }
+      ]
+    },
+    "remediationOwner": "separate remediation directive (cross-project memory stores are not this audit's write scope)"
+  },
+  "hookConfiguration": {
+    "producer": "kd-qh-audit3-hook-probe",
+    "observedAt": "2026-07-30T10:51:03.854Z",
+    "settingsPath": "/Users/nova-ai/.claude/settings.json",
+    "settingsSha256": "21e12f8da308f4fc5a8981f079148f07fe0e6029eb539781aa56ed75fca80d32",
+    "userPromptSubmitRegistrations": [
+      "nco-task-classifier.sh",
+      "mesh-heartbeat.sh",
+      "mesh-precheck.sh",
+      "user-prompt-nco-context.sh",
+      "nco-userprompt-dispatch.sh",
+      "user-prompt-status.sh",
+      "claude-hook.sh"
+    ],
+    "registrationCount": 7,
+    "dispatcherPath": "/Users/nova-ai/.claude/hooks/nco-userprompt-dispatch.sh",
+    "dispatcherRunsHooks": [
+      "carryover.sh",
+      "improvement-inject.sh",
+      "loop-lesson.sh",
+      "nco-collab-inject.sh",
+      "nco-rules-inject.sh",
+      "nco-userprompt-dispatch.sh",
+      "nco-workflow-inject.sh",
+      "obsidian-context-inject.sh",
+      "user-prompt-nco-route.sh"
+    ],
+    "duplicateRegistrations": [],
+    "duplicateRegistrationCount": 0,
+    "shellHooksParsed": 79,
+    "shellHookSyntaxFailures": []
+  },
+  "ncoState": {
+    "completedTasks": 13,
+    "failedTasks": 2,
+    "submittedReports": 8,
+    "unsupersededFailures": 0
+  },
+  "novaAxState": {
+    "approvedRunsBeforeThisSubmission": 8,
+    "openRemediationLoops": 0
+  },
+  "executedTests": [
+    {
+      "name": "kd-qh-deliverable-nonempty",
+      "exitCode": 0,
+      "durationMs": 14,
+      "outputHash": "849d30357b623d7407c96cc81af223c45bd3ae81e4d1b1f0d6bc997e0af1a0fb"
+    },
+    {
+      "name": "kd-qh-hook-dedup-regression",
+      "exitCode": 0,
+      "durationMs": 112,
+      "outputHash": "3cf6319a2f2d7bca9c8c5107e487131f13e0e245174abcc61e03de8aa54c9574"
+    },
+    {
+      "name": "kd-qh-corpus-scan-determinism",
+      "exitCode": 0,
+      "durationMs": 441,
+      "outputHash": "56f5d49d39b5cb8e8f2600792c94b588f1399e049c332d9df853d3f4ebcd1279"
+    },
+    {
+      "name": "kd-qh-artifact-continuity",
+      "exitCode": 0,
+      "durationMs": 138,
+      "outputHash": "76b38c375cffd10ca5774849e5ef4f3af31e48cb831279185df97fda331e0491"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "kd_qh_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "source": "filesystem re-observation with sha256 recomputed per file in THIS run",
+      "delta": 4,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_deliverable_continuity_violations",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "source": "current sha256 vs the sha256 recorded in the previously certified observation set",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_duplicate_hook_registrations",
+      "unit": "hooks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 7,
+      "source": "live ~/.claude/settings.json parsed against the dispatcher's own hook list",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_shell_hook_syntax_failures",
+      "unit": "hooks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 79,
+      "source": "bash -n executed per hook script in THIS run",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_corpus_scan_determinism_mismatches",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "source": "scanner executed twice; stdout digests compared",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_corpus_hygiene_defects",
+      "unit": "defects",
+      "baseline": 21,
+      "current": 21,
+      "target": 21,
+      "direction": "lower_is_better",
+      "sampleSize": 346,
+      "source": "corpus scan now vs the certified baseline scan; target for THIS audit is no-worse-than-baseline, reduction to zero is owned by a separate remediation directive",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unsuperseded_task_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 15,
+      "source": "nco.db tasks/work_reports: failures later superseded by a completed task or a submitted report",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_open_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "source": "nova-ax verification_loops for this scope with a non-terminal status",
+      "delta": 0,
+      "targetMet": true
+    }
+  ],
+  "findingsCarriedForward": [
+    {
+      "id": "kd-corpus-open-hygiene-defects",
+      "severity": "medium",
+      "count": 21,
+      "detail": "unindexed memory files, memory files without valid frontmatter, and byte-identical duplicate memory files across project stores",
+      "evidence": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-audit3/corpus-hygiene-scan.json",
+      "status": "open-unchanged-from-certified-baseline"
+    }
+  ]
+}

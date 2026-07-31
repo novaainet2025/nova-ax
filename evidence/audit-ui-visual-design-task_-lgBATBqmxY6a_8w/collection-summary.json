@@ -1,0 +1,151 @@
+{
+  "bundlePath": "/Users/nova-ai/project/nova-ax/evidence/audit-ui-visual-design-task_-lgBATBqmxY6a_8w/evidence-bundle.json",
+  "bundleSha256": "75a995a895f0aef986c94adbcc711a4e5ce00608506e2c4cb8490b4f01533e29",
+  "assertionTotals": {
+    "total": 10,
+    "upheld": 7,
+    "contradicted": 3,
+    "unadjudicated": 0
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "high",
+      "title": "cited receipt is orphaned — issued but never consumed"
+    },
+    {
+      "id": "F02",
+      "severity": "high",
+      "title": "the reporting audit task carries no verification run or receipt of its own"
+    },
+    {
+      "id": "F03",
+      "severity": "medium",
+      "title": "the cited approved run passed on repeated-digit evidence hashes and a stub artifact"
+    },
+    {
+      "id": "F04",
+      "severity": "medium",
+      "title": "receipt actor differs from the reporting assignee — a second binding blocker the report omits"
+    },
+    {
+      "id": "F05",
+      "severity": "high",
+      "title": "the report states zero remaining failures while the completion binding never landed"
+    }
+  ],
+  "counters": {
+    "assertionsExtracted": 10,
+    "assertionsUnadjudicated": 0,
+    "findingsRecorded": 5,
+    "knownBindingDefectClasses": 3,
+    "independentSourcesProbed": 4
+  },
+  "executions": [
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 14,
+      "commandHash": "5a10a720049a91a66db790f44524f3ae114def8d14d491878e1c75f3687e316d",
+      "outputHash": "67b99cbb771309f420f6c09147c5261102f74cc6c791c3ae33092b43538145f3"
+    },
+    {
+      "name": "curl nco subject-of-subject task",
+      "exitCode": 0,
+      "durationMs": 10,
+      "commandHash": "1f60f96a1f114a6703a1ee5ed2540439989068e1f3c9b9f8b6fbc8e452eb8535",
+      "outputHash": "66d84db96b8ea85b4a294422d477dff6a343a0ee68521753fd60aa3070f6116c"
+    },
+    {
+      "name": "sqlite3 cited runs",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "a6b950859e947ad91126437b67f19c9eda3bb54ad0e83ccbaaca98c9f0d67b88",
+      "outputHash": "f179b5cc0397c9fd4ff3da0ceeb4bdae9bb5e73e8412a26fb59097da57d4048e"
+    },
+    {
+      "name": "sqlite3 cited receipts",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "090c98f991402dd8b4ad3c95c1076c12b20ceecb2ec4ecf8ec91d599d05a2216",
+      "outputHash": "ef182e2bd630cb259db1f16441d6bba04d1f8f6328d7a8b51963ca9833001f51"
+    },
+    {
+      "name": "sqlite3 cited receipt consumptions",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "10cf978e36fcd59ad5bcea533a9768005298f0fdf0d31f356514bceafa0af6cd",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sqlite3 runs for subject task",
+      "exitCode": 0,
+      "durationMs": 10,
+      "commandHash": "edbd071f6f22b2413e0cde49c5e8c0c228e019bc8f6b580503e37ee1926ae695",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sqlite3 receipts for subject task",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "2c766eedc9c5ddb18add6d8ff7c178320b88f1664a6bf286b928447eda5b60a0",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sqlite3 verification audit for subject task",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "48e1ea8e5a9c1c300529df3dc3028c45bf9a525a106de4e98a51fd6c0f54692e",
+      "outputHash": "5d57e7b0591c35a79a88d2a3b3eda5c2e5d0a7a3705d150d6b34c45e11edd76d"
+    },
+    {
+      "name": "sqlite3 loops for scope",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "fa68c6d8c42a2798836c5eb0c0007d1e2168798c1b904f92af8ccca6c2d7a825",
+      "outputHash": "48a9207a2e68869623b623c6559e12519e4f765d99c9168deeef8e88bb79853f"
+    },
+    {
+      "name": "sqlite3 rejected runs for team",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "dc7bf88dc01c9a52f7bffa1f13867c68742c1a764ddeb3ac31a497c63abbdbbf",
+      "outputHash": "4a516dea135b2694d46848ea8168fa9069cb75a833c68dfa24b626e2c2bf276a"
+    },
+    {
+      "name": "sqlite3 all runs for team",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "c41dc588b834bbbbe168ca02c867cef02a70f989a049c388215c902f1795d019",
+      "outputHash": "76306bc0f019f054733f376441d9c2bbd7079dbbe6b707244f41fbb8e7707942"
+    },
+    {
+      "name": "sqlite3 unconsumed receipts for team",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "92a1bd22d97748c3b9d492bfa1e3c1bfb50b4cb2f686e61c3bbbd33cf25ca6a1",
+      "outputHash": "d736045576940ab88dca5d900403fa1dc201b839008c5cb1023ae5c313c0dc33"
+    },
+    {
+      "name": "pm2 jlist",
+      "exitCode": 0,
+      "durationMs": 371,
+      "commandHash": "0a21ab004146573399dad0f3d2506bd14b6ac0050255c4907ecde5359aa1d072",
+      "outputHash": "4060c2d350ab75e6faf761a974bd25065942b7e38f4ff49219cd0f1a10d7b5cf"
+    },
+    {
+      "name": "shasum -a 256 audit_artifact_task_rie3grxzLAZ1d5u4.ts",
+      "exitCode": 0,
+      "durationMs": 74,
+      "commandHash": "5f34e8fef171522c36deca53ef20bdde0f86f0dec18214a43968f9186bf8ed30",
+      "outputHash": "ae7c7f1bdf2806b90278c58c11e874c489d0e19731cf52b3aade9d8c3d2a9e63"
+    },
+    {
+      "name": "shasum -a 256 evidence-bundle.json",
+      "exitCode": 0,
+      "durationMs": 12,
+      "commandHash": "74d5b3ee443fda41ede67d0c340668e949d5149ccccda562917bc8f268872a48",
+      "outputHash": "85a58727a713dc35f46eac9be62ee0ab7f8406b4886e78c21f58a54b8f965b0b"
+    }
+  ]
+}

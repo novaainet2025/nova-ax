@@ -1,0 +1,85 @@
+{
+  "schema": "nova-ax.content-quality-measurement.v1",
+  "taskId": "pub_358633405030996903",
+  "documentId": "358633405030996903",
+  "producer": "nova-ax-content-quality-measurer-v2",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T12:41:39.400Z",
+  "source": {
+    "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/ai-side-hustle-validation.md",
+    "sha256": "1c8b0e2c7d653a464830355eb8821e9a4ca7f184978841079e2110416d8b0e92",
+    "byteSize": 17020
+  },
+  "sampleSize": 10,
+  "metric": {
+    "name": "content_quality_score",
+    "unit": "points",
+    "baseline": 33,
+    "current": 100,
+    "target": 85,
+    "direction": "higher_is_better"
+  },
+  "checks": [
+    {
+      "id": "word-floor",
+      "observed": 2508,
+      "target": 1200,
+      "passed": true
+    },
+    {
+      "id": "section-depth",
+      "observed": 10,
+      "target": 8,
+      "passed": true
+    },
+    {
+      "id": "subsection-depth",
+      "observed": 10,
+      "target": 6,
+      "passed": true
+    },
+    {
+      "id": "government-authority-links",
+      "observed": 5,
+      "target": 5,
+      "passed": true
+    },
+    {
+      "id": "structured-comparison-data",
+      "observed": 2,
+      "target": 2,
+      "passed": true
+    },
+    {
+      "id": "outreach-pilot",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "profit-ledger",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "human-review-and-data-controls",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "no-income-promise",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "risk-disclaimer",
+      "observed": true,
+      "target": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

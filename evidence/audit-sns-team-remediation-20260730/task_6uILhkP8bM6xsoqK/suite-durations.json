@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-07-30T21:01:28.757Z",
+  "producer": "nova-ax-audit-probe-runner",
+  "aborted": false,
+  "runs": [
+    {
+      "script": "collect-evidence.mjs",
+      "outputFile": "test-output-fact-collection.txt",
+      "exitCode": 0,
+      "durationMs": 957
+    },
+    {
+      "script": "probe-subject-claims.mjs",
+      "outputFile": "test-output-subject-claim-readjudication.txt",
+      "exitCode": 0,
+      "durationMs": 352
+    },
+    {
+      "script": "probe-artifact-classification.mjs",
+      "outputFile": "test-output-artifact-classification.txt",
+      "exitCode": 0,
+      "durationMs": 232
+    },
+    {
+      "script": "regression-guard.mjs",
+      "outputFile": "test-output-regression-guard.txt",
+      "exitCode": 0,
+      "durationMs": 196
+    },
+    {
+      "script": "ui-classification.mjs",
+      "outputFile": "test-output-ui-classification.txt",
+      "exitCode": 0,
+      "durationMs": 176
+    },
+    {
+      "script": "bundle-selfcheck.mjs",
+      "outputFile": "test-output-evidence-bundle-selfcheck.txt",
+      "exitCode": 0,
+      "durationMs": 143
+    },
+    {
+      "script": "requirement-linkage.mjs",
+      "outputFile": "test-output-requirement-linkage.txt",
+      "exitCode": 0,
+      "durationMs": 236
+    }
+  ]
+}

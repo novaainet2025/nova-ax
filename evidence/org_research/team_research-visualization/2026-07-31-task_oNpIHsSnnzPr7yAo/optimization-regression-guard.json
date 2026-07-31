@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "monitor",
+  "producer": "claude-independent-regression-monitor",
+  "machineProduced": true,
+  "regressionGuardPassed": true,
+  "guards": {
+    "sourceIsRegularFile": true,
+    "sourceTaskCompleted": true,
+    "sourceActorMatchesScope": true,
+    "sourceTeamMatchesScope": true,
+    "sourceGeneratedByScheduler": true,
+    "sourceResponseMatchesArtifact": true,
+    "baselineTaskCompleted": true,
+    "baselineActorMatchesSource": true,
+    "baselineTeamMatchesScope": true,
+    "baselineGeneratedByTeamRunner": true,
+    "baselineResponseMatchesArtifact": true,
+    "executedTestPassed": true,
+    "noForeignOpenRemediationLoop": true,
+    "contentDidNotRegress": true,
+    "contentTargetMet": true
+  },
+  "baseline": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-visualization/2026-07-31-task_oNpIHsSnnzPr7yAo/baseline-task-response.md",
+    "taskId": "task_FIeI336uBZOo2b42",
+    "visibleCharacters": 1201,
+    "sha256": "99f94e669d54134e795f11feab1954a9dc0e1f9e943de303a945e0ee151adade"
+  },
+  "current": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-visualization/2026-07-31-task_oNpIHsSnnzPr7yAo/source-task-response.md",
+    "taskId": "task_5lrS6-LkLTpP97uW",
+    "visibleCharacters": 1357,
+    "sha256": "391068cee143c2663e6df011396661bfd183d38503e7b347f22601ba64006ed7"
+  },
+  "deltaVisibleCharacters": 156,
+  "observedAt": "2026-07-31T00:55:04.342Z"
+}

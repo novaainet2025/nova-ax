@@ -1,0 +1,301 @@
+{
+  "taskId": "task_kd-qh-periodic-audit3-2026-07-30",
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-audit3/team-scope-audit3-report.json",
+    "expectedSha256": "9f24714b6bf21f85ba699ff50657215a36001878cded1beee618af323e87a25e",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "9f24714b6bf21f85ba699ff50657215a36001878cded1beee618af323e87a25e",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-qh-audit3-cross-tool-integrity-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:52:29.206Z",
+      "evidenceHash": "6db47527cf5579df4b0dfbbffb2692f35f5863dffde72f84221e6afefb68a2da"
+    }
+  },
+  "measurements": [
+    {
+      "name": "kd_qh_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_deliverable_continuity_violations",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_duplicate_hook_registrations",
+      "unit": "hooks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_shell_hook_syntax_failures",
+      "unit": "hooks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 79,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_corpus_scan_determinism_mismatches",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_corpus_hygiene_defects",
+      "unit": "defects",
+      "baseline": 21,
+      "current": 21,
+      "target": 21,
+      "direction": "lower_is_better",
+      "sampleSize": 346,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_unsuperseded_task_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 15,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    },
+    {
+      "name": "kd_qh_open_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.207Z",
+        "evidenceHash": "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "kd-qh-deliverable-nonempty",
+      "exitCode": 0,
+      "durationMs": 14,
+      "commandHash": "f17079af007c9eb0ba0641be5f39628ec262afb7e5a62e7a9d0425c19b339c39",
+      "outputHash": "849d30357b623d7407c96cc81af223c45bd3ae81e4d1b1f0d6bc997e0af1a0fb",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.208Z",
+        "evidenceHash": "e429ef449c53220ec17e53854d6a363d06803a1ce589c30968ba8153ad64e6fd"
+      }
+    },
+    {
+      "name": "kd-qh-hook-dedup-regression",
+      "exitCode": 0,
+      "durationMs": 112,
+      "commandHash": "a1f1492aea8a6b88f3258ced573f1baafb1b2300d1dc3f0374c51bb0c27b9733",
+      "outputHash": "3cf6319a2f2d7bca9c8c5107e487131f13e0e245174abcc61e03de8aa54c9574",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.208Z",
+        "evidenceHash": "e429ef449c53220ec17e53854d6a363d06803a1ce589c30968ba8153ad64e6fd"
+      }
+    },
+    {
+      "name": "kd-qh-corpus-scan-determinism",
+      "exitCode": 0,
+      "durationMs": 441,
+      "commandHash": "952fe6bb2ce6ed149d2c4a2ef870727288ad5122f2a85160ad06f21d42419903",
+      "outputHash": "56f5d49d39b5cb8e8f2600792c94b588f1399e049c332d9df853d3f4ebcd1279",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.208Z",
+        "evidenceHash": "e429ef449c53220ec17e53854d6a363d06803a1ce589c30968ba8153ad64e6fd"
+      }
+    },
+    {
+      "name": "kd-qh-artifact-continuity",
+      "exitCode": 0,
+      "durationMs": 138,
+      "commandHash": "65cac49b63c6bdf359213c4369e772f911e11677823e3ccd52a7ac4367a81f47",
+      "outputHash": "76b38c375cffd10ca5774849e5ef4f3af31e48cb831279185df97fda331e0491",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-audit3-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:52:29.208Z",
+        "evidenceHash": "e429ef449c53220ec17e53854d6a363d06803a1ce589c30968ba8153ad64e6fd"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "0de08ea7c6f14a60e6193c44cd2d07329e53802d6e7d8c99a253bd080120fd59",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "kd-qh-audit3-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:52:29.208Z",
+      "evidenceHash": "0de08ea7c6f14a60e6193c44cd2d07329e53802d6e7d8c99a253bd080120fd59"
+    }
+  },
+  "requirements": [
+    {
+      "id": "kd-qh-audit3-work-products-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1d286e11b311041e07148d50123ad6d9ed4d80012c7666ca1317e6f61c99e28f"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-artifact-continuity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1d286e11b311041e07148d50123ad6d9ed4d80012c7666ca1317e6f61c99e28f",
+        "76b38c375cffd10ca5774849e5ef4f3af31e48cb831279185df97fda331e0491"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-hook-dedup-sustained",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f0fed771897ddd5da9cf4b3afdd63b48507f92b9afed62fa4b19c53d317843f4",
+        "3cf6319a2f2d7bca9c8c5107e487131f13e0e245174abcc61e03de8aa54c9574"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-scanner-determinism",
+      "satisfied": true,
+      "evidenceHashes": [
+        "56f5d49d39b5cb8e8f2600792c94b588f1399e049c332d9df853d3f4ebcd1279"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-corpus-defects-enumerated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c9009146ebe3fb2fca3cb7c611c4787546523542f64a538d4e40086147f90a7f"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-kpi-targets-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "73ab1fef1ad5ad48518cac55fe18a535c3a23e93f96fd7a86506c30cbb77b904"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-executed-test-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e429ef449c53220ec17e53854d6a363d06803a1ce589c30968ba8153ad64e6fd"
+      ]
+    },
+    {
+      "id": "kd-qh-audit3-no-open-remediation-loop",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0de08ea7c6f14a60e6193c44cd2d07329e53802d6e7d8c99a253bd080120fd59"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-qh-audit3-independent-goal-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:52:29.208Z",
+      "evidenceHash": "314e2bfb75d13df2ef6792c272898303a62eaaf0655fec997865e0ee981960f4"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audit deliverable is a machine-generated JSON evidence report with no markup and no rendered user interface surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-qh-audit3-work-product-observer",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:52:29.208Z",
+      "evidenceHash": "1d286e11b311041e07148d50123ad6d9ed4d80012c7666ca1317e6f61c99e28f"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "guard": "nova-ax-kpi-regression-guard",
+  "improved_kpis": [
+    "retracted_earnings_claim_occurrences",
+    "manuscript_visible_characters"
+  ],
+  "kpis": [
+    {
+      "baseline": 3,
+      "current": 0,
+      "delta_toward_target": 3,
+      "direction": "lower_is_better",
+      "name": "retracted_earnings_claim_occurrences",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 0,
+      "target_met": true,
+      "unit": "occurrences"
+    },
+    {
+      "baseline": 5735,
+      "current": 17657,
+      "delta_toward_target": 11922,
+      "direction": "higher_is_better",
+      "name": "manuscript_visible_characters",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 1200,
+      "target_met": true,
+      "unit": "characters"
+    }
+  ],
+  "observed_at": "2026-07-31T01:44:33.076155+00:00",
+  "passed": true,
+  "regressed_kpis": [],
+  "source_evidence": {
+    "live-publication-probe.json": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "outcome": "approved_bound_consumed",
+  "runId": "vrun_597920e0-1b44-47bf-9353-56608b83553f",
+  "receiptId": "vrcpt_5d134ccd-96cf-4250-96f2-e9637b0dc79e",
+  "passedInstitutions": 6,
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "f0b313096c790dc564213e35970a765f0c8c954b65f7379a5aa704e584122e31"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "ad2fcd1cefe6ce957467f00970de9327061c80e13f36f18792a9b1fb586a4e81",
+        "d850ff02e270c01dc8e8bce276a158b1a1f6147e7d49230990eed2be51ed86c3"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "80ea2d73dc42a19c9d04a87f484b4bee9b28cee4309ae82a6dc6a9fc38678d20"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50",
+        "f0b313096c790dc564213e35970a765f0c8c954b65f7379a5aa704e584122e31",
+        "ad2fcd1cefe6ce957467f00970de9327061c80e13f36f18792a9b1fb586a4e81",
+        "d850ff02e270c01dc8e8bce276a158b1a1f6147e7d49230990eed2be51ed86c3",
+        "80ea2d73dc42a19c9d04a87f484b4bee9b28cee4309ae82a6dc6a9fc38678d20",
+        "46faa0639608047c04afdda933565e07d7379f4f5130ceb785c52a1c928e03c8"
+      ]
+    }
+  ],
+  "binding": {
+    "ok": true,
+    "status": 200,
+    "startedAt": "2026-07-31T03:19:29.179Z",
+    "finishedAt": "2026-07-31T03:19:29.189Z",
+    "body": {
+      "ok": true,
+      "taskId": "task_QfKGfFrg4gwIEANt",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_5d134ccd-96cf-4250-96f2-e9637b0dc79e"
+    }
+  },
+  "db": {
+    "run": {
+      "id": "vrun_597920e0-1b44-47bf-9353-56608b83553f",
+      "task_id": "task_QfKGfFrg4gwIEANt",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-04-dynamic-implementation",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "911294cb69cb63309c702ac35ea1c70ea9fed069412d5eb2eaf0f3ac176cbfc4",
+      "created_at": "2026-07-31T03:19:29.176Z"
+    },
+    "receipt": {
+      "id": "vrcpt_5d134ccd-96cf-4250-96f2-e9637b0dc79e",
+      "run_id": "vrun_597920e0-1b44-47bf-9353-56608b83553f",
+      "task_id": "task_QfKGfFrg4gwIEANt",
+      "company_id": "org_web-scraping",
+      "team_id": "team_web-scrape-04-dynamic-implementation",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-31T03:19:29.176Z"
+    },
+    "consumption": {
+      "id": "vuse_d1c0de36-85ff-4b34-ba62-b5cd82bf0c48",
+      "receipt_id": "vrcpt_5d134ccd-96cf-4250-96f2-e9637b0dc79e",
+      "event_id": "nco-audit-approved:task_QfKGfFrg4gwIEANt:1785467969180",
+      "consumed_at": "2026-07-31T03:19:29.181Z"
+    },
+    "directive": {
+      "id": "vdir_4259ed64-7a2a-4e69-a77a-e47cec4e57f0",
+      "type": "audit_required",
+      "status": "queued",
+      "subject_task_id": "task_QfKGfFrg4gwIEANt",
+      "task_id": null,
+      "work_report_id": "completion_audit_task_QfKGfFrg4gwIEANt",
+      "attempt_count": 4,
+      "dispatched_at": null,
+      "updated_at": "2026-07-31T03:19:29.194Z"
+    },
+    "openLoops": []
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-04-dynamic-implementation/2026-07-31-task_QfKGfFrg4gwIEANt",
+  "artifactPath": "/Users/nova-ai/project/nova-ax/team_web-scrape-04-dynamic-implementation-2026-07-31-am.md",
+  "artifactHash": "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50"
+}

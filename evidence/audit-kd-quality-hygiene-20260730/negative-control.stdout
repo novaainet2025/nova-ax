@@ -1,0 +1,9 @@
+PASS clean corpus reports no defects
+PASS clean corpus scans one file
+PASS defective corpus detects the unindexed orphan
+PASS defective corpus detects the broken frontmatter
+PASS defective corpus detects the byte duplicate
+PASS defective corpus detects the dangling index link
+PASS defective corpus totals four defects
+clean={"storesScanned":1,"memoryFilesScanned":1,"danglingIndexLinks":0,"unindexedOrphans":0,"invalidFrontmatter":0,"redundantDuplicateFiles":0,"hygieneDefectsDetected":0}
+dirty={"storesScanned":1,"memoryFilesScanned":5,"danglingIndexLinks":1,"unindexedOrphans":1,"invalidFrontmatter":1,"redundantDuplicateFiles":1,"hygieneDefectsDetected":4}

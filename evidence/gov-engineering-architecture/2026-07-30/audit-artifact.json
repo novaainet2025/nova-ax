@@ -1,0 +1,109 @@
+{
+  "schema": "nova-ax.gov-engineering-architecture-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T06:30:00.000Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-architecture",
+    "teamName": "Systems Architecture",
+    "directiveTaskId": "task_3tpMcA_3bdrVaA52",
+    "directiveId": "vdir_efa00c3c-e4e4-4991-8340-49a790112200"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-engineering&teamId=team_gov-engineering-architecture",
+    "observedAt": "2026-07-30T06:24:46.793Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "architecture-module",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/organization-directory.ts",
+      "evidenceTier": "T1",
+      "finding": "Organization and team registry architecture for NCO scope sync and verification binding"
+    },
+    {
+      "type": "architecture-module",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/governance-engine.ts",
+      "evidenceTier": "T1",
+      "finding": "Governance compliance scoring and audit directive architecture"
+    },
+    {
+      "type": "architecture-module",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/autonomy-engine.ts",
+      "evidenceTier": "T1",
+      "finding": "Autonomy engine with verification receipt binding before task resolution"
+    },
+    {
+      "type": "architecture-module",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/subagent-recovery-engine.ts",
+      "evidenceTier": "T1",
+      "finding": "Subagent recovery state machine with 6/6 verification gate integration"
+    },
+    {
+      "type": "architecture-spec",
+      "path": "/Users/nova-ai/project/nova-ax/docs/02-agent-architecture.md",
+      "evidenceTier": "T1",
+      "finding": "Agent hierarchy and 4-layer Commander architecture specification"
+    },
+    {
+      "type": "architecture-spec",
+      "path": "/Users/nova-ai/project/nova-ax/docs/04-orchestration.md",
+      "evidenceTier": "T1",
+      "finding": "Orchestration modes (Hive, Commander, Mesh, Discussion, Consensus) architecture"
+    },
+    {
+      "type": "architecture-spec",
+      "path": "/Users/nova-ai/project/nova-ax/docs/11-subagent-recovery-loop.md",
+      "evidenceTier": "T1",
+      "finding": "Subagent recovery loop architecture with verification bind documentation"
+    }
+  ],
+  "architectureFindings": {
+    "verificationBindArchitecture": {
+      "observed": true,
+      "modules": [
+        "autonomy-engine.ts",
+        "subagent-recovery-engine.ts",
+        "verification-authority.ts"
+      ],
+      "testSuite": "npm run test:verification",
+      "institutions": 6,
+      "source": "docs/11-subagent-recovery-loop.md"
+    },
+    "organizationScopeArchitecture": {
+      "observed": true,
+      "module": "organization-directory.ts",
+      "scopeSync": "NCO GET /api/organizations + /api/teams",
+      "source": "docs/10-verification-authority.md"
+    },
+    "teamOperationalMetrics": {
+      "tasksLast7Days": 16,
+      "completedLast7Days": 10,
+      "failedLast7Days": 6,
+      "completionRate": 62.5,
+      "workReportsLast7Days": 4,
+      "source": "NCO operational summary"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

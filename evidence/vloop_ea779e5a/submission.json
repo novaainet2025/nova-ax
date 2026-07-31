@@ -1,0 +1,121 @@
+{
+  "taskId": "task_WH4nxdKJTjAdqTjb",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-audit",
+  "actorId": "agy",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/audit-report-gov-assurance.md",
+    "expectedSha256": "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "system-shasum-256-cli",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:24:56.144Z",
+      "evidenceHash": "723035540287e1994ddaad7ce79c682362fd0e67c0176f2b7210e34775f0e321"
+    }
+  },
+  "measurements": [
+    {
+      "name": "failing_institutions",
+      "unit": "count",
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nova-ax-sqlite-readonly-query",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:24:56.144Z",
+        "evidenceHash": "c00b31e12614147c286bb93f72df0980df9160b64e36fcba78b76774bc43c193"
+      }
+    },
+    {
+      "name": "unresolved_remediation_actions",
+      "unit": "count",
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nova-ax-sqlite-readonly-query",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:24:56.144Z",
+        "evidenceHash": "c00b31e12614147c286bb93f72df0980df9160b64e36fcba78b76774bc43c193"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "npm run test:verification:unit",
+      "exitCode": 0,
+      "durationMs": 668,
+      "commandHash": "b730da08f6dd597079e9729966a3da40088a5788d00c5ad6a762bac8ebd8fa07",
+      "outputHash": "88fa69301f0c098a19f38dee69969302902edc8f17c10570b51041cedc8ef308",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-test-runner-v22",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:24:56.144Z",
+        "evidenceHash": "88fa69301f0c098a19f38dee69969302902edc8f17c10570b51041cedc8ef308"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "c5303a1458671fa5066b5e4c30ab08157739e23689607208ec3cf480ce05f6ac",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-regression-guard-script",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:24:56.144Z",
+      "evidenceHash": "c5303a1458671fa5066b5e4c30ab08157739e23689607208ec3cf480ce05f6ac"
+    }
+  },
+  "requirements": [
+    {
+      "id": "vaction_4a1ea212fbd0ecf1d3f547f4c3f7880b",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248",
+        "723035540287e1994ddaad7ce79c682362fd0e67c0176f2b7210e34775f0e321"
+      ]
+    },
+    {
+      "id": "vaction_d6fb0f9e793dbfb18c1c1ee7e725e6bc",
+      "satisfied": true,
+      "evidenceHashes": [
+        "723035540287e1994ddaad7ce79c682362fd0e67c0176f2b7210e34775f0e321",
+        "c00b31e12614147c286bb93f72df0980df9160b64e36fcba78b76774bc43c193"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-sqlite-readonly-query",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:24:56.144Z",
+      "evidenceHash": "c00b31e12614147c286bb93f72df0980df9160b64e36fcba78b76774bc43c193"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Markdown audit report read from disk as application/octet-stream; no HTML, no rendered or interactive UI surface",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "system-shasum-256-cli",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:24:56.144Z",
+      "evidenceHash": "723035540287e1994ddaad7ce79c682362fd0e67c0176f2b7210e34775f0e321"
+    }
+  }
+}

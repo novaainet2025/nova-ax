@@ -1,0 +1,322 @@
+{
+  "schema": "nova-ax.infra-engineer-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T09:20:59.955Z",
+  "producer": "nova-ax-infra-evidence-collector",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_infra-engineer",
+    "teamName": "인프라 운영팀",
+    "directiveTaskId": "task_BGQMsOcF_Oc5pVw1"
+  },
+  "deliverables": [
+    {
+      "type": "infra-config",
+      "path": "/Users/nova-ai/project/nco/ecosystem.config.cjs",
+      "name": "ecosystem.config.cjs",
+      "exists": true,
+      "sha256": "3cf5c36614635246e91dfba40c907194eb212feaaf49707bdb2eed6ffcef3e69",
+      "byteSize": 1540,
+      "modifiedAt": "2026-07-28T12:23:56.202Z",
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "infra-config",
+      "path": "/Users/nova-ai/project/nova-ax/ecosystem.config.cjs",
+      "name": "ecosystem.config.cjs",
+      "exists": true,
+      "sha256": "56111ce868f4f200592ae43cf33119db53f7e3c3319cf01d3a78ad87186b0aba",
+      "byteSize": 478,
+      "modifiedAt": "2026-07-30T00:10:40.447Z",
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "infra-config",
+      "path": "/Users/nova-ai/project/nco/config/topology.json",
+      "name": "topology.json",
+      "exists": true,
+      "sha256": "1e5dbc9df7ebd300a89c61e9721fb79de95bdf7f28c00b0294fcc954b4117908",
+      "byteSize": 367,
+      "modifiedAt": "2026-06-30T10:12:27.170Z",
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "infra-config",
+      "path": "/Users/nova-ai/project/nco/config/platform-patch.wsl.sh",
+      "name": "platform-patch.wsl.sh",
+      "exists": true,
+      "sha256": "aa881f87cdfc34e985b36353bf2e37bd56ab303c77d4e30afee8ed8ff1dfd363",
+      "byteSize": 1605,
+      "modifiedAt": "2026-07-30T08:13:45.205Z",
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "infra-config",
+      "path": "/Users/nova-ai/project/nco/cli-installs/ollama-nco-cmd.sh",
+      "name": "ollama-nco-cmd.sh",
+      "exists": true,
+      "sha256": "b0672af5a6cf4e9a1d875dc85b3228fa63d4133934ce85e32c4ebbd72444e18a",
+      "byteSize": 10209,
+      "modifiedAt": "2026-07-29T13:28:51.627Z",
+      "evidenceTier": "T1"
+    }
+  ],
+  "ncoDbEvidence": {
+    "source": "/Users/nova-ai/project/nco/db/nco.db",
+    "readonly": true,
+    "observedAt": "2026-07-30T09:20:59.955Z",
+    "errors": [],
+    "taskStats7d": {
+      "total": 117,
+      "completed": 25,
+      "failed": 86
+    },
+    "actions7d": {
+      "total": 15688,
+      "distinctAgents": 16
+    },
+    "actionsByType7d": [
+      {
+        "action_type": "task:created",
+        "count": 6146
+      },
+      {
+        "action_type": "task:completed",
+        "count": 4421
+      },
+      {
+        "action_type": "mesh:delivery_failed",
+        "count": 1668
+      },
+      {
+        "action_type": "task:failed",
+        "count": 1435
+      },
+      {
+        "action_type": "task:failover",
+        "count": 582
+      },
+      {
+        "action_type": "discussion:round_completed",
+        "count": 475
+      },
+      {
+        "action_type": "discussion:started",
+        "count": 242
+      },
+      {
+        "action_type": "provider:available",
+        "count": 214
+      },
+      {
+        "action_type": "discussion:completed",
+        "count": 160
+      },
+      {
+        "action_type": "discussion:provider_failed",
+        "count": 157
+      },
+      {
+        "action_type": "message:broadcast",
+        "count": 109
+      },
+      {
+        "action_type": "message:direct",
+        "count": 59
+      },
+      {
+        "action_type": "discussion:failed",
+        "count": 20
+      }
+    ],
+    "messages7d": {
+      "total": 0,
+      "distinctSenders": 0
+    },
+    "messagesByType7d": [],
+    "agents": [
+      {
+        "id": "agy",
+        "name": "Anti-Gravity (AGY)",
+        "type": "cli",
+        "role": "Designer",
+        "score": 85,
+        "enabled": 1,
+        "status": "working",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      },
+      {
+        "id": "aider",
+        "name": "Aider",
+        "type": "cli",
+        "role": "Engineer",
+        "score": 82,
+        "enabled": 0,
+        "status": "offline",
+        "last_heartbeat": "2026-07-26 04:49:39"
+      },
+      {
+        "id": "claude-code",
+        "name": "Claude Code",
+        "type": "cli",
+        "role": "Commander",
+        "score": 95,
+        "enabled": 1,
+        "status": "idle",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      },
+      {
+        "id": "codex",
+        "name": "Codex CLI",
+        "type": "cli",
+        "role": "Engineer",
+        "score": 83,
+        "enabled": 1,
+        "status": "working",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      },
+      {
+        "id": "cursor-agent",
+        "name": "Cursor Agent",
+        "type": "cli",
+        "role": "Reviewer",
+        "score": 78,
+        "enabled": 1,
+        "status": "working",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini (API 직결)",
+        "type": "api",
+        "role": "Designer",
+        "score": 85,
+        "enabled": 0,
+        "status": "offline",
+        "last_heartbeat": "2026-07-26 04:49:39"
+      },
+      {
+        "id": "gemini-deep",
+        "name": "Gemini Deep Research",
+        "type": "api",
+        "role": "DeepResearcher",
+        "score": 92,
+        "enabled": 0,
+        "status": "offline",
+        "last_heartbeat": "2026-06-15 11:59:00"
+      },
+      {
+        "id": "hermes",
+        "name": "Hermes Agent (Codex gpt-5.6-terra)",
+        "type": "cli",
+        "role": "ToolUser",
+        "score": 86,
+        "enabled": 1,
+        "status": "working",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      },
+      {
+        "id": "miso",
+        "name": "Miso Multi-Agent Orchestrator",
+        "type": "api",
+        "role": "Orchestrator",
+        "score": 90,
+        "enabled": 0,
+        "status": "offline",
+        "last_heartbeat": "2026-06-15 11:59:00"
+      },
+      {
+        "id": "mithosis",
+        "name": "Mithosis (Multi-Agent Meta-Orchestrator)",
+        "type": "api",
+        "role": "MetaOrchestrator",
+        "score": 95,
+        "enabled": 0,
+        "status": "offline",
+        "last_heartbeat": "2026-06-15 12:31:16"
+      },
+      {
+        "id": "ollama",
+        "name": "Ollama",
+        "type": "api",
+        "role": "Coder",
+        "score": 88,
+        "enabled": 1,
+        "status": "idle",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      },
+      {
+        "id": "openclaw",
+        "name": "OpenClaw",
+        "type": "cli",
+        "role": "BrowserAgent",
+        "score": 80,
+        "enabled": 0,
+        "status": "offline",
+        "last_heartbeat": "2026-07-26 04:49:39"
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "type": "cli",
+        "role": "Architect",
+        "score": 90,
+        "enabled": 1,
+        "status": "idle",
+        "last_heartbeat": "2026-07-30 09:20:57"
+      }
+    ],
+    "agentSummary": {
+      "total": 13,
+      "enabled": 7
+    },
+    "teamRow": {
+      "id": "team_infra-engineer",
+      "name": "인프라 운영팀",
+      "organization_id": "org_nova-ax",
+      "is_active": 1,
+      "lead": "codex"
+    }
+  },
+  "testRun": {
+    "name": "verification-suite",
+    "command": "npm run test:verification",
+    "cwd": "/Users/nova-ai/project/nova-ax",
+    "exitCode": 0,
+    "durationMs": 2122,
+    "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_infra-engineer/2026-07-30/verification-suite.log",
+    "outputHash": "2244d620c55cb878cb76f6cd33f85f6bc3bf4b33f3dd913d73e1b7dfd0440f7e",
+    "observedAt": "2026-07-30T09:20:59.955Z"
+  },
+  "independentEvidence": [
+    {
+      "producer": "nova-ax-infra-evidence-collector",
+      "kind": "ci",
+      "source": "read-only NCO SQLite queries",
+      "output": "audit-artifact.json#ncoDbEvidence",
+      "sha256": "25a7f6f276e8d378c247821c726cc1d472829df28e78c3be357908d008f933d4"
+    },
+    {
+      "producer": "nova-ax-infra-evidence-collector",
+      "kind": "ci",
+      "source": "filesystem SHA-256 of infra deliverables",
+      "output": "audit-artifact.json#deliverables",
+      "sha256": "31f8c16104b9a1befc9e261c4ffc09ed8cc88f315cc3a7029210219367a47522",
+      "catalogedCount": 5
+    },
+    {
+      "producer": "nova-ax-infra-evidence-collector",
+      "kind": "ci",
+      "command": "npm run test:verification",
+      "output": "verification-suite.log",
+      "sha256": "2244d620c55cb878cb76f6cd33f85f6bc3bf4b33f3dd913d73e1b7dfd0440f7e",
+      "exitCode": 0
+    }
+  ],
+  "metricEvidenceHashes": {
+    "infra-deliverables-cataloged": "f0003259e7a05417ddcea88129cc85a976a3a15058c8dff24b76dbbbffdf99d2",
+    "nco-actions-7d": "82cf576f9bba651c895c3f950a62be8a28247c0f39088e7d23b3ffc823604bc8",
+    "nco-messages-7d": "52e4db04728c4c54f18969786ae83f9ac2e7f76fd5062ffcb285ee3ccf6811ab",
+    "nco-agents-snapshot": "01b7cb7340e5066307a8fff80c214614b0c606440ac5ec9fdc03dc65da8c42ea"
+  }
+}

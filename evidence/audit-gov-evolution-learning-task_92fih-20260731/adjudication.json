@@ -1,0 +1,415 @@
+{
+  "generatedAt": "2026-07-31T00:34:47.669Z",
+  "subject": "task_92fih-gmeY6J7Eyn",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "probes": {
+    "subject": {
+      "status": "reviewing",
+      "assignee": "ollama",
+      "createdAt": "2026-07-30 22:02:02",
+      "updatedAt": "2026-07-31 00:26:47",
+      "responseChars": 1339,
+      "responseSha256": "6a1dbefd38dd6ca4c851ca58ed5f22090668ec776040a2372c4a6848b6478e02"
+    },
+    "citedTasks": {
+      "task_aOsd8_83ugz-e2-_": {
+        "id": "task_aOsd8_83ugz-e2-_",
+        "status": "completed",
+        "error": null,
+        "assigned_to": "ollama",
+        "team_id": "team_gov-evolution-learning",
+        "created_at": "2026-07-30 20:58:29",
+        "completed_at": "2026-07-30 21:29:34"
+      },
+      "task_L0R6YEp6SGlFDHr3": {
+        "id": "task_L0R6YEp6SGlFDHr3",
+        "status": "failed",
+        "error": "provider_unavailable: opencode (open/generic)",
+        "assigned_to": "opencode",
+        "team_id": "team_gov-evolution-learning",
+        "created_at": "2026-07-30 19:16:27",
+        "completed_at": "2026-07-30 21:15:20"
+      },
+      "task_XLuH8VBTr4HFaVd4": {
+        "id": "task_XLuH8VBTr4HFaVd4",
+        "status": "completed",
+        "error": null,
+        "assigned_to": "claude-code",
+        "team_id": "team_gov-evolution-learning",
+        "created_at": "2026-07-30 20:28:31",
+        "completed_at": "2026-07-30 21:40:11"
+      },
+      "task_0ZbaZuOBNf5AtTxz": {
+        "id": "task_0ZbaZuOBNf5AtTxz",
+        "status": "completed",
+        "error": null,
+        "assigned_to": "codex",
+        "team_id": "team_gov-evolution-learning",
+        "created_at": "2026-07-30 18:01:04",
+        "completed_at": "2026-07-30 21:37:58"
+      }
+    },
+    "aosdContainsMismatchPhrase": true,
+    "aosdContainsAssuranceOrg": true,
+    "citedPathExists": false,
+    "realPathExists": true,
+    "realPathContent": "Audit passed for org_nco-assurance",
+    "realPathNamesAssuranceOrg": true,
+    "realPathNamesAuditedOrg": false,
+    "l0r6Events": [
+      {
+        "id": 5158,
+        "agent_id": "codex",
+        "event_type": "failover_dispatch",
+        "pattern": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+        "context": "{\"taskId\":\"task_L0R6YEp6SGlFDHr3\",\"sourceTaskId\":\"task_lpdhcZXdy78zamBo\",\"fromAgent\":\"claude-code\",\"toAgent\":\"codex\",\"retryCount\":1}",
+        "created_at": "2026-07-30 19:16:28"
+      },
+      {
+        "id": 5754,
+        "agent_id": "opencode",
+        "event_type": "escalation",
+        "pattern": "No worker available, falling back to lower‑intelligence BRAIN agents",
+        "context": "{\"taskId\":\"task_L0R6YEp6SGlFDHr3\",\"fromAgent\":\"ollama\",\"toAgent\":\"opencode\",\"context\":\"non-rate-limit failure\"}",
+        "created_at": "2026-07-30 21:11:18"
+      }
+    ],
+    "l0r6HasQueueWaitTimeout": true,
+    "l0r6HasEscalation": true,
+    "l0r6EscalationPattern": "No worker available, falling back to lower‑intelligence BRAIN agents",
+    "l0r6EscalationIsDownward": true,
+    "l0r6TerminalError": "provider_unavailable: opencode (open/generic)",
+    "axRunsForXluh": 0,
+    "axReceiptsForXluh": 0,
+    "axRunsForPriorCycle": [
+      {
+        "id": "vrun_c58e625e-49d0-41ca-bc2c-366640baebae",
+        "actor_id": "nova-ax-gov-evolution-learning-auditor",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T21:37:50.921Z"
+      },
+      {
+        "id": "vrun_9359d650-304b-471a-8f8b-63cfc22bbf89",
+        "actor_id": "antigravity",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T23:19:04.992Z"
+      }
+    ],
+    "axReceiptsForPriorCycle": [
+      {
+        "id": "vrcpt_a09787d8-66a8-4ef4-a18a-83a97f5bbd92",
+        "actor_id": "nova-ax-gov-evolution-learning-auditor",
+        "issued_at": "2026-07-30T21:37:50.921Z"
+      },
+      {
+        "id": "vrcpt_985957ad-79ed-45f4-9f55-bc09dc586249",
+        "actor_id": "antigravity",
+        "issued_at": "2026-07-30T23:19:04.992Z"
+      }
+    ],
+    "axConsumptionsForPriorCycle": [
+      {
+        "id": "vuse_1a82e173-1646-4330-88af-e7bee255d269",
+        "receipt_id": "vrcpt_a09787d8-66a8-4ef4-a18a-83a97f5bbd92",
+        "event_id": "nco-audit-approved:task_0ZbaZuOBNf5AtTxz:1785447478515",
+        "consumed_at": "2026-07-30T21:37:58.518Z"
+      }
+    ],
+    "priorCycleHasApprovedMachineEvidence": true,
+    "promotionRowsLearningEvents": 0,
+    "promotionRowsSemanticMemory": 0,
+    "promotionRowsNovaMemories": 0,
+    "promotionRowsTotal": 0,
+    "injectedTeamsLine": "[/api/teams] 팀 태스크 누계: 전체=59, 완료=25, 실패=5, 진행=12, 대기=17, 완료율=42.4%",
+    "injectedWorkReportsLine": "[work_reports] 최근 7일: submitted=9",
+    "injectedTeamCompletionRate": "42.4",
+    "injectedWorkReportsSubmitted": "9",
+    "subjectReportedTeamRate": "53.1",
+    "subjectReportedWorkReports": "9",
+    "staleRateInPriorCyclePrompt": true,
+    "staleRateInOwnTeamsLine": false,
+    "subjectPromptForbidsTools": true,
+    "subjectProposesListFiles": true,
+    "axRunsForSubject": 0,
+    "axOpenLoopsForSubject": 0,
+    "axOpenLoopsForTeam": 0,
+    "ncoDbTaskRows": 14512,
+    "axDbRunRows": 480
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "task_aOsd8_83ugz-e2-_의 응답에 \"Company name mismatch in audit_report.txt\" 문자열이 존재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "sourceTask": "task_aOsd8_83ugz-e2-_",
+        "phrasePresent": true,
+        "source": "nco.db tasks.response"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "증거 경로는 /audit_report.txt 이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "citedPath": "/audit_report.txt",
+        "citedPathExists": false,
+        "actualPath": "/Users/nova-ai/project/nova-ax/audit_report.txt",
+        "actualPathExists": true,
+        "rationale": "경로를 적힌 그대로 resolve하면 ENOENT — 감사자가 다시 열 수 없는 인용이다"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "조직명 불일치(org_nco-evolution vs org_nco-assurance)가 실재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "fileContent": "Audit passed for org_nco-assurance",
+        "namesAssurance": true,
+        "namesAuditedCompany": false,
+        "auditedCompany": "org_nco-evolution"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "task_L0R6YEp6SGlFDHr3 실패 시 \"queue_wait_timeout: provider claude-code busy\" 로그가 존재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "matchingEvents": [
+          5158
+        ]
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "task_L0R6YEp6SGlFDHr3에 escalation 로그가 존재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "escalationEventId": 5754,
+        "pattern": "No worker available, falling back to lower‑intelligence BRAIN agents"
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "그 폴백은 상위 인지 에이전트로의 전환이다 (적용범위: BRAIN 에이전트 폴백 = 상위 전환)",
+      "verdict": "contradicted",
+      "evidence": {
+        "ledgerPattern": "No worker available, falling back to lower‑intelligence BRAIN agents",
+        "ledgerDirection": "lower-intelligence (하향)",
+        "claimedDirection": "상위 인지 에이전트로 전환 (상향)",
+        "rationale": "원장 문자열이 방향을 명시한다 — 승격된 교훈의 적용범위가 반대로 기술됐다"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "2건의 감사 실패는 task_aOsd8_83ugz-e2-_ 와 task_L0R6YEp6SGlFDHr3 이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "task_aOsd8_83ugz-e2-_": {
+          "status": "completed",
+          "error": null
+        },
+        "task_L0R6YEp6SGlFDHr3": {
+          "status": "failed",
+          "error": "provider_unavailable: opencode (open/generic)"
+        },
+        "rationale": "aOsd 행은 status=completed, error=null — 실패 표본이 2건이 아니라 1건이다"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "task_XLuH8VBTr4HFaVd4 자신에 대한 검증 run·receipt은 존재하지 않는다",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": 0,
+        "receipts": 0,
+        "source": "nova-ax.db"
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "task_XLuH8VBTr4HFaVd4가 보고한 6/6은 \"증거 없이 자연어 주장만\" 존재한다",
+      "verdict": "contradicted",
+      "evidence": {
+        "reportedSubject": "task_0ZbaZuOBNf5AtTxz",
+        "approvedRuns": [
+          "vrun_c58e625e-49d0-41ca-bc2c-366640baebae",
+          "vrun_9359d650-304b-471a-8f8b-63cfc22bbf89"
+        ],
+        "receipts": [
+          "vrcpt_a09787d8-66a8-4ef4-a18a-83a97f5bbd92",
+          "vrcpt_985957ad-79ed-45f4-9f55-bc09dc586249"
+        ],
+        "consumptions": [
+          {
+            "id": "vuse_1a82e173-1646-4330-88af-e7bee255d269",
+            "eventId": "nco-audit-approved:task_0ZbaZuOBNf5AtTxz:1785447478515"
+          }
+        ],
+        "rationale": "보고된 6/6의 대상은 task_0ZbaZuOBNf5AtTxz 이고 그 task_id 아래 approved run·receipt·consumption 행이 모두 실재한다. 승격 불가 결론 자체는 C08 때문에 유지되지만, 그 근거로 제시된 '기계 증거 없음'은 반증된다"
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "교훈 2건 승격 완료",
+      "verdict": "contradicted",
+      "evidence": {
+        "learningEvents": 0,
+        "semanticMemory": 0,
+        "novaMemories": 0,
+        "total": 0,
+        "rationale": "승격은 상태 전이인데 어느 학습 저장소에도 행이 남지 않았다 — 서술만 존재"
+      }
+    },
+    {
+      "id": "C11",
+      "claim": "승격된 교훈의 만료조건·재검증일은 미확정이다",
+      "verdict": "upheld",
+      "evidence": {
+        "rationale": "지시는 만료조건·재검증일을 포함한 학습만 승격하도록 요구한다. 미확정 자인은 저장소에 승격 행이 0건인 사실과 일치한다",
+        "persistedRows": 0
+      }
+    },
+    {
+      "id": "C12",
+      "claim": "팀 누계 완료율은 53.1% 이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "subjectReported": "53.1",
+        "injectedThisCycle": "42.4",
+        "injectedTeamsLine": "[/api/teams] 팀 태스크 누계: 전체=59, 완료=25, 실패=5, 진행=12, 대기=17, 완료율=42.4%",
+        "figureAppearsInPriorCyclePrompt": true,
+        "figureAppearsInOwnTeamsLine": false,
+        "rationale": "보고된 수치는 이번 사이클의 [/api/teams] 행이 아니라 인용된 직전 사이클 응답에서만 나온다"
+      }
+    },
+    {
+      "id": "C13",
+      "claim": "이번 사이클 work_reports 제출은 9건이다",
+      "verdict": "upheld",
+      "evidence": {
+        "subjectReported": "9",
+        "injected": "9",
+        "injectedLine": "[work_reports] 최근 7일: submitted=9"
+      }
+    },
+    {
+      "id": "C14",
+      "claim": "제안된 검증 방식 listFiles(/)로 audit_report.txt 존재를 확인할 수 있다",
+      "verdict": "contradicted",
+      "evidence": {
+        "proposesListFiles": true,
+        "toolsForbiddenByPrompt": true,
+        "rootListingWouldFind": false,
+        "rationale": "파일은 루트가 아니라 /Users/nova-ai/project/nova-ax/audit_report.txt 에 있다. 제안된 검증 절차를 그대로 실행하면 존재하는 파일을 '없음'으로 판정한다"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "승격 완료는 서술만 존재하고 저장소에 전혀 기록되지 않았다",
+      "detail": "learning_events=0, semantic_memory=0, nova_memories=0 — 총 0건. 대상은 '교훈 2건 승격 완료'라고 보고했으나 승격의 부작용이 어느 저장소에도 없다. 다음 사이클이 이 교훈을 재발견해야 하므로 학습 누적이 성립하지 않는다.",
+      "assertionRefs": [
+        "C10",
+        "C11"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "인용된 증거 경로가 resolve되지 않는다",
+      "detail": "대상은 증거 경로를 /audit_report.txt로 적었으나 realpath는 ENOENT다. 실제 파일은 /Users/nova-ai/project/nova-ax/audit_report.txt에 있다. 제안된 검증 절차(root listing)를 그대로 실행하면 실재하는 증거를 '없음'으로 오판정한다. 인용 경로는 절대경로 전체를 적어야 재현 가능하다.",
+      "assertionRefs": [
+        "C02",
+        "C14"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "completed 작업을 감사 실패로 분류했다",
+      "detail": "task_aOsd8_83ugz-e2-_: status=completed, error=null. task_L0R6YEp6SGlFDHr3: status=failed, error=provider_unavailable: opencode (open/generic). 실패 표본은 2건이 아니라 1건이다. 실패 표본 수를 과대 계상하면 교훈의 적용범위가 근거 없이 넓어진다.",
+      "assertionRefs": [
+        "C07"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "승격된 교훈의 폴백 방향이 원장과 반대다",
+      "detail": "learning_events 원장 문자열: \"No worker available, falling back to lower‑intelligence BRAIN agents\". 대상은 이를 '상위 인지 에이전트로 전환'으로 기술했다. 방향이 뒤집힌 교훈은 적용 시 정확히 반대 처방을 낸다 — 과부하 시 상위 에이전트로 올리라는 지침이 되어 원래의 강등 폴백 설계와 충돌한다. 참고로 task_L0R6YEp6SGlFDHr3의 종단 오류는 \"provider_unavailable: opencode (open/generic)\"로, queue_wait_timeout은 종단 원인이 아니라 경유 사건이다.",
+      "assertionRefs": [
+        "C06",
+        "C04",
+        "C05"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "기존 6/6의 기계 증거를 '증거 없음'으로 오귀속했다",
+      "detail": "대상은 task_XLuH8VBTr4HFaVd4의 6/6 보고를 '증거 없이 자연어 주장만 존재'로 판정했다. 그러나 보고된 run의 대상은 task_0ZbaZuOBNf5AtTxz이고 그 task_id 아래 approved run(vrun_c58e625e-49d0-41ca-bc2c-366640baebae, vrun_9359d650-304b-471a-8f8b-63cfc22bbf89), receipt(vrcpt_a09787d8-66a8-4ef4-a18a-83a97f5bbd92, vrcpt_985957ad-79ed-45f4-9f55-bc09dc586249), consumption(nco-audit-approved:task_0ZbaZuOBNf5AtTxz:1785447478515) 행이 모두 실재한다. 승격 불가라는 결론은 다른 근거(task_XLuH8VBTr4HFaVd4 자신의 run 0건, C08)로는 유지되지만, 제시된 근거는 반증된다. 감사 보고서를 감사할 때는 보고서의 task_id가 아니라 보고서가 지목한 task_id로 원장을 조회해야 한다.",
+      "assertionRefs": [
+        "C09",
+        "C08"
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "직전 사이클의 집계치를 그대로 이월했다",
+      "detail": "보고 53.1% vs 이번 사이클 주입 42.4%. 해당 수치는 직전 사이클(task_0ZbaZuOBNf5AtTxz) 프롬프트에 존재=true, 이번 사이클 [/api/teams] 행에 존재=false. 인용된 직전 응답 본문을 자기 관측치로 재사용하면 지표가 사이클마다 고착된다.",
+      "assertionRefs": [
+        "C12",
+        "C13"
+      ]
+    }
+  ],
+  "bindingDefectBaseline": {
+    "scope": {
+      "auditedTeamId": "team_gov-evolution-learning",
+      "auditedTeamRejectedRuns": 0,
+      "escalatedToCompany": true,
+      "companyId": "org_nco-evolution",
+      "companyRejectedRuns": 8,
+      "escalationRule": "표본이 비지 않는 최소 상위 스코프를 쓴다 (team → company)"
+    },
+    "totalFailureStrings": 24,
+    "byClass": {
+      "other": 16,
+      "artifact_observation": 4,
+      "attestation_mismatch": 4
+    },
+    "samples": [
+      "goal :: nco-evolution-company-scope-no-open-remediation-loop is not satisfied",
+      "validation :: mandatory UI inspection classification is missing",
+      "measurement :: nco_evolution_company_task_failures_24h: target not met",
+      "optimization :: regression guard did not pass",
+      "optimization :: nco_evolution_company_task_failures_24h: regression detected",
+      "goal :: nco-evolution-company-scope-kpi-targets-met is not satisfied",
+      "goal :: nco-evolution-company-scope-regression-free is not satisfied",
+      "validation :: mandatory UI inspection classification is missing",
+      "measurement :: nco_evolution_company_task_failures_24h: target not met",
+      "optimization :: regression guard did not pass",
+      "optimization :: nco_evolution_company_task_failures_24h: regression detected",
+      "goal :: nco-evolution-company-scope-kpi-targets-met is not satisfied",
+      "goal :: nco-evolution-company-scope-regression-free is not satisfied",
+      "validation :: mandatory UI inspection classification is missing",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: mandatory UI inspection classification is missing",
+      "validation :: independent attestation does not match the observed artifact",
+      "optimization :: no measured improvement over baseline",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact"
+    ]
+  },
+  "totals": {
+    "assertions": 14,
+    "unadjudicated": 0,
+    "findings": 6,
+    "findingsUnrecorded": 0
+  }
+}

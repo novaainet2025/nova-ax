@@ -1,0 +1,53 @@
+{
+  "scope": {
+    "companyId": "org_knowledge-diet",
+    "teamId": "team_kd-quality-hygiene"
+  },
+  "collector": {
+    "name": "kd-hygiene-collector",
+    "machineProduced": true,
+    "observedAt": "2026-07-30T10:29:27.259Z"
+  },
+  "hookSyntax": {
+    "totalShellHooks": 79,
+    "failingCount": 0,
+    "failing": []
+  },
+  "settings": {
+    "path": "/Users/nova-ai/.claude/settings.json",
+    "valid": true,
+    "error": null,
+    "sha256": "3b071467d094dd07a86a14384a5f7f103e4bb61c49a9d982fb91b316821a5273",
+    "mtime": "2026-07-30T10:07:09.529Z",
+    "userPromptSubmitHookCount": 10
+  },
+  "duplicateExecution": {
+    "dispatcherRegistered": true,
+    "dispatcherSubHooks": [
+      "improvement-inject.sh",
+      "nco-collab-inject.sh",
+      "nco-rules-inject.sh",
+      "nco-workflow-inject.sh",
+      "obsidian-context-inject.sh",
+      "user-prompt-nco-route.sh"
+    ],
+    "doubleExecutedHooks": [
+      "improvement-inject.sh",
+      "nco-workflow-inject.sh",
+      "user-prompt-nco-route.sh"
+    ],
+    "doubleExecutedCount": 3
+  },
+  "memoryDedup": {
+    "totalMemoryFiles": 20,
+    "exactDuplicateGroups": 0,
+    "groups": []
+  },
+  "endOfTurnCheck": {
+    "path": "/Users/nova-ai/.claude/hooks/end-of-turn-check.sh",
+    "sha256": "a8abba49af7cde3fa538683d16e7b6db6c560c6e5cc770d24833d5fcae93f0a8",
+    "gatePassOccurrences": 3,
+    "lcAllOccurrences": 5
+  },
+  "bundleDigest": "aae8aa4c2253e13e01276d2303893d411b7543798793997ac2363195f618bddf"
+}

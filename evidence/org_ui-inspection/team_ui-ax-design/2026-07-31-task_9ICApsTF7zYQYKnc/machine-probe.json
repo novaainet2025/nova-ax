@@ -1,0 +1,223 @@
+{
+  "schema": "nova-ax.axdesign-completion-machine-probe.v3",
+  "observedAt": "2026-07-31T01:34:13.066Z",
+  "producer": "node-sqlite-filesystem-probe",
+  "machineProduced": true,
+  "subject": {
+    "taskId": "task_9ICApsTF7zYQYKnc",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design"
+  },
+  "auditedPriorSubject": "task_JLy5Id08xgu598mc",
+  "ncoTask": {
+    "id": "task_9ICApsTF7zYQYKnc",
+    "status": "reviewing",
+    "teamId": "team_ui-ax-design",
+    "assignedTo": "agy",
+    "organizationId": "org_ui-inspection",
+    "completedAt": null,
+    "responseSha256": "92c960ddc4b14fc557d46e21c9dd481ef817968e037d625746ba795434ae401c",
+    "responseByteSize": 902
+  },
+  "databaseIntegrity": {
+    "nco": {
+      "integrity_check": "ok"
+    },
+    "novaAx": {
+      "integrity_check": "ok"
+    }
+  },
+  "scopeRunTotals": {
+    "total": 27,
+    "approved": 18,
+    "rejected": 9
+  },
+  "subjectRuns": [],
+  "openRemediationLoops": 0,
+  "openRemediationLoopIds": [],
+  "subjectLoops": [],
+  "unresolvedRemediationActions": 0,
+  "auditDirective": {
+    "id": "vdir_f7df008f-ae1b-4548-a047-0eb652cbea0f",
+    "type": "audit_required",
+    "status": "queued",
+    "work_report_id": "completion_audit_task_9ICApsTF7zYQYKnc",
+    "task_id": null,
+    "subject_task_id": "task_9ICApsTF7zYQYKnc",
+    "created_at": "2026-07-30T22:46:32.599Z"
+  },
+  "verificationScopeActive": true,
+  "workProduct": {
+    "auditReport": {
+      "source": "nco:tasks.response(task_9ICApsTF7zYQYKnc)",
+      "sha256": "92c960ddc4b14fc557d46e21c9dd481ef817968e037d625746ba795434ae401c",
+      "byteSize": 902
+    },
+    "deliverableArtifact": {
+      "path": "/Users/nova-ai/project/nova-ax/audit_task_JLy5Id08xgu598mc.ts",
+      "exists": true,
+      "sha256": "420c6c49bd617342e6447054103452e9974017aa3fb8e144de9a0a9387b29c47",
+      "byteSize": 42,
+      "modifiedAt": "2026-07-30T22:46:09.553Z"
+    }
+  },
+  "reportClaims": {
+    "assertedRunId": "vrun_bca79c0c-5ad1-4dd5-9124-230da47800cc",
+    "assertedReceiptId": "vrcpt_dda6ccd0-d5fc-4b31-84a4-0bcdcaf1c47c",
+    "assertedSubjectId": "task_JLy5Id08xgu598mc",
+    "dbRun": {
+      "id": "vrun_bca79c0c-5ad1-4dd5-9124-230da47800cc",
+      "task_id": "task_JLy5Id08xgu598mc",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ax-design",
+      "actor_id": "agy",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "7c04a3c6e31f3c5c34fc8c73f5544c62d4855323d20b690e4be67338bfd31c68",
+      "created_at": "2026-07-30T22:46:09.603Z"
+    },
+    "dbReceipt": {
+      "id": "vrcpt_dda6ccd0-d5fc-4b31-84a4-0bcdcaf1c47c",
+      "run_id": "vrun_bca79c0c-5ad1-4dd5-9124-230da47800cc",
+      "task_id": "task_JLy5Id08xgu598mc",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ax-design",
+      "actor_id": "agy",
+      "evidence_digest": "7c04a3c6e31f3c5c34fc8c73f5544c62d4855323d20b690e4be67338bfd31c68"
+    },
+    "dbConsumption": {
+      "id": "vuse_e16a0e0e-8f90-4fa8-aa6a-1cad927e6592",
+      "receipt_id": "vrcpt_dda6ccd0-d5fc-4b31-84a4-0bcdcaf1c47c",
+      "event_id": "nco-audit-approved:task_JLy5Id08xgu598mc:1785451574767",
+      "consumed_at": "2026-07-30T22:46:14.768Z"
+    },
+    "dbInstitutionResults": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "priorSubjectTask": {
+      "id": "task_JLy5Id08xgu598mc",
+      "status": "completed",
+      "team_id": "team_ui-ax-design",
+      "completed_at": "2026-07-30 22:46:14"
+    },
+    "verified": {
+      "reportAssertsRunId": true,
+      "reportAssertsReceiptId": true,
+      "reportAssertsPriorSubject": true,
+      "runRowExists": true,
+      "runIsApprovedSixOfSix": true,
+      "runScopeMatches": true,
+      "receiptRowExists": true,
+      "receiptChainsToRun": true,
+      "receiptScopeMatches": true,
+      "consumptionRowExists": true,
+      "consumptionChainsToReceipt": true,
+      "consumptionBindsPriorSubject": true,
+      "priorSubjectTaskCompleted": true,
+      "priorSubjectInSameTeam": true
+    }
+  },
+  "negativeControls": [
+    {
+      "name": "append-byte",
+      "detected": true,
+      "mutatedSha256": "1e16641f75793193f15a08855fc7f9ce2aa4a8a78070bdb03024eee7ac9bcb64"
+    },
+    {
+      "name": "prepend-byte",
+      "detected": true,
+      "mutatedSha256": "2d4120ad7f3a9c73cd0cb9ad431237cc48bf53e4935ca22c6fa13953a93c5668"
+    },
+    {
+      "name": "flip-first-byte",
+      "detected": true,
+      "mutatedSha256": "7ac8335a8cbceedd78f6c4db808873ea0205d24e2350132392cce2bb9e298430"
+    },
+    {
+      "name": "flip-last-byte",
+      "detected": true,
+      "mutatedSha256": "b321b827f4605a55b8a7e8dd03218723e944afedf70b1a3dcdcdfc34869240ce"
+    },
+    {
+      "name": "truncate-one",
+      "detected": true,
+      "mutatedSha256": "e510328c66f78976ea36974609115cdac39309fb0c8a236f0c39c9d73787f9bb"
+    },
+    {
+      "name": "zero-middle",
+      "detected": true,
+      "mutatedSha256": "5b0898ad70c25f44bd6fcc884901f75c3017b437dfb31c98fa1ff9f107d20237"
+    },
+    {
+      "name": "duplicate-body",
+      "detected": true,
+      "mutatedSha256": "7f02f6e50b44014e009208dc8c04ee25cfc4518a1b2e979a3020a79b84f811a1"
+    },
+    {
+      "name": "fabricated-run-id-does-not-resolve",
+      "detected": true,
+      "mutatedSha256": "7781b529627690d5e76da484777c4f2d8bb89f83a177a84aa5828561e510a556"
+    }
+  ],
+  "checks": {
+    "ncoTaskExists": true,
+    "ncoTaskScopeMatches": true,
+    "ncoTaskAwaitingVerification": true,
+    "ncoTaskNotYetBound": true,
+    "isFirstRunForSubject": true,
+    "ncoDatabaseIntegrityOk": true,
+    "axDatabaseIntegrityOk": true,
+    "auditDirectiveBoundToSubject": true,
+    "verificationScopeActive": true,
+    "noOpenRemediationLoopsInScope": true,
+    "noUnresolvedRemediationActions": true,
+    "workProductReportHasBytes": true,
+    "workProductReportHashStable": true,
+    "deliverableArtifactExists": true,
+    "deliverableArtifactNonEmpty": true,
+    "deliverableHashStable": true,
+    "institutionResultsAllPassed": true,
+    "reportClaimsMatchDatabase": true,
+    "negativeControlDetectsEveryMutation": true
+  },
+  "passedChecks": 19,
+  "totalChecks": 19,
+  "commandSha256": "3fd55c9824db89530f66f340f6d74d1ccb1bb0649570f020db7083126a8b1861",
+  "outputSha256": "28f93a20e47c4a59af3608d9d50253c220f4dbbd290abe476f27712eb186d9a0",
+  "durationMs": 95583
+}

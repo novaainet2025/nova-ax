@@ -1,0 +1,143 @@
+{
+  "verifiedAt": "2026-07-30T15:38:59.676Z",
+  "evidenceTier": 1,
+  "databaseIntegrity": {
+    "novaQuickCheck": "ok",
+    "ncoQuickCheck": "ok"
+  },
+  "run": {
+    "id": "vrun_255516c1-070a-47ff-b03b-13ee231830c0",
+    "taskId": "task_UcTeoNlvuMZLj8DH",
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-routing",
+    "actorId": "codex",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "bacf8a76684823a9680133eeadc92dc7fb4175890939a2df08ff6030634ba00a",
+    "createdAt": "2026-07-30T15:07:12.773Z",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+          "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+          "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+          "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+          "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+        ]
+      }
+    ]
+  },
+  "receipt": {
+    "id": "vrcpt_6f04e0f2-f226-4214-94ed-a8acd4722e51",
+    "runId": "vrun_255516c1-070a-47ff-b03b-13ee231830c0",
+    "taskId": "task_UcTeoNlvuMZLj8DH",
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-routing",
+    "actorId": "codex",
+    "evidenceDigest": "bacf8a76684823a9680133eeadc92dc7fb4175890939a2df08ff6030634ba00a",
+    "issuedAt": "2026-07-30T15:07:12.773Z",
+    "signatureValid": true
+  },
+  "remediation": {
+    "loop": {
+      "id": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+      "original_run_id": "vrun_7c9c0ff4-eb27-4755-9a18-875157ec3c8e",
+      "task_id": "task_audit_6",
+      "company_id": "org_nco-command",
+      "team_id": "team_gov-command-routing",
+      "source_actor_id": "smarty",
+      "status": "completed",
+      "current_iteration": 1,
+      "max_iterations": 5,
+      "latest_run_id": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+      "created_at": "2026-07-30T14:33:00.694Z",
+      "updated_at": "2026-07-30T15:07:12.768Z"
+    },
+    "attempt": {
+      "id": "vattempt_52066c67-0d12-4e3f-9237-f447d07d31d4",
+      "loop_id": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+      "iteration": 1,
+      "actor_id": "smarty",
+      "run_id": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+      "decision": "approved",
+      "created_at": "2026-07-30T15:07:12.768Z"
+    },
+    "openScopeLoops": []
+  },
+  "completion": {
+    "receiptConsumptions": [],
+    "ncoTask": {
+      "id": "task_UcTeoNlvuMZLj8DH",
+      "status": "reviewing",
+      "completedAt": null,
+      "updatedAt": "2026-07-30 15:36:23",
+      "verificationStatus": "pending",
+      "verificationReceiptId": null
+    }
+  },
+  "checks": {
+    "databaseQuickChecksOk": true,
+    "originalRunApprovedSixOfSix": true,
+    "receiptSubjectMatches": true,
+    "receiptSignatureValid": true,
+    "remediationLoopCompleted": true,
+    "remediationAttemptApproved": true,
+    "noOpenScopeLoops": true,
+    "receiptConsumed": false,
+    "ncoTaskBound": false
+  },
+  "authoritativeComplete": false,
+  "unverifiedRemaining": [
+    "Nova-AX receipt consumption by the NCO completion event",
+    "NCO POST /api/tasks/task_UcTeoNlvuMZLj8DH/verification and completed task binding"
+  ]
+}

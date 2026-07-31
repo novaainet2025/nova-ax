@@ -1,0 +1,36 @@
+{
+  "httpStatus": 200,
+  "body": {
+    "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+    "originalRunId": "vrun_0189910b-9568-4b59-a672-056c86ed465f",
+    "taskId": "task_gpLhwvfaPdvEEYjR",
+    "ownerCompanyId": "org_ui-inspection",
+    "ownerTeamId": "team_ui-visual-design",
+    "actorId": "cursor-agent",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "createdAt": "2026-07-30T12:13:26.482Z",
+    "updatedAt": "2026-07-30T12:13:26.482Z",
+    "actions": [
+      {
+        "id": "vaction_999f5135412c729f3c35797aef493cd5",
+        "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+        "iteration": 1,
+        "ownerCompanyId": "org_ui-inspection",
+        "ownerTeamId": "team_ui-visual-design",
+        "institution": "goal",
+        "failure": "visual-design-system-surface is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: visual-design-system-surface is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "pending"
+      }
+    ],
+    "attempts": []
+  }
+}

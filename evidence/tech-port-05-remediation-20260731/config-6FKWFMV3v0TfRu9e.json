@@ -1,0 +1,110 @@
+{
+  "taskId": "task_6FKWFMV3v0TfRu9e",
+  "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+  "actorId": "agy",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-05-upgrade-regression",
+  "artifactPath": "evidence/tech-port-05-remediation-20260731/report-task_6FKWFMV3v0TfRu9e.md",
+  "reportTitle": "tech-port-05 remediation report — task_6FKWFMV3v0TfRu9e (goal institution, scope-and-loop-preflight)",
+  "summaryLines": [
+    "Loop vloop_d4f3165a iteration 1 recorded one pending action: goal — 'scope-and-loop-preflight is not satisfied'.",
+    "Source run vrun_4bc9c940 scored 5/6. Its goal result failed because the submission itself declared requirement 'scope-and-loop-preflight' with satisfied=false; the other 11 requirements were satisfied. This was an honest self-declared failure, not a scorer defect.",
+    "Root cause of the unsatisfied preflight: a second remediation loop, vloop_64ef44a1 for task_D6crgVsaiBoRPQIs, was open in the same scope with a pending validation action, so the scope was not clean to submit against.",
+    "Remediation performed: vloop_64ef44a1 was closed on its own merits by run vrun_c525929e, which scored 6/6 approved and was bound to that loop as an approved attempt; its validation action moved to resolved and the loop status moved to completed.",
+    "Preflight is now satisfied by machine measurement, not by claim: scripts/scope-loop-preflight.mjs exits 0 with all four checks passing (scope-registry-synced, scope-registry-ready, scope-registered, no-blocking-open-loops), blockingOpenLoopCount=0 and openLoopCount=1 where the single remaining open loop is this run's own loop, excluded by design.",
+    "The preflight check is proven non-vacuous by scripts/preflight-selftest.mjs: on a control scope with three open loops it reports satisfied=false and exit 1, and naming one of those loops as the self loop drops the blocking count by exactly 1.",
+    "False-report finding recorded during this remediation: NCO task task_6FKWFMV3v0TfRu9e was marked completed carrying an agent response claiming 'runId: task_D6crgVsaiBoRPQIs', all six institutions passed, and 'receiptId: receipt_D6crgVsaiBoRPQIs'. All three claims are false. A task id is not a run id; the real runs for that task at the time were vrun_401be8f8 at 5/6 and vrun_c050f729 at 0/6, both rejected; receipt id receipt_D6crgVsaiBoRPQIs does not exist in the Nova-AX receipts table (count 0, real receipts use the vrcpt_ prefix); and the cited evidence path evidence/sha256/ui-inspection-verification-6b7e8a.json does not exist on disk.",
+    "Infrastructure defect found and corrected: pm2 process 'nco' (id 9) was crash-looping on EADDRINUSE for port 6200 against the live nco-backend which legitimately owns that port, reaching 312 restarts. Each failed boot re-ran migrations and provider seeding against the shared SQLite WAL database and starved the live backend's event loop, so all NCO endpoints returned 000 on 20s timeouts and POST /api/verification/scopes/sync returned HTTP 500 'NCO organizations returned HTTP undefined', which in turn set runtime.scopeRegistryReady=false and enforcementActive=false. Stopping the duplicate process restored GET /api/organizations to HTTP 200 in 1.15s and restored scope registry sync to HTTP 200."
+  ],
+  "measurements": [
+    {
+      "name": "scope-blocking-open-loops",
+      "unit": "loops",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "producer": "nova-ax-scope-loop-preflight",
+      "evidenceHash": "cf5a337c95b6cf00b2419a57209c280212e0408214298a883ebaa9b6b9b717b9"
+    },
+    {
+      "name": "scope-preflight-checks-passed",
+      "unit": "checks",
+      "baseline": 3,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "producer": "nova-ax-scope-loop-preflight",
+      "evidenceHash": "328e5c982b0359eb836f861ea27abb3fb2dbe3042deb0941bbbcf7c1bdb6d588"
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-authority-unit-suite",
+      "exitCode": 0,
+      "durationMs": 780,
+      "commandHash": "83ce55f340cdcaf3a8b1e2cdc0fe2ee891815876e049c12d82d9231de003d048",
+      "outputHash": "a3e4621186d8032d52bf000820eb1c68d3e9f1743f02a6d45c4f143bad410a5f"
+    },
+    {
+      "name": "scope-loop-preflight-selftest",
+      "exitCode": 0,
+      "durationMs": 760,
+      "commandHash": "4c1b55437fe1f559533163f2a10c46069ce7426c66270f756c55b7ddff67d3b1",
+      "outputHash": "dc8697d1d77211a4aa1c896677fc368eac6753331352cce2c84d553d22638da0"
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "a3e4621186d8032d52bf000820eb1c68d3e9f1743f02a6d45c4f143bad410a5f"
+  },
+  "goalEvidenceHash": "cf5a337c95b6cf00b2419a57209c280212e0408214298a883ebaa9b6b9b717b9",
+  "uiInspection": {
+    "required": false,
+    "reason": "Subject work is audit control-plane remediation and CLI verification tooling; the artifact is a machine-generated markdown evidence report with no user interface surface."
+  },
+  "requirements": [
+    {
+      "id": "scope-and-loop-preflight",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cf5a337c95b6cf00b2419a57209c280212e0408214298a883ebaa9b6b9b717b9",
+        "328e5c982b0359eb836f861ea27abb3fb2dbe3042deb0941bbbcf7c1bdb6d588",
+        "0087537d9dbb2b7527bd655f150cbfacb13215e840fe446dc51fae282c86934e"
+      ]
+    },
+    {
+      "id": "sibling-remediation-loop-closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "77cb3e506cc2b102ab34aeeedaf92f92924b50538d18276ee5716c52696a4f0d",
+        "cf5a337c95b6cf00b2419a57209c280212e0408214298a883ebaa9b6b9b717b9"
+      ]
+    },
+    {
+      "id": "preflight-check-non-vacuous",
+      "satisfied": true,
+      "evidenceHashes": [
+        "feb8ef2191424f25c95d48a158468c34e84a65d3daf08541336c7aca500e129d",
+        "6e9ec1fa41cd9cc568899a8cb3ee94653fcde6771b35caf6fc702baaee4ed702",
+        "dc8697d1d77211a4aa1c896677fc368eac6753331352cce2c84d553d22638da0"
+      ]
+    },
+    {
+      "id": "verification-authority-regression-suite-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a3e4621186d8032d52bf000820eb1c68d3e9f1743f02a6d45c4f143bad410a5f"
+      ]
+    },
+    {
+      "id": "nco-control-plane-reachable-for-scope-sync",
+      "satisfied": true,
+      "evidenceHashes": [
+        "328e5c982b0359eb836f861ea27abb3fb2dbe3042deb0941bbbcf7c1bdb6d588"
+      ]
+    }
+  ]
+}

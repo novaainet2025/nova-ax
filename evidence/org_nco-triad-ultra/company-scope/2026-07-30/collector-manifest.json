@@ -1,0 +1,192 @@
+{
+  "artifact": {
+    "name": "company-scope-audit-report.json",
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/company-scope-audit-report.json",
+    "sha256": "6436d148136f280e3118d2e33523a32e7350f3149502fa32cf23d4dc11212421",
+    "byteSize": 9064
+  },
+  "evidence": {
+    "surface": {
+      "name": "work-product-observation.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/work-product-observation.json",
+      "sha256": "f012e274a0e9ab3eabb6301d92f945e0bfa0acbb822d64c59c18850c78af1ab7",
+      "byteSize": 4044
+    },
+    "kpi": {
+      "name": "company-kpi-measurement.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/company-kpi-measurement.json",
+      "sha256": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a",
+      "byteSize": 4339
+    },
+    "tests": {
+      "name": "performance-test-runs.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/performance-test-runs.json",
+      "sha256": "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1",
+      "byteSize": 1623
+    },
+    "guard": {
+      "name": "optimization-regression-guard.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/optimization-regression-guard.json",
+      "sha256": "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5",
+      "byteSize": 968
+    }
+  },
+  "metrics": [
+    {
+      "name": "triad_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "source": "filesystem re-observation (sha256 recomputed per file)",
+      "delta": 7,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 61,
+      "current": 67,
+      "target": 61,
+      "direction": "higher_is_better",
+      "sampleSize": 67,
+      "source": "nco.db tasks (teams team_triad-command-judge, team_triad-build-verify, team_triad-experience-challenge)",
+      "delta": 6,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_task_failures_24h",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 45,
+      "source": "nco.db tasks, rolling 24h vs prior 24h window",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 33,
+      "current": 41,
+      "target": 33,
+      "direction": "higher_is_better",
+      "sampleSize": 41,
+      "source": "nco.db work_reports (submission state only, bodies not used as evidence)",
+      "delta": 8,
+      "targetMet": true
+    },
+    {
+      "name": "triad_company_approved_team_audits",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "source": "nova-ax.db verification_runs (team scope, approved 6/6)",
+      "delta": 2,
+      "targetMet": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "triad-company-scope-work-products-observed",
+      "statement": "all 7 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f012e274a0e9ab3eabb6301d92f945e0bfa0acbb822d64c59c18850c78af1ab7"
+      ]
+    },
+    {
+      "id": "triad-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      ]
+    },
+    {
+      "id": "triad-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1"
+      ]
+    },
+    {
+      "id": "triad-company-scope-regression-free",
+      "statement": "no approval regression, no negative KPI delta, no 24h failure increase",
+      "satisfied": true,
+      "evidenceHashes": [
+        "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5"
+      ]
+    },
+    {
+      "id": "triad-company-scope-team-audits-present",
+      "statement": "at least 2 team-level 6/6 approved verification runs exist for this company in AX_DB",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      ]
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "triad-verification-suite",
+      "command": "npm run test:verification",
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/triad-verification-suite.log",
+      "outputHash": "573f9eaa5965d104b748d2c29d93ebfe7d6958340a2c7ca834fff1a0483f2024",
+      "exitCode": 0,
+      "durationMs": 2179
+    },
+    {
+      "name": "triad-json-work-product-integrity",
+      "command": "node --input-type=module -e \"JSON.parse each of 3 triad json work products\"",
+      "commandHash": "af0868a9c5326cc30fb326600de4cb0186cfe8658c00f8c7c9f4edba1be3366c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/triad-json-integrity-test.log",
+      "outputHash": "62de131259faadaabad027a90e8530ed0d9133fd3d048bee79d39e283fb07896",
+      "exitCode": 0,
+      "durationMs": 63,
+      "targets": [
+        "/Users/nova-ai/project/nco/config/triad-orchestration.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-build-verify/2026-07-30/audit-report.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/team_triad-experience-challenge-approved-run.json"
+      ]
+    }
+  ],
+  "regressionGuardPassed": true,
+  "openLoops": [],
+  "approvedTeamRuns": [
+    {
+      "id": "vrun_23ce75e1-461e-49c7-8d37-b6b6c90f36bd",
+      "task_id": "task_wDTvWo6OrBVEIiZP",
+      "team_id": "team_triad-build-verify",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T06:36:03.021Z",
+      "receipt_id": "vrcpt_66053d76-ec1c-4b61-bbed-3a7b6adc8e67"
+    },
+    {
+      "id": "vrun_f003a582-3940-4c52-abcc-68b5756cc44d",
+      "task_id": "task_iHg_Nl9p62dNCZJj",
+      "team_id": "team_triad-experience-challenge",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T05:04:32.512Z",
+      "receipt_id": "vrcpt_2163146b-a4fe-4d04-9092-76728720095f"
+    }
+  ],
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "company-scope",
+    "taskId": "task_wizYO7_5W_d8W6Gs",
+    "directiveId": "vdir_d566aa31-3330-4560-9c40-5f8a057c6848",
+    "actorId": "cursor-agent"
+  }
+}

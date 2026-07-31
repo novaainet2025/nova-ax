@@ -1,0 +1,125 @@
+{
+  "statusCode": 200,
+  "body": {
+    "id": "vrun_9427ba0c-96f7-4a37-90e2-5128a8812946",
+    "sequence": 516,
+    "taskId": "task_XyzCpAkCMQjwbkot",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design",
+    "actorId": "cursor-agent",
+    "taskType": "software",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "5a3857ce838d9fba0bd450ef6524a13420ec867765c2d9dbc11335f1800d5966",
+    "evidenceSummary": {
+      "artifact": {
+        "sha256": "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+        "byteSize": 8951,
+        "visibleCharacters": 7004,
+        "contentType": "application/octet-stream",
+        "statusCode": 200,
+        "observedAt": "2026-07-31T03:26:08.141Z",
+        "draftSignals": []
+      },
+      "claimedArtifactHash": "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+      "measurementEvidence": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      ],
+      "testEvidence": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+      ],
+      "requirementEvidence": [
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "99d9b0013d00a85baf92ffd94fe2d6241145178df25762896c46494c1970e351",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+        "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+        "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+      ],
+      "uiInspection": {
+        "required": false,
+        "reason": "The audited work product is a Korean markdown work report stored in the NCO tasks.response column and re-exported to the filesystem. The independent probe observed no HTML artifact, no browser-rendered surface, and no UI file mutated by this task, so no UI inspection surface exists.",
+        "provenance": {
+          "kind": "independent_verifier",
+          "producer": "ui-artifact-classification-probe",
+          "machineProduced": true,
+          "observedAt": "2026-07-31T03:26:08.136Z",
+          "evidenceHash": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+        },
+        "artifactSignalsUi": false,
+        "workEvidenceDigest": null
+      },
+      "ignoredClaims": {
+        "selfReportedScorePresent": false,
+        "workJournalPresent": false
+      }
+    },
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+          "99d9b0013d00a85baf92ffd94fe2d6241145178df25762896c46494c1970e351",
+          "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a"
+        ]
+      }
+    ],
+    "createdAt": "2026-07-31T03:26:08.140Z",
+    "requiredInstitutions": 6
+  }
+}

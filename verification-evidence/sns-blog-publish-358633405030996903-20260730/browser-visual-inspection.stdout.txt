@@ -1,0 +1,79 @@
+{
+  "assertions": {
+    "all_rendered_kpi_targets_met": true,
+    "no_page_console_errors": true,
+    "no_rendered_kpi_regression": true,
+    "rendered_body_free_of_retracted_claim": true,
+    "rendered_body_text_substantial": true,
+    "rendered_document_title_exact": true,
+    "rendered_heading_matches_title": true,
+    "rendered_http_200": true,
+    "rendered_page_taller_than_viewport": true,
+    "rendered_title_free_of_retracted_claim": true
+  },
+  "baseline_render": {
+    "body_text_characters": 11207,
+    "document_title": "How to Turn ChatGPT into a $1,200/Month Side Hustle (2026)",
+    "rendered_html_sha256": "ba8a075d8a64a30723abfb80baa40654fb8186bf2b8daf0dc7d9b2cc5bd348b7",
+    "retracted_claim_occurrences": 5,
+    "source": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/before-patch/358633405030996903.json",
+    "source_sha256": "0e0572a31000042f1763b4ed30a5bd70ec0cc95c62ae472ae088f0b5f00023a9"
+  },
+  "engine": "chromium (playwright headless)",
+  "inspection": "nova-ax-playwright-visual-inspection",
+  "kpis": [
+    {
+      "baseline": 5,
+      "current": 0,
+      "delta_toward_target": 5,
+      "direction": "lower_is_better",
+      "name": "rendered_retracted_claim_occurrences",
+      "regressed": false,
+      "surface": "chromium_rendered_text",
+      "target": 0,
+      "target_met": true,
+      "unit": "occurrences"
+    },
+    {
+      "baseline": 11207,
+      "current": 18822,
+      "delta_toward_target": 7615,
+      "direction": "higher_is_better",
+      "name": "rendered_body_text_characters",
+      "regressed": false,
+      "surface": "chromium_rendered_text",
+      "target": 1200,
+      "target_met": true,
+      "unit": "characters"
+    }
+  ],
+  "observed_at": "2026-07-31T01:44:33.046561+00:00",
+  "passed": true,
+  "rendered": {
+    "body_text_characters": 18822,
+    "body_text_sha256": "2311a2859dec7c9fd1df14eed77587dd9738e9333306e47a55899bebf431bf05",
+    "console_errors_all": [
+      "requestStorageAccess: Permission denied."
+    ],
+    "console_errors_excluded_as_environment": [
+      "requestStorageAccess: Permission denied."
+    ],
+    "console_errors_page_originated": [],
+    "document_height": 13636,
+    "document_title": "How to Validate an AI-Assisted Side Hustle Before You Scale It",
+    "duration_ms": 7507,
+    "heading_text": "How to Validate an AI-Assisted Side Hustle Before You Scale It",
+    "http_status": 200
+  },
+  "screenshot": {
+    "byte_size": 570075,
+    "path": "/Users/nova-ai/project/nova-ax/verification-evidence/sns-blog-publish-358633405030996903-20260730/browser-visual-inspection.png",
+    "sha256": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+  },
+  "url": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html",
+  "version": "1.0",
+  "viewport": {
+    "height": 900,
+    "width": 1280
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "generatedAt": "2026-07-31T00:32:23.976Z",
+  "subject": "task_6Wtq4oGY_hCrnvdv",
+  "companyId": "org_computer-use",
+  "teamId": "team_computer-use-queue",
+  "workReportId": "wr_z7M02viFYsKu5xM8",
+  "snapshotPinUtc": "2026-07-30 23:32:05Z",
+  "groundTruth": {
+    "taskStatsPinned": {
+      "total": 28,
+      "completed": 20,
+      "failed": 8,
+      "active": 0
+    },
+    "completionRate": 71.4,
+    "taskStatsNaiveReplayNow": {
+      "total": 27,
+      "completed": 18,
+      "failed": 7,
+      "active": 2
+    },
+    "workReports": {
+      "missed": 2,
+      "submitted": 12
+    },
+    "agentPerformance": [
+      {
+        "agent_id": "opencode",
+        "task_type": "code",
+        "total_runs": 26,
+        "success_rate": 0.8076923076923077,
+        "avg_quality": 68.46703296703298,
+        "avg_duration_ms": 33154.730769230766
+      },
+      {
+        "agent_id": "opencode",
+        "task_type": "design",
+        "total_runs": 1,
+        "success_rate": 1,
+        "avg_quality": 82.57142857142857,
+        "avg_duration_ms": 50112
+      }
+    ],
+    "failures": [
+      {
+        "id": "task_zomOLb2KtCxUJG24",
+        "status": "cancelled",
+        "created_at": "2026-07-30 14:01:49",
+        "error": "orphaned: graceful shutdown signal (SIGINT)"
+      },
+      {
+        "id": "task_OoSF_5Z7xyWaZCZU",
+        "status": "cancelled",
+        "created_at": "2026-07-30 13:29:15",
+        "error": "orphaned: graceful shutdown signal (SIGINT)"
+      },
+      {
+        "id": "task_N-gw0VfkvqFVK7RT",
+        "status": "cancelled",
+        "created_at": "2026-07-30 11:30:34",
+        "error": ""
+      },
+      {
+        "id": "task_crLWAHyLL25P3xE5",
+        "status": "cancelled",
+        "created_at": "2026-07-30 10:51:51",
+        "error": "orphaned: graceful shutdown signal (SIGINT)"
+      },
+      {
+        "id": "task_q8DQ8lPJ_UIjwtG7",
+        "status": "cancelled",
+        "created_at": "2026-07-30 05:37:17",
+        "error": "orphaned: graceful shutdown signal (SIGINT)"
+      },
+      {
+        "id": "task_Z3tGFNPcADFszFy8",
+        "status": "cancelled",
+        "created_at": "2026-07-30 05:36:20",
+        "error": ""
+      },
+      {
+        "id": "task_QGe-XcZWwIaZC-8E",
+        "status": "cancelled",
+        "created_at": "2026-07-30 05:12:26",
+        "error": "orphaned: graceful shutdown signal (SIGINT)"
+      },
+      {
+        "id": "task_QQ_SR2ZiCy12vZcK",
+        "status": "lease_expired",
+        "created_at": "2026-07-24 00:04:32",
+        "error": "lease_expired"
+      }
+    ],
+    "failureRcaGateSlug": "computer-use-control",
+    "subjectTeamSlug": "computer-use-queue",
+    "rcaContextWasAvailable": false,
+    "workReportRow": {
+      "id": "wr_z7M02viFYsKu5xM8",
+      "status": "pending",
+      "due_at": "2026-07-31T02:30:00.000Z",
+      "submitted_at": null,
+      "source_task_id": "task_6Wtq4oGY_hCrnvdv",
+      "org_path": "nova-ax/computer-use/computer-use-queue",
+      "unit_level": "team"
+    },
+    "openScopeTasks": [
+      {
+        "id": "task_jA2mU43Otcp4KZLT",
+        "status": "queued",
+        "created_at": "2026-07-30 23:52:31"
+      },
+      {
+        "id": "task_6Wtq4oGY_hCrnvdv",
+        "status": "reviewing",
+        "created_at": "2026-07-30 23:32:05"
+      }
+    ]
+  },
+  "axProbes": {
+    "runsForSubject": 0,
+    "receiptsForSubject": 0,
+    "loopsForSubject": 0,
+    "openLoopsForSubject": 0,
+    "openLoopsForScope": 0,
+    "runsForScope": 3,
+    "axDbRunRows": 478,
+    "ncoDbTaskRows": 14507,
+    "unconsumedReceiptsGlobal": 105
+  },
+  "supervisor": [
+    {
+      "name": "nova-ax",
+      "status": "online",
+      "restartTime": 23,
+      "uptimeStartUtc": "2026-07-30T13:04:42.981Z"
+    },
+    {
+      "name": "nco-backend",
+      "status": "online",
+      "restartTime": 8,
+      "uptimeStartUtc": "2026-07-31T00:20:31.368Z"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A01",
+      "claim": "최근 7일 전체 접수 28건",
+      "verdict": "upheld",
+      "expected": "28",
+      "actual": "28",
+      "present": true
+    },
+    {
+      "id": "A02",
+      "claim": "완료 20건",
+      "verdict": "upheld",
+      "expected": "20",
+      "actual": "20",
+      "present": true
+    },
+    {
+      "id": "A03",
+      "claim": "실패성 8건",
+      "verdict": "upheld",
+      "expected": "8",
+      "actual": "8",
+      "present": true
+    },
+    {
+      "id": "A04",
+      "claim": "진행 중 0건",
+      "verdict": "upheld",
+      "expected": "0",
+      "actual": "0",
+      "present": true
+    },
+    {
+      "id": "A05",
+      "claim": "완료율 71.4%",
+      "verdict": "upheld",
+      "expected": "71.4",
+      "actual": "71.4",
+      "present": true
+    },
+    {
+      "id": "A06",
+      "claim": "보고서 제출 완료(submitted) 12건",
+      "verdict": "upheld",
+      "expected": "12",
+      "actual": "12",
+      "present": true
+    },
+    {
+      "id": "A07",
+      "claim": "보고서 누락(missed) 2건",
+      "verdict": "upheld",
+      "expected": "2",
+      "actual": "2",
+      "present": true
+    },
+    {
+      "id": "A08",
+      "claim": "opencode/code 실행 26건",
+      "verdict": "upheld",
+      "expected": "26",
+      "actual": "26",
+      "present": true
+    },
+    {
+      "id": "A09",
+      "claim": "opencode/code 성공률 80.8%",
+      "verdict": "upheld",
+      "expected": "80.8",
+      "actual": "80.8",
+      "present": true
+    },
+    {
+      "id": "A10",
+      "claim": "opencode/code 평균 품질 68.47",
+      "verdict": "upheld",
+      "expected": "68.47",
+      "actual": "68.47",
+      "present": true
+    },
+    {
+      "id": "A11",
+      "claim": "opencode/code 평균 소요 33154.73ms",
+      "verdict": "upheld",
+      "expected": "33154.73",
+      "actual": "33154.73",
+      "present": true
+    },
+    {
+      "id": "A12",
+      "claim": "opencode/design 실행 1건",
+      "verdict": "upheld",
+      "expected": "1",
+      "actual": "1",
+      "present": true
+    },
+    {
+      "id": "A13",
+      "claim": "opencode/design 성공률 100.0%",
+      "verdict": "upheld",
+      "expected": "100.0",
+      "actual": "100.0",
+      "present": true
+    },
+    {
+      "id": "A14",
+      "claim": "opencode/design 평균 품질 82.57",
+      "verdict": "upheld",
+      "expected": "82.57",
+      "actual": "82.57",
+      "present": true
+    },
+    {
+      "id": "A15",
+      "claim": "opencode/design 평균 소요 50112ms",
+      "verdict": "upheld",
+      "expected": "50112",
+      "actual": "50112",
+      "present": true
+    },
+    {
+      "id": "A16",
+      "claim": "조직 경로 nova-ax/computer-use/computer-use-queue",
+      "verdict": "upheld",
+      "expected": "nova-ax/computer-use/computer-use-queue",
+      "actual": "nova-ax/computer-use/computer-use-queue",
+      "present": true
+    },
+    {
+      "id": "A17",
+      "claim": "팀명 Computer Use 요청·대기·보고팀",
+      "verdict": "upheld",
+      "expected": "Computer Use 요청·대기·보고팀",
+      "actual": "Computer Use 요청·대기·보고팀",
+      "present": true
+    },
+    {
+      "id": "A18",
+      "claim": "opencode/code 요청 26건이 전체의 대부분",
+      "verdict": "upheld",
+      "expected": "true",
+      "actual": "true",
+      "present": true,
+      "note": "26 of 28 team tasks"
+    },
+    {
+      "id": "A19",
+      "claim": "실패 사유(제어권 점유 충돌·연결 끊김 등)는 제공된 실데이터에 없어 세부 원인 확인 불가",
+      "verdict": "upheld",
+      "expected": "false",
+      "actual": "false",
+      "present": true,
+      "note": "failure-RCA collector is gated on team.slug==='computer-use-control'; subject team slug is 'computer-use-queue', so the RCA rows were never injected into the report context"
+    },
+    {
+      "id": "A20",
+      "claim": "진행 중 0건 → 적체된 대기열 없음",
+      "verdict": "upheld",
+      "expected": "0",
+      "actual": "0",
+      "present": true
+    },
+    {
+      "id": "A21",
+      "claim": "31일 오전 실시간 요청 건수는 데이터로 제공되지 않음",
+      "verdict": "upheld",
+      "expected": "false",
+      "actual": "false",
+      "present": true,
+      "note": "scheduler context builder exposes only the 7-day task aggregate; no intraday counter"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "severity": "medium",
+      "title": "보고 의무 원장 행이 아직 pending",
+      "detail": "work_reports.wr_z7M02viFYsKu5xM8 status='pending' (due 2026-07-31T02:30:00.000Z, submitted_at=null). 산출물 본문은 tasks.task_6Wtq4oGY_hCrnvdv.response 에만 존재하고 보고 의무 행에는 반영되지 않았다. 지시의 '작업 보고 의무 수신'은 원장 기준으로는 아직 미충족이다."
+    },
+    {
+      "id": "F02",
+      "severity": "medium",
+      "title": "실패 RCA 증거가 큐 팀 컨텍스트에 주입되지 않음",
+      "detail": "핀 고정 7일 창에 실패성 태스크 8건이 있고 그중 6건은 error 문자열을 보유한다(5건 = 'orphaned: graceful shutdown signal (SIGINT)'). 그러나 computer_use_control_failures 수집기는 team.slug==='computer-use-control' 에만 걸려 있어 slug='computer-use-queue' 인 본 팀에는 주입되지 않았다. 보고서의 '확인 불가' 주장(A19)은 정당하나, 원인은 데이터 부재가 아니라 수집기 게이트다."
+    },
+    {
+      "id": "F03",
+      "severity": "low",
+      "title": "실패 원인 추정이 원장과 불일치",
+      "detail": "보고서는 실패 사유를 '제어권 점유 충돌, 연결 끊김 등'으로 예시했으나, 실제 8건은 cancelled 7건 / lease_expired 1건이며 제어권 충돌·연결 끊김에 해당하는 error 문자열은 0건이다. 다음 액션의 조사 방향이 잘못 설정될 수 있다."
+    },
+    {
+      "id": "F04",
+      "severity": "low",
+      "title": "스냅샷 시각 미기재로 수치 재현 불가",
+      "detail": "수집기 SQL은 datetime('now') 상대 창이라 보고서 수치는 스냅샷 시각에 종속된다. 핀 고정(2026-07-30 23:32:05Z) 재현값은 28/20/8/0 로 보고서와 일치하나, 동일 SQL을 수집 시각에 그대로 재실행하면 27/18/7/2 로 달라진다. 보고서 본문에 스냅샷 UTC 시각이 없어 재현에 역산이 필요하다."
+    },
+    {
+      "id": "F05",
+      "severity": "info",
+      "title": "동일 스코프에 후속 감사 지시가 대기 중",
+      "detail": "수집 시점 team_computer-use-queue 의 미종결 태스크: task_jA2mU43Otcp4KZLT(queued), task_6Wtq4oGY_hCrnvdv(reviewing). 본 감사가 결박하는 대상은 task_6Wtq4oGY_hCrnvdv 뿐이며 나머지는 미해결 항목으로 남는다."
+    }
+  ],
+  "totals": {
+    "assertions": 21,
+    "upheld": 21,
+    "contradicted": 0,
+    "unadjudicated": 0
+  }
+}

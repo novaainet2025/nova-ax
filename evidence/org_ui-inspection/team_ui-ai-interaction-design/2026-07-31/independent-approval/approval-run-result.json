@@ -1,0 +1,74 @@
+{
+  "httpStatus": 200,
+  "runId": "vrun_b21587be-e557-4400-86e0-566adea17ad7",
+  "decision": "rejected",
+  "passedInstitutions": 5,
+  "receiptId": null,
+  "institutions": [
+    {
+      "institution": "inspection",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "passed": false,
+      "failures": [
+        "ui-independent-approval-findings-reconfirmed is not satisfied"
+      ]
+    }
+  ],
+  "remediationLoop": {
+    "loopId": "vloop_e21f5c26-11d4-4110-9548-0faddacdd15b",
+    "originalRunId": "vrun_b21587be-e557-4400-86e0-566adea17ad7",
+    "taskId": "task_wh8zk8d9NjmytbAf",
+    "ownerCompanyId": "org_ui-inspection",
+    "ownerTeamId": "team_ui-audit-approval",
+    "actorId": "cursor-agent",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "createdAt": "2026-07-30T15:33:15.090Z",
+    "updatedAt": "2026-07-30T15:33:15.090Z",
+    "actions": [
+      {
+        "id": "vaction_fd8f610414e2764b15aa52983856a816",
+        "loopId": "vloop_e21f5c26-11d4-4110-9548-0faddacdd15b",
+        "iteration": 1,
+        "ownerCompanyId": "org_ui-inspection",
+        "ownerTeamId": "team_ui-audit-approval",
+        "institution": "goal",
+        "failure": "ui-independent-approval-findings-reconfirmed is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: ui-independent-approval-findings-reconfirmed is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "pending"
+      }
+    ],
+    "attempts": []
+  }
+}

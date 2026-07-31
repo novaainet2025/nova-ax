@@ -1,0 +1,35 @@
+{
+  "producer": "nova-ax-audit-finding-recorder",
+  "observedAt": "2026-07-30T21:24:20.418Z",
+  "method": "each finding located verbatim in the emitted artifact by exact substring match",
+  "artifactSha256": "2a75f3036a31016ffc8ecd419c6222049f30460d3027efa9b876f56268ae9215",
+  "findingsDiscovered": 5,
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "\"HTTP 000\" was reported as a service outage while both listeners were provably serving",
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F-02",
+      "title": "The remediation prescription is conditioned on an event that never occurs",
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F-03",
+      "title": "The report states its own task holds zero ledger rows while an approved 6/6 run for it already existed",
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F-04",
+      "title": "A self-declared blocked audit was recorded as completed at 100% progress",
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F-05",
+      "title": "A queued directive still carries a blocking condition that has since cleared",
+      "recordedInArtifact": true
+    }
+  ],
+  "findingsUnrecorded": 0
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "nova-ax.ui-policy-gate.audit.v1",
+  "status": "final",
+  "observedAt": "2026-07-30T07:56:36.000Z",
+  "taskId": "task_nova_ax_ui_policy_gate_20260730",
+  "policy": {
+    "uiWorkRequiresUiInspectionCompanyPass": true,
+    "uiClassificationFailClosed": true,
+    "uiApprovalCompanyId": "org_ui-inspection",
+    "uiApprovalTeamId": "team_ui-audit-approval",
+    "independentActorRequired": true,
+    "workEvidenceDigestBindingRequired": true,
+    "atomicDualReceiptConsumption": true,
+    "completionAndScoreBlockedBeforeBothPass": true
+  },
+  "deliverables": [
+    {
+      "path": "src/core/verification-authority.ts",
+      "sha256": "ee217cba7b6f9046496db5daf98fdd213a46ae54bd866ee4b9fab649fbb3ba2a"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "0517bd1645618aee93b5eafea8e811d0456bfa5814c89916f7a8b356b4907cbc"
+    },
+    {
+      "path": "src/core/verification-authority.test.ts",
+      "sha256": "2a6f83d962b1c90e5a815d54be37e00c8fb6f68cdb4a1a1bf8360ba7e61f3673"
+    },
+    {
+      "path": "src/test-verification-http.ts",
+      "sha256": "c3db3fcc219ee6ee9c12167dea35ed6e68bc622a16389e6d50ac1040d54f4c39"
+    },
+    {
+      "path": "src/dashboard/public/index.html",
+      "sha256": "798ade78daabf9cffd09c4f58007b6bdfe61d77d3d672a072e46aed3b8bb6180"
+    }
+  ],
+  "checks": [
+    {
+      "name": "verification-unit-and-http",
+      "exitCode": 0,
+      "durationMs": 26086,
+      "unitTestsPassed": 19,
+      "httpUiMissingStatus": 409,
+      "httpUiBundleStatus": 200,
+      "outputSha256": "6df8e463984966ce0bac4be25e6d494ec52643d58889332de5ae8d766c27b258"
+    },
+    {
+      "name": "recovery-regression",
+      "exitCode": 0,
+      "durationMs": 423,
+      "testsPassed": 13,
+      "outputSha256": "cd3d4cae0d74cfe59a8ff5480ce901f15fa3ac10585ba627f06451eafa265fe4"
+    },
+    {
+      "name": "production-build",
+      "exitCode": 0,
+      "durationMs": 1276,
+      "outputSha256": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae"
+    }
+  ],
+  "browserEvidence": {
+    "viewport": "390x844",
+    "consoleErrors": 0,
+    "horizontalOverflowPixels": 0,
+    "policyTextVisible": "UI 작업은 UI 검사 회사 독립 승인 필수",
+    "screenshot": "output/playwright/nova-ax-ui-policy-gate-mobile-final.png",
+    "sha256": "296dff3692b10c532efd61ce2b8cae57f51e4b2ec7e35aecc72c79f193e94b4c"
+  }
+}

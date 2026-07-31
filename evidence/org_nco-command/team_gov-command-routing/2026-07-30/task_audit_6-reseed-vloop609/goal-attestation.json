@@ -1,0 +1,56 @@
+{
+  "producer": "goal-attestation-compiler",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T15:56:00.764Z",
+  "actorId": "smarty",
+  "taskId": "task_audit_6",
+  "allSatisfied": true,
+  "requirements": [
+    {
+      "id": "req_all_company_team_work_reports_received",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705",
+        "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502",
+        "d33237f4479716e9f5fe44903908fddd8faac3e57f4618fd049460a62ccf8623"
+      ],
+      "basis": "184 obligations across 92 subjects, 0 noncompliant"
+    },
+    {
+      "id": "req_audited_scope_am_pm_submitted",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705",
+        "d33237f4479716e9f5fe44903908fddd8faac3e57f4618fd049460a62ccf8623"
+      ],
+      "basis": "am=submitted, pm=submitted"
+    },
+    {
+      "id": "req_verification_suite_executed_green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "23e47c96676be2eecda614badd04598b6dd96408f3920ff14eab5d6ac2265b97"
+      ],
+      "basis": "npm run build && npm run test:verification exit 0 in 9260 ms"
+    },
+    {
+      "id": "req_no_obligation_regression_against_baseline",
+      "satisfied": true,
+      "evidenceHashes": [
+        "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502",
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705"
+      ],
+      "basis": "baseline 3 → current 0"
+    },
+    {
+      "id": "req_evidence_independently_machine_produced",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2f69d8ab4add1b971511bba0aa8c07ca95946ea4d811d0f2e874acaf045ce672",
+        "a86d1eaa80f7f571678ea032e4c5a493e5250fc3469adcb1f3937a18ab9d24f6",
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705"
+      ],
+      "basis": "no evidence producer equals the submitting actor"
+    }
+  ]
+}

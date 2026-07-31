@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "subject": "nova-sns recovery-queue duplicate posts",
+  "companyId": "org_sns-blog",
+  "teamId": "team_sns",
+  "blogId": "8428372812494312077",
+  "verifiedAt": "2026-07-30T00:56:07.703119+00:00",
+  "targetCount": 13,
+  "deletedCount": 13,
+  "verifiedAbsentCount": 13,
+  "errorCount": 0,
+  "verificationMethod": "Blogger Posts DELETE followed by authenticated Posts GET returning HTTP 404 for every exact recovery-queue duplicate ID",
+  "canonicalPostCountPreserved": 7,
+  "verdict": "PASS",
+  "sourceEvidence": {
+    "deletionReceipt": {
+      "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-30/duplicate-absence-guard/2026-07-30T005607Z/deletion-verification-receipt.json",
+      "sha256": "7b10948fe9d61a4a63f2fa2e8f35bc26391fbd41e2bd1fafb6273827c876b77e"
+    },
+    "publicationVerification": {
+      "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-30/publication-verification.json",
+      "sha256": "27fa034c6de3b928e0c5f57cb32bff484d5eb3ced0c5dc387ca27ac016ddf562"
+    },
+    "testResults": {
+      "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-30/test-results.log",
+      "sha256": "e3079250aca51c6a86c51602710a50153a0b18195dd9e135cfd5dbd83cef21b8",
+      "testsPassed": 50,
+      "testsFailed": 0
+    }
+  },
+  "recurrenceControls": [
+    {
+      "control": "signed content-bound release receipt",
+      "sha256": "9439d849444b4cdaf2a43356a7876639c86e18f352a85a38ceedbd94ac61701c"
+    },
+    {
+      "control": "duplicate publication hard block",
+      "sha256": "4af1ed5fe7705ee042b58bff0682eeab5c4e2add7d1d521f52ffe14b16f4b26a"
+    },
+    {
+      "control": "two-minute duplicate absence watchdog",
+      "sha256": "e818867b327bf1ddbe68b8f26f123ac73c6f3bebfb420544bec8fd8ec4670d29"
+    },
+    {
+      "control": "remote final-state verifier",
+      "sha256": "4cfc80a4671eee82617370a5cc57a29b606fd8d6ee019c4dea3cd2ed74841596"
+    },
+    {
+      "control": "PM2 persisted schedule",
+      "sha256": "d18fd5b949974c33e8b58285c251ff1624f95cb8b3b4bcc6ca3eaa9528d349dc"
+    }
+  ],
+  "knownGap": {
+    "postId": "358633405030996903",
+    "description": "The clean AI side-hustle article remains public under a legacy permalink containing an unsupported $1,200/month claim.",
+    "effect": "Overall seven-post publication batch remains FAIL until a clean permalink migration is possible."
+  }
+}

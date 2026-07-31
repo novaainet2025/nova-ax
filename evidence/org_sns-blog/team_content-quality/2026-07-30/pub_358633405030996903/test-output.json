@@ -1,0 +1,40 @@
+{
+  "schema": "nova-ax.content-quality-evidence-test.v1",
+  "taskId": "pub_358633405030996903",
+  "producer": "nova-ax-content-evidence-test-runner-v2",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T12:41:39.418Z",
+  "command": "node run-audit.mjs --offline",
+  "durationMs": 1,
+  "exitCode": 0,
+  "assertions": [
+    {
+      "id": "measurement-target",
+      "passed": true
+    },
+    {
+      "id": "positive-sample",
+      "passed": true
+    },
+    {
+      "id": "regression-guard",
+      "passed": true
+    },
+    {
+      "id": "source-hash",
+      "passed": true
+    },
+    {
+      "id": "artifact-integrity",
+      "passed": true
+    },
+    {
+      "id": "ui-classification",
+      "passed": true
+    },
+    {
+      "id": "evidence-freshness",
+      "passed": true
+    }
+  ]
+}

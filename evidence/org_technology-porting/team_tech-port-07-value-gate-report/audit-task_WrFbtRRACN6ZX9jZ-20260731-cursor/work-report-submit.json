@@ -1,0 +1,35 @@
+{
+  "report": {
+    "id": "wr__3Mf8rjt0JZ_IUUf",
+    "reportDate": "2026-07-31",
+    "reportSlot": "am",
+    "subjectKind": "team",
+    "subjectId": "team_tech-port-07-value-gate-report",
+    "subjectName": "07 Value Gate Report",
+    "organizationId": "org_technology-porting",
+    "organizationName": "Technology Porting Company",
+    "teamId": "team_tech-port-07-value-gate-report",
+    "teamName": "07 Value Gate Report",
+    "orgRootId": "org_nova-ax",
+    "orgParentId": "org_technology-porting",
+    "orgPath": "nova-ax/technology-porting/tech-port-07-value-gate-report",
+    "orgDepth": 2,
+    "unitLevel": "team",
+    "sourceTaskId": "task_h8ynvF0SrcRPyG3S",
+    "status": "submitted",
+    "dueAt": "2026-07-31T02:30:00.000Z",
+    "submittedAt": "2026-07-31T03:49:18.262Z",
+    "latenessMinutes": 80,
+    "title": "2026-07-31 오전 — 07 Value Gate Report",
+    "bodyMd": "PORT_DECISION: REJECT\n\n# 2026년 7월 31일 오전 업무보고\n\n- 팀: `07 Value Gate Report`\n- 조직 경로: `nova-ax/technology-porting/tech-port-07-value-gate-report`\n- 보고 슬롯: 2026-07-31 am\n- 원본 작성 지시 작업: `task_h8ynvF0SrcRPyG3S` (queued→감사자가 수신 공백 해소)\n\n## 판단 요약\n\n7단계 가치판단 게이트(안전·복구·기능·성능·유지보수·라이선스·적합성)에 대한 직접 기계 증거가 이번 슬롯의 지시 실데이터에 포함되지 않았다. 헌장 기본값에 따라 이식 승인을 거부한다.\n\n## 지시 실데이터 (원문 수치)\n\n- tasks 최근 7일: 전체=54, 완료=32, 실패성=15, 진행=7, 완료율=59.3%\n- work_reports 최근 7일: late=1, missed=2, submitted=11\n- agent_performance_summary opencode/code: 실행=26, 성공률=80.8%, 평균품질=68.47\n- agent_performance_summary codex/code: 실행=15, 성공률=46.7%, 평균품질=46.27\n\n## 독립 교차 관측 (NCO SQLite work_reports, team 범위)\n\n- 최근 7일 슬롯별 상태 집계: {\"late\": 1, \"missed\": 3, \"submitted\": 10}\n- 본 슬롯(`wr__3Mf8rjt0JZ_IUUf`)은 due_at=2026-07-31T02:30:00.000Z 이후 missed 상태였으며, 본 제출로 수신 공백을 해소한다.\n\n## Nova-AX 스코프 관측 (동일 팀, 감사 시점)\n\n- 열린 반시드 루프 `vloop_d2e5b144` 는 attempt approved 로 completed 처리됨\n- 빈 taskId 실패 그룹은 구조적으로 unresolved_failures=1 을 유지 (정상 제출로 뒤집기 불가)\n- 스코프 compliantScopes=0 상태 지속\n\n## 진행 중 이슈와 다음 조치\n\n- 실패성 작업 15건의 개별 원인·복구 증거가 지시 실데이터에 없다. 다음으로 실패 task별 exit/로그 해시를 수집한다.\n- 게이트별(안전/라이선스/성능) 직접 증거가 없다. 다음으로 게이트별 산출물 SHA-256을 원장에 결박한다.\n- 오전 보고 수신 누락이 재발했다. 다음으로 due_at 직전 자동 제출 가드를 점검한다.\n\n## 확인 불가 항목\n\n오늘 오전 개별 구현 산출물, 게이트별 실측 로그, 라이선스 SBOM, 성능 A/B 동등조건 측정은 제공된 데이터만으로 확인할 수 없다.\n\n## 검증 영수증\n- [변경] work_reports/wr__3Mf8rjt0JZ_IUUf — missed → submitted (bodyMd 본 보고)\n- [검증방법] NCO GET /api/tasks/task_h8ynvF0SrcRPyG3S 실데이터 블록 수치와 본문 대조; work_reports SQLite GROUP BY status 집계\n- [등급] T1\n- [Gap] 게이트별 직접 증거 0건 → PORT_DECISION REJECT 유지\n- [미검증항목] tasks 54건의 DB 재조회 교차(메타데이터 경로 가변), 에이전트 성과 원장 재계산",
+    "summaryJson": {
+      "source": "cursor-agent-audit-reception-repair",
+      "task_id": "task_h8ynvF0SrcRPyG3S",
+      "port_decision": "REJECT",
+      "reason": "insufficient direct gate evidence in slot realdata",
+      "was_missed": true
+    },
+    "createdAt": "2026-07-30 23:28:36",
+    "updatedAt": "2026-07-31 03:49:18"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "subject": {
+    "id": "task_37FNI1ZSoOtStJgC",
+    "status": "reviewing",
+    "assignee": "codex",
+    "teamId": "team_gov-assurance-safety",
+    "responseChars": 1481,
+    "responseSha256": "0b3117886868a89fd58351b11e8134c8a670a2e25868a6c07165ab606eaf997c",
+    "completedAt": null,
+    "verificationStatus": "pending",
+    "workReportId": "wr_u0B82W-ZO9vYuksQ",
+    "createdAt": "2026-07-31 01:11:26",
+    "updatedAt": "2026-07-31 03:41:38"
+  },
+  "workReport": {
+    "id": "wr_u0B82W-ZO9vYuksQ",
+    "status": "submitted",
+    "submitted_at": "2026-07-31T03:44:14.348Z",
+    "lateness_minutes": 75,
+    "due_at": "2026-07-31T02:30:00.000Z",
+    "title": "2026-07-31 오전 업무보고 — team_gov-assurance-safety",
+    "body_len": 1481,
+    "body_prefix": "done: [근거 등급 1] 요청문에 제공된 실데이터와 본문의 수치를 직접 대조했습니다.\n\n# 2026년 7월 31일 오전 업무보고\n\n- 팀: Security Privacy and Safety\n- 조직 경로: `no",
+    "summary_json": "{\"sourceTaskId\":\"task_37FNI1ZSoOtStJgC\",\"sourceStatus\":\"reviewing\",\"responseBytes\":2652,\"was_missed\":true,\"resubmittedFromProbe\":true,\"evidenceTier\":1,\"note\":\"bodyMd taken from NCO tasks.response of sourceTaskId (T1)\"}",
+    "source_task_id": "task_37FNI1ZSoOtStJgC",
+    "report_date": "2026-07-31",
+    "report_slot": "am"
+  },
+  "taskCounts7d": {
+    "total": 19,
+    "completed": 15,
+    "failedish": 2,
+    "reviewing": 1,
+    "progressing": 1
+  },
+  "wrCounts7d": {
+    "total": 10,
+    "submitted": 10,
+    "late": 0,
+    "missed": 0,
+    "pending": 0
+  },
+  "axRunsSubject": [],
+  "openLoopsTeam": 0,
+  "openLoopsSubject": 0,
+  "teamLoops": [],
+  "directive": {
+    "id": "vdir_eeb9be8d-593e-48c2-8290-9d164d9dc995",
+    "status": "queued",
+    "task_id": null,
+    "work_report_id": "completion_audit_task_37FNI1ZSoOtStJgC",
+    "subject_task_id": "task_37FNI1ZSoOtStJgC",
+    "type": "audit_required",
+    "dispatched_at": null,
+    "attempt_count": 4,
+    "last_error": "NCO audit task status unavailable: fetch failed"
+  },
+  "auditTask": {
+    "id": "task_3YXFsuEokrPVNqsw",
+    "status": "running",
+    "verificationDirectiveId": "vdir_eeb9be8d-593e-48c2-8290-9d164d9dc995"
+  },
+  "claims": {
+    "claimsTasks17": true,
+    "claimsCompleted15": true,
+    "claimsFailed2": true,
+    "claimsProgress0": true,
+    "claimsCompletionRate882": true,
+    "claimsWorkReports9": true,
+    "claimsNoDailyDetail": true,
+    "claimsKoreanBody": true
+  },
+  "executions": [
+    {
+      "name": "sqlite3 nco subject task",
+      "exitCode": 0,
+      "durationMs": 54,
+      "commandHash": "d46dc5251b39503edd830975988686e0238e24935f4f0d6144d72d4e70e8c778",
+      "outputHash": "cd5f94c4354cc33c55f746c2b676edfaf01ec1f570a25ce2f950a8961f9e77a4",
+      "outputBytes": 70
+    },
+    {
+      "name": "sqlite3 nco work_report",
+      "exitCode": 0,
+      "durationMs": 75,
+      "commandHash": "33c94a45853ab0f7562340a10d8de78c5715d3045c7eba674c641a1061431afa",
+      "outputHash": "d1855c75a5d3f25f2e40c4081d53065f1b2a403b3a9b6620b08e1df3406946f6",
+      "outputBytes": 85
+    },
+    {
+      "name": "sqlite3 ax verification_runs",
+      "exitCode": 0,
+      "durationMs": 11,
+      "commandHash": "7c619e0a970aab07f59b272a8857509b02e6b2069be96b4da0e7b172c0d0f5cc",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputBytes": 0
+    },
+    {
+      "name": "sqlite3 ax open_loops",
+      "exitCode": 0,
+      "durationMs": 17,
+      "commandHash": "e1e34544007f31b60812650a97363365a6bda07a9f2a01e3a85f44f5eb7bb981",
+      "outputHash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "outputBytes": 2
+    },
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 214,
+      "commandHash": "c26474f68321fe6e69a7931c6ae55e67343a3f71e630189b38172737fadc2fa4",
+      "outputHash": "1f0b57344b69c0f24e66362f6d77f0a727aa9bb78acdd46f802499ff6d80ef89",
+      "outputBytes": 6928
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 190,
+      "commandHash": "0953126bbe82b491274f977ce9f5b7696bafd9f897aaabae33577a2e154d27ac",
+      "outputHash": "03ef56ab52cad1bd266b0ec17c10bf5908fa2b510fbb1ef0d5ce641de5be2665",
+      "outputBytes": 2890
+    },
+    {
+      "name": "curl nco work-reports am",
+      "exitCode": 0,
+      "durationMs": 33,
+      "commandHash": "249d1ffd39fd3a56dbb10f9d8f7be420836ffae1034c0b14a51ef89fdd2d1310",
+      "outputHash": "768bfe4e0ecf4ccedfbd763596ae7db3c6c92f11797c6f2e6c45fb43b61be406",
+      "outputBytes": 319062
+    }
+  ]
+}

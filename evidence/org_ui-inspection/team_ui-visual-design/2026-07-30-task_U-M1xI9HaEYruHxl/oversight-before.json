@@ -1,0 +1,360 @@
+{
+  "httpStatus": 200,
+  "body": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 5,
+      "approved": 3,
+      "rejected": 2,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 2,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 1,
+      "completedDirectives": 5,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "total": 5,
+        "approved": 3,
+        "rejected": 2
+      }
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_783b18db-9079-4117-9a26-d461ed88dc13",
+        "taskId": "task_qKGyR_FquuE5XKku",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "actorId": "hermes",
+        "passedInstitutions": 4,
+        "createdAt": "2026-07-30T13:22:22.798Z"
+      },
+      {
+        "runId": "vrun_0189910b-9568-4b59-a672-056c86ed465f",
+        "taskId": "task_gpLhwvfaPdvEEYjR",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "actorId": "cursor-agent",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T12:13:26.473Z"
+      }
+    ],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_d95a11a1-84be-41a6-9d96-7ce254d18e2c",
+        "originalRunId": "vrun_783b18db-9079-4117-9a26-d461ed88dc13",
+        "taskId": "task_qKGyR_FquuE5XKku",
+        "ownerCompanyId": "org_ui-inspection",
+        "ownerTeamId": "team_ui-visual-design",
+        "actorId": "hermes",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_68ce3342-7115-47ab-957c-9946bd0b4c9a",
+        "createdAt": "2026-07-30T13:22:22.831Z",
+        "updatedAt": "2026-07-30T13:23:16.594Z",
+        "actions": [
+          {
+            "id": "vaction_f5d16717ad692113722f922282b9ca2c",
+            "loopId": "vloop_d95a11a1-84be-41a6-9d96-7ce254d18e2c",
+            "iteration": 1,
+            "ownerCompanyId": "org_ui-inspection",
+            "ownerTeamId": "team_ui-visual-design",
+            "institution": "inspection",
+            "failure": "artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/memory:/task_qKGyR_FquuE5XKku/response'",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/memory:/task_qKGyR_FquuE5XKku/response'",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0895a9086efc30c41a347ae017e3ff61",
+            "loopId": "vloop_d95a11a1-84be-41a6-9d96-7ce254d18e2c",
+            "iteration": 1,
+            "ownerCompanyId": "org_ui-inspection",
+            "ownerTeamId": "team_ui-visual-design",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_ce2a0f4d-d06f-441c-9c56-b60202da68bf",
+            "loopId": "vloop_d95a11a1-84be-41a6-9d96-7ce254d18e2c",
+            "iteration": 1,
+            "actorId": "hermes",
+            "runId": "vrun_68ce3342-7115-47ab-957c-9946bd0b4c9a",
+            "criteria": [
+              {
+                "actionId": "vaction_f5d16717ad692113722f922282b9ca2c",
+                "evidenceHashes": [
+                  "89bc082ccc8408bd59dae98dbc7a7e70ece7fc70b2a591450373e1f010742f53"
+                ]
+              },
+              {
+                "actionId": "vaction_0895a9086efc30c41a347ae017e3ff61",
+                "evidenceHashes": [
+                  "89bc082ccc8408bd59dae98dbc7a7e70ece7fc70b2a591450373e1f010742f53"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T13:23:16.594Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+        "originalRunId": "vrun_0189910b-9568-4b59-a672-056c86ed465f",
+        "taskId": "task_gpLhwvfaPdvEEYjR",
+        "ownerCompanyId": "org_ui-inspection",
+        "ownerTeamId": "team_ui-visual-design",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d971dbdd-24f0-4447-a7a9-6a3514440d92",
+        "createdAt": "2026-07-30T12:13:26.482Z",
+        "updatedAt": "2026-07-30T12:54:40.206Z",
+        "actions": [
+          {
+            "id": "vaction_999f5135412c729f3c35797aef493cd5",
+            "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+            "iteration": 1,
+            "ownerCompanyId": "org_ui-inspection",
+            "ownerTeamId": "team_ui-visual-design",
+            "institution": "goal",
+            "failure": "visual-design-system-surface is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: visual-design-system-surface is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_89ffafbc-f947-4ea6-89d4-7b90cc3e4a0b",
+            "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_d971dbdd-24f0-4447-a7a9-6a3514440d92",
+            "criteria": [
+              {
+                "actionId": "vaction_999f5135412c729f3c35797aef493cd5",
+                "evidenceHashes": [
+                  "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T12:54:40.206Z"
+          }
+        ]
+      }
+    ],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_cd2fd1dd-c7dc-4693-9674-9af9917f3989",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": "task_7ZGBYJhsmdz5hf-w",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "queued",
+        "workReportId": "completion_audit_task_7ZGBYJhsmdz5hf-w",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task ended as cancelled",
+        "attemptCount": 1,
+        "nextAttemptAt": "2026-07-30T14:48:15.624Z",
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_9c9baf5f-1174-4c21-96e4-72eb40e39531",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": "task_U-M1xI9HaEYruHxl",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "dispatched",
+        "workReportId": "completion_audit_task_U-M1xI9HaEYruHxl",
+        "taskId": "task_SxKNhZvUy1DFS9MS",
+        "dispatchedAt": "2026-07-30T14:20:49.443Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_d2c763fc-66d7-4e2e-b8b3-e7b8b0a8930a",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": null,
+        "loopId": "vloop_d95a11a1-84be-41a6-9d96-7ce254d18e2c",
+        "type": "remediation",
+        "status": "completed",
+        "workReportId": "remediation_vloop_d95a11a1-84be-41a6-9d96-7ce254d18e2c_1",
+        "taskId": "task_BAJLayiN9tfdqhM3",
+        "dispatchedAt": "2026-07-30T13:22:47.772Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_e61705c6-3708-4a2d-bc09-3f17a4c4fd9f",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": "task_DuRyZWwJVF25M3FH",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "completion_audit_task_DuRyZWwJVF25M3FH",
+        "taskId": "task_xAsBo_dyuu4WnuiX",
+        "dispatchedAt": "2026-07-30T13:21:58.584Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_06f30f60-870b-4aeb-b5ff-80c26086aa05",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": "task_qKGyR_FquuE5XKku",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "completion_audit_task_qKGyR_FquuE5XKku",
+        "taskId": "task_LilA__3WBUzir4_x",
+        "dispatchedAt": "2026-07-30T13:15:47.804Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_8767318e-ad23-4aa5-86e7-0b3adc67ef8b",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": null,
+        "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+        "type": "remediation",
+        "status": "completed",
+        "workReportId": "remediation_vloop_75c54b54-1af2-4d37-8293-952a894b6f03_1",
+        "taskId": "task_4kU3ZyY-tzV31UVB",
+        "dispatchedAt": "2026-07-30T12:44:11.186Z",
+        "lastError": null,
+        "attemptCount": 3,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_cd92d250-401f-4483-bb32-6d16ecc684d4",
+        "companyId": "org_ui-inspection",
+        "teamId": "team_ui-visual-design",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_ui-inspection_team_ui-visual-design",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task status unavailable: fetch failed",
+        "attemptCount": 5,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coveredByDirectiveOrLoop": 0,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": null,
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 0,
+        "registeredActiveScopes": 0,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "nova-ax.continuous-learning-machine-audit.v1",
+  "status": "final",
+  "observedAt": "2026-07-30T19:01:57.039Z",
+  "subject": {
+    "taskId": "task_5qJo8TXshKPOFxo_",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-learning",
+    "actorId": "ollama",
+    "ncoStatus": "reviewing",
+    "verificationStatus": "pending"
+  },
+  "independentMachineChecks": [
+    {
+      "id": "task-row-exists",
+      "passed": true
+    },
+    {
+      "id": "scope-company-matches",
+      "passed": true
+    },
+    {
+      "id": "scope-team-matches",
+      "passed": true
+    },
+    {
+      "id": "receipt-actor-matches-assignee",
+      "passed": true
+    },
+    {
+      "id": "task-awaits-verification",
+      "passed": true
+    },
+    {
+      "id": "verification-is-pending",
+      "passed": true
+    },
+    {
+      "id": "result-is-present",
+      "passed": true
+    },
+    {
+      "id": "seven-day-input-is-present",
+      "passed": true
+    },
+    {
+      "id": "team-cumulative-input-is-present",
+      "passed": true
+    },
+    {
+      "id": "no-open-target-remediation-loop",
+      "passed": true
+    }
+  ],
+  "originalResultDisposition": {
+    "acceptedAsSelfProvingEvidence": false,
+    "reason": "The task response is natural-language output; only the DB row, exact input snapshot, hashes, and executed checks are evidence.",
+    "discrepancies": [
+      {
+        "id": "team-outcome-buckets-conflated",
+        "observedClaim": "원 응답이 누계의 미완료 3건을 별도 실패 3건으로 표현",
+        "groundTruth": "NCO task prompt snapshot: failed=1, pending=2, completed=17, total=20",
+        "disposition": "quarantined"
+      },
+      {
+        "id": "unverified-root-cause-example",
+        "observedClaim": "원 응답이 증거 없는 API 지연 원인을 예시로 제시",
+        "groundTruth": "task row contains no per-failure error body, stack trace, or root-cause evidence",
+        "disposition": "not-promoted"
+      }
+    ]
+  },
+  "correctedLearningResult": {
+    "observations": [
+      "최근 7일 task snapshot은 total=17, completed=17, failure-like=0, running=0이다.",
+      "팀 누계 snapshot은 total=20, completed=17, failed=1, pending=2이며 17/20=85.0%이다.",
+      "work_reports submitted=9는 제출 건수만 확인하며 보고 내용의 증거 품질은 이 입력에 없다.",
+      "ollama 24시간 실패 7건에는 개별 오류 본문·원인·적용 범위가 연결되어 있지 않다."
+    ],
+    "promotedLessons": [],
+    "quarantine": [
+      {
+        "claim": "누계의 미완료 3건이 모두 실패다.",
+        "reason": "입력은 failed=1, pending=2로 분리한다."
+      },
+      {
+        "claim": "ollama 실패의 원인은 API 응답 지연이다.",
+        "reason": "오류 본문·시간대·trace가 제공되지 않았다."
+      }
+    ],
+    "nextCollectionActions": [
+      "실패 task id별 error/result_json/evidence_json을 수집한다.",
+      "각 후보 교훈에 적용 범위, 만료 조건, 재검증일을 연결한다.",
+      "수집 전에는 원인과 재사용 교훈을 미확인 상태로 유지한다."
+    ]
+  },
+  "evidencePaths": [
+    "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-31/task_5qJo8TXshKPOFxo_/nco-task-row.json",
+    "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-31/task_5qJo8TXshKPOFxo_/nova-ax-pre-submit-state.json"
+  ]
+}

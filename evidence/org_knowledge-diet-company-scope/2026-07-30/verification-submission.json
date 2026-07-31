@@ -1,0 +1,176 @@
+{
+  "taskId": "task_I1wS2tVB0I1pTytl",
+  "companyId": "org_knowledge-diet",
+  "teamId": "company-scope",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/company-scope-audit-report.json",
+    "expectedSha256": "474bd6bce511d6e1aed114d05d229d1e9086c0926ccb2e4311ee17f938fd12cd",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "474bd6bce511d6e1aed114d05d229d1e9086c0926ccb2e4311ee17f938fd12cd",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-company-scope-integrity-attester",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:11:30.959Z",
+      "evidenceHash": "ca9a8e16540117afe08975cb9ff6b0fe1e420a61588a065b91d659c539490d73"
+    }
+  },
+  "measurements": [
+    {
+      "name": "kd_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 14,
+      "target": 14,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:10:43.435Z",
+        "evidenceHash": "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      }
+    },
+    {
+      "name": "kd_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 32,
+      "current": 34,
+      "target": 32,
+      "direction": "higher_is_better",
+      "sampleSize": 34,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:10:43.435Z",
+        "evidenceHash": "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      }
+    },
+    {
+      "name": "kd_company_task_failures_24h",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 152,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:10:43.435Z",
+        "evidenceHash": "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      }
+    },
+    {
+      "name": "kd_company_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 18,
+      "current": 21,
+      "target": 18,
+      "direction": "higher_is_better",
+      "sampleSize": 21,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:10:43.435Z",
+        "evidenceHash": "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "kd-org-design-audit-suite",
+      "exitCode": 0,
+      "durationMs": 6000,
+      "commandHash": "8c6ec2f1beb0689b995d2b388137a13c98b0f890ff03a0f7edeab160a95ce13a",
+      "outputHash": "137070f9b9c7d898897df65f83a59936f87be8c0f00d8cc8d9d2efcf99ed0e90",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-company-scope-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:10:43.959Z",
+        "evidenceHash": "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994"
+      }
+    },
+    {
+      "name": "kd-json-work-product-integrity",
+      "exitCode": 0,
+      "durationMs": 519,
+      "commandHash": "345d584004a279caf8ce4ab280f69682d42d17e61803e6079dcf7d16010287d2",
+      "outputHash": "decb5f60bd65cab5c2f2f416e966acad941d1cdd2f285b5f74e53473577a1452",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-company-scope-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:10:43.959Z",
+        "evidenceHash": "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "kd-company-scope-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:10:44.171Z",
+      "evidenceHash": "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+    }
+  },
+  "requirements": [
+    {
+      "id": "kd-company-scope-work-products-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "819114df5afc6c192d9f923694d6a9eed602cbcbf8b56995686e2c964b54d2bb"
+      ]
+    },
+    {
+      "id": "kd-company-scope-kpi-targets-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      ]
+    },
+    {
+      "id": "kd-company-scope-executed-test-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994"
+      ]
+    },
+    {
+      "id": "kd-company-scope-regression-free",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+      ]
+    },
+    {
+      "id": "kd-company-scope-no-open-remediation-loop",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2",
+        "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-company-scope-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:11:30.959Z",
+      "evidenceHash": "4c1a08a3fdb3da3a2d42aa223101bcb0f1f58031546a181914c5a5cecb03dbab"
+    }
+  }
+}

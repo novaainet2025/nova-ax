@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "machine-regression-guard",
+  "producer": "nova-ax-content-quality-regression-guard",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T04:45:55.134Z",
+  "taskId": "pub_6047368069300453881",
+  "metric": "content_quality_score",
+  "baseline": 85,
+  "current": 100,
+  "delta": 15,
+  "target": 85,
+  "direction": "higher_is_better",
+  "regressionGuardPassed": true,
+  "baselineEvidence": {
+    "path": "/Users/nova-ai/project/nova-sns/data/recall-20260729/inventory.csv",
+    "sha256": "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737",
+    "rowSha256": "a4f8e4cbd58f925f7f5ccad29e41efdedb542e11c4e3380c334b9bc4a24989ad"
+  },
+  "currentEvidence": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/pub_6047368069300453881/machine-content-quality-measurement.json",
+    "sha256": "dee4d2d69e3641299453b56431f1b38dda377d26112d9b86132d70a4ec031c8a"
+  }
+}

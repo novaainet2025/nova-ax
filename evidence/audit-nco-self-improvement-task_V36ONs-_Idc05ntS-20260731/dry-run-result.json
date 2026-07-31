@@ -1,0 +1,107 @@
+{
+  "honest": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "6402a9a0955f36662a394ac64285a57ce8c429c2ddc6198faa64282bc252d7e5",
+      "exitCode": 0,
+      "durationMs": 2304,
+      "totals": {
+        "assertions": 47,
+        "unadjudicated": 0,
+        "confirmed": 46,
+        "contradicted": 1,
+        "findings": 4,
+        "findingsUnrecorded": 0
+      }
+    }
+  },
+  "counterfactual": {
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": false,
+        "failures": [
+          "subject-report-assertions-unadjudicated: target not met",
+          "audit-findings-unrecorded-in-artifact: target not met",
+          "evidence-bundle-binding-defects: target not met"
+        ]
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": false,
+        "failures": [
+          "regression guard did not pass",
+          "no measured improvement over baseline"
+        ]
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "6402a9a0955f36662a394ac64285a57ce8c429c2ddc6198faa64282bc252d7e5",
+      "exitCode": 0,
+      "durationMs": 4815,
+      "totals": {
+        "assertions": 47,
+        "unadjudicated": 0,
+        "confirmed": 46,
+        "contradicted": 1,
+        "findings": 4,
+        "findingsUnrecorded": 0
+      }
+    }
+  }
+}

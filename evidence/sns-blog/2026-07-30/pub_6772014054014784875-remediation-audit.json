@@ -1,0 +1,883 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-07-30T04:29:41.167Z",
+  "status": "completed",
+  "scope": {
+    "taskId": "pub_6772014054014784875",
+    "companyId": "org_sns-blog",
+    "teamId": "team_content-quality",
+    "actorId": "sys_auto",
+    "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+    "sourceRunId": "vrun_fa364f4a-4621-410d-861b-af215d881a5a",
+    "iteration": 1
+  },
+  "preflight": {
+    "loop": {
+      "id": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+      "originalRunId": "vrun_fa364f4a-4621-410d-861b-af215d881a5a",
+      "latestRunId": null,
+      "taskId": "pub_6772014054014784875",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "actorId": "sys_auto",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "createdAt": "2026-07-30T03:27:13.701Z",
+      "updatedAt": "2026-07-30T03:27:13.701Z"
+    },
+    "attemptCount": 0,
+    "activeScope": {
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "teamName": "고품질 검수팀",
+      "active": 1,
+      "source": "nco",
+      "lastSeenAt": "2026-07-30T04:29:14.740Z"
+    }
+  },
+  "machineEvidence": {
+    "integrity": {
+      "schemaVersion": 1,
+      "producer": "nco-independent-content-integrity-verifier",
+      "observedAt": "2026-07-30T04:29:41.167Z",
+      "artifactPath": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/roth-ira-vs-401k.md",
+      "artifactSha256": "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+      "byteSize": 16127,
+      "evidenceSha256": "c8516773745819cdf84b699a805330397cd50584c07ace44080752ae7c166feb"
+    },
+    "measurement": {
+      "schemaVersion": 1,
+      "producer": "nco-content-quality-machine-measurer",
+      "observedAt": "2026-07-30T04:29:41.167Z",
+      "artifactPath": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/roth-ira-vs-401k.md",
+      "artifactSha256": "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+      "command": "python3 automation/prepare_high_quality_draft.py --source data/quality-recovery/2026-07-29/roth-ira-vs-401k.md --dry-run",
+      "exitCode": 0,
+      "durationMs": 2000,
+      "sample": {
+        "artifactCount": 1,
+        "wordCount": 2517
+      },
+      "target": 85,
+      "result": {
+        "passed": true,
+        "score": 100,
+        "word_count": 2517,
+        "min_words": 1200,
+        "reasons": [],
+        "platform": "blog",
+        "publication_ready": true,
+        "image_count": 1,
+        "images_with_alt": 1,
+        "internal_link_count": 5,
+        "source_link_count": 5,
+        "source_domain_count": 2,
+        "meta_description_length": 125
+      },
+      "outputSha256": "29abd6edfae14841400df54603800d8e263b49da8ff5a2a1d9f654fed0f46fd7",
+      "evidenceSha256": "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d",
+      "stdout": "[QUALITY-GATE] {\n  \"passed\": true,\n  \"score\": 100,\n  \"word_count\": 2517,\n  \"min_words\": 1200,\n  \"reasons\": [],\n  \"platform\": \"blog\",\n  \"publication_ready\": true,\n  \"image_count\": 1,\n  \"images_with_alt\": 1,\n  \"internal_link_count\": 5,\n  \"source_link_count\": 5,\n  \"source_domain_count\": 2,\n  \"meta_description_length\": 125\n}\n[DRY-RUN] 품질 PASS — Blogger PATCH 건너뜀\n",
+      "stderr": ""
+    },
+    "performance": {
+      "schemaVersion": 1,
+      "producer": "nco-content-quality-ci-runner",
+      "observedAt": "2026-07-30T04:29:41.167Z",
+      "command": "python3 -m unittest discover -s tests -v",
+      "commandSha256": "a66b8f178d020ef6bfbcc8acf88c601828ddceb38cdd22c61aef2bdb2aa0d57c",
+      "outputHashInput": "UTF-8 JSON.stringify({stdout,stderr})",
+      "outputSha256": "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af",
+      "exitCode": 0,
+      "durationMs": 3708,
+      "executedTests": 50,
+      "stdout": "[ERR] 토큰 갱신/검증 실패: OAuth client file is missing client_id/client_secret\n[13:29:39] [ERR] draft 목록 조회 실패: HTTP 401\n[13:29:40] [RELEASE-GATE] LIVE 차단: post_id=post-id — Nova-AX 서명·독립검토·유효기간·게시물/본문 해시가 일치하는 v2 영수증 없음\n[13:29:40] [QUALITY-GATE] 검사 오류로 LIVE 차단(fail-closed): quality service unavailable\n[13:29:40] [QUALITY-GATE] LIVE 차단(score=20, wc=10, reasons=['저품질'])\n  [FIX] test / blog (10 < 800) → 재생성\n  [BLOCKED] test / blog: 재생성 결과 품질 FAIL — 원본 유지\n[QUALITY] 0/1 합격 (0%)\n[QUALITY] 미달 1개:\n  - test / blog: 10자 (기준 800자)\n[QUALITY] 재생성 차단 1개 (원본 유지)\n[13:29:40] [DUPLICATE-BLOCK] LIVE 영구 차단: post_id=duplicate-id — recovery-queue의 삭제 대상 duplicate_draft_ids\n",
+      "stderr": "test_blogger_auth_refresh_failure (test_blogger_auth_bugs.TestBugs.test_blogger_auth_refresh_failure) ... ok\ntest_publish_drafts_get_draft_posts_401 (test_blogger_auth_bugs.TestBugs.test_publish_drafts_get_draft_posts_401) ... ok\ntest_publish_drafts_get_token_failure (test_blogger_auth_bugs.TestBugs.test_publish_drafts_get_token_failure) ... ok\ntest_client_secrets_without_credentials_returns_none (test_blogger_failure_paths.BloggerAuthFailureTests.test_client_secrets_without_credentials_returns_none) ... ok\ntest_corrupt_token_file_returns_none_without_traceback (test_blogger_failure_paths.BloggerAuthFailureTests.test_corrupt_token_file_returns_none_without_traceback) ... ok\ntest_existing_invalid_token_exits_nonzero_without_implicit_oauth (test_blogger_failure_paths.BloggerAuthFailureTests.test_existing_invalid_token_exits_nonzero_without_implicit_oauth) ... ok\ntest_invalid_grant_returns_no_stale_token_and_redacts_secrets (test_blogger_failure_paths.BloggerAuthFailureTests.test_invalid_grant_returns_no_stale_token_and_redacts_secrets) ... ok\ntest_reauth_explicitly_runs_consent_flow (test_blogger_failure_paths.BloggerAuthFailureTests.test_reauth_explicitly_runs_consent_flow) ... ok\ntest_tokeninfo_400_rejects_unrefreshable_access_token (test_blogger_failure_paths.BloggerAuthFailureTests.test_tokeninfo_400_rejects_unrefreshable_access_token) ... ok\ntest_edit_url_without_draft_list_state_is_not_success (test_blogger_failure_paths.BloggerWebVerificationTests.test_edit_url_without_draft_list_state_is_not_success) ... ok\ntest_main_does_not_record_unverified_post (test_blogger_failure_paths.BloggerWebVerificationTests.test_main_does_not_record_unverified_post) ... ok\ntest_quality_fail_does_not_launch_browser (test_blogger_failure_paths.BloggerWebVerificationTests.test_quality_fail_does_not_launch_browser) ... /Users/nova-ai/project/nova-sns/automation/affiliate_injector.py:27: ResourceWarning: unclosed file <_io.TextIOWrapper name='/Users/nova-ai/project/nova-sns/config/settings.yaml' mode='r' encoding='UTF-8'>\n  cfg = yaml.safe_load(open(BASE_DIR / \"config\" / \"settings.yaml\"))\nResourceWarning: Enable tracemalloc to get the object allocation traceback\nok\ntest_verify_draft_in_post_list_success (test_blogger_failure_paths.BloggerWebVerificationTests.test_verify_draft_in_post_list_success) ... ok\ntest_auth_child_nonzero_does_not_return_saved_token_or_echo_output (test_blogger_failure_paths.PublishDraftsFailureTests.test_auth_child_nonzero_does_not_return_saved_token_or_echo_output) ... ok\ntest_draft_get_401_raises_instead_of_returning_empty_list (test_blogger_failure_paths.PublishDraftsFailureTests.test_draft_get_401_raises_instead_of_returning_empty_list) ... ok\ntest_patch_success_publish_failure_is_not_success (test_blogger_failure_paths.PublishDraftsFailureTests.test_patch_success_publish_failure_is_not_success) ... ok\ntest_publish_200_live_status_is_success (test_blogger_failure_paths.PublishDraftsFailureTests.test_publish_200_live_status_is_success) ... ok\ntest_publish_200_requires_live_status (test_blogger_failure_paths.PublishDraftsFailureTests.test_publish_200_requires_live_status) ... ok\ntest_release_gate_blocks_before_evaluate_and_api (test_blogger_failure_paths.PublishDraftsFailureTests.test_release_gate_blocks_before_evaluate_and_api) ... ok\ntest_daily_report_nonzero_is_not_reported_as_complete (test_blogger_failure_paths.SchedulerChildFailureTests.test_daily_report_nonzero_is_not_reported_as_complete) ... ok\ntest_midday_nonzero_returns_failure (test_blogger_failure_paths.SchedulerChildFailureTests.test_midday_nonzero_returns_failure) ... ok\ntest_morning_auth_preflight_nonzero_creates_no_draft (test_blogger_failure_paths.SchedulerChildFailureTests.test_morning_auth_preflight_nonzero_creates_no_draft) ... ok\ntest_morning_r1_nonzero_stops_before_r2 (test_blogger_failure_paths.SchedulerChildFailureTests.test_morning_r1_nonzero_stops_before_r2) ... ok\ntest_morning_r2_nonzero_returns_failure (test_blogger_failure_paths.SchedulerChildFailureTests.test_morning_r2_nonzero_returns_failure) ... ok\ntest_refresh_existing_posts_nonzero_is_not_reported_as_complete (test_blogger_failure_paths.SchedulerChildFailureTests.test_refresh_existing_posts_nonzero_is_not_reported_as_complete) ... ok\ntest_remediation_freeze_blocks_generation_patch_and_promotion (test_blogger_failure_paths.SchedulerChildFailureTests.test_remediation_freeze_blocks_generation_patch_and_promotion) ... ok\ntest_seo_optimizer_nonzero_is_not_reported_as_complete (test_blogger_failure_paths.SchedulerChildFailureTests.test_seo_optimizer_nonzero_is_not_reported_as_complete) ... ok\ntest_spam_filter_retry_is_permanently_blocked (test_blogger_failure_paths.SchedulerChildFailureTests.test_spam_filter_retry_is_permanently_blocked) ... ok\ntest_compliant_publication_html_passes (test_content_quality_gate.PublicationQualityGateTests.test_compliant_publication_html_passes) ... ok\ntest_draft_live_transition_blocks_without_release_receipt (test_content_quality_gate.PublicationQualityGateTests.test_draft_live_transition_blocks_without_release_receipt) ... ok\ntest_draft_live_transition_fails_closed_on_gate_error (test_content_quality_gate.PublicationQualityGateTests.test_draft_live_transition_fails_closed_on_gate_error) ... ok\ntest_draft_live_transition_makes_no_api_call_when_gate_fails (test_content_quality_gate.PublicationQualityGateTests.test_draft_live_transition_makes_no_api_call_when_gate_fails) ... ok\ntest_missing_image_is_hard_failure (test_content_quality_gate.PublicationQualityGateTests.test_missing_image_is_hard_failure) ... ok\ntest_quality_check_reevaluates_generated_content_and_keeps_original_on_failure (test_content_quality_gate.PublicationQualityGateTests.test_quality_check_reevaluates_generated_content_and_keeps_original_on_failure) ... ok\ntest_recovery_patch_rejects_non_draft_response (test_content_quality_gate.PublicationQualityGateTests.test_recovery_patch_rejects_non_draft_response) ... ok\ntest_recovery_source_has_required_metadata_and_high_quality_body (test_content_quality_gate.PublicationQualityGateTests.test_recovery_source_has_required_metadata_and_high_quality_body) ... ok\ntest_stale_year_in_title_is_hard_failure (test_content_quality_gate.PublicationQualityGateTests.test_stale_year_in_title_is_hard_failure) ... ok\ntest_two_links_from_one_external_domain_do_not_cross_validate (test_content_quality_gate.PublicationQualityGateTests.test_two_links_from_one_external_domain_do_not_cross_validate) ... ok\ntest_unsupported_trust_boilerplate_is_hard_failure (test_content_quality_gate.PublicationQualityGateTests.test_unsupported_trust_boilerplate_is_hard_failure) ... ok\ntest_unverified_earnings_title_is_hard_failure (test_content_quality_gate.PublicationQualityGateTests.test_unverified_earnings_title_is_hard_failure) ... ok\ntest_absent_duplicate_is_compliant_without_delete (test_duplicate_absence_guard.DuplicateAbsenceGuardTests.test_absent_duplicate_is_compliant_without_delete) ... ok\ntest_canonical_duplicate_overlap_fails_closed (test_duplicate_absence_guard.DuplicateAbsenceGuardTests.test_canonical_duplicate_overlap_fails_closed) ... ok\ntest_existing_duplicate_is_backed_up_deleted_and_verified_404 (test_duplicate_absence_guard.DuplicateAbsenceGuardTests.test_existing_duplicate_is_backed_up_deleted_and_verified_404) ... ok\ntest_duplicate_blocks_before_receipt_quality_or_api (test_publication_guard.DuplicatePublishHardBlockTests.test_duplicate_blocks_before_receipt_quality_or_api) ... ok\ntest_duplicate_hold_is_rejected_even_with_valid_signature (test_publication_guard.StrictPublicationGuardTests.test_duplicate_hold_is_rejected_even_with_valid_signature) ... ok\ntest_legacy_boolean_receipt_is_rejected (test_publication_guard.StrictPublicationGuardTests.test_legacy_boolean_receipt_is_rejected) ... ok\ntest_missing_secret_fails_closed (test_publication_guard.StrictPublicationGuardTests.test_missing_secret_fails_closed) ... ok\ntest_receipt_search_skips_invalid_receipt_and_accepts_later_valid_one (test_publication_guard.StrictPublicationGuardTests.test_receipt_search_skips_invalid_receipt_and_accepts_later_valid_one) ... ok\ntest_tampered_content_hash_is_rejected (test_publication_guard.StrictPublicationGuardTests.test_tampered_content_hash_is_rejected) ... ok\ntest_valid_signed_content_bound_receipt_passes (test_publication_guard.StrictPublicationGuardTests.test_valid_signed_content_bound_receipt_passes) ... ok\n\n----------------------------------------------------------------------\nRan 50 tests in 0.956s\n\nOK\n",
+      "evidenceSha256": "f44accf15fc7e5be8ba3e892787f03adcad54d0c30ede389f7d18be7736e6b68"
+    },
+    "optimization": {
+      "schemaVersion": 1,
+      "producer": "nco-content-quality-regression-monitor",
+      "observedAt": "2026-07-30T04:29:41.167Z",
+      "metric": "content_quality_score",
+      "baseline": 85,
+      "baselineSourcePath": "/Users/nova-ai/project/nova-sns/data/recall-20260729/inventory.csv",
+      "baselineSourceSha256": "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737",
+      "current": 100,
+      "target": 85,
+      "delta": 15,
+      "regressionGuardPassed": true,
+      "measurementEvidenceSha256": "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d",
+      "testOutputSha256": "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af",
+      "evidenceSha256": "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+    },
+    "goal": {
+      "schemaVersion": 1,
+      "producer": "nco-content-quality-goal-verifier",
+      "observedAt": "2026-07-30T04:29:41.167Z",
+      "taskId": "pub_6772014054014784875",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+      "requiredActionCount": 12,
+      "evidence": {
+        "artifactSha256": "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+        "integrityEvidenceSha256": "c8516773745819cdf84b699a805330397cd50584c07ace44080752ae7c166feb",
+        "measurementEvidenceSha256": "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d",
+        "testOutputSha256": "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af",
+        "testEvidenceSha256": "f44accf15fc7e5be8ba3e892787f03adcad54d0c30ede389f7d18be7736e6b68",
+        "optimizationEvidenceSha256": "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4",
+        "baselineSourceSha256": "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737"
+      },
+      "evidenceSha256": "b8ddad67d862e65ad8fe9e2b0d67a3f5b00d7ef5eae63e632e0c13830561f5af"
+    }
+  },
+  "submission": {
+    "taskId": "pub_6772014054014784875",
+    "companyId": "org_sns-blog",
+    "teamId": "team_content-quality",
+    "actorId": "sys_auto",
+    "taskType": "content",
+    "artifact": {
+      "uri": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/roth-ira-vs-401k.md",
+      "expectedSha256": "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+      "status": "final"
+    },
+    "integrityAttestation": {
+      "observedSha256": "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nco-independent-content-integrity-verifier",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:29:41.167Z",
+        "evidenceHash": "c8516773745819cdf84b699a805330397cd50584c07ace44080752ae7c166feb"
+      }
+    },
+    "measurements": [
+      {
+        "name": "content_quality_score",
+        "unit": "points",
+        "baseline": 85,
+        "current": 100,
+        "target": 85,
+        "direction": "higher_is_better",
+        "sampleSize": 1,
+        "provenance": {
+          "kind": "monitor",
+          "producer": "nco-content-quality-machine-measurer",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T04:29:41.167Z",
+          "evidenceHash": "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+        }
+      }
+    ],
+    "testRuns": [
+      {
+        "name": "nova-sns-required-test-suite",
+        "exitCode": 0,
+        "durationMs": 3708,
+        "commandHash": "a66b8f178d020ef6bfbcc8acf88c601828ddceb38cdd22c61aef2bdb2aa0d57c",
+        "outputHash": "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af",
+        "provenance": {
+          "kind": "ci",
+          "producer": "nco-content-quality-ci-runner",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T04:29:41.167Z",
+          "evidenceHash": "f44accf15fc7e5be8ba3e892787f03adcad54d0c30ede389f7d18be7736e6b68"
+        }
+      }
+    ],
+    "optimization": {
+      "regressionGuardPassed": true,
+      "evidenceHash": "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4",
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nco-content-quality-regression-monitor",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:29:41.167Z",
+        "evidenceHash": "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+      }
+    },
+    "requirements": [
+      {
+        "id": "content-quality-score-target",
+        "satisfied": true,
+        "evidenceHashes": [
+          "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+          "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+        ]
+      },
+      {
+        "id": "content-quality-regression-guard",
+        "satisfied": true,
+        "evidenceHashes": [
+          "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4",
+          "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737"
+        ]
+      },
+      {
+        "id": "content-quality-test-suite",
+        "satisfied": true,
+        "evidenceHashes": [
+          "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af",
+          "f44accf15fc7e5be8ba3e892787f03adcad54d0c30ede389f7d18be7736e6b68"
+        ]
+      },
+      {
+        "id": "content-quality-integrity",
+        "satisfied": true,
+        "evidenceHashes": [
+          "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+          "c8516773745819cdf84b699a805330397cd50584c07ace44080752ae7c166feb"
+        ]
+      },
+      {
+        "id": "content-quality-remediation-goal",
+        "satisfied": true,
+        "evidenceHashes": [
+          "b8ddad67d862e65ad8fe9e2b0d67a3f5b00d7ef5eae63e632e0c13830561f5af"
+        ]
+      }
+    ],
+    "goalAttestation": {
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nco-content-quality-goal-verifier",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:29:41.167Z",
+        "evidenceHash": "b8ddad67d862e65ad8fe9e2b0d67a3f5b00d7ef5eae63e632e0c13830561f5af"
+      }
+    }
+  },
+  "api": {
+    "run": {
+      "statusCode": 200,
+      "body": {
+        "runId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+        "status": "approved",
+        "passedInstitutions": 6,
+        "requiredInstitutions": 6,
+        "results": [
+          {
+            "institution": "inspection",
+            "name": "검사기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+            ]
+          },
+          {
+            "institution": "validation",
+            "name": "검증기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+            ]
+          },
+          {
+            "institution": "measurement",
+            "name": "실측기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+            ]
+          },
+          {
+            "institution": "performance",
+            "name": "성능테스트기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af"
+            ]
+          },
+          {
+            "institution": "optimization",
+            "name": "최적화기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+            ]
+          },
+          {
+            "institution": "goal",
+            "name": "목표달성 체크기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+              "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d",
+              "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4",
+              "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737",
+              "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af",
+              "f44accf15fc7e5be8ba3e892787f03adcad54d0c30ede389f7d18be7736e6b68",
+              "c8516773745819cdf84b699a805330397cd50584c07ace44080752ae7c166feb",
+              "b8ddad67d862e65ad8fe9e2b0d67a3f5b00d7ef5eae63e632e0c13830561f5af"
+            ]
+          }
+        ],
+        "evidenceDigest": "053c4aad2a85aca063c0e7de0676b0730e069618e7d8e1862c173b4b6efa15a6",
+        "receiptId": "vrcpt_62dd74c6-d88d-448b-9060-463885e921da",
+        "issuedAt": "2026-07-30T04:29:43.007Z"
+      }
+    },
+    "attempt": {
+      "statusCode": 200,
+      "body": {
+        "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+        "originalRunId": "vrun_fa364f4a-4621-410d-861b-af215d881a5a",
+        "taskId": "pub_6772014054014784875",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-quality",
+        "actorId": "sys_auto",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+        "createdAt": "2026-07-30T03:27:13.701Z",
+        "updatedAt": "2026-07-30T04:29:43.289Z",
+        "actions": [
+          {
+            "id": "vaction_edacfeaa62e135b3442fa74a6d784877",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "goal",
+            "failure": "provenance is required",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: provenance is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f5b0c8c515af722739e091659f4bbecb",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "measurement",
+            "failure": "content_quality_score: evidence is not independently produced",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_18d4f8f32408ca746df2dce57719374c",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "measurement",
+            "failure": "content_quality_score: evidence is not machine-produced",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: evidence is not machine-produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_81fb599642b2c3ddb1460489a65063b1",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "measurement",
+            "failure": "content_quality_score: invalid observedAt",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: invalid observedAt",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_89803a3df517e7ad5554b223780b6b1a",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "optimization",
+            "failure": "invalid optimization evidence hash",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f4f6be9fd8dd8b1b4c7d2aac53c8051c",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "optimization",
+            "failure": "provenance is required",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: provenance is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_21da8d8218e5da0be6bc13975a22f2c4",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f06d36d58de914aa80257a9425a098c7",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "performance",
+            "failure": "at least one executed test is required",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f465c33ab1718621d0118eda091e437b",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "evidence is not independently produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_fafca8981360bcc1ea3cdc19e6bbc090",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "evidence is not machine-produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not machine-produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_1ea47a50966996d49bef7ce9aba1a1bf",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "invalid evidence hash",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_2b02ef8e7e4436289b02b142f5ff2bc9",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "invalid observedAt",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid observedAt",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_ae46dc85-990e-4660-85ba-aaec698d5af8",
+            "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "actorId": "sys_auto",
+            "runId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+            "criteria": [
+              {
+                "actionId": "vaction_edacfeaa62e135b3442fa74a6d784877",
+                "evidenceHashes": [
+                  "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+                ]
+              },
+              {
+                "actionId": "vaction_f5b0c8c515af722739e091659f4bbecb",
+                "evidenceHashes": [
+                  "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+                ]
+              },
+              {
+                "actionId": "vaction_18d4f8f32408ca746df2dce57719374c",
+                "evidenceHashes": [
+                  "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+                ]
+              },
+              {
+                "actionId": "vaction_81fb599642b2c3ddb1460489a65063b1",
+                "evidenceHashes": [
+                  "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+                ]
+              },
+              {
+                "actionId": "vaction_89803a3df517e7ad5554b223780b6b1a",
+                "evidenceHashes": [
+                  "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+                ]
+              },
+              {
+                "actionId": "vaction_f4f6be9fd8dd8b1b4c7d2aac53c8051c",
+                "evidenceHashes": [
+                  "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+                ]
+              },
+              {
+                "actionId": "vaction_21da8d8218e5da0be6bc13975a22f2c4",
+                "evidenceHashes": [
+                  "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+                ]
+              },
+              {
+                "actionId": "vaction_f06d36d58de914aa80257a9425a098c7",
+                "evidenceHashes": [
+                  "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af"
+                ]
+              },
+              {
+                "actionId": "vaction_f465c33ab1718621d0118eda091e437b",
+                "evidenceHashes": [
+                  "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+                ]
+              },
+              {
+                "actionId": "vaction_fafca8981360bcc1ea3cdc19e6bbc090",
+                "evidenceHashes": [
+                  "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+                ]
+              },
+              {
+                "actionId": "vaction_1ea47a50966996d49bef7ce9aba1a1bf",
+                "evidenceHashes": [
+                  "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+                ]
+              },
+              {
+                "actionId": "vaction_2b02ef8e7e4436289b02b142f5ff2bc9",
+                "evidenceHashes": [
+                  "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T04:29:43.289Z"
+          }
+        ]
+      }
+    },
+    "completion": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "id": "vevent_e107180a-7b66-47fd-a63e-13dce3261369",
+        "status": "task_complete"
+      }
+    }
+  },
+  "dbGroundTruth": {
+    "run": {
+      "id": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+      "taskId": "pub_6772014054014784875",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "actorId": "sys_auto",
+      "taskType": "content",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "evidenceDigest": "053c4aad2a85aca063c0e7de0676b0730e069618e7d8e1862c173b4b6efa15a6",
+      "createdAt": "2026-07-30T04:29:43.007Z"
+    },
+    "receipt": {
+      "id": "vrcpt_62dd74c6-d88d-448b-9060-463885e921da",
+      "runId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+      "taskId": "pub_6772014054014784875",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "actorId": "sys_auto",
+      "evidenceDigest": "053c4aad2a85aca063c0e7de0676b0730e069618e7d8e1862c173b4b6efa15a6",
+      "issuedAt": "2026-07-30T04:29:43.007Z"
+    },
+    "loop": {
+      "id": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+      "originalRunId": "vrun_fa364f4a-4621-410d-861b-af215d881a5a",
+      "latestRunId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+      "taskId": "pub_6772014054014784875",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "actorId": "sys_auto",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "createdAt": "2026-07-30T03:27:13.701Z",
+      "updatedAt": "2026-07-30T04:29:43.289Z"
+    },
+    "attempt": {
+      "id": "vattempt_ae46dc85-990e-4660-85ba-aaec698d5af8",
+      "loopId": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+      "iteration": 1,
+      "actorId": "sys_auto",
+      "runId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+      "decision": "approved",
+      "createdAt": "2026-07-30T04:29:43.289Z",
+      "criteria": [
+        {
+          "actionId": "vaction_edacfeaa62e135b3442fa74a6d784877",
+          "evidenceHashes": [
+            "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+          ]
+        },
+        {
+          "actionId": "vaction_f5b0c8c515af722739e091659f4bbecb",
+          "evidenceHashes": [
+            "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+          ]
+        },
+        {
+          "actionId": "vaction_18d4f8f32408ca746df2dce57719374c",
+          "evidenceHashes": [
+            "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+          ]
+        },
+        {
+          "actionId": "vaction_81fb599642b2c3ddb1460489a65063b1",
+          "evidenceHashes": [
+            "6c79a37d431164381b0f9cddeca30cfe90f09d2be78ebd8fb06bcd5ccd69d31d"
+          ]
+        },
+        {
+          "actionId": "vaction_89803a3df517e7ad5554b223780b6b1a",
+          "evidenceHashes": [
+            "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+          ]
+        },
+        {
+          "actionId": "vaction_f4f6be9fd8dd8b1b4c7d2aac53c8051c",
+          "evidenceHashes": [
+            "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+          ]
+        },
+        {
+          "actionId": "vaction_21da8d8218e5da0be6bc13975a22f2c4",
+          "evidenceHashes": [
+            "6c7cb0f47c4e4d27adc631c284793cde0029c16c23f496fddf4a3a6909ac4dc4"
+          ]
+        },
+        {
+          "actionId": "vaction_f06d36d58de914aa80257a9425a098c7",
+          "evidenceHashes": [
+            "0ad19500287e6d4ffca34c8747032e49496e8a62216e6ea75e85593027a9a4af"
+          ]
+        },
+        {
+          "actionId": "vaction_f465c33ab1718621d0118eda091e437b",
+          "evidenceHashes": [
+            "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+          ]
+        },
+        {
+          "actionId": "vaction_fafca8981360bcc1ea3cdc19e6bbc090",
+          "evidenceHashes": [
+            "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+          ]
+        },
+        {
+          "actionId": "vaction_1ea47a50966996d49bef7ce9aba1a1bf",
+          "evidenceHashes": [
+            "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+          ]
+        },
+        {
+          "actionId": "vaction_2b02ef8e7e4436289b02b142f5ff2bc9",
+          "evidenceHashes": [
+            "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398"
+          ]
+        }
+      ]
+    },
+    "consumption": {
+      "id": "vuse_b64955cf-c305-429d-a1d1-19f7608abf92",
+      "receiptId": "vrcpt_62dd74c6-d88d-448b-9060-463885e921da",
+      "eventId": "vevent_e107180a-7b66-47fd-a63e-13dce3261369",
+      "consumedAt": "2026-07-30T04:29:43.411Z"
+    },
+    "activity": {
+      "id": "vevent_e107180a-7b66-47fd-a63e-13dce3261369",
+      "timestamp": "2026-07-30T04:29:43.405Z",
+      "agentId": "sys_auto",
+      "agentName": "Nova-AX System Auto",
+      "action": "task_complete",
+      "description": "content-quality remediation verified by six institutions",
+      "result": "fresh machine evidence approved and receipt consumed",
+      "taskId": "pub_6772014054014784875",
+      "companyId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "receiptId": "vrcpt_62dd74c6-d88d-448b-9060-463885e921da"
+    },
+    "remediations": [
+      {
+        "id": "vaction_edacfeaa62e135b3442fa74a6d784877",
+        "iteration": 1,
+        "institution": "goal",
+        "failure": "provenance is required",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_18d4f8f32408ca746df2dce57719374c",
+        "iteration": 1,
+        "institution": "measurement",
+        "failure": "content_quality_score: evidence is not machine-produced",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_81fb599642b2c3ddb1460489a65063b1",
+        "iteration": 1,
+        "institution": "measurement",
+        "failure": "content_quality_score: invalid observedAt",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_f5b0c8c515af722739e091659f4bbecb",
+        "iteration": 1,
+        "institution": "measurement",
+        "failure": "content_quality_score: evidence is not independently produced",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_21da8d8218e5da0be6bc13975a22f2c4",
+        "iteration": 1,
+        "institution": "optimization",
+        "failure": "regression guard did not pass",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_89803a3df517e7ad5554b223780b6b1a",
+        "iteration": 1,
+        "institution": "optimization",
+        "failure": "invalid optimization evidence hash",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_f4f6be9fd8dd8b1b4c7d2aac53c8051c",
+        "iteration": 1,
+        "institution": "optimization",
+        "failure": "provenance is required",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_f06d36d58de914aa80257a9425a098c7",
+        "iteration": 1,
+        "institution": "performance",
+        "failure": "at least one executed test is required",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_1ea47a50966996d49bef7ce9aba1a1bf",
+        "iteration": 1,
+        "institution": "validation",
+        "failure": "invalid evidence hash",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_2b02ef8e7e4436289b02b142f5ff2bc9",
+        "iteration": 1,
+        "institution": "validation",
+        "failure": "invalid observedAt",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_f465c33ab1718621d0118eda091e437b",
+        "iteration": 1,
+        "institution": "validation",
+        "failure": "evidence is not independently produced",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      },
+      {
+        "id": "vaction_fafca8981360bcc1ea3cdc19e6bbc090",
+        "iteration": 1,
+        "institution": "validation",
+        "failure": "evidence is not machine-produced",
+        "status": "resolved",
+        "updatedAt": "2026-07-30T04:29:43.289Z"
+      }
+    ]
+  }
+}

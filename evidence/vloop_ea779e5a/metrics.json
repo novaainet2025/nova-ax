@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-07-30T09:23:56.489607Z",
+  "source": "sqlite read-only query against /Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "taskId": "task_WH4nxdKJTjAdqTjb",
+  "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+  "loopStatus": "completed",
+  "runs": [
+    {
+      "id": "vrun_9893a781-371b-447b-a67d-0ff014a1a967",
+      "createdAt": "2026-07-30T06:01:55.159Z",
+      "status": "rejected",
+      "passedInstitutions": 4,
+      "failingInstitutions": [
+        "inspection",
+        "validation"
+      ]
+    },
+    {
+      "id": "vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7",
+      "createdAt": "2026-07-30T06:02:20.280Z",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "failingInstitutions": []
+    }
+  ],
+  "remediationActions": [
+    {
+      "id": "vaction_4a1ea212fbd0ecf1d3f547f4c3f7880b",
+      "institution": "inspection",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_d6fb0f9e793dbfb18c1c1ee7e725e6bc",
+      "institution": "validation",
+      "status": "resolved"
+    }
+  ],
+  "metrics": {
+    "failing_institutions": {
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "sampleSize": 6
+    },
+    "unresolved_remediation_actions": {
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "sampleSize": 2
+    }
+  }
+}

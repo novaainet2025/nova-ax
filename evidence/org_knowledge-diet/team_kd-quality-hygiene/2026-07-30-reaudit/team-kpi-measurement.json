@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-qh-reaudit-kpi-collector",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "baselineRule": "re-audit baseline is the previously certified run vrun_edc2c1ca-abe9-426d-b8d7-f0074bba928b at 2026-07-30T09:12:41.318Z",
+  "baselineCutoffsByColumnFormat": {
+    "note": "nco.db mixes timestamp shapes; each column is compared against a cutoff in its own format so same-day rows are not silently dropped",
+    "tasks.completed_at": "2026-07-30 09:12:41",
+    "work_reports.submitted_at": "2026-07-30T09:12:41.318Z",
+    "verification_runs.created_at": "2026-07-30T09:12:41.318Z"
+  },
+  "databases": {
+    "nco": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaAx": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "metrics": [
+    {
+      "name": "kd_qh_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "source": "filesystem re-observation of team-runner deliverables (sha256 recomputed per file in THIS run)",
+      "delta": 4,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_deliverable_continuity_violations",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "source": "current sha256 vs the sha256 recorded in the previously certified observation set",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_completed_tasks",
+      "unit": "tasks",
+      "baseline": 13,
+      "current": 13,
+      "target": 13,
+      "direction": "higher_is_better",
+      "sampleSize": 13,
+      "source": "nco.db tasks WHERE team_id='team_kd-quality-hygiene' (baseline = prior audit instant)",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 8,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "source": "nco.db work_reports (submission state only; bodies are not used as evidence)",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_approved_verification_runs",
+      "unit": "runs",
+      "baseline": 5,
+      "current": 6,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "source": "nova-ax.db verification_runs (team scope, baseline = prior audit instant)",
+      "delta": 1,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_missing_report_slots",
+      "unit": "slots",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "source": "nco.db work_reports am/pm slot coverage, 2026-07-27..2026-07-30",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unsuperseded_task_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "source": "nco.db failed tasks joined to work_reports slot + superseding completed task",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_deliverable_stub_markers",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "source": "regex scan of re-observed deliverable bodies",
+      "delta": 0,
+      "targetMet": true
+    }
+  ],
+  "rawFailureDisclosure": {
+    "note": "raw 24h failure count is disclosed in full; every failure is individually classified and checked for supersession",
+    "failures24h": {
+      "prior": 0,
+      "current": 2
+    },
+    "failures": [
+      {
+        "failedTaskId": "task_WJqun1yLpgaCFoSK",
+        "assignedTo": "cursor-agent",
+        "failedAt": "2026-07-30 07:06:50",
+        "errorClass": "queue_wait_timeout",
+        "error": "queue_wait_timeout: provider cursor-agent busy for 1800000ms",
+        "targetSlot": "2026-07-30/pm",
+        "supersededByWorkReport": "wr_jgFzjW-M_KGPt7xa",
+        "supersededBySourceTask": "task_v4CEFkJQSLeNrPRQ",
+        "supersedingTaskStatus": "completed",
+        "supersedingCompletedAt": "2026-07-30 08:05:21",
+        "superseded": true
+      },
+      {
+        "failedTaskId": "task_CI4G-wwE6xm9H0hz",
+        "assignedTo": "claude-code",
+        "failedAt": "2026-07-30 07:52:19",
+        "errorClass": "queue_wait_timeout",
+        "error": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+        "targetSlot": "2026-07-30/pm",
+        "supersededByWorkReport": "wr_jgFzjW-M_KGPt7xa",
+        "supersededBySourceTask": "task_v4CEFkJQSLeNrPRQ",
+        "supersedingTaskStatus": "completed",
+        "supersedingCompletedAt": "2026-07-30 08:05:21",
+        "superseded": true
+      }
+    ],
+    "unsupersededCount": 0
+  },
+  "slotCoverage": {
+    "expected": [
+      "2026-07-27/am",
+      "2026-07-27/pm",
+      "2026-07-28/am",
+      "2026-07-28/pm",
+      "2026-07-29/am",
+      "2026-07-29/pm",
+      "2026-07-30/am",
+      "2026-07-30/pm"
+    ],
+    "missing": [],
+    "rows": [
+      {
+        "id": "wr_BelpqHIF_ZU1u9PE",
+        "report_date": "2026-07-27",
+        "report_slot": "am",
+        "status": "submitted",
+        "source_task_id": "task_FvaH_voI_qyY4Hqy",
+        "submitted_at": "2026-07-27T01:38:12.000Z"
+      },
+      {
+        "id": "wr_e7DGafddxtp08x0M",
+        "report_date": "2026-07-27",
+        "report_slot": "pm",
+        "status": "submitted",
+        "source_task_id": "task_tAby5xBrwaOqVAbS",
+        "submitted_at": "2026-07-27T06:04:48.000Z"
+      },
+      {
+        "id": "wr_TM9T70hViiFr7r2l",
+        "report_date": "2026-07-28",
+        "report_slot": "am",
+        "status": "submitted",
+        "source_task_id": "task_ZeLBF5iFHDzKEkqi",
+        "submitted_at": "2026-07-28T00:36:06.000Z"
+      },
+      {
+        "id": "wr_WUGbvH0HubaGmN3l",
+        "report_date": "2026-07-28",
+        "report_slot": "pm",
+        "status": "submitted",
+        "source_task_id": "task_4QOp1p6yth1yRITD",
+        "submitted_at": "2026-07-28T05:56:23.000Z"
+      },
+      {
+        "id": "wr_kyXAdkTXmbGpdRJq",
+        "report_date": "2026-07-29",
+        "report_slot": "am",
+        "status": "submitted",
+        "source_task_id": "task_J4VjnY8PW1PW_0Wc",
+        "submitted_at": "2026-07-29T02:06:08.000Z"
+      },
+      {
+        "id": "wr_N8U5lHaHmexHTIII",
+        "report_date": "2026-07-29",
+        "report_slot": "pm",
+        "status": "submitted",
+        "source_task_id": "task_zBY2MHKL9JGMNLXY",
+        "submitted_at": "2026-07-29T05:26:18.000Z"
+      },
+      {
+        "id": "wr_Jen0p-uBo7o0JoBy",
+        "report_date": "2026-07-30",
+        "report_slot": "am",
+        "status": "submitted",
+        "source_task_id": "task_eXrZtkFy83SxlgRC",
+        "submitted_at": "2026-07-30T00:13:30.000Z"
+      },
+      {
+        "id": "wr_jgFzjW-M_KGPt7xa",
+        "report_date": "2026-07-30",
+        "report_slot": "pm",
+        "status": "submitted",
+        "source_task_id": "task_v4CEFkJQSLeNrPRQ",
+        "submitted_at": "2026-07-30T08:05:21.000Z"
+      }
+    ]
+  },
+  "context": {
+    "activeScopes": [
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "team_kd-quality-hygiene",
+        "team_name": "Quality and Hygiene",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T09:56:09.818Z"
+      }
+    ],
+    "priorVerificationRuns": [
+      {
+        "id": "vrun_0291bd16-01b1-4798-8766-5e80e28e5a37",
+        "task_id": "task_audit_kd",
+        "status": "rejected",
+        "passed_institutions": 0,
+        "created_at": "2026-07-30T08:14:27.578Z"
+      },
+      {
+        "id": "vrun_b9923413-aa96-49f7-a72b-48c47954be58",
+        "task_id": "task_audit_kd",
+        "status": "rejected",
+        "passed_institutions": 4,
+        "created_at": "2026-07-30T08:15:38.607Z"
+      },
+      {
+        "id": "vrun_bcd2bff1-abef-43a4-a725-c3fba78e91d4",
+        "task_id": "task_audit_kd",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:16:53.439Z"
+      },
+      {
+        "id": "vrun_31e8df4d-31aa-4e28-abf9-adf62c57835f",
+        "task_id": "task_83aJvq0SY-D28PnE",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:29:02.651Z"
+      },
+      {
+        "id": "vrun_9b49457e-3924-4145-80e4-878f761d84b8",
+        "task_id": "task_audit_kd",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:37:26.343Z"
+      },
+      {
+        "id": "vrun_f2885d24-7acc-4cd6-b874-574bef6ca625",
+        "task_id": "task_audit_kd",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T08:45:46.283Z"
+      },
+      {
+        "id": "vrun_edc2c1ca-abe9-426d-b8d7-f0074bba928b",
+        "task_id": "task_kd-qh-audit-2026-07-30",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T09:12:41.318Z"
+      },
+      {
+        "id": "vrun_7833f4ff-c6ef-4aac-8b31-0cf672ac1cff",
+        "task_id": "task_audit_kd",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T09:45:26.198Z"
+      }
+    ],
+    "openRemediationLoops": [],
+    "allRemediationLoops": [
+      {
+        "id": "vloop_42b415db-0ab0-4de5-90fc-a3b9deec9b95",
+        "task_id": "task_audit_kd",
+        "status": "completed",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "updated_at": "2026-07-30T08:38:40.739Z"
+      }
+    ],
+    "issuedReceipts": [
+      {
+        "id": "vrcpt_f7b0050e-c8d2-4e04-a7d1-1a661331d005",
+        "run_id": "vrun_bcd2bff1-abef-43a4-a725-c3fba78e91d4",
+        "task_id": "task_audit_kd",
+        "issued_at": "2026-07-30T08:16:53.439Z"
+      },
+      {
+        "id": "vrcpt_6cb408ae-ec27-4266-b476-dc7a4eb63d18",
+        "run_id": "vrun_31e8df4d-31aa-4e28-abf9-adf62c57835f",
+        "task_id": "task_83aJvq0SY-D28PnE",
+        "issued_at": "2026-07-30T08:29:02.651Z"
+      },
+      {
+        "id": "vrcpt_91ebb9ad-95bc-41a3-befe-5dd01976af09",
+        "run_id": "vrun_9b49457e-3924-4145-80e4-878f761d84b8",
+        "task_id": "task_audit_kd",
+        "issued_at": "2026-07-30T08:37:26.343Z"
+      },
+      {
+        "id": "vrcpt_3123819f-a07d-4219-a55e-eced372422a0",
+        "run_id": "vrun_f2885d24-7acc-4cd6-b874-574bef6ca625",
+        "task_id": "task_audit_kd",
+        "issued_at": "2026-07-30T08:45:46.283Z"
+      },
+      {
+        "id": "vrcpt_0e73744d-8fab-4de2-8702-93a999eada32",
+        "run_id": "vrun_edc2c1ca-abe9-426d-b8d7-f0074bba928b",
+        "task_id": "task_kd-qh-audit-2026-07-30",
+        "issued_at": "2026-07-30T09:12:41.318Z"
+      },
+      {
+        "id": "vrcpt_7e35f3ce-4256-4d32-ad96-018fc978c103",
+        "run_id": "vrun_7833f4ff-c6ef-4aac-8b31-0cf672ac1cff",
+        "task_id": "task_audit_kd",
+        "issued_at": "2026-07-30T09:45:26.198Z"
+      }
+    ]
+  },
+  "observedAt": "2026-07-30T09:56:30.254Z"
+}

@@ -1,0 +1,43 @@
+{
+  "collector": "nova-ax-constitution-team-metrics-collector",
+  "observedAt": "2026-07-30T08:45:32.667Z",
+  "verdict": "PASS",
+  "baselineCapturedAt": "2026-07-30T08:45:32.491Z",
+  "rawCurrent": {
+    "taskTotal": 18,
+    "completed": 15,
+    "reportTotal": 9,
+    "submitted": 9,
+    "deliverablesPresent": 9
+  },
+  "metrics": [
+    {
+      "name": "team-task-volume",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 18,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 18
+    },
+    {
+      "name": "work-report-submission-rate",
+      "unit": "percent-submitted",
+      "baseline": 100,
+      "current": 100,
+      "target": 95,
+      "direction": "higher_is_better",
+      "sampleSize": 9
+    },
+    {
+      "name": "constitution-deliverable-preservation-rate",
+      "unit": "percent-deliverables-present",
+      "baseline": 100,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 9
+    }
+  ],
+  "targetsNotMet": []
+}

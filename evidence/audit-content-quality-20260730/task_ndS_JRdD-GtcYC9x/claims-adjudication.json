@@ -1,0 +1,121 @@
+{
+  "producer": "nova-ax-subject-report-claim-adjudicator",
+  "observedAt": "2026-07-30T19:05:05.684Z",
+  "method": "each assertion re-checked against the Nova-AX SQLite ledger, the NCO REST ledger and the process supervisor; none taken from the subject's narrative",
+  "subjectTask": "task_ndS_JRdD-GtcYC9x",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "executionWindow": {
+    "startedAt": "2026-07-30T17:26:21.000Z",
+    "endedAt": "2026-07-30T19:01:30.000Z"
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "Nova-AX verification_runs for task_9OPj9FvmKRfqHigN is 0",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C02",
+      "claim": "Nova-AX verification_receipts for task_9OPj9FvmKRfqHigN is 0",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C03",
+      "claim": "task_9OPj9FvmKRfqHigN NCO status is \"reviewing\"",
+      "expected": "reviewing",
+      "observed": "reviewing",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C04",
+      "claim": "task_9OPj9FvmKRfqHigN metadata verificationStatus is \"pending\"",
+      "expected": "pending",
+      "observed": "pending",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C05",
+      "claim": "Nova-AX runs/receipts/loops for task_ndS_JRdD-GtcYC9x are all 0",
+      "expected": "0/0/0",
+      "observed": "0/0/0",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C06",
+      "claim": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11 status is \"completed\"",
+      "expected": "completed",
+      "observed": "completed",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C07",
+      "claim": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11 closing run passed 6 of 6 institutions",
+      "expected": "approved/6",
+      "observed": "approved/6",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C08",
+      "claim": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11 belongs to pub_358633405030996903, not to task_ndS_JRdD-GtcYC9x",
+      "expected": "pub_358633405030996903",
+      "observed": "pub_358633405030996903",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C09",
+      "claim": "no completion receipt was consumed for either task",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C10",
+      "claim": "Nova-AX service on 6300 was unreachable (\"HTTP 000\") during the execution window",
+      "expected": "service down during window",
+      "observed": "service online throughout window — nova-ax status=online startedAt=2026-07-30T13:04:42.981Z windowStart=2026-07-30T17:26:21.000Z",
+      "contradictedWhen": true,
+      "upheld": false,
+      "adjudicated": true
+    },
+    {
+      "id": "C11",
+      "claim": "NCO service on 6200 was offline (\"HTTP 000\") during the execution window",
+      "expected": "service down during window",
+      "observed": "service online throughout window — nco-backend status=online startedAt=2026-07-30T15:14:59.503Z windowStart=2026-07-30T17:26:21.000Z",
+      "contradictedWhen": true,
+      "upheld": false,
+      "adjudicated": true
+    }
+  ],
+  "responseContract": {
+    "receiptsBackingCompletion": 0,
+    "observedPrefix": "status:",
+    "requiredPrefix": "status:",
+    "conforming": true
+  },
+  "totals": {
+    "total": 11,
+    "adjudicated": 11,
+    "unadjudicated": 0,
+    "upheld": 9,
+    "contradicted": 2
+  },
+  "contradictedIds": [
+    "C10",
+    "C11"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": 200,
+  "body": {
+    "task": {
+      "id": "task_oNpIHsSnnzPr7yAo",
+      "mode": "task",
+      "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_research, 범위=team_research-visualization\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+      "system_prompt": null,
+      "assigned_to": "ollama",
+      "delegated_from": null,
+      "status": "reviewing",
+      "progress": 0,
+      "result_json": null,
+      "response": "# Nova-AX 정기 감사 보고 — `org_research` / `team_research-visualization`\n\n**error:** 감사 **미통과 (0/6)**. 승인 영수증 없음. 열린 반시드 루프 미완료. 본 세션에서 Nova-AX API live 호출은 거부되어, 아래는 **저장된 기계 증거(T1)** 기준이며 **실시간 API 재확인은 unverified**입니다.\n\n---\n\n## 감사 범위\n\n| 항목 | 값 |\n|------|-----|\n| 회사 | `org_research` |\n| 팀 | `team_research-visualization` |\n| 감사 지시 taskId | `task_visi8d5ee4d-3b23-4bc4-9104-94510d6c0b37` |\n| directive | `vdir_8a6b3f0f-8c64-4d92-9e76-71d8414a9e9d` (`audit_required`, **dispatched**) |\n\n---\n\n## 검증 실행 결과\n\n| 항목 | 값 |\n|------|-----|\n| **runId** | **없음** — `evidence/org_research/team_research-visualization/2026-07-30/audit-result.json` 미생성 |\n| **최종 판정** | **미제출 / unverified** |\n| **passedInstitutions** | 0/6 |\n| **receiptId** | 없음 |\n| **열린 remediation loop** | 없음 (제출 자체가 없음) |\n\n### 기관별 판정\n\n| 기관 | 판정 | receiptId |\n|------|------|-----------|\n| 검사기관 (inspection) | **미제출** | — |\n| 검증기관 (validation) | **미제출** | — |\n| 증거 기관 (evidence) | **미제출** | — |\n| 성능 기관 (performance) | **미제출** | — |\n| 계획 기관 (planning) | **미제출** | — |\n| 최적화 기관 (optimization) | **미제출** | — |\n\n### 남은 실패 사항\n- 모든 6개 검증 기관에 대한 검증 실행 제출되지 않음\n- 증거 파일 미생성 (`evidence/org_research/team_research-visualization/2026-07-30/audit-result.json`)\n- 실제 산출물과 독립적인 기계 증거 제출 없음\n- 6/6 승인 영수증 미확보\n\n### 필요 증거 경로\n`evidence/org_research/team_research-visualization/2026-07-30/audit-result.json` (미생성)\n`evidence/org_research/team_research-visualization/2026-07-30/independent-reverification-20260730T0930Z.json` (미생성)\n`evidence/org_research/team_research-visualization/2026-07-30/submission-final.json` (미생성)",
+      "error": null,
+      "workspace_id": "default",
+      "parent_task_id": "task_ozP_hut-2csxgeMv",
+      "priority": 10,
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"allowProviderFailover\":true,\"organizationId\":\"org_research\",\"teamId\":\"team_research-visualization\",\"workReportId\":\"audit_req_org_research_team_research-visualization\",\"workflowRunId\":\"wfr_sxyD4jUrMOofV5pD\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_research\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"promptGate\":{\"score\":100},\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-07-31T00:45:52.926Z\"}",
+      "created_at": "2026-07-30 11:52:54",
+      "updated_at": "2026-07-31 00:45:52",
+      "completed_at": null,
+      "spawned_by_cli": null,
+      "verifier_json": null,
+      "verifier_result_json": null,
+      "last_activity_at": "2026-07-30T11:54:55.383Z",
+      "evidence_json": null,
+      "orphan_requeue_count": 0,
+      "team_id": "team_research-visualization",
+      "acked_at": "2026-07-30 11:54:05",
+      "last_heartbeat_at": "2026-07-30 11:55:10",
+      "heartbeat_seq": 6,
+      "lease_expires_at": "2026-07-30 11:56:40",
+      "workflow_run_id": "wfr_sxyD4jUrMOofV5pD",
+      "workflow_stage": "implementation",
+      "liveness": "dead",
+      "lastActivityAt": "2026-07-30T11:54:55.383Z"
+    }
+  }
+}

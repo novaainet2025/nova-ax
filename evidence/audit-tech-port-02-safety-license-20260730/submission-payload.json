@@ -1,0 +1,183 @@
+{
+  "taskId": "task_ATkeua4HRwS_T-tQ",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-02-safety-license",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/audit-tech-port-02-safety-license-20260730/work-report.md",
+    "expectedSha256": "03e3c350828a5668bc040244ba9a35f4dbfba0c78b78f34021d1a3fe79d01cb8",
+    "status": "final",
+    "publishedAt": "2026-07-30T10:02:46.131Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "03e3c350828a5668bc040244ba9a35f4dbfba0c78b78f34021d1a3fe79d01cb8",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-openssl-cross-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:02:46.131Z",
+      "evidenceHash": "c89f4e2aa165c301d6aa879404091251aff4b8b909cd5edd4c64fd3861bc7f55"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Markdown operations report",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:02:46.131Z",
+      "evidenceHash": "1b572c3783c578b4015fc08b70fa80197293e065a55b82a1de52f57a6b64da07"
+    }
+  },
+  "measurements": [
+    {
+      "name": "team-task-volume",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 74,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 74,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-safety-license-team-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:02:46.131Z",
+        "evidenceHash": "087ed2ad2a5f23794c8c3b7a9768d3306b7f7f16fa38186df74f3ddd7c4f9a19"
+      }
+    },
+    {
+      "name": "work-report-submission-rate",
+      "unit": "percent-submitted",
+      "baseline": 100,
+      "current": 100,
+      "target": 95,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-safety-license-team-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:02:46.131Z",
+        "evidenceHash": "087ed2ad2a5f23794c8c3b7a9768d3306b7f7f16fa38186df74f3ddd7c4f9a19"
+      }
+    },
+    {
+      "name": "safety-license-deliverable-preservation-rate",
+      "unit": "percent-deliverables-present",
+      "baseline": 100,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 13,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-safety-license-team-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:02:46.131Z",
+        "evidenceHash": "087ed2ad2a5f23794c8c3b7a9768d3306b7f7f16fa38186df74f3ddd7c4f9a19"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "work-report-claim-verification-vs-source-databases",
+      "exitCode": 0,
+      "durationMs": 200,
+      "commandHash": "468b5069335f981cab4b804173d1dba8480bb0364440fc3fc873e8dd71bc4431",
+      "outputHash": "4970e8c6198f36c01b9a5ca3e092da466121c73e9d7eeb5839541e3c4f76c50a",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:02:46.131Z",
+        "evidenceHash": "4970e8c6198f36c01b9a5ca3e092da466121c73e9d7eeb5839541e3c4f76c50a"
+      }
+    },
+    {
+      "name": "claim-verifier-mutation-negative-control",
+      "exitCode": 0,
+      "durationMs": 500,
+      "commandHash": "d49c37cfa0e2e18fcc40d325668472ee56a7617f2b22ba23dc55a69f45065b6f",
+      "outputHash": "0825c81d1aeb637cd4dcbb582da42dd24b685538b5fd7fa0979569f0945bbafb",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:02:46.131Z",
+        "evidenceHash": "0825c81d1aeb637cd4dcbb582da42dd24b685538b5fd7fa0979569f0945bbafb"
+      }
+    },
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 6951,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "be5ff6c54715d8777861dd81cfb9691d71ee511eb492823deb541e09eb673cb0",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-verification-suite",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:02:46.131Z",
+        "evidenceHash": "be5ff6c54715d8777861dd81cfb9691d71ee511eb492823deb541e09eb673cb0"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "844e204e6e8945e19ae5e679fc9bcb9fc0f26d7e18c336f87f47c60f9bf89286",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "optimization-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:02:46.131Z",
+      "evidenceHash": "844e204e6e8945e19ae5e679fc9bcb9fc0f26d7e18c336f87f47c60f9bf89286"
+    }
+  },
+  "requirements": [
+    {
+      "id": "collect-in-scope-work-results",
+      "satisfied": true,
+      "evidenceHashes": [
+        "03e3c350828a5668bc040244ba9a35f4dbfba0c78b78f34021d1a3fe79d01cb8",
+        "4970e8c6198f36c01b9a5ca3e092da466121c73e9d7eeb5839541e3c4f76c50a"
+      ]
+    },
+    {
+      "id": "preserve-safety-license-deliverables",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e77217db365f39e66aeba2218ccd61febe677cfebe297bd1c10f5849c5943d75",
+        "806c8299752abc46ccc03b7161cc97b1e8ce44ba914b87c25bcf00e42d06a21c"
+      ]
+    },
+    {
+      "id": "safety-license-operational-kpis-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "087ed2ad2a5f23794c8c3b7a9768d3306b7f7f16fa38186df74f3ddd7c4f9a19"
+      ]
+    },
+    {
+      "id": "independent-machine-evidence-only",
+      "satisfied": true,
+      "evidenceHashes": [
+        "844e204e6e8945e19ae5e679fc9bcb9fc0f26d7e18c336f87f47c60f9bf89286",
+        "0825c81d1aeb637cd4dcbb582da42dd24b685538b5fd7fa0979569f0945bbafb",
+        "c89f4e2aa165c301d6aa879404091251aff4b8b909cd5edd4c64fd3861bc7f55",
+        "03e3c350828a5668bc040244ba9a35f4dbfba0c78b78f34021d1a3fe79d01cb8"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "monitor",
+      "producer": "acceptance-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:02:46.131Z",
+      "evidenceHash": "b8394265dca0782fb9c98c68220222c702a0dd6b82160503640b1d4430836bc5"
+    }
+  }
+}

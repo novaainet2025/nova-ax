@@ -1,0 +1,143 @@
+{
+  "artifact": "/Users/nova-ai/project/nova-ax/audit-report-gov-assurance.md",
+  "artifactSha256": "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248",
+  "snapshot": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-assurance-audit-20260730/verification-snapshot.db",
+  "snapshotSha256": "375c58a555e4c436ec43e68d66fbee329885720966d25f674b69c4349843a292",
+  "verifierImplementation": "node v25.9.0 node:sqlite",
+  "producer": "sqlite-crossimpl-claim-verifier",
+  "machineProduced": true,
+  "claimSurfaceTotal": 31,
+  "verifiedClaims": 0,
+  "unverifiedClaims": 31,
+  "mismatchCount": 0,
+  "verified": [],
+  "unverified": [
+    {
+      "claim": "snapshotSha256",
+      "reason": "artifact does not carry the snapshot hash recomputed here"
+    },
+    {
+      "claim": "INV-01-approved-run-receipt-issued",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-02-receipt-only-for-approved-run",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-03-approved-run-unanimous-six",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-04-rejected-run-below-unanimity",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-05-receipt-single-consumption",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-06-receipt-bound-to-completion-event",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-07-rejected-run-remediation-linkage",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-08-completed-loop-latest-run-approved",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-09-exhausted-loop-at-max-iterations",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-10-loop-attempt-matches-run",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-11-active-loop-has-pending-action",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-12-approval-independence-intact",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-13-run-has-audit-trail-entry",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-14-directive-not-closed-before-loop",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "INV-15-active-scope-registry-fresh",
+      "reason": "artifact makes no machine-checkable claim for this invariant"
+    },
+    {
+      "claim": "counts.runsTotal",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.runsApproved",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.runsRejected",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.receiptsIssued",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.receiptsConsumed",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.receiptsUnbound",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.loopsTotal",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.loopsActive",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.loopsCompleted",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.loopsExhausted",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.loopAttempts",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.remediationActionsPending",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.directivesTotal",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.activeScopes",
+      "reason": "artifact count absent or disagrees with recomputation"
+    },
+    {
+      "claim": "counts.auditTrailEntries",
+      "reason": "artifact count absent or disagrees with recomputation"
+    }
+  ],
+  "mismatches": [],
+  "observedAt": "2026-07-30T06:27:08.000Z",
+  "verdict": "FAIL"
+}

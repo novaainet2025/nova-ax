@@ -1,0 +1,117 @@
+{
+  "observedAt": "2026-07-30T04:52:09.815Z",
+  "taskId": "task_uLZLiAP35WU0oQeI",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-redteam",
+  "run": {
+    "runId": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a472fb2b7e91dfa56815aa7157f18ab523be1b3194fe25c938f1707489f8ce3b"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "ea38a404bc9df730f0d0c08f9cf5ceb577cd9159b7dc1b6115ff7d92b5da131c"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5755e5bd659e50facf632d2b84d3e2d18d134e5ada7601f3e5c933d52fd32eda"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e",
+          "a472fb2b7e91dfa56815aa7157f18ab523be1b3194fe25c938f1707489f8ce3b",
+          "ea38a404bc9df730f0d0c08f9cf5ceb577cd9159b7dc1b6115ff7d92b5da131c"
+        ]
+      }
+    ],
+    "evidenceDigest": "cbfb2f79e0e16f3b8ca558db65196aefde2e9be4cc4f70a5896ccf38031a192a",
+    "receiptId": "vrcpt_078662d7-7394-4b35-896e-9beb46149532",
+    "issuedAt": "2026-07-30T04:52:10.540Z"
+  },
+  "loop": {
+    "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+    "status": "completed",
+    "currentIteration": 1,
+    "attempts": [
+      {
+        "id": "vattempt_231e4435-9fce-4cdb-8b67-15f327ee9f92",
+        "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+        "iteration": 1,
+        "actorId": "cursor-agent",
+        "runId": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+        "criteria": [
+          {
+            "actionId": "vaction_34537847fa08761d271360d1aa2baf5a",
+            "evidenceHashes": [
+              "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+            ]
+          },
+          {
+            "actionId": "vaction_6ccebc1df1f3a9a6d3577d67886bcc5f",
+            "evidenceHashes": [
+              "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T04:52:10.553Z"
+      }
+    ]
+  },
+  "evidence": {
+    "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-redteam/2026-07-30/audit-artifact.json",
+    "artifactSha256": "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e",
+    "measurementPath": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-redteam/2026-07-30/fresh-measurement.json",
+    "measurementSha256": "a472fb2b7e91dfa56815aa7157f18ab523be1b3194fe25c938f1707489f8ce3b",
+    "testLogPath": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-redteam/2026-07-30/verification-suite-remediation.log",
+    "testOutputSha256": "ea38a404bc9df730f0d0c08f9cf5ceb577cd9159b7dc1b6115ff7d92b5da131c",
+    "optimizationSha256": "5755e5bd659e50facf632d2b84d3e2d18d134e5ada7601f3e5c933d52fd32eda",
+    "submissionPath": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-redteam/2026-07-30/submission-remediation.json"
+  },
+  "completionBinding": {
+    "action": "not-repeated",
+    "reason": "the earlier approved receipt is already consumed by the accepted task_complete event"
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "schema": "nova-ax.nova-cli-remediation-audit.v1",
+  "generatedAt": "2026-07-30T04:42:38.061Z",
+  "subject": {
+    "taskId": "nova-cli-readiness-audit-20260730-team_cli-core",
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-core",
+    "repository": "/Users/nova-ai/project/nova-cli",
+    "head": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+    "branch": "feat/local-model-custom-commands",
+    "baseRef": "main",
+    "baseRelation": "ahead-not-integrated",
+    "version": "1.0.0",
+    "dirtyStatusEntries": 217
+  },
+  "novaAx": {
+    "laterVerificationRun": null,
+    "originalRun": {
+      "runId": "vrun_96876e0c-d68e-4384-947e-599ece9fe476",
+      "status": "rejected",
+      "passedInstitutions": 2,
+      "receiptId": null,
+      "createdAt": "2026-07-30T01:21:59.287Z",
+      "evidenceDigest": "2a4b19977beb4408a74f0584ed22e4fa4cdad89d4e4032f794cb236209876edb",
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": false,
+          "failures": [
+            "mandatory-test-pass-count: target not met",
+            "live-model-inference-receipts: target not met",
+            "immutable-release-installation: target not met"
+          ],
+          "evidenceRefs": [
+            "dcced892bc169f6a27f842c32a4d012ccf8931183ed54088390b1808326614eb"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": false,
+          "failures": [
+            "full-mandatory-qa-suite: exitCode 1"
+          ],
+          "evidenceRefs": [
+            "485ae5fbaef3f8c4d213a2316532721e7785f246592001802ae206c7daf36d9b",
+            "fa8a6aa6a8d729f3c14cd070af318035b487644f99ef4e7317ebaaadf94d60f8",
+            "130aa56b0b0b832a16f31eb1acf2b1162470d64644a52ce2ab219ff4b6ef6c28",
+            "4230521ae3e986abb6eb61eeff07ca4fa9e1b5fad2c52a8a405aec3f9b290648"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": false,
+          "failures": [
+            "regression guard did not pass",
+            "no measured improvement over baseline"
+          ],
+          "evidenceRefs": [
+            "3a41f44bb2e4576b4bd6a8f96c7ecdfc3cd82cd25cf47826d4b8e34123ce4366"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": false,
+          "failures": [
+            "all-mandatory-tests-pass is not satisfied",
+            "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+            "advertised-models-have-live-inference-receipts is not satisfied",
+            "installed-cli-is-an-immutable-release-artifact is not satisfied",
+            "ci-and-release-gates-are-enforced is not satisfied"
+          ],
+          "evidenceRefs": [
+            "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7",
+            "bc40d6fb1a218a2beebab96a5ffaa0be4b63aa6f082db15c9aa0458bea0c4f26",
+            "dcced892bc169f6a27f842c32a4d012ccf8931183ed54088390b1808326614eb",
+            "e0292ad18422f7d2912b3e73f9edc2b630089ce043af50b1760d7122830d1a1d",
+            "0daf9b6372ad7e3e729c8b5c6ff7a98ff01b22faac72af746ace3f24cd837f9c"
+          ]
+        }
+      ]
+    },
+    "remediationLoop": {
+      "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": null,
+      "pendingActions": 11,
+      "actions": [
+        {
+          "id": "vaction_e816744bca0c44e5157ec6b396747afa",
+          "institution": "goal",
+          "failure": "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+          "status": "pending",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_0b3aa38feb7d2cf0236a43ee0627c61b",
+          "institution": "goal",
+          "failure": "advertised-models-have-live-inference-receipts is not satisfied",
+          "status": "pending",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_2f34f9d9444c16c608141971922fbaf4",
+          "institution": "goal",
+          "failure": "all-mandatory-tests-pass is not satisfied",
+          "status": "pending",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_66c80155c0c8f35f281fea89a89482c2",
+          "institution": "goal",
+          "failure": "ci-and-release-gates-are-enforced is not satisfied",
+          "status": "pending",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_9c6de433ac08853fd24a4ba459650dc3",
+          "institution": "goal",
+          "failure": "installed-cli-is-an-immutable-release-artifact is not satisfied",
+          "status": "pending",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_a268579286853e37ba1de36e70e5f85b",
+          "institution": "measurement",
+          "failure": "immutable-release-installation: target not met",
+          "status": "pending",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_fba2b1c53e7987ecc2875ad6372e1fcc",
+          "institution": "measurement",
+          "failure": "live-model-inference-receipts: target not met",
+          "status": "pending",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_4bbf1f862ef5a4165e4a2203e3f9a256",
+          "institution": "measurement",
+          "failure": "mandatory-test-pass-count: target not met",
+          "status": "pending",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_cd61b2b2264b37fdee828e74841fde91",
+          "institution": "optimization",
+          "failure": "no measured improvement over baseline",
+          "status": "pending",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_4e2f778247ca24294cc00a28a86b495a",
+          "institution": "optimization",
+          "failure": "regression guard did not pass",
+          "status": "pending",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ]
+        },
+        {
+          "id": "vaction_b2d597a184874ebaf7005d1bf05fc1f7",
+          "institution": "performance",
+          "failure": "full-mandatory-qa-suite: exitCode 1",
+          "status": "pending",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ]
+        }
+      ],
+      "attempts": []
+    }
+  },
+  "freshMeasurements": {
+    "fullMandatoryQaSuite": {
+      "command": "npm run qa:all",
+      "executionRoot": "/private/tmp/nova-cli-audit-mirror.JfVO7n",
+      "sourceLoaderSha256": "4ee193b4316c4d377d08b7f28c0c3612cb9bb4b20b0ada73734181b18d4b5702",
+      "exitCode": 1,
+      "testFilesPassed": 61,
+      "testFilesFailed": 2,
+      "testFilesTotal": 63,
+      "testsPassed": 594,
+      "testsFailed": 2,
+      "testsTotal": 596,
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/nova-cli-remediation/2026-07-30/qa-all.log",
+      "outputSha256": "0f91226cc6b34dd65938cd81524d58ed603f5bb6be2fc2e92077f958cfdb4d47",
+      "failures": [
+        {
+          "file": "src/commands/loader.test.ts",
+          "case": "로컬 Markdown 파일이 없어도 모든 NCO 위임 별칭을 네이티브 폴백으로 등록한다",
+          "observed": "Expected: \"native\"; Received: \"claude\""
+        },
+        {
+          "file": "src/integration/intersession.test.ts",
+          "case": "swaps claude→nova for the NCO_NAME env fallback path",
+          "observed": "Test timed out in 5000ms"
+        }
+      ]
+    },
+    "modelEvidenceGate": {
+      "command": "npm run qa:models",
+      "exitCode": 1,
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/nova-cli-remediation/2026-07-30/qa-models.log",
+      "outputSha256": "4e69335b2fadfcba534fd26aaf8659a8f716219639f180e8b24d31aa0ad81563",
+      "observed": "NCO provider discovery failed before a live inference receipt was produced",
+      "liveInferenceReceiptsVerified": 0
+    },
+    "immutableReleaseInstallation": {
+      "installedBinary": "/Users/nova-ai/.local/bin/nova",
+      "binarySymlink": "../lib/node_modules/nova-cli/dist/index.js",
+      "installedPackage": "/Users/nova-ai/.local/lib/node_modules/nova-cli",
+      "packageSymlink": "/Users/nova-ai/project/nova-cli",
+      "resolvedInstalledPackage": "/Users/nova-ai/project/nova-cli",
+      "resolvedInstalledDist": "/Users/nova-ai/project/nova-cli/dist/index.js",
+      "installedDistSha256": "16d1d8d3e0ce49ffd375eb790e9e09d4ccc01a52c43a9d1bc1c4be1a365753e3",
+      "sourceDistSha256": "16d1d8d3e0ce49ffd375eb790e9e09d4ccc01a52c43a9d1bc1c4be1a365753e3",
+      "pointsIntoDevelopmentWorktree": true,
+      "targetMet": false
+    }
+  },
+  "releaseGovernance": {
+    "ciWorkflowPath": "/Users/nova-ai/project/nova-cli/.github/workflows/ci.yml",
+    "ciWorkflowExists": true,
+    "ciWorkflowSha256": "b8d50bdd581fe35e32eccb0223d1e34bb8241addcdd43a030b90f07696037492",
+    "ciWorkflowTrackedByGit": false,
+    "gitRemoteEntries": [],
+    "gitRemoteCount": 0,
+    "prepackScript": "npm run build",
+    "qaAllScript": "npm test && npm run typecheck && npm run qa:matrix && npm run qa:shell && npm run qa:shell:live && npm run qa:models",
+    "packageGateIncludesQaAll": false
+  },
+  "workerAndRuntimeFailures": [
+    "NCO original DB boot: SQLITE_READONLY",
+    "NCO copied DB boot: listen EPERM 0.0.0.0:6200",
+    "Codex worker: failed to initialize in-process app-server client: Operation not permitted",
+    "Cursor worker: SecItemCopyMatching failed -50",
+    "OpenCode worker: FileSystem.open /Users/nova-ai/.local/share/opencode/log/opencode.log"
+  ],
+  "runtimeEndpoints": {
+    "nco": {
+      "exitCode": 7,
+      "stdout": "",
+      "stderr": "Command failed: curl -sf --max-time 3 http://localhost:6200/api/health"
+    },
+    "novaAx": {
+      "exitCode": 7,
+      "stdout": "",
+      "stderr": "Command failed: curl -sf --max-time 3 http://localhost:6300/api/health"
+    }
+  },
+  "verdict": {
+    "status": "not_approved",
+    "sixOfSixApproved": false,
+    "receiptId": null,
+    "loopCompleted": false,
+    "reasons": [
+      "full mandatory QA suite exitCode is 1",
+      "no fresh live model inference receipt was verified",
+      "installed CLI resolves into the dirty development worktree",
+      "CI workflow is not tracked and no Git remote is configured",
+      "prepack does not execute qa:all",
+      "no later Nova-AX verification run exists for this remediation loop"
+    ]
+  }
+}

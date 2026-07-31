@@ -1,0 +1,137 @@
+{
+  "taskId": "task_Sn5uRUjFRQ6jQwUr",
+  "companyId": "org_nco-engineering",
+  "teamId": "team_gov-engineering-experts",
+  "actorId": "claude-code",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-engineering/team_gov-engineering-experts/2026-07-30/task_Sn5uRUjFRQ6jQwUr/audit-artifact.json",
+    "expectedSha256": "c2569bedf013683ed6f2dd20cbcb9470e2d746cffe3ae35b46a0863dff7d75b9",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "c2569bedf013683ed6f2dd20cbcb9470e2d746cffe3ae35b46a0863dff7d75b9",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-eng-experts-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T17:37:20.987Z",
+      "evidenceHash": "e069139b5444207fdb91b61ca47a0dffb02b8b4c47c02d88041b7d73446def1a"
+    }
+  },
+  "measurements": [
+    {
+      "name": "expert-council-deliverables-verified",
+      "unit": "deliverables",
+      "baseline": 0,
+      "current": 21,
+      "target": 21,
+      "direction": "higher_is_better",
+      "sampleSize": 21,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-experts-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T17:37:20.987Z",
+        "evidenceHash": "f46e0133bc4116d3d92ec786def6967c95ad9e3b1c690351c86b31e00f34964b"
+      }
+    },
+    {
+      "name": "verification-suite-tests-passed",
+      "unit": "tests",
+      "baseline": 0,
+      "current": 22,
+      "target": 22,
+      "direction": "higher_is_better",
+      "sampleSize": 22,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-experts-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T17:37:20.987Z",
+        "evidenceHash": "96f933d0ca264046dfe72c3b92dea510214bdb8e66d60a06f85d307d732db841"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 2417,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "285ff2d342d5e8fd05b5436eadcefb87d4b6744760ab281b3e4f1712f6767522",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-experts-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T17:37:20.987Z",
+        "evidenceHash": "96f933d0ca264046dfe72c3b92dea510214bdb8e66d60a06f85d307d732db841"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "cb53524f4c0d3a76f1ac8d1f732591e4e246a1fd3269cf23b09fc0089f9d01f7",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-eng-experts-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T17:37:20.987Z",
+      "evidenceHash": "28c9fbd909ca42b5353827cb4ca3519810a0144aa76aece0019c9650b3df35ef"
+    }
+  },
+  "requirements": [
+    {
+      "id": "work-report-obligation-received",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c2569bedf013683ed6f2dd20cbcb9470e2d746cffe3ae35b46a0863dff7d75b9",
+        "f46e0133bc4116d3d92ec786def6967c95ad9e3b1c690351c86b31e00f34964b"
+      ]
+    },
+    {
+      "id": "deliverables-independently-hashed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c2569bedf013683ed6f2dd20cbcb9470e2d746cffe3ae35b46a0863dff7d75b9",
+        "e069139b5444207fdb91b61ca47a0dffb02b8b4c47c02d88041b7d73446def1a"
+      ]
+    },
+    {
+      "id": "verification-suite-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "285ff2d342d5e8fd05b5436eadcefb87d4b6744760ab281b3e4f1712f6767522",
+        "96f933d0ca264046dfe72c3b92dea510214bdb8e66d60a06f85d307d732db841"
+      ]
+    },
+    {
+      "id": "no-regression-against-baseline",
+      "satisfied": true,
+      "evidenceHashes": [
+        "28c9fbd909ca42b5353827cb4ca3519810a0144aa76aece0019c9650b3df35ef",
+        "c2569bedf013683ed6f2dd20cbcb9470e2d746cffe3ae35b46a0863dff7d75b9"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-eng-experts-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T17:37:20.987Z",
+      "evidenceHash": "29da980e7f198e0105abcc203c5eff8a87bfdba829bdf510096358d598b02199"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: deliverable set is a JSON audit artifact plus sqlite row digests and a CLI test log; no HTML, rendered view, or interactive UI surface is produced by this scope.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T17:37:20.987Z",
+      "evidenceHash": "658079abb9bc84ce821937454799ae366087489c27b1af00b8c4bea536580afb"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+
+> nova-ax@0.1.0 test:recovery
+> node --import tsx --test src/core/subagent-recovery-engine.test.ts src/core/organization-directory.test.ts
+
+[32m✔ Korean Nova-AX names and UI inspection scope are idempotently ensured [90m(26.285458ms)[39m[39m
+[32m✔ 1 orphan cancelled auto recovery + provider rotation + newTaskId [90m(6.931125ms)[39m[39m
+[32m✔ 2 explicit cancel policy_paused, tick skip, retryNow manual resume [90m(0.830375ms)[39m[39m
+[32m✔ 3 restart with same SQLite DB does not duplicate successor or audit [90m(1.665959ms)[39m[39m
+[32m✔ 4 tick mutex and retry batch size 5 [90m(12.104459ms)[39m[39m
+[32m✔ 5 backoff, cold 6h, window_limit, lifetime_limit, and network failure accumulation [90m(3.54825ms)[39m[39m
+[32m✔ 6 stale queued only when ack/heartbeat/lease are absent [90m(1.57725ms)[39m[39m
+[32m✔ 7 completed-but-unverified stays open and dispatches one priority-10 audit [90m(1.280667ms)[39m[39m
+[32m✔ 8 only approved 6/6 consumed receipt resolves; 5/6 rejected [90m(1.223ms)[39m[39m
+[32m✔ 9 remediation loop statuses action_required/resubmitted/completed/exhausted [90m(3.683458ms)[39m[39m
+[32m✔ 10 provider health excludes offline/disabled/open-circuit [90m(1.053875ms)[39m[39m
+[32m✔ 11 no healthy provider is visible and backed off without dispatch [90m(0.844958ms)[39m[39m
+[32m✔ 12 legacy recovery tables migrate before indexes are created [90m(0.977708ms)[39m[39m
+[34mℹ tests 13[39m
+[34mℹ suites 0[39m
+[34mℹ pass 13[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 200.750208[39m

@@ -1,0 +1,49 @@
+{
+  "schema": "nova-ax.tech-port-09-post-migration-measurement.v1",
+  "observedAt": "2026-07-30T08:50:05.289Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-09-post-migration-verify",
+    "taskId": "task_pgIXdpXnblMgsiSt",
+    "actorId": "cursor-agent"
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-09-post-migration-verify/2026-07-30/audit-artifact.json",
+  "artifactSha256": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+  "independentArtifactHashes": {
+    "node": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+    "shasum": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+    "openssl": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+  },
+  "metric": {
+    "name": "post-migration-verification-controls",
+    "unit": "controls",
+    "baseline": 0,
+    "current": 14,
+    "target": 14,
+    "sampleSize": 14,
+    "definition": "Ten migrated file-byte controls plus SQLite integrity, TypeScript build, verification suite, and recovery suite."
+  },
+  "commands": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 1616,
+      "outputSha256": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-09-post-migration-verify/2026-07-30/build.log"
+    },
+    "verificationSuite": {
+      "command": "npm run test:verification",
+      "exitCode": 0,
+      "durationMs": 1922,
+      "outputSha256": "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-09-post-migration-verify/2026-07-30/verification-suite.log"
+    },
+    "recoverySuite": {
+      "command": "npm run test:recovery",
+      "exitCode": 0,
+      "durationMs": 343,
+      "outputSha256": "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-09-post-migration-verify/2026-07-30/recovery-tests.log"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "statusCode": 200,
+  "body": {
+    "task": {
+      "id": "task_XOBXQy8wilWjkSJD",
+      "mode": "task",
+      "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nova-cli, 범위=team_cli-core\n감사 대상 원본 작업=task_bDmKBswa-IaCooKd\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_bDmKBswa-IaCooKd/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+      "system_prompt": null,
+      "assigned_to": "codex",
+      "delegated_from": null,
+      "status": "completed",
+      "progress": 100,
+      "result_json": null,
+      "response": "# Nova-AX 정기 감사 보고 — `org_nova-cli` / `team_cli-core`\n\n감사 대상 `task_bDmKBswa-IaCooKd`는 **6/6 승인과 완료 이벤트 결박까지 완료된 상태**로 재검증됐습니다.\n\n| 항목 | 값 |\n|---|---|\n| 검증 runId | `vrun_95208ffe-1576-43c1-bd70-227e1eed9618` |\n| 최종 판정 | **approved 6/6** |\n| receiptId | `vrcpt_c9719205-ccbe-4a93-b0e4-65e52b33e968` |\n| actorId | `agy` |\n| evidenceDigest | `d3a5b695ac95eece50c8b2896cc5b26aa4cd8ecb2890e61d78880869a1dcd733` |\n\n## 기관별 판정\n\n| 기관 | 판정 | 실패 |\n|---|---|---|\n| 검사기관 | 통과 | 없음 |\n| 검증기관 | 통과 | 없음 |\n| 실측기관 | 통과 | 없음 |\n| 성능테스트기관 | 통과 | 없음 |\n| 최적화기관 | 통과 | 없음 |\n| 목표달성 체크기관 | 통과 | 없음 |\n\n## 완료 결박\n\n- 영수증 소비 ID: `vuse_24533dd9-33d2-41fa-869b-6c963f5c77a5`\n- 완료 이벤트: `nco-audit-approved:task_bDmKBswa-IaCooKd:1785427752211`\n- NCO 작업 상태: `completed`\n- 검증 상태: `approved`\n- 결박된 영수증은 위 `receiptId`와 일치합니다.\n- 열린 반시드 루프: **0건**\n- 기존 루프 `vloop_b59ed40f-df4d-4767-bfee-1a8228324b56`는 `completed`, 종결 시도 판정은 `approved`입니다.\n\n## 남은 운영 이슈\n\n감사기관 판정의 남은 실패는 없습니다. 다만 감사 지시 `vdir_25afe549-f13c-45c9-8803-40c97ba16aef`가 `queued`로 남아 있으며, 12회 시도 후 최근 오류는 `NCO audit task status unavailable: fetch failed`입니다. 원본 작업의 승인·완료 상태를 되돌리지는 않지만 서비스 복구 후 중복 감사 지시 정합성 확인이 필요합니다.\n\n현재 `:6200`과 `:6300`은 접속 불가하여 이 차례에서 실시간 API 재호출은 수행하지 못했습니다. 대신 두 데이터베이스 행, 저장된 HTTP 응답, 증거 파일 8개의 해시를 교차 검증했으며 모두 일치했습니다.\n\n## 증거 경로\n\n- [감사 보고서](/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-core/2026-07-30/task_bDmKBswa-IaCooKd/audit-report.md)\n- [검증 제출 응답](/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-core/2026-07-30/task_bDmKBswa-IaCooKd/live-submit-result.json)\n- [NCO 완료 결박 응답](/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-core/2026-07-30/task_bDmKBswa-IaCooKd/nco-bind-response.txt)\n- [무결성 명세](/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-core/2026-07-30/task_bDmKBswa-IaCooKd/integrity-manifest.json)\n- [Nova-AX 데이터베이스](/Users/nova-ai/project/nova-ax/db/nova-ax.db)\n- [NCO 데이터베이스](/Users/nova-ai/project/nco/db/nco.db)\n\n검증 등급: **T1 — 파일 내용·해시·HTTP 응답 저장본·SQLite 원본 행 직접 확인**.",
+      "error": null,
+      "workspace_id": "default",
+      "parent_task_id": "task_Oywiw6oUJzwUectT",
+      "priority": 10,
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"allowProviderFailover\":true,\"organizationId\":\"org_nova-cli\",\"teamId\":\"team_cli-core\",\"workReportId\":\"completion_audit_task_bDmKBswa-IaCooKd\",\"workflowRunId\":\"wfr_hdIdOO4qzHSI06GP\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_nova-cli\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"promptGate\":{\"score\":100},\"attemptedAgents\":[\"ollama\",\"codex\"],\"reassignedFrom\":\"ollama\",\"verificationStatus\":\"approved\",\"verificationAuditQueuedAt\":\"2026-07-31T03:36:33.841Z\",\"verificationReceiptId\":\"vrcpt_bedf72d6-4a26-4bee-a393-c05ad0f5fc03\",\"verificationApprovedAt\":\"2026-07-31T03:45:56.202Z\"}",
+      "created_at": "2026-07-31 01:11:20",
+      "updated_at": "2026-07-31 03:45:56",
+      "completed_at": "2026-07-31 03:45:56",
+      "spawned_by_cli": null,
+      "verifier_json": null,
+      "verifier_result_json": null,
+      "last_activity_at": "2026-07-31T01:58:37.472Z",
+      "evidence_json": null,
+      "orphan_requeue_count": 1,
+      "team_id": "team_cli-core",
+      "acked_at": null,
+      "last_heartbeat_at": "2026-07-31 01:59:00",
+      "heartbeat_seq": 43,
+      "lease_expires_at": "2026-07-31 02:00:30",
+      "workflow_run_id": "wfr_hdIdOO4qzHSI06GP",
+      "workflow_stage": "implementation",
+      "liveness": "finished",
+      "currentStep": "작업 완료",
+      "lastActivityAt": "2026-07-31T01:58:37.472Z"
+    }
+  }
+}

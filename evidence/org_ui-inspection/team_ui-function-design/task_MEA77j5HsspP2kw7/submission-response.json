@@ -1,0 +1,605 @@
+{
+  "submittedAt": "2026-07-30T15:53:11.951Z",
+  "httpStatus": 200,
+  "body": {
+    "runId": "vrun_029cfa21-b9f4-46bb-a141-731ea6b61918",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "9ecfa037b0e1e3598650a46d2a26938085432ad76c8eaa38b4df9464196ee8c3"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "bcbf8512ed8a6b8a5a8953a28c49b6c14a879452709c386e66bfc26bf183ec25"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      }
+    ],
+    "evidenceDigest": "0e25afae86e173ae15fb637f7c9a4c2b4c59b594b717e31f744d2ccc2ebbb4f7",
+    "receiptId": "vrcpt_5cb748bf-cd32-4b8c-8557-5b180c2815b1",
+    "issuedAt": "2026-07-30T15:53:11.937Z"
+  },
+  "loopBefore": {
+    "httpStatus": 200,
+    "body": {
+      "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+      "originalRunId": "vrun_e37223a6-aa7c-4d36-858c-a8600acc8ddd",
+      "taskId": "task_MEA77j5HsspP2kw7",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-function-design",
+      "actorId": "codex",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "createdAt": "2026-07-30T15:21:54.179Z",
+      "updatedAt": "2026-07-30T15:21:54.179Z",
+      "actions": [
+        {
+          "id": "vaction_b4de165e596f958a1825d9ede1b0b501",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "completion_criteria is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: completion_criteria is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_ee5819361f0f33caca08672a67ad4671",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "empty_state_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: empty_state_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_ef42e59c7cbd68a1584c384691c7679e",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "failure_recovery_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: failure_recovery_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_00a1e9c5876f6e39a32510f74856d178",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "loading_state_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: loading_state_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_877e6483021873cc862ef0a838dc7e85",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "no_unsupported_derived_claims is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: no_unsupported_derived_claims is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_f9cdfba58d1b5056edde2fd3c7874a7d",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "normal_state_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: normal_state_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_52a8c3c28a287439d27cefb01df56fa8",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "permission_block_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: permission_block_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_72c6692209a396267f3d6c1a6188c785",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "measurement",
+          "failure": "explicit-task-contract-checks: target not met",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: explicit-task-contract-checks: target not met",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_789cfbd13d2122f451f1d402b9104ea6",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "optimization",
+          "failure": "regression guard did not pass",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_cfb109cc46f01dd5346507160ca19403",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "performance",
+          "failure": "task-output-contract-test: exitCode 1",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: task-output-contract-test: exitCode 1",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "attempts": []
+    }
+  },
+  "remediationAttempt": {
+    "httpStatus": 200,
+    "criteria": [
+      {
+        "actionId": "vaction_b4de165e596f958a1825d9ede1b0b501",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_ee5819361f0f33caca08672a67ad4671",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_ef42e59c7cbd68a1584c384691c7679e",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_00a1e9c5876f6e39a32510f74856d178",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_877e6483021873cc862ef0a838dc7e85",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_f9cdfba58d1b5056edde2fd3c7874a7d",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_52a8c3c28a287439d27cefb01df56fa8",
+        "evidenceHashes": [
+          "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      },
+      {
+        "actionId": "vaction_72c6692209a396267f3d6c1a6188c785",
+        "evidenceHashes": [
+          "9ecfa037b0e1e3598650a46d2a26938085432ad76c8eaa38b4df9464196ee8c3"
+        ]
+      },
+      {
+        "actionId": "vaction_789cfbd13d2122f451f1d402b9104ea6",
+        "evidenceHashes": [
+          "bcbf8512ed8a6b8a5a8953a28c49b6c14a879452709c386e66bfc26bf183ec25"
+        ]
+      },
+      {
+        "actionId": "vaction_cfb109cc46f01dd5346507160ca19403",
+        "evidenceHashes": [
+          "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+        ]
+      }
+    ],
+    "body": {
+      "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+      "originalRunId": "vrun_e37223a6-aa7c-4d36-858c-a8600acc8ddd",
+      "taskId": "task_MEA77j5HsspP2kw7",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-function-design",
+      "actorId": "codex",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_029cfa21-b9f4-46bb-a141-731ea6b61918",
+      "createdAt": "2026-07-30T15:21:54.179Z",
+      "updatedAt": "2026-07-30T15:53:11.947Z",
+      "actions": [
+        {
+          "id": "vaction_b4de165e596f958a1825d9ede1b0b501",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "completion_criteria is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: completion_criteria is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_ee5819361f0f33caca08672a67ad4671",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "empty_state_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: empty_state_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_ef42e59c7cbd68a1584c384691c7679e",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "failure_recovery_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: failure_recovery_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_00a1e9c5876f6e39a32510f74856d178",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "loading_state_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: loading_state_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_877e6483021873cc862ef0a838dc7e85",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "no_unsupported_derived_claims is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: no_unsupported_derived_claims is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_f9cdfba58d1b5056edde2fd3c7874a7d",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "normal_state_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: normal_state_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_52a8c3c28a287439d27cefb01df56fa8",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "goal",
+          "failure": "permission_block_design is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: permission_block_design is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_72c6692209a396267f3d6c1a6188c785",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "measurement",
+          "failure": "explicit-task-contract-checks: target not met",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: explicit-task-contract-checks: target not met",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_789cfbd13d2122f451f1d402b9104ea6",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "optimization",
+          "failure": "regression guard did not pass",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_cfb109cc46f01dd5346507160ca19403",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-function-design",
+          "institution": "performance",
+          "failure": "task-output-contract-test: exitCode 1",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: task-output-contract-test: exitCode 1",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_6873930c-ec33-44d0-b944-abc17d6866b2",
+          "loopId": "vloop_ccc47b3e-fe1f-45ad-b91a-663d47b28789",
+          "iteration": 1,
+          "actorId": "codex",
+          "runId": "vrun_029cfa21-b9f4-46bb-a141-731ea6b61918",
+          "criteria": [
+            {
+              "actionId": "vaction_b4de165e596f958a1825d9ede1b0b501",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_ee5819361f0f33caca08672a67ad4671",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_ef42e59c7cbd68a1584c384691c7679e",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_00a1e9c5876f6e39a32510f74856d178",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_877e6483021873cc862ef0a838dc7e85",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_f9cdfba58d1b5056edde2fd3c7874a7d",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_52a8c3c28a287439d27cefb01df56fa8",
+              "evidenceHashes": [
+                "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            },
+            {
+              "actionId": "vaction_72c6692209a396267f3d6c1a6188c785",
+              "evidenceHashes": [
+                "9ecfa037b0e1e3598650a46d2a26938085432ad76c8eaa38b4df9464196ee8c3"
+              ]
+            },
+            {
+              "actionId": "vaction_789cfbd13d2122f451f1d402b9104ea6",
+              "evidenceHashes": [
+                "bcbf8512ed8a6b8a5a8953a28c49b6c14a879452709c386e66bfc26bf183ec25"
+              ]
+            },
+            {
+              "actionId": "vaction_cfb109cc46f01dd5346507160ca19403",
+              "evidenceHashes": [
+                "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T15:53:11.947Z"
+        }
+      ]
+    }
+  },
+  "completionEvent": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "38a8135a-113e-44e0-a826-547aff300795",
+      "status": "task_complete"
+    }
+  }
+}

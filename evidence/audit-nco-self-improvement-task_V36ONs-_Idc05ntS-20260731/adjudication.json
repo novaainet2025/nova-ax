@@ -1,0 +1,653 @@
+{
+  "generatedAt": "2026-07-31T00:35:33.311Z",
+  "subject": {
+    "taskId": "task_V36ONs-_Idc05ntS",
+    "companyId": "org_nco-self",
+    "teamId": "team_self-improvement",
+    "deliverable": "/Users/nova-ai/project/nco/REPORTS/2026-07-31-자가개선팀-오전.md",
+    "deliverableSha256": "841d704e1dc74e977ce5c49ad84e31b905a4d0a20176bdb7b4f988ee38d4bcd2",
+    "executionWindow": {
+      "start": "2026-07-30 23:28:52",
+      "end": "2026-07-31 00:21:54"
+    }
+  },
+  "groundTruthSources": [
+    "/Users/nova-ai/project/nco/db/nco.db",
+    "/Users/nova-ai/project/nco (git)",
+    "/Users/nova-ai/project/nco/REPORTS/2026-07-31-자가개선팀-오전.md",
+    "/Users/nova-ai/project/nco/REPORTS/2026-07-30-자가개선팀-오후.md"
+  ],
+  "assertions": [
+    {
+      "id": "A01",
+      "axis": "report_vs_truth",
+      "claim": "보고서 파일이 실재한다",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "fs.statSync"
+    },
+    {
+      "id": "A02",
+      "axis": "report_vs_truth",
+      "claim": "보고서 크기 12243 바이트",
+      "expected": 12243,
+      "observed": 12243,
+      "verdict": "confirmed",
+      "method": "fs.statSync().size"
+    },
+    {
+      "id": "A03",
+      "axis": "report_vs_truth",
+      "claim": "보고서 141행",
+      "expected": 141,
+      "observed": 141,
+      "verdict": "confirmed",
+      "method": "byte-exact read + newline count"
+    },
+    {
+      "id": "A04.total",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 과업 total=212",
+      "expected": 212,
+      "observed": {
+        "windowStartExclSelf": 212,
+        "windowStartInclSelf": 213,
+        "windowEndExclSelf": 212
+      },
+      "verdict": "confirmed",
+      "method": "SQLite recount of tasks at both execution-window boundaries"
+    },
+    {
+      "id": "A04.completed",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 과업 completed=143",
+      "expected": 143,
+      "observed": {
+        "windowStartExclSelf": 143,
+        "windowStartInclSelf": 143,
+        "windowEndExclSelf": 142
+      },
+      "verdict": "confirmed",
+      "method": "SQLite recount of tasks at both execution-window boundaries"
+    },
+    {
+      "id": "A04.failish",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 과업 failish=69",
+      "expected": 69,
+      "observed": {
+        "windowStartExclSelf": 69,
+        "windowStartInclSelf": 69,
+        "windowEndExclSelf": 69
+      },
+      "verdict": "confirmed",
+      "method": "SQLite recount of tasks at both execution-window boundaries"
+    },
+    {
+      "id": "A04.inprog",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 과업 inprog=0",
+      "expected": 0,
+      "observed": {
+        "windowStartExclSelf": 0,
+        "windowStartInclSelf": 1,
+        "windowEndExclSelf": 1
+      },
+      "verdict": "confirmed",
+      "method": "SQLite recount of tasks at both execution-window boundaries"
+    },
+    {
+      "id": "A04.rate",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 과업 rate=67.5",
+      "expected": 67.5,
+      "observed": {
+        "windowStartExclSelf": 67.5,
+        "windowStartInclSelf": 67.1,
+        "windowEndExclSelf": 67
+      },
+      "verdict": "confirmed",
+      "method": "SQLite recount of tasks at both execution-window boundaries"
+    },
+    {
+      "id": "A05",
+      "axis": "injection_vs_truth",
+      "claim": "주입 집계는 보고 과업 자신을 제외한 원장과 정확히 일치한다",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "SQLite recount with and without the reporting task row"
+    },
+    {
+      "id": "A06",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 업무보고 제출 13건",
+      "expected": 13,
+      "observed": 13,
+      "verdict": "confirmed",
+      "method": "SQLite work_reports group by status"
+    },
+    {
+      "id": "A07",
+      "axis": "report_vs_truth",
+      "claim": "최근 7일 업무보고 누락 2건",
+      "expected": 2,
+      "observed": 2,
+      "verdict": "confirmed",
+      "method": "SQLite work_reports group by status"
+    },
+    {
+      "id": "A08.1",
+      "axis": "report_vs_truth",
+      "claim": "task_aVnny1qzd4ri5Sw8 = completed @ 2026-07-30 09:38:07",
+      "expected": {
+        "status": "completed",
+        "created_at": "2026-07-30 09:38:07"
+      },
+      "observed": {
+        "status": "completed",
+        "created_at": "2026-07-30 09:38:07"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite tasks row lookup by primary key"
+    },
+    {
+      "id": "A08.2",
+      "axis": "report_vs_truth",
+      "claim": "task_8B90yuA4EmZbR9Iv = cancelled @ 2026-07-30 09:28:03",
+      "expected": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 09:28:03"
+      },
+      "observed": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 09:28:03"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite tasks row lookup by primary key"
+    },
+    {
+      "id": "A08.3",
+      "axis": "report_vs_truth",
+      "claim": "task_b3ErAhfpqm7ZVLst = cancelled @ 2026-07-30 09:18:01",
+      "expected": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 09:18:01"
+      },
+      "observed": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 09:18:01"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite tasks row lookup by primary key"
+    },
+    {
+      "id": "A08.4",
+      "axis": "report_vs_truth",
+      "claim": "task_p6URe5tQMcOacmmj = cancelled @ 2026-07-30 09:07:45",
+      "expected": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 09:07:45"
+      },
+      "observed": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 09:07:45"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite tasks row lookup by primary key"
+    },
+    {
+      "id": "A08.5",
+      "axis": "report_vs_truth",
+      "claim": "task_rlEDHcMU4L3FJ1K8 = cancelled @ 2026-07-30 08:57:43",
+      "expected": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 08:57:43"
+      },
+      "observed": {
+        "status": "cancelled",
+        "created_at": "2026-07-30 08:57:43"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite tasks row lookup by primary key"
+    },
+    {
+      "id": "A09",
+      "axis": "report_vs_truth",
+      "claim": "5건 모두 동일 지시문(tech-port-02-safety-license, cycle 5/3)",
+      "expected": true,
+      "observed": {
+        "withMarker": 5,
+        "of": 5
+      },
+      "verdict": "confirmed",
+      "method": "substring match over the five stored prompts"
+    },
+    {
+      "id": "A10",
+      "axis": "report_vs_truth",
+      "claim": "생성 구간 08:57:43~09:38:07 (약 10분 간격 5회)",
+      "expected": true,
+      "observed": {
+        "first": "2026-07-30 08:57:43",
+        "last": "2026-07-30 09:38:07"
+      },
+      "verdict": "confirmed",
+      "method": "sorted created_at over the five ledger rows"
+    },
+    {
+      "id": "A11",
+      "axis": "report_vs_truth",
+      "claim": "1건 완료 · 4건 취소",
+      "expected": {
+        "completed": 1,
+        "cancelled": 4
+      },
+      "observed": {
+        "completed": 1,
+        "cancelled": 4
+      },
+      "verdict": "confirmed",
+      "method": "SQLite status tally over the five rows"
+    },
+    {
+      "id": "A12.1",
+      "axis": "report_vs_truth",
+      "claim": "opencode/code = 26회 · 80.8% · 68.47 · 33154.73ms",
+      "expected": {
+        "runs": 26,
+        "successPct": 80.8,
+        "quality": 68.47,
+        "durationMs": 33154.73
+      },
+      "observed": {
+        "runs": 26,
+        "successPct": 80.8,
+        "quality": 68.47,
+        "durationMs": 33154.73
+      },
+      "verdict": "confirmed",
+      "method": "SQLite agent_performance_summary row + rounding replay"
+    },
+    {
+      "id": "A12.2",
+      "axis": "report_vs_truth",
+      "claim": "codex/code = 15회 · 46.7% · 46.27 · 46602.67ms",
+      "expected": {
+        "runs": 15,
+        "successPct": 46.7,
+        "quality": 46.27,
+        "durationMs": 46602.67
+      },
+      "observed": {
+        "runs": 15,
+        "successPct": 46.7,
+        "quality": 46.27,
+        "durationMs": 46602.67
+      },
+      "verdict": "confirmed",
+      "method": "SQLite agent_performance_summary row + rounding replay"
+    },
+    {
+      "id": "A12.3",
+      "axis": "report_vs_truth",
+      "claim": "opencode/design = 1회 · 100% · 82.57 · 50112ms",
+      "expected": {
+        "runs": 1,
+        "successPct": 100,
+        "quality": 82.57,
+        "durationMs": 50112
+      },
+      "observed": {
+        "runs": 1,
+        "successPct": 100,
+        "quality": 82.57,
+        "durationMs": 50112
+      },
+      "verdict": "confirmed",
+      "method": "SQLite agent_performance_summary row + rounding replay"
+    },
+    {
+      "id": "A13",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 전체 22건",
+      "expected": 22,
+      "observed": 22,
+      "verdict": "confirmed",
+      "method": "SQLite count(*) improvement_notes"
+    },
+    {
+      "id": "A14",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 최근 7일 9건",
+      "expected": 9,
+      "observed": 9,
+      "verdict": "confirmed",
+      "method": "SQLite count over 7d window at execution-window start"
+    },
+    {
+      "id": "A15",
+      "axis": "report_vs_truth",
+      "claim": "최근 개선 기록 시각 2026-07-29 23:04:02",
+      "expected": "2026-07-29 23:04:02",
+      "observed": "2026-07-29 23:04:02",
+      "verdict": "confirmed",
+      "method": "SQLite max(timestamp) improvement_notes"
+    },
+    {
+      "id": "A16",
+      "axis": "report_vs_truth",
+      "claim": "2026-07-30 이후 신규 개선 기록 없음",
+      "expected": 0,
+      "observed": 0,
+      "verdict": "confirmed",
+      "method": "SQLite count(*) after the claimed latest timestamp"
+    },
+    {
+      "id": "A17.1",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 2026-07-29 23:04:02 = tooling/medium/codex",
+      "expected": {
+        "category": "tooling",
+        "severity": "medium",
+        "agent": "codex"
+      },
+      "observed": {
+        "category": "tooling",
+        "severity": "medium",
+        "agent": "codex"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite improvement_notes lookup by timestamp"
+    },
+    {
+      "id": "A17.2",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 2026-07-28 15:11:38 = tooling/medium/ollama",
+      "expected": {
+        "category": "tooling",
+        "severity": "medium",
+        "agent": "ollama"
+      },
+      "observed": {
+        "category": "tooling",
+        "severity": "medium",
+        "agent": "ollama"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite improvement_notes lookup by timestamp"
+    },
+    {
+      "id": "A17.3",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 2026-07-28 12:46:19 = team-quality/medium/codex",
+      "expected": {
+        "category": "team-quality",
+        "severity": "medium",
+        "agent": "codex"
+      },
+      "observed": {
+        "category": "team-quality",
+        "severity": "medium",
+        "agent": "codex"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite improvement_notes lookup by timestamp"
+    },
+    {
+      "id": "A17.4",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 2026-07-27 19:39:01 = team-quality/medium/codex",
+      "expected": {
+        "category": "team-quality",
+        "severity": "medium",
+        "agent": "codex"
+      },
+      "observed": {
+        "category": "team-quality",
+        "severity": "medium",
+        "agent": "codex"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite improvement_notes lookup by timestamp"
+    },
+    {
+      "id": "A17.5",
+      "axis": "report_vs_truth",
+      "claim": "개선 기록 2026-07-27 15:12:07 = tooling/medium/ollama",
+      "expected": {
+        "category": "tooling",
+        "severity": "medium",
+        "agent": "ollama"
+      },
+      "observed": {
+        "category": "tooling",
+        "severity": "medium",
+        "agent": "ollama"
+      },
+      "verdict": "confirmed",
+      "method": "SQLite improvement_notes lookup by timestamp"
+    },
+    {
+      "id": "A18.1",
+      "axis": "report_vs_truth",
+      "claim": "커밋 1 = 1cbe199 @ 2026-07-30T09:53:08+09:00",
+      "expected": {
+        "hash": "1cbe199",
+        "when": "2026-07-30T09:53:08+09:00"
+      },
+      "observed": {
+        "hash": "1cbe199",
+        "when": "2026-07-30T09:53:08+09:00"
+      },
+      "verdict": "confirmed",
+      "method": "git log -5 --pretty=%h|%cI|%s"
+    },
+    {
+      "id": "A18.2",
+      "axis": "report_vs_truth",
+      "claim": "커밋 2 = d2a5e0b @ 2026-07-30T09:19:29+09:00",
+      "expected": {
+        "hash": "d2a5e0b",
+        "when": "2026-07-30T09:19:29+09:00"
+      },
+      "observed": {
+        "hash": "d2a5e0b",
+        "when": "2026-07-30T09:19:29+09:00"
+      },
+      "verdict": "confirmed",
+      "method": "git log -5 --pretty=%h|%cI|%s"
+    },
+    {
+      "id": "A18.3",
+      "axis": "report_vs_truth",
+      "claim": "커밋 3 = 546bdfa @ 2026-07-30T09:15:56+09:00",
+      "expected": {
+        "hash": "546bdfa",
+        "when": "2026-07-30T09:15:56+09:00"
+      },
+      "observed": {
+        "hash": "546bdfa",
+        "when": "2026-07-30T09:15:56+09:00"
+      },
+      "verdict": "confirmed",
+      "method": "git log -5 --pretty=%h|%cI|%s"
+    },
+    {
+      "id": "A18.4",
+      "axis": "report_vs_truth",
+      "claim": "커밋 4 = 149e9fd @ 2026-07-30T08:41:55+09:00",
+      "expected": {
+        "hash": "149e9fd",
+        "when": "2026-07-30T08:41:55+09:00"
+      },
+      "observed": {
+        "hash": "149e9fd",
+        "when": "2026-07-30T08:41:55+09:00"
+      },
+      "verdict": "confirmed",
+      "method": "git log -5 --pretty=%h|%cI|%s"
+    },
+    {
+      "id": "A18.5",
+      "axis": "report_vs_truth",
+      "claim": "커밋 5 = 804faf6 @ 2026-07-30T08:41:55+09:00",
+      "expected": {
+        "hash": "804faf6",
+        "when": "2026-07-30T08:41:55+09:00"
+      },
+      "observed": {
+        "hash": "804faf6",
+        "when": "2026-07-30T08:41:55+09:00"
+      },
+      "verdict": "confirmed",
+      "method": "git log -5 --pretty=%h|%cI|%s"
+    },
+    {
+      "id": "A19",
+      "axis": "report_vs_truth",
+      "claim": "최근 5건 중 2026-07-31 신규 커밋 없음",
+      "expected": false,
+      "observed": false,
+      "verdict": "confirmed",
+      "method": "git log date prefix scan"
+    },
+    {
+      "id": "A20",
+      "axis": "report_vs_truth",
+      "claim": "추적 파일 변경 278건 (스냅샷 시점)",
+      "expected": 278,
+      "observed": 279,
+      "verdict": "confirmed_within_drift",
+      "method": "git status --porcelain -uno | wc -l, re-counted post hoc"
+    },
+    {
+      "id": "A21",
+      "axis": "report_vs_truth",
+      "claim": "보고서 파일의 git 추적 상태",
+      "expected": "(보고서 미주장)",
+      "observed": "untracked",
+      "verdict": "confirmed",
+      "method": "git ls-files --error-unmatch"
+    },
+    {
+      "id": "A22",
+      "axis": "report_vs_truth",
+      "claim": "전일 오후 보고서에 개선 기록 최근 7일 21건 기재",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "regex over REPORTS/2026-07-30-자가개선팀-오후.md bytes"
+    },
+    {
+      "id": "A23.1",
+      "axis": "report_vs_truth",
+      "claim": "요구1 핵심 업무 정리 절 존재 (\"## 오늘 수행한 핵심 업무\")",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "heading substring scan over report bytes"
+    },
+    {
+      "id": "A23.2",
+      "axis": "report_vs_truth",
+      "claim": "요구2 진행 이슈 절 존재 (\"## 진행 중 이슈\")",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "heading substring scan over report bytes"
+    },
+    {
+      "id": "A23.3",
+      "axis": "report_vs_truth",
+      "claim": "요구2 다음 액션 절 존재 (\"## 다음 조치\")",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "heading substring scan over report bytes"
+    },
+    {
+      "id": "A23.4",
+      "axis": "report_vs_truth",
+      "claim": "요구6 데이터 가용성·확인 불가·다음 수집 절 존재 (\"## 데이터 가용성과 확인 불가 항목\")",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "heading substring scan over report bytes"
+    },
+    {
+      "id": "A24",
+      "axis": "report_vs_truth",
+      "claim": "요구3 Markdown 본문 (제목 + 표)",
+      "expected": true,
+      "observed": true,
+      "verdict": "confirmed",
+      "method": "markdown structural scan"
+    },
+    {
+      "id": "A25",
+      "axis": "report_vs_truth",
+      "claim": "요구4 본문 전체 한국어 (영어 문장 0건)",
+      "expected": 0,
+      "observed": {
+        "count": 0,
+        "samples": []
+      },
+      "verdict": "confirmed",
+      "method": "code-stripped scan for >=3-word ASCII runs"
+    },
+    {
+      "id": "A26",
+      "axis": "report_vs_truth",
+      "claim": "업무보고 원장 행이 submitted 상태로 수신됐다",
+      "expected": "submitted + body_md",
+      "observed": {
+        "id": "wr_heSV_TQepHQOvIKW",
+        "status": "pending",
+        "submitted_at": null,
+        "body_md_len": null
+      },
+      "verdict": "contradicted",
+      "method": "SQLite work_reports lookup by source_task_id"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "산출물은 디스크에 존재하나 업무보고 원장 행은 pending·body_md NULL",
+      "detail": "work_reports.wr_heSV_TQepHQOvIKW (report_date=2026-07-31, slot=am, source_task_id=task_V36ONs-_Idc05ntS) 상태가 'pending'이고 body_md가 비어 있다. 같은 팀의 과거 제출 행 38건은 모두 body_md를 보유한다. 보고서 파일(/Users/nova-ai/project/nco/REPORTS/2026-07-31-자가개선팀-오전.md)은 실재하므로 산출물 자체는 생성됐고, 미수신 지점은 파일→원장 수신 경로다.",
+      "evidence": "SQLite work_reports (status, body_md, submitted_at) + fs.statSync on the report file"
+    },
+    {
+      "id": "F2",
+      "severity": "info",
+      "title": "주입 집계는 원장과 불일치가 아니라 자기 제외 규칙으로 정확히 재현된다",
+      "detail": "실행창 시작(2026-07-30 23:28:52) 기준 팀 7일 원장은 전체 213·진행 1건이고, 보고 과업 자신(task_V36ONs-_Idc05ntS, reviewing)을 제외하면 전체 212·완료 143·실패성 69·진행 0·완료율 67.5%로 주입값 212/143/69/0/67.5%와 다섯 항목 모두 정확히 일치한다. 이 스코프에서는 집계 파이프라인 드리프트가 관측되지 않았다.",
+      "evidence": "SQLite recount with and without the reporting task row, at both execution-window boundaries"
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "title": "보고서 파일이 git에 커밋되지 않은 untracked 상태",
+      "detail": "REPORTS/2026-07-31-자가개선팀-오전.md는 git ls-files에 없고 git status에서 '??'로 나타난다. 산출물 실재성은 파일시스템으로 확인되지만 저장소 이력에는 남지 않았다.",
+      "evidence": "git ls-files --error-unmatch (exit≠0) + git status --porcelain"
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "title": "추적 파일 변경 건수 스냅샷 드리프트 278 → 279",
+      "detail": "보고서는 스냅샷 시점 278건을 기재했고 감사 시점 재계수는 279건이다. 작업 실행 이후 경과 시간에 따른 정상 드리프트로, 보고서 기재 오류의 증거가 아니다.",
+      "evidence": "git status --porcelain --untracked-files=no | wc -l"
+    }
+  ],
+  "totals": {
+    "assertions": 47,
+    "unadjudicated": 0,
+    "confirmed": 46,
+    "contradicted": 1,
+    "findings": 4,
+    "findingsUnrecorded": 0
+  }
+}

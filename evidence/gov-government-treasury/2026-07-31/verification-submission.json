@@ -1,0 +1,153 @@
+{
+  "taskId": "task_M0FWfvo3IfcIOOy3",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-treasury",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-31/audit-artifact.json",
+    "expectedSha256": "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "treasury-independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:02:26.805Z",
+      "evidenceHash": "9e6ea1aa8925f85dd2652a3fd377faa88675a6ada4e0faa8b52652809f1dd19c"
+    }
+  },
+  "measurements": [
+    {
+      "name": "resolved-remediation-actions",
+      "unit": "actions",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "treasury-audit-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:02:32.365Z",
+        "evidenceHash": "1f77fb9f33fc8686d41bd738e3c792ef2eefbe7298c414910dedb120d284e59b"
+      }
+    },
+    {
+      "name": "open-remediation-loops",
+      "unit": "loops",
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "treasury-audit-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:02:32.365Z",
+        "evidenceHash": "1f77fb9f33fc8686d41bd738e3c792ef2eefbe7298c414910dedb120d284e59b"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 5533,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "7ea55710eead66217612f046d9fed962495be37084aabb8bc85673fba1df0641",
+      "provenance": {
+        "kind": "ci",
+        "producer": "treasury-audit-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:02:32.365Z",
+        "evidenceHash": "d8f6124edd11e23398cdf3aff8c1a2691454173b9e47674af85fa74d8fef201c"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "24d86b806de2cbd1e0315f3b29c0f578b41461856c185d104de144121c5cf83f",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "treasury-audit-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:02:32.365Z",
+      "evidenceHash": "24d86b806de2cbd1e0315f3b29c0f578b41461856c185d104de144121c5cf83f"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-direct-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+        "0729be4b9aacab11a12999b30cb7bb00c107f21226ed0f51d2953b0b3ab9afa5"
+      ]
+    },
+    {
+      "id": "independent-integrity-match",
+      "satisfied": true,
+      "evidenceHashes": [
+        "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+        "9e6ea1aa8925f85dd2652a3fd377faa88675a6ada4e0faa8b52652809f1dd19c"
+      ]
+    },
+    {
+      "id": "verification-suite-executed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7ea55710eead66217612f046d9fed962495be37084aabb8bc85673fba1df0641",
+        "d8f6124edd11e23398cdf3aff8c1a2691454173b9e47674af85fa74d8fef201c"
+      ]
+    },
+    {
+      "id": "treasury-scope-active",
+      "satisfied": true,
+      "evidenceHashes": [
+        "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+        "0729be4b9aacab11a12999b30cb7bb00c107f21226ed0f51d2953b0b3ab9afa5"
+      ]
+    },
+    {
+      "id": "remediation-loops-closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+        "1f77fb9f33fc8686d41bd738e3c792ef2eefbe7298c414910dedb120d284e59b"
+      ]
+    },
+    {
+      "id": "remediation-actions-resolved",
+      "satisfied": true,
+      "evidenceHashes": [
+        "11a055242561302f62994fe5714f5397d6af7bde3710c03bbc53b52556852c0d",
+        "1f77fb9f33fc8686d41bd738e3c792ef2eefbe7298c414910dedb120d284e59b"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "treasury-audit-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:02:32.365Z",
+      "evidenceHash": "164050cc7c94c54e1e88052768eeb004ec4f71af9bc9cabfc99698b476c4e8c8"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: final JSON state artifact with no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "treasury-audit-artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:02:32.365Z",
+      "evidenceHash": "6896fa313f9e5ad4ec797401d5b3e10b6496d88c5c8e0dc6e4831e06323e18fa"
+    }
+  }
+}

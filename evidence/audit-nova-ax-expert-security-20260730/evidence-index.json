@@ -1,0 +1,102 @@
+{
+  "producer": "nova-ax-axsec-evidence-collector",
+  "observedAt": "2026-07-30T08:50:06.642Z",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-expert-security",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/audit-nova-ax-expert-security-20260730/team-scope-evidence.json",
+    "sha256": "dd2ee32d9aeeccbd346b01ba0151a7c55ae51f75e73df439dd560abe8d53bb1a",
+    "byteSize": 13291
+  },
+  "metrics": {
+    "taskSuccessRatePct": {
+      "baseline": 10,
+      "current": 81.82,
+      "target": 80,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "basis": "raw completed/(completed+failed) over 72h, no exclusions applied"
+    },
+    "controlPlaneFailureCount": {
+      "baseline": 81,
+      "current": 2,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "explicit error-string predicate; every matched class is listed in failureBreakdown144h"
+    },
+    "workProductFailureCount": {
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "terminal failures that do NOT match the control-plane predicate"
+    },
+    "workReportSubmissionRatePct": {
+      "baseline": 75,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "basis": "(submitted+late)/(submitted+late+missed+pending) over 4d"
+    }
+  },
+  "testRuns": [
+    {
+      "name": "axsec-claim-reproduction",
+      "exitCode": 0,
+      "durationMs": 2026,
+      "commandHash": "495a7e8cffdccffaf734eaa9978cb7ff870a18d962ecd4c43af58536ece66150",
+      "outputHash": "9efd5596e6e306658c475622786eb868c03080896129d60f899e506e050c9bf4",
+      "stdoutBytes": 5604
+    },
+    {
+      "name": "axsec-negative-control",
+      "exitCode": 0,
+      "durationMs": 376,
+      "commandHash": "fcdc2b1d1c2ca0cf72bfb27e95af187ff0840c581a4f9df131bcc4b241684efd",
+      "outputHash": "9081284799b2a4caf122e2caad18d13068b2b9a9c971d7e30e89182dfe457b5d",
+      "stdoutBytes": 2612
+    }
+  ],
+  "regressionGuard": {
+    "sha256": "f82075f26929272739e5b0cfd43b5d39931028c80e067ee328d484c74ff7f146",
+    "passed": true
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-ax-expert-security-오후.md",
+      "relPath": "REPORTS/2026-07-27-ax-expert-security-오후.md",
+      "byteSize": 8075,
+      "sha256": "3f54cbde94f3462d27b57d68560864ba5d950441b6001ceb88ef336f54e03108"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-28-ax-expert-security-오전.md",
+      "relPath": "REPORTS/2026-07-28-ax-expert-security-오전.md",
+      "byteSize": 10069,
+      "sha256": "bb5e85216f8e1a93209a84299aa7e9cb0636ad0a733a23ead637d6bfb6123f4d"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-ax-expert-security-오전.md",
+      "relPath": "REPORTS/2026-07-29-ax-expert-security-오전.md",
+      "byteSize": 12689,
+      "sha256": "553929fe94ca4d6c28c0b1c688a0d90e37b5344e8ec6dc4e1f2de990f1d2e95e"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-30-ax-expert-security-오전.md",
+      "relPath": "REPORTS/2026-07-30-ax-expert-security-오전.md",
+      "byteSize": 14801,
+      "sha256": "e38bc6876e81855427f61b40595c504480aad1194d0c8ac360183fff151238b6"
+    }
+  ],
+  "residualFindings": [
+    "11 high/critical severity vulnerabilities remain unremediated in production dependencies (@mendable/firecrawl-js, @opentelemetry/auto-instrumentations-node, @opentelemetry/propagator-jaeger, @opentelemetry/sdk-node, axios, brace-expansion, fast-uri, fastify, find-my-way, form-data, ws); the team measured and disclosed them but has not upgraded them",
+    "13 high/critical when development dependencies are included (18 total)",
+    "on-disk mirrors exist for 4 of 8 reports submitted in the 4d window (50%) — afternoon-slot reports persist to the database only",
+    "9 lifetime work-report slots recorded as missed",
+    "195 lifetime terminal task failures, dominated by the claude-code circuit-breaker storm visible in failureBreakdown144h",
+    "1 security guard test file(s) are present but untracked in git: src/security/team-circuit-guard.test.ts",
+    "both current-window terminal failures are this audit directive's own dispatch attempts (task_yYhNxRaHWvC4QCGW=provider_unavailable: codex (half-open/generic); task_B7nACcvHobGUuKOn=queue_wait_timeout: provider claude-code busy for 1800000ms)"
+  ]
+}

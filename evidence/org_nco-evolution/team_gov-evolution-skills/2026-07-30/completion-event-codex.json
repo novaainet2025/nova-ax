@@ -1,0 +1,280 @@
+{
+  "receiptConsumption": {
+    "id": "vuse_d8878a4b-b852-46e4-bf4e-ab7afd2680c5",
+    "receiptId": "vrcpt_30bc779f-c56c-414a-ba11-7b4669802490",
+    "eventId": "ed0c10a0-6806-4dff-a610-1221207fab36",
+    "consumedAt": "2026-07-30T08:11:05.794Z"
+  },
+  "event": {
+    "id": "ed0c10a0-6806-4dff-a610-1221207fab36",
+    "timestamp": "2026-07-30T08:11:05.796Z",
+    "agentId": "codex",
+    "action": "task_complete",
+    "result": "6/6 approved, receipt consumed, remediation loop completed",
+    "taskId": "task_k3A4UTcYGBJpJZ_K",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-skills",
+    "receiptId": "vrcpt_30bc779f-c56c-414a-ba11-7b4669802490",
+    "metadataJson": "{\"verificationRunId\":\"vrun_97f607db-4aac-4078-9225-1a9b540b5008\",\"verificationLoopId\":\"vloop_0a1cf355-2725-4f79-9824-f4983774ab0e\",\"loopAttemptRunId\":\"vrun_571d80bd-9b91-4c69-8118-8de2f75321d8\",\"evidenceDigest\":\"eb133640f8eb0d27fc18be565349459a1189118e859b4ef1db6f35ccc42a6e4e\",\"evidenceDirectory\":\"/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30\",\"submissionSha256\":\"2429675b0256fe13eaf48728a9f02ab62abba1c959492dd4a15fc7738a9e2bac\",\"uiInspectionRequired\":false}"
+  },
+  "verificationRun": {
+    "id": "vrun_97f607db-4aac-4078-9225-1a9b540b5008",
+    "sequence": 110,
+    "taskId": "task_k3A4UTcYGBJpJZ_K",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-skills",
+    "actorId": "codex",
+    "taskType": "operations",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "eb133640f8eb0d27fc18be565349459a1189118e859b4ef1db6f35ccc42a6e4e",
+    "evidenceSummary": {
+      "artifact": {
+        "sha256": "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096",
+        "byteSize": 2446,
+        "visibleCharacters": 2153,
+        "contentType": "application/octet-stream",
+        "statusCode": 200,
+        "observedAt": "2026-07-30T08:11:05.791Z",
+        "draftSignals": []
+      },
+      "claimedArtifactHash": "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096",
+      "measurementEvidence": [
+        "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097"
+      ],
+      "testEvidence": [
+        "066e9759139070dac26a55490430895275f551139e1d88ffe0977dfdbd07d9b4"
+      ],
+      "requirementEvidence": [
+        "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096",
+        "f593665478cf669606377249713ff9e826ed19706bb6064578d4b698fffbb641",
+        "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097",
+        "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9",
+        "a612578e6ba8e3992c1e4d82df8cb049bdfd022459a12b1a2f775498d2e773e0"
+      ],
+      "uiInspection": {
+        "required": false,
+        "reason": "Machine classification: JSON operations audit artifact; no HTML or interactive UI surface.",
+        "provenance": {
+          "kind": "monitor",
+          "producer": "artifact-surface-classification-monitor",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T08:11:05.691Z",
+          "evidenceHash": "798a426d8baae2a7e69cd18e3db30709afc342f0a6573dc2f419ca14afd2bec8"
+        },
+        "artifactSignalsUi": false,
+        "workEvidenceDigest": null
+      },
+      "ignoredClaims": {
+        "selfReportedScorePresent": false,
+        "workJournalPresent": false
+      }
+    },
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "066e9759139070dac26a55490430895275f551139e1d88ffe0977dfdbd07d9b4"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096",
+          "f593665478cf669606377249713ff9e826ed19706bb6064578d4b698fffbb641",
+          "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097",
+          "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9",
+          "a612578e6ba8e3992c1e4d82df8cb049bdfd022459a12b1a2f775498d2e773e0"
+        ]
+      }
+    ],
+    "createdAt": "2026-07-30T08:11:05.774Z",
+    "requiredInstitutions": 6
+  },
+  "receipt": {
+    "receiptId": "vrcpt_30bc779f-c56c-414a-ba11-7b4669802490",
+    "runId": "vrun_97f607db-4aac-4078-9225-1a9b540b5008",
+    "taskId": "task_k3A4UTcYGBJpJZ_K",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-skills",
+    "actorId": "codex",
+    "evidenceDigest": "eb133640f8eb0d27fc18be565349459a1189118e859b4ef1db6f35ccc42a6e4e",
+    "issuedAt": "2026-07-30T08:11:05.774Z"
+  },
+  "remediationLoop": {
+    "loopId": "vloop_0a1cf355-2725-4f79-9824-f4983774ab0e",
+    "originalRunId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+    "taskId": "task_k3A4UTcYGBJpJZ_K",
+    "ownerCompanyId": "org_nco-evolution",
+    "ownerTeamId": "team_gov-evolution-skills",
+    "actorId": "cursor-agent",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+    "createdAt": "2026-07-30T07:55:36.050Z",
+    "updatedAt": "2026-07-30T07:57:57.756Z",
+    "actions": [
+      {
+        "id": "vaction_c8736df34155bb54370a8f4179e75ef3",
+        "loopId": "vloop_0a1cf355-2725-4f79-9824-f4983774ab0e",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "team_gov-evolution-skills",
+        "institution": "inspection",
+        "failure": "artifact observation failed: artifact path is outside approved verification roots",
+        "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+        "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "directly observed artifact SHA-256",
+          "new inspection result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_4960d56f59581690193e82c0301e6543",
+        "loopId": "vloop_0a1cf355-2725-4f79-9824-f4983774ab0e",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "team_gov-evolution-skills",
+        "institution": "validation",
+        "failure": "independent attestation does not match the observed artifact",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_81afc4af-5fdb-41c5-a07a-58ccae657a38",
+        "loopId": "vloop_0a1cf355-2725-4f79-9824-f4983774ab0e",
+        "iteration": 1,
+        "actorId": "cursor-agent",
+        "runId": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+        "criteria": [
+          {
+            "actionId": "vaction_c8736df34155bb54370a8f4179e75ef3",
+            "evidenceHashes": [
+              "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096"
+            ]
+          },
+          {
+            "actionId": "vaction_4960d56f59581690193e82c0301e6543",
+            "evidenceHashes": [
+              "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T07:57:57.756Z"
+      }
+    ]
+  },
+  "evidenceFiles": [
+    {
+      "role": "artifact",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/audit-artifact.json",
+      "sha256": "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096"
+    },
+    {
+      "role": "independent-integrity-attestation",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/independent-integrity-attestation.json",
+      "sha256": "f593665478cf669606377249713ff9e826ed19706bb6064578d4b698fffbb641"
+    },
+    {
+      "role": "machine-measurement",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/machine-measurement.json",
+      "sha256": "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097"
+    },
+    {
+      "role": "executed-test-output",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/verification-test-output.json",
+      "sha256": "066e9759139070dac26a55490430895275f551139e1d88ffe0977dfdbd07d9b4"
+    },
+    {
+      "role": "regression-guard",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/regression-guard.json",
+      "sha256": "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9"
+    },
+    {
+      "role": "ui-classification",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/ui-classification.json",
+      "sha256": "798a426d8baae2a7e69cd18e3db30709afc342f0a6573dc2f419ca14afd2bec8"
+    },
+    {
+      "role": "goal-attestation",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/goal-attestation.json",
+      "sha256": "a612578e6ba8e3992c1e4d82df8cb049bdfd022459a12b1a2f775498d2e773e0"
+    },
+    {
+      "role": "verification-submission",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/verification-submission-codex.json",
+      "sha256": "2429675b0256fe13eaf48728a9f02ab62abba1c959492dd4a15fc7738a9e2bac"
+    },
+    {
+      "role": "verification-decision",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/verification-decision-codex.json",
+      "sha256": "3be47c3f2da3df0311d6457c2a4407089b76cb8b1dd2162426c66f43449409bb"
+    }
+  ],
+  "checks": {
+    "activeScope": true,
+    "approvedRun": true,
+    "allSixInstitutions": true,
+    "receiptIssued": true,
+    "receiptConsumed": true,
+    "completionEventBound": true,
+    "loopCompleted": true,
+    "loopAttemptApproved": true,
+    "evidenceFilesRehashed": true
+  },
+  "unverifiedRemaining": []
+}

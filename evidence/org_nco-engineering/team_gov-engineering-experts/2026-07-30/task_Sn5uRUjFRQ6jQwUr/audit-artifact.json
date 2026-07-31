@@ -1,0 +1,288 @@
+{
+  "schema": "nova-ax.gov-engineering-experts-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T17:36:08.910Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-experts",
+    "teamName": "Expert Council and Research",
+    "directiveTaskId": "task_Sn5uRUjFRQ6jQwUr",
+    "directiveId": "vdir_9cbf0d4c-1de0-4d11-80f5-bc0f64d48c0d",
+    "workReportId": "audit_req_org_nco-engineering_team_gov-engineering-experts"
+  },
+  "subjectTask": {
+    "id": "task_Sn5uRUjFRQ6jQwUr",
+    "status": "reviewing",
+    "assigned_to": "ollama",
+    "team_id": "team_gov-engineering-experts",
+    "created_at": "2026-07-30 15:49:54",
+    "updated_at": "2026-07-30 17:32:45"
+  },
+  "evidenceSources": [
+    {
+      "id": "nco-task-store",
+      "uri": "/Users/nova-ai/project/nco/db/nco.db",
+      "access": "readonly sqlite",
+      "tier": "T1",
+      "note": "Team deliverables read as committed rows, independent of any agent's self-report"
+    },
+    {
+      "id": "ax-verification-store",
+      "uri": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+      "access": "readonly sqlite",
+      "tier": "T1",
+      "note": "Verification scope/run/loop state of the audited scope"
+    },
+    {
+      "id": "verification-suite",
+      "uri": "/Users/nova-ai/project/nova-ax :: npm run test:verification",
+      "access": "process execution",
+      "tier": "T1",
+      "note": "Exit code and duration measured by this collector, not reported by an agent"
+    }
+  ],
+  "workReportCompliance": {
+    "teamTaskStatusCounts": {
+      "cancelled": 3,
+      "completed": 21,
+      "failed": 1,
+      "reviewing": 1,
+      "running": 1
+    },
+    "completedDeliverables": 21,
+    "totalResponseBytes": 33240,
+    "workReportsFiled": 9,
+    "standingMissionsFiled": 8,
+    "reportingObligationMet": true
+  },
+  "deliverables": [
+    {
+      "taskId": "task_RKVjEE2ZNhUhc9dz",
+      "actor": "nvidia",
+      "completedAt": "2026-07-26 05:54:47",
+      "responseBytes": 1154,
+      "responseSha256": "490216a06e14ed01170c93236c232fa7a42f150128cbc8f6655f647b81eff3f3",
+      "promptSha256": "5b2442c3288a42112d8776ee9de88e521d71757e6c1f2f56416263dfc9a07ef5",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_jzgPxKutNpGvwW3l",
+      "actor": "nvidia",
+      "completedAt": "2026-07-26 10:08:01",
+      "responseBytes": 826,
+      "responseSha256": "008933ab18ce192d453891b67f717ea8cf9fdc254b45c7f591ac5f7408715137",
+      "promptSha256": "839ea33a64ada37a31e48fd77fedb882ab9154b5fb02fd376cdc338d139f7b0f",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_otGELlYWVMXsGSUH",
+      "actor": "nvidia",
+      "completedAt": "2026-07-26 15:37:28",
+      "responseBytes": 880,
+      "responseSha256": "8986449d41bedfe087820c88c4e3df4fef5c54dec27fca7f861cfb0e2fcd2980",
+      "promptSha256": "9ab96c349d8f615829c15e71d54fa74060ef03966ac62ed7fb3d7233f53ede84",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_eaHydvdwaCkntxz_",
+      "actor": "nvidia",
+      "completedAt": "2026-07-27 00:36:00",
+      "responseBytes": 1198,
+      "responseSha256": "2a2dba646b5d772f02e7b2a3bafb9ac2cd10b800383cdf7690f027f26f50de91",
+      "promptSha256": "97dbed47eae94dee3c68293c0ffd0ffec5cda132121a6318f82f689b823b48ef",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_oyecpYIfMWJkV9N4",
+      "actor": "agy",
+      "completedAt": "2026-07-27 05:32:05",
+      "responseBytes": 1376,
+      "responseSha256": "408332f28e7dae14a2f505cd65c1601abd8a2197842699527e83065ff163d902",
+      "promptSha256": "45253ba5f56ef8696c4c9d6afbb1141b8b9ca54ccc7873b5e63be40def9450c8",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_7sLpPkvY3LTWtdje",
+      "actor": "nvidia",
+      "completedAt": "2026-07-27 17:39:54",
+      "responseBytes": 761,
+      "responseSha256": "5cb68b795c9d6bb3305bb249b5c6d8c76039c27f168c97afafafcb4f8a9d97ee",
+      "promptSha256": "ac75bf085bc9d154cf9da52e87fddf27b9bb49c304b47bdfcb783e0b56aca7b5",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_E0IMvmqz-C6LPgr9",
+      "actor": "nvidia",
+      "completedAt": "2026-07-28 00:06:48",
+      "responseBytes": 2335,
+      "responseSha256": "376b443dfe94bb5f58ee9abc2e36d0b8cec64c8ad15d8553d970f23fa523ac8a",
+      "promptSha256": "b83427b2863fc008b88b06b3c5fb7cdf97ab727632bc5ab8d18e2ca46bea1206",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_NbMVuoLB2Hm8pUZ3",
+      "actor": "nvidia",
+      "completedAt": "2026-07-28 05:56:34",
+      "responseBytes": 301,
+      "responseSha256": "25fac42d7a85b226556767dfc6e0b5c71e6d7936f641006642e9f1befe2b71fd",
+      "promptSha256": "d72eb74dcc20e5d13fcf35f6be8cf9c755b74039fa3f4ca2410dc3261ac92045",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_4I3SjpMNVFzqhrlI",
+      "actor": "nvidia",
+      "completedAt": "2026-07-28 15:46:37",
+      "responseBytes": 890,
+      "responseSha256": "50296931406d2d158c340555c414018a22198f5202025f67dbcd4477cda112a6",
+      "promptSha256": "f1efed95c0beec123823209aff4ba3dc57bcb0b01b18c2017b87a96758ac0075",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_lcsbDue008YuOmF_",
+      "actor": "nvidia",
+      "completedAt": "2026-07-29 01:41:33",
+      "responseBytes": 137,
+      "responseSha256": "2996a369cd6da3b522cbc5393cf61750b59b0df3938d95fae56f7d8fd6d930c3",
+      "promptSha256": "88b0cf1861756ab70ab06a60cc21a8a5e47340bdc9635675f7f8ee6793645995",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_ZJ8b9crGbZzKTjq6",
+      "actor": "nvidia",
+      "completedAt": "2026-07-29 05:05:24",
+      "responseBytes": 2030,
+      "responseSha256": "f9d287021670f53bec0deee65d093c8d91e5ca37d972d4ea0c68add85e3f451d",
+      "promptSha256": "fe61a1676075a2c0d4133f9a7a804eacddd3818fd6a4c9de2ffca4b3f350c208",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_k0GmCce2V680OdRK",
+      "actor": "hermes",
+      "completedAt": "2026-07-29 22:02:51",
+      "responseBytes": 1395,
+      "responseSha256": "bc173455572d097022bac95e2a51d93e41bb530321554e621b58f7948ea49756",
+      "promptSha256": "5fba379bf2b5ed27607c8db57d8a4252a1fc2561eff48a0bc50d32967ec8988a",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_YeYY2fc1ZCLd-JI5",
+      "actor": "codex",
+      "completedAt": "2026-07-29 22:16:15",
+      "responseBytes": 1519,
+      "responseSha256": "714f1c026ddee9cc94a31b938fdddb9e28aada8f4b08d2aaf1502a8fda7d64bb",
+      "promptSha256": "e48ba0c9b1c6f34dd4edd59b86de4e399a31bbfad89556069b6cfff108296b67",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_gyIJDn5tYLKU7mqw",
+      "actor": "ollama",
+      "completedAt": "2026-07-29 23:12:00",
+      "responseBytes": 558,
+      "responseSha256": "5cefee5cbb0460c32f2d76e590f1de0dcc0b860c24131bedb336886a150c8283",
+      "promptSha256": "4d25fbdea79c1e4a68f5c6ecc7b71b35247ff4a4e5777ce12a228fa04d17d69d",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_5RAOmRDLb0E9hpgn",
+      "actor": "codex",
+      "completedAt": "2026-07-29 23:24:52",
+      "responseBytes": 2082,
+      "responseSha256": "1a4363b500791c71b6b867ab1480d7cfee2c141e6270fa3b1823c069dc10b192",
+      "promptSha256": "a5838107409ea1e8ec0aabb62dfd76a2fc2ff2563b386fb1db1cd3ac66ba04c9",
+      "kind": "standing-mission",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_LjOJz-b-35kjgMcY",
+      "actor": "opencode",
+      "completedAt": "2026-07-30 00:05:31",
+      "responseBytes": 2078,
+      "responseSha256": "97455948bf77e6d20e68f18caf405199c1954ffb025cfba2bc9bf4f230d9d90a",
+      "promptSha256": "29e04f17cbdee562c23bef00ff3f3d159cf7fd7dba635f367b2bb94ce26b6113",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_VnRyIpLck0IyNWJ2",
+      "actor": "hermes",
+      "completedAt": "2026-07-30 05:09:12",
+      "responseBytes": 1074,
+      "responseSha256": "ed595adca4ed610b92d4fe543ecee6146c5ca1e6bae8a8a0913f2d38588d7a5c",
+      "promptSha256": "b0c2f4d3d33bc8161089ec7341dd89c12ba5540451dece349df12cd57f41d231",
+      "kind": "work-report",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_tnk-vtOWPgm30de-",
+      "actor": "hermes",
+      "completedAt": "2026-07-30 06:18:38",
+      "responseBytes": 858,
+      "responseSha256": "b4a0a97031dd9e4dfbe48183bf4693dbed27ebc8983843c81fd2314c63805155",
+      "promptSha256": "fe93e797d19f3292b16bb8ab4d689b150ff16f1d976f0c0c59ebdf1cbf0b896f",
+      "kind": "audit-directive-response",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_fkg2kGfc81QUwgdR",
+      "actor": "cursor-agent",
+      "completedAt": "2026-07-30 11:05:41",
+      "responseBytes": 5110,
+      "responseSha256": "dd6340c3db8a96adaa484cb011d292ab1c77e25acdc86e4bf016308f3309bad2",
+      "promptSha256": "97ea4885785100aa572f14713aa2f2932b82d799a70979bcc7871cbaeba8b627",
+      "kind": "audit-directive-response",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_1lmetYyLSnIX8Dgg",
+      "actor": "cursor-agent",
+      "completedAt": "2026-07-30 12:08:39",
+      "responseBytes": 5675,
+      "responseSha256": "1e47219b603c881884fbd882f665a429893c743384abd2b6da87e2ae4b4de2fe",
+      "promptSha256": "97ea4885785100aa572f14713aa2f2932b82d799a70979bcc7871cbaeba8b627",
+      "kind": "audit-directive-response",
+      "evidenceTier": "T1"
+    },
+    {
+      "taskId": "task_RFGb-Yroi0NPOXmg",
+      "actor": "hermes",
+      "completedAt": "2026-07-30 13:50:42",
+      "responseBytes": 1003,
+      "responseSha256": "633ccbf0c98107ffd871ba79965a25b1174327577e226f1cca513a940596a424",
+      "promptSha256": "97ea4885785100aa572f14713aa2f2932b82d799a70979bcc7871cbaeba8b627",
+      "kind": "audit-directive-response",
+      "evidenceTier": "T1"
+    }
+  ],
+  "axScopeState": {
+    "source": "db/nova-ax.db (direct sqlite read)",
+    "scopeRegistered": true,
+    "priorRuns": 0,
+    "openLoops": 0,
+    "consumedReceipts": 0
+  },
+  "testEvidence": {
+    "command": "npm run test:verification",
+    "commandSha256": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+    "exitCode": 0,
+    "durationMs": 2417,
+    "testsPassed": 22,
+    "testsFailed": 0,
+    "outputSha256": "285ff2d342d5e8fd05b5436eadcefb87d4b6744760ab281b3e4f1712f6767522",
+    "outputBytes": 3328,
+    "logPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-engineering/team_gov-engineering-experts/2026-07-30/task_Sn5uRUjFRQ6jQwUr/verification-suite.log"
+  }
+}

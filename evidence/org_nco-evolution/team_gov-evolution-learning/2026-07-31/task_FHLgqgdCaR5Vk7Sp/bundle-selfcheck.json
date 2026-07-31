@@ -1,0 +1,49 @@
+{
+  "producer": "bundle-selfcheck-runner",
+  "observedAt": "2026-07-31T04:34:41.061Z",
+  "artifactSha": "cbc47c950fb2f3aa98f5806e3b4b90565f38c9c5de8876200d50743d5db7d900",
+  "adjudicationSha": "ad90016156b4514f1235137936c57c74065c0acc8332ee6aee87b6044c51fed3",
+  "defectCount": 0,
+  "defects": [],
+  "bindingDefectBaseline": {
+    "scope": {
+      "auditedTeamId": "team_gov-evolution-learning",
+      "auditedTeamRejectedRuns": 0,
+      "escalatedToCompany": true,
+      "companyId": "org_nco-evolution",
+      "companyRejectedRuns": 8
+    },
+    "totalFailureStrings": 24,
+    "byClass": {
+      "other": 16,
+      "artifact_observation": 4,
+      "attestation_mismatch": 4
+    },
+    "samples": [
+      "goal :: nco-evolution-company-scope-no-open-remediation-loop is not satisfied",
+      "validation :: mandatory UI inspection classification is missing",
+      "measurement :: nco_evolution_company_task_failures_24h: target not met",
+      "optimization :: regression guard did not pass",
+      "optimization :: nco_evolution_company_task_failures_24h: regression detected",
+      "goal :: nco-evolution-company-scope-kpi-targets-met is not satisfied",
+      "goal :: nco-evolution-company-scope-regression-free is not satisfied",
+      "validation :: mandatory UI inspection classification is missing",
+      "measurement :: nco_evolution_company_task_failures_24h: target not met",
+      "optimization :: regression guard did not pass",
+      "optimization :: nco_evolution_company_task_failures_24h: regression detected",
+      "goal :: nco-evolution-company-scope-kpi-targets-met is not satisfied",
+      "goal :: nco-evolution-company-scope-regression-free is not satisfied",
+      "validation :: mandatory UI inspection classification is missing",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: mandatory UI inspection classification is missing",
+      "validation :: independent attestation does not match the observed artifact",
+      "optimization :: no measured improvement over baseline",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact"
+    ]
+  }
+}

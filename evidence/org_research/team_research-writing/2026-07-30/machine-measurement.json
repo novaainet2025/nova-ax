@@ -1,0 +1,20 @@
+{
+  "producer": "nova-ax-writing-claim-verifier",
+  "observedAt": "2026-07-30T12:13:08.613Z",
+  "metric": {
+    "name": "writing-deliverable-claims-machine-verified",
+    "unit": "checks",
+    "baseline": 0,
+    "current": 37,
+    "target": 37,
+    "direction": "higher_is_better",
+    "sampleSize": 37
+  },
+  "baselineDerivation": {
+    "query": "SELECT COUNT(*), MAX(passed_institutions) FROM verification_runs WHERE company_id=? AND team_id=?",
+    "priorRuns": 0,
+    "priorApprovedRuns": 0,
+    "note": "no prior verification run existed for this scope, so the measured baseline of machine-verified deliverable claims is 0"
+  },
+  "openLoopsBefore": []
+}

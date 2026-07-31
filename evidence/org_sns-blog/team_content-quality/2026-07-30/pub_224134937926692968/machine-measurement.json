@@ -1,0 +1,85 @@
+{
+  "schema": "nova-ax.content-quality-measurement.v1",
+  "taskId": "pub_224134937926692968",
+  "documentId": "224134937926692968",
+  "producer": "nova-ax-content-quality-measurer-v2",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T13:41:14.822Z",
+  "source": {
+    "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/defi-failure-points.md",
+    "sha256": "e4c9273adadb02f6df7e541da6da83d5d81c29ab0be8a4003385a3a8a0669bc0",
+    "byteSize": 16046
+  },
+  "sampleSize": 10,
+  "metric": {
+    "name": "content_quality_score",
+    "unit": "points",
+    "baseline": 73,
+    "current": 100,
+    "target": 85,
+    "direction": "higher_is_better"
+  },
+  "checks": [
+    {
+      "id": "word-floor",
+      "observed": 2300,
+      "target": 2000,
+      "passed": true
+    },
+    {
+      "id": "section-depth",
+      "observed": 12,
+      "target": 10,
+      "passed": true
+    },
+    {
+      "id": "subsection-depth",
+      "observed": 2,
+      "target": 2,
+      "passed": true
+    },
+    {
+      "id": "government-authority-links",
+      "observed": 3,
+      "target": 3,
+      "passed": true
+    },
+    {
+      "id": "structured-risk-data",
+      "observed": 2,
+      "target": 2,
+      "passed": true
+    },
+    {
+      "id": "failure-point-coverage",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "audit-scope-controls",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "admin-control-disclosure",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "oracle-failure-controls",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "id": "risk-disclaimer",
+      "observed": true,
+      "target": true,
+      "passed": true
+    }
+  ],
+  "passed": true
+}

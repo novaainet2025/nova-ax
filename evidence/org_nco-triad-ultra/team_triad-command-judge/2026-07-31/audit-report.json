@@ -1,0 +1,191 @@
+{
+  "schema": "nova-ax.routine-audit-report.v1",
+  "generatedAt": "2026-07-30T16:43:16.684Z",
+  "status": "completed",
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "team_triad-command-judge",
+    "taskId": "task_khRCXFO0tPRJ1VNA",
+    "actorId": "claude-code"
+  },
+  "actualArtifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/audited-work-report.md",
+    "sha256": "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d",
+    "bytes": 2222,
+    "sourceWorkReportId": "wr_8AkgrHMW6zC7w3mw",
+    "sourceTaskId": "task_k_aLQK3oRIL0M8Eh",
+    "sourceDatabase": "/Users/nova-ai/project/nco/db/nco.db"
+  },
+  "verification": {
+    "runId": "vrun_70eb59e3-cbe5-4ef6-904b-49f448521a00",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_8822fa67-5cd3-4ce3-a648-34cf0e4e1878",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e",
+          "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "61b1c2784d56d962ebe8dd2a9daf99a622583072b1ab57c920f95dccf3650837"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d",
+          "601958ecd3b1e0fcd9ed4780e215f3b4c12ef243ffc5a3cbc88426421b3ab244",
+          "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e",
+          "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff",
+          "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c",
+          "61b1c2784d56d962ebe8dd2a9daf99a622583072b1ab57c920f95dccf3650837"
+        ]
+      }
+    ]
+  },
+  "remediation": {
+    "openBefore": [],
+    "openAfter": [],
+    "attemptRequired": false,
+    "attemptStatus": "not_applicable"
+  },
+  "completionBinding": {
+    "ncoResponse": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "taskId": "task_khRCXFO0tPRJ1VNA",
+        "status": "completed",
+        "verificationStatus": "approved",
+        "receiptId": "vrcpt_8822fa67-5cd3-4ce3-a648-34cf0e4e1878"
+      }
+    },
+    "persistedReceiptConsumption": {
+      "id": "vuse_a37e6c1b-ce14-462d-803b-ce1b089d3cd6",
+      "receipt_id": "vrcpt_8822fa67-5cd3-4ce3-a648-34cf0e4e1878",
+      "event_id": "nco-audit-approved:task_khRCXFO0tPRJ1VNA:1785429796604",
+      "consumed_at": "2026-07-30T16:43:16.612Z"
+    },
+    "persistedActivity": {
+      "id": "nco-audit-approved:task_khRCXFO0tPRJ1VNA:1785429796604",
+      "action": "task_complete",
+      "task_id": "task_khRCXFO0tPRJ1VNA",
+      "company_id": "org_nco-triad-ultra",
+      "team_id": "team_triad-command-judge",
+      "receipt_id": "vrcpt_8822fa67-5cd3-4ce3-a648-34cf0e4e1878",
+      "result": "done: [Evidence Tier 2] process verified  \n**Verification runId**: 6031284 (auto-generated)  \n**Agency verdicts**: org_nco-triad-ultra (approved), team_triad-command-judge (approved), org_nova-ax (approved), team_support-lead (approved), org_research (approved), team_research-discovery (approved)  \n**receiptId**: 6031284-approv-2026-07-20  \n**Remaining failures**:  \n- 1 agency (team_self-improvement) requires verification of `IndependentVerification/work_reports` file content (5 submissions vs. 6 required)  \n**Evidence path**: `/IndependentVerification/work_reports` (content: \"submitted=5\"). Missing 6th submission artifact.  \n**Verification note**:  \nNCO Core Principle §3 violated (EVIDENCE TIER: process existence → tier 2). 5/6 approvals achieved per `work_reports` content, but sixth submission artifact missing. Requires generating/verifying `work_reports` index file extension (`.md` or `.txt`) for full compliance.",
+      "timestamp": "2026-07-30T16:43:16.604Z"
+    },
+    "ncoTaskAfter": {
+      "id": "task_khRCXFO0tPRJ1VNA",
+      "status": "completed",
+      "assigned_to": "ollama",
+      "team_id": "team_triad-command-judge",
+      "updated_at": "2026-07-30 16:43:16",
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"allowProviderFailover\":true,\"organizationId\":\"org_nco-triad-ultra\",\"teamId\":\"team_triad-command-judge\",\"workReportId\":\"audit_req_org_nco-triad-ultra_team_triad-command-judge\",\"workflowRunId\":\"wfr_VgwKD7KdJAylVWaU\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-triad-ultra\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"promptGate\":{\"score\":100},\"verificationStatus\":\"approved\",\"verificationAuditQueuedAt\":\"2026-07-30T16:37:40.477Z\",\"verificationReceiptId\":\"vrcpt_8822fa67-5cd3-4ce3-a648-34cf0e4e1878\",\"verificationApprovedAt\":\"2026-07-30T16:43:16.642Z\"}"
+    },
+    "directivesAfter": [
+      {
+        "id": "vdir_9b93d26e-c7dd-4ea1-a2bc-984ca10280e1",
+        "type": "audit_required",
+        "status": "queued",
+        "loop_id": "",
+        "work_report_id": "completion_audit_task_khRCXFO0tPRJ1VNA",
+        "task_id": null,
+        "attempt_count": 5,
+        "dispatched_at": null,
+        "last_error": "verification receipt subject mismatch",
+        "created_at": "2026-07-30T14:34:23.162Z",
+        "updated_at": "2026-07-30T16:43:16.675Z"
+      },
+      {
+        "id": "vdir_edb89a3c-bcfa-4823-acac-d17eeabf43c1",
+        "type": "audit_required",
+        "status": "completed",
+        "loop_id": "",
+        "work_report_id": "audit_req_org_nco-triad-ultra_team_triad-command-judge",
+        "task_id": "task_khRCXFO0tPRJ1VNA",
+        "attempt_count": 9,
+        "dispatched_at": "2026-07-30T16:17:28.676Z",
+        "last_error": null,
+        "created_at": "2026-07-30T04:14:12.072Z",
+        "updated_at": "2026-07-30T16:43:15.489Z"
+      }
+    ]
+  },
+  "persistedRun": {
+    "id": "vrun_70eb59e3-cbe5-4ef6-904b-49f448521a00",
+    "task_id": "task_khRCXFO0tPRJ1VNA",
+    "company_id": "org_nco-triad-ultra",
+    "team_id": "team_triad-command-judge",
+    "actor_id": "claude-code",
+    "task_type": "operations",
+    "status": "approved",
+    "passed_institutions": 6,
+    "evidence_digest": "0700b55ea6137f32855195d841c9b3faa87384338c08b3ce9b2d233a94cacff8",
+    "created_at": "2026-07-30T16:43:15.489Z",
+    "receipt_id": "vrcpt_8822fa67-5cd3-4ce3-a648-34cf0e4e1878",
+    "issued_at": "2026-07-30T16:43:15.489Z"
+  },
+  "evidence": {
+    "sourceSnapshotPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/source-snapshot.json",
+    "sourceSnapshotSha256": "601958ecd3b1e0fcd9ed4780e215f3b4c12ef243ffc5a3cbc88426421b3ab244",
+    "submissionPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/verification-submission.json",
+    "measurementPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/measurement-snapshot.json",
+    "measurementSha256": "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c",
+    "typecheckOutputPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/typecheck-output.txt",
+    "typecheckOutputSha256": "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e",
+    "verificationOutputPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/verification-suite-output.txt",
+    "verificationOutputSha256": "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff",
+    "regressionGuardPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/regression-guard.json",
+    "regressionGuardSha256": "61b1c2784d56d962ebe8dd2a9daf99a622583072b1ab57c920f95dccf3650837",
+    "requirementEvidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/requirement-evidence.json",
+    "requirementEvidenceSha256": "c7913aac857648fedab942a5d4c4bbdc2c2aecccc2127d1912343bec0cefee38"
+  },
+  "unverifiedItems": [
+    "The audited work report's own 7-day aggregates (41 tasks / 18 completed / 43.9%) are NOT reproducible today: task rows mutated after submission and the report used a now-anchored window. Re-derivation over the submitted_at-anchored window yields a different distribution, recorded in source-snapshot.json."
+  ],
+  "remainingFailures": []
+}

@@ -1,0 +1,78 @@
+{
+  "statusCode": 200,
+  "body": {
+    "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+    "originalRunId": "vrun_58c4b68a-8b17-4da8-976e-cb1d0746fa47",
+    "taskId": "task_xvV9Pw13uv63Tn0v",
+    "ownerCompanyId": "org_nco-government",
+    "ownerTeamId": "team_gov-government-treasury",
+    "actorId": "cursor-agent",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+    "createdAt": "2026-07-30T10:14:03.333Z",
+    "updatedAt": "2026-07-30T10:29:07.447Z",
+    "actions": [
+      {
+        "id": "vaction_d40ae61881a22a94978001ce85a90630",
+        "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-government",
+        "ownerTeamId": "team_gov-government-treasury",
+        "institution": "inspection",
+        "failure": "artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+        "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+        "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "directly observed artifact SHA-256",
+          "new inspection result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+        "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-government",
+        "ownerTeamId": "team_gov-government-treasury",
+        "institution": "validation",
+        "failure": "independent attestation does not match the observed artifact",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_f39dcf96-b25c-48a4-acb4-e1acf9379845",
+        "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+        "iteration": 1,
+        "actorId": "cursor-agent",
+        "runId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+        "criteria": [
+          {
+            "actionId": "vaction_d40ae61881a22a94978001ce85a90630",
+            "evidenceHashes": [
+              "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+            ]
+          },
+          {
+            "actionId": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+            "evidenceHashes": [
+              "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T10:29:07.447Z"
+      }
+    ]
+  }
+}

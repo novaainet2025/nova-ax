@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "command": "npm run qa:all",
+  "cwd": "/Users/nova-ai/project/nova-cli",
+  "gitHead": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+  "exitCode": 0,
+  "durationMs": 65404,
+  "testsPassed": 596,
+  "testsTotal": 596,
+  "testFilesPassed": 63,
+  "stages": [
+    {
+      "name": "test",
+      "present": true
+    },
+    {
+      "name": "typecheck",
+      "present": true
+    },
+    {
+      "name": "qa:matrix",
+      "present": true
+    },
+    {
+      "name": "qa:shell",
+      "present": true
+    },
+    {
+      "name": "qa:shell:live",
+      "present": true
+    },
+    {
+      "name": "qa:models",
+      "present": true
+    }
+  ],
+  "logSha256": "d8704792cc512771e4ce6089c9ea3c5ab3abcf33d90155ee7bbbc6b67883c814",
+  "attemptNumber": 1,
+  "retriesUsed": 0,
+  "knownFlake": {
+    "stage": "qa:matrix",
+    "cause": "hardcoded 5000ms timeout on the NCO /api/ai-providers/enabled fetch",
+    "status": "still open — not fixed by this cycle; it did not trip on this run"
+  },
+  "producer": "nova-cli-qa-suite-runner",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T23:38:01.336Z"
+}

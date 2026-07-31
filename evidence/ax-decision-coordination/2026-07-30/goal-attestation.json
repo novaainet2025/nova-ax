@@ -1,0 +1,53 @@
+{
+  "producer": "ax-decision-goal-verifier",
+  "observedAt": "2026-07-30T05:27:46.286Z",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-decision-coordination-2026"
+  },
+  "requirements": [
+    {
+      "id": "deliverables-directly-observed",
+      "satisfied": true,
+      "detail": "3 report files, 22 assertions, verdict PASS",
+      "evidenceHashes": [
+        "62b694716a80d9ff2f5bb2157decee9e6ee6a82431603f7c77425eab3785d643",
+        "a3ddb7377c3a8df09c33c4ecc7c56b61ef3fcd18940bde0e4e09a9c444c5e9e2",
+        "46189853240a66875db54846f860973802f0537f398b4ec8122d96cd255c7a66",
+        "338d895af406b08fc6935f27b960e0ae41b2359a5f10125396f5436323743aa8"
+      ]
+    },
+    {
+      "id": "machine-metrics-meet-targets",
+      "satisfied": true,
+      "detail": "4 metrics from /Users/nova-ai/project/nco/db/nco.db, regression guard true",
+      "evidenceHashes": [
+        "6e200a6219895f0ef73d162d2e1130444b88c2f7c4d2d65285c9fd998e7435ed",
+        "e5ff3c54ddae665cf13d27280a19596a0c5ac5a3abd280cfef85cae24d2e9f87"
+      ]
+    },
+    {
+      "id": "verification-suite-executed",
+      "satisfied": true,
+      "detail": "exit 0, 15 unit assertions passed",
+      "evidenceHashes": [
+        "7096935f807749c5f40951c9624e1403207f8652a7ccd210b949f850a1336b5b"
+      ]
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "HTTP 200, 0 open loops of 0 total",
+      "evidenceHashes": [
+        "b2d28f6d0f1c06330cd36552e9fdd7f5f9a0fa92a61e28f84e6abbf5c6878857"
+      ]
+    }
+  ],
+  "openRemediationLoops": [],
+  "loopQuery": {
+    "url": "http://127.0.0.1:6300/api/verification/loops?companyId=org_nova-ax&teamId=team_ax-decision-coordination-2026",
+    "httpStatus": 200,
+    "evidenceHash": "b2d28f6d0f1c06330cd36552e9fdd7f5f9a0fa92a61e28f84e6abbf5c6878857"
+  },
+  "verdict": "PASS"
+}

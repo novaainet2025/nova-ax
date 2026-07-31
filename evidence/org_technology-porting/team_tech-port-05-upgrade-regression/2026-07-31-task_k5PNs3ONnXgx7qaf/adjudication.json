@@ -1,0 +1,250 @@
+{
+  "subject": "task_k5PNs3ONnXgx7qaf",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-05-upgrade-regression",
+  "workReportId": "wr_ulNTf-FxFuqWBQ9X",
+  "auditedAt": "2026-07-31T03:57:38.766Z",
+  "totals": {
+    "upheld": 11,
+    "contradicted": 0,
+    "unadjudicated": 0,
+    "findings": 4
+  },
+  "adjudications": [
+    {
+      "id": "C01",
+      "claim": "원본 작업 status=reviewing 이고 completed_at=null 이며 verificationStatus=pending",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "completedAt": null,
+        "verificationStatus": "pending",
+        "source": "nco.db tasks"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "workReportId=wr_ulNTf-FxFuqWBQ9X 가 metadata에 기록되어 있다",
+      "verdict": "upheld",
+      "evidence": {
+        "workReportId": "wr_ulNTf-FxFuqWBQ9X",
+        "source": "nco.db tasks.metadata_json"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "업무보고 원장이 수신되어 body가 비어 있지 않다 (status in submitted|late)",
+      "verdict": "upheld",
+      "evidence": {
+        "id": "wr_ulNTf-FxFuqWBQ9X",
+        "status": "submitted",
+        "bodyLen": 1319,
+        "submittedAt": "2026-07-31T03:53:32.604Z",
+        "latenessMinutes": 84,
+        "source": "nco.db work_reports"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "업무보고 bodyMd는 원본 tasks.response와 길이·접두가 일치한다",
+      "verdict": "upheld",
+      "evidence": {
+        "responseLen": 1319,
+        "bodyLen": 1319,
+        "bodyPrefix": "done: [근거 등급 1] 제공된 실데이터와 아래 수치를 직접 대조해 확인했습니다.\n\n# 2026년 7월 31일 오전 업무보고\n\n- 팀: 05 Upgrade Regression\n- 조직 경로: `nova-ax/te",
+        "responseSha256": "69908fc9e73b9fb2a72798666e598c1f22fa7e32007c1a1ad5e4d97fc4f89607",
+        "source": "nco.db cross-check"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "task_k5PNs3ONnXgx7qaf에 대한 Nova-AX verification_runs 행이 없다 (감사 전 상태)",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [],
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "팀·대상에 열린 remediation loop가 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0,
+        "loops": [
+          {
+            "id": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "status": "completed",
+            "task_id": "task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+            "created_at": "2026-07-30T17:49:10.565Z",
+            "updated_at": "2026-07-30T17:51:33.804Z"
+          },
+          {
+            "id": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "status": "completed",
+            "task_id": "task_tech-port-05-upgrade-regression",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_de46d3e7-eb03-48a7-afff-44ef370e5550",
+            "created_at": "2026-07-30T17:49:38.059Z",
+            "updated_at": "2026-07-30T17:51:33.792Z"
+          },
+          {
+            "id": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+            "status": "completed",
+            "task_id": "task_D6crgVsaiBoRPQIs",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_c525929e-e831-462c-911b-9c6a51d3328c",
+            "created_at": "2026-07-30T21:59:02.207Z",
+            "updated_at": "2026-07-31T01:38:05.502Z"
+          },
+          {
+            "id": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+            "status": "completed",
+            "task_id": "task_6FKWFMV3v0TfRu9e",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_fdd4cccd-9448-493a-ad2f-b26716215362",
+            "created_at": "2026-07-30T22:53:17.316Z",
+            "updated_at": "2026-07-31T01:39:44.923Z"
+          }
+        ],
+        "source": "nova-ax.db verification_loops"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "대상 응답은 제공된 실데이터 수치(71/24/36/11/33.8%/12·2)를 그대로 인용했다",
+      "verdict": "upheld",
+      "evidence": {
+        "claims": {
+          "claimsTasks71": true,
+          "claimsCompleted24": true,
+          "claimsFailed36": true,
+          "claimsProgress11": true,
+          "claimsCompletion338": true,
+          "claimsWorkReports": true,
+          "claimsCursorCode100": true,
+          "claimsCodex467": true,
+          "claimsHermesZero": true,
+          "claimsKoreanOnly": true,
+          "claimsNextAction": true
+        },
+        "note": "실데이터는 프롬프트 스냅샷; 현재 재조회 수치는 스냅샷 이후 변동 가능",
+        "source": "tasks.response regex"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "감사 지시가 subjectTaskId로 원장에 존재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "directive": {
+          "id": "vdir_ce212401-ea5e-423e-a701-da661c3b94d9",
+          "status": "dispatched",
+          "task_id": "task__2Ag7iSCL50Tp4uz",
+          "work_report_id": "completion_audit_task_k5PNs3ONnXgx7qaf",
+          "subject_task_id": "task_k5PNs3ONnXgx7qaf",
+          "type": "audit_required",
+          "dispatched_at": "2026-07-31T03:42:43.739Z",
+          "attempt_count": 3,
+          "last_error": null
+        },
+        "expectedDirectiveId": "vdir_ce212401-ea5e-423e-a701-da661c3b94d9",
+        "source": "nova-ax.db verification_directives"
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "대상 응답이 cursor-agent/codex 성과·hermes 0 집계·다음 액션을 명시했다",
+      "verdict": "upheld",
+      "evidence": {
+        "claims": {
+          "claimsTasks71": true,
+          "claimsCompleted24": true,
+          "claimsFailed36": true,
+          "claimsProgress11": true,
+          "claimsCompletion338": true,
+          "claimsWorkReports": true,
+          "claimsCursorCode100": true,
+          "claimsCodex467": true,
+          "claimsHermesZero": true,
+          "claimsKoreanOnly": true,
+          "claimsNextAction": true
+        },
+        "source": "tasks.response"
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "live HTTP로 subject·oversight·work-reports 조회가 성공했다",
+      "verdict": "upheld",
+      "evidence": {
+        "task": {
+          "exitCode": 0,
+          "outputHash": "362d12783bcb80f823ce710db61eae4196028055a7dab256b34024bf11fc2742"
+        },
+        "oversight": {
+          "exitCode": 0,
+          "outputHash": "22fa451648fcea9570e3472733bdac350eceb33c79038b5fde3dc3d893cdc6e2"
+        },
+        "workReports": {
+          "exitCode": 0,
+          "outputHash": "ae4b362ca4d9f755c2d5ac3ba839e4ca696f226460d92717482752a4a243c81c"
+        },
+        "source": "curl HTTP probes"
+      }
+    },
+    {
+      "id": "C11",
+      "claim": "검증 스코프가 활성이다",
+      "verdict": "upheld",
+      "evidence": {
+        "scope": {
+          "company_id": "org_technology-porting",
+          "team_id": "team_tech-port-05-upgrade-regression",
+          "team_name": "05 Upgrade Regression",
+          "active": 1,
+          "source": "nco",
+          "last_seen_at": "2026-07-31T03:55:15.334Z"
+        },
+        "source": "nova-ax.db verification_scopes"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "업무보고가 due 이후 수신됐다 (was_missed→submitted)",
+      "detail": "wr=wr_ulNTf-FxFuqWBQ9X status=submitted lateness_minutes=84 due_at=2026-07-31T02:30:00.000Z submitted_at=2026-07-31T03:53:32.604Z.",
+      "claims": [
+        "C03"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "대상 task에 대한 Nova-AX 검증 실행이 아직 없다",
+      "detail": "task_k5PNs3ONnXgx7qaf verification_runs=0. 6/6 통과를 위해 새 POST /api/verification/runs 가 필요하다.",
+      "claims": [
+        "C05"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "원본 작업이 reviewing/pending — 영수증 결박 필요",
+      "detail": "task_k5PNs3ONnXgx7qaf completed_at=null. NCO POST /api/tasks/task_k5PNs3ONnXgx7qaf/verification 결박이 필요하다.",
+      "claims": [
+        "C01"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "팀 스코프에 latest=rejected task 그룹이 남아 있다",
+      "detail": "unresolved latest rejected task groups=1: task_test123/vrun_ee569c65-bdb4-4a8e-bdfa-acec9d4b82bf. Subject 6/6과 별도로 스코프 준수(compliantScopes)를 막는다.",
+      "claims": [
+        "C06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "taskId": "task_dIPG4q24hkunOiqI",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-ax-design",
+  "actorId": "hermes",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_dIPG4q24hkunOiqI/audit-deliverable.json",
+    "expectedSha256": "65b92541981071321945bc1d64292dabb759962415cb6771f674109037687940",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "65b92541981071321945bc1d64292dabb759962415cb6771f674109037687940",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:22.962Z",
+      "evidenceHash": "65b92541981071321945bc1d64292dabb759962415cb6771f674109037687940"
+    }
+  },
+  "measurements": [
+    {
+      "name": "axdesign-completion-prerequisite-checks",
+      "unit": "passed-checks",
+      "baseline": 0,
+      "current": 17,
+      "target": 17,
+      "direction": "higher_is_better",
+      "sampleSize": 17,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "sqlite-filesystem-prerequisite-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:22.962Z",
+        "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+      }
+    },
+    {
+      "name": "axdesign-work-product-claims-corroborated",
+      "unit": "corroborated-claims",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "report-claim-database-crosscheck",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:22.962Z",
+        "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+      }
+    },
+    {
+      "name": "axdesign-evidence-mutation-detections",
+      "unit": "detected-mutations",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "deliverable-mutation-negative-control",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:22.962Z",
+        "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+      }
+    },
+    {
+      "name": "axdesign-open-remediation-loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "verification-loop-state-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:22.962Z",
+        "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "axdesign-completion-prerequisite-suite",
+      "exitCode": 0,
+      "durationMs": 2114,
+      "commandHash": "1ce60df21b5871dd3a4d752c5bd30b40d408caf24f8fcf88152ed17c854d4444",
+      "outputHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:16:22.962Z",
+        "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "axdesign-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:22.962Z",
+      "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+    }
+  },
+  "requirements": [
+    {
+      "id": "axdesign_work_product_exists_and_is_intact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+        "e68e4b0c52b3e8f87c7d1cf75b380d7471a9f75f3c3100f932211d1fdf7437d9"
+      ]
+    },
+    {
+      "id": "axdesign_work_product_claims_corroborated_by_database",
+      "satisfied": true,
+      "evidenceHashes": [
+        "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+        "7ac02ac945b59c63baeecd16ae932a7fa8851c95be1f0dfc930b879a996dfdd7"
+      ]
+    },
+    {
+      "id": "axdesign_remediation_loops_closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+        "65b92541981071321945bc1d64292dabb759962415cb6771f674109037687940"
+      ]
+    },
+    {
+      "id": "axdesign_completion_binding_prerequisites",
+      "satisfied": true,
+      "evidenceHashes": [
+        "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+        "7ac02ac945b59c63baeecd16ae932a7fa8851c95be1f0dfc930b879a996dfdd7"
+      ]
+    },
+    {
+      "id": "axdesign_evidence_independent_of_self_report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b",
+        "65b92541981071321945bc1d64292dabb759962415cb6771f674109037687940"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "axdesign-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:22.962Z",
+      "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited work product is a machine-generated JSON/script evidence bundle read from the filesystem. The independent probe observed no HTML artifact, no browser-rendered surface, and no UI file mutated by this task, so no UI inspection surface exists.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:16:22.962Z",
+      "evidenceHash": "042a60966c2fc12c8f01a95b63314d86de16a059fa5c35e9f3ed05d0e731b58b"
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "subject": {
+    "id": "task_2lFq2b1hGxM4xkrV",
+    "status": "reviewing",
+    "assignee": "hermes",
+    "teamId": "team_gov-assurance-redteam",
+    "responseChars": 843,
+    "responseSha256": "c6a1f1cc8c40262994c3cede5598bdad7cd71d2012f0fc7842fee7582621a04b",
+    "completedAt": null,
+    "verificationStatus": "pending",
+    "workReportId": "wr_sNno-HWImzmHM7td",
+    "createdAt": "2026-07-31 01:46:43",
+    "updatedAt": "2026-07-31 03:21:06"
+  },
+  "workReport": {
+    "id": "wr_sNno-HWImzmHM7td",
+    "status": "late",
+    "submitted_at": "2026-07-31T03:17:23.663Z",
+    "lateness_minutes": 48,
+    "due_at": "2026-07-31T02:30:00.000Z",
+    "title": "Red Team and Adversarial Review 업무보고 — 2026-07-31 AM",
+    "body_len": 843,
+    "body_prefix": "# 2026년 7월 31일 오전 업무보고\n\n## 핵심 업무 현황\n\n- 오늘의 개별 수행 내역과 산출물은 제공되지 않아 확인할 수 없습니다.\n- 최근 7일 기준 작업은 총 22건이며, 완료 19건, 실패성 3건, 진행",
+    "summary_json": "{\"sourceTaskId\":\"task_2lFq2b1hGxM4xkrV\",\"sourceStatus\":\"reviewing\",\"responseBytes\":843,\"was_missed\":true,\"resubmittedFromProbe\":true,\"evidenceTier\":1,\"note\":\"bodyMd taken from NCO tasks.response of sourceTaskId (T1)\"}",
+    "source_task_id": "task_2lFq2b1hGxM4xkrV",
+    "report_date": "2026-07-31",
+    "report_slot": "am"
+  },
+  "taskCounts7d": {
+    "total": 25,
+    "completed": 19,
+    "failedish": 4,
+    "reviewing": 1,
+    "progressing": 1
+  },
+  "wrCounts7d": {
+    "total": 10,
+    "submitted": 9,
+    "late": 1,
+    "missed": 0,
+    "pending": 0
+  },
+  "axRunsSubject": [],
+  "openLoopsTeam": 0,
+  "openLoopsSubject": 0,
+  "teamLoops": [
+    {
+      "id": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+      "status": "completed",
+      "task_id": "task_uLZLiAP35WU0oQeI",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_d5eb0052-e3c2-4d26-a977-7da8721b8700",
+      "created_at": "2026-07-30T04:19:57.207Z",
+      "updated_at": "2026-07-30T04:21:32.039Z"
+    },
+    {
+      "id": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+      "status": "completed",
+      "task_id": "task_uLZLiAP35WU0oQeI",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+      "created_at": "2026-07-30T04:22:43.505Z",
+      "updated_at": "2026-07-30T04:52:10.553Z"
+    }
+  ],
+  "directive": {
+    "id": "vdir_0212091f-ea10-47f4-ae93-da5be5a3e388",
+    "status": "dispatched",
+    "task_id": "task_4GH7ctrrVW8_Uksf",
+    "work_report_id": "completion_audit_task_2lFq2b1hGxM4xkrV",
+    "subject_task_id": "task_2lFq2b1hGxM4xkrV",
+    "type": "audit_required",
+    "dispatched_at": "2026-07-31T03:09:35.388Z",
+    "attempt_count": 4,
+    "last_error": null
+  },
+  "claims": {
+    "claimsTasks22": true,
+    "claimsCompleted19": true,
+    "claimsFailed3": true,
+    "claimsProgress0": true,
+    "claimsCompletionRate864": true,
+    "claimsWorkReports9": true,
+    "claimsHermesZero": true,
+    "claimsNoDailyDetail": true,
+    "claimsKoreanOnly": true
+  },
+  "executions": [
+    {
+      "name": "sqlite3 nco subject task",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "e5514ba417ad13ee38f9b57cfb4632be1daa3ab3c879f3b7796db9c258577a1e",
+      "outputHash": "5f92284e40c71b77f9d23c6895fa53b201378a9e286b7808424a267c106babea",
+      "outputBytes": 71
+    },
+    {
+      "name": "sqlite3 nco work_report",
+      "exitCode": 0,
+      "durationMs": 9,
+      "commandHash": "a7e95e7cf6cc8aaf06308ba8268c8d2d9fbf4d3256d4b544af23f392034a10a7",
+      "outputHash": "fe1ba628040986618ca7ecba8218bb46267e1815cd84a7f7b623cfcc20336e85",
+      "outputBytes": 79
+    },
+    {
+      "name": "sqlite3 ax verification_runs",
+      "exitCode": 0,
+      "durationMs": 22,
+      "commandHash": "2f3f43c231be04737b1af0bbe6d65487dce4077bb4fc7a1d2ed82e1ac8e20598",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputBytes": 0
+    },
+    {
+      "name": "sqlite3 ax open_loops",
+      "exitCode": 0,
+      "durationMs": 65,
+      "commandHash": "72b0fdad22e601747dc09efe89542959d480d6f5648342c8e08d56651767bdfa",
+      "outputHash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "outputBytes": 2
+    },
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 360,
+      "commandHash": "9e7fd8ebf0d2a50f391cde2b261fb29923f7e835a368097746fb2c922a2fccfe",
+      "outputHash": "37c50aff25cdf75d7b94e59c79ffc034f915e2eddafa0721e4ce1806cb6c89b9",
+      "outputBytes": 6389
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 28,
+      "commandHash": "9b47828372b9942382c0d2f6c572ba4293ac30355859766989c2cb8bb637084f",
+      "outputHash": "72904209eae6044aba096253d158f6143f35a766a8a2c2c826a1a749c8a9bce1",
+      "outputBytes": 13838
+    },
+    {
+      "name": "curl nco work-reports am",
+      "exitCode": 0,
+      "durationMs": 232,
+      "commandHash": "aa0190e77be8326fec27313ecad51425040ba0d4824a9565ffee9d60e0e93075",
+      "outputHash": "1e39eabc00cf3842dd1bb12b4b1cbe7e6002e8978dc786890d31b3613b2cac8d",
+      "outputBytes": 289429
+    }
+  ]
+}

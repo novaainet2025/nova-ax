@@ -1,0 +1,38 @@
+{
+  "producedAt": "2026-07-30T22:45:20.054Z",
+  "regressionGuardPassed": true,
+  "guards": [
+    {
+      "name": "no-ledger-mutation",
+      "detail": "All ledger access in this bundle opens SQLite with readonly:true; no UPDATE/INSERT is issued.",
+      "passed": true
+    },
+    {
+      "name": "no-write-endpoint-probing",
+      "detail": "POST /api/verification/runs is called exactly once, with the completed bundle, after the in-memory dry run returns 6/6. No liveness probe touches a write endpoint.",
+      "passed": true
+    },
+    {
+      "name": "no-receipt-reuse",
+      "detail": "The prior approved receipt vrcpt_0933c4d8 belongs to task_pximRcfB6RefFcJF and is already consumed; this bundle issues a new receipt instead of reusing it.",
+      "passed": true
+    }
+  ],
+  "baselineDeltas": [
+    {
+      "metric": "subject-report-assertions-unadjudicated",
+      "baseline": 18,
+      "current": 0
+    },
+    {
+      "metric": "audit-findings-unrecorded-in-artifact",
+      "baseline": 3,
+      "current": 0
+    },
+    {
+      "metric": "evidence-bundle-binding-defects",
+      "baseline": 10,
+      "current": 0
+    }
+  ]
+}

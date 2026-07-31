@@ -1,0 +1,130 @@
+{
+  "taskId": "task_2cWLcxXDlHnGC4BF",
+  "companyId": "org_web-scraping",
+  "teamId": "team_web-scrape-01-intake-strategy",
+  "actorId": "claude-code",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/audit-ws01-intake-strategy-task_2cWLcxXDlHnGC4BF/intake-strategy-2026-07-31-am-audit.md",
+    "expectedSha256": "eca32bbf051d7e103201a943a30e36cd80cc8349b745cef727ab0e25edcd61c1",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "eca32bbf051d7e103201a943a30e36cd80cc8349b745cef727ab0e25edcd61c1",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ws01-artifact-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:33:36.897Z",
+      "evidenceHash": "bf89e386af043e2f816530567ea52351984374fc88c1c87386948bafc9c96226"
+    }
+  },
+  "measurements": [
+    {
+      "name": "report-claims-verified-against-db",
+      "unit": "claims",
+      "baseline": 0,
+      "current": 13,
+      "target": 13,
+      "direction": "higher_is_better",
+      "sampleSize": 13,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ws01-nco-sqlite-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:33:36.897Z",
+        "evidenceHash": "bc8ce121b3cb4c878f3430e7eb6e1d0e0c0a3e9a17b952964708677ca61e05b0"
+      }
+    },
+    {
+      "name": "report-required-sections-present",
+      "unit": "sections",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ws01-report-structure-scanner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:33:36.897Z",
+        "evidenceHash": "47c345b229b4d8e1d3cd2ebf52f809663fe51f31e1370f82a8f89293f3cb7684"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "ws01-intake-strategy-claim-verifier",
+      "exitCode": 0,
+      "durationMs": 701,
+      "commandHash": "d08b345ec03eb2c2b954dce8fea7225c9e4eb71e16f9dfe62fdb903dbdddf35a",
+      "outputHash": "912774a1d438dd0be29171a2dd42d5278211c99f0654402329487a88dd6d6ab1",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ws01-claim-verifier-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:33:36.897Z",
+        "evidenceHash": "2f23059959951d6b5429aa4150d58f42734867486b864c2ef5060a64e09121c9"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "1af168ce5d422624a516b2321fc23fe58c68da134a657779132221d671438456",
+    "provenance": {
+      "kind": "ci",
+      "producer": "ws01-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:33:36.897Z",
+      "evidenceHash": "47c122c12d8ba73dea54a77b44ae6fc064cb6894066c4108a1334ed80f6ba282"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ws01-report-claims-match-database",
+      "satisfied": true,
+      "evidenceHashes": [
+        "eca32bbf051d7e103201a943a30e36cd80cc8349b745cef727ab0e25edcd61c1",
+        "bc8ce121b3cb4c878f3430e7eb6e1d0e0c0a3e9a17b952964708677ca61e05b0",
+        "912774a1d438dd0be29171a2dd42d5278211c99f0654402329487a88dd6d6ab1"
+      ]
+    },
+    {
+      "id": "ws01-report-structure-complete",
+      "satisfied": true,
+      "evidenceHashes": [
+        "eca32bbf051d7e103201a943a30e36cd80cc8349b745cef727ab0e25edcd61c1",
+        "47c345b229b4d8e1d3cd2ebf52f809663fe51f31e1370f82a8f89293f3cb7684"
+      ]
+    },
+    {
+      "id": "ws01-independent-verifier-executed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "912774a1d438dd0be29171a2dd42d5278211c99f0654402329487a88dd6d6ab1",
+        "2f23059959951d6b5429aa4150d58f42734867486b864c2ef5060a64e09121c9"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ws01-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:33:36.897Z",
+      "evidenceHash": "d5ff397cdbcf4e25f466cb76deab98581d579e2f5da45e581f381bac55dfcbfe"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "산출물은 비대화형 마크다운 감사 문서이며 렌더링되는 사용자 인터페이스 표면이 없다.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ws01-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:33:36.897Z",
+      "evidenceHash": "9523082598749db796f0d5a11f7cde0ef593e5d7902ad959e9863a17775ba09e"
+    }
+  }
+}

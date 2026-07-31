@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-07-31T03:38:13.344Z",
+  "honest": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "counterfactualAllRequirementsForcedTrue": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "negativeControlOneBindingDefectWithBooleansForcedTrue": {
+    "status": "rejected",
+    "passedInstitutions": 5,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": false,
+        "failures": [
+          "evidence_bundle_binding_defect_classes: target not met"
+        ]
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "name": "audited_report_claims_machine_adjudicated_pct",
+      "unit": "percent",
+      "baseline": 0,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 9
+    },
+    {
+      "name": "evidence_bundle_binding_defect_classes",
+      "unit": "count",
+      "baseline": 20,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6
+    },
+    {
+      "name": "open_remediation_loops_in_scope",
+      "unit": "count",
+      "baseline": 5,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 5
+    }
+  ],
+  "collectorGates": {
+    "claimsExtracted": 9,
+    "bindingDefects": 0,
+    "teamOpenLoops": 0,
+    "teamFailureClasses": 20,
+    "allRequirementsSatisfied": true
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "actorId": "claude-code",
+  "artifact": {
+    "expectedSha256": "80125acd9e8ff66de1578b28b8bdcbba81b103c1c1671893d7afe22007b7f58a",
+    "status": "final",
+    "uri": "/Users/nova-ai/project/nova-ax/src/core/subagent-recovery-engine.ts"
+  },
+  "companyId": "org_nco-self",
+  "goalAttestation": {
+    "provenance": {
+      "evidenceHash": "1812be0995e76f02054a78349e5c94d79d3acba49927c9f4ebba8378daa71409",
+      "kind": "independent_verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:36:31.000Z",
+      "producer": "requirement-evidence-linker"
+    }
+  },
+  "integrityAttestation": {
+    "observedSha256": "80125acd9e8ff66de1578b28b8bdcbba81b103c1c1671893d7afe22007b7f58a",
+    "provenance": {
+      "evidenceHash": "f4f98fe11d8fa9553eeed491ee81b54d17a13689532492a6aa61cbdc08095a4b",
+      "kind": "independent_verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:36:31.000Z",
+      "producer": "sha256-integrity-verifier"
+    }
+  },
+  "measurements": [
+    {
+      "baseline": 0,
+      "current": 29,
+      "direction": "higher_is_better",
+      "name": "self_improvement_tests_passing",
+      "provenance": {
+        "evidenceHash": "69b0a56d03f2ef20a2eab362baed05c922d6a5e198a29700ae2c4fb8aa187092",
+        "kind": "ci",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:36:31.000Z",
+        "producer": "node-test-metrics-collector"
+      },
+      "sampleSize": 29,
+      "target": 25,
+      "unit": "tests"
+    },
+    {
+      "baseline": 0,
+      "current": 0,
+      "direction": "lower_is_better",
+      "name": "suite_failing_tests",
+      "provenance": {
+        "evidenceHash": "d8f29c956e3b1f6d0bc3a8b9d0c2aa04e64825b7dd6d970362955d4828102652",
+        "kind": "ci",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:36:31.000Z",
+        "producer": "git-baseline-collector"
+      },
+      "sampleSize": 2,
+      "target": 0,
+      "unit": "tests"
+    }
+  ],
+  "optimization": {
+    "evidenceHash": "b1f653cdeff5c6aa69166e53427fc0a21c7f6cc899e3d0622f347cfc30b11bea",
+    "provenance": {
+      "evidenceHash": "b1f653cdeff5c6aa69166e53427fc0a21c7f6cc899e3d0622f347cfc30b11bea",
+      "kind": "monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T07:36:31.000Z",
+      "producer": "regression-guard-monitor"
+    },
+    "regressionGuardPassed": true
+  },
+  "requirements": [
+    {
+      "evidenceHashes": [
+        "f4f98fe11d8fa9553eeed491ee81b54d17a13689532492a6aa61cbdc08095a4b",
+        "69b0a56d03f2ef20a2eab362baed05c922d6a5e198a29700ae2c4fb8aa187092",
+        "d8f29c956e3b1f6d0bc3a8b9d0c2aa04e64825b7dd6d970362955d4828102652"
+      ],
+      "id": "self-improvement-recovery-loop-verified",
+      "satisfied": true
+    },
+    {
+      "evidenceHashes": [
+        "b1f653cdeff5c6aa69166e53427fc0a21c7f6cc899e3d0622f347cfc30b11bea",
+        "69b0a56d03f2ef20a2eab362baed05c922d6a5e198a29700ae2c4fb8aa187092"
+      ],
+      "id": "self-improvement-no-regression",
+      "satisfied": true
+    }
+  ],
+  "taskId": "task_self-improvement-recovery-loop-audit-20260730",
+  "taskType": "software",
+  "teamId": "team_self-improvement",
+  "testRuns": [
+    {
+      "commandHash": "f9ea1c2c64a5b9ad679338b42fb1a4ccab5d9c27b220a23ac4d9eb6b64580bed",
+      "durationMs": 1041,
+      "exitCode": 0,
+      "name": "recovery-loop-suite",
+      "outputHash": "7dbe6cffdc71a6c6fd93bdcfbed9e77503c3ae3f34b48ab5a0ae979a2670f3bc",
+      "provenance": {
+        "evidenceHash": "7dbe6cffdc71a6c6fd93bdcfbed9e77503c3ae3f34b48ab5a0ae979a2670f3bc",
+        "kind": "ci",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:36:31.000Z",
+        "producer": "node-test-runner"
+      }
+    },
+    {
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "durationMs": 6877,
+      "exitCode": 0,
+      "name": "verification-gate-suite",
+      "outputHash": "d5d8576a4f912ba3027a1081bdfa4db3eacb78ed4516638488aa8ef7ec8171bf",
+      "provenance": {
+        "evidenceHash": "d5d8576a4f912ba3027a1081bdfa4db3eacb78ed4516638488aa8ef7ec8171bf",
+        "kind": "ci",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T07:36:31.000Z",
+        "producer": "node-test-runner"
+      }
+    }
+  ]
+}

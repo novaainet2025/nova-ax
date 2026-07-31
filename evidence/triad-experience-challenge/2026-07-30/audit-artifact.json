@@ -1,0 +1,80 @@
+{
+  "schema": "nova-ax.triad-experience-challenge-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T05:00:00.000Z",
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "team_triad-experience-challenge",
+    "teamName": "Triad Experience Challenge",
+    "directiveTaskId": "task_iHg_Nl9p62dNCZJj",
+    "directiveId": "vdir_8920e4d5-c282-4d48-9068-aaee833582c8"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-triad-ultra&teamId=team_triad-experience-challenge",
+    "observedAt": "2026-07-30T04:59:16.748Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "daily-team-runner",
+      "taskId": "task_KxjU6avl_1CdKOBK",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_triad-experience-challenge-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "27 tasks / 22 completed (81.5%), 5 failures; visual/DOM/a11y evidence not present in input — HOLD not FIX"
+    },
+    {
+      "type": "morning-report",
+      "taskId": "",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-triad-experience-challenge-오전.md",
+      "evidenceTier": "T1",
+      "finding": "7-day metrics: 16 tasks 14 completed 87.5%; hermes 0% success; no visual/DOM/a11y/user-path evidence in dataset"
+    },
+    {
+      "type": "team-charter",
+      "taskId": "",
+      "path": "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json",
+      "evidenceTier": "T1",
+      "finding": "team_triad-experience-challenge registered with has_charter=true, reactive UI/UX/a11y/user-path mandate"
+    }
+  ],
+  "crossValidationFindings": {
+    "teamOperationalMetrics": {
+      "tasksLast7Days": 27,
+      "completedLast7Days": 22,
+      "completionRate": 81.5,
+      "failuresLast7Days": 5,
+      "workReportsSubmittedLast7Days": 10,
+      "workReportsMissedLast7Days": 1,
+      "source": "team_triad-experience-challenge-2026-07-30.md T1 file content"
+    },
+    "experienceEvidenceGap": {
+      "visualDomCaptured": false,
+      "a11yScanPresent": false,
+      "userPathReproLogPresent": false,
+      "fixEligibleDefects": 0,
+      "judgment": "HOLD — team charter requires reproducible UI/UX/a11y evidence before FIX; gap acknowledged in deliverables",
+      "source": "REPORTS/2026-07-27-triad-experience-challenge-오전.md + 2026-07-30 daily runner"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, deliverable file paths, and artifact file hashes collected independently"
+    }
+  ]
+}

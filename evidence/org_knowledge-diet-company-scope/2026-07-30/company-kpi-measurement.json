@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-company-scope-kpi-collector",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_knowledge-diet",
+  "teamId": "company-scope",
+  "teams": [
+    "team_hr-incubator-2026-w30",
+    "team_kd-quality-hygiene"
+  ],
+  "baselineCutoff": "2026-07-30 04:00:00 (UTC, nco.db local time format)",
+  "databases": {
+    "nco": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaAx": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "metrics": [
+    {
+      "name": "kd_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 14,
+      "target": 14,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "source": "filesystem re-observation (sha256 recomputed per file)",
+      "delta": 14,
+      "targetMet": true
+    },
+    {
+      "name": "kd_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 32,
+      "current": 34,
+      "target": 32,
+      "direction": "higher_is_better",
+      "sampleSize": 34,
+      "source": "nco.db tasks (teams team_hr-incubator-2026-w30, team_kd-quality-hygiene)",
+      "delta": 2,
+      "targetMet": true
+    },
+    {
+      "name": "kd_company_task_failures_24h",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 152,
+      "source": "nco.db tasks, rolling 24h vs prior 24h window",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_company_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 18,
+      "current": 21,
+      "target": 18,
+      "direction": "higher_is_better",
+      "sampleSize": 21,
+      "source": "nco.db work_reports (submission state only, bodies not used as evidence)",
+      "delta": 3,
+      "targetMet": true
+    }
+  ],
+  "context": {
+    "failedAllTime": 152,
+    "failureWindow": {
+      "first_failure": "2026-07-24 05:06:33",
+      "last_failure": "2026-07-27 17:19:22"
+    },
+    "consumedCompletionReceipts": 0,
+    "priorVerificationRunCount": 0,
+    "openRemediationLoopCount": 0,
+    "activeScopes": [
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "company-scope",
+        "team_name": "지식 다이어트 컴퍼니 (Knowledge Diet Co.)",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T05:09:13.678Z"
+      },
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "team_hr-incubator-2026-w30",
+        "team_name": "HR Incubator 2026-W30",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T05:09:13.678Z"
+      },
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "team_kd-quality-hygiene",
+        "team_name": "Quality and Hygiene",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T05:09:13.678Z"
+      }
+    ]
+  },
+  "observedAt": "2026-07-30T05:10:43.435Z"
+}

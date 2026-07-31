@@ -1,0 +1,56 @@
+{
+  "httpStatus": 200,
+  "submittedAt": "2026-07-30T10:55:12.657Z",
+  "response": {
+    "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+    "originalRunId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+    "taskId": "task_F9mqqIHEz73t0gjO",
+    "ownerCompanyId": "org_research",
+    "ownerTeamId": "team_research-discovery",
+    "actorId": "cursor-agent",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c",
+    "createdAt": "2026-07-30T10:53:55.404Z",
+    "updatedAt": "2026-07-30T10:55:12.657Z",
+    "actions": [
+      {
+        "id": "vaction_b91a3daaf216cccc097f8596fa7810e6",
+        "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+        "iteration": 1,
+        "ownerCompanyId": "org_research",
+        "ownerTeamId": "team_research-discovery",
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_da9a75ac-4325-4d62-9fb5-72869771b43d",
+        "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+        "iteration": 1,
+        "actorId": "cursor-agent",
+        "runId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c",
+        "criteria": [
+          {
+            "actionId": "vaction_b91a3daaf216cccc097f8596fa7810e6",
+            "evidenceHashes": [
+              "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T10:55:12.657Z"
+      }
+    ]
+  }
+}

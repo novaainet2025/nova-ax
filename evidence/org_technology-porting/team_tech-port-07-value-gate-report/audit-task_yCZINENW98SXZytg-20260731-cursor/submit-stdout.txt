@@ -1,0 +1,119 @@
+{
+  "submittedAt": "2026-07-31T03:52:46.595Z",
+  "scope": {
+    "TASK_ID": "task_yCZINENW98SXZytg",
+    "COMPANY_ID": "org_technology-porting",
+    "TEAM_ID": "team_tech-port-07-value-gate-report",
+    "ACTOR_ID": "cursor-agent"
+  },
+  "scopeSync": {
+    "httpStatus": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "httpStatus": 200,
+    "open": []
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_2384b51d-4a14-4373-bef3-a8f9fe3695ab",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_d9c63827-3167-4c9a-a593-90deebce60c3",
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_yCZINENW98SXZytg",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_d9c63827-3167-4c9a-a593-90deebce60c3"
+    }
+  },
+  "directConsumption": {
+    "skipped": "NCO gateway bound the receipt — nothing further to consume"
+  },
+  "oversightAfter": {
+    "totals": {
+      "total": 18,
+      "approved": 10,
+      "rejected": 8,
+      "pending": 0,
+      "consumedReceipts": 9,
+      "activeScopes": 1,
+      "compliantScopes": 0,
+      "unverifiedScopes": 1,
+      "failedScopes": 1,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 2,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 6,
+      "dispatchedDirectives": 1,
+      "completedDirectives": 4,
+      "cancelledDirectives": 0
+    },
+    "unverifiedScopeQueue": [
+      {
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-07-value-gate-report",
+        "teamName": "07 Value Gate Report",
+        "scopeType": "team",
+        "latestStatus": "rejected",
+        "unresolvedFailures": 1,
+        "lastSeenAt": "2026-07-31T03:52:50.753Z"
+      }
+    ],
+    "activeRemediationLoops": 0
+  },
+  "loopsAfter": [
+    {
+      "loopId": "vloop_d2e5b144-c065-4934-9f92-481fb0b43169",
+      "taskId": "task_t8BnF0kFKYO6O07v",
+      "status": "completed",
+      "attempts": 1
+    },
+    {
+      "loopId": "vloop_4c2e82d4-6d1b-42d9-a1ec-4b69d295e26a",
+      "taskId": "task_pximRcfB6RefFcJF",
+      "status": "completed",
+      "attempts": 1
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "artifactBytes": 8485,
+  "artifactSha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+  "checks": [
+    {
+      "database": 16,
+      "field": "total",
+      "match": true,
+      "reported": 16.0,
+      "window": "current"
+    },
+    {
+      "database": 12,
+      "field": "completed",
+      "match": true,
+      "reported": 12.0,
+      "window": "current"
+    },
+    {
+      "database": 4,
+      "field": "failed_like",
+      "match": true,
+      "reported": 4.0,
+      "window": "current"
+    },
+    {
+      "database": 0,
+      "field": "in_progress",
+      "match": true,
+      "reported": 0.0,
+      "window": "current"
+    },
+    {
+      "database": 75.0,
+      "field": "completion_pct",
+      "match": true,
+      "reported": 75.0,
+      "window": "current"
+    },
+    {
+      "database": 7,
+      "field": "reports_submitted",
+      "match": true,
+      "reported": 7.0,
+      "window": "current"
+    },
+    {
+      "database": 13,
+      "field": "total",
+      "match": true,
+      "reported": 13.0,
+      "window": "baseline"
+    },
+    {
+      "database": 9,
+      "field": "completed",
+      "match": true,
+      "reported": 9.0,
+      "window": "baseline"
+    },
+    {
+      "database": 4,
+      "field": "failed_like",
+      "match": true,
+      "reported": 4.0,
+      "window": "baseline"
+    },
+    {
+      "database": 0,
+      "field": "in_progress",
+      "match": true,
+      "reported": 0.0,
+      "window": "baseline"
+    },
+    {
+      "database": 69.2,
+      "field": "completion_pct",
+      "match": false,
+      "reported": null,
+      "window": "baseline"
+    },
+    {
+      "database": 5,
+      "field": "reports_submitted",
+      "match": true,
+      "reported": 5.0,
+      "window": "baseline"
+    }
+  ],
+  "claimsTotal": 12,
+  "claimsVerified": 11,
+  "groundTruthSource": "/Users/nova-ai/project/nco/db/nco.db",
+  "mismatches": [
+    "baseline.completion_pct: db=69.2 report=None"
+  ],
+  "team": "team_gov-command-incident",
+  "truth": {
+    "baseline": {
+      "anchor": "2026-07-29 01:36:31",
+      "completed": 9,
+      "completion_pct": 69.2,
+      "failed_like": 4,
+      "in_progress": 0,
+      "reports_submitted": 5,
+      "total": 13
+    },
+    "current": {
+      "anchor": "2026-07-30 00:05:13",
+      "completed": 12,
+      "completion_pct": 75.0,
+      "failed_like": 4,
+      "in_progress": 0,
+      "reports_submitted": 7,
+      "total": 16
+    }
+  },
+  "verdict": "FAIL"
+}

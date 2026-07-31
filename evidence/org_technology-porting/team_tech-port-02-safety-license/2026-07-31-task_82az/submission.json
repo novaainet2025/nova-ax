@@ -1,0 +1,204 @@
+{
+  "taskId": "task_82az-wSPSIjtQ-Ni",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-02-safety-license",
+  "actorId": "agy",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-02-safety-license/2026-07-31-task_82az/work-report.md",
+    "expectedSha256": "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+    "status": "final",
+    "publishedAt": "2026-07-31T03:13:02.768Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-openssl-cross-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:13:02.768Z",
+      "evidenceHash": "5012aa06885eb44a01090fb805412c9d3d8f757e0b7eae6479c9dc5abccb31d9"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "한국어 마크다운 업무보고이며 브라우저 사용자 화면이 아님",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:13:02.768Z",
+      "evidenceHash": "dce4ff3a595fc942dcd3010d4708846aa4831378b99dd5ef147a399e6ae26067"
+    }
+  },
+  "measurements": [
+    {
+      "name": "verified-requirement-count",
+      "unit": "requirements",
+      "baseline": 0,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "task-82az-requirement-counter",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:13:02.768Z",
+        "evidenceHash": "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92"
+      }
+    },
+    {
+      "name": "source-fact-assertion-pass-count",
+      "unit": "assertions",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nco-task-prompt-cross-checker",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:13:02.768Z",
+        "evidenceHash": "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      }
+    },
+    {
+      "name": "artifact-digest-tool-agreement-count",
+      "unit": "digest-tools",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "shasum-openssl-cross-attestor",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:13:02.768Z",
+        "evidenceHash": "5012aa06885eb44a01090fb805412c9d3d8f757e0b7eae6479c9dc5abccb31d9"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "artifact-source-binding",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "5ce5a40204647826b00bf1640d0ac2f159e8010ed311e51917b16768cd668e6f",
+      "outputHash": "6cf26dd892d4a7f378868c1374f2ac2db5001ff1345e1e54bbc6e03a2c199c03",
+      "provenance": {
+        "kind": "ci",
+        "producer": "task-82az-independent-evidence-checker",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:13:02.768Z",
+        "evidenceHash": "6cf26dd892d4a7f378868c1374f2ac2db5001ff1345e1e54bbc6e03a2c199c03"
+      }
+    },
+    {
+      "name": "report-source-data-cross-check",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "d4dba1a2be6e860c35010372b6c99e4643ab7b49cd95b118ffe6d62c9317018c",
+      "outputHash": "0aebd15a9b3ab802261202aaad0260006802cab4cb84e306230514d817a0ce6d",
+      "provenance": {
+        "kind": "ci",
+        "producer": "task-82az-independent-evidence-checker",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:13:02.768Z",
+        "evidenceHash": "0aebd15a9b3ab802261202aaad0260006802cab4cb84e306230514d817a0ce6d"
+      }
+    },
+    {
+      "name": "korean-markdown-and-unknowns-check",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "fc861c263a7cb053725105f5e8f607646a84b3d3787ee669ac25b20a3bd436c0",
+      "outputHash": "bb8f13b8995959990285b6d9a36c56200806152a2c5594f04e59bf00ab72a310",
+      "provenance": {
+        "kind": "ci",
+        "producer": "task-82az-independent-evidence-checker",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:13:02.768Z",
+        "evidenceHash": "bb8f13b8995959990285b6d9a36c56200806152a2c5594f04e59bf00ab72a310"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "3a393e6f26f9526a88db75009ce247b05c3706b73c8ad179e4c94ac8b3ecc207",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "task-82az-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:13:02.768Z",
+      "evidenceHash": "3a393e6f26f9526a88db75009ce247b05c3706b73c8ad179e4c94ac8b3ecc207"
+    }
+  },
+  "requirements": [
+    {
+      "id": "report-core-work-summary",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92",
+        "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      ]
+    },
+    {
+      "id": "report-issues-and-next-actions",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92",
+        "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      ]
+    },
+    {
+      "id": "report-markdown-body",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92",
+        "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      ]
+    },
+    {
+      "id": "report-korean-only",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92",
+        "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      ]
+    },
+    {
+      "id": "report-source-data-only",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92",
+        "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      ]
+    },
+    {
+      "id": "report-unknowns-and-collection-actions",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a2af2a3f972ee9d5693a38558ed0dda3a8313fe75da6184c35dc6f81e8b28acf",
+        "e026bf2ca43d150d46bd95d99ad9f40b02caec49a46b86ba6e07aba689bd0e92",
+        "03c810601344d13914525755b1471636c8ed56736eddfe5fc7fab07acc298385"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "task-82az-goal-linkage-checker",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:13:02.768Z",
+      "evidenceHash": "45d4da728d9ec2b9c14714325e2d576a7bacb0ca3a013b303e3abe8762de78ed"
+    }
+  }
+}

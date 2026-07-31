@@ -1,0 +1,58 @@
+{
+  "observedAt": "2026-07-30T08:06:42.003Z",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/audit-computer-use-company-20260730/company-scope-evidence.json",
+    "sha256": "2f0e253c1afa76215663c5eff0050bd5ce7a9252e4005828c33348b4958c111e"
+  },
+  "regressionGuard": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/audit-computer-use-company-20260730/regression-guard.json",
+    "sha256": "8100d72cc1bda72c22f27d2d815eae0022da14e7dfeba6bf48bf75334d33baee"
+  },
+  "metrics": {
+    "taskSuccessRatePct": {
+      "baseline": 10.13,
+      "current": 90,
+      "sampleSize": 30
+    },
+    "infraFailureCount": {
+      "baseline": 141,
+      "current": 1,
+      "sampleSize": 30
+    },
+    "workReportSubmissionRatePct": {
+      "baseline": 54.17,
+      "current": 92.86,
+      "sampleSize": 28
+    }
+  },
+  "testRuns": [
+    {
+      "name": "company-deliverable-vitest",
+      "exitCode": 0,
+      "durationMs": 1866,
+      "commandHash": "93393ae4546d1ccce7f6b538fc29e48e4d1eb4fd77b39824d52fc87956cf4781",
+      "outputHash": "9c786fbe78f9102b73ccce9eb2aa1490a3838be2d4770d1f9d08409c7b165ded"
+    },
+    {
+      "name": "metric-negative-control",
+      "exitCode": 0,
+      "durationMs": 238,
+      "commandHash": "d7525ac153292e48b3e2c5158f3099e506124365af33deaabcb75ec14176aba8",
+      "outputHash": "5240efcd488f44c142c39ec2cf2fcde53ff9ee46268cf1cedf21f531e7a88e35"
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "src/core/computer-use-company.ts",
+      "bytes": 6428,
+      "sha256": "b399d1eb87539ec3f56703d5645e388668b0b6886b4607efc5bfa28e801c2bc0",
+      "gitBlob": "42a32010c00cd40b251c4af774e415d704a1fb84"
+    },
+    {
+      "path": "src/core/computer-use-company.test.ts",
+      "bytes": 2527,
+      "sha256": "4001de1d17000393b71482da28c85aa9df5f93fdd2abf954a892ced76fd39bb4",
+      "gitBlob": "c754e8c679c59fdaba5d6e7c41a8fca6877b77bc"
+    }
+  ]
+}

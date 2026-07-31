@@ -1,0 +1,98 @@
+{
+  "statusCode": 200,
+  "totals": {
+    "total": 2,
+    "approved": 2,
+    "rejected": 0,
+    "pending": 0,
+    "consumedReceipts": 2,
+    "activeScopes": 1,
+    "compliantScopes": 1,
+    "unverifiedScopes": 0,
+    "failedScopes": 0,
+    "activeRemediationLoops": 0,
+    "completedRemediationLoops": 0,
+    "exhaustedRemediationLoops": 0,
+    "queuedDirectives": 1,
+    "dispatchedDirectives": 0,
+    "completedDirectives": 3,
+    "cancelledDirectives": 0
+  },
+  "scopes": [
+    {
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-decision-coordination-2026",
+      "total": 2,
+      "approved": 2,
+      "rejected": 0
+    }
+  ],
+  "unverifiedScopeQueue": [],
+  "remediationLoops": [],
+  "directives": [
+    {
+      "id": "vdir_6e2335be-4f3c-4a48-8f29-f57984e9f2d6",
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-decision-coordination-2026",
+      "subjectTaskId": "task_ewWS4hY1zQPSEfdy",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "queued",
+      "workReportId": "completion_audit_task_ewWS4hY1zQPSEfdy",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "verification receipt subject mismatch",
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_63fabcc3-b108-4fd6-b8c7-77d87067cb8d",
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-decision-coordination-2026",
+      "subjectTaskId": "task_r-C8IeD7WcuJmiuO",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_r-C8IeD7WcuJmiuO",
+      "taskId": "task_SzBnyQzcHgCFR9cl",
+      "dispatchedAt": "2026-07-31T03:51:39.189Z",
+      "lastError": null,
+      "attemptCount": 4,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_c681cb00-f93a-4ff3-a385-32a1069cb8ff",
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-decision-coordination-2026",
+      "subjectTaskId": "task_xDQsITGAE11wy4Q8",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_xDQsITGAE11wy4Q8",
+      "taskId": "task_MVz5DZ3lfJqYxca0",
+      "dispatchedAt": "2026-07-31T03:51:39.049Z",
+      "lastError": null,
+      "attemptCount": 5,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_456e7f20-d32b-4b98-91bd-63b559377811",
+      "companyId": "org_nova-ax",
+      "teamId": "team_ax-decision-coordination-2026",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_nova-ax_team_ax-decision-coordination-2026",
+      "taskId": "task_-xLr2okwKANh3BPi",
+      "dispatchedAt": "2026-07-30T04:21:14.942Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    }
+  ]
+}

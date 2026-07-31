@@ -1,0 +1,37 @@
+{
+  "schema": "nova-ax.regression-guard/v1",
+  "producer": "technology-porting-regression-guard",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T13:25:06.101Z",
+  "regressionGuardPassed": true,
+  "checks": [
+    {
+      "id": "work-report-submission-rate-no-regression",
+      "baseline": 66.67,
+      "current": 97.22,
+      "direction": "higher_is_better",
+      "passed": true
+    },
+    {
+      "id": "terminal-task-completion-rate-no-regression",
+      "baseline": 35.26,
+      "current": 83.62,
+      "direction": "higher_is_better",
+      "passed": true
+    },
+    {
+      "id": "verification-suite-green",
+      "baseline": 0,
+      "current": 0,
+      "direction": "lower_is_better",
+      "passed": true
+    },
+    {
+      "id": "false-claim-negative-control",
+      "claim": "current work-report submission rate exceeds 100 percent",
+      "expected": false,
+      "actual": false,
+      "passed": true
+    }
+  ]
+}

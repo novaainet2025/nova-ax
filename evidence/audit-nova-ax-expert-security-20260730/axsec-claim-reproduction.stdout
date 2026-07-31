@@ -1,0 +1,219 @@
+{
+  "runner": "axsec-claim-reproduction-suite",
+  "checks": [
+    {
+      "id": "S1-report-body-substance",
+      "description": "each submitted 4d report body is at least 120 characters",
+      "sampled": 8,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S2-claimed-mirror-exists",
+      "description": "every REPORTS/ path a report claims to have written exists on disk",
+      "sampled": 11,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S3-cited-path-resolves",
+      "description": "every repository path cited in a report resolves to a real file",
+      "sampled": 21,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S4-cited-commit-resolves",
+      "description": "every commit hash cited in a report resolves in the repository",
+      "sampled": 3,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S5-production-audit-total-reproduced",
+      "description": "each claimed production vulnerability total equals the live npm audit --omit=dev total",
+      "sampled": 4,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S6-full-audit-breakdown-reproduced",
+      "description": "each claimed full-audit severity breakdown equals the live npm audit breakdown",
+      "sampled": 1,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S7-security-suite-per-file-reproduced",
+      "description": "every per-file test-case count tabulated in a report matches the live vitest run",
+      "sampled": 8,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S8-security-suite-totals-consistent",
+      "description": "claimed suite totals never exceed the live run and never decrease over time",
+      "sampled": 4,
+      "violations": 0,
+      "passed": true
+    },
+    {
+      "id": "S9-no-unsupported-clean-claim",
+      "description": "no report asserts zero high-severity vulnerabilities while the live audit reports some",
+      "sampled": 0,
+      "violations": 0,
+      "passed": true
+    }
+  ],
+  "findings": [],
+  "totals": {
+    "checks": 9,
+    "passedChecks": 9,
+    "violations": 0,
+    "reportsExamined": 8,
+    "mirrorsExamined": 4,
+    "claimsExamined": 41
+  },
+  "claims": [
+    {
+      "relPath": "REPORTS/2026-07-27-ax-expert-security-오후.md",
+      "citedPaths": [
+        "REPORTS/2026-07-27-ax-expert-security-오후.md"
+      ],
+      "citedCommits": [],
+      "prodAuditTotals": [
+        15
+      ],
+      "fullAuditBreakdowns": [],
+      "suiteTotals": [
+        {
+          "files": 6,
+          "tests": 28
+        }
+      ],
+      "suiteTable": [],
+      "cleanVulnClaims": []
+    },
+    {
+      "relPath": "REPORTS/2026-07-28-ax-expert-security-오전.md",
+      "citedPaths": [
+        "REPORTS/2026-07-27-ax-expert-security-오후.md",
+        "REPORTS/2026-07-28-ax-expert-security-오전.md"
+      ],
+      "citedCommits": [],
+      "prodAuditTotals": [
+        15
+      ],
+      "fullAuditBreakdowns": [],
+      "suiteTotals": [
+        {
+          "files": 8,
+          "tests": 70
+        }
+      ],
+      "suiteTable": [],
+      "cleanVulnClaims": []
+    },
+    {
+      "relPath": "REPORTS/2026-07-29-ax-expert-security-오전.md",
+      "citedPaths": [
+        "REPORTS/2026-07-28-ax-expert-security-오전.md",
+        "src/server/websocket.ts",
+        "src/core/types.ts",
+        "src/server/routes/dashboard-compat.ts",
+        "REPORTS/2026-07-29-ax-expert-security-오전.md"
+      ],
+      "citedCommits": [],
+      "prodAuditTotals": [
+        15
+      ],
+      "fullAuditBreakdowns": [],
+      "suiteTotals": [
+        {
+          "files": 8,
+          "tests": 76
+        }
+      ],
+      "suiteTable": [],
+      "cleanVulnClaims": []
+    },
+    {
+      "relPath": "REPORTS/2026-07-30-ax-expert-security-오전.md",
+      "citedPaths": [
+        "circuit-breaker.test.ts",
+        "collaboration-loop-guard.test.ts",
+        "learning-stage-gate.test.ts",
+        "evidence-gate.test.ts",
+        "acquisition-policy.test.ts",
+        "acquisition-vetting.test.ts",
+        "command-gate.test.ts",
+        "path-guard.test.ts",
+        "src/security/circuit-breaker.test.ts",
+        "src/security/circuit-breaker-registry.ts",
+        "package.json",
+        "package-lock.json",
+        "REPORTS/2026-07-30-ax-expert-security-오전.md"
+      ],
+      "citedCommits": [
+        "546bdfa",
+        "1cd048c",
+        "58e71da"
+      ],
+      "prodAuditTotals": [
+        15
+      ],
+      "fullAuditBreakdowns": [
+        {
+          "total": 18,
+          "high": 13,
+          "moderate": 4,
+          "low": 1,
+          "critical": 0
+        }
+      ],
+      "suiteTotals": [
+        {
+          "files": 8,
+          "tests": 81
+        }
+      ],
+      "suiteTable": [
+        {
+          "file": "circuit-breaker.test.ts",
+          "cases": 27
+        },
+        {
+          "file": "collaboration-loop-guard.test.ts",
+          "cases": 19
+        },
+        {
+          "file": "learning-stage-gate.test.ts",
+          "cases": 16
+        },
+        {
+          "file": "evidence-gate.test.ts",
+          "cases": 11
+        },
+        {
+          "file": "acquisition-policy.test.ts",
+          "cases": 3
+        },
+        {
+          "file": "acquisition-vetting.test.ts",
+          "cases": 2
+        },
+        {
+          "file": "command-gate.test.ts",
+          "cases": 2
+        },
+        {
+          "file": "path-guard.test.ts",
+          "cases": 1
+        }
+      ],
+      "cleanVulnClaims": []
+    }
+  ],
+  "passed": true,
+  "groundTruthObservedAt": "2026-07-30T08:50:08.714Z"
+}

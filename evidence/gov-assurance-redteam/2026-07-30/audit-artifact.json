@@ -1,0 +1,77 @@
+{
+  "schema": "nova-ax.gov-assurance-redteam-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:20:00.000Z",
+  "scope": {
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-redteam",
+    "teamName": "Red Team and Adversarial Review",
+    "directiveTaskId": "task_uLZLiAP35WU0oQeI",
+    "directiveId": "vdir_0271f68f-45fa-46a3-9a40-4f0f15db0bf8"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-assurance&teamId=team_gov-assurance-redteam",
+    "observedAt": "2026-07-30T04:16:00.000Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "improvement-note",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/08-IMPROVEMENTS/gov-assurance-redteam-cycle2-improvement-note.md",
+      "cycle": "2/3",
+      "evidenceTier": "T1",
+      "finding": "score=90 from computeVolume(n=1)=0, not agent failure"
+    },
+    {
+      "type": "improvement-note",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/08-IMPROVEMENTS/gov-assurance-redteam-cycle3-improvement-note.md",
+      "cycle": "3/3",
+      "evidenceTier": "T1",
+      "finding": "short-circuited: same volume-formula root cause, no code change"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_U12DQNQDnX12_dGO.md",
+      "reportDate": "2026-07-30",
+      "slot": "am",
+      "note": "work journal — not used as sole verification evidence per policy"
+    }
+  ],
+  "adversarialReviewFindings": {
+    "hermesZeroSuccessRate": {
+      "observed": true,
+      "roles": ["code", "design", "research", "review", "verify"],
+      "source": "wr_U12DQNQDnX12_dGO agent performance table"
+    },
+    "opencodeCodeQualityGap": {
+      "successRate": 80.8,
+      "avgQuality": 68.47,
+      "cursorAgentComparison": 98.42
+    },
+    "cursorAgentStable": {
+      "successRate": 100.0,
+      "roles": ["code", "design", "verify", "review"]
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

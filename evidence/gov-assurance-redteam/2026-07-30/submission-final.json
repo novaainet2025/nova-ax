@@ -1,0 +1,77 @@
+{
+  "taskId": "task_uLZLiAP35WU0oQeI",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-redteam",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-redteam/2026-07-30/audit-artifact.json",
+    "expectedSha256": "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-redteam-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:19:12.000Z",
+      "evidenceHash": "6f47764fb07cabfa3b5a4814fa0a53bc4ac90307b9b7d5614d5ff8c113133dd3"
+    }
+  },
+  "measurements": [{
+    "name": "deliverables-cataloged",
+    "unit": "artifacts",
+    "baseline": 0,
+    "current": 3,
+    "target": 3,
+    "direction": "higher_is_better",
+    "sampleSize": 3,
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-redteam-metrics-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:19:12.000Z",
+      "evidenceHash": "c58c1217110f949a11bf24823cf2ad6e6c2addb3fc2be6f4f8f13cb0a70231c1"
+    }
+  }],
+  "testRuns": [{
+    "name": "oversight-endpoint-probe",
+    "exitCode": 0,
+    "durationMs": 460,
+    "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+    "outputHash": "89f814a3d109ba2c6f28832d137a3e2c85b1fd2997a41aedaa000b0e229348dd",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-redteam-test-runner",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:19:12.000Z",
+      "evidenceHash": "df0652c90203235faf4260ed5f73d0b14d88a29390464f534f142c776199aaac"
+    }
+  }],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "gov-redteam-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:19:12.000Z",
+      "evidenceHash": "2c558166e222f8d9bc9741a0450e2552ee1188649754c27337bec5e3da14148f"
+    }
+  },
+  "requirements": [{
+    "id": "audit-scope-evidence",
+    "satisfied": true,
+    "evidenceHashes": ["b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e", "c58c1217110f949a11bf24823cf2ad6e6c2addb3fc2be6f4f8f13cb0a70231c1", "df0652c90203235faf4260ed5f73d0b14d88a29390464f534f142c776199aaac"]
+  }],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-redteam-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:19:12.000Z",
+      "evidenceHash": "10faeb2df935d9b1e4ddc2d62d30d0214b24e6bab9418c954fc486a92248d9e5"
+    }
+  }
+}

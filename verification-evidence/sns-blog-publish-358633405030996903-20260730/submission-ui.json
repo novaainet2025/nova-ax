@@ -1,0 +1,122 @@
+{
+  "taskId": "sns-blog-publish-358633405030996903-20260730",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/verification-evidence/sns-blog-publish-358633405030996903-20260730/browser-visual-inspection.json",
+    "expectedSha256": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242",
+    "status": "verified",
+    "publishedAt": "2026-07-28T22:02:17-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "nova-ax-playwright-visual-inspection",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:45:08.126052+00:00",
+      "evidenceHash": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+    }
+  },
+  "measurements": [
+    {
+      "name": "rendered_retracted_claim_occurrences",
+      "unit": "occurrences",
+      "baseline": 5,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-playwright-visual-inspection",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:45:08.126052+00:00",
+        "evidenceHash": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242"
+      }
+    },
+    {
+      "name": "rendered_body_text_characters",
+      "unit": "characters",
+      "baseline": 11207,
+      "current": 18822,
+      "target": 1200,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-playwright-visual-inspection",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:45:08.126052+00:00",
+        "evidenceHash": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "playwright-browser-visual-inspection",
+      "exitCode": 0,
+      "durationMs": 8512,
+      "commandHash": "69c680e30043e6f73a30e46226d0e406a20d4424bc98128c2d70b73bb7c79139",
+      "outputHash": "c654a4e256b860c858eeff9b68bdf986fee98c8282d6b8be8162a68f6250e57b",
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-playwright-visual-inspection",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:45:08.126052+00:00",
+        "evidenceHash": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "nova-ax-playwright-visual-inspection",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:45:08.126052+00:00",
+      "evidenceHash": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-ui-rendered-surface-matches-corrected-manuscript",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242",
+        "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+      ]
+    },
+    {
+      "id": "req-ui-visual-screenshot-captured",
+      "satisfied": true,
+      "evidenceHashes": [
+        "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "nova-ax-playwright-visual-inspection",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:45:08.126052+00:00",
+      "evidenceHash": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Independent rendered-surface approval for the published permalink, bound to the team_sns work evidence digest.",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "nova-ax-playwright-visual-inspection",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:45:08.126052+00:00",
+      "evidenceHash": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967"
+    },
+    "workEvidenceDigest": "30cd7b64c7acc6ce8bcb305b080742d696ddb34b5c3c9dfa22e362bd9ca0e716"
+  }
+}

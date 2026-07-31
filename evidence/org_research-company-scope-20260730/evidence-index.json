@@ -1,0 +1,134 @@
+{
+  "observedAt": "2026-07-30T17:26:55.855Z",
+  "companyId": "org_research",
+  "teamId": "company-scope",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_research-company-scope-20260730/company-scope-evidence.json",
+    "sha256": "f338d995f89d362dd0abd73aae4058e7fea79ecf0d68a8101dd857316ef13452"
+  },
+  "regressionGuard": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_research-company-scope-20260730/regression-guard.json",
+    "sha256": "bf7ccd2f4f01b0166dffcd373c7bd915ce35ec8f668376d9ff368163c9fcaacc"
+  },
+  "metrics": {
+    "workReportSubmissionRatePct": {
+      "baseline": 67.86,
+      "current": 96.15,
+      "target": 80,
+      "direction": "higher_is_better",
+      "targetRationale": "NCO team-scorer grade-B floor (src/core/team-scorer.ts gradeTeamScore >= 80)",
+      "sampleSize": 52
+    },
+    "missedWorkReportCount": {
+      "baseline": 18,
+      "current": 2,
+      "target": 5,
+      "direction": "lower_is_better",
+      "targetRationale": "at most one missed slot per operating day across the 4-day window",
+      "sampleSize": 52
+    },
+    "workProductTaskFailureCount": {
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "targetRationale": "zero unresolved research work-product task failures",
+      "sampleSize": 48
+    },
+    "completedTaskVolume": {
+      "baseline": 46,
+      "current": 48,
+      "target": 1,
+      "direction": "higher_is_better",
+      "targetRationale": "scope must show non-zero delivered work in the window",
+      "sampleSize": 51
+    }
+  },
+  "testRuns": [
+    {
+      "name": "company-claim-verifier",
+      "exitCode": 0,
+      "durationMs": 486,
+      "commandHash": "01f2acba23b51278202eed04f05d08d4b6f21b9cf483f0655d48e7f8182aa707",
+      "outputHash": "8c0e14d282e45f6309177cd199e8f37dcb07590b53c1d49322956797d73fa0cc"
+    },
+    {
+      "name": "metric-negative-control",
+      "exitCode": 0,
+      "durationMs": 7460,
+      "commandHash": "1d589982e46a1f60828de1c09c2b93b8109cc0c3aaf8e72db9b1aecc8268ac91",
+      "outputHash": "5ae1cdc60214ab35aa52b941d43f43e252e5e5aa159ad097ce6f744785795579"
+    },
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 9867,
+      "commandHash": "1d6db26fb2903254a7a42ecf2eb61d4b5de7fc12489789db90da09bdd3fd8e13",
+      "outputHash": "213a7c33b910e11afb9e9c8428aeb135d1cb2303d072dd4996ae72e8c8646fb8"
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "wr_3GzumgBXptlNLnpR",
+      "reportDate": "2026-07-28",
+      "slot": "am",
+      "sourceTaskId": "task_2-5aI_wi_aQ2pD3G",
+      "bytes": 1468,
+      "sha256": "0f01a3eb8db21e443a270b7c7f6d631d43f6d78228bed5b08936111e31c01ca8"
+    },
+    {
+      "id": "wr_C9ElAijhU07JswBJ",
+      "reportDate": "2026-07-28",
+      "slot": "pm",
+      "sourceTaskId": "task_gTHddQI1VrmCBw88",
+      "bytes": 1450,
+      "sha256": "f73a00b930d2f5a9772861c6766a9502a64c88b3f3c0c83bbb2d9755b5bd6820"
+    },
+    {
+      "id": "wr_gl5n2RJutcbessLp",
+      "reportDate": "2026-07-29",
+      "slot": "am",
+      "sourceTaskId": "task_ftVoU2rVr9xe8trg",
+      "bytes": 1837,
+      "sha256": "a152267d5e2df493328dbc91167da3acdf0a36553ef1af07123e6f1d690ca016"
+    },
+    {
+      "id": "wr_NaTk8QlzfbzuVBA8",
+      "reportDate": "2026-07-29",
+      "slot": "pm",
+      "sourceTaskId": "task_jr7zTjiXRPD3-eV0",
+      "bytes": 1060,
+      "sha256": "a8334bdcef19552ae58ac1b733aeeb98a678834f9c2728efb9a828acb06610d3"
+    },
+    {
+      "id": "wr_SbswOsPKaUR8aDuO",
+      "reportDate": "2026-07-30",
+      "slot": "am",
+      "sourceTaskId": "task_Sjqvi8f24EQR3ksN",
+      "bytes": 1142,
+      "sha256": "7e67b5f25d081aa69faf9d0a7f3a21559c360b49ad708984cafec94e4e296d73"
+    },
+    {
+      "id": "wr_MnHzmwN-EPf8szcT",
+      "reportDate": "2026-07-30",
+      "slot": "pm",
+      "sourceTaskId": "task_deks1U_XOhxO9r_S",
+      "bytes": 1601,
+      "sha256": "02b644eccee96f4b0567fa0b3ddb733cb1d62c2da00a435379d7bdaa57986491"
+    }
+  ],
+  "disclosures": [
+    {
+      "id": "audit-pipeline-terminal-failures-increased",
+      "statement": "Audit-pipeline tasks (dispatcher-created \"검증 지휘관\" prompts) recorded 4 terminal failures out of 19 decided in the current window; the prior window contained 0 such tasks at all, so there is no comparable baseline."
+    },
+    {
+      "id": "company-level-slot-compliance-below-b-floor",
+      "statement": "Organization-subject slot compliance is 75% (6/8) versus 0% (0/8) in the prior window — improving, still below the 80% grade-B floor."
+    },
+    {
+      "id": "team-scopes-not-yet-compliant",
+      "statement": "Team scopes with an unresolved rejected latest run: team_research-visualization(1). Open remediation loops: 1. Open audit directives: 7."
+    }
+  ]
+}

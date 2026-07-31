@@ -1,0 +1,66 @@
+{
+  "httpStatus": 200,
+  "loopId": "vloop_81e34f85-1493-4365-a9c9-eab2c99e5fc8",
+  "runId": "vrun_593d72b1-cdb0-428f-b165-936453d4cd2e",
+  "criteria": [
+    {
+      "actionId": "vaction_dbda8712070c7c58ee34e65de348ebae",
+      "evidenceHashes": [
+        "e394684d8f8111a2a912669dcec398374022d4b1a7885decc4ffddb943a476ba"
+      ]
+    }
+  ],
+  "response": {
+    "loopId": "vloop_81e34f85-1493-4365-a9c9-eab2c99e5fc8",
+    "originalRunId": "vrun_df3545fb-b1f3-48dd-aef9-7978123ce91f",
+    "taskId": "task_T94gVwpFweJ_evcj",
+    "ownerCompanyId": "org_nco-self",
+    "ownerTeamId": "company-scope",
+    "actorId": "claude-code",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_593d72b1-cdb0-428f-b165-936453d4cd2e",
+    "createdAt": "2026-07-30T11:55:15.775Z",
+    "updatedAt": "2026-07-30T11:56:11.076Z",
+    "actions": [
+      {
+        "id": "vaction_dbda8712070c7c58ee34e65de348ebae",
+        "loopId": "vloop_81e34f85-1493-4365-a9c9-eab2c99e5fc8",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-self",
+        "ownerTeamId": "company-scope",
+        "institution": "goal",
+        "failure": "nco-self-company-scope-work-products-observed is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: nco-self-company-scope-work-products-observed is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_55c33018-a113-43df-87c8-4806f236ec88",
+        "loopId": "vloop_81e34f85-1493-4365-a9c9-eab2c99e5fc8",
+        "iteration": 1,
+        "actorId": "claude-code",
+        "runId": "vrun_593d72b1-cdb0-428f-b165-936453d4cd2e",
+        "criteria": [
+          {
+            "actionId": "vaction_dbda8712070c7c58ee34e65de348ebae",
+            "evidenceHashes": [
+              "e394684d8f8111a2a912669dcec398374022d4b1a7885decc4ffddb943a476ba"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T11:56:11.076Z"
+      }
+    ]
+  },
+  "submittedAt": "2026-07-30T11:56:11.236Z"
+}

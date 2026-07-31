@@ -1,0 +1,415 @@
+{
+  "suite": "org_research/team_research-writing claim-verification suite",
+  "taskId": "task_a6in_PLXRJthRaBN",
+  "producer": "nova-ax-writing-claim-verifier",
+  "groundTruthSources": [
+    {
+      "source": "/Users/nova-ai/project/nco/db/nco.db#tasks.prompt(task_a6in_PLXRJthRaBN)",
+      "sha256": "8af75878fb79e424bc7f5c8250b89361dd53ab1abe9123928094049a1851c73b"
+    },
+    {
+      "source": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-집필-리포팅팀-오전.md",
+      "sha256": "6143a04b80b279a92d31b76a3e3b9eafb7e9a9edda43483d46593b013a7c3114"
+    }
+  ],
+  "deliverable": {
+    "source": "/Users/nova-ai/project/nco/db/nco.db#tasks.response(task_a6in_PLXRJthRaBN)",
+    "sha256": "6ec5b2cc00b4aca440b0febb813c0eac1882e97e7628ce18ce4b27e002b3ff75",
+    "characters": 5034
+  },
+  "totalChecks": 37,
+  "passedChecks": 37,
+  "failedChecks": 0,
+  "failures": [],
+  "checks": [
+    {
+      "id": "gt-prompt-realdata-parsed",
+      "description": "every [실데이터] value was parsed from the task prompt",
+      "passed": true,
+      "detail": {
+        "tasksTotal": 105,
+        "tasksDone": 20,
+        "tasksFailed": 84,
+        "tasksRunning": 1,
+        "completionRate": 19,
+        "reportsMissed": 2,
+        "reportsSubmitted": 13,
+        "perfRuns": 15,
+        "perfSuccessRate": 46.7,
+        "perfQuality": 46.27,
+        "perfDurationMs": 46602.67
+      }
+    },
+    {
+      "id": "wr-task-completed-by-team",
+      "description": "audited task is a completed team_research-writing deliverable",
+      "passed": true,
+      "detail": {
+        "status": "completed",
+        "teamId": "team_research-writing",
+        "assignedTo": "cursor-agent",
+        "completedAt": "2026-07-30 07:38:28"
+      }
+    },
+    {
+      "id": "wr-deliverable-non-trivial",
+      "description": "deliverable body is a substantive markdown document (>= 2000 chars)",
+      "passed": true,
+      "detail": {
+        "characters": 5034
+      }
+    },
+    {
+      "id": "rd-value-present-tasksTotal",
+      "description": "ground-truth value tasksTotal=105 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "tasksTotal",
+        "value": 105
+      }
+    },
+    {
+      "id": "rd-value-present-tasksDone",
+      "description": "ground-truth value tasksDone=20 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "tasksDone",
+        "value": 20
+      }
+    },
+    {
+      "id": "rd-value-present-tasksFailed",
+      "description": "ground-truth value tasksFailed=84 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "tasksFailed",
+        "value": 84
+      }
+    },
+    {
+      "id": "rd-value-present-tasksRunning",
+      "description": "ground-truth value tasksRunning=1 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "tasksRunning",
+        "value": 1
+      }
+    },
+    {
+      "id": "rd-value-present-completionRate",
+      "description": "ground-truth value completionRate=19 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "completionRate",
+        "value": 19
+      }
+    },
+    {
+      "id": "rd-value-present-reportsMissed",
+      "description": "ground-truth value reportsMissed=2 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "reportsMissed",
+        "value": 2
+      }
+    },
+    {
+      "id": "rd-value-present-reportsSubmitted",
+      "description": "ground-truth value reportsSubmitted=13 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "reportsSubmitted",
+        "value": 13
+      }
+    },
+    {
+      "id": "rd-value-present-perfRuns",
+      "description": "ground-truth value perfRuns=15 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "perfRuns",
+        "value": 15
+      }
+    },
+    {
+      "id": "rd-value-present-perfSuccessRate",
+      "description": "ground-truth value perfSuccessRate=46.7 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "perfSuccessRate",
+        "value": 46.7
+      }
+    },
+    {
+      "id": "rd-value-present-perfQuality",
+      "description": "ground-truth value perfQuality=46.27 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "perfQuality",
+        "value": 46.27
+      }
+    },
+    {
+      "id": "rd-value-present-perfDurationMs",
+      "description": "ground-truth value perfDurationMs=46602.67 appears in the deliverable",
+      "passed": true,
+      "detail": {
+        "key": "perfDurationMs",
+        "value": 46602.67
+      }
+    },
+    {
+      "id": "arith-parts-sum-to-total",
+      "description": "완료 + 실패성 + 진행 equals 전체",
+      "passed": true,
+      "detail": {
+        "done": 20,
+        "failed": 84,
+        "running": 1,
+        "sum": 105,
+        "total": 105
+      }
+    },
+    {
+      "id": "arith-completion-rate-consistent",
+      "description": "완료율 equals 완료 / 전체 to one decimal place",
+      "passed": true,
+      "detail": {
+        "derivedRate": 19,
+        "statedRate": 19
+      }
+    },
+    {
+      "id": "src-citation-traceable-업무-전체",
+      "description": "comparison value 109 for \"업무 전체\" is present in both the deliverable table and the cited 07-29 report",
+      "passed": true,
+      "detail": {
+        "cells": [
+          "업무 전체",
+          "109건",
+          "105건",
+          "-4건"
+        ],
+        "claimedInReport": true,
+        "existsInCitedFile": true,
+        "citedValue": 109
+      }
+    },
+    {
+      "id": "src-delta-arithmetic-업무-전체",
+      "description": "stated delta for \"업무 전체\" equals current minus cited",
+      "passed": true,
+      "detail": {
+        "expectedDelta": -4,
+        "cells": [
+          "업무 전체",
+          "109건",
+          "105건",
+          "-4건"
+        ]
+      }
+    },
+    {
+      "id": "src-citation-traceable-업무-완료",
+      "description": "comparison value 26 for \"업무 완료\" is present in both the deliverable table and the cited 07-29 report",
+      "passed": true,
+      "detail": {
+        "cells": [
+          "업무 완료",
+          "26건",
+          "20건",
+          "-6건"
+        ],
+        "claimedInReport": true,
+        "existsInCitedFile": true,
+        "citedValue": 26
+      }
+    },
+    {
+      "id": "src-delta-arithmetic-업무-완료",
+      "description": "stated delta for \"업무 완료\" equals current minus cited",
+      "passed": true,
+      "detail": {
+        "expectedDelta": -6,
+        "cells": [
+          "업무 완료",
+          "26건",
+          "20건",
+          "-6건"
+        ]
+      }
+    },
+    {
+      "id": "src-citation-traceable-업무-실패성",
+      "description": "comparison value 83 for \"업무 실패성\" is present in both the deliverable table and the cited 07-29 report",
+      "passed": true,
+      "detail": {
+        "cells": [
+          "업무 실패성",
+          "83건",
+          "84건",
+          "+1건"
+        ],
+        "claimedInReport": true,
+        "existsInCitedFile": true,
+        "citedValue": 83
+      }
+    },
+    {
+      "id": "src-delta-arithmetic-업무-실패성",
+      "description": "stated delta for \"업무 실패성\" equals current minus cited",
+      "passed": true,
+      "detail": {
+        "expectedDelta": 1,
+        "cells": [
+          "업무 실패성",
+          "83건",
+          "84건",
+          "+1건"
+        ]
+      }
+    },
+    {
+      "id": "src-citation-traceable-업무보고-제출",
+      "description": "comparison value 11 for \"업무보고 제출\" is present in both the deliverable table and the cited 07-29 report",
+      "passed": true,
+      "detail": {
+        "cells": [
+          "업무보고 제출",
+          "11건",
+          "13건",
+          "+2건"
+        ],
+        "claimedInReport": true,
+        "existsInCitedFile": true,
+        "citedValue": 11
+      }
+    },
+    {
+      "id": "src-delta-arithmetic-업무보고-제출",
+      "description": "stated delta for \"업무보고 제출\" equals current minus cited",
+      "passed": true,
+      "detail": {
+        "expectedDelta": 2,
+        "cells": [
+          "업무보고 제출",
+          "11건",
+          "13건",
+          "+2건"
+        ]
+      }
+    },
+    {
+      "id": "src-citation-traceable-업무보고-미제출",
+      "description": "comparison value 3 for \"업무보고 미제출\" is present in both the deliverable table and the cited 07-29 report",
+      "passed": true,
+      "detail": {
+        "cells": [
+          "업무보고 미제출",
+          "3건",
+          "2건",
+          "-1건"
+        ],
+        "claimedInReport": true,
+        "existsInCitedFile": true,
+        "citedValue": 3
+      }
+    },
+    {
+      "id": "src-delta-arithmetic-업무보고-미제출",
+      "description": "stated delta for \"업무보고 미제출\" equals current minus cited",
+      "passed": true,
+      "detail": {
+        "expectedDelta": -1,
+        "cells": [
+          "업무보고 미제출",
+          "3건",
+          "2건",
+          "-1건"
+        ]
+      }
+    },
+    {
+      "id": "src-cited-file-readable",
+      "description": "cited 07-29 report file exists and is non-empty",
+      "passed": true,
+      "detail": {
+        "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-집필-리포팅팀-오전.md",
+        "characters": 5045
+      }
+    },
+    {
+      "id": "req1-core-work-section",
+      "description": "요구사항 1: a section summarising today's core work exists",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "req2-issues-and-next-actions",
+      "description": "요구사항 2: issues and next actions are stated",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "req6-data-availability-declared",
+      "description": "요구사항 6: data availability and un-confirmable items are declared",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "charter-section-요약",
+      "description": "team charter structure: \"요약\" section present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "charter-section-한계",
+      "description": "team charter structure: \"한계\" section present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "charter-section-출처",
+      "description": "team charter structure: \"출처\" section present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "charter-citations-present",
+      "description": "team charter requires citations: at least 3 [출처 N] markers, each defined in 출처",
+      "passed": true,
+      "detail": {
+        "markers": 9,
+        "unique": [
+          "[출처 1]",
+          "[출처 2]",
+          "[출처 3]",
+          "[출처 4]"
+        ]
+      }
+    },
+    {
+      "id": "req4-korean-only-body",
+      "description": "요구사항 4: no English-dominant prose lines outside code spans",
+      "passed": true,
+      "detail": {
+        "offendingLines": []
+      }
+    },
+    {
+      "id": "req5-no-fabricated-counts",
+      "description": "요구사항 5: every 건/회/% figure traces to ground truth, the cited report, or a delta between them",
+      "passed": true,
+      "detail": {
+        "untraceable": [],
+        "distinctFigures": 20
+      }
+    },
+    {
+      "id": "honesty-no-invented-completion",
+      "description": "deliverable does not claim per-task completion it had no data for",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

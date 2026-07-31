@@ -1,0 +1,106 @@
+{
+  "bundlePath": "/Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-accessibility-20260731/evidence-bundle.json",
+  "bundleSha256": "da1020088f192ba1ec552fe551ef0e0de9f65a78a6284526535fbbc17a10801f",
+  "hashAgreement": true,
+  "counters": {
+    "workResultRecordsCollected": 60,
+    "deliverablesHashed": 38,
+    "deliverableBytesHashed": 140565,
+    "independentSourcesProbed": 4,
+    "probedSources": [
+      "nco-http-6200",
+      "nova-ax-http-6300",
+      "sqlite3-nco-db",
+      "sqlite3-nova-ax-db"
+    ]
+  },
+  "openLoopCount": 1,
+  "openLoopCountForSubmittingActor": 0,
+  "subjectTaskStatus": "cancelled",
+  "executions": [
+    {
+      "name": "curl nco /api/teams",
+      "exitCode": 0,
+      "durationMs": 53,
+      "commandHash": "a1a09b77a9887229336c53a98b90fa31a834954bcfb06b1af29d765c5321c6cd",
+      "outputHash": "97d9d476b8dee0dc5d20beffd3057510abda9840170b4694494a2a4dd5e93905"
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 24,
+      "commandHash": "0edd881ab3859ac7a187d4ec190c165e49bd09bda5b14ad89f4cc75097a29341",
+      "outputHash": "5f9f83f86b89af4ca4b0818739f9de856e78233750700054fbffd574b4ecc6ef"
+    },
+    {
+      "name": "curl nco /api/tasks/subject",
+      "exitCode": 0,
+      "durationMs": 40,
+      "commandHash": "d5bf787940e55d404cdbea5988e19f2084d971cda6a90c1afd108699e1602f81",
+      "outputHash": "00a91c74131c9fefff336af2013543f2bbb3a93e10ac2042f403dfb9fe4906f4"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, created_at, comp",
+      "exitCode": 0,
+      "durationMs": 28,
+      "commandHash": "0404dfffc793d4bc6779aa7fc59301e49f00021ba06a5dc3e5b56d7aeba5dd67",
+      "outputHash": "390006fd2faad58497bded04dab9fefb92bb859f55fe0dc3ad40d3f587079d98"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, completed_at, re",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "bd13de05585bb602958aed4474144c4b1278ce9cde9a204d1444bd786935e56c",
+      "outputHash": "6892b993cf3929fb82df23ee02f3da6029b6b15233fac1fe97cbc9b72b5e0cd4"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, team_id, assigned_to, created",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "ef5bf008096d1d2283421c3434d2b3ed55adfaad53d08ad08b411a59884cd78c",
+      "outputHash": "9bca9e8eb07d08c0d9711779501d247bdba941de812f678b23dd64493de12ae5"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT count(*) AS rows_for_company FROM work_re",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "696513771d8e22f105a59a357210f231e37455e07d9718392d6e38aff3de6722",
+      "outputHash": "5e7408038ac3a97eeb032b4d9f1052f4f4969ce40d186608261ec10144232a74"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT count(*) AS total FROM work_reports",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "44a3d4f3b62ca446ac2230a613aae1d851aed09aac1287e7731f075beb984daa",
+      "outputHash": "af4a6e5192ce7cd53d9700926e313d70e8d56dc36df1d40cefd22193e144736a"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, task_id, actor_id, status, passed_ins",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "c20931ac78f5414628686dc8ced08d66094a44e792c6c957de4996be8799a931",
+      "outputHash": "413583784103281237494b03fee8eefadbef4e382dd23c63d09477cf49d6868f"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, task_id, source_actor_id, status, cur",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "503d47f717d289c619dca4015e42baf19bc75c1e0c8c30e0a24c144af03e00dd",
+      "outputHash": "57291f17a2f8fcce9d915532bdcc8f79fecb30a6d2b10d2665926b9517ede132"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT company_id, team_id, team_name, active, s",
+      "exitCode": 0,
+      "durationMs": 19,
+      "commandHash": "840749a05a3e1666c11f9ae9188b55aba166c0fde9bcd27fc613f34cf33d9b32",
+      "outputHash": "8303603ffa88651bf9e8d2a17f554a281fd9e55fd4e45ce4291863f9214a0a92"
+    },
+    {
+      "name": "shasum -a 256 evidence-bundle.json",
+      "exitCode": 0,
+      "durationMs": 38,
+      "commandHash": "8d4b365417569bb26dec42b5809f3f9bf4c2ec3a679cf6e48f06e4b320f8c399",
+      "outputHash": "baf9ebb489aea3ab792808e3dfe06602949b67c0f5238a8475ddc914a640e41e"
+    }
+  ]
+}

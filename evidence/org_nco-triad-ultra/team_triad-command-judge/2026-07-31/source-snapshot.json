@@ -1,0 +1,186 @@
+{
+  "schema": "nova-ax.audit-source-snapshot.v1",
+  "collectedAt": "2026-07-30T16:43:08.861Z",
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "team_triad-command-judge",
+    "taskId": "task_khRCXFO0tPRJ1VNA",
+    "actorId": "claude-code"
+  },
+  "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+  "team": {
+    "id": "team_triad-command-judge",
+    "organization_id": "org_nco-triad-ultra",
+    "name": "Triad Command & Judge",
+    "description": "Requirements, architecture, risk, merge ordering, and final decision.",
+    "lead": "claude-code",
+    "is_active": 1
+  },
+  "members": [
+    {
+      "id": "member_triad_claude_provider",
+      "member_type": "provider",
+      "member_ref": "claude-code"
+    },
+    {
+      "id": "member_triad_claude_session",
+      "member_type": "nco-session",
+      "member_ref": "nova-macstudio-claude-4"
+    },
+    {
+      "id": "tm_TcUdF4UaomoZ-E5l",
+      "member_type": "provider",
+      "member_ref": "hermes"
+    },
+    {
+      "id": "tm_krFisymrCyqj6nAx",
+      "member_type": "provider",
+      "member_ref": "agy"
+    }
+  ],
+  "directiveTask": {
+    "id": "task_khRCXFO0tPRJ1VNA",
+    "status": "reviewing",
+    "assigned_to": "ollama",
+    "team_id": "team_triad-command-judge",
+    "priority": 0,
+    "created_at": "2026-07-30 14:29:28",
+    "updated_at": "2026-07-30 16:37:40"
+  },
+  "auditedWorkReport": {
+    "id": "wr_8AkgrHMW6zC7w3mw",
+    "report_date": "2026-07-30",
+    "report_slot": "pm",
+    "status": "submitted",
+    "source_task_id": "task_k_aLQK3oRIL0M8Eh",
+    "submitted_at": "2026-07-30T07:31:45.000Z",
+    "due_at": "2026-07-30T09:00:00.000Z",
+    "lateness_minutes": 0,
+    "title": "done: [증거 등급 1] 제공된 실데이터와 계산 출력 `완료÷전체=43.9%`, `상태합계=41`을 직접 대조했습니다.",
+    "summary_json": "{\"source\":\"auto-ingest\",\"task_id\":\"task_k_aLQK3oRIL0M8Eh\"}",
+    "created_at": "2026-07-30 05:01:11",
+    "updated_at": "2026-07-30 07:32:25",
+    "bodySha256": "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d",
+    "bodyBytes": 2222
+  },
+  "sourceTask": {
+    "id": "task_k_aLQK3oRIL0M8Eh",
+    "status": "completed",
+    "assigned_to": "hermes",
+    "team_id": "team_triad-command-judge",
+    "created_at": "2026-07-30 06:13:31"
+  },
+  "reportWindowTaskStatusCounts": [
+    {
+      "status": "cancelled",
+      "count": 5
+    },
+    {
+      "status": "completed",
+      "count": 23
+    },
+    {
+      "status": "failed",
+      "count": 1
+    },
+    {
+      "status": "lease_expired",
+      "count": 3
+    },
+    {
+      "status": "reviewing",
+      "count": 1
+    },
+    {
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "reportWindowTaskTotal": {
+    "total": 34
+  },
+  "reportingCompliance7d": [
+    {
+      "status": "missed",
+      "count": 3
+    },
+    {
+      "status": "submitted",
+      "count": 11
+    }
+  ],
+  "novaAxScope": {
+    "company_id": "org_nco-triad-ultra",
+    "team_id": "team_triad-command-judge",
+    "team_name": "Triad Command & Judge",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-30T16:42:33.188Z"
+  },
+  "verificationStateBefore": {
+    "priorRuns": [],
+    "openRemediationLoops": [],
+    "directives": [
+      {
+        "id": "vdir_9b93d26e-c7dd-4ea1-a2bc-984ca10280e1",
+        "type": "audit_required",
+        "status": "queued",
+        "loop_id": "",
+        "work_report_id": "completion_audit_task_khRCXFO0tPRJ1VNA",
+        "task_id": null,
+        "attempt_count": 5,
+        "dispatched_at": null,
+        "last_error": "NCO audit task remained running beyond 45 minutes",
+        "created_at": "2026-07-30T14:34:23.162Z",
+        "updated_at": "2026-07-30T16:38:27.344Z"
+      },
+      {
+        "id": "vdir_edb89a3c-bcfa-4823-acac-d17eeabf43c1",
+        "type": "audit_required",
+        "status": "dispatched",
+        "loop_id": "",
+        "work_report_id": "audit_req_org_nco-triad-ultra_team_triad-command-judge",
+        "task_id": "task_khRCXFO0tPRJ1VNA",
+        "attempt_count": 9,
+        "dispatched_at": "2026-07-30T16:17:28.676Z",
+        "last_error": null,
+        "created_at": "2026-07-30T04:14:12.072Z",
+        "updated_at": "2026-07-30T16:17:28.676Z"
+      }
+    ]
+  },
+  "integrityChecks": [
+    {
+      "id": "work-report-row-submitted",
+      "passed": true
+    },
+    {
+      "id": "work-report-body-non-empty",
+      "passed": true
+    },
+    {
+      "id": "work-report-source-task-resolves",
+      "passed": true
+    },
+    {
+      "id": "nco-team-active-in-company",
+      "passed": true
+    },
+    {
+      "id": "directive-task-bound-to-team",
+      "passed": true
+    },
+    {
+      "id": "nova-ax-scope-active",
+      "passed": true
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "passed": true
+    },
+    {
+      "id": "task-status-partition-sums-to-total",
+      "passed": true
+    }
+  ]
+}

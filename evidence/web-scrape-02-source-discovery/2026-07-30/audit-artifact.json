@@ -1,0 +1,80 @@
+{
+  "schema": "nova-ax.web-scrape-02-source-discovery-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:45:00.000Z",
+  "scope": {
+    "companyId": "org_web-scraping",
+    "teamId": "team_web-scrape-02-source-discovery",
+    "teamName": "02 Source Discovery and Mapping",
+    "directiveTaskId": "task_S1e7ttIHi4Ipfyls",
+    "directiveId": "vdir_18ff1a1a-ef30-40dd-a030-7fdd15992707"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_web-scraping&teamId=team_web-scrape-02-source-discovery",
+    "observedAt": "2026-07-30T04:41:00.000Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "daily-team-report",
+      "taskId": "task_daCqJ3zGwnBj4AVF",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-02-source-discovery-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "21 tasks/7d, 95.2% completion; source URL/API/sitemap/HTML mapping all unverified"
+    },
+    {
+      "type": "improvement-note",
+      "taskId": "task_H5o1otzVnelFTeJS",
+      "path": "/Users/nova-ai/project/nco/obsidian_vault/improvement_notes/team-web-scrape-02-source-discovery-cycle1-20260723.md",
+      "evidenceTier": "T1",
+      "finding": "score=90 from n=1 low-sample; no source URL/API/HTML evidence in terminal task"
+    },
+    {
+      "type": "work-report",
+      "taskId": "task_qqAKUjAnIbt3U_uU",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_q0quJgAz_vh0AsTk.md",
+      "reportDate": "2026-07-29",
+      "slot": "am",
+      "note": "morning work report — not used as sole verification evidence per policy"
+    }
+  ],
+  "crossValidationFindings": {
+    "sourceDiscoveryGap": {
+      "observed": true,
+      "pageType": "unverified",
+      "staticDynamic": "unverified",
+      "apiFeedSitemap": "unverified",
+      "fieldSchema": "unverified",
+      "selectors": "unverified",
+      "source": "team_web-scrape-02-source-discovery-2026-07-30.md daily report"
+    },
+    "teamScoreContext": {
+      "lastScore": 90,
+      "sampleSize": 1,
+      "completionRate7d": 95.2,
+      "tasksLast7Days": 21,
+      "source": "improvement note cycle1 + daily report 2026-07-30"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

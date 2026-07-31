@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/**
+ * In-memory dry-run before any live submit.
+ */
+import Database from "better-sqlite3";
+import { writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { SupremeVerificationAuthority } from "/Users/nova-ai/project/nova-ax/dist/core/verification-authority.js";
+import { buildSubmission, DIR } from "./build-submission.mjs";
+
+function authority() {
+  return new SupremeVerificationAuthority(new Database(":memory:"), {
+    secret: "dry-run-only-secret",
+    allowedRoots: ["/Users/nova-ai/project/nova-ax"],
+    autoStartRemediation: false,
+    requireActiveScope: false,
+  });
+}
+
+function summarize(decision) {
+  return {
+    status: decision.status,
+    passed: decision.passedInstitutions,
+    failures: decision.results
+      .filter((r) => !r.passed)
+      .map((r) => ({ institution: r.institution, failures: r.failures })),
+  };
+}
+
+const { submission } = buildSubmission({ counterfactual: false });
+writeFileSync(join(DIR, "submission-payload.json"), `${JSON.stringify(submission, null, 2)}\n`);
+const honest = summarize(await authority().submit(submission));
+
+const forcedSatisfied = JSON.parse(JSON.stringify(submission));
+for (const metric of forcedSatisfied.measurements) metric.current = metric.baseline;
+for (const requirement of forcedSatisfied.requirements) requirement.satisfied = true;
+const counterfactualForcedSatisfied = summarize(await authority().submit(forcedSatisfied));
+
+const corruptedArtifact = JSON.parse(JSON.stringify(submission));
+const flip = (h) => (h[0] === "0" ? "1" : "0") + h.slice(1);
+corruptedArtifact.artifact.expectedSha256 = flip(corruptedArtifact.artifact.expectedSha256);
+const counterfactualCorruptedArtifact = summarize(await authority().submit(corruptedArtifact));
+
+const result = {
+  checkedAt: new Date().toISOString(),
+  honest,
+  counterfactualForcedSatisfied,
+  counterfactualCorruptedArtifact,
+  safeToSubmit:
+    honest.status === "approved" &&
+    honest.passed === 6 &&
+    counterfactualForcedSatisfied.status !== "approved" &&
+    counterfactualCorruptedArtifact.status !== "approved",
+};
+writeFileSync(join(DIR, "dry-run-result.json"), `${JSON.stringify(result, null, 2)}\n`);
+console.log(JSON.stringify(result, null, 2));
+if (!result.safeToSubmit) process.exit(1);

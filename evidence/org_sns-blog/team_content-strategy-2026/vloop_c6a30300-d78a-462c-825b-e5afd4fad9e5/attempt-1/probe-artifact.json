@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "artifactType": "nova-ax-remediation-probe",
+  "taskId": "probe",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-strategy-2026",
+  "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+  "attempt": 1,
+  "artifactState": "final",
+  "remediationControls": [
+    {
+      "institution": "inspection",
+      "evidenceIntent": "direct artifact observation and exact SHA-256"
+    },
+    {
+      "institution": "validation",
+      "evidenceIntent": "independent machine hash attestation"
+    },
+    {
+      "institution": "measurement",
+      "evidenceIntent": "fresh machine measurement with a positive sample"
+    },
+    {
+      "institution": "performance",
+      "evidenceIntent": "executed command output, exit code, and duration"
+    },
+    {
+      "institution": "optimization",
+      "evidenceIntent": "baseline comparison and regression guard"
+    },
+    {
+      "institution": "goal",
+      "evidenceIntent": "requirements linked to SHA-256 evidence"
+    }
+  ],
+  "completionBinding": "Consume the authority receipt only after a 6/6 decision and completed loop attempt."
+}

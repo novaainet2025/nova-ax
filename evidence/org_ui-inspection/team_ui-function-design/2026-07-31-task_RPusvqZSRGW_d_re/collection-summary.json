@@ -1,0 +1,241 @@
+{
+  "bundlePath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-function-design/2026-07-31-task_RPusvqZSRGW_d_re/evidence-bundle.json",
+  "bundleSha256": "e89bdb85c6f49e4459424a280a37398628cee8d1b30d8d67341fae53352143ad",
+  "hashAgreement": true,
+  "counters": {
+    "workResultRecordsCollected": 54,
+    "deliverablesHashed": 21,
+    "deliverableBytesHashed": 98834,
+    "independentSourcesProbed": 4,
+    "probedSources": [
+      "nco-http-6200",
+      "nova-ax-http-6300",
+      "sqlite3-nco-db",
+      "sqlite3-nova-ax-db"
+    ],
+    "contractChecksPassed": 25,
+    "contractChecksTotal": 25,
+    "openRemediationLoops": 0
+  },
+  "contract": {
+    "totalChecks": 25,
+    "passedChecks": 25,
+    "failedChecks": 0,
+    "passed": true,
+    "checks": [
+      {
+        "id": "section_core_work",
+        "satisfied": true
+      },
+      {
+        "id": "section_issues",
+        "satisfied": true
+      },
+      {
+        "id": "section_next_actions",
+        "satisfied": true
+      },
+      {
+        "id": "korean_markdown_body",
+        "satisfied": true
+      },
+      {
+        "id": "no_empty_response",
+        "satisfied": true
+      },
+      {
+        "id": "tasks_total_50",
+        "satisfied": true
+      },
+      {
+        "id": "tasks_done_10",
+        "satisfied": true
+      },
+      {
+        "id": "tasks_failed_36",
+        "satisfied": true
+      },
+      {
+        "id": "tasks_progress_4",
+        "satisfied": true
+      },
+      {
+        "id": "completion_rate_20",
+        "satisfied": true
+      },
+      {
+        "id": "opencode_code_80_8",
+        "satisfied": true
+      },
+      {
+        "id": "opencode_code_quality",
+        "satisfied": true
+      },
+      {
+        "id": "opencode_code_ms",
+        "satisfied": true
+      },
+      {
+        "id": "codex_code_46_7",
+        "satisfied": true
+      },
+      {
+        "id": "codex_code_quality",
+        "satisfied": true
+      },
+      {
+        "id": "codex_code_ms",
+        "satisfied": true
+      },
+      {
+        "id": "opencode_design_100",
+        "satisfied": true
+      },
+      {
+        "id": "opencode_design_quality",
+        "satisfied": true
+      },
+      {
+        "id": "opencode_design_ms",
+        "satisfied": true
+      },
+      {
+        "id": "subject_awaiting_verification",
+        "satisfied": true
+      },
+      {
+        "id": "audit_directive_bound",
+        "satisfied": true
+      },
+      {
+        "id": "no_open_remediation_loop",
+        "satisfied": true
+      },
+      {
+        "id": "subject_zero_prior_runs",
+        "satisfied": true
+      },
+      {
+        "id": "nco_db_integrity_ok",
+        "satisfied": true
+      },
+      {
+        "id": "ax_db_integrity_ok",
+        "satisfied": true
+      }
+    ],
+    "fidelityPassed": 14,
+    "fidelityTotal": 14,
+    "sectionPassed": 5,
+    "sectionTotal": 5
+  },
+  "openLoopCount": 0,
+  "subjectStatus": "reviewing",
+  "executions": [
+    {
+      "name": "curl nco /api/teams",
+      "exitCode": 0,
+      "durationMs": 315,
+      "commandHash": "f1329ad2d1a3cde260271b4aa7b3c988c64e0d55c424933d19422110853a6dde",
+      "outputHash": "e013bd997a73b8dac38407efca16252fac332746424ee5d26c8a7e8d7ec48ee0"
+    },
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 117,
+      "commandHash": "de5e43c0efab92ecadfcef479f2ea67625322b3e5963e3cffabfe6085f700092",
+      "outputHash": "34559553e627b06d034021275507872cacd070bac40a5bf4c51ad774239e46fa"
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 19,
+      "commandHash": "41a14537ad24c9d51886315f24de5782b7e88ef4d225d1601adece687f6c4f48",
+      "outputHash": "07e347e8162d0c78be3d6f3006b8a7f8b69c348b01eacf06994aca026fd01253"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, team_id, created_at, upd",
+      "exitCode": 0,
+      "durationMs": 16,
+      "commandHash": "a9c612ebdef4e815ced0ec6b15cccdcd1a36998fce28d12542d1ccf5f118dfae",
+      "outputHash": "eb8786fa8262a27fd01876aafe403314f150dfc3b611a02cef0cdc9f328bb18f"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, team_id, created_at, met",
+      "exitCode": 0,
+      "durationMs": 13,
+      "commandHash": "d84ce2d98076acdaad04c75b07d895a40d4b581bfe0675ad7c8ff1c2f8e5cf69",
+      "outputHash": "14e9ce2371f2bf40a4d3d5b9a609a762217797ba83d95f7146371c47229f80ae"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, report_date, report_slot, subject_id,",
+      "exitCode": 0,
+      "durationMs": 146,
+      "commandHash": "378af45e583f53b9ca8cc0996b9f696fdb93a3cab47d1d8ab1418e2e51b43796",
+      "outputHash": "0a4bc267a09adad84eb8587426b9b084e3fa8c50fdccb728c6274f73c0bcbcd7"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, created_at, completed_at",
+      "exitCode": 0,
+      "durationMs": 14,
+      "commandHash": "bb74b264e362ec0f6ca2d3deb249ffb3f4a753d28954f6533d4e8fc4a4f82459",
+      "outputHash": "8b381f49c4e56cfe2db5f0942c89194d5fb1fa30f4707bb527c74a9ba6a1c505"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, completed_at, response\n ",
+      "exitCode": 0,
+      "durationMs": 262,
+      "commandHash": "b4e2af7eecd130aa5d0b3b370a8178ab41dfc8f0ac8d73530c51ebfce656eb06",
+      "outputHash": "fefae16874fe2945793a1ee19ad5f13f227b8ed756c9d875613233867ddd91ec"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, task_id, actor_id, status, passed_institution",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "2d08afa3681615a2847fd956221a7f463213b6f99e7fd762f05429dfe47dbb69",
+      "outputHash": "efc2c780a1fd152d60ee31e0e121deba466abc197cf1b5523fbea944d4e47f98"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, task_id, source_actor_id, status, current_ite",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "08d46a19902ebf73f60d9e0060d7b986bf33b6412f0fe053e38213b8e6f5ce57",
+      "outputHash": "e2950512efcaa5368672b2b9896829739c2675339e767d1f82e98130f6a03ce5"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT company_id, team_id, team_name, active, source, l",
+      "exitCode": 0,
+      "durationMs": 11,
+      "commandHash": "2a8dd3b542a1391bf14e81346226d457cc8f193cf5da6ad009ca396f160f5cff",
+      "outputHash": "d032c78d47309d9bfca30e8e2a8b06fa0e4a7b63e755be5d005d0368bc224761"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, type, status, work_report_id, task_id, subjec",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "8b8a6178f394a0028c0d401115a3062025532fbfb98389ba1e427ef9894b33f6",
+      "outputHash": "f3acd03e7da5d4764e3ecb9d094726cc5e2b838209910316d6e4ec0cc36fe43c"
+    },
+    {
+      "name": "sqlite3 nco integrity",
+      "exitCode": 0,
+      "durationMs": 21578,
+      "commandHash": "a44ae9d643a196da192ea714d79a5041b842d8fe521b8f5e7f4de89f048c5d31",
+      "outputHash": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+    },
+    {
+      "name": "sqlite3 ax integrity",
+      "exitCode": 0,
+      "durationMs": 5331,
+      "commandHash": "2e5bdf5e7861e74d63f0535a65c7c7a5a2d181003795955c77220d1595ad4ae8",
+      "outputHash": "dc51b8c96c2d745df3bd5590d990230a482fd247123599548e0632fdbf97fc22"
+    },
+    {
+      "name": "shasum -a 256 evidence-bundle.json",
+      "exitCode": 0,
+      "durationMs": 21,
+      "commandHash": "c84eefd0638d52f377b900bf27694181a9cf76b773ce236ed91862a7f7044cb8",
+      "outputHash": "80f988736d6d2e9ec151b3aac70d997358890f2871b3089bba36f80a4e599b33"
+    }
+  ]
+}

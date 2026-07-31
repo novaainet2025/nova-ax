@@ -1,0 +1,44 @@
+done: AX 점검 착수 전 실행 설계만 수립했습니다. [Evidence Tier 1] `git status --short` 전·후 출력 동일(수정 9, 미추적 9)이며, 관련 소스와 기존 점검 스크립트 내용을 직접 읽었습니다. 파일 변경 0건.
+
+## AX·에이전트 경험 설계팀
+
+### 1. 점검 스코프 (대상 컴포넌트·뷰포트·시나리오 목록)
+
+`App.tsx`, `RightPanel.tsx`, `CommunicationPanel.tsx`, `CollabPanel.tsx`, `ActivityTicker.tsx`, `useNCOGraph.ts`의 에이전트 입력·상태·근거·실패·재실행·통신 계보·인계 표면. 뷰포트: 1280×800, 1440×900, 1512×945. 시나리오 9개: 작업 입력/담당자, working·stuck, 완료 근거, 실패 분류, 재실행 성공·실패, 데이터 지연, subagent 계보, DM/broadcast, 권한 거부·사람 인계.
+
+### 2. 산출물 명세 (경로 + 형식 + 필수 필드 표)
+
+| 경로 | 형식 | 필수 필드 |
+|---|---|---|
+| `output/ui-audit/ax-agent-experience.json` | JSON 배열 | `case_id`, `viewport`, `actor_role`, `action`, `expected_permission`, `request_count`, `state`, `source`, `observed_at`, `evidence_ref`, `failure`, `retry`, `handoff`, `pass` |
+| `docs/ui-audit/ax-agent-experience-findings.md` | Markdown 표 | `finding_id`, `case_id`, `severity`, `observed`, `expected`, `evidence_ref`, `owner_team`, `recommendation` |
+
+### 3. 검증 기준 (측정 가능한 PASS 조건, 임계값 숫자 포함)
+
+- 9 시나리오 × 3 뷰포트 = 결과 27건, 필수 필드 누락 0건.
+- 각 상태 행의 `source`·`observed_at`·`evidence_ref` 표시율 100%.
+- 재실행 1회 클릭당 POST 요청 정확히 1건, 2xx일 때만 성공 표기.
+- 권한 거부 시 실행 요청 0건 또는 HTTP 403, 허용처럼 보이는 표기 0건.
+- 실패 100%에 원인 분류 또는 원문 근거 1개 이상과 재시도 가능/불가 사유 표시.
+- 인계는 `created|denied|unavailable` 중 정확히 1개와 수신자·시각·근거를 표시; 누락 0건.
+
+### 4. 상호 평가 관점 (평가할 팀 2개 + 각 팀에 던질 검증 질문)
+
+- 백엔드/API·데이터 팀(정식 팀명 [미확인]): teams/scores 500과 빈 배열을 UI가 구별할 수 있는 상태·오류 본문·재시도 계약이 있는가?
+- UI 시각/접근성 QA 팀(정식 팀명 [미확인]): AX 필수 상태 라벨·재실행·인계 제어가 세 뷰포트에서 가려지지 않고 키보드로 도달 가능한가?
+
+### 5. 반대 의견·위험 (최소 3건, 각각 완화책 포함)
+
+- 모의 응답은 실제 권한 실패를 숨김 → 허용/거부 역할별 통제 응답을 모두 준비.
+- 500/지연을 빈 상태로 오판 → `source`와 HTTP 결과를 분리 기록.
+- 재실행이 중복 작업을 생성 → 요청 수와 반환 task 식별자를 대조.
+- 프롬프트·오류에 민감정보 포함 가능 → 산출물에는 마스킹 규칙과 원문 참조만 저장.
+
+### 6. Entry/Exit Criteria
+
+Entry: 역할별 허용/거부 매트릭스, 9개 시나리오의 재현 데이터, API 실패 응답, 기준 브랜치 Git 상태 스냅샷이 준비될 것. Exit: 27건 모두 기록되고 PASS/FAIL이 이진 판정되며, FAIL마다 소유 팀·근거·재현 절차가 있을 것.
+
+### 7. [미확인] 목록
+
+- 런타임 API 응답, 실제 teams/scores 500, 초기 로딩 시간, 권한·사람 인계 UI의 존재.
+- Playwright·스크린샷·코드 수정은 제약에 따라 실행하지 않았습니다.

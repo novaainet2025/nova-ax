@@ -1,0 +1,145 @@
+{
+  "taskId": "task_6FKWFMV3v0TfRu9e",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-05-upgrade-regression",
+  "actorId": "agy",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/audit-artifact.json",
+    "expectedSha256": "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "openssl-sha256-upgrade-regression-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:53:17.112Z",
+      "evidenceHash": "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "upgrade-regression-contract-checks",
+      "unit": "passed-checks",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "isolated-git-ab-measurement-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:53:17.112Z",
+        "evidenceHash": "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "targeted-upgrade-regression-vitest",
+      "exitCode": 0,
+      "durationMs": 3717,
+      "commandHash": "36f294b5363f1afc94ee2433458b265c57be335270f0622d4d8b9e9c7618c113",
+      "outputHash": "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb",
+      "provenance": {
+        "kind": "ci",
+        "producer": "isolated-vitest-regression-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:53:17.112Z",
+        "evidenceHash": "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb"
+      }
+    },
+    {
+      "name": "current-upgrade-regression-functional-probe",
+      "exitCode": 0,
+      "durationMs": 2367,
+      "commandHash": "e39b9562bd45b2a155b868a378b77c48b0c1491f2da0b1abd410553043eb8780",
+      "outputHash": "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce",
+      "provenance": {
+        "kind": "ci",
+        "producer": "isolated-functional-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T22:53:17.112Z",
+        "evidenceHash": "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "e929dd0b19f21d129fb1bb42b1802dfe35f00403b50bb6a3d0b14d804b3d8fb0",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "upgrade-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:53:17.112Z",
+      "evidenceHash": "e929dd0b19f21d129fb1bb42b1802dfe35f00403b50bb6a3d0b14d804b3d8fb0"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "This is a backend CLI orchestration update with no user interface components.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-inspection-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:53:17.112Z",
+      "evidenceHash": "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d"
+    }
+  },
+  "requirements": [
+    {
+      "id": "actual-work-product-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d",
+        "9db891d20b9fbe9a69eebadc6559e95cac53f5270831a9f39b2177ded421a936",
+        "cc78092d67ab9fe24676d4f50bf973ca9fcff11c6211d1df31883c9d4bb9eeec",
+        "87a95cf7487b8c7102c59608406506b7391da4ec584d9a0de0bca3fdf84a56d1",
+        "0451a6f5bb12ec8c5c47d074a9536d52adcf55e93feaa22adddbe126b23ac0d8",
+        "6c7188bdf098a44976081d5960a2c78b9adc62e7e0435387dbb636401ad8037c"
+      ]
+    },
+    {
+      "id": "isolated-ab-improvement",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8f37fe5c95179d5ef1c5cd3f1a9f853c322f236d93ce9c3f67b627cfb29da2b9",
+        "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce",
+        "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a"
+      ]
+    },
+    {
+      "id": "targeted-regression-tests",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb"
+      ]
+    },
+    {
+      "id": "scope-and-loop-preflight",
+      "satisfied": false,
+      "evidenceHashes": [
+        "febd9ef490825dc3b68bf10a7753432e62ad81057da5b1f7be3513efe8f1a502"
+      ]
+    },
+    {
+      "id": "completion-binding-ready",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0f08bc4341919035a862f08532fdc7f3558ffc34cbeb68f490259d2ba47c9482"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "upgrade-regression-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T22:53:17.112Z",
+      "evidenceHash": "0f08bc4341919035a862f08532fdc7f3558ffc34cbeb68f490259d2ba47c9482"
+    }
+  }
+}

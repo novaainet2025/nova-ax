@@ -1,0 +1,293 @@
+{
+  "schema": "nova-ax-verification-ledger-snapshot.v1",
+  "capturedAt": "2026-07-30T11:03:18.120Z",
+  "source": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "taskId": "nova-cli-readiness-audit-20260730-team_cli-assurance-2026",
+  "loopId": "vloop_1bf7fffc-9aa4-4dfe-a4f2-936ff62e9111",
+  "runs": [
+    {
+      "id": "vrun_87dcd328-8335-4755-812e-c8f9cc018fe2",
+      "taskId": "nova-cli-readiness-audit-20260730-team_cli-assurance-2026",
+      "companyId": "org_nova-cli",
+      "teamId": "team_cli-assurance-2026",
+      "actorId": "nova-ax-cli-auditor",
+      "taskType": "software",
+      "status": "rejected",
+      "passedInstitutions": 2,
+      "evidenceDigest": "b91a46ffb3d99583aa444cc8bec0aa9e0ba387f71c00d8feb9c4617580c41683",
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": false,
+          "failures": [
+            "mandatory-test-pass-count: target not met",
+            "live-model-inference-receipts: target not met",
+            "immutable-release-installation: target not met"
+          ],
+          "evidenceRefs": [
+            "2c3cd1bca9fb0608915d212bbc5cf6cc0b957cb31bfcffa228b62bc76275c3ce"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": false,
+          "failures": [
+            "full-mandatory-qa-suite: exitCode 1"
+          ],
+          "evidenceRefs": [
+            "485ae5fbaef3f8c4d213a2316532721e7785f246592001802ae206c7daf36d9b",
+            "fa8a6aa6a8d729f3c14cd070af318035b487644f99ef4e7317ebaaadf94d60f8",
+            "130aa56b0b0b832a16f31eb1acf2b1162470d64644a52ce2ab219ff4b6ef6c28",
+            "4230521ae3e986abb6eb61eeff07ca4fa9e1b5fad2c52a8a405aec3f9b290648"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": false,
+          "failures": [
+            "regression guard did not pass",
+            "no measured improvement over baseline"
+          ],
+          "evidenceRefs": [
+            "fd992758dd12994e3ce17c5e9f05fe0718e626453a7c88c8b1b9cccab5601663"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": false,
+          "failures": [
+            "all-mandatory-tests-pass is not satisfied",
+            "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+            "advertised-models-have-live-inference-receipts is not satisfied",
+            "installed-cli-is-an-immutable-release-artifact is not satisfied",
+            "ci-and-release-gates-are-enforced is not satisfied"
+          ],
+          "evidenceRefs": [
+            "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7",
+            "b1300712ba6d638de8471f852ca912cd913b2b7f74af236f70ead75b1e82a296",
+            "2c3cd1bca9fb0608915d212bbc5cf6cc0b957cb31bfcffa228b62bc76275c3ce",
+            "6e33e69eed47bc58fccab6f08d7e086e6aa180d9f6c97f6c20c7c601ed5bc628",
+            "e351630f299ea967015d38fb555624baf9f54a5ef7c2083cb13175f1b076c253"
+          ]
+        }
+      ],
+      "createdAt": "2026-07-30T01:21:59.307Z"
+    }
+  ],
+  "loop": {
+    "id": "vloop_1bf7fffc-9aa4-4dfe-a4f2-936ff62e9111",
+    "originalRunId": "vrun_87dcd328-8335-4755-812e-c8f9cc018fe2",
+    "taskId": "nova-cli-readiness-audit-20260730-team_cli-assurance-2026",
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-assurance-2026",
+    "sourceActorId": "nova-ax-cli-auditor",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": null,
+    "createdAt": "2026-07-30T03:27:13.706Z",
+    "updatedAt": "2026-07-30T03:27:13.706Z"
+  },
+  "actions": [
+    {
+      "id": "vaction_af2f19e1b960888aeb41c7e2e003f941",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: advertised-command-surface-has-live-outcome-evidence is not satisfied",
+      "pass_criteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_87e82763e4232374fea50a1bcd314cca",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "advertised-models-have-live-inference-receipts is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: advertised-models-have-live-inference-receipts is not satisfied",
+      "pass_criteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_9b56c40b24f7f959ae852a6ed505c117",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "all-mandatory-tests-pass is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: all-mandatory-tests-pass is not satisfied",
+      "pass_criteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_1958b6f6aba1c679017e754f85579624",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "ci-and-release-gates-are-enforced is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: ci-and-release-gates-are-enforced is not satisfied",
+      "pass_criteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_6bbbdd6ce75009ab988f994d78cfed62",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "installed-cli-is-an-immutable-release-artifact is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: installed-cli-is-an-immutable-release-artifact is not satisfied",
+      "pass_criteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_de70d05b1c6f0dffe0f7465c3f046a1e",
+      "iteration": 1,
+      "institution": "measurement",
+      "failure": "immutable-release-installation: target not met",
+      "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: immutable-release-installation: target not met",
+      "pass_criteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+      "priority": "medium",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_cfe17bd1cba21c5fd166ee815424c745",
+      "iteration": 1,
+      "institution": "measurement",
+      "failure": "live-model-inference-receipts: target not met",
+      "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: live-model-inference-receipts: target not met",
+      "pass_criteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+      "priority": "medium",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_8b9c4255f6f41f0259aef1d9bb658c2e",
+      "iteration": 1,
+      "institution": "measurement",
+      "failure": "mandatory-test-pass-count: target not met",
+      "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: mandatory-test-pass-count: target not met",
+      "pass_criteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+      "priority": "medium",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_027d2b0f91451e2c266a101c8ac1ff6c",
+      "iteration": 1,
+      "institution": "optimization",
+      "failure": "no measured improvement over baseline",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline",
+      "pass_criteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "priority": "medium",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_c22ba566419e5240a8f8d4c8c055fa95",
+      "iteration": 1,
+      "institution": "optimization",
+      "failure": "regression guard did not pass",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+      "pass_criteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "priority": "medium",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_8319c41cfaad6736d0f51c7c01f4e7fe",
+      "iteration": 1,
+      "institution": "performance",
+      "failure": "full-mandatory-qa-suite: exitCode 1",
+      "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: full-mandatory-qa-suite: exitCode 1",
+      "pass_criteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-07-30T03:27:13.706Z",
+      "updated_at": "2026-07-30T03:27:13.706Z",
+      "evidence_required": [
+        "test output SHA-256",
+        "new performance result evidence reference"
+      ]
+    }
+  ],
+  "attempts": [],
+  "receipts": []
+}

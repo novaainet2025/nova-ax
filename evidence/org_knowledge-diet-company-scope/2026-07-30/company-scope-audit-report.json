@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-company-scope-six-institution-audit",
+  "status": "final",
+  "commander": "Supreme Verification Commander",
+  "scope": {
+    "companyId": "org_knowledge-diet",
+    "teamId": "company-scope",
+    "scopeType": "company",
+    "teams": [
+      "team_hr-incubator-2026-w30",
+      "team_kd-quality-hygiene"
+    ]
+  },
+  "directive": {
+    "taskId": "task_I1wS2tVB0I1pTytl",
+    "directiveId": "vdir_32bdf6e8-6908-403a-88fe-f5e3f0fbbbdb"
+  },
+  "startedAt": "2026-07-30T05:10:41.116Z",
+  "completedAt": "2026-07-30T05:10:44.172Z",
+  "evidencePolicy": "machine evidence only; work reports, self-reported scores, and natural-language claims are excluded from the evidence set",
+  "workProductSurface": {
+    "declaredCount": 14,
+    "presentAndNonEmptyCount": 14,
+    "draftFlaggedCount": 0,
+    "byTeam": [
+      {
+        "teamId": "team_hr-incubator-2026-w30",
+        "count": 8,
+        "bytes": 51565
+      },
+      {
+        "teamId": "team_kd-quality-hygiene",
+        "count": 4,
+        "bytes": 5186
+      },
+      {
+        "teamId": "company-scope",
+        "count": 2,
+        "bytes": 77612
+      }
+    ],
+    "evidenceSha256": "819114df5afc6c192d9f923694d6a9eed602cbcbf8b56995686e2c964b54d2bb"
+  },
+  "companyKpis": {
+    "metrics": [
+      {
+        "name": "kd_company_work_products_reobserved",
+        "unit": "artifacts",
+        "baseline": 0,
+        "current": 14,
+        "target": 14,
+        "direction": "higher_is_better",
+        "sampleSize": 14,
+        "source": "filesystem re-observation (sha256 recomputed per file)",
+        "delta": 14,
+        "targetMet": true
+      },
+      {
+        "name": "kd_company_completed_tasks",
+        "unit": "tasks",
+        "baseline": 32,
+        "current": 34,
+        "target": 32,
+        "direction": "higher_is_better",
+        "sampleSize": 34,
+        "source": "nco.db tasks (teams team_hr-incubator-2026-w30, team_kd-quality-hygiene)",
+        "delta": 2,
+        "targetMet": true
+      },
+      {
+        "name": "kd_company_task_failures_24h",
+        "unit": "tasks",
+        "baseline": 0,
+        "current": 0,
+        "target": 0,
+        "direction": "lower_is_better",
+        "sampleSize": 152,
+        "source": "nco.db tasks, rolling 24h vs prior 24h window",
+        "delta": 0,
+        "targetMet": true
+      },
+      {
+        "name": "kd_company_submitted_work_reports",
+        "unit": "reports",
+        "baseline": 18,
+        "current": 21,
+        "target": 18,
+        "direction": "higher_is_better",
+        "sampleSize": 21,
+        "source": "nco.db work_reports (submission state only, bodies not used as evidence)",
+        "delta": 3,
+        "targetMet": true
+      }
+    ],
+    "evidenceSha256": "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+  },
+  "executedTests": {
+    "runs": [
+      {
+        "name": "kd-org-design-audit-suite",
+        "exitCode": 0,
+        "durationMs": 6000
+      },
+      {
+        "name": "kd-json-work-product-integrity",
+        "exitCode": 0,
+        "durationMs": 519
+      }
+    ],
+    "evidenceSha256": "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994"
+  },
+  "verificationPosture": {
+    "activeScopes": [
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "company-scope",
+        "team_name": "지식 다이어트 컴퍼니 (Knowledge Diet Co.)",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T05:09:13.678Z"
+      },
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "team_hr-incubator-2026-w30",
+        "team_name": "HR Incubator 2026-W30",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T05:09:13.678Z"
+      },
+      {
+        "company_id": "org_knowledge-diet",
+        "team_id": "team_kd-quality-hygiene",
+        "team_name": "Quality and Hygiene",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T05:09:13.678Z"
+      }
+    ],
+    "priorVerificationRuns": [],
+    "openRemediationLoops": [],
+    "consumedCompletionReceipts": 0
+  },
+  "regressionGuard": {
+    "passed": true,
+    "regressedTasks": [],
+    "evidenceSha256": "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+  },
+  "requirements": [
+    {
+      "id": "kd-company-scope-work-products-observed",
+      "statement": "all 14 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "819114df5afc6c192d9f923694d6a9eed602cbcbf8b56995686e2c964b54d2bb"
+      ]
+    },
+    {
+      "id": "kd-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      ]
+    },
+    {
+      "id": "kd-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994"
+      ]
+    },
+    {
+      "id": "kd-company-scope-regression-free",
+      "statement": "no approval regression, no negative KPI delta, no 24h failure increase",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+      ]
+    },
+    {
+      "id": "kd-company-scope-no-open-remediation-loop",
+      "statement": "no active remediation loop is open for this company at submission time",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2",
+        "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+      ]
+    }
+  ],
+  "overallMachineVerdict": "all-requirements-met"
+}

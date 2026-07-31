@@ -1,0 +1,98 @@
+{
+  "taskId": "task_3U6dw43IfxL6sKiR",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-transparency",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-government-transparency/2026-07-30/audit-artifact.json",
+    "expectedSha256": "802c8357cbacf359e6aa7bb8894b16734aa50ce81004394a7e93af551d53f11d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "802c8357cbacf359e6aa7bb8894b16734aa50ce81004394a7e93af551d53f11d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-transparency-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:40:18.260Z",
+      "evidenceHash": "5e33329b934999a97e93a93352048cf521e88ee00d68fff7aa27b860928ce03c"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-transparency-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:40:18.260Z",
+        "evidenceHash": "054eadce69ac93d479ec46e977cda48162cca54552acadbc7cdfa2ce104ae971"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 1985,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "f2bc7ab2ca2c6a342aa22205e6486481d3a4992c53ce4f4d7d3dd5fc07ecd038",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-transparency-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:40:18.260Z",
+        "evidenceHash": "cfe08cb83edb5912cee1affab98a0d13d365e64ee78117b3763db7641f7fcfca"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "c2bf346b688a35683d3047c2eb226337fee92bdf4e0e203184119557b18edbfa",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-transparency-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:40:18.260Z",
+      "evidenceHash": "021af2e253e790048a6561a80eca1ff9fe44bebff9a4c5963ef14964eeb7320f"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "802c8357cbacf359e6aa7bb8894b16734aa50ce81004394a7e93af551d53f11d",
+        "054eadce69ac93d479ec46e977cda48162cca54552acadbc7cdfa2ce104ae971",
+        "cfe08cb83edb5912cee1affab98a0d13d365e64ee78117b3763db7641f7fcfca"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-transparency-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:40:18.260Z",
+      "evidenceHash": "67a0c71764d02df734c1c3a6f8346ca58add7e96def4f31dea31796fde3c510c"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON transparency audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:40:18.260Z",
+      "evidenceHash": "3e6da85a6c6f772e77a4941c95c10ff63a511ed4d1d8f2b11ec8dc491c915419"
+    }
+  }
+}

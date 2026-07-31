@@ -1,0 +1,77 @@
+{
+  "submittedAt": "2026-07-30T15:30:17.847Z",
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ai-interaction-design",
+    "taskId": "task_wh8zk8d9NjmytbAf",
+    "actorId": "designer"
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/audit-artifact.json",
+  "artifactSha256": "396a3fff66dceba85641b2f6e3ef54af0ece5031398c148b59fe6dcab9e4b75c",
+  "readOnlyHonored": true,
+  "dashboardWritesDuringAudit": [],
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_5613d4f8-c723-4992-a24b-c40976879ab0",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_7765525d-a123-4695-86a7-490497f5fe4e",
+    "issuedAt": "2026-07-30T15:30:19.094Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "openLoops": [],
+  "completionEvent": {
+    "httpStatus": 409,
+    "body": {
+      "ok": false,
+      "id": "d7d6d4bb-0ae1-4e20-9339-e657204048f1",
+      "status": "verification_rejected",
+      "error": "UI work requires an independent UI inspection receipt"
+    }
+  },
+  "ncoBinding": {
+    "httpStatus": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "cancelled"
+    }
+  }
+}

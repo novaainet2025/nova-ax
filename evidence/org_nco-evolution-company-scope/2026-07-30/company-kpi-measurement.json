@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "producer": "nco-evolution-company-scope-kpi-collector",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_nco-evolution",
+  "teamId": "company-scope",
+  "teams": [
+    "team_gov-evolution-learning",
+    "team_gov-evolution-memory",
+    "team_gov-evolution-evaluation",
+    "team_gov-evolution-improvement",
+    "team_gov-evolution-skills"
+  ],
+  "baselineCutoff": "2026-07-30 04:00:00 (UTC, nco.db local time format)",
+  "databases": {
+    "nco": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaAx": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "metrics": [
+    {
+      "name": "nco_evolution_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 37,
+      "target": 37,
+      "direction": "higher_is_better",
+      "sampleSize": 37,
+      "source": "filesystem re-observation (sha256 recomputed per file)",
+      "delta": 37,
+      "targetMet": true
+    },
+    {
+      "name": "nco_evolution_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 68,
+      "current": 85,
+      "target": 68,
+      "direction": "higher_is_better",
+      "sampleSize": 85,
+      "source": "nco.db tasks (teams team_gov-evolution-learning, team_gov-evolution-memory, team_gov-evolution-evaluation, team_gov-evolution-improvement, team_gov-evolution-skills)",
+      "delta": 17,
+      "targetMet": true
+    },
+    {
+      "name": "nco_evolution_company_completed_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 6,
+      "target": 0,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "source": "nova-ax.db verification_loops completed for org_nco-evolution",
+      "delta": 6,
+      "targetMet": true
+    },
+    {
+      "name": "nco_evolution_team_scopes_six_of_six",
+      "unit": "teams",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "source": "distinct evolution teams with approved 6/6 verification runs",
+      "delta": 5,
+      "targetMet": true
+    }
+  ],
+  "context": {
+    "loopsCompletedBaseline": 0,
+    "loopsCompletedCurrent": 6,
+    "verifiedTeamScopes": 5,
+    "consumedCompletionReceipts": 12,
+    "priorVerificationRunCount": 20,
+    "openRemediationLoopCount": 0,
+    "activeScopes": [
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "company-scope",
+        "team_name": "NCO Learning and Evolution Company",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-evaluation",
+        "team_name": "Evaluation and Simulation",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-improvement",
+        "team_name": "Self-Improvement Laboratory",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-learning",
+        "team_name": "Continuous Learning",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-memory",
+        "team_name": "Knowledge and Memory Stewardship",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      },
+      {
+        "company_id": "org_nco-evolution",
+        "team_id": "team_gov-evolution-skills",
+        "team_name": "Skill Academy and Capability Transfer",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:51:06.751Z"
+      }
+    ]
+  },
+  "observedAt": "2026-07-30T11:53:39.039Z"
+}

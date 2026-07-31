@@ -1,0 +1,162 @@
+{
+  "artifact": {
+    "name": "company-scope-audit-report.json",
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/company-scope-audit-report.json",
+    "sha256": "474bd6bce511d6e1aed114d05d229d1e9086c0926ccb2e4311ee17f938fd12cd",
+    "byteSize": 5919
+  },
+  "evidence": {
+    "surface": {
+      "name": "work-product-observation.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/work-product-observation.json",
+      "sha256": "819114df5afc6c192d9f923694d6a9eed602cbcbf8b56995686e2c964b54d2bb",
+      "byteSize": 7670
+    },
+    "kpi": {
+      "name": "company-kpi-measurement.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/company-kpi-measurement.json",
+      "sha256": "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2",
+      "byteSize": 2950
+    },
+    "tests": {
+      "name": "performance-test-runs.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/performance-test-runs.json",
+      "sha256": "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994",
+      "byteSize": 1834
+    },
+    "guard": {
+      "name": "optimization-regression-guard.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/optimization-regression-guard.json",
+      "sha256": "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf",
+      "byteSize": 871
+    }
+  },
+  "metrics": [
+    {
+      "name": "kd_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 14,
+      "target": 14,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "source": "filesystem re-observation (sha256 recomputed per file)",
+      "delta": 14,
+      "targetMet": true
+    },
+    {
+      "name": "kd_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 32,
+      "current": 34,
+      "target": 32,
+      "direction": "higher_is_better",
+      "sampleSize": 34,
+      "source": "nco.db tasks (teams team_hr-incubator-2026-w30, team_kd-quality-hygiene)",
+      "delta": 2,
+      "targetMet": true
+    },
+    {
+      "name": "kd_company_task_failures_24h",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 152,
+      "source": "nco.db tasks, rolling 24h vs prior 24h window",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_company_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 18,
+      "current": 21,
+      "target": 18,
+      "direction": "higher_is_better",
+      "sampleSize": 21,
+      "source": "nco.db work_reports (submission state only, bodies not used as evidence)",
+      "delta": 3,
+      "targetMet": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "kd-company-scope-work-products-observed",
+      "statement": "all 14 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "819114df5afc6c192d9f923694d6a9eed602cbcbf8b56995686e2c964b54d2bb"
+      ]
+    },
+    {
+      "id": "kd-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2"
+      ]
+    },
+    {
+      "id": "kd-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0aaa8b9d42c716a1b931c3b2df1f4d17550f5c12f0f8b2e1f555d6d7f4854994"
+      ]
+    },
+    {
+      "id": "kd-company-scope-regression-free",
+      "statement": "no approval regression, no negative KPI delta, no 24h failure increase",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+      ]
+    },
+    {
+      "id": "kd-company-scope-no-open-remediation-loop",
+      "statement": "no active remediation loop is open for this company at submission time",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ccbea771d4cc84b223e232448ebf56fc64540611eeddefa7d4f41dfb74c62ef2",
+        "5e08425a5f4e4a1c565d26c1cc484b5b9456c8eca2e884fbbad185ef1b84e9bf"
+      ]
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "kd-org-design-audit-suite",
+      "command": "npx vitest run src/core/organization-design-audit.test.ts --reporter=verbose",
+      "commandHash": "8c6ec2f1beb0689b995d2b388137a13c98b0f890ff03a0f7edeab160a95ce13a",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/kd-org-design-audit-test.log",
+      "outputHash": "137070f9b9c7d898897df65f83a59936f87be8c0f00d8cc8d9d2efcf99ed0e90",
+      "exitCode": 0,
+      "startedAt": "2026-07-30T05:06:46.000Z",
+      "endedAt": "2026-07-30T05:06:52.000Z",
+      "testsPassed": "5",
+      "durationMs": 6000
+    },
+    {
+      "name": "kd-json-work-product-integrity",
+      "command": "node --input-type=module -e \"JSON.parse each of 4 KD json work products\"",
+      "commandHash": "345d584004a279caf8ce4ab280f69682d42d17e61803e6079dcf7d16010287d2",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/kd-json-integrity-test.log",
+      "outputHash": "decb5f60bd65cab5c2f2f416e966acad941d1cdd2f285b5f74e53473577a1452",
+      "exitCode": 0,
+      "durationMs": 519,
+      "targets": [
+        "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/hr-incubator-2026-w30-audit.json",
+        "/Users/nova-ai/project/nco/data/error-prevention/hr-incubator-2026-w30-live-scores-capture-2026-07-28.json",
+        "/Users/nova-ai/project/nco/data/error-prevention/hr-incubator-2026-w30-live-hr-object.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json"
+      ]
+    }
+  ],
+  "regressionGuardPassed": true,
+  "openLoops": [],
+  "scope": {
+    "companyId": "org_knowledge-diet",
+    "teamId": "company-scope"
+  }
+}

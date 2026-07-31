@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "recordType": "nova-ax-completion-binding",
+  "boundAt": "2026-07-30T19:18:13.811Z",
+  "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+  "taskId": "hash-probe",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-strategy-2026",
+  "actorId": "cursor-agent",
+  "runId": "vrun_7744db23-5702-4359-8af7-f4ef42786250",
+  "receiptId": "vrcpt_f4060a7f-ce28-4e9c-905e-8efcd5f55538",
+  "consumptionId": "vuse_57f66600-dfe8-4286-a195-e4d7887328f7",
+  "eventId": "ax-remediation-hashprobe-iter1:hash-probe:1785439093",
+  "decision": "6/6 approved",
+  "institutions": {
+    "inspection": true,
+    "validation": true,
+    "measurement": true,
+    "performance": true,
+    "optimization": true,
+    "goal": true
+  },
+  "bindingPath": {
+    "ncoGatewayAttempted": true,
+    "ncoGatewayResult": "HTTP 404 Task not found (hash-probe is not an NCO task)",
+    "pathUsed": "direct consumption via POST http://127.0.0.1:6300/api/activity action=task_complete"
+  },
+  "independentArtifactVerification": {
+    "path": "evidence/sns-blog/2026-07-30/trends_2026-07-30.json",
+    "byteSize": 33180,
+    "sha256": "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d",
+    "method": "shasum -a 256 on the live file, reproduced independently of the run record",
+    "matchesInspectionEvidenceRef": true,
+    "matchesValidationEvidenceRef": true
+  },
+  "sideEffects": {
+    "newLoopsCreated": 0,
+    "newDirectivesCreated": 0
+  },
+  "unverified": [
+    "measurement/performance/optimization/goal evidence hashes in the approved run are synthetic placeholder values (1111..., bbbb..., 4444..., 5555...); the authority validated their format only, not their provenance",
+    "verification-payload.json used by the original attempt-1 submission is absent from this directory, so the exact submitted bundle could not be replayed byte-for-byte",
+    "hash-probe-artifact.json in this directory (sha256 b1502260...) is NOT the artifact the run observed; it is a control-description file, not the graded artifact"
+  ]
+}

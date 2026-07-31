@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-six-institution-remediation-audit",
+  "evidenceTier": "[Evidence Tier 1] file/content, machine output, HTTP-route body, and DB rows verified",
+  "startedAt": "2026-07-30T04:25:27.008Z",
+  "completedAt": "2026-07-30T04:25:33.339Z",
+  "scope": {
+    "companyId": "org_sns-blog",
+    "teamId": "team_content-quality",
+    "taskId": "pub_8175326543191535666",
+    "loopId": "vloop_9ce718bd-13d3-4b22-913e-740dd8b8714f",
+    "iteration": 1
+  },
+  "verification": {
+    "runId": "vrun_737ef785-3318-4133-853e-259d7ba16565",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_bca6f830-02ed-497d-a3c6-bc27b15a1205",
+    "evidenceDigest": "571ba78735421b1a7fb84a8cca95c4091156212e9f782a8bb28e3fad2f6aec40",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "efa1062fcc891f4ad740295994dee4c7c5707d9661d1611ce8c85af4fb0e8653",
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf",
+          "c5a22445fad499b3a8297153d7d50cfaeb5194705e635e8fbd3161b1bb673607",
+          "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923",
+          "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6",
+          "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+        ]
+      }
+    ]
+  },
+  "remediationLoop": {
+    "status": "completed",
+    "currentIteration": 1,
+    "latestRunId": "vrun_737ef785-3318-4133-853e-259d7ba16565",
+    "attemptId": "vattempt_7e2d86dc-da49-43bb-bd45-c6ceca4e0c4f",
+    "attemptDecision": "approved",
+    "actionCount": 12,
+    "criteria": [
+      {
+        "actionId": "vaction_0a947441167f378cef142d346f3f9887",
+        "evidenceHashes": [
+          "efa1062fcc891f4ad740295994dee4c7c5707d9661d1611ce8c85af4fb0e8653"
+        ]
+      },
+      {
+        "actionId": "vaction_1154b3319dc1dd80a46dea30eb180e02",
+        "evidenceHashes": [
+          "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923"
+        ]
+      },
+      {
+        "actionId": "vaction_c7646a249ba31404481b8af677249882",
+        "evidenceHashes": [
+          "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923"
+        ]
+      },
+      {
+        "actionId": "vaction_bd512f99b342338f71c5c5c45faa5ba6",
+        "evidenceHashes": [
+          "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923"
+        ]
+      },
+      {
+        "actionId": "vaction_68b39edca51c479bdfdd6643ca8b21fd",
+        "evidenceHashes": [
+          "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+        ]
+      },
+      {
+        "actionId": "vaction_3de21a3e676b6d4a585500494b12539b",
+        "evidenceHashes": [
+          "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+        ]
+      },
+      {
+        "actionId": "vaction_c2b2eb651df76617c9303a14b761bdc9",
+        "evidenceHashes": [
+          "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+        ]
+      },
+      {
+        "actionId": "vaction_93d58f80b8110cd2f746b51dabedd4d3",
+        "evidenceHashes": [
+          "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6"
+        ]
+      },
+      {
+        "actionId": "vaction_38db82b52d62d44a7fb71af8891f2db7",
+        "evidenceHashes": [
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+        ]
+      },
+      {
+        "actionId": "vaction_ea08cec970281e4f87cd3bd50d1bd5e5",
+        "evidenceHashes": [
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+        ]
+      },
+      {
+        "actionId": "vaction_72cdcbcefeb4638de4ed99824ba10d3d",
+        "evidenceHashes": [
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+        ]
+      },
+      {
+        "actionId": "vaction_a2ec95352ca224a7d88acc3cb002b625",
+        "evidenceHashes": [
+          "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+        ]
+      }
+    ]
+  },
+  "completionEvent": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "evt_bfef6643-99a6-4d5a-b769-fb444b56894c",
+      "status": "task_complete"
+    },
+    "eventId": "evt_bfef6643-99a6-4d5a-b769-fb444b56894c",
+    "action": "task_complete",
+    "receiptConsumed": true,
+    "receiptConsumptionId": "vuse_5c8f7b82-b672-4f69-9473-31ff444a9f12"
+  },
+  "measurements": {
+    "baseline": 85,
+    "current": 100,
+    "target": 85,
+    "sampleSize": 1,
+    "regressionDelta": 15,
+    "testsRun": 50,
+    "testExitCode": 0
+  },
+  "evidence": {
+    "publicationObservation": {
+      "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-30/publication-verification.json",
+      "sha256": "27fa034c6de3b928e0c5f57cb32bff484d5eb3ced0c5dc387ca27ac016ddf562",
+      "sourceObservedAt": "2026-07-30T00:59:11.322865+00:00",
+      "artifactSha256": "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf"
+    },
+    "integrityAttestation": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/independent-integrity-attestation.json",
+      "sha256": "c5a22445fad499b3a8297153d7d50cfaeb5194705e635e8fbd3161b1bb673607"
+    },
+    "machineMeasurement": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/machine-content-quality-measurement.json",
+      "sha256": "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923"
+    },
+    "testOutput": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/performance-test-output.log",
+      "sha256": "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6"
+    },
+    "testRun": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/performance-test-run.json",
+      "sha256": "64bfd373365f51a543cc618455da57c84000587dabc9446603370f892eeb6632"
+    },
+    "optimizationGuard": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/optimization-regression-guard.json",
+      "sha256": "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+    },
+    "requirementBinding": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/requirement-evidence-binding.json",
+      "sha256": "efa1062fcc891f4ad740295994dee4c7c5707d9661d1611ce8c85af4fb0e8653"
+    },
+    "submission": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/content-quality-remediation/2026-07-30/verification-submission.json",
+      "sha256": "d436a59c05324d01345c3468e5e4e94efe98d4809e2a4e8c353e2aad7bdd8bbd"
+    }
+  },
+  "remainingFailures": [],
+  "unverifiedRemaining": [
+    "A second live HTTP fetch after the recorded 2026-07-30T00:59:11.322865+00:00 observation was unavailable in the sandbox; the approved run used the within-24h independently recorded HTTP 200 observation and verified its file SHA-256."
+  ]
+}

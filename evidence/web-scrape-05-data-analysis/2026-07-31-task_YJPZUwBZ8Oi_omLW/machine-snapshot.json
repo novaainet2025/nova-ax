@@ -1,0 +1,169 @@
+{
+  "source": "/Users/nova-ai/project/nco/db/nco.db",
+  "team": {
+    "id": "team_web-scrape-05-data-analysis",
+    "organization_id": "org_web-scraping",
+    "name": "05 Data Analysis and Normalization",
+    "slug": "web-scrape-05-data-analysis",
+    "lead": "codex",
+    "is_active": 1
+  },
+  "task": {
+    "id": "task_YJPZUwBZ8Oi_omLW",
+    "status": "reviewing",
+    "assigned_to": "codex",
+    "team_id": "team_web-scrape-05-data-analysis",
+    "response_len": 1743
+  },
+  "auditTask": {
+    "id": "task_Lrit3YDkHfjaBS-I",
+    "status": "running",
+    "assigned_to": "cursor-agent",
+    "team_id": "team_web-scrape-05-data-analysis"
+  },
+  "workReport": {
+    "id": "wr_EB2avBgASzfZaTd9",
+    "organization_id": "org_web-scraping",
+    "team_id": "team_web-scrape-05-data-analysis",
+    "status": "missed",
+    "source_task_id": "task_YJPZUwBZ8Oi_omLW",
+    "submitted_at": null,
+    "body_len": null
+  },
+  "directive": {
+    "id": "vdir_58babc25-90e1-4159-85d1-9df8face4b3f",
+    "type": "audit_required",
+    "status": "dispatched",
+    "subject_task_id": "task_YJPZUwBZ8Oi_omLW",
+    "work_report_id": "completion_audit_task_YJPZUwBZ8Oi_omLW",
+    "task_id": "task_Lrit3YDkHfjaBS-I"
+  },
+  "taskCounts": [
+    {
+      "status": "cancelled",
+      "count": 1
+    },
+    {
+      "status": "completed",
+      "count": 20
+    },
+    {
+      "status": "failed",
+      "count": 2
+    },
+    {
+      "status": "reviewing",
+      "count": 1
+    },
+    {
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "workReportCounts": [
+    {
+      "status": "missed",
+      "count": 4
+    },
+    {
+      "status": "submitted",
+      "count": 11
+    }
+  ],
+  "perfRows": [
+    {
+      "agent_id": "codex",
+      "task_type": "code",
+      "total_runs": 15,
+      "success_rate": 0.4666666666666667,
+      "avg_quality": 46.26984126984126,
+      "avg_duration_ms": 46602.666666666664
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "code",
+      "total_runs": 5,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 518.6
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "design",
+      "total_runs": 4,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "research",
+      "total_runs": 3,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "review",
+      "total_runs": 3,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "ui",
+      "total_runs": 2,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "verify",
+      "total_runs": 3,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "opencode",
+      "task_type": "code",
+      "total_runs": 26,
+      "success_rate": 0.8076923076923077,
+      "avg_quality": 68.46703296703298,
+      "avg_duration_ms": 33154.730769230766
+    },
+    {
+      "agent_id": "opencode",
+      "task_type": "design",
+      "total_runs": 1,
+      "success_rate": 1,
+      "avg_quality": 82.57142857142857,
+      "avg_duration_ms": 50112
+    }
+  ],
+  "baselineCompleted": 20,
+  "baselineSubmitted": 9,
+  "currentCompleted": 20,
+  "currentSubmitted": 11,
+  "totalTasks": 25,
+  "totalReports": 15,
+  "completionRate": 80,
+  "openLoopsPre": [],
+  "priorSubjectRuns": [],
+  "databaseIntegrity": {
+    "nco": {
+      "integrity_check": "ok"
+    },
+    "novaAx": {
+      "integrity_check": "ok"
+    }
+  },
+  "implementationPaths": [
+    "/Users/nova-ai/project/nco/src/services/webScrapingService.ts",
+    "/Users/nova-ai/project/nco/src/server/routes/web-scraping.ts"
+  ],
+  "observedAt": "2026-07-31T03:36:54.943Z"
+}

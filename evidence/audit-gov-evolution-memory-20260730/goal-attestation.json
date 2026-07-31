@@ -1,0 +1,64 @@
+{
+  "monitor": "acceptance-monitor",
+  "observedAt": "2026-07-30T06:41:08.123Z",
+  "verdict": "PASS",
+  "artifactHashReproducible": true,
+  "evidenceHashes": {
+    "artifact": "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f",
+    "claim": "19fc81b93ef9712573fa9f50465a6037338a3496b9dd3ff7aa913fc71dedf0a0",
+    "negative": "d65a18ffbcf0de96cc608010ba4692e854ec6e72490284378d1cac4fdc853ea2",
+    "metrics": "63a0db2a581330ff56d5cb15a3a1c56c4c65e3414414279e4dd1ef7368aed3a8",
+    "regression": "ddce50ea991a9b645490838470d2fef4e59b11adc28c98e56202d94bf0e02676",
+    "dedup": "155a493fdd4acd07f773dfbc1b5458a3585c4b00d2191f6e7f0048af6d56eb22",
+    "integrity": "7a7d2e6c3cf406c1eef2d8d2dc03d87649ff598131ab4cb5d1a08077f7a8b8d7",
+    "baseline": "ca5ae3a69eb5abda943b41b90058450821f9cb89ad7fb7f3d84a0ef9aa73b7ee"
+  },
+  "requirements": [
+    {
+      "id": "collect-in-scope-work-results",
+      "condition": true,
+      "detail": "Team task and work-report figures in the artifact re-derive exactly from the NCO database.",
+      "evidenceHashes": [
+        "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f",
+        "19fc81b93ef9712573fa9f50465a6037338a3496b9dd3ff7aa913fc71dedf0a0"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "remediate-knowledge-duplication",
+      "condition": true,
+      "detail": "Byte-identical duplicate chunks collapsed to a single canonical row; both KPI targets met.",
+      "evidenceHashes": [
+        "155a493fdd4acd07f773dfbc1b5458a3585c4b00d2191f6e7f0048af6d56eb22",
+        "63a0db2a581330ff56d5cb15a3a1c56c4c65e3414414279e4dd1ef7368aed3a8",
+        "ca5ae3a69eb5abda943b41b90058450821f9cb89ad7fb7f3d84a0ef9aa73b7ee"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "preserve-knowledge-and-retrieval",
+      "condition": true,
+      "detail": "All distinct knowledge preserved, index in sync, live retrieval still answering.",
+      "evidenceHashes": [
+        "ddce50ea991a9b645490838470d2fef4e59b11adc28c98e56202d94bf0e02676"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "independent-machine-evidence-only",
+      "condition": true,
+      "detail": "Verifier proven to reject falsified figures; artifact digest agrees across independent tools.",
+      "evidenceHashes": [
+        "d65a18ffbcf0de96cc608010ba4692e854ec6e72490284378d1cac4fdc853ea2",
+        "7a7d2e6c3cf406c1eef2d8d2dc03d87649ff598131ab4cb5d1a08077f7a8b8d7",
+        "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    }
+  ],
+  "unmet": []
+}

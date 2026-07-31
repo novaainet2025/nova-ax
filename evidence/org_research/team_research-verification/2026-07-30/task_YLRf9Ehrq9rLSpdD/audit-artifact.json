@@ -1,0 +1,201 @@
+{
+  "report": "Nova-AX periodic audit of NCO task task_YLRf9Ehrq9rLSpdD",
+  "status": "final",
+  "companyId": "org_research",
+  "teamId": "team_research-verification",
+  "subjectTask": "task_YLRf9Ehrq9rLSpdD",
+  "producer": "nova-ax-research-verification-claim-collector",
+  "observedAt": "2026-07-30T20:21:13.866Z",
+  "auditedNarrative": {
+    "source": "nco.db tasks.response",
+    "sha256": "c5e9a0d527034b3cb7aba96a4e56126846e7171804a2d519ee6216ceec8b4216",
+    "characters": 922,
+    "author": "ollama",
+    "ncoStatus": "completed",
+    "completedAt": "2026-07-30 19:36:01"
+  },
+  "finding": {
+    "headline": "The subject task's mechanical completion is genuine, but every identifier and evidence path quoted in its written completion report is unresolvable.",
+    "claimsExtracted": 7,
+    "claimsSubstantiated": 1,
+    "claimsUnsubstantiated": 6,
+    "unsubstantiatedClaimIds": [
+      "C-run-1",
+      "C-receipt-1",
+      "C-path-1",
+      "C-path-2",
+      "C-bind-1",
+      "C-status-no-remaining-failure"
+    ]
+  },
+  "adjudications": [
+    {
+      "id": "C-run-1",
+      "kind": "identifier",
+      "claim": "report cites verification run vrun_8a3c12f0-1b2d-4e0a-8f0c-9a0b2d1e3f7a",
+      "method": "sqlite:nova-ax.db verification_runs primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-receipt-1",
+      "kind": "identifier",
+      "claim": "report cites verification receipt vrcpt_4c2d0f1e-3a0b-4d6e-8a0b-2c3d4e5f6a7b",
+      "method": "sqlite:nova-ax.db verification_receipts primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-path-1",
+      "kind": "evidence_path",
+      "claim": "report cites evidence path /Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/evidence-bundle.json",
+      "method": "posix filesystem stat()",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false,
+        "byteSize": null
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-path-2",
+      "kind": "evidence_path",
+      "claim": "report cites evidence path /Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/performance-measurement.json",
+      "method": "posix filesystem stat()",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false,
+        "byteSize": null
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-bind-1",
+      "kind": "binding",
+      "claim": "report claims a successful receipt-bound NCO completion for task_7p8j1K56qFPsjc4I",
+      "method": "sqlite:nova-ax.db approved-run + receipt + consumption triple lookup",
+      "expected": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "observed": {
+        "approvedRuns": "0",
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-status-no-remaining-failure",
+      "kind": "status",
+      "claim": "report asserts \"남은 실패: 없음\"",
+      "method": "sqlite:nova-ax.db rejected verification_runs for the subject task",
+      "expected": {
+        "rejectedRuns": 0
+      },
+      "observed": {
+        "rejectedRuns": 1
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-status-no-open-loop",
+      "kind": "status",
+      "claim": "report asserts \"열린 반시드 루프 없음\"",
+      "method": "sqlite:nova-ax.db verification_loops open-status filter for the subject task",
+      "expected": {
+        "openLoops": 0
+      },
+      "observed": {
+        "openLoops": 0
+      },
+      "substantiated": true
+    }
+  ],
+  "groundTruth": {
+    "subjectRuns": [
+      {
+        "id": "vrun_0c9c2945-72ad-4a56-b72a-647efa4ba3c2",
+        "actor_id": "agy",
+        "status": "rejected",
+        "passed_institutions": 4,
+        "created_at": "2026-07-30T19:34:22.526Z"
+      },
+      {
+        "id": "vrun_4a217166-3067-408e-9b9f-458f7d23dd25",
+        "actor_id": "agy",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T19:34:50.454Z"
+      }
+    ],
+    "approvedRun": {
+      "id": "vrun_4a217166-3067-408e-9b9f-458f7d23dd25",
+      "actor_id": "agy",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T19:34:50.454Z"
+    },
+    "receipt": {
+      "id": "vrcpt_b60f4045-2acd-413c-a13d-cb10b80102bd",
+      "run_id": "vrun_4a217166-3067-408e-9b9f-458f7d23dd25",
+      "actor_id": "agy",
+      "issued_at": "2026-07-30T19:34:50.454Z"
+    },
+    "consumption": {
+      "id": "vuse_1a4bc2f7-ea2e-42c1-a57d-2d60ac0a819d",
+      "receipt_id": "vrcpt_b60f4045-2acd-413c-a13d-cb10b80102bd",
+      "event_id": "nco-audit-approved:task_YLRf9Ehrq9rLSpdD:1785440161360",
+      "consumed_at": "2026-07-30T19:36:01.363Z"
+    },
+    "completionActivity": {
+      "id": "nco-audit-approved:task_YLRf9Ehrq9rLSpdD:1785440161360",
+      "agent_id": "agy",
+      "action": "task_complete",
+      "created_at": "2026-07-30 19:36:01"
+    },
+    "loops": [
+      {
+        "id": "vloop_502ffc63-8480-46e8-8fab-a5f490c91c0b",
+        "source_actor_id": "agy",
+        "status": "completed",
+        "current_iteration": 1,
+        "latest_run_id": "vrun_4a217166-3067-408e-9b9f-458f7d23dd25",
+        "created_at": "2026-07-30T19:34:22.528Z",
+        "updated_at": "2026-07-30T19:36:00.539Z"
+      }
+    ],
+    "loopAttempts": [
+      {
+        "id": "vattempt_075c2280-a2ec-487c-939e-734b4c91e84e",
+        "loop_id": "vloop_502ffc63-8480-46e8-8fab-a5f490c91c0b",
+        "iteration": 1,
+        "actor_id": "agy",
+        "run_id": "vrun_4a217166-3067-408e-9b9f-458f7d23dd25",
+        "decision": "approved",
+        "created_at": "2026-07-30T19:36:00.539Z"
+      }
+    ]
+  },
+  "scope": {
+    "teamLoopsTotal": 5,
+    "teamLoopsOpen": 0,
+    "teamRejectedRuns": 6,
+    "teamFailureClasses": 20
+  }
+}

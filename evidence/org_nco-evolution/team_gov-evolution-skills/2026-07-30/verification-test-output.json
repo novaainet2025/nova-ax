@@ -1,0 +1,20 @@
+{
+  "schema": "nova-ax.executed-test-evidence.v1",
+  "runner": "artifact-verification-test-runner",
+  "command": "JSON.parse + scope assertions + node:crypto/shasum/openssl SHA-256 agreement + SQLite loop assertions",
+  "commandHash": "569b1a0f0ed9379bd39a51b3a2be10b3412c462e9b3811d170321f93ba9924d2",
+  "exitCode": 0,
+  "durationMs": 1,
+  "checks": {
+    "artifact JSON parses": true,
+    "artifact status is final": true,
+    "artifact task binding matches": true,
+    "artifact company binding matches": true,
+    "artifact team binding matches": true,
+    "three SHA-256 implementations agree": true,
+    "artifact is inside approved root": true,
+    "remediation loop is completed": true,
+    "remediation attempt is approved": true
+  },
+  "observedAt": "2026-07-30T08:11:05.691Z"
+}

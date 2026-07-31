@@ -1,0 +1,87 @@
+{
+  "generatedAt": "2026-07-31T04:12:07.800Z",
+  "evidenceTier": 1,
+  "auditTaskId": "task_IdgpsOCKU0QRyT2O",
+  "taskId": "task_XOBXQy8wilWjkSJD",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-core",
+  "actorId": "cursor-agent",
+  "runId": "vrun_70d3a5aa-bebb-449f-825f-9a9c9a90ae51",
+  "receiptId": "vrcpt_b03c5b2c-d704-4c5d-ab6d-8f12fe215b8a",
+  "passedInstitutions": 6,
+  "requiredInstitutions": 6,
+  "status": "approved",
+  "evidenceDigest": "ff296db53e374f96981e75f02120343c1359ba511a6b74abb073550c2965fc3c",
+  "results": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "ncoBinding": {
+    "httpStatus": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "completed"
+    }
+  },
+  "axActivity": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "nco-audit-approved:task_XOBXQy8wilWjkSJD:1785471127474",
+      "status": "task_complete"
+    }
+  },
+  "ncoTaskAfter": {
+    "id": "task_XOBXQy8wilWjkSJD",
+    "status": "completed",
+    "completed_at": "2026-07-31 03:45:56",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_bedf72d6-4a26-4bee-a393-c05ad0f5fc03"
+  },
+  "openLoopsAfter": [],
+  "openDirectivesForSubject": [],
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-core/2026-07-31/task_IdgpsOCKU0QRyT2O",
+  "checks": {
+    "sixOfSix": true,
+    "receiptIssued": true,
+    "receiptBound": true,
+    "subjectCompleted": true,
+    "subjectApproved": true,
+    "noOpenLoops": true,
+    "noOpenSubjectDirective": true
+  }
+}

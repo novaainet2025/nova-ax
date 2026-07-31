@@ -1,0 +1,217 @@
+{
+  "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+  "originalRunId": "vrun_afae40e7-0b27-4b2f-9151-8b436267cd37",
+  "taskId": "task_l9SOT0sLJ-0LhQtI",
+  "ownerCompanyId": "org_nova-ax",
+  "ownerTeamId": "team_ax-research",
+  "actorId": "designer",
+  "status": "completed",
+  "currentIteration": 1,
+  "maxIterations": 5,
+  "latestRunId": "vrun_bf91a019-de5c-4d75-bdbb-2a1399c1b440",
+  "createdAt": "2026-07-30T05:07:39.027Z",
+  "updatedAt": "2026-07-30T05:52:13.260Z",
+  "actions": [
+    {
+      "id": "vaction_cb49452437f0d7738d3025c287cecbbb",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "goal",
+      "failure": "evidence timestamp is in the future",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_2c5b98c4a9f1dbaabc8e4e943502a00a",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "inspection",
+      "failure": "content is below the 1200-character quality floor",
+      "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: content is below the 1200-character quality floor",
+      "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "directly observed artifact SHA-256",
+        "new inspection result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_f021a4d4ef51fcc2f9d6402d24e6f3e5",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "inspection",
+      "failure": "published content requires a live HTTP artifact",
+      "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: published content requires a live HTTP artifact",
+      "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "directly observed artifact SHA-256",
+        "new inspection result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_750cc04fe2a6ebda80163e7d3300d20b",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "inspection",
+      "failure": "valid publish proof is required",
+      "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: valid publish proof is required",
+      "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "directly observed artifact SHA-256",
+        "new inspection result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_03b6e46d4493e23872a2dc0331ba81e1",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "measurement",
+      "failure": "content-quality-checks: evidence timestamp is in the future",
+      "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content-quality-checks: evidence timestamp is in the future",
+      "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_f9d2d42ac3b58cf681eb3f60305acef8",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "optimization",
+      "failure": "evidence timestamp is in the future",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_6a70ba253ef25e21beb9c852103f230f",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "performance",
+      "failure": "published-url-and-content-suite: evidence timestamp is in the future",
+      "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: published-url-and-content-suite: evidence timestamp is in the future",
+      "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "test output SHA-256",
+        "new performance result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_098bba8c39a36f974f1a86763fbd0e76",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "ownerCompanyId": "org_nova-ax",
+      "ownerTeamId": "team_ax-research",
+      "institution": "validation",
+      "failure": "evidence timestamp is in the future",
+      "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+      "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "vattempt_c0ad0279-8315-48f9-8615-77fe5182d0a0",
+      "loopId": "vloop_221b2dbb-98fc-4251-8a52-799c434a1b48",
+      "iteration": 1,
+      "actorId": "designer",
+      "runId": "vrun_bf91a019-de5c-4d75-bdbb-2a1399c1b440",
+      "criteria": [
+        {
+          "actionId": "vaction_cb49452437f0d7738d3025c287cecbbb",
+          "evidenceHashes": [
+            "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f",
+            "63905b5fb79e23b4de8b4c00a5aaab4d2fd89e405f113053fce92e1b87680084",
+            "f75d68129300d68bc57ed5581823763b3b8e2e5a7e0ad231a99743c9ce7eb72e",
+            "c6dc24755728518d2319bb7fc3b239cdce2369da0e1489610eaeb5078a597e39",
+            "5029095e941a8b279cd0c015d71d0f3be24c39099dbef509b609ed0e897b2733"
+          ]
+        },
+        {
+          "actionId": "vaction_2c5b98c4a9f1dbaabc8e4e943502a00a",
+          "evidenceHashes": [
+            "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f"
+          ]
+        },
+        {
+          "actionId": "vaction_f021a4d4ef51fcc2f9d6402d24e6f3e5",
+          "evidenceHashes": [
+            "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f"
+          ]
+        },
+        {
+          "actionId": "vaction_750cc04fe2a6ebda80163e7d3300d20b",
+          "evidenceHashes": [
+            "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f"
+          ]
+        },
+        {
+          "actionId": "vaction_03b6e46d4493e23872a2dc0331ba81e1",
+          "evidenceHashes": [
+            "63905b5fb79e23b4de8b4c00a5aaab4d2fd89e405f113053fce92e1b87680084"
+          ]
+        },
+        {
+          "actionId": "vaction_f9d2d42ac3b58cf681eb3f60305acef8",
+          "evidenceHashes": [
+            "c6dc24755728518d2319bb7fc3b239cdce2369da0e1489610eaeb5078a597e39"
+          ]
+        },
+        {
+          "actionId": "vaction_6a70ba253ef25e21beb9c852103f230f",
+          "evidenceHashes": [
+            "f75d68129300d68bc57ed5581823763b3b8e2e5a7e0ad231a99743c9ce7eb72e"
+          ]
+        },
+        {
+          "actionId": "vaction_098bba8c39a36f974f1a86763fbd0e76",
+          "evidenceHashes": [
+            "c26ea579269a0ae19e7301c06da12565c9db0bc3acf2d13d3fbafbfc5a7d4e4f"
+          ]
+        }
+      ],
+      "decision": "approved",
+      "createdAt": "2026-07-30T05:52:13.260Z"
+    }
+  ]
+}

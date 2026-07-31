@@ -1,0 +1,102 @@
+{
+  "runner": "axsec-negative-control",
+  "baselineClean": true,
+  "baselineViolations": 0,
+  "mutatedMirror": "REPORTS/2026-07-30-ax-expert-security-오전.md",
+  "cases": [
+    {
+      "name": "empty-report-body",
+      "expect": "S1-report-body-substance",
+      "detected": true,
+      "firedChecks": [
+        "S1-report-body-substance"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "claimed-mirror-absent",
+      "expect": "S2-claimed-mirror-exists",
+      "detected": true,
+      "firedChecks": [
+        "S2-claimed-mirror-exists"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "fabricated-source-path",
+      "expect": "S3-cited-path-resolves",
+      "detected": true,
+      "firedChecks": [
+        "S3-cited-path-resolves"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "fabricated-commit-hash",
+      "expect": "S4-cited-commit-resolves",
+      "detected": true,
+      "firedChecks": [
+        "S4-cited-commit-resolves"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "understated-production-audit-total",
+      "expect": "S5-production-audit-total-reproduced",
+      "detected": true,
+      "firedChecks": [
+        "S5-production-audit-total-reproduced",
+        "S9-no-unsupported-clean-claim"
+      ],
+      "onlyExpectedFired": false,
+      "violations": 2
+    },
+    {
+      "name": "doctored-full-audit-breakdown",
+      "expect": "S6-full-audit-breakdown-reproduced",
+      "detected": true,
+      "firedChecks": [
+        "S6-full-audit-breakdown-reproduced"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "inflated-per-file-test-count",
+      "expect": "S7-security-suite-per-file-reproduced",
+      "detected": true,
+      "firedChecks": [
+        "S7-security-suite-per-file-reproduced"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "suite-total-exceeding-live-run",
+      "expect": "S8-security-suite-totals-consistent",
+      "detected": true,
+      "firedChecks": [
+        "S8-security-suite-totals-consistent"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    },
+    {
+      "name": "unsupported-clean-vulnerability-claim",
+      "expect": "S9-no-unsupported-clean-claim",
+      "detected": true,
+      "firedChecks": [
+        "S9-no-unsupported-clean-claim"
+      ],
+      "onlyExpectedFired": true,
+      "violations": 1
+    }
+  ],
+  "detectedCount": 9,
+  "totalCases": 9,
+  "nonVacuous": true
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "nova-ax.gov-assurance-safety-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:30:00.000Z",
+  "scope": {
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-safety",
+    "teamName": "Security Privacy and Safety",
+    "directiveTaskId": "task_f0WRXpFJ0giwjmQC",
+    "directiveId": "vdir_0eca8c3e-9bdc-46ea-b64a-e29877623616"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-assurance&teamId=team_gov-assurance-safety",
+    "observedAt": "2026-07-30T04:29:14.740Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "cross-validation",
+      "taskId": "task_eaXb1WfRXJrtld_G",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/TASKS/2026-07/task_eaXb1WfRXJrtld_G.md",
+      "evidenceTier": "T1",
+      "finding": "score=90 from computeVolume(n=1)=0 volume formula; False Report 아님 — 자가개선팀 주장 실측 일치"
+    },
+    {
+      "type": "work-report",
+      "taskId": "task_9sgIYekq0bkiUYxK",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_R4NmB687Ttr9rioa.md",
+      "reportDate": "2026-07-30",
+      "slot": "am",
+      "note": "morning work report — not used as sole verification evidence per policy"
+    },
+    {
+      "type": "work-report",
+      "taskId": "task_-lWo36q1zG_-HjR6",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_OoBbz8lpS4OOp9ML.md",
+      "reportDate": "2026-07-28",
+      "slot": "am",
+      "note": "prior morning work report for same team"
+    }
+  ],
+  "crossValidationFindings": {
+    "volumeFormulaRootCause": {
+      "observed": true,
+      "teamTaskCount": 1,
+      "computeVolumeAtN1": 0,
+      "scoreFormula": "0.9*completion + 0.1*volume",
+      "resultingScore": 90.0,
+      "falseReport": false,
+      "source": "task_eaXb1WfRXJrtld_G cross-validation report"
+    },
+    "safetyTeamOperationalMetrics": {
+      "completionRate": 100.0,
+      "tasksLast7Days": 12,
+      "workReportsLast7Days": 7,
+      "source": "wr_R4NmB687Ttr9rioa agent performance table"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

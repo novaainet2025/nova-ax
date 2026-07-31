@@ -1,0 +1,355 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T03:35:57.450Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "work-report-received-with-body: target not met",
+            "subject-response-bound-to-work-report: target not met",
+            "open-remediation-loops: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "3c11b80cc09441603a55b39d7110d756ef9b40ddd3ce169ebdc422efb87d5571",
+    "exitCode": 0,
+    "durationMs": 1582,
+    "adjTotals": {
+      "upheld": 10,
+      "contradicted": 0,
+      "unadjudicated": 0,
+      "findings": 3
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+        "originalRunId": "vrun_9893a781-371b-447b-a67d-0ff014a1a967",
+        "taskId": "task_WH4nxdKJTjAdqTjb",
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "team_gov-assurance-audit",
+        "actorId": "agy",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7",
+        "createdAt": "2026-07-30T06:01:55.169Z",
+        "updatedAt": "2026-07-30T06:03:14.768Z",
+        "actions": [
+          {
+            "id": "vaction_4a1ea212fbd0ecf1d3f547f4c3f7880b",
+            "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-audit",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d6fb0f9e793dbfb18c1c1ee7e725e6bc",
+            "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-audit",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_4f9eb322-cef8-439a-9a6c-b525fc5bf7dd",
+            "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "iteration": 1,
+            "actorId": "agy",
+            "runId": "vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7",
+            "criteria": [
+              {
+                "actionId": "vaction_4a1ea212fbd0ecf1d3f547f4c3f7880b",
+                "evidenceHashes": [
+                  "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248"
+                ]
+              },
+              {
+                "actionId": "vaction_d6fb0f9e793dbfb18c1c1ee7e725e6bc",
+                "evidenceHashes": [
+                  "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T06:03:14.768Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_358471a7-c94d-4e1b-aed5-99f542f1cf65",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_bff22da5-af8f-4874-ab7d-fac70214f7a6",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_a2gMIKPrdiSRdTMm",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_bff22da5-af8f-4874-ab7d-fac70214f7a6"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+        "originalRunId": "vrun_9893a781-371b-447b-a67d-0ff014a1a967",
+        "taskId": "task_WH4nxdKJTjAdqTjb",
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "team_gov-assurance-audit",
+        "actorId": "agy",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7",
+        "createdAt": "2026-07-30T06:01:55.169Z",
+        "updatedAt": "2026-07-30T06:03:14.768Z",
+        "actions": [
+          {
+            "id": "vaction_4a1ea212fbd0ecf1d3f547f4c3f7880b",
+            "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-audit",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d6fb0f9e793dbfb18c1c1ee7e725e6bc",
+            "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-audit",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_4f9eb322-cef8-439a-9a6c-b525fc5bf7dd",
+            "loopId": "vloop_ea779e5a-0119-4ec8-afe5-81c873503e68",
+            "iteration": 1,
+            "actorId": "agy",
+            "runId": "vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7",
+            "criteria": [
+              {
+                "actionId": "vaction_4a1ea212fbd0ecf1d3f547f4c3f7880b",
+                "evidenceHashes": [
+                  "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248"
+                ]
+              },
+              {
+                "actionId": "vaction_d6fb0f9e793dbfb18c1c1ee7e725e6bc",
+                "evidenceHashes": [
+                  "2e211ce77ba427e0545dda13bd06c6407992120fe9378bfef0922d62ca09a248"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T06:03:14.768Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 4,
+      "approved": 3,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 3,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_nco-assurance",
+        "teamId": "team_gov-assurance-audit",
+        "total": 4,
+        "approved": 3,
+        "rejected": 1
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_a2gMIKPrdiSRdTMm",
+    "status": "completed",
+    "completed_at": "2026-07-31 03:36:11",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": false,
+      "workReportId": "wr_EB1sQzuFl2KKeGE9",
+      "subjectKind": "team",
+      "subjectId": "team_gov-assurance-audit",
+      "organizationId": "org_nco-assurance",
+      "teamId": "team_gov-assurance-audit",
+      "workflowRunId": "wfr_a-_7ofKG4-3psAcA",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nco-assurance",
+      "auditPriority": 10,
+      "requestedProvider": "ollama",
+      "promptGate": {
+        "score": 0,
+        "missing": [
+          "컨텍스트",
+          "목표",
+          "제약",
+          "출력형식",
+          "검증기준"
+        ],
+        "enriched": true
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T03:29:22.152Z",
+      "verificationReceiptId": "vrcpt_bff22da5-af8f-4874-ab7d-fac70214f7a6",
+      "verificationApprovedAt": "2026-07-31T03:36:11.037Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_a2gMIKPrdiSRdTMm",
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-audit",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-assurance/team_gov-assurance-audit/2026-07-31/task_a2gMIKPrdiSRdTMm"
+}

@@ -1,0 +1,56 @@
+{
+  "producer": "nova-ax-git-evidence-collector",
+  "observedAt": "2026-07-30T11:06:25.724Z",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-git",
+  "taskId": "task_KfXlqhioqNP3Om1-",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/audit-artifact.json",
+    "sha256": "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159",
+    "byteSize": 34715
+  },
+  "catalogedCount": 10,
+  "runnerFileCount": 7,
+  "testRun": {
+    "exitCode": 0,
+    "durationMs": 24691
+  },
+  "metricEvidenceHashes": {
+    "git-deliverables-cataloged": "6a88298b3691da6a45f3a4609d8de54814ecb3a41b2cb718c1679e9b9f1040b1",
+    "git-runner-reports-7d": "b0beaf5a3dbe82ae841ac88bdc3b1174d7e4dec57454b6539e556e58eaadc600",
+    "nco-task-stats-7d": "69072f59fe55a3413f45865d21b42a90e5c351785b52d5c11dfc7c2894fb79ee",
+    "nco-work-reports-7d": "f99f146effbc1988dee33f78486bb4a8d7c77136da7f1d80d1a11dc0b1c090e6"
+  },
+  "independentEvidence": [
+    {
+      "producer": "nova-ax-git-evidence-collector",
+      "kind": "ci",
+      "source": "read-only NCO SQLite queries",
+      "output": "audit-artifact.json#ncoDbEvidence",
+      "sha256": "a1dd131855317e5691720396e345f838396e661a2b66089f42feb64c13dcd639"
+    },
+    {
+      "producer": "nova-ax-git-evidence-collector",
+      "kind": "ci",
+      "source": "filesystem SHA-256 of git team deliverables",
+      "output": "audit-artifact.json#deliverables",
+      "sha256": "dea8c6ed3f47b7f47cf91e9136dcf21cd500b078712d2e0076ed06c63401a61e",
+      "catalogedCount": 10
+    },
+    {
+      "producer": "nova-ax-git-evidence-collector",
+      "kind": "ci",
+      "source": "git rev-parse/status/log snapshots",
+      "output": "audit-artifact.json#gitSnapshots",
+      "sha256": "5f30c299989c44947d4663441bd08010c2c81db83319f27344e66c4c841c918a"
+    },
+    {
+      "producer": "nova-ax-git-evidence-collector",
+      "kind": "ci",
+      "command": "npm run test:verification",
+      "output": "verification-suite.log",
+      "sha256": "f99be22c02e92d389a60a8f9d703755a6fd05dcba30f0fe2611bfcb5fd8a53f5",
+      "exitCode": 0
+    }
+  ]
+}

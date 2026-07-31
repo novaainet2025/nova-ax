@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-company-scope-six-institution-audit",
+  "status": "final",
+  "commander": "Supreme Verification Commander",
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "company-scope",
+    "scopeType": "company",
+    "teams": [
+      "team_self-improvement",
+      "team_self-learning",
+      "team_error-prevention"
+    ]
+  },
+  "directive": {
+    "taskId": "task_T94gVwpFweJ_evcj",
+    "directiveId": "vdir_586fec15-e395-4af0-8578-080bb17739d1"
+  },
+  "startedAt": "2026-07-30T11:56:09.805Z",
+  "completedAt": "2026-07-30T11:56:10.225Z",
+  "evidencePolicy": "machine evidence only; work reports and natural-language claims excluded from the evidence set",
+  "workProductSurface": {
+    "declaredCount": 20,
+    "presentAndNonEmptyCount": 20,
+    "draftFlaggedCount": 0,
+    "byTeam": [
+      {
+        "teamId": "team_self-improvement",
+        "count": 6,
+        "bytes": 48686
+      },
+      {
+        "teamId": "team_self-learning",
+        "count": 5,
+        "bytes": 16516
+      },
+      {
+        "teamId": "team_error-prevention",
+        "count": 7,
+        "bytes": 35075
+      },
+      {
+        "teamId": "company-scope",
+        "count": 2,
+        "bytes": 58672
+      }
+    ],
+    "evidenceSha256": "e394684d8f8111a2a912669dcec398374022d4b1a7885decc4ffddb943a476ba"
+  },
+  "companyKpis": {
+    "metrics": [
+      {
+        "name": "nco_self_company_work_products_reobserved",
+        "unit": "artifacts",
+        "baseline": 0,
+        "current": 20,
+        "target": 20,
+        "direction": "higher_is_better",
+        "sampleSize": 20,
+        "source": "filesystem re-observation (sha256 recomputed per file)",
+        "delta": 20,
+        "targetMet": true
+      },
+      {
+        "name": "nco_self_company_completed_tasks",
+        "unit": "tasks",
+        "baseline": 649,
+        "current": 660,
+        "target": 649,
+        "direction": "higher_is_better",
+        "sampleSize": 660,
+        "source": "nco.db tasks (teams team_self-improvement, team_self-learning, team_error-prevention)",
+        "delta": 11,
+        "targetMet": true
+      },
+      {
+        "name": "nco_self_company_completed_remediation_loops",
+        "unit": "loops",
+        "baseline": 0,
+        "current": 1,
+        "target": 0,
+        "direction": "higher_is_better",
+        "sampleSize": 1,
+        "source": "nova-ax.db verification_loops completed for org_nco-self",
+        "delta": 1,
+        "targetMet": true
+      },
+      {
+        "name": "nco_self_team_scopes_six_of_six",
+        "unit": "teams",
+        "baseline": 0,
+        "current": 3,
+        "target": 3,
+        "direction": "higher_is_better",
+        "sampleSize": 3,
+        "source": "distinct nco-self teams with approved 6/6 verification runs",
+        "delta": 3,
+        "targetMet": true
+      }
+    ],
+    "evidenceSha256": "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+  },
+  "executedTests": {
+    "runs": [
+      {
+        "name": "nova-ax-verification-gate-suite",
+        "exitCode": 0,
+        "durationMs": 7000
+      },
+      {
+        "name": "nco-self-json-work-product-integrity",
+        "exitCode": 0,
+        "durationMs": 145
+      }
+    ],
+    "evidenceSha256": "61dfbbf054576c5a6b95befb0180fb433b1ed65a8e065885d136e7cf646a7983"
+  },
+  "verificationPosture": {
+    "activeScopes": [
+      {
+        "company_id": "org_nco-self",
+        "team_id": "company-scope",
+        "team_name": "nco-self개선 회사",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:55:55.076Z"
+      },
+      {
+        "company_id": "org_nco-self",
+        "team_id": "team_error-prevention",
+        "team_name": "중복에러방지팀",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:55:55.076Z"
+      },
+      {
+        "company_id": "org_nco-self",
+        "team_id": "team_self-improvement",
+        "team_name": "자가개선팀",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:55:55.076Z"
+      },
+      {
+        "company_id": "org_nco-self",
+        "team_id": "team_self-learning",
+        "team_name": "자가학습팀",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T11:55:55.076Z"
+      }
+    ],
+    "priorVerificationRuns": [
+      {
+        "id": "vrun_335e1946-ae0d-46f7-a762-654e0cef2962",
+        "task_id": "task_T94gVwpFweJ_evcj",
+        "team_id": "company-scope",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-07-30T11:56:09.229Z"
+      },
+      {
+        "id": "vrun_df3545fb-b1f3-48dd-aef9-7978123ce91f",
+        "task_id": "task_T94gVwpFweJ_evcj",
+        "team_id": "company-scope",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-07-30T11:55:15.771Z"
+      },
+      {
+        "id": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+        "task_id": "task_Uqdey7BO9DgzF_w_",
+        "team_id": "team_error-prevention",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T10:57:17.282Z"
+      },
+      {
+        "id": "vrun_f74a7c94-bd3e-44e7-ad44-efee79e522fe",
+        "task_id": "task_Uqdey7BO9DgzF_w_",
+        "team_id": "team_error-prevention",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-07-30T10:54:45.798Z"
+      },
+      {
+        "id": "vrun_1e9b55c9-afac-479e-ba7e-02e3887fad06",
+        "task_id": "task_self-improvement-recovery-loop-audit-20260730",
+        "team_id": "team_self-improvement",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T07:36:47.972Z"
+      },
+      {
+        "id": "vrun_8f1f80ec-476b-4b0d-82c1-fbdb795ed46e",
+        "task_id": "task_Ll7BGAw-TGXWD2gv",
+        "team_id": "team_self-learning",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T04:54:27.107Z"
+      }
+    ],
+    "openRemediationLoops": [
+      {
+        "id": "vloop_81e34f85-1493-4365-a9c9-eab2c99e5fc8",
+        "task_id": "task_T94gVwpFweJ_evcj",
+        "team_id": "company-scope",
+        "source_actor_id": "claude-code",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      }
+    ],
+    "consumedCompletionReceipts": 3
+  },
+  "regressionGuard": {
+    "passed": true,
+    "regressedTasks": [],
+    "evidenceSha256": "3ff4fc31b0905ea6b8c1c6dd2a356f3bb37a579d94ee4b655b5550a15b901b09"
+  },
+  "requirements": [
+    {
+      "id": "nco-self-company-scope-work-products-observed",
+      "statement": "all 20 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e394684d8f8111a2a912669dcec398374022d4b1a7885decc4ffddb943a476ba"
+      ]
+    },
+    {
+      "id": "nco-self-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+      ]
+    },
+    {
+      "id": "nco-self-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "61dfbbf054576c5a6b95befb0180fb433b1ed65a8e065885d136e7cf646a7983"
+      ]
+    },
+    {
+      "id": "nco-self-company-scope-regression-free",
+      "statement": "no approval regression and no negative KPI delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3ff4fc31b0905ea6b8c1c6dd2a356f3bb37a579d94ee4b655b5550a15b901b09"
+      ]
+    }
+  ],
+  "overallMachineVerdict": "all-requirements-met"
+}

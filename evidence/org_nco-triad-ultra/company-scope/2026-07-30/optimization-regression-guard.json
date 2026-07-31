@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "producer": "triad-company-scope-regression-monitor",
+  "evidenceKind": "monitor",
+  "machineProduced": true,
+  "companyId": "org_nco-triad-ultra",
+  "teamId": "company-scope",
+  "rule": "no previously approved company task may lose approval, no KPI delta may be negative, and 24h failures may not exceed the prior 24h window",
+  "regressedTasks": [],
+  "negativeDeltas": [],
+  "failures24h": {
+    "prior": 0,
+    "current": 0
+  },
+  "metricDeltas": [
+    {
+      "name": "triad_company_work_products_reobserved",
+      "delta": 7
+    },
+    {
+      "name": "triad_company_completed_tasks",
+      "delta": 6
+    },
+    {
+      "name": "triad_company_task_failures_24h",
+      "delta": 0
+    },
+    {
+      "name": "triad_company_submitted_work_reports",
+      "delta": 8
+    },
+    {
+      "name": "triad_company_approved_team_audits",
+      "delta": 2
+    }
+  ],
+  "regressionGuardPassed": true,
+  "observedAt": "2026-07-30T12:15:14.351Z"
+}

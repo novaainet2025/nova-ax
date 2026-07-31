@@ -1,0 +1,116 @@
+{
+  "taskId": "task_KfXlqhioqNP3Om1-",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-git",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/audit-artifact.json",
+    "expectedSha256": "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ax-git-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:07:00.785Z",
+      "evidenceHash": "0e1088de25c74d7b3b8f1d8791714e46535ff833ea09cdc704688883a0854f2a"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "artifactUri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-git/2026-07-30/audit-artifact.json",
+    "verdict": "json-artifact",
+    "reason": "git team audit artifact with runner reports and repository snapshots; no interactive UI surface",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ax-git-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:07:00.785Z",
+      "evidenceHash": "09547e11d57c4b40b2f41900f19d592c02cf05e7b9d0ce85802a5fd5d4f16a8a"
+    }
+  },
+  "measurements": [
+    {
+      "name": "git-deliverables-cataloged",
+      "unit": "files",
+      "baseline": 0,
+      "current": 10,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ax-git-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:07:00.785Z",
+        "evidenceHash": "268d095381508eef25f869dac4966aa9207d139555009c7a4801b162b152c633"
+      }
+    },
+    {
+      "name": "git-runner-reports-cataloged",
+      "unit": "reports",
+      "baseline": 0,
+      "current": 7,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "ci",
+        "producer": "ax-git-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:07:00.785Z",
+        "evidenceHash": "268d095381508eef25f869dac4966aa9207d139555009c7a4801b162b152c633"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 24691,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "f99be22c02e92d389a60a8f9d703755a6fd05dcba30f0fe2611bfcb5fd8a53f5",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ax-git-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:07:00.785Z",
+        "evidenceHash": "67fc7845c7ed6b7f03a1cc3c2100dbbe76757d2430c6de0d4897bdc124e5b7e2"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "73b63c9b844a2e05ffa234a33e218baa5d4bc2107d2218d53538ca9d018428d0",
+    "provenance": {
+      "kind": "ci",
+      "producer": "ax-git-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:07:00.785Z",
+      "evidenceHash": "25653c60d63bd23480a502ecfeeb88d4a7cb01ecf27683469095a62b8ee1eca4"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8c847b051130c79b63ed209caf42e7e345664e14eabf50ceb722bf8f04300159",
+        "268d095381508eef25f869dac4966aa9207d139555009c7a4801b162b152c633",
+        "67fc7845c7ed6b7f03a1cc3c2100dbbe76757d2430c6de0d4897bdc124e5b7e2"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ax-git-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:07:00.785Z",
+      "evidenceHash": "6d10f09143d70535a3409aac60853c398116ffd0117cebc156133f60c3368292"
+    }
+  }
+}

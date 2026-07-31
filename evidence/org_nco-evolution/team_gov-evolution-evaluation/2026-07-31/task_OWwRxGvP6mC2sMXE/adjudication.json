@@ -1,0 +1,301 @@
+{
+  "subject": "task_OWwRxGvP6mC2sMXE",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-evaluation",
+  "workReportId": "wr_p9A55R08YBfuo70c",
+  "auditedAt": "2026-07-31T04:11:52.904Z",
+  "totals": {
+    "upheld": 8,
+    "contradicted": 2,
+    "unadjudicated": 0,
+    "findings": 2,
+    "findingsUnrecorded": 0
+  },
+  "adjudications": [
+    {
+      "id": "C01",
+      "claim": "원본 작업 status=reviewing 이고 completed_at=null 이며 verificationStatus=pending",
+      "verdict": "contradicted",
+      "evidence": {
+        "status": "completed",
+        "completedAt": "2026-07-31 03:44:46",
+        "verificationStatus": "approved",
+        "source": "nco.db tasks"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "workReportId=wr_p9A55R08YBfuo70c 가 metadata에 기록되어 있다",
+      "verdict": "upheld",
+      "evidence": {
+        "workReportId": "wr_p9A55R08YBfuo70c",
+        "source": "nco.db tasks.metadata_json"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "업무보고 원장이 수신되어 body가 비어 있지 않다 (status in submitted|late)",
+      "verdict": "upheld",
+      "evidence": {
+        "id": "wr_p9A55R08YBfuo70c",
+        "status": "submitted",
+        "bodyLen": 1701,
+        "submittedAt": "2026-07-31T03:41:26.975Z",
+        "latenessMinutes": 72,
+        "source": "nco.db work_reports"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "업무보고 bodyMd는 원본 tasks.response와 길이·접두가 일치한다",
+      "verdict": "upheld",
+      "evidence": {
+        "responseLen": 1701,
+        "bodyLen": 1701,
+        "bodyPrefix": "done: [근거 등급 1] 제공된 실데이터와 본문 수치를 직접 대조했으며, 과업 합계 `16+4+0=20`과 완료율 `16/20=80.0%`를 검산함.\n\n# 2026년 7월 31일 오전 업무보고\n\n- 팀: Eval",
+        "responseSha256": "13dc12a1addd4cc1880d30fbcacfab313adf938a46efdc68a74972dce5e7e59b",
+        "source": "nco.db cross-check"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "task_OWwRxGvP6mC2sMXE에 대한 Nova-AX verification_runs 행이 없다 (감사 전 상태)",
+      "verdict": "contradicted",
+      "evidence": {
+        "runs": [
+          {
+            "id": "vrun_95f8c7d5-2595-4523-856e-bb2f34bc9f0b",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "cursor-agent",
+            "created_at": "2026-07-31T03:44:46.749Z"
+          }
+        ],
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "팀·대상에 열린 remediation loop가 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0,
+        "loops": [
+          {
+            "id": "vloop_047582eb-7a6b-4d47-a661-499eee16fb6f",
+            "status": "completed",
+            "task_id": "task_yRDfIvg60k_d6nbN",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_e6aea119-8a79-48b3-82f3-e9645834ed59",
+            "created_at": "2026-07-30T08:01:55.895Z",
+            "updated_at": "2026-07-30T08:03:32.203Z"
+          }
+        ],
+        "source": "nova-ax.db verification_loops"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "대상 응답은 제공된 실데이터 수치(20/16/4/0/80.0%/9)와 산술 검산을 그대로 인용했다",
+      "verdict": "upheld",
+      "evidence": {
+        "claims": {
+          "claimsTasks20": true,
+          "claimsCompleted16": true,
+          "claimsFailed4": true,
+          "claimsProgress0": true,
+          "claimsCompletionRate80": true,
+          "claimsWorkReports9": true,
+          "claimsArithmetic": true,
+          "claimsCodex467": true,
+          "claimsOpencode26": true,
+          "claimsKoreanOnlyBody": true
+        },
+        "promptHasStats": true,
+        "note": "실데이터는 프롬프트 스냅샷; 현재 재조회 수치는 스냅샷 이후 변동 가능",
+        "liveTaskCounts7d": {
+          "total": 22,
+          "completed": 17,
+          "failedish": 4,
+          "reviewing": 0,
+          "progressing": 1
+        },
+        "source": "tasks.prompt + tasks.response"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "대상이 인용한 7개 agent_performance_summary 수치가 원장과 일치한다",
+      "verdict": "upheld",
+      "evidence": {
+        "apsRows": [
+          {
+            "agent_id": "opencode",
+            "task_type": "code",
+            "runs": 26,
+            "sr": 80.8,
+            "q": 68.47,
+            "ms": 33154.73,
+            "match": true,
+            "observed": {
+              "runs": 26,
+              "sr": 80.8,
+              "q": 68.47,
+              "ms": 33154.73
+            }
+          },
+          {
+            "agent_id": "cursor-agent",
+            "task_type": "code",
+            "runs": 19,
+            "sr": 100,
+            "q": 98.42,
+            "ms": 24404.16,
+            "match": true,
+            "observed": {
+              "runs": 19,
+              "sr": 100,
+              "q": 98.42,
+              "ms": 24404.16
+            }
+          },
+          {
+            "agent_id": "codex",
+            "task_type": "code",
+            "runs": 15,
+            "sr": 46.7,
+            "q": 46.27,
+            "ms": 46602.67,
+            "match": true,
+            "observed": {
+              "runs": 15,
+              "sr": 46.7,
+              "q": 46.27,
+              "ms": 46602.67
+            }
+          },
+          {
+            "agent_id": "cursor-agent",
+            "task_type": "design",
+            "runs": 9,
+            "sr": 100,
+            "q": 86.65,
+            "ms": 27100.89,
+            "match": true,
+            "observed": {
+              "runs": 9,
+              "sr": 100,
+              "q": 86.65,
+              "ms": 27100.89
+            }
+          },
+          {
+            "agent_id": "cursor-agent",
+            "task_type": "verify",
+            "runs": 8,
+            "sr": 100,
+            "q": 88.16,
+            "ms": 28054.63,
+            "match": true,
+            "observed": {
+              "runs": 8,
+              "sr": 100,
+              "q": 88.16,
+              "ms": 28054.63
+            }
+          },
+          {
+            "agent_id": "cursor-agent",
+            "task_type": "review",
+            "runs": 5,
+            "sr": 100,
+            "q": 92.8,
+            "ms": 15632.4,
+            "match": true,
+            "observed": {
+              "runs": 5,
+              "sr": 100,
+              "q": 92.8,
+              "ms": 15632.4
+            }
+          },
+          {
+            "agent_id": "opencode",
+            "task_type": "design",
+            "runs": 1,
+            "sr": 100,
+            "q": 82.57,
+            "ms": 50112,
+            "match": true,
+            "observed": {
+              "runs": 1,
+              "sr": 100,
+              "q": 82.57,
+              "ms": 50112
+            }
+          }
+        ],
+        "source": "nco.db agent_performance_summary"
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "감사 지시가 subjectTaskId로 원장에 존재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "directive": {
+          "id": "vdir_386c0aa0-43e0-4956-bd29-53c008459f1b",
+          "status": "dispatched",
+          "task_id": "task_-JPspcDItng9OpUV",
+          "work_report_id": "completion_audit_task_OWwRxGvP6mC2sMXE",
+          "subject_task_id": "task_OWwRxGvP6mC2sMXE",
+          "type": "audit_required",
+          "dispatched_at": "2026-07-31T04:07:36.994Z",
+          "attempt_count": 6,
+          "last_error": null
+        },
+        "expectedAuditTask": "task_UT8ZeFHlK7yIyT3I",
+        "source": "nova-ax.db verification_directives"
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "live HTTP로 subject·oversight·work-reports 조회가 성공했다",
+      "verdict": "upheld",
+      "evidence": {
+        "task": {
+          "exitCode": 0,
+          "outputHash": "b626a85945b448b986b019145e1ca8c9031f953e0f8252bb8d1926c409c78055"
+        },
+        "oversight": {
+          "exitCode": 0,
+          "outputHash": "efd8fdecd3f220c5a288461d3953bcf2474d4643dcd0fb228bf2f3c90bc99eba"
+        },
+        "workReports": {
+          "exitCode": 0,
+          "outputHash": "a81d63e53b7404e69e21fd390161eb184db31577921c86e509b976a5f784c5f7"
+        },
+        "source": "curl HTTP probes"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "업무보고가 due 이후 수신됐다 (was_missed→submitted)",
+      "detail": "wr=wr_p9A55R08YBfuo70c status=submitted lateness_minutes=72 due_at=2026-07-31T02:30:00.000Z submitted_at=2026-07-31T03:41:26.975Z.",
+      "claims": [
+        "C03"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "프롬프트 실데이터 스냅샷과 현재 7일 원장이 불일치한다",
+      "detail": "프롬프트 스냅샷 total=20 completed=16 failedish=4 progressing=0. 현재 재조회 total=22 completed=17 failedish=4 reviewing=0 progressing=1. 대상은 스냅샷만 인용(요구사항 준수).",
+      "claims": [
+        "C07"
+      ]
+    }
+  ]
+}

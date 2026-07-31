@@ -1,0 +1,54 @@
+
+> nova-ax@0.1.0 test:verification
+> npm run test:verification:unit && npm run test:verification:http
+
+
+> nova-ax@0.1.0 test:verification:unit
+> node --import tsx --test src/core/verification-authority.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts
+
+▶ SupremeVerificationAuthority
+  [32m✔ 1. 자기보고 95점만 있는 경우 거부 [90m(22.625042ms)[39m[39m
+  [32m✔ 2. 며칠 된 draft 거부 [90m(1.952ms)[39m[39m
+  [32m✔ 3. 저품질 content 거부 [90m(3.535542ms)[39m[39m
+  [32m✔ 4. 테스트 미실행/exitCode!=0 거부 [90m(2.443ms)[39m[39m
+  [32m✔ 5. 5/6 통과 거부 [90m(1.745208ms)[39m[39m
+  [32m✔ 6. 6/6 실제 증거만 승인 [90m(1.756917ms)[39m[39m
+  [32m✔ 7. receipt task/subject 재사용 거부 [90m(3.954125ms)[39m[39m
+  [32m✔ 8. 변조 receipt 거부 [90m(1.880125ms)[39m[39m
+  [32m✔ 9. (a) & (b) 회사+팀 scope sync 및 누락 audit_required 지시 생성 [90m(8.238334ms)[39m[39m
+  [32m✔ 10. 감사 지시는 실제 NCO task 응답만 dispatched 처리하고 실패는 백오프한다 [90m(6.302042ms)[39m[39m
+  [32m✔ 11. (d) 반려→자동 루프→새 6/6 승인→영수증 소비 완료 흐름 [90m(48.449667ms)[39m[39m
+  [32m✔ 12. 기존 directive DB를 재시작하면 retry/backoff schema가 자동 이관된다 [90m(2.6865ms)[39m[39m
+  [32m✔ 13. 미래 회사·팀은 registry 동기화 전 영수증 소비가 차단된다 [90m(15.927792ms)[39m[39m
+  [32m✔ 14. 재시작은 기존 활성 loop의 누락 directive를 역보정하고 발행 상태를 보존한다 [90m(5.206958ms)[39m[39m
+  [32m✔ 15. getPolicies는 최고 권위 정책(topPriority)을 반환한다 [90m(1.30575ms)[39m[39m
+  [32m✔ 16. remediation은 audit_required보다 먼저 dispatch되고 둘 모두 priority=10 [90m(6.881917ms)[39m[39m
+  [32m✔ 17. UI 분류 누락과 관측된 UI의 false 분류는 6/6 승인을 차단한다 [90m(7.588917ms)[39m[39m
+  [32m✔ 18. UI 작업은 일반+UI 독립 승인 영수증을 원자적으로 소비한다 [90m(3.689ms)[39m[39m
+  [32m✔ 19. UI 승인 영수증은 원 작업자와 다른 독립 actor가 발급해야 한다 [90m(2.077875ms)[39m[39m
+  [32m✔ 20. 반려된 조직 작업은 작업별 priority-10 감사를 중복 없이 큐잉한다 [90m(7.272792ms)[39m[39m
+  [32m✔ 21. 영수증 없이 종료된 NCO 감사 작업은 자동 재대기한다 [90m(3.753541ms)[39m[39m
+  [32m✔ 22. scope registry coverage는 누락·초과 범위를 fail-closed로 보고한다 [90m(1.334083ms)[39m[39m
+[32m✔ SupremeVerificationAuthority [90m(183.437375ms)[39m[39m
+[34mℹ tests 22[39m
+[34mℹ suites 1[39m
+[34mℹ pass 22[39m
+[34mℹ fail 0[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 425.941[39m
+verification-authority: 28 assertions passed
+verified scenarios: claim-only, stale draft, thin content, 5/6, 6/6, subject binding, single-use, tamper detection, direct file hash, active-scope denominator
+verification-loop: remediation start/attempt/continue/complete/exhausted/reject assertions passed
+verified scenarios: automatic reject-to-loop/restart reconciliation, 2/6 deterministic actions, bindings, chronology, SHA-256 evidence links, global run uniqueness, receipt boundary, oversight, legacy migration
+
+> nova-ax@0.1.0 test:verification:http
+> node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts
+
+verification-http: unverified=409, six-of-six=approved, completion=200, replay=409, UI-missing=409, UI-bundle=200
+verification-loop-http: auto-start=200, duplicate-start=409, get=200, wrong-actor=409, attempt=200/completed, reuse=409
+{"runId":"vrun_70f0f5d9-b126-4158-9176-076a46784a79","receiptId":"vrcpt_bce431a9-ca1f-40d7-b60a-e76c3fa7adf5","remediationLoopId":"vloop_23b1e9c5-d7b0-46a6-9236-c89a32e72e0f","completedDelta":2,"consumedReceipts":2,"completedRemediationLoops":1}
+verification-loop-http(auto-start off): start=200, overflow=400, unknown-run=404, approved-source=409, duplicate-start=409, get=200/404, attempt=200/iteration-2, replay=409, exhausted=200, terminal-reuse=409
+{"loopId":"vloop_c72eb6af-33eb-43cd-8500-b2ff179c8739","startedActions":5,"iterationAfterFirstAttempt":2,"finalStatus":"exhausted","exhaustedRemediationLoops":1}
+verification-readiness-http: scopeRegistryReady=false, completion=409

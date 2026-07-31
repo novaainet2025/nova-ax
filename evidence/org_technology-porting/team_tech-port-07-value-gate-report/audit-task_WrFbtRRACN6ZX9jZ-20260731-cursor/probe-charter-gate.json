@@ -1,0 +1,52 @@
+{
+  "probe": "charter-gate",
+  "producedBy": "techport07-charter-gate-probe",
+  "observedAt": "2026-07-31T03:49:35.194Z",
+  "counts": {
+    "baseline": {
+      "due": 10,
+      "received": 8,
+      "compliant": 1,
+      "leaks": 2
+    },
+    "current": {
+      "due": 5,
+      "received": 5,
+      "compliant": 5,
+      "leaks": 0
+    },
+    "allTime": {
+      "due": 15,
+      "received": 13,
+      "compliant": 6,
+      "leaks": 2
+    }
+  },
+  "assertions": [
+    {
+      "name": "current-window has reports to judge",
+      "passed": true
+    },
+    {
+      "name": "current-window reception is complete",
+      "passed": true
+    },
+    {
+      "name": "current-window charter gate is fully honoured",
+      "passed": true
+    },
+    {
+      "name": "current-window has no agent-protocol residue",
+      "passed": true
+    },
+    {
+      "name": "charter gate improved over the baseline window",
+      "passed": true
+    },
+    {
+      "name": "all-time reception is NOT claimed complete (open failures stay visible)",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

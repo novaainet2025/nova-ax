@@ -1,0 +1,116 @@
+{
+  "commander": "Supreme Verification Commander",
+  "topPriority": {
+    "rank": 1,
+    "absolute": true,
+    "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+    "ncoPriority": 10
+  },
+  "institutions": [
+    {
+      "id": "inspection",
+      "name": "검사기관",
+      "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+    },
+    {
+      "id": "validation",
+      "name": "검증기관",
+      "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+    },
+    {
+      "id": "measurement",
+      "name": "실측기관",
+      "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+    },
+    {
+      "id": "performance",
+      "name": "성능테스트기관",
+      "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+    },
+    {
+      "id": "optimization",
+      "name": "최적화기관",
+      "mandate": "기준선 대비 개선과 무회귀를 검증"
+    },
+    {
+      "id": "goal",
+      "name": "목표달성 체크기관",
+      "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+    }
+  ],
+  "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+  "totals": {
+    "total": 0,
+    "approved": 0,
+    "rejected": 0,
+    "pending": 0,
+    "consumedReceipts": 0,
+    "activeScopes": 1,
+    "compliantScopes": 0,
+    "unverifiedScopes": 1,
+    "failedScopes": 0,
+    "activeRemediationLoops": 0,
+    "completedRemediationLoops": 0,
+    "exhaustedRemediationLoops": 0,
+    "queuedDirectives": 0,
+    "dispatchedDirectives": 1,
+    "completedDirectives": 0,
+    "cancelledDirectives": 0
+  },
+  "scopes": [],
+  "historicalRejectedRuns": [],
+  "failureQueue": [],
+  "unverifiedScopeQueue": [
+    {
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-visual-design",
+      "teamName": "UI·비주얼 시스템 설계팀",
+      "scopeType": "team",
+      "latestStatus": null,
+      "unresolvedFailures": 0,
+      "lastSeenAt": "2026-07-30T12:11:16.902Z"
+    }
+  ],
+  "remediationLoops": [],
+  "nextActions": [],
+  "directives": [
+    {
+      "id": "vdir_cd92d250-401f-4483-bb32-6d16ecc684d4",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-visual-design",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "workReportId": "audit_req_org_ui-inspection_team_ui-visual-design",
+      "taskId": "task_gpLhwvfaPdvEEYjR",
+      "dispatchedAt": "2026-07-30T12:09:18.791Z",
+      "lastError": null,
+      "attemptCount": 4,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    }
+  ],
+  "enforcement": {
+    "mandatory": true,
+    "failClosed": true,
+    "priority": 10,
+    "unverifiedScopes": 1,
+    "coveredByDirectiveOrLoop": 1,
+    "uncoveredScopes": 0,
+    "coverageComplete": true
+  },
+  "runtime": {
+    "scopeRegistryReady": true,
+    "scopeRegistryLastSyncedAt": "2026-07-30T12:11:16.906Z",
+    "scopeRegistryCoverage": {
+      "complete": true,
+      "expectedActiveScopes": 101,
+      "registeredActiveScopes": 101,
+      "missingScopes": [],
+      "unexpectedScopes": [],
+      "error": null
+    },
+    "enforcementActive": true
+  }
+}

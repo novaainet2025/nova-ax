@@ -1,0 +1,145 @@
+{
+  "taskId": "task_gpLhwvfaPdvEEYjR",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-visual-design",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30/audit-artifact-remediation.json",
+    "expectedSha256": "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-ui-remediation-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.083Z",
+      "evidenceHash": "bd1c5279192907e3718c28ddf5587a78e3e2da3898ea16f8609b9e4c3da5e471"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "The audited deliverable is the responsive Nova-AX dashboard visual-design surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-ui-remediation-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.083Z",
+      "evidenceHash": "c60eac2c369f81f0759a873f1bdf327e55ee29e87ee0f08c09f54379030722c2"
+    }
+  },
+  "measurements": [
+    {
+      "name": "responsive-breakpoint-rules",
+      "unit": "rules",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-ui-remediation-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.083Z",
+        "evidenceHash": "f46211962563ddb669c8fe6077bb9cbe79811d18ded2552153d9b4b51a322d52"
+      }
+    },
+    {
+      "name": "ui-team-badge-mappings",
+      "unit": "badges",
+      "baseline": 0,
+      "current": 9,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-ui-remediation-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.083Z",
+        "evidenceHash": "f46211962563ddb669c8fe6077bb9cbe79811d18ded2552153d9b4b51a322d52"
+      }
+    },
+    {
+      "name": "status-color-tokens",
+      "unit": "tokens",
+      "baseline": 0,
+      "current": 46,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 46,
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-ui-remediation-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.083Z",
+        "evidenceHash": "f46211962563ddb669c8fe6077bb9cbe79811d18ded2552153d9b4b51a322d52"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-unit-suite",
+      "exitCode": 0,
+      "durationMs": 11957,
+      "commandHash": "b730da08f6dd597079e9729966a3da40088a5788d00c5ad6a762bac8ebd8fa07",
+      "outputHash": "fd3c5a1d1bae0a1e62b9a1a85cd29d2a0ccc9ba6acf1897c70dee2f661714d51",
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-ui-remediation-unit-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.083Z",
+        "evidenceHash": "5a0361c170e1ec2fd95e1d28b16d5657cea2adb802be0e56cd13b7600ce4ac17"
+      }
+    },
+    {
+      "name": "dashboard-visual-fastify-inject-probe",
+      "exitCode": 0,
+      "durationMs": 494,
+      "commandHash": "89bb787cef420434336687c8d6dedd246df95c521c4b75396baa7ba1592045d9",
+      "outputHash": "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f",
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-ui-remediation-route-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:54:40.083Z",
+        "evidenceHash": "33044f1a5b2f042ee58fdccad7e0e85c1bb090b7433c93adc007dae8a8ddbfe1"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "4d52acff07d2cfe28cc6144667d2f89928d4535674f3972d79e89ee89e26157a",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "codex-ui-remediation-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.083Z",
+      "evidenceHash": "025c7ccd7335d0a748047f8065f4febfc92cb4f131ef142f724a97260236ff39"
+    }
+  },
+  "requirements": [
+    {
+      "id": "visual-design-system-surface",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7375f080ee4c609f54e5ae9734d84d44d43bb63cb52000d406fe311f31ae3ee4",
+        "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710",
+        "fd3c5a1d1bae0a1e62b9a1a85cd29d2a0ccc9ba6acf1897c70dee2f661714d51",
+        "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-ui-remediation-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:54:40.083Z",
+      "evidenceHash": "f2b2d0956cd5e3806ad176ef138a51c751c9152c6cfb822e17d0faeedd585328"
+    }
+  }
+}

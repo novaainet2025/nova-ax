@@ -1,0 +1,281 @@
+{
+  "artifactKind": "nova-ax-verification-governance-audit",
+  "team": "team_gov-assurance-audit",
+  "companyId": "org_nco-assurance",
+  "producer": "nova-ax-verification-governance-auditor",
+  "producerImplementation": "python3.14 sqlite3",
+  "machineProduced": true,
+  "evidenceTier": "T1",
+  "sourceDatabase": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "snapshotPath": "evidence/audit-gov-assurance-audit-20260730/verification-snapshot.db",
+  "snapshotSha256": "375c58a555e4c436ec43e68d66fbee329885720966d25f674b69c4349843a292",
+  "snapshotAt": "2026-07-30T06:25:29.000Z",
+  "snapshotTables": [
+    "verification_runs",
+    "verification_receipts",
+    "verification_receipt_consumptions",
+    "verification_loops",
+    "verification_loop_attempts",
+    "verification_remediations",
+    "verification_directives",
+    "verification_scopes",
+    "verification_audit"
+  ],
+  "scopeFreshnessSeconds": 900,
+  "counts": {
+    "runsTotal": 81,
+    "runsApproved": 51,
+    "runsRejected": 30,
+    "receiptsIssued": 51,
+    "receiptsConsumed": 46,
+    "receiptsUnbound": 5,
+    "loopsTotal": 24,
+    "loopsActive": 12,
+    "loopsCompleted": 12,
+    "loopsExhausted": 0,
+    "loopAttempts": 12,
+    "remediationActionsPending": 112,
+    "directivesTotal": 118,
+    "activeScopes": 96,
+    "auditTrailEntries": 775
+  },
+  "scopeFocus": {
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-audit",
+    "runs": 2,
+    "approved": 1,
+    "rejected": 1,
+    "receiptsIssued": 1,
+    "receiptsUnbound": 1,
+    "openLoops": 0
+  },
+  "invariants": [
+    {
+      "id": "INV-01-approved-run-receipt-issued",
+      "statement": "Every approved run has exactly one issued completion receipt.",
+      "method": "verification_runs LEFT JOIN verification_receipts on run_id, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 51,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-02-receipt-only-for-approved-run",
+      "statement": "No receipt exists for a run that was not approved 6/6.",
+      "method": "verification_receipts JOIN verification_runs on run_id, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 51,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-03-approved-run-unanimous-six",
+      "statement": "Every approved run stores six institution results with zero failures.",
+      "method": "json parse of verification_runs.results_json, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 51,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-04-rejected-run-below-unanimity",
+      "statement": "Every rejected run stores fewer than six passes and at least one failing institution.",
+      "method": "json parse of verification_runs.results_json, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 30,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-05-receipt-single-consumption",
+      "statement": "Each consumed receipt is consumed exactly once and refers to an issued receipt.",
+      "method": "verification_receipt_consumptions grouped by receipt_id, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 46,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-06-receipt-bound-to-completion-event",
+      "statement": "Every issued receipt is bound to exactly one completion event; an unbound receipt means the approved work was never made authoritative.",
+      "method": "verification_receipts LEFT JOIN verification_receipt_consumptions, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 51,
+      "violationCount": 5,
+      "violations": [
+        {
+          "key": "vrcpt_078662d7-7394-4b35-896e-9beb46149532",
+          "detail": "receipt for run vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e (task task_uLZLiAP35WU0oQeI, org_nco-assurance/team_gov-assurance-redteam, actor cursor-agent, issued 2026-07-30T04:52:10.540Z) was never bound to a completion event"
+        },
+        {
+          "key": "vrcpt_145f83e1-67ac-4454-93df-ae58f03857f4",
+          "detail": "receipt for run vrun_a69c5c71-b794-4f89-a9eb-5b520a843574 (task task_DO0KEacTR_aKXREZ, org_technology-porting/team_tech-port-06-decision-2026, actor agy, issued 2026-07-30T05:13:37.872Z) was never bound to a completion event"
+        },
+        {
+          "key": "vrcpt_27a0d78f-533d-46a8-9e76-f2e008841708",
+          "detail": "receipt for run vrun_81f79b8d-294f-4ec9-a748-2f718a126b07 (task task_l9SOT0sLJ-0LhQtI, org_nova-ax/team_ax-research, actor designer, issued 2026-07-30T05:09:15.633Z) was never bound to a completion event"
+        },
+        {
+          "key": "vrcpt_69de9ef2-d0b2-422b-b9a0-7836bbbdf425",
+          "detail": "receipt for run vrun_151fe831-a193-458c-aa08-f8d43a6fb6ad (task task_DO0KEacTR_aKXREZ, org_research/team_research-verification, actor designer, issued 2026-07-30T05:33:44.308Z) was never bound to a completion event"
+        },
+        {
+          "key": "vrcpt_d5da574f-65ca-45df-a581-275c8b500f87",
+          "detail": "receipt for run vrun_d9857cb6-24c0-4fe7-b3ec-82adffe58fb7 (task task_WH4nxdKJTjAdqTjb, org_nco-assurance/team_gov-assurance-audit, actor agy, issued 2026-07-30T06:02:20.280Z) was never bound to a completion event"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "INV-07-rejected-run-remediation-linkage",
+      "statement": "Every rejected run is a remediation loop origin, a loop attempt, or superseded by a later run for the same task/company/team/actor.",
+      "method": "set membership across verification_loops, verification_loop_attempts and later runs, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 30,
+      "violationCount": 2,
+      "violations": [
+        {
+          "key": "vrun_6f0d5de7-cbdb-404b-ad52-ff54024f7c41",
+          "detail": "rejected run (/, task test, actor , 2026-07-30T04:28:31.910Z) is not a loop origin, not a loop attempt, and was never superseded by a later run"
+        },
+        {
+          "key": "vrun_c533c080-13f8-4d5d-9963-f0fbc989b826",
+          "detail": "rejected run (org_research/team_research-visualization, task task_TkOmDNDIjqzBv4zC, actor agy, 2026-07-30T04:59:01.992Z) is not a loop origin, not a loop attempt, and was never superseded by a later run"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": "INV-08-completed-loop-latest-run-approved",
+      "statement": "Every completed remediation loop points at an approved 6/6 run.",
+      "method": "verification_loops.latest_run_id resolved against verification_runs, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 12,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-09-exhausted-loop-at-max-iterations",
+      "statement": "Every exhausted remediation loop reached its configured maximum iteration.",
+      "method": "verification_loops iteration columns, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 0,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-10-loop-attempt-matches-run",
+      "statement": "Every loop attempt's decision and actor match the verification run it submitted.",
+      "method": "verification_loop_attempts JOIN verification_runs on run_id, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 12,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-11-active-loop-has-pending-action",
+      "statement": "Every open remediation loop has at least one pending action for its current iteration.",
+      "method": "verification_remediations filtered to pending, grouped by loop and iteration, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 12,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-12-approval-independence-intact",
+      "statement": "No approved run retains self-report, work-log, LLM-claim, dependent or stale evidence, and every approval carries machine evidence references.",
+      "method": "string and json inspection of verification_runs.results_json and evidence_summary_json, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 51,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-13-run-has-audit-trail-entry",
+      "statement": "Every verification run has at least one audit trail entry.",
+      "method": "verification_audit.run_id set membership against verification_runs, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 81,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-14-directive-not-closed-before-loop",
+      "statement": "No remediation directive is marked completed while its loop is still open.",
+      "method": "verification_directives JOIN verification_loops on loop_id, snapshot",
+      "evidenceTier": "T1",
+      "recordsChecked": 23,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "id": "INV-15-active-scope-registry-fresh",
+      "statement": "Every active company/team scope was synchronised within 900s of the snapshot.",
+      "method": "verification_scopes.last_seen_at compared against the recorded snapshot anchor",
+      "evidenceTier": "T1",
+      "recordsChecked": 96,
+      "violationCount": 0,
+      "violations": [],
+      "passed": true
+    }
+  ],
+  "invariantsTotal": 15,
+  "invariantsPassed": 13,
+  "invariantsFailed": 2,
+  "findings": [
+    {
+      "id": "FIND-INV-06-receipt-bound-to-completion-event",
+      "invariant": "INV-06-receipt-bound-to-completion-event",
+      "severity": "medium",
+      "statement": "Every issued receipt is bound to exactly one completion event; an unbound receipt means the approved work was never made authoritative.",
+      "violationCount": 5,
+      "violationKeys": [
+        "vrcpt_078662d7-7394-4b35-896e-9beb46149532",
+        "vrcpt_145f83e1-67ac-4454-93df-ae58f03857f4",
+        "vrcpt_27a0d78f-533d-46a8-9e76-f2e008841708",
+        "vrcpt_69de9ef2-d0b2-422b-b9a0-7836bbbdf425",
+        "vrcpt_d5da574f-65ca-45df-a581-275c8b500f87"
+      ],
+      "accountableActors": [
+        "agy",
+        "cursor-agent",
+        "designer"
+      ],
+      "remediationDeadline": "2026-07-31T23:59:59Z",
+      "evidencePath": "evidence/audit-gov-assurance-audit-20260730/AUDIT-FINDINGS.json"
+    },
+    {
+      "id": "FIND-INV-07-rejected-run-remediation-linkage",
+      "invariant": "INV-07-rejected-run-remediation-linkage",
+      "severity": "medium",
+      "statement": "Every rejected run is a remediation loop origin, a loop attempt, or superseded by a later run for the same task/company/team/actor.",
+      "violationCount": 2,
+      "violationKeys": [
+        "vrun_6f0d5de7-cbdb-404b-ad52-ff54024f7c41",
+        "vrun_c533c080-13f8-4d5d-9963-f0fbc989b826"
+      ],
+      "accountableActors": [
+        "unassigned"
+      ],
+      "remediationDeadline": "2026-07-31T23:59:59Z",
+      "evidencePath": "evidence/audit-gov-assurance-audit-20260730/AUDIT-FINDINGS.json"
+    }
+  ],
+  "unverifiedItems": [
+    "Receipt HMAC signature recomputation -- the signing key is held by the Nova-AX process and is not readable from the snapshot, so signature bytes are recorded but not re-derived here.",
+    "NCO-side task lifecycle state is outside this snapshot; only Nova-AX governance rows are audited."
+  ],
+  "verdict": "AUDIT_COMPLETE"
+}

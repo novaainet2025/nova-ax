@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "producer": "nco-evolution-company-scope-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_nco-evolution",
+  "teamId": "company-scope",
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-gate-suite",
+      "command": "npm run test:verification",
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/verification-suite-output.log",
+      "outputHash": "6fe8c0caf76826fc45bab212fa3c0e106fd883fcfa0ef9d376881249def9cb6b",
+      "exitCode": 0,
+      "startedAt": "2026-07-30T11:53:31.000Z",
+      "endedAt": "2026-07-30T11:53:38.000Z",
+      "durationMs": 7000
+    },
+    {
+      "name": "nco-evolution-json-work-product-integrity",
+      "command": "node JSON.parse integrity check on 24 evolution json work products",
+      "commandHash": "aea7620660984683b4075d8eb74707236a03d1bc2ffcf91e7bde38931e21ddba",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution-company-scope/2026-07-30/evolution-json-integrity-test.log",
+      "outputHash": "a10161c0d44b8e4eaf39b9328d14c2891874e87e6e3de8cc0128488fe73d5314",
+      "exitCode": 0,
+      "durationMs": 208,
+      "targets": [
+        "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-audit.json",
+        "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-gate-update-cycle3.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/baseline.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/dedup-run.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/metrics.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/integrity-attestation.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/claim-verification.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/negative-control.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/regression-guard.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/baseline.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/inventory-run.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/metrics.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/integrity-attestation.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/claim-verification.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/negative-control.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-evaluation-20260730/regression-guard.json",
+        "/Users/nova-ai/project/nco/data/self-improve/status-latest.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-latest.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-improvement/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nco/config/patches/skill-acl-2026-07-28.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/machine-measurement.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json"
+      ]
+    }
+  ],
+  "allPassed": true,
+  "observedAt": "2026-07-30T11:53:39.249Z"
+}

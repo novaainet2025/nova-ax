@@ -1,0 +1,71 @@
+{
+  "schema": "nova-ax.higgsfield-retirement.audit-result.v1",
+  "status": "passed",
+  "completedAt": "2026-07-30T08:34:58.047Z",
+  "taskId": "task_higgsfield_retirement_20260730",
+  "artifact": {
+    "path": "evidence/higgsfield-retirement/2026-07-30/audit-artifact.json",
+    "sha256": "7cd6da094307694e8cfefc900736e4a79ac839fd6c0fe4b9938a1d92f8fe5d9b"
+  },
+  "independentReview": {
+    "taskId": "task_k6K0Otu_Xp8MxiGQ",
+    "mode": "discussion",
+    "reviewers": [
+      "opencode",
+      "ollama",
+      "agy"
+    ],
+    "status": "completed",
+    "verdict": "APPROVE",
+    "blockingFindings": 0
+  },
+  "primaryAudit": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_governance-officer",
+    "actorAgentId": "codex",
+    "runId": "vrun_52f59325-8c28-421e-89ee-3ac07db6d6ba",
+    "decision": "approved",
+    "approvals": 6,
+    "requiredApprovals": 6,
+    "evidenceDigest": "ddf4fcc76c2631e4ea51c561b4a704ece3b57e0a912571e48a48081a04bbebef",
+    "receiptId": "vrcpt_6292650f-083d-4198-b29f-b8e542e3cb29"
+  },
+  "uiInspectionCompanyAudit": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-audit-approval",
+    "actorAgentId": "cursor-agent",
+    "independentFromPrimaryActor": true,
+    "runId": "vrun_5eca4564-4a17-4df0-875b-87fa35274560",
+    "decision": "approved",
+    "approvals": 6,
+    "requiredApprovals": 6,
+    "workEvidenceDigest": "ddf4fcc76c2631e4ea51c561b4a704ece3b57e0a912571e48a48081a04bbebef",
+    "evidenceDigest": "38cc0f8921a66acc33df236469946646f6a5e442bc907a2006078e3f8653f788",
+    "receiptId": "vrcpt_70f93732-b565-419d-b89f-01f7e9b3379a"
+  },
+  "atomicConsumption": {
+    "activityId": "activity_higgsfield_retirement_20260730",
+    "status": "task_complete",
+    "consumedAt": "2026-07-30T08:34:58.047Z",
+    "primaryEventId": "activity_higgsfield_retirement_20260730",
+    "uiEventId": "activity_higgsfield_retirement_20260730:ui",
+    "sameTransactionTimestamp": true,
+    "uiInspectionRequired": true,
+    "scoreAppliedAfterBothPass": true
+  },
+  "scoreResult": {
+    "agentId": "codex",
+    "verifiedScore": 100,
+    "totalTasks": 14
+  },
+  "postAuditQueueCleanup": {
+    "reason": "Two delayed retries from superseded pre-audit conductor attempts became active after receipt consumption.",
+    "cancelledTaskIds": [
+      "task_LS2qzdlgv58f3c3H",
+      "task_7bxX7DK4x8Are2VL"
+    ],
+    "bothWorkersKilled": true,
+    "activeRetiredProviderTasksAfterCleanup": 0,
+    "activeRetiredProviderDiscussionsAfterCleanup": 0
+  }
+}

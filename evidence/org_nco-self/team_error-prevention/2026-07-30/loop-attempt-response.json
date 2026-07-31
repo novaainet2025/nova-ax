@@ -1,0 +1,65 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "access-control-allow-origin": "http://localhost:6300",
+    "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+    "x-correlation-id": "cor_ms7efy0d_31f779fb",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "1622",
+    "date": "Thu, 30 Jul 2026 10:57:17 GMT",
+    "connection": "keep-alive"
+  },
+  "body": {
+    "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+    "originalRunId": "vrun_f74a7c94-bd3e-44e7-ad44-efee79e522fe",
+    "taskId": "task_Uqdey7BO9DgzF_w_",
+    "ownerCompanyId": "org_nco-self",
+    "ownerTeamId": "team_error-prevention",
+    "actorId": "codex",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+    "createdAt": "2026-07-30T10:54:45.812Z",
+    "updatedAt": "2026-07-30T10:57:17.293Z",
+    "actions": [
+      {
+        "id": "vaction_1a0ebe1b5dc99aa2aa8bfbfa2050bc7f",
+        "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-self",
+        "ownerTeamId": "team_error-prevention",
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_36acf09e-b51c-4090-a053-b0b5bd1b7ed7",
+        "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+        "iteration": 1,
+        "actorId": "codex",
+        "runId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+        "criteria": [
+          {
+            "actionId": "vaction_1a0ebe1b5dc99aa2aa8bfbfa2050bc7f",
+            "evidenceHashes": [
+              "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T10:57:17.293Z"
+      }
+    ]
+  }
+}

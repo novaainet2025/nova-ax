@@ -1,0 +1,95 @@
+{
+  "artifactType": "nova-ax-remediation-loop-implementation-evidence",
+  "status": "final",
+  "observedAt": "2026-07-30T03:27:23.000Z",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_governance-officer",
+    "taskId": "nova-ax-remediation-loop-20260730",
+    "actorId": "nova-ax-remediation-loop-auditor"
+  },
+  "baseline": {
+    "rejectedAuditCreatesGuidanceAutomatically": false,
+    "verificationLoopTablesPresent": false,
+    "activeRemediationLoops": 0,
+    "attemptRunGlobalReuseBlocked": false,
+    "activeLoopConcurrencyProtectedByDatabase": false
+  },
+  "current": {
+    "rejectedAuditCreatesGuidanceAutomatically": true,
+    "verificationLoopTablesPresent": true,
+    "activeRemediationLoopsFromHistoricalFailures": 11,
+    "novaCliActiveLoops": 3,
+    "novaCliPendingActions": 33,
+    "snsBlogActiveLoops": 8,
+    "attemptRunGlobalReuseBlocked": true,
+    "activeLoopConcurrencyProtectedByDatabase": true,
+    "defaultMaxIterations": 5,
+    "maximumMaxIterations": 20
+  },
+  "stateMachine": [
+    "action_required",
+    "resubmitted",
+    "completed",
+    "exhausted"
+  ],
+  "gates": {
+    "completion": "a later verification run must pass all six institutions",
+    "attemptEvidence": "each SHA-256 must exist in the new run's same-institution evidenceRefs",
+    "receiptBoundary": "the remediation loop does not issue, replace, or consume a completion receipt",
+    "singleActiveLoop": "partial unique index on task/company/team/source actor for active states",
+    "singleUseVerificationRun": "verification_loop_attempts.run_id is globally unique"
+  },
+  "verification": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0
+    },
+    "suite": {
+      "command": "npm run test:verification",
+      "exitCode": 0,
+      "coverage": [
+        "8 SupremeVerificationAuthority node tests",
+        "28 verification assertions",
+        "automatic reject-to-loop and restart reconciliation",
+        "continue, completed, exhausted and terminal reuse",
+        "same-institution SHA-256 evidence linkage",
+        "global verification run uniqueness",
+        "legacy schema migration",
+        "HTTP auto-start, duplicate-start, wrong-actor, complete and replay rejection"
+      ]
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    "crossReview": {
+      "reviewTaskId": "task_zB5UflyWdL6ntw5K",
+      "blockingP0": 0,
+      "blockingP1": 0,
+      "deploymentDecision": "PASS"
+    },
+    "runtime": {
+      "supervisor": "PM2",
+      "process": "nova-ax",
+      "pid": 24709,
+      "restartCount": 7,
+      "status": "online",
+      "health": true,
+      "policyAutoStartOnRejectedAudit": true
+    },
+    "backup": {
+      "path": "db/nova-ax.db.pre-remediation-loop-20260730.bak",
+      "method": "SQLite online backup",
+      "sizeMiB": 54
+    }
+  },
+  "sourceHashes": {
+    "src/core/verification-authority.ts": "f2229484c8a53f5fe33801bae62a80f487da92c733492eeb63caf78b15863d79",
+    "src/index.ts": "14f23a6674e282099a0c600531ff0960e1108db652d3c9ef6f0bb15bebb0644c",
+    "src/test-verification-loop.ts": "d2064cda792685c054f47a80598b0a3f80569e317981f8bebcf685d73405070f",
+    "src/test-verification-http.ts": "dca3fa4b1203a49c7cc87aba8e164191a6b9070fd392c2e17bb7bbef1bf53d0b",
+    "docs/10-verification-authority.md": "bc1f4cd2b5375ca92ab0272cb6c660a63c9c498de8e03587575a0bf222ae5849",
+    "package.json": "cd1e9441ce568d91582465ec40deee6c6a349f8faefa33afccc1a633b1665c19"
+  }
+}

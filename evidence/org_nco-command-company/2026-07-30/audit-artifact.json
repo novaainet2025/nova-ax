@@ -1,0 +1,116 @@
+{
+  "schema": "nova-ax.nco-command-company-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:50:00.000Z",
+  "scope": {
+    "companyId": "org_nco-command",
+    "teamId": "company-scope",
+    "teamName": "NCO Executive Command and Orchestration Company",
+    "directiveTaskId": "task_KxRHLCfqiYzIe4uK",
+    "directiveId": "vdir_369cb3ab-70d4-49e9-83aa-ef82822398e9"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-command&teamId=company-scope",
+    "observedAt": "2026-07-30T04:49:16.094Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "company-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-30-NCO-Executive-Command-and-Orchestration-Company-오전.md",
+      "evidenceTier": "T1",
+      "finding": "77 tasks/7d, 62 completed, 15 failed (80.5%); 5-team rollup with failure concentration in collaboration/incident/strategic"
+    },
+    {
+      "type": "company-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-NCO-Executive-Command-and-Orchestration-Company-오후.md",
+      "evidenceTier": "T1",
+      "finding": "Prior afternoon baseline for delta verification (+10 tasks, +10 completed, failure count frozen at 15)"
+    },
+    {
+      "type": "orchestration-policy",
+      "path": "/Users/nova-ai/project/nco/src/core/company-orchestrator.ts",
+      "evidenceTier": "T1",
+      "finding": "nco-command foundation policy with 5 gov-command stage slugs and claude-code manager"
+    },
+    {
+      "type": "verification-authority",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/verification-authority.ts",
+      "evidenceTier": "T1",
+      "finding": "COMPANY_SCOPE_TEAM_ID=company-scope; scope registry sync and 6/6 unanimous approval policy"
+    },
+    {
+      "type": "verification-policy-doc",
+      "path": "/Users/nova-ai/project/nova-ax/docs/10-verification-authority.md",
+      "evidenceTier": "T1",
+      "finding": "Six-institution verification flow and company-scope independent audit requirements"
+    },
+    {
+      "type": "sub-team-verification",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/gov-command-intake/2026-07-30/audit-result.json",
+      "evidenceTier": "T1",
+      "finding": "Mission Intake team achieved 6/6 approved on 2026-07-30; company rollup cross-reference"
+    }
+  ],
+  "companyFindings": {
+    "operationalMetrics": {
+      "tasksLast7Days": 77,
+      "completedLast7Days": 62,
+      "failedLast7Days": 15,
+      "completionRate": 80.5,
+      "workReportsSubmitted": 38,
+      "workReportsLate": 1,
+      "workReportsMissing": 3,
+      "source": "2026-07-30-NCO-Executive-Command-and-Orchestration-Company-오전.md"
+    },
+    "failureConcentration": {
+      "topTeams": [
+        { "team": "Collaboration Mesh and Protocol", "failures": 5, "sharePct": 33.3 },
+        { "team": "Incident and Continuity Command", "failures": 4, "sharePct": 26.7 },
+        { "team": "Strategic Command", "failures": 4, "sharePct": 26.7 }
+      ],
+      "combinedSharePct": 86.7,
+      "frozenFailureCount": true,
+      "source": "company report section 1"
+    },
+    "pipelinePolicy": {
+      "company": "nco-command",
+      "stageCount": 5,
+      "stages": [
+        "gov-command-strategic",
+        "gov-command-intake",
+        "gov-command-routing",
+        "gov-command-collaboration",
+        "gov-command-incident"
+      ],
+      "manager": "claude-code",
+      "source": "company-orchestrator.ts NCO_COMMAND_STAGE_SLUGS"
+    },
+    "subScopeVerificationStatus": {
+      "team_gov-command-intake": "approved",
+      "team_gov-command-strategic": "unverified",
+      "company-scope": "unverified"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Company-scope had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, deliverable file paths, artifact hashes, and verification suite exit code collected independently"
+    }
+  ]
+}

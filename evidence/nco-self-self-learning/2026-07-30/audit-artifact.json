@@ -1,0 +1,90 @@
+{
+  "schema": "nova-ax.nco-self-self-learning-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:52:00.000Z",
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "teamName": "자가학습팀",
+    "directiveTaskId": "task_Ll7BGAw-TGXWD2gv",
+    "directiveId": "vdir_3b642b2c-a217-47f8-88f4-d4daeafa684c"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-self&teamId=team_self-learning",
+    "observedAt": "2026-07-30T04:49:16.094Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "improvement-note",
+      "taskId": "task_wHHlUtAlA47nPXNK",
+      "path": "/Users/nova-ai/project/nco/nova-ax/nco-self/self-learning/improvement-notes/source-discovery-20260727.md",
+      "evidenceTier": "T1",
+      "finding": "FORMAT_MISMATCH root cause: buildDefaultVerifier attached to research team; SOURCE_DISCOVERY_TEAM_ID build exception implemented"
+    },
+    {
+      "type": "root-cause-analysis",
+      "taskId": "task_yyBcC834-LgcU08b",
+      "path": "/Users/nova-ai/project/nco/docs/self-improve/tech-port-01-source-discovery-pattern-2026-07-27.md",
+      "evidenceTier": "T1",
+      "finding": "cycle 4/3: applyTeamResponseContract injected protocol contract on work-report prompts; fix + 44/44 vitest pass"
+    },
+    {
+      "type": "completed-task",
+      "taskId": "task_wHHlUtAlA47nPXNK",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/TASKS/2026-07/task_wHHlUtAlA47nPXNK.md",
+      "status": "completed",
+      "agent": "agy",
+      "note": "source discovery failure pattern analysis with DB evidence and code fix verification"
+    },
+    {
+      "type": "work-report",
+      "taskId": "",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_HH6Qc897RtSlxseA.md",
+      "reportDate": "2026-07-09",
+      "slot": "pm",
+      "note": "team work report — not used as sole verification evidence per policy"
+    }
+  ],
+  "crossValidationFindings": {
+    "sourceDiscoveryFormatMismatch": {
+      "observed": true,
+      "teamId": "team_tech-port-01-source-discovery",
+      "score": 83.1,
+      "completionRate": 87.5,
+      "sample48h": 8,
+      "primaryFailure": "FORMAT_MISMATCH on work-report prompt via applyTeamResponseContract",
+      "fixImplemented": true,
+      "testsPass": "44/44 vitest (task-intake, response-quality, team-scorer)",
+      "falseReport": false,
+      "source": "tech-port-01-source-discovery-pattern-2026-07-27.md T1 DB query"
+    },
+    "selfLearningTeamOperationalContext": {
+      "orgPath": "nova-ax/nco-self/self-learning",
+      "recentCompletedTasks": ["task_wHHlUtAlA47nPXNK", "task_yyBcC834-LgcU08b"],
+      "improvementNotesProduced": 2,
+      "source": "improvement-notes/source-discovery-20260727.md + docs/self-improve/"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, deliverable file paths, and artifact file hashes collected independently"
+    }
+  ]
+}

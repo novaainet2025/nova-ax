@@ -1,0 +1,361 @@
+{
+  "schema": "nova-ax.treasury-machine-evidence.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T09:51:38.104Z",
+  "scope": {
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-treasury",
+    "taskId": "task_xvV9Pw13uv63Tn0v",
+    "directiveId": "vdir_5f6e3e83-0b38-4c9d-acd3-37fd934fab9f"
+  },
+  "databaseChecks": {
+    "nco": {
+      "path": "/Users/nova-ai/project/nco/db/nco.db",
+      "quickCheck": "ok",
+      "outputSha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "durationMs": 4037
+    },
+    "novaAx": {
+      "path": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+      "quickCheck": "ok",
+      "outputSha256": "2689367b205c16ce32ed4200942b8b8b1e262dfc70d9bc9fbc77c49699a4f1df",
+      "durationMs": 464
+    }
+  },
+  "queryEvidence": {
+    "taskStatus": {
+      "sql": "SELECT status, COUNT(*) count\n  FROM tasks\n  WHERE team_id='team_gov-government-treasury'\n    AND created_at >= datetime('now','-7 days')\n    AND COALESCE(json_extract(metadata_json,'$.workflowStage'),'') <> 'verification'\n    AND COALESCE(json_extract(metadata_json,'$.workReportId'),'') NOT LIKE 'audit_req_%'\n  GROUP BY status\n  ORDER BY status",
+      "rows": [
+        {
+          "status": "completed",
+          "count": 15
+        },
+        {
+          "status": "failed",
+          "count": 2
+        }
+      ]
+    },
+    "completedTasks": {
+      "sql": "SELECT id, status, assigned_to, created_at, completed_at,\n         length(response) response_bytes,\n         json_extract(metadata_json,'$.workReportId') work_report_id,\n         json_extract(metadata_json,'$.workflowStage') workflow_stage\n  FROM tasks\n  WHERE team_id='team_gov-government-treasury'\n    AND status='completed'\n    AND created_at >= datetime('now','-7 days')\n    AND COALESCE(json_extract(metadata_json,'$.workflowStage'),'') <> 'verification'\n    AND COALESCE(json_extract(metadata_json,'$.workReportId'),'') NOT LIKE 'audit_req_%'\n  ORDER BY completed_at DESC, id\n  LIMIT 30",
+      "rows": [
+        {
+          "id": "task_Tbu9IKts4Zy--cz6",
+          "status": "completed",
+          "assigned_to": "hermes",
+          "created_at": "2026-07-30 05:07:53",
+          "completed_at": "2026-07-30 05:11:53",
+          "response_bytes": 983,
+          "work_report_id": "wr_bzd65HJQjoIJYG7h",
+          "workflow_stage": "implementation"
+        },
+        {
+          "id": "task_8cHjYY3_yld-z5FT",
+          "status": "completed",
+          "assigned_to": "hermes",
+          "created_at": "2026-07-30 00:06:51",
+          "completed_at": "2026-07-30 00:09:24",
+          "response_bytes": 877,
+          "work_report_id": "wr_48LBY_TuopN84QNz",
+          "workflow_stage": "implementation"
+        },
+        {
+          "id": "task_NrCU4oZGQt2ctnX-",
+          "status": "completed",
+          "assigned_to": "hermes",
+          "created_at": "2026-07-29 23:20:36",
+          "completed_at": "2026-07-29 23:21:04",
+          "response_bytes": 1351,
+          "work_report_id": null,
+          "workflow_stage": null
+        },
+        {
+          "id": "task_kIuf8zMrGXRtpfD3",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-29 05:06:23",
+          "completed_at": "2026-07-29 05:13:16",
+          "response_bytes": 1545,
+          "work_report_id": "wr_Yga9lHsCVACxmB7s",
+          "workflow_stage": "implementation"
+        },
+        {
+          "id": "task_IBJDSYeQjbJ0V3P4",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-29 01:37:52",
+          "completed_at": "2026-07-29 01:43:24",
+          "response_bytes": 1641,
+          "work_report_id": "wr_8kG2LkeQbskM-hKY",
+          "workflow_stage": "implementation"
+        },
+        {
+          "id": "task_DLjtTW3svbb658RM",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-28 18:36:47",
+          "completed_at": "2026-07-28 18:37:25",
+          "response_bytes": 1632,
+          "work_report_id": null,
+          "workflow_stage": null
+        },
+        {
+          "id": "task_LTNUvSNOevSM532Z",
+          "status": "completed",
+          "assigned_to": "ollama",
+          "created_at": "2026-07-28 05:57:45",
+          "completed_at": "2026-07-28 06:15:08",
+          "response_bytes": 348,
+          "work_report_id": "wr_Tl3ajbINjrI2Hp5B",
+          "workflow_stage": null
+        },
+        {
+          "id": "task_13SkVMe-HMX8w-N2",
+          "status": "completed",
+          "assigned_to": "opencode",
+          "created_at": "2026-07-28 05:55:46",
+          "completed_at": "2026-07-28 05:56:28",
+          "response_bytes": 375,
+          "work_report_id": "wr_Tl3ajbINjrI2Hp5B",
+          "workflow_stage": null
+        },
+        {
+          "id": "task_nNZtUfGPIDFFYeBG",
+          "status": "completed",
+          "assigned_to": "cursor-agent",
+          "created_at": "2026-07-28 00:08:00",
+          "completed_at": "2026-07-28 00:09:36",
+          "response_bytes": 630,
+          "work_report_id": "wr_ywm1zDxpcZHnwvju",
+          "workflow_stage": null
+        },
+        {
+          "id": "task_h7qaP8Hp2P1tgLzh",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-27 16:19:11",
+          "completed_at": "2026-07-27 16:19:46",
+          "response_bytes": 1511,
+          "work_report_id": null,
+          "workflow_stage": null
+        },
+        {
+          "id": "task_2tEaEPMbpPuKCHc5",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-27 05:31:02",
+          "completed_at": "2026-07-27 05:39:55",
+          "response_bytes": 1696,
+          "work_report_id": "wr_gCn5GTbolZ4_iAw9",
+          "workflow_stage": null
+        },
+        {
+          "id": "task_UCCitYpU4vfdHH6s",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-27 01:52:41",
+          "completed_at": "2026-07-27 02:01:25",
+          "response_bytes": 245,
+          "work_report_id": "wr_RY357RwhsQM2mIVK",
+          "workflow_stage": null
+        },
+        {
+          "id": "task_i99HnKDewgH9eHTM",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-26 15:46:53",
+          "completed_at": "2026-07-26 15:47:34",
+          "response_bytes": 1492,
+          "work_report_id": null,
+          "workflow_stage": null
+        },
+        {
+          "id": "task_SnyPM0FjDZe52x1Z",
+          "status": "completed",
+          "assigned_to": "codex",
+          "created_at": "2026-07-26 10:27:30",
+          "completed_at": "2026-07-26 10:28:17",
+          "response_bytes": 1687,
+          "work_report_id": null,
+          "workflow_stage": null
+        },
+        {
+          "id": "task_JuJ86-7VyOw-ljWH",
+          "status": "completed",
+          "assigned_to": "hermes",
+          "created_at": "2026-07-26 05:56:06",
+          "completed_at": "2026-07-26 05:57:03",
+          "response_bytes": 1264,
+          "work_report_id": "wr_ktn3xfVNGou9VrLu",
+          "workflow_stage": null
+        }
+      ]
+    },
+    "workReports": {
+      "sql": "SELECT id, report_date, report_slot, status, source_task_id, title,\n         length(body_md) body_bytes, submitted_at\n  FROM work_reports\n  WHERE team_id='team_gov-government-treasury'\n  ORDER BY created_at DESC, id\n  LIMIT 30",
+      "rows": [
+        {
+          "id": "wr_bzd65HJQjoIJYG7h",
+          "report_date": "2026-07-30",
+          "report_slot": "pm",
+          "status": "submitted",
+          "source_task_id": "task_Tbu9IKts4Zy--cz6",
+          "title": "done: [증거 등급 1] 요청문에 제공된 실데이터의 수치와 아래 본문을 직접 대조했습니다.",
+          "body_bytes": 983,
+          "submitted_at": "2026-07-30T05:11:53.000Z"
+        },
+        {
+          "id": "wr_48LBY_TuopN84QNz",
+          "report_date": "2026-07-30",
+          "report_slot": "am",
+          "status": "submitted",
+          "source_task_id": "task_8cHjYY3_yld-z5FT",
+          "title": "done: [증거 등급 1] 요청문에 직접 제공된 실데이터와 본문 수치를 대조했습니다.",
+          "body_bytes": 877,
+          "submitted_at": "2026-07-30T00:09:24.000Z"
+        },
+        {
+          "id": "wr_Yga9lHsCVACxmB7s",
+          "report_date": "2026-07-29",
+          "report_slot": "pm",
+          "status": "submitted",
+          "source_task_id": "task_kIuf8zMrGXRtpfD3",
+          "title": "done: [증거등급 1] 요청에 제공된 실데이터와 아래 수치를 직접 대조했습니다.",
+          "body_bytes": 1545,
+          "submitted_at": "2026-07-29T05:13:16.000Z"
+        },
+        {
+          "id": "wr_8kG2LkeQbskM-hKY",
+          "report_date": "2026-07-29",
+          "report_slot": "am",
+          "status": "submitted",
+          "source_task_id": "task_IBJDSYeQjbJ0V3P4",
+          "title": "done: [근거 등급 1] 요청 본문에 제공된 실데이터를 직접 대조했습니다.",
+          "body_bytes": 1641,
+          "submitted_at": "2026-07-29T01:43:24.000Z"
+        },
+        {
+          "id": "wr_Tl3ajbINjrI2Hp5B",
+          "report_date": "2026-07-28",
+          "report_slot": "pm",
+          "status": "submitted",
+          "source_task_id": "task_LTNUvSNOevSM532Z",
+          "title": "2026-07-28 오후 Treasury and Resource Stewardship 팀 업무 보고서  ",
+          "body_bytes": 348,
+          "submitted_at": "2026-07-28T06:15:08.000Z"
+        },
+        {
+          "id": "wr_ywm1zDxpcZHnwvju",
+          "report_date": "2026-07-28",
+          "report_slot": "am",
+          "status": "submitted",
+          "source_task_id": "task_nNZtUfGPIDFFYeBG",
+          "title": "done: 오전 업무보고 작성·대조 완료. [Evidence Tier 1] 파일 내용 직접 확인",
+          "body_bytes": 630,
+          "submitted_at": "2026-07-28T00:09:36.000Z"
+        },
+        {
+          "id": "wr_gCn5GTbolZ4_iAw9",
+          "report_date": "2026-07-27",
+          "report_slot": "pm",
+          "status": "submitted",
+          "source_task_id": "task_2tEaEPMbpPuKCHc5",
+          "title": "done: [근거 등급 1] 요청 본문에 제공된 실데이터와 아래 수치를 직접 대조했습니다. 외부 원천 데이터는 별도로 검증하지 않았습니다.",
+          "body_bytes": 1696,
+          "submitted_at": "2026-07-27T05:39:55.000Z"
+        },
+        {
+          "id": "wr_RY357RwhsQM2mIVK",
+          "report_date": "2026-07-27",
+          "report_slot": "am",
+          "status": "submitted",
+          "source_task_id": "task_UCCitYpU4vfdHH6s",
+          "title": "작성 완료: [오전 업무보고](/Users/nova-ai/project/nco/REPORTS/2026-07-27-Treasury-and-Resource-Stewardship-오전.md)",
+          "body_bytes": 245,
+          "submitted_at": "2026-07-27T02:01:25.000Z"
+        },
+        {
+          "id": "wr_ktn3xfVNGou9VrLu",
+          "report_date": "2026-07-26",
+          "report_slot": "pm",
+          "status": "submitted",
+          "source_task_id": "task_JuJ86-7VyOw-ljWH",
+          "title": "done: 2026-07-26 오후 업무보고 작성 완료.",
+          "body_bytes": 1264,
+          "submitted_at": "2026-07-26T05:57:03.000Z"
+        }
+      ]
+    },
+    "verificationScope": {
+      "sql": "SELECT company_id, team_id, team_name, active, source, last_seen_at\n  FROM verification_scopes\n  WHERE company_id='org_nco-government' AND team_id='team_gov-government-treasury'",
+      "rows": [
+        {
+          "company_id": "org_nco-government",
+          "team_id": "team_gov-government-treasury",
+          "team_name": "Treasury and Resource Stewardship",
+          "active": 1,
+          "source": "nco",
+          "last_seen_at": "2026-07-30T09:51:12.306Z"
+        }
+      ]
+    },
+    "directive": {
+      "sql": "SELECT id, task_id, type, status, work_report_id, dispatched_at,\n         attempt_count, created_at, updated_at\n  FROM verification_directives\n  WHERE company_id='org_nco-government' AND team_id='team_gov-government-treasury'\n  ORDER BY created_at DESC",
+      "rows": [
+        {
+          "id": "vdir_5f6e3e83-0b38-4c9d-acd3-37fd934fab9f",
+          "task_id": "task_xvV9Pw13uv63Tn0v",
+          "type": "audit_required",
+          "status": "dispatched",
+          "work_report_id": "audit_req_org_nco-government_team_gov-government-treasury",
+          "dispatched_at": "2026-07-30T04:24:20.082Z",
+          "attempt_count": 1,
+          "created_at": "2026-07-30T04:14:12.072Z",
+          "updated_at": "2026-07-30T04:24:20.082Z"
+        }
+      ]
+    }
+  },
+  "queryHashes": {
+    "taskStatusHash": "c34cbbe3cf66c3a7a21a85c0f0238bb3164f4162273129480652dac7b8f099cb",
+    "completedTasksHash": "eba3a8efa931003b45c6b87445460158da02e8a92a6a4d9c983f070b1568f199",
+    "workReportsHash": "846b1e6db45d398da6a5f43010614d106350f4bdf31b0e2c387dc65eb2830abd",
+    "scopeHash": "1ec13fbd4757b97ec8e5cee437b8b7637820492a2787b525320e836ba31f2e65",
+    "directiveHash": "460900b59b88bb6d830e0c892ff9d705a0919830e451d31dbecc7b52e88144c2"
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_gov-government-treasury-2026-07-30.md",
+      "byteSize": 2870,
+      "modifiedAt": "2026-07-29T23:21:07.616Z",
+      "sha256": "d116ce63c138706ce98efad4d2cc68c69949998fb60e5cd657946e945a9593e1"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-Treasury-and-Resource-Stewardship-오전.md",
+      "byteSize": 3075,
+      "modifiedAt": "2026-07-29T12:14:35.754Z",
+      "sha256": "5c289230d36687723ac427c5f24d97cdfae0ac3c1dc0e123aa74aa86f1d2c873"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-28-Treasury-and-Resource-Stewardship-오전.md",
+      "byteSize": 5678,
+      "modifiedAt": "2026-07-29T12:14:35.764Z",
+      "sha256": "47c81b90d8e8cd0b3834e7b03e40add9d0cfa7f9f391703c8915f032348cc0a9"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-28-Treasury-and-Resource-Stewardship-오후.md",
+      "byteSize": 2950,
+      "modifiedAt": "2026-07-29T12:14:35.764Z",
+      "sha256": "0ae7390f43bc769bc3ba86c5928d7247f3f07f3824acc366721c7d166329839b"
+    }
+  ],
+  "deliverablesHash": "9260796bb374bf8e177d4299cb5085b5988a87b5aee4ba8d3b1c9e69df0c0e73",
+  "verificationSuite": {
+    "command": "npm run test:verification",
+    "cwd": "/Users/nova-ai/project/nova-ax",
+    "exitCode": 0,
+    "durationMs": 2205,
+    "outputSha256": "1f5a3c6fddd9cda8837aef8dbef82839b7b44d6a10bf316f6acf62c9be706559",
+    "logPath": "/Users/nova-ai/project/nova-use/evidence/nova-ax/org_nco-government/team_gov-government-treasury/2026-07-30/verification-suite.log"
+  }
+}

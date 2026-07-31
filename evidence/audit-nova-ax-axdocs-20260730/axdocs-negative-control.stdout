@@ -1,0 +1,59 @@
+{
+  "runner": "axdocs-negative-control-runner",
+  "inventorySize": {
+    "reports": 44,
+    "diskFiles": 18
+  },
+  "cases": [
+    {
+      "name": "control-baseline-must-pass",
+      "expect": "pass",
+      "detected": true,
+      "detail": []
+    },
+    {
+      "name": "C1_substantive_body",
+      "expect": "reject",
+      "detected": true,
+      "detail": [
+        "C1 2026-07-09/am: body 12 < 200 chars"
+      ]
+    },
+    {
+      "name": "C2_slot_uniqueness",
+      "expect": "reject",
+      "detected": true,
+      "detail": [
+        "C2 2026-07-30/pm: 2 rows for one slot"
+      ]
+    },
+    {
+      "name": "C3_org_placement",
+      "expect": "reject",
+      "detected": true,
+      "detail": [
+        "C3 2026-07-09/am: org metadata mismatch (org_nova-ax, nova-ax/ax-security, depth=4, team, work)"
+      ]
+    },
+    {
+      "name": "C4_source_task_linkage",
+      "expect": "reject",
+      "detected": true,
+      "detail": [
+        "C4 2026-07-10/am: source task \"task_does_not_exist\" does not resolve"
+      ]
+    },
+    {
+      "name": "C5_disk_mirror_integrity",
+      "expect": "reject",
+      "detected": true,
+      "detail": [
+        "C5 REPORTS/2026-07-13-Docs-Spec-Agent-오후.md: filename date disagrees with referencing report 1999-01-01/am",
+        "C5 REPORTS/2026-07-13-Docs-Spec-Agent-오후.md: filename slot disagrees with referencing report 1999-01-01/am",
+        "C5 REPORTS/2026-07-15-Docs-Spec-Agent-오전.md: empty file"
+      ]
+    }
+  ],
+  "nonVacuous": true,
+  "failedCases": []
+}

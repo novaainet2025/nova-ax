@@ -1,0 +1,88 @@
+{
+  "schema": "nova-ax.gov-engineering-release-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:40:00.000Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-release",
+    "teamName": "Integration and Release",
+    "directiveTaskId": "task_nXYl6UVwBAwYsDmE",
+    "directiveId": "vdir_0f0dff15-965b-478b-bcfa-1fd4163cbd19"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-engineering&teamId=team_gov-engineering-release",
+    "observedAt": "2026-07-30T04:34:15.357Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "integration-artifact",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/verification-authority.ts",
+      "evidenceTier": "T1",
+      "finding": "Supreme Verification Authority module integrated into Nova-AX release gate"
+    },
+    {
+      "type": "integration-artifact",
+      "path": "/Users/nova-ai/project/nova-ax/docs/10-verification-authority.md",
+      "evidenceTier": "T1",
+      "finding": "Verification authority operational documentation for release integration"
+    },
+    {
+      "type": "release-config",
+      "path": "/Users/nova-ai/project/nova-ax/package.json",
+      "evidenceTier": "T1",
+      "finding": "test:verification suite wired for release gate CI"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_7MehCMtS2I4_nmri.md",
+      "reportDate": "2026-07-29",
+      "slot": "pm",
+      "note": "work journal — not used as sole verification evidence per policy"
+    }
+  ],
+  "integrationReleaseFindings": {
+    "verificationGateIntegration": {
+      "observed": true,
+      "module": "verification-authority.ts",
+      "testSuite": "npm run test:verification",
+      "institutions": 6,
+      "source": "docs/10-verification-authority.md"
+    },
+    "teamOperationalMetrics": {
+      "tasksLast7Days": 16,
+      "completedLast7Days": 12,
+      "failedLast7Days": 4,
+      "completionRate": 75.0,
+      "workReportsLast7Days": 5,
+      "source": "wr_7MehCMtS2I4_nmri operational summary"
+    },
+    "codexCodeQualityGap": {
+      "successRate": 46.7,
+      "avgQuality": 46.27,
+      "cursorAgentComparison": 98.42,
+      "releaseImpact": "codex/code failures require independent verification before integration"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "nova-ax.gov-government-hr-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T09:40:00.000Z",
+  "scope": {
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-hr",
+    "teamName": "HR Capability and Lifecycle",
+    "directiveTaskId": "task_opcJbXioZ_RdGex8",
+    "directiveId": "vdir_b813e14b-d448-4ec5-8abe-5d5cd9b4d58c"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-government&teamId=team_gov-government-hr",
+    "observedAt": "2026-07-30T09:40:00.000Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "dispatchedDirectives": 1,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "team-runner-daily",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_gov-government-hr-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "Daily team-runner: 7d tasks 13/11/2/0 (84.6%), work_reports 7, agent spread 22%-95%, state conflicts"
+    },
+    {
+      "type": "team-runner-daily",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_gov-government-hr-2026-07-29.md",
+      "evidenceTier": "T1",
+      "finding": "Prior daily artifact; 80% completion, hermes 57%, Team vs /api conflicts"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-28-HR-Capability-Lifecycle-오전.md",
+      "reportDate": "2026-07-28",
+      "slot": "am",
+      "note": "Operational report 7/6/1 tasks, 3 work reports"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-HR-Capability-Lifecycle-오후.md",
+      "reportDate": "2026-07-27",
+      "slot": "pm",
+      "note": "Prior operational report"
+    },
+    {
+      "type": "foundation-topology",
+      "path": "/Users/nova-ai/project/nco/src/core/company-orchestrator.ts",
+      "evidenceTier": "T1",
+      "finding": "gov-government-hr in NCO_GOVERNMENT_STAGE_SLUGS (manager: cursor-agent)"
+    },
+    {
+      "type": "foundation-migration",
+      "path": "/Users/nova-ai/project/nco/db/migrations/086_nco_ai_government_foundation.sql",
+      "evidenceTier": "T1",
+      "finding": "team_gov-government-hr seeded cursor-agent, hermes, ollama"
+    }
+  ],
+  "hrFindings": {
+    "operationalMetrics": {
+      "tasksLast7Days": 13,
+      "completedLast7Days": 11,
+      "failedLast7Days": 2,
+      "completionRate7d": 84.6,
+      "workReportsSubmitted": 7,
+      "workReportsVsCompletedGap": 4,
+      "source": "team-runner 2026-07-30"
+    },
+    "agentRiskSignals": {
+      "claudeCodeSuccessRate": 22,
+      "cursorAgentSuccessRate": 95,
+      "claudeCode24hFailures": 12,
+      "agentStateConflict": "claude-code Team idle vs /api working; cursor-agent Team working vs /api idle",
+      "source": "team-runner 2026-07-30 section 1.2-1.3"
+    },
+    "lifecycleRegistryGaps": {
+      "failedTaskDetails": "unverified",
+      "hrLifecycleEvents": "unverified",
+      "successionPlan": "unverified"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Zero prior Nova-AX verification runs for this scope"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP and artifact hashes via submit-audit"
+    },
+    {
+      "id": "hr-deliverables-cataloged",
+      "satisfied": true,
+      "detail": "6 deliverables cataloged"
+    }
+  ]
+}

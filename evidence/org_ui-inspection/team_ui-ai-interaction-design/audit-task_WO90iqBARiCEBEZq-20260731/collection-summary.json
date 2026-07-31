@@ -1,0 +1,246 @@
+{
+  "observedAt": "2026-07-31T00:40:35.361Z",
+  "executions": [
+    {
+      "name": "curl nco /api/tasks/subject",
+      "commandLine": "/usr/bin/curl -s --max-time 10 http://127.0.0.1:6200/api/tasks/task_WO90iqBARiCEBEZq",
+      "commandHash": "e30dbee5d80c696d1f896615613770401b4a5fd383d86a4a8a4963f183a26158",
+      "exitCode": 0,
+      "durationMs": 470.882458,
+      "stdoutBytes": 7447,
+      "outputHash": "e4f40d731c40706100d6468c716b726367a9373d96d038282ce1a5e2637da837",
+      "stderr": ""
+    },
+    {
+      "name": "curl nco /api/tasks/prior-target",
+      "commandLine": "/usr/bin/curl -s --max-time 10 http://127.0.0.1:6200/api/tasks/task_AHyCSPQjRaQjSTZY",
+      "commandHash": "774ea16e4340077899e702860e3b60863ebf2dc878244d828d0e20f96cb0721e",
+      "exitCode": 0,
+      "durationMs": 151.016542,
+      "stdoutBytes": 8782,
+      "outputHash": "b233d7ca6fde959d10cc4aee3d8fde6fec315876f86fca46d66c01243370cd5f",
+      "stderr": ""
+    },
+    {
+      "name": "curl ax oversight",
+      "commandLine": "/usr/bin/curl -s --max-time 10 http://127.0.0.1:6300/api/verification/oversight",
+      "commandHash": "170708e483a4c2fca7fb8e4617ac582c7a4feda322a7b585464635eff6dd2365",
+      "exitCode": 0,
+      "durationMs": 185.421917,
+      "stdoutBytes": 444528,
+      "outputHash": "556e2808915776a4f6c04d5d8911806a253bb37ef9cacdc2bd0a288f4b60056f",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT prior run row",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,task_id,company_id,team_id,actor_id,task_type,status,passed_institutions,evidence_digest,created_at from verification_runs where id='vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6';",
+      "commandHash": "920008aa5cc83e21c7ff8d02c82860194ec22931bf7a707256a7ecbd2a2a1696",
+      "exitCode": 0,
+      "durationMs": 24.554334,
+      "stdoutBytes": 379,
+      "outputHash": "9e15840e9ac5fbf861db0b8db1827c880d8252e3f62648d923dd37e8e1da268e",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT prior run results_json",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select results_json from verification_runs where id='vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6';",
+      "commandHash": "01d14b4f8bc2fec98965a8665685a77d75bf79386e8b38544f938c80bc3fb921",
+      "exitCode": 0,
+      "durationMs": 12.599833,
+      "stdoutBytes": 2500,
+      "outputHash": "cc508b8566a0eda9db11ec80a2a899916a57b2042f0e3f5f7c6ee5576c74ab80",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT prior receipt row",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,run_id,task_id,company_id,team_id,actor_id,evidence_digest,issued_at from verification_receipts where id='vrcpt_cbd66e19-451d-4f51-9784-073e054693b3';",
+      "commandHash": "fb33d55a403d133b5f3f03ef5da5743a1cc089d23dd7b0be82820cbd7dbf688b",
+      "exitCode": 0,
+      "durationMs": 13.12525,
+      "stdoutBytes": 365,
+      "outputHash": "b7553965efbaf7e9071758138a02d7df5a9fa05f3b1389086a80c3949474debf",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT prior consumption row",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,receipt_id,event_id,consumed_at from verification_receipt_consumptions where id='vuse_8a696fd7-8608-4e95-935e-6231572dba0d';",
+      "commandHash": "0ac35819a4e7a691eddebc007bf9c33e0e68daf97e6179c205035da5abad879d",
+      "exitCode": 0,
+      "durationMs": 13.084625,
+      "stdoutBytes": 220,
+      "outputHash": "7a265f50c3f3f1359b24c21deae2fc040057aef7f839f94d2c60a4ae0784f563",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT directive row",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,task_id,subject_task_id,company_id,team_id,status,type,created_at,updated_at from verification_directives where id='vdir_75436518-4f07-4e24-9a3f-e538ee5a1dfc';",
+      "commandHash": "0c11883e150fb1a9cd48f5b0f7348baecf9e4be1211c5ed4860750daadb1350d",
+      "exitCode": 0,
+      "durationMs": 11.277,
+      "stdoutBytes": 329,
+      "outputHash": "526a021b9c3bad009a99ad898316cd87401c44f3afbeef74a8a334bd64985fde",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT team scope runs",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,task_id,actor_id,status,passed_institutions,created_at from verification_runs where company_id='org_ui-inspection' and team_id='team_ui-ai-interaction-design' order by created_at;",
+      "commandHash": "1bdcf9a0ed1c99b88e8dcce39531c63538d8b2c58b22e941018072aad26a4c6d",
+      "exitCode": 0,
+      "durationMs": 11.1675,
+      "stdoutBytes": 1911,
+      "outputHash": "3eca91e8973332c17348471d63b6f592d7f7f76e99180c9ec19e5beaac2f5244",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT team scope loops",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,task_id,source_actor_id,status,created_at,updated_at from verification_loops where company_id='org_ui-inspection' and team_id='team_ui-ai-interaction-design' order by created_at;",
+      "commandHash": "6a2be0a6bf1def93279991f26f3bc59051a0d2199db4aa4c7ce3c4c2533b4842",
+      "exitCode": 0,
+      "durationMs": 11.364542,
+      "stdoutBytes": 213,
+      "outputHash": "d1bfcc2b6be20f0cb38b5d414d4e9d784d2dc053d8ae67b0477e6d34893e11fd",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT team receipts with consumption",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select r.id as receipt_id, r.actor_id, r.task_id, r.issued_at, c.id as use_id, c.event_id, c.consumed_at\n   from verification_receipts r left join verification_receipt_consumptions c on c.receipt_id=r.id\n   where r.company_id='org_ui-inspection' and r.team_id='team_ui-ai-interaction-design' order by r.issued_at;",
+      "commandHash": "4e762f412c2a87116c8c476d3a5961862b0a55d6b85fccce2756b9bd66494558",
+      "exitCode": 0,
+      "durationMs": 11.294416,
+      "stdoutBytes": 2180,
+      "outputHash": "e0a664f9688d3f916b652ea35ee60c31b5752d5655da6cb8fba931bff5aa40f5",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT runs for subject task",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id,actor_id,status,created_at from verification_runs where task_id='task_WO90iqBARiCEBEZq' order by created_at;",
+      "commandHash": "95e2ef62edf089945dcd020d1cd27ef5112626c2cc74d2decad75941f156f56c",
+      "exitCode": 0,
+      "durationMs": 75.128209,
+      "stdoutBytes": 0,
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT scope run digest blobs",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nova-ax/db/nova-ax.db select id||'|'||actor_id||'|'||status||'|'||task_id||'|'||coalesce(results_json,'')||coalesce(evidence_summary_json,'') from verification_runs where company_id='org_ui-inspection' and team_id='team_ui-ai-interaction-design';",
+      "commandHash": "b3b90c6706cdd55eba897137be4b87fbda67b922c109962e25e2ca9a74abb5c5",
+      "exitCode": 0,
+      "durationMs": 93.750125,
+      "stdoutBytes": 35900,
+      "outputHash": "6e823ddff809c4af1bf573a39171e2fd1d52f70b1792f2415ca435331c394a25",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT nco subject task row",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select id,status,team_id,assigned_to,created_at,updated_at,completed_at,length(response) as response_chars from tasks where id='task_WO90iqBARiCEBEZq';",
+      "commandHash": "3469c6157d93468ea8d0b91d63a97c67a5a80dfcfc93764e0a32dba49b01ed0b",
+      "exitCode": 0,
+      "durationMs": 16.123542,
+      "stdoutBytes": 236,
+      "outputHash": "60816fe30e08a1bd174e837e550bf813cb4f490c14b723f442d7daccfbed13f5",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT nco prior target row",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select id,status,team_id,assigned_to,created_at,completed_at,length(response) as response_chars from tasks where id='task_AHyCSPQjRaQjSTZY';",
+      "commandHash": "619e2437113bace22936886b43649811a854c1488309a318cce72599ca76b495",
+      "exitCode": 0,
+      "durationMs": 14.996875,
+      "stdoutBytes": 196,
+      "outputHash": "9a000be3661bfe1e9a673ae37aec03f43bc75cceac35821622ed96bb25de7d15",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT nco subject response body",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select response from tasks where id='task_WO90iqBARiCEBEZq';",
+      "commandHash": "6c73ede1cec6e620031d5e60b9b2019a4252c5a6599c93d73e7cd38470af13f0",
+      "exitCode": 0,
+      "durationMs": 23.763833,
+      "stdoutBytes": 4824,
+      "outputHash": "555c85ed01a567bb6d6af834061b320d9b8dc14d114a0b20f2d6a95bd5cac268",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT nco prior target response body",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select response from tasks where id='task_AHyCSPQjRaQjSTZY';",
+      "commandHash": "e0ae0ef98498a3798da6d71cabab8eb79ab23f67510dc4cacf2314da83fc5db1",
+      "exitCode": 0,
+      "durationMs": 11.979958,
+      "stdoutBytes": 3353,
+      "outputHash": "b5c611c4d741394a002ea39c3fb68dcafe963c7e67e15785b73cdaf01dce09b8",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT team task status histogram",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select status, count(*) as n from tasks where team_id='team_ui-ai-interaction-design' group by status order by n desc;",
+      "commandHash": "d71ef94841378f56e24996e39a1313ec4db2ab246895e617c6a80531f3b16cb4",
+      "exitCode": 0,
+      "durationMs": 7.801,
+      "stdoutBytes": 178,
+      "outputHash": "45c794c12ac4b547de36f146fb9186f4eb8c86d87cc564a28b7b0baf0180393d",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT org work reports",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select id,team_id,status,created_at,submitted_at from work_reports where organization_id='org_ui-inspection' order by created_at;",
+      "commandHash": "784bbb3f2a728f4afddcfbc2db462e31df5e52d7e2aeba44af073c1c556b98b4",
+      "exitCode": 0,
+      "durationMs": 8.033667,
+      "stdoutBytes": 1396,
+      "outputHash": "e49098d2ddeba9309e0071832b66ffc8e32d81ce80aa852d217aabcfbf8609f9",
+      "stderr": ""
+    },
+    {
+      "name": "SELECT work reports grand total",
+      "commandLine": "/usr/bin/sqlite3 -json /Users/nova-ai/project/nco/db/nco.db select count(*) as total from work_reports;",
+      "commandHash": "25f06f1ea3fd27967bc2201edff0d33078abc600407fa3a196720b63702a86c4",
+      "exitCode": 0,
+      "durationMs": 133.425083,
+      "stdoutBytes": 17,
+      "outputHash": "54c64d8bddbac9c7da4aebed36234da764df6248d9b19e0aea0990c0fc3ccf7a",
+      "stderr": ""
+    },
+    {
+      "name": "shasum -a 256 prior binding artifacts",
+      "commandLine": "/usr/bin/shasum -a 256 /Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-ai-interaction-20260731/nco-binding-response.txt /Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-ai-interaction-20260731/consumption-request.json /Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-ai-interaction-20260731/consumption-response.json",
+      "commandHash": "782cf577cf8a7708bf0d2116b911a3ab00f275642602dc686cc0d8b26db78cb4",
+      "exitCode": 0,
+      "durationMs": 189.513583,
+      "stdoutBytes": 526,
+      "outputHash": "130775148550f61101573f46d0c59752f8aa4a89b848faf3f9063d207a38b126",
+      "stderr": ""
+    },
+    {
+      "name": "cat prior nco binding response",
+      "commandLine": "/bin/cat /Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-ai-interaction-20260731/nco-binding-response.txt",
+      "commandHash": "2296ea4360d01550174864c48f6d5afc47f308308d8e8ed2edbdadace75acd8b",
+      "exitCode": 0,
+      "durationMs": 18.627791,
+      "stdoutBytes": 76,
+      "outputHash": "43342823f18457cd668f7afd3e2e7fcf9a672029496f85224d02478e26cee2c8",
+      "stderr": ""
+    },
+    {
+      "name": "pm2 jlist",
+      "commandLine": "/bin/sh -c pm2 jlist 2>/dev/null | /usr/bin/python3 -c \"import sys,json;print(json.dumps([{'name':p['name'],'status':p['pm2_env']['status'],'restarts':p['pm2_env'].get('restart_time'),'uptime':p['pm2_env'].get('pm_uptime')} for p in json.load(sys.stdin)]))\"",
+      "commandHash": "53d4833b5fbab3ceea4f95d7c3310d094d0a7aad3764f4fb51b52cc6faaab22d",
+      "exitCode": 0,
+      "durationMs": 2174.734375,
+      "stdoutBytes": 710,
+      "outputHash": "b4a43e5b13a5ffe529ca8db1fe93f7f71a5721a08986e39c4085a69db70324ff",
+      "stderr": ""
+    },
+    {
+      "name": "shasum -a 256 evidence bundle",
+      "commandLine": "/usr/bin/shasum -a 256 /Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/audit-task_WO90iqBARiCEBEZq-20260731/evidence-bundle.json",
+      "commandHash": "b81c0fd05067c224345071544b7bbfdf6ee33f2cf9b6b4f1949dc8d9e84e1ceb",
+      "exitCode": 0,
+      "durationMs": 191.198375,
+      "stdoutBytes": 212,
+      "outputHash": "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab",
+      "stderr": ""
+    }
+  ],
+  "executionsFailed": []
+}

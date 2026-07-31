@@ -1,0 +1,139 @@
+{
+  "schema": "nova-ax.higgsfield-retirement.audit.v1",
+  "status": "final",
+  "observedAt": "2026-07-30T08:27:28.000Z",
+  "taskId": "task_higgsfield_retirement_20260730",
+  "scope": {
+    "goal": "Retire Higgsfield from all active Nova-AX, NCO, fleet, skill, and runtime selection surfaces.",
+    "historyPolicy": "Preserve historical task, report, event, log, Git, backup, and audit evidence.",
+    "binaryPolicy": "The standalone Homebrew binary is outside the code/config retirement scope and was not uninstalled."
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/config/ai-providers.json",
+      "sha256": "b288c35a6418231162487ae6c1bfaafee7322d7bf6210a68a4c85e0799320b9c"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/config/failover-chains.json",
+      "sha256": "d716b683ff8f51e2ec591ac700e408d60cfb4e3d35f33f91c0d9f050a5e512cd"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/agent/agent-manager.ts",
+      "sha256": "3bf7d9b8553b65b28457a50e8d9c1a2ff430c5f517fa1a19a2bcec6e652489c3"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/core/smart-router.ts",
+      "sha256": "c34588cd92b6206a7b0685f04b2ddcf736dae663c7594a08a06de2a4ef52edeb"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/db/migrations/099_retire_higgsfield_provider.sql",
+      "sha256": "86284d49f103744780c495f79c6af30df6cc701c510aab2c02c9d6d659a4252c"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/agents/registry.ts",
+      "sha256": "01c5fcc18fbd29efba52277d78da3fe1540a0774c475136e9ee270c5b12e8656"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/src/core/subagent-recovery-engine.ts",
+      "sha256": "bcd9aabb15116df7481268a69657c344beb9df0da69f60921c430de51d934897"
+    },
+    {
+      "path": "/Users/nova-ai/nova-fleet-config/providers.list",
+      "sha256": "0d52bde1017580dbdbb1dbd3bd94e5def364272a6424213ae21c5b6f842609a8"
+    },
+    {
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/00-SYSTEM/MASTER-CONTEXT.md",
+      "sha256": "08a733aae44842694f01753bfcab03b273b15b88fd3960902c3bcf898fd75a39"
+    },
+    {
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/00-SYSTEM/SECOND-BRAIN.md",
+      "sha256": "2a537333c34bd8b0d9ecbeee704816832daf5ffb5eb0fbadc0df52fa047016e3"
+    }
+  ],
+  "deletedActivePaths": [
+    "/Users/nova-ai/nova-fleet-config/claude/commands/higgsfield.md",
+    "/Users/nova-ai/nova-fleet-config/claude/hooks/higgsfield-auth-check.sh",
+    "/Users/nova-ai/nova-fleet-config/scripts/higgsfield-auth-check.sh",
+    "/Users/nova-ai/nova-fleet-config/scripts/higgsfield-credits.sh",
+    "/Users/nova-ai/project/nco/db/hnsw-indices/higgsfield.hnsw"
+  ],
+  "checks": [
+    {
+      "name": "active-reference-search",
+      "exitCode": 0,
+      "matches": 0,
+      "scopes": [
+        "nova-ax src/docs/config",
+        "nco src/config/scripts/.claude/teams",
+        "nova-fleet-config active source",
+        "active user commands/hooks/skills",
+        "Obsidian runtime source and generated Second Brain"
+      ],
+      "outputSha256": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+    },
+    {
+      "name": "nco-targeted-typecheck-tests-build",
+      "exitCode": 0,
+      "testsPassed": 103,
+      "testsFailed": 0,
+      "outputSha256": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+    },
+    {
+      "name": "nova-ax-typecheck-recovery-build",
+      "exitCode": 0,
+      "testsPassed": 13,
+      "testsFailed": 0,
+      "outputSha256": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+    },
+    {
+      "name": "runtime-api-and-db-absence",
+      "exitCode": 0,
+      "ncoProviderCount": 7,
+      "novaAxAgentCount": 34,
+      "retiredProviderMatches": 0,
+      "outputSha256": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+    }
+  ],
+  "knownBaseline": {
+    "ncoFullSuite": {
+      "testsPassed": 908,
+      "testsFailed": 16,
+      "failureFamilies": [
+        "src/core/task-state.test.ts",
+        "src/core/team-scorer.test.ts"
+      ],
+      "priorBaselineFailures": 18,
+      "retirementTargetedFailures": 0
+    }
+  },
+  "browserEvidence": {
+    "url": "http://127.0.0.1:6300/",
+    "title": "Nova-AX 대시보드",
+    "agentCount": 34,
+    "retiredProviderTextVisible": false,
+    "consoleErrors": 0,
+    "visualOverlapObserved": false,
+    "koreanClippingObserved": false,
+    "uiInspectionCompanyVisible": true,
+    "uiInspectionTeamsVisible": 4,
+    "screenshot": "/Users/nova-ai/project/nova-ax/output/playwright/higgsfield-retirement/.playwright-cli/page-2026-07-30T08-27-08-337Z.png",
+    "sha256": "aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29"
+  },
+  "independentReview": {
+    "taskId": "task_k6K0Otu_Xp8MxiGQ",
+    "mode": "discussion",
+    "reviewers": [
+      "opencode",
+      "ollama",
+      "agy"
+    ],
+    "status": "completed",
+    "verdict": "approved",
+    "blockingFindings": 0,
+    "completedAt": "2026-07-30T08:32:17.000Z"
+  },
+  "evidenceFile": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/higgsfield-retirement/2026-07-30/verification-evidence.txt",
+    "sha256": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+  }
+}

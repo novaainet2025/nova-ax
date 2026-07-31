@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "producer": "codex-independent-audit-collector",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T18:24:34.327Z",
+  "subject": {
+    "taskId": "task_tccjzlm11olTOANo",
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-rights",
+    "loopId": "vloop_db5189af-7c51-464a-8cd7-5ecc122d3352",
+    "sourceRunId": "vrun_f57e3fb4-caae-4cdd-b353-8346a640b583"
+  },
+  "scope": {
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-rights",
+    "teamName": "Rights Ethics and Human Sovereignty",
+    "active": 1,
+    "source": "nco",
+    "lastSeenAt": "2026-07-30T18:22:33.442Z"
+  },
+  "sourceRun": {
+    "id": "vrun_f57e3fb4-caae-4cdd-b353-8346a640b583",
+    "status": "rejected",
+    "passedInstitutions": 0,
+    "createdAt": "2026-07-30T14:36:41.321Z",
+    "failedInstitutionCount": 6,
+    "failureCount": 25
+  },
+  "remediation": {
+    "loop": {
+      "id": "vloop_db5189af-7c51-464a-8cd7-5ecc122d3352",
+      "originalRunId": "vrun_f57e3fb4-caae-4cdd-b353-8346a640b583",
+      "taskId": "task_tccjzlm11olTOANo",
+      "companyId": "org_nco-government",
+      "teamId": "team_gov-government-rights",
+      "actorId": "nco-designer",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": null,
+      "createdAt": "2026-07-30T14:36:41.323Z",
+      "updatedAt": "2026-07-30T14:36:41.323Z"
+    },
+    "actionCount": 25,
+    "institutions": [
+      "goal",
+      "inspection",
+      "measurement",
+      "optimization",
+      "performance",
+      "validation"
+    ]
+  },
+  "workReports": {
+    "count": 27,
+    "firstObservedAt": "2026-07-30T13:44:33.207Z",
+    "lastObservedAt": "2026-07-30T18:19:26.847Z",
+    "acceptedCompletionCountBeforeRemediation": 0
+  },
+  "checks": [
+    {
+      "id": "scope-active",
+      "passed": true,
+      "observed": {
+        "companyId": "org_nco-government",
+        "teamId": "team_gov-government-rights",
+        "teamName": "Rights Ethics and Human Sovereignty",
+        "active": 1,
+        "source": "nco",
+        "lastSeenAt": "2026-07-30T18:22:33.442Z"
+      }
+    },
+    {
+      "id": "source-run-rejected",
+      "passed": true,
+      "observed": {
+        "id": "vrun_f57e3fb4-caae-4cdd-b353-8346a640b583",
+        "status": "rejected",
+        "passedInstitutions": 0
+      }
+    },
+    {
+      "id": "loop-iteration-one-open",
+      "passed": true,
+      "observed": {
+        "id": "vloop_db5189af-7c51-464a-8cd7-5ecc122d3352",
+        "originalRunId": "vrun_f57e3fb4-caae-4cdd-b353-8346a640b583",
+        "taskId": "task_tccjzlm11olTOANo",
+        "companyId": "org_nco-government",
+        "teamId": "team_gov-government-rights",
+        "actorId": "nco-designer",
+        "status": "action_required",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": null,
+        "createdAt": "2026-07-30T14:36:41.323Z",
+        "updatedAt": "2026-07-30T14:36:41.323Z"
+      }
+    },
+    {
+      "id": "all-institution-actions-present",
+      "passed": true,
+      "observed": {
+        "actionCount": 25,
+        "institutions": [
+          "goal",
+          "inspection",
+          "measurement",
+          "optimization",
+          "performance",
+          "validation"
+        ]
+      }
+    },
+    {
+      "id": "work-report-received",
+      "passed": true,
+      "observed": {
+        "count": 27,
+        "firstObservedAt": "2026-07-30T13:44:33.207Z",
+        "lastObservedAt": "2026-07-30T18:19:26.847Z"
+      }
+    }
+  ]
+}

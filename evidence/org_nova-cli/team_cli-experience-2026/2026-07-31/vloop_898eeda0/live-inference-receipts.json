@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "probe": "live-chat-inference",
+  "endpoint": "http://localhost:11434/api/chat",
+  "sentinel": "NOVA_QA_MODEL_OK",
+  "advertisedChatModels": 2,
+  "receiptsObtained": 2,
+  "allAdvertisedHaveReceipts": true,
+  "durationMs": 15326,
+  "receipts": [
+    {
+      "provider": "ollama",
+      "model": "qwen3:14b",
+      "httpStatus": 200,
+      "durationMs": 13368,
+      "responseChars": 16,
+      "sentinelMatched": true,
+      "inferenceReceipt": true,
+      "responseSha256": "4279b32a7131430d5d19fc28f84ae7c40a681cc8908d1d13f295f9189641dfd4",
+      "error": null
+    },
+    {
+      "provider": "ollama",
+      "model": "qwen3:30b-a3b",
+      "httpStatus": 200,
+      "durationMs": 1896,
+      "responseChars": 210,
+      "sentinelMatched": true,
+      "inferenceReceipt": true,
+      "responseSha256": "b69e83beba1cd1e1fe26c57b1146c215c37e0c5c7ff59a8eca0970f4df6e4e48",
+      "error": null
+    }
+  ],
+  "producer": "nova-cli-live-inference-prober",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T20:13:28.308Z"
+}

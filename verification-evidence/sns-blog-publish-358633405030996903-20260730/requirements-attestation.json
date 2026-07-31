@@ -1,0 +1,42 @@
+{
+  "all_satisfied": true,
+  "attester": "nova-ax-requirement-evidence-binder",
+  "observed_at": "2026-07-31T01:44:33.076155+00:00",
+  "out_of_scope_known_unresolved": [
+    {
+      "detail": "Public permalink slug still contains '1200month'; Blogger permalinks are immutable after publication. Not asserted as satisfied by this probe.",
+      "id": "permalink-slug-retains-retracted-claim",
+      "url": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req-sns-publish-live-http-200",
+      "satisfied": true
+    },
+    {
+      "id": "req-sns-publish-title-matches-current-manuscript",
+      "satisfied": true
+    },
+    {
+      "id": "req-sns-publish-content-substantial",
+      "satisfied": true
+    },
+    {
+      "id": "req-sns-publish-no-draft-marker-or-noindex",
+      "satisfied": true
+    },
+    {
+      "id": "req-sns-publish-retracted-claim-absent-from-public-surface",
+      "satisfied": true
+    },
+    {
+      "id": "req-sns-publish-rendered-surface-verified-in-browser",
+      "satisfied": true
+    }
+  ],
+  "source_evidence": {
+    "browser-visual-inspection.json": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242",
+    "live-publication-probe.json": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8"
+  }
+}

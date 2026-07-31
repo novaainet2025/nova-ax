@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "taskId": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+  "loopId": "vloop_898eeda0-6f08-425c-bf06-32aafb3039f0",
+  "iteration": 1,
+  "requirements": [
+    {
+      "id": "mandatory-test-suite-fully-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442",
+        "c7b1124b79aa317323c00c503b524c92fe26b5642d410b1e6b0c8d9babfcedd0"
+      ]
+    },
+    {
+      "id": "full-mandatory-qa-suite-exits-zero",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c7b1124b79aa317323c00c503b524c92fe26b5642d410b1e6b0c8d9babfcedd0",
+        "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442"
+      ]
+    },
+    {
+      "id": "ci-and-release-gates-are-enforced",
+      "satisfied": true,
+      "evidenceHashes": [
+        "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      ]
+    },
+    {
+      "id": "installed-cli-is-an-immutable-release-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      ]
+    },
+    {
+      "id": "advertised-command-surface-has-live-outcome-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      ]
+    },
+    {
+      "id": "local-provider-advertised-models-have-live-inference-receipts",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1cae40600aa65387f0696b7741fc55505076a5d90e0d6c50375f3a85b8d3cd4f"
+      ]
+    }
+  ],
+  "scopeExclusion": "Receipts cover the locally reachable ollama provider only. The 647 remaining catalog-only IDs advertised across the remote providers still have no live inference receipt; that gap is reported open, not claimed satisfied.",
+  "authorityBoundary": "This attestation establishes machine-evidence linkage only; Nova-AX institution decisions, loop completion, and receipt consumption remain authoritative.",
+  "producer": "nova-cli-readiness-goal-verifier",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T20:19:24.675000Z"
+}

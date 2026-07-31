@@ -1,0 +1,118 @@
+Nova-AX / NCO Higgsfield retirement verification evidence
+Observed at: 2026-07-30T08:27:28.000Z
+
+[Active reference searches]
+rg -i -n 'higgsfield|힉스필드' src docs config
+Repository: /Users/nova-ai/project/nova-ax
+Exit: 0
+Matches: 0
+
+rg -i -n 'higgsfield|힉스필드' src config scripts .claude teams
+Repository: /Users/nova-ai/project/nco
+Exit: 0
+Matches: 0
+
+rg -i -n --hidden -g '!.git/**' 'higgsfield|힉스필드' claude nco install scripts providers.list
+Repository: /Users/nova-ai/nova-fleet-config
+Exit: 0
+Matches: 0
+
+rg -i -n 'higgsfield|힉스필드' 00-SYSTEM/MASTER-CONTEXT.md 00-SYSTEM/PROVIDER-RUNTIME.md 00-SYSTEM/SECOND-BRAIN.md
+Repository: /Users/nova-ai/obsidian/mac-obsidian
+Exit: 0
+Matches: 0
+
+[Runtime]
+GET http://127.0.0.1:6200/api/health
+HTTP: 200
+healthy: true
+storage: /Users/nova-ai/project/nco/db/nco.db
+
+NCO provider IDs:
+claude-code, opencode, codex, cursor-agent, ollama, agy, hermes
+Provider count: 7
+Higgsfield provider count: 0
+
+GET http://127.0.0.1:6300/api/agents
+HTTP: 200
+Agent count: 34
+Higgsfield agent count: 0
+
+SQLite /Users/nova-ai/project/nova-ax/db/nova-ax.db:
+Active agents matching Higgsfield: 0
+
+SQLite /Users/nova-ai/project/nco/db/nco.db:
+Active agents matching Higgsfield: 0
+Team memberships matching Higgsfield: 0
+Circuit states matching Higgsfield: 0
+Queued/running/streaming tasks referencing or assigned to Higgsfield: 0
+
+HNSW file /Users/nova-ai/project/nco/db/hnsw-indices/higgsfield.hnsw:
+Exists: false
+
+[Tests and builds]
+NCO targeted TypeScript and Vitest:
+Exit: 0
+Test files: 6 passed
+Tests: 103 passed
+Wall time: 6580 ms
+
+NCO full Vitest:
+Exit: 1
+Test files: 137 passed, 2 failed
+Tests: 908 passed, 16 failed
+Known baseline families: src/core/task-state.test.ts and src/core/team-scorer.test.ts
+Retirement-targeted tests failed: 0
+Prior baseline failures before retirement work: 18
+
+Nova-AX:
+npx tsc --noEmit
+Exit: 0
+
+npm run test:recovery
+Exit: 0
+Tests: 13 passed, 0 failed
+
+npm run build
+Exit: 0
+Combined typecheck, recovery tests, and build wall time: 2870 ms
+
+[Browser E2E visual inspection]
+URL: http://127.0.0.1:6300/
+Title: Nova-AX 대시보드
+Browser: Playwright real browser
+DOM check for Higgsfield or 힉스필드: false
+Console errors: 0
+Console warnings: 1
+Warning: Tailwind CDN production warning (pre-existing, unrelated)
+Visible agent count: 34
+UI 검사 회사 visible: true
+UI E2E 실행팀 visible: true
+UI 독립 감사 승인팀 visible: true
+시각 회귀·반응형 검사팀 visible: true
+접근성 검사팀 visible: true
+Visual overlap or Korean clipping observed: false
+Screenshot: output/playwright/higgsfield-retirement/.playwright-cli/page-2026-07-30T08-27-08-337Z.png
+Screenshot SHA-256: aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29
+
+[Queue cleanup]
+Obsolete self-improvement task task_KzDcmepg4Msciade:
+POST /api/tasks/task_KzDcmepg4Msciade/cancel
+Result: {"ok":true,"killed":true,"status":"cancelled"}
+
+Superseded implementation retry task task_nL4STvXkxr5rWXXd:
+POST /api/tasks/task_nL4STvXkxr5rWXXd/cancel
+Result: {"ok":true,"killed":false,"status":"cancelled"}
+
+[Historical evidence policy]
+Past task, event, report, log, Git, backup, and audit records are preserved.
+db/migrations/099_retire_higgsfield_provider.sql intentionally retains the retired provider name as a deletion tombstone.
+
+[Independent cross-review]
+NCO Conductor task: task_k6K0Otu_Xp8MxiGQ
+Mode: discussion
+Reviewers: opencode, ollama, agy
+Status: completed
+Verdict: Approve
+Critical/high/medium/low issues: 0
+Completed at: 2026-07-30T08:32:17.000Z

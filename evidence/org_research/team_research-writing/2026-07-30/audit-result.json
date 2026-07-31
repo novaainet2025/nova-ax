@@ -1,0 +1,341 @@
+{
+  "generatedAt": "2026-07-30T12:14:10.974Z",
+  "taskId": "task_a6in_PLXRJthRaBN",
+  "companyId": "org_research",
+  "teamId": "team_research-writing",
+  "auditActorId": "claude-code",
+  "deliverableAuthor": "cursor-agent",
+  "runId": "vrun_4cbd6e8e-f7e8-4094-8d47-d54fbfb53a3a",
+  "receiptId": "vrcpt_fcc93e76-40bb-43c0-b204-a022f9aaf25c",
+  "decision": "approved",
+  "passedInstitutions": 6,
+  "institutions": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "checkTotals": {
+    "total": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "oversightBefore": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 0,
+      "approved": 0,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 0,
+      "activeScopes": 1,
+      "compliantScopes": 0,
+      "unverifiedScopes": 1,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 0,
+      "cancelledDirectives": 0
+    },
+    "scopes": [],
+    "historicalRejectedRuns": [],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [
+      {
+        "companyId": "org_research",
+        "teamId": "team_research-writing",
+        "teamName": "집필·리포팅팀 (Report)",
+        "scopeType": "team",
+        "latestStatus": null,
+        "unresolvedFailures": 0,
+        "lastSeenAt": "2026-07-30T12:11:16.902Z"
+      }
+    ],
+    "remediationLoops": [],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_3a1c14b4-887d-4c03-aa05-1be90aa6638e",
+        "companyId": "org_research",
+        "teamId": "team_research-writing",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "queued",
+        "workReportId": "audit_req_org_research_team_research-writing",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task remained running beyond 45 minutes",
+        "attemptCount": 3,
+        "nextAttemptAt": "2026-07-30T12:15:17.344Z",
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 1,
+      "coveredByDirectiveOrLoop": 1,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T12:11:16.906Z",
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 101,
+        "registeredActiveScopes": 101,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  },
+  "remediationLoop": null,
+  "completionEvent": {
+    "httpStatus": 200,
+    "response": {
+      "ok": true,
+      "id": "b122a960-04ff-4d73-9896-2d4739f9fcde",
+      "status": "task_complete"
+    }
+  },
+  "hashes": {
+    "artifact": "6ec5b2cc00b4aca440b0febb813c0eac1882e97e7628ce18ce4b27e002b3ff75",
+    "source": "50b030653de25dc4b9e7f96240a5734d25b0839f0f2709454deb0ad1a1a4353c",
+    "checkOutput": "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0",
+    "testLog": "efafe794b9cf5bd1e434d405c00a59a74f91b0447d62d9b794515e439219dbe3",
+    "measurement": "fb300f16103a12d5502c73d3384ae869a2446ac374509898e365469ea0ea9c8c",
+    "performance": "beb4b4e910f1b34391d4202af7fc1c853729b1f83b3e0b69ce8484581b674e1b",
+    "guard": "0646723a9cc97c348ba8c91dbf2a5bbabcaa853beebf142b9fa242659063d660",
+    "integrity": "1caabdb3ed812e6aeaa569008165ba9047a7974c844668cbbdc993b71d4e9e55",
+    "goal": "956fb9947f3f0eac9e6e01649b32d6067a3166c53ea2516bcb32f4176b39b0a3"
+  },
+  "evidencePaths": {
+    "work-report.md": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/work-report.md",
+    "source-observation.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/source-observation.json",
+    "claim-check-output.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/claim-check-output.json",
+    "claim-check.log": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/claim-check.log",
+    "machine-measurement.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/machine-measurement.json",
+    "performance-test-run.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/performance-test-run.json",
+    "optimization-regression-guard.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/optimization-regression-guard.json",
+    "independent-integrity-attestation.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/independent-integrity-attestation.json",
+    "goal-attestation.json": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/goal-attestation.json"
+  },
+  "receiptReplayProbe": {
+    "httpStatus": 409,
+    "response": {
+      "ok": false,
+      "id": "940c5ddc-4934-47a4-bfa2-1c757353ca2d",
+      "status": "verification_rejected",
+      "error": "verification receipt has already been consumed"
+    }
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 1,
+      "approved": 1,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 1,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_research",
+        "teamId": "team_research-writing",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0
+      }
+    ],
+    "historicalRejectedRuns": [],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_18018415-3bf3-4eed-ae02-7750120c4418",
+        "companyId": "org_research",
+        "teamId": "team_research-writing",
+        "subjectTaskId": "task_a6in_PLXRJthRaBN",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "queued",
+        "workReportId": "completion_audit_task_a6in_PLXRJthRaBN",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "verification receipt has already been consumed",
+        "attemptCount": 0,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_3a1c14b4-887d-4c03-aa05-1be90aa6638e",
+        "companyId": "org_research",
+        "teamId": "team_research-writing",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_research_team_research-writing",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task remained running beyond 45 minutes",
+        "attemptCount": 3,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coveredByDirectiveOrLoop": 0,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T12:11:16.906Z",
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 101,
+        "registeredActiveScopes": 101,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  }
+}

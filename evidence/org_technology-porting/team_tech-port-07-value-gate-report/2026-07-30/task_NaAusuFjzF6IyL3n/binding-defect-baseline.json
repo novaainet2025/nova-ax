@@ -1,0 +1,84 @@
+{
+  "derivedAt": "2026-07-30T22:45:20.054Z",
+  "method": "Failure strings from every rejected verification run of the audited team, classified by the three binding-defect regexes. Unclassified failures are business failures, not binding defects, and are excluded.",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-07-value-gate-report"
+  },
+  "rejectedRunsSampled": 4,
+  "rejectedRunIds": [
+    "vrun_04202278-8681-475d-ad9d-4d5b7207489c",
+    "vrun_5eeb822f-bebf-4afc-a0e9-47fe26f8b02f",
+    "vrun_e7d3df6a-34c6-4d7e-b003-713759f51f01",
+    "vrun_8b939586-3c08-48fd-a9d6-8ac13fbe0db4"
+  ],
+  "totalFailureStrings": 59,
+  "classifiedDefects": 10,
+  "byClass": {
+    "hash": 3,
+    "timestamp": 0,
+    "observation": 7
+  },
+  "defects": [
+    {
+      "runId": "vrun_04202278-8681-475d-ad9d-4d5b7207489c",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_5eeb822f-bebf-4afc-a0e9-47fe26f8b02f",
+      "institution": "inspection",
+      "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_5eeb822f-bebf-4afc-a0e9-47fe26f8b02f",
+      "institution": "inspection",
+      "failure": "artifact is not in a final state",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_5eeb822f-bebf-4afc-a0e9-47fe26f8b02f",
+      "institution": "optimization",
+      "failure": "invalid optimization evidence hash",
+      "class": "hash"
+    },
+    {
+      "runId": "vrun_e7d3df6a-34c6-4d7e-b003-713759f51f01",
+      "institution": "inspection",
+      "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_e7d3df6a-34c6-4d7e-b003-713759f51f01",
+      "institution": "inspection",
+      "failure": "artifact is not in a final state",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_e7d3df6a-34c6-4d7e-b003-713759f51f01",
+      "institution": "optimization",
+      "failure": "invalid optimization evidence hash",
+      "class": "hash"
+    },
+    {
+      "runId": "vrun_8b939586-3c08-48fd-a9d6-8ac13fbe0db4",
+      "institution": "inspection",
+      "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_8b939586-3c08-48fd-a9d6-8ac13fbe0db4",
+      "institution": "inspection",
+      "failure": "artifact is not in a final state",
+      "class": "observation"
+    },
+    {
+      "runId": "vrun_8b939586-3c08-48fd-a9d6-8ac13fbe0db4",
+      "institution": "optimization",
+      "failure": "invalid optimization evidence hash",
+      "class": "hash"
+    }
+  ]
+}

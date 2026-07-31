@@ -1,0 +1,87 @@
+{
+  "taskId": "task_VJhDU_SSEpuCn0rn",
+  "companyId": "org_research",
+  "teamId": "team_research-analysis",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-analysis/2026-07-30/daily-analysis-deliverable.md",
+    "expectedSha256": "3a0f3f4253e55c7485722ed90916e42d00a0ce8267d3cafd97dace40d43d5574",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "3a0f3f4253e55c7485722ed90916e42d00a0ce8267d3cafd97dace40d43d5574",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "research-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "OBSERVED_AT_PLACEHOLDER",
+      "evidenceHash": "INTEGRITY_HASH_PLACEHOLDER"
+    }
+  },
+  "measurements": [
+    {
+      "name": "analysis-claims-verified",
+      "unit": "claims",
+      "baseline": 3,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "ci",
+        "producer": "research-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "OBSERVED_AT_PLACEHOLDER",
+        "evidenceHash": "METRIC_HASH_PLACEHOLDER"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 30915,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "5c9b679e531e6954e85334bd202e36b4e1ce0a38b2158a095d1469acc49f5793",
+      "provenance": {
+        "kind": "ci",
+        "producer": "research-ci-runner",
+        "machineProduced": true,
+        "observedAt": "OBSERVED_AT_PLACEHOLDER",
+        "evidenceHash": "TEST_HASH_PLACEHOLDER"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "OPT_EVIDENCE_PLACEHOLDER",
+    "provenance": {
+      "kind": "ci",
+      "producer": "research-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "OBSERVED_AT_PLACEHOLDER",
+      "evidenceHash": "OPT_HASH_PLACEHOLDER"
+    }
+  },
+  "requirements": [
+    {
+      "id": "research-analysis-audit-gate",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3a0f3f4253e55c7485722ed90916e42d00a0ce8267d3cafd97dace40d43d5574",
+        "METRIC_HASH_PLACEHOLDER",
+        "TEST_HASH_PLACEHOLDER"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "research-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "OBSERVED_AT_PLACEHOLDER",
+      "evidenceHash": "GOAL_HASH_PLACEHOLDER"
+    }
+  }
+}

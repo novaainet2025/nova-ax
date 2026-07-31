@@ -1,0 +1,119 @@
+{
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-decision-coordination-2026",
+    "taskId": "task_-xLr2okwKANh3BPi",
+    "directiveId": "vdir_456e7f20-d32b-4b98-91bd-63b559377811"
+  },
+  "runId": "vrun_e3e9aec4-887e-4de1-940f-bf0a7b44d68f",
+  "decision": "approved",
+  "passedInstitutions": 6,
+  "requiredInstitutions": 6,
+  "receiptId": "vrcpt_6504d51c-929e-4473-940b-51ec74c5f831",
+  "issuedAt": "2026-07-30T05:28:54.189Z",
+  "evidenceDigest": "ec0e4c5f0d6f5f4ed9be4066c7d173c9571bc6c6b34eff10b4d757f2780b8e6e",
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "cffd03bb0cc4fa4bb2cdabacefb9b186c5ad82bc9cd2b1aa15833c10957e50ac"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "cffd03bb0cc4fa4bb2cdabacefb9b186c5ad82bc9cd2b1aa15833c10957e50ac"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "8a92ddbbf341c1bf5d2e8c9f7952418bc3758393c162d5aafba54b9be0a6bc51",
+        "67b91a5a8434aaf1be0db8f71217b7e14eb978abe02fc0a9bfe896ed9341cb97",
+        "2e5bc533e2101d5f74d72384cb016f8acd87739ac3ab3a23d36c64e33e7eed7d",
+        "73f0e1c578bd5ca438f37c503a795c3e7d5bfd7dc756e868c69a69d1ce2e3b7f"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "7096935f807749c5f40951c9624e1403207f8652a7ccd210b949f850a1336b5b",
+        "62b694716a80d9ff2f5bb2157decee9e6ee6a82431603f7c77425eab3785d643"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "25f134dfd0c2bae1fe0669fff0afb82108f5753714cd585be377630df9739dd3"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "62b694716a80d9ff2f5bb2157decee9e6ee6a82431603f7c77425eab3785d643",
+        "a3ddb7377c3a8df09c33c4ecc7c56b61ef3fcd18940bde0e4e09a9c444c5e9e2",
+        "46189853240a66875db54846f860973802f0537f398b4ec8122d96cd255c7a66",
+        "338d895af406b08fc6935f27b960e0ae41b2359a5f10125396f5436323743aa8",
+        "6e200a6219895f0ef73d162d2e1130444b88c2f7c4d2d65285c9fd998e7435ed",
+        "e5ff3c54ddae665cf13d27280a19596a0c5ac5a3abd280cfef85cae24d2e9f87",
+        "7096935f807749c5f40951c9624e1403207f8652a7ccd210b949f850a1336b5b",
+        "b2d28f6d0f1c06330cd36552e9fdd7f5f9a0fa92a61e28f84e6abbf5c6878857"
+      ]
+    }
+  ],
+  "failures": [],
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/audit-artifact.json",
+  "artifactSha256": "cffd03bb0cc4fa4bb2cdabacefb9b186c5ad82bc9cd2b1aa15833c10957e50ac",
+  "testExitCode": 0,
+  "testDurationMs": 8628,
+  "remediationLoop": null,
+  "loopStatus": null,
+  "loopAttempt": null,
+  "completionEvent": {
+    "httpStatus": 200,
+    "accepted": true,
+    "activityId": "eca0692f-664b-4a46-be48-de7d06c594c3",
+    "reason": null,
+    "body": {
+      "ok": true,
+      "id": "eca0692f-664b-4a46-be48-de7d06c594c3",
+      "status": "task_complete"
+    }
+  },
+  "commandOutputs": {
+    "oversightBefore": "{\"commander\":\"Supreme Verification Commander\",\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":0,\"approved\":0,\"rejected\":0,\"pending\":0,\"consumedReceipts\":0,\"activeScopes\":1,\"compliantScopes\":0,\"unverifiedScopes\":1,\"failedScopes\":0,\"activeRemediationLoops\":0,\"completedRemediationLoops\":0,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":0,\"dispatchedDirectives\":1,\"completedDirectives\":0,\"cancelledDirectives\":0},\"scopes\":[],\"historicalRejectedRuns\":[],\"failureQueue\":[],\"unverifiedScopeQueue\":[{\"companyId\":\"org_nova-ax\",\"teamId\":\"team_ax-decision-coordination-2026\",\"teamName\":\"Decision & Coordination Office\",\"scopeType\":\"team\",\"latestStatus\":null,\"unresolvedFailures\":0,\"lastSeenAt\":\"2026-07-30T05:24:15.100Z\"}],\"remediationLoops\":[],\"nextActions\":[],\"directives\":[{\"id\":\"vdir_456e7f20-d32b-4b98-91bd-63b559377811\",\"companyId\":\"org_nova-ax\",\"teamId\":\"team_ax-decision-coordination-2026\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"dispatched\",\"workReportId\":\"audit_req_org_nova-ax_team_ax-decision-coordination-2026\",\"taskId\":\"task_-xLr2okwKANh3BPi\",\"dispatchedAt\":\"2026-07-30T04:21:14.942Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-30T05:24:15.113Z\"}}",
+    "directivesBefore": "vdir_456e7f20-d32b-4b98-91bd-63b559377811|audit_required|dispatched|audit_req_org_nova-ax_team_ax-decision-coordination-2026|task_-xLr2okwKANh3BPi\n",
+    "runsBefore": "",
+    "oversightAfter": "{\"commander\":\"Supreme Verification Commander\",\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":1,\"approved\":1,\"rejected\":0,\"pending\":0,\"consumedReceipts\":1,\"activeScopes\":1,\"compliantScopes\":1,\"unverifiedScopes\":0,\"failedScopes\":0,\"activeRemediationLoops\":0,\"completedRemediationLoops\":0,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":0,\"dispatchedDirectives\":0,\"completedDirectives\":1,\"cancelledDirectives\":0},\"scopes\":[{\"companyId\":\"org_nova-ax\",\"teamId\":\"team_ax-decision-coordination-2026\",\"total\":1,\"approved\":1,\"rejected\":0}],\"historicalRejectedRuns\":[],\"failureQueue\":[],\"unverifiedScopeQueue\":[],\"remediationLoops\":[],\"nextActions\":[],\"directives\":[{\"id\":\"vdir_456e7f20-d32b-4b98-91bd-63b559377811\",\"companyId\":\"org_nova-ax\",\"teamId\":\"team_ax-decision-coordination-2026\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"completed\",\"workReportId\":\"audit_req_org_nova-ax_team_ax-decision-coordination-2026\",\"taskId\":\"task_-xLr2okwKANh3BPi\",\"dispatchedAt\":\"2026-07-30T04:21:14.942Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-30T05:24:15.113Z\"}}",
+    "directivesAfter": "vdir_456e7f20-d32b-4b98-91bd-63b559377811|audit_required|completed|audit_req_org_nova-ax_team_ax-decision-coordination-2026|task_-xLr2okwKANh3BPi\n",
+    "consumptionAfter": "vuse_0d71da04-b82f-4341-ba20-36eb9e725aa0|vrcpt_6504d51c-929e-4473-940b-51ec74c5f831|eca0692f-664b-4a46-be48-de7d06c594c3|2026-07-30T05:28:54.225Z\n"
+  },
+  "evidencePaths": {
+    "artifact": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/audit-artifact.json",
+    "submission": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/submission-final.json",
+    "integrityLog": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/report-integrity.log",
+    "metrics": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/metrics.json",
+    "regressionGuard": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/regression-guard.json",
+    "goalAttestation": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/goal-attestation.json",
+    "verificationSuiteLog": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/verification-suite.log",
+    "auditResult": "/Users/nova-ai/project/nova-ax/evidence/ax-decision-coordination/2026-07-30/audit-result.json"
+  }
+}

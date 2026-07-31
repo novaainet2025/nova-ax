@@ -1,0 +1,67 @@
+{
+  "requirementId": "scope-and-loop-preflight",
+  "label": "final",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-05-upgrade-regression",
+  "selfLoopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+  "observedAt": "2026-07-31T01:38:20.170Z",
+  "producer": "nova-ax-scope-loop-preflight",
+  "machineProduced": true,
+  "satisfied": true,
+  "checks": [
+    {
+      "id": "scope-registry-synced",
+      "passed": true,
+      "detail": "POST /api/verification/scopes/sync -> 200"
+    },
+    {
+      "id": "scope-registry-ready",
+      "passed": true,
+      "detail": "runtime.scopeRegistryReady=true lastSyncedAt=2026-07-31T01:38:22.961Z"
+    },
+    {
+      "id": "scope-registered",
+      "passed": true,
+      "detail": "scope present: total=14 approved=8 rejected=6"
+    },
+    {
+      "id": "no-blocking-open-loops",
+      "passed": true,
+      "detail": "open loops in scope=1, all accounted for (self=vloop_d4f3165a-3712-4522-adb0-160898b48371)"
+    }
+  ],
+  "measured": {
+    "blockingOpenLoopCount": 0,
+    "openLoopCount": 1,
+    "scopeLoopCount": 4
+  },
+  "openLoops": [
+    {
+      "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+      "taskId": "task_6FKWFMV3v0TfRu9e",
+      "status": "action_required",
+      "actorId": "agy",
+      "currentIteration": 1
+    }
+  ],
+  "sources": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:6300/api/verification/scopes/sync",
+      "statusCode": 200,
+      "bodySha256": "eea95f0219c0b5016297495c89b4b7c0edbf5708dfaad0c3fe70952f275af217"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:6300/api/verification/oversight?companyId=org_technology-porting&teamId=team_tech-port-05-upgrade-regression",
+      "statusCode": 200,
+      "bodySha256": "fb741aefcffe7cb094297d0a199ef6809e83cc00b649553ba08f43389dabb3d4"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:6300/api/verification/loops?companyId=org_technology-porting&teamId=team_tech-port-05-upgrade-regression",
+      "statusCode": 200,
+      "bodySha256": "447cff3809dcbebcc5c0ba0514146af1207394618170712765d44d7c47764688"
+    }
+  ]
+}

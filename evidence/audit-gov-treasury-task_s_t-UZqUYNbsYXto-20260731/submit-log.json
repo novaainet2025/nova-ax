@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "artifactSha": "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e",
+    "exitCode": 0,
+    "durationMs": 8894,
+    "adjTotals": {
+      "assertions": 15,
+      "unadjudicated": 0,
+      "findings": 4,
+      "findingsUnrecorded": 0
+    }
+  },
+  "scopeSync": {
+    "status": 500,
+    "body": {
+      "success": false,
+      "error": "NCO organizations returned HTTP undefined",
+      "path": "/api/verification/scopes/sync",
+      "correlationId": ""
+    }
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_5fa89b80-bc5b-459e-9615-24832c064f46",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_84fb39cd-1fbe-4519-af94-be69ef020309",
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 409,
+    "body": {
+      "error": "nova_ax_verification_rejected",
+      "novaAxStatus": 409,
+      "detail": {
+        "ok": false,
+        "id": "nco-audit-approved:task_s_t-UZqUYNbsYXto:1785457146665",
+        "status": "verification_rejected",
+        "error": "verification scope registry is not ready"
+      }
+    }
+  },
+  "scope": {
+    "taskId": "task_s_t-UZqUYNbsYXto",
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-treasury",
+    "actorId": "nova-ax-treasury-auditor"
+  }
+}

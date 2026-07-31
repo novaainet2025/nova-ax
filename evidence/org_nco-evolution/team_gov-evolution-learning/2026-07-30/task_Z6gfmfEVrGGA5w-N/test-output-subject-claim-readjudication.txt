@@ -1,0 +1,32 @@
+C01 [ledger] UPHELD :: no verification run existed for task_5qJo8TXshKPOFxo_ ("runId 없음")
+     observed: 0
+C02 [ledger] UPHELD :: no institution had ruled on task_5qJo8TXshKPOFxo_ ("승인 0/6 — 기관 판정 미실행")
+     observed: 0
+C03 [ledger] UPHELD :: no receipt had been issued for task_5qJo8TXshKPOFxo_ ("receiptId 없음")
+     observed: 0
+C04 [ledger] UPHELD :: task_5qJo8TXshKPOFxo_ had zero open remediation loops ("열린 반시드 루프 0건")
+     observed: 0
+C05 [ledger] UPHELD :: task_5qJo8TXshKPOFxo_ NCO status is "reviewing"
+     observed: reviewing
+C06 [ledger] UPHELD :: task_5qJo8TXshKPOFxo_ metadata verificationStatus is "pending"
+     observed: pending
+C07 [ledger] UPHELD :: completion binding for task_5qJo8TXshKPOFxo_ was never performed ("완료 결박 미수행")
+     observed: 0
+C08 [attribution] CONTRADICTED :: the "HTTP_STATUS:000" block on :6300 is attributable to the Nova-AX service not serving during the execution window
+     observed: service online for the whole window — nova-ax status=online currentStartedAt=2026-07-30T13:04:42.981Z windowStart=2026-07-30T16:43:14.000Z windowEnd=2026-07-30T18:15:16.000Z
+C09 [attribution] CONTRADICTED :: the "HTTP_STATUS:000" block on :6200 is attributable to the NCO service not serving during the execution window
+     observed: service online for the whole window — nco-backend status=online currentStartedAt=2026-07-30T15:14:59.503Z windowStart=2026-07-30T16:43:14.000Z windowEnd=2026-07-30T18:15:16.000Z
+C10 [ledger] UPHELD :: the two prior receipts cited belong to task__IhkK9T9s085QlyT, not to this audit
+     observed: 2
+C11 [ledger] UPHELD :: both receipts of task__IhkK9T9s085QlyT were already consumed and so were not reusable
+     observed: 2
+C12 [filesystem] UPHELD :: cited evidence path /Users/nova-ai/project/nco/db/nco.db exists and is non-empty
+     observed: true (/Users/nova-ai/project/nco/db/nco.db exists, 964898816 bytes)
+C13 [filesystem] UPHELD :: cited evidence path /Users/nova-ai/project/nova-ax/db/nova-ax.db exists and is non-empty
+     observed: true (/Users/nova-ai/project/nova-ax/db/nova-ax.db exists, 69197824 bytes)
+C14 [filesystem] UPHELD :: cited evidence path /Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json exists and is non-empty
+     observed: true (/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json exists, 18179 bytes)
+window 2026-07-30T16:43:14.000Z .. 2026-07-30T18:15:16.000Z
+totals {"total":14,"adjudicated":14,"unadjudicated":0,"upheld":12,"contradicted":2}
+contradicted C08,C09
+PASS all assertions adjudicated against independent ground truth

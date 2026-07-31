@@ -1,0 +1,145 @@
+{
+  "taskId": "task_U-M1xI9HaEYruHxl",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30-task_U-M1xI9HaEYruHxl/audit-artifact.json",
+    "expectedSha256": "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-ui-audit-file-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T14:47:45.697Z",
+      "evidenceHash": "8695d0d61595a9ecddd6a25698c4f6a80412715702212bf6e565903bd924e3f7"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Independent browser-visual approval for the audited UI work evidence.",
+    "workEvidenceDigest": "536fe964af90f9a7ac5fc791a3cfd46fe8a76ae3d5bf11c3c6fb62a52d9e4dd3",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-ui-audit-classification-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T14:47:45.697Z",
+      "evidenceHash": "6852d3717ae213889fdfa4c20a160e40d65ea1b0aa88da3fab565945e78ee785"
+    }
+  },
+  "measurements": [
+    {
+      "name": "responsive-breakpoint-rules",
+      "unit": "rules",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "independent-ui-audit-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T14:47:45.697Z",
+        "evidenceHash": "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653"
+      }
+    },
+    {
+      "name": "ui-team-badge-mappings",
+      "unit": "badges",
+      "baseline": 0,
+      "current": 9,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "independent-ui-audit-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T14:47:45.697Z",
+        "evidenceHash": "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653"
+      }
+    },
+    {
+      "name": "status-color-tokens",
+      "unit": "tokens",
+      "baseline": 0,
+      "current": 46,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 46,
+      "provenance": {
+        "kind": "ci",
+        "producer": "independent-ui-audit-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T14:47:45.697Z",
+        "evidenceHash": "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-unit-suite",
+      "exitCode": 0,
+      "durationMs": 1251,
+      "commandHash": "b730da08f6dd597079e9729966a3da40088a5788d00c5ad6a762bac8ebd8fa07",
+      "outputHash": "8f3aa25ec08a340b1ec38e5688fbc38116720f011251b629564040cbb105af11",
+      "provenance": {
+        "kind": "ci",
+        "producer": "independent-ui-audit-unit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T14:47:45.697Z",
+        "evidenceHash": "49cb0468f5ea8262ae38938c49eac0153328ff9e4dfe6f0ab44b2b4d4315bedf"
+      }
+    },
+    {
+      "name": "browser-visual-dashboard-fastify-inject-probe",
+      "exitCode": 0,
+      "durationMs": 79,
+      "commandHash": "89bb787cef420434336687c8d6dedd246df95c521c4b75396baa7ba1592045d9",
+      "outputHash": "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f",
+      "provenance": {
+        "kind": "ci",
+        "producer": "independent-ui-audit-browser-visual-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T14:47:45.697Z",
+        "evidenceHash": "55eeb9a4a1e98242532f7ea274298e53d6083e71dd18ca478c521feeac3ab5e1"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "3d7e949e2576922722a0ea8305dd2bfaa7f260c1f51e2e8d1c70bb2819806e9d",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "independent-ui-audit-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T14:47:45.697Z",
+      "evidenceHash": "7b65647d2f17b65f84bbfc234b53b62f4c663085b142fb90aaa2ee351c497e94"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ui-visual-design-independent-approval",
+      "satisfied": true,
+      "evidenceHashes": [
+        "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+        "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710",
+        "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-ui-audit-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T14:47:45.697Z",
+      "evidenceHash": "9ecc3f108453a98c0ebc0f7850c5479ed3bcaf92a3d41318790bb721d1997b44"
+    }
+  }
+}

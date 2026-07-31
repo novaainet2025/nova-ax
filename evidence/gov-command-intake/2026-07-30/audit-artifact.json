@@ -1,0 +1,94 @@
+{
+  "schema": "nova-ax.gov-command-intake-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:45:00.000Z",
+  "scope": {
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-intake",
+    "teamName": "Mission Intake and Portfolio",
+    "directiveTaskId": "task_XapPMHHfswFVm8Fw",
+    "directiveId": "vdir_25dac9e1-3cb4-43e0-aa67-01fd6d7a5dc7"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-command&teamId=team_gov-command-intake",
+    "observedAt": "2026-07-30T04:39:12.762Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "response-contract-module",
+      "path": "/Users/nova-ai/project/nco/src/core/response-contract.ts",
+      "evidenceTier": "T1",
+      "finding": "GOV_COMMAND_INTAKE_RESPONSE_CONTRACT marker registered in RESPONSE_CONTRACT_MARKERS for mission intake evidence contract"
+    },
+    {
+      "type": "intake-integration",
+      "path": "/Users/nova-ai/project/nco/src/server/task-intake.ts",
+      "evidenceTier": "T1",
+      "finding": "applyPromptGate injects gov-command-intake evidence contract for company runs only; requires done:/status:/error: protocol with DB/file/command evidence"
+    },
+    {
+      "type": "intake-test",
+      "path": "/Users/nova-ai/project/nco/src/server/task-intake.test.ts",
+      "evidenceTier": "T1",
+      "finding": "Unit test verifies contract injection once for company runs, excludes build verifier, and does not alter non-company intake tasks"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_niWymx57f9u6JPVm.md",
+      "reportDate": "2026-07-30",
+      "slot": "am",
+      "note": "morning work report — not used as sole verification evidence per policy"
+    },
+    {
+      "type": "work-report",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_l3ZTHSJqKX8wHYRl.md",
+      "reportDate": "2026-07-29",
+      "slot": "am",
+      "note": "prior morning work report for same team"
+    }
+  ],
+  "intakeFindings": {
+    "responseContractIntegration": {
+      "observed": true,
+      "contractMarker": "[Gov Command Intake 응답·증거 계약]",
+      "companyRunOnly": true,
+      "protocolPrefixes": ["done:", "status:", "error:"],
+      "source": "task-intake.ts applyPromptGate GOV_COMMAND_INTAKE_TEAM_ID branch"
+    },
+    "teamOperationalMetrics": {
+      "completionRate": 90.9,
+      "tasksLast7Days": 11,
+      "completedLast7Days": 10,
+      "failedLast7Days": 1,
+      "workReportsLast7Days": 5,
+      "source": "wr_l3ZTHSJqKX8wHYRl agent performance table"
+    },
+    "codexQualityGap": {
+      "successRate": 46.7,
+      "avgQuality": 46.27,
+      "intakeImpact": "codex failures on mission normalization tasks require independent verification before portfolio acceptance"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

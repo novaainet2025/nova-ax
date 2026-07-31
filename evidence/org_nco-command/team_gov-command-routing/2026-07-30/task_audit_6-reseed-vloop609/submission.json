@@ -1,0 +1,160 @@
+{
+  "taskId": "task_audit_6",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-routing",
+  "actorId": "smarty",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_nco-command/team_gov-command-routing/2026-07-30/task_audit_6-reseed-vloop609/audit-artifact.md",
+    "expectedSha256": "d33237f4479716e9f5fe44903908fddd8faac3e57f4618fd049460a62ccf8623",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "d33237f4479716e9f5fe44903908fddd8faac3e57f4618fd049460a62ccf8623",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "sha256-integrity-manifest",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:56:00.761Z",
+      "evidenceHash": "a86d1eaa80f7f571678ea032e4c5a493e5250fc3469adcb1f3937a18ab9d24f6"
+    }
+  },
+  "measurements": [
+    {
+      "name": "work_report_noncompliant_obligations",
+      "unit": "reports",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 184,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nco-work-report-ledger-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:53:37.492Z",
+        "evidenceHash": "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705"
+      }
+    },
+    {
+      "name": "work_report_terminal_acceptance_rate",
+      "unit": "percent",
+      "baseline": 98.35,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 184,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nco-work-report-ledger-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:53:37.492Z",
+        "evidenceHash": "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 9260,
+      "commandHash": "59ba0f5e9c86d5de9b84e41f993bcd3950f5ef7c5648f2f8a7d6962af0dadad8",
+      "outputHash": "23e47c96676be2eecda614badd04598b6dd96408f3920ff14eab5d6ac2265b97",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npm-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:53:58.251Z",
+        "evidenceHash": "23e47c96676be2eecda614badd04598b6dd96408f3920ff14eab5d6ac2265b97"
+      }
+    },
+    {
+      "name": "work-report-obligation-regression-guard",
+      "exitCode": 0,
+      "durationMs": 647,
+      "commandHash": "f479dbec4a5758f5d34d21815950c20f3147dd853d88fcea07e9e8a8253c9967",
+      "outputHash": "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502",
+      "provenance": {
+        "kind": "monitor",
+        "producer": "work-report-regression-guard",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:54:23.817Z",
+        "evidenceHash": "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "work-report-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:54:23.602Z",
+      "evidenceHash": "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req_all_company_team_work_reports_received",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705",
+        "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502",
+        "d33237f4479716e9f5fe44903908fddd8faac3e57f4618fd049460a62ccf8623"
+      ]
+    },
+    {
+      "id": "req_audited_scope_am_pm_submitted",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705",
+        "d33237f4479716e9f5fe44903908fddd8faac3e57f4618fd049460a62ccf8623"
+      ]
+    },
+    {
+      "id": "req_verification_suite_executed_green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "23e47c96676be2eecda614badd04598b6dd96408f3920ff14eab5d6ac2265b97"
+      ]
+    },
+    {
+      "id": "req_no_obligation_regression_against_baseline",
+      "satisfied": true,
+      "evidenceHashes": [
+        "dd120a87d6255ecef0b7a54e2c748d5a541c7b8de2078911acea01b928879502",
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705"
+      ]
+    },
+    {
+      "id": "req_evidence_independently_machine_produced",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2f69d8ab4add1b971511bba0aa8c07ca95946ea4d811d0f2e874acaf045ce672",
+        "a86d1eaa80f7f571678ea032e4c5a493e5250fc3469adcb1f3937a18ab9d24f6",
+        "6ad57a6e91156a64e60627b02a25edcfcbafddfcc47a02091bb2233697daf705"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "goal-attestation-compiler",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:56:00.764Z",
+      "evidenceHash": "7a197ea7e7d3105bde4951c7b485339ef7c3b38028ee0e21fafc8a615e5baf53"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The artifact is a Markdown audit report with no markup, script, form control, or rendered surface, so no UI inspection applies.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "artifact-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:56:00.760Z",
+      "evidenceHash": "2f69d8ab4add1b971511bba0aa8c07ca95946ea4d811d0f2e874acaf045ce672"
+    }
+  }
+}

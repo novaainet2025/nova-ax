@@ -1,0 +1,119 @@
+{
+  "httpStatus": 200,
+  "body": {
+    "id": "vrun_bd0b5481-2c6b-4866-ac94-f52b343b9342",
+    "sequence": 294,
+    "taskId": "task_U-M1xI9HaEYruHxl",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-audit-approval",
+    "actorId": "cursor-agent",
+    "taskType": "software",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "1348d39d423a2a25574b4c4bad9ef12a4485fdd4a1fd1daa88c0a5fbf65d44e6",
+    "evidenceSummary": {
+      "artifact": {
+        "sha256": "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+        "byteSize": 3559,
+        "visibleCharacters": 3124,
+        "contentType": "application/octet-stream",
+        "statusCode": 200,
+        "observedAt": "2026-07-30T14:47:45.707Z",
+        "draftSignals": []
+      },
+      "claimedArtifactHash": "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+      "measurementEvidence": [
+        "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653",
+        "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653",
+        "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653"
+      ],
+      "testEvidence": [
+        "8f3aa25ec08a340b1ec38e5688fbc38116720f011251b629564040cbb105af11",
+        "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+      ],
+      "requirementEvidence": [
+        "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+        "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710",
+        "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+      ],
+      "uiInspection": {
+        "required": true,
+        "reason": "Independent browser-visual approval for the audited UI work evidence.",
+        "provenance": {
+          "kind": "independent_verifier",
+          "producer": "independent-ui-audit-classification-verifier",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T14:47:45.697Z",
+          "evidenceHash": "6852d3717ae213889fdfa4c20a160e40d65ea1b0aa88da3fab565945e78ee785"
+        },
+        "artifactSignalsUi": false,
+        "workEvidenceDigest": "536fe964af90f9a7ac5fc791a3cfd46fe8a76ae3d5bf11c3c6fb62a52d9e4dd3"
+      },
+      "ignoredClaims": {
+        "selfReportedScorePresent": false,
+        "workJournalPresent": false
+      }
+    },
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "106da306f358eee80beb814bbfb9c5979b6379e071ed973f2404dd31ba251653"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "8f3aa25ec08a340b1ec38e5688fbc38116720f011251b629564040cbb105af11",
+          "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "3d7e949e2576922722a0ea8305dd2bfaa7f260c1f51e2e8d1c70bb2819806e9d"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "72d956f65dbfb78b8d3b962fb709cdc18887d7568e9bfa9d4d3c8659244a958a",
+          "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710",
+          "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f"
+        ]
+      }
+    ],
+    "createdAt": "2026-07-30T14:47:45.699Z",
+    "requiredInstitutions": 6
+  }
+}

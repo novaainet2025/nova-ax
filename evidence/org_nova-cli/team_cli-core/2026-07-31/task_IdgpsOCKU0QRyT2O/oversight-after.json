@@ -1,0 +1,458 @@
+{
+  "statusCode": 200,
+  "body": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 8,
+      "approved": 7,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 3,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 4,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "total": 8,
+        "approved": 7,
+        "rejected": 1
+      }
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_96876e0c-d68e-4384-947e-599ece9fe476",
+        "taskId": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "companyId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "actorId": "nova-ax-cli-auditor",
+        "passedInstitutions": 2,
+        "createdAt": "2026-07-30T01:21:59.287Z"
+      }
+    ],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+        "originalRunId": "vrun_96876e0c-d68e-4384-947e-599ece9fe476",
+        "taskId": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "ownerCompanyId": "org_nova-cli",
+        "ownerTeamId": "team_cli-core",
+        "actorId": "nova-ax-cli-auditor",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_09f986af-4c76-4c8c-a3b2-843d7d062c15",
+        "createdAt": "2026-07-30T03:27:13.705Z",
+        "updatedAt": "2026-07-30T14:19:20.404Z",
+        "actions": [
+          {
+            "id": "vaction_e816744bca0c44e5157ec6b396747afa",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "goal",
+            "failure": "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: advertised-command-surface-has-live-outcome-evidence is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0b3aa38feb7d2cf0236a43ee0627c61b",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "goal",
+            "failure": "advertised-models-have-live-inference-receipts is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: advertised-models-have-live-inference-receipts is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_2f34f9d9444c16c608141971922fbaf4",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "goal",
+            "failure": "all-mandatory-tests-pass is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: all-mandatory-tests-pass is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_66c80155c0c8f35f281fea89a89482c2",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "goal",
+            "failure": "ci-and-release-gates-are-enforced is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: ci-and-release-gates-are-enforced is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9c6de433ac08853fd24a4ba459650dc3",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "goal",
+            "failure": "installed-cli-is-an-immutable-release-artifact is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: installed-cli-is-an-immutable-release-artifact is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_a268579286853e37ba1de36e70e5f85b",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "measurement",
+            "failure": "immutable-release-installation: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: immutable-release-installation: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_fba2b1c53e7987ecc2875ad6372e1fcc",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "measurement",
+            "failure": "live-model-inference-receipts: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: live-model-inference-receipts: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_4bbf1f862ef5a4165e4a2203e3f9a256",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "measurement",
+            "failure": "mandatory-test-pass-count: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: mandatory-test-pass-count: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_cd61b2b2264b37fdee828e74841fde91",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "optimization",
+            "failure": "no measured improvement over baseline",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_4e2f778247ca24294cc00a28a86b495a",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_b2d597a184874ebaf7005d1bf05fc1f7",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "ownerCompanyId": "org_nova-cli",
+            "ownerTeamId": "team_cli-core",
+            "institution": "performance",
+            "failure": "full-mandatory-qa-suite: exitCode 1",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: full-mandatory-qa-suite: exitCode 1",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_908be2b4-0a42-4e49-803b-10eecff180ec",
+            "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+            "iteration": 1,
+            "actorId": "nova-ax-cli-auditor",
+            "runId": "vrun_09f986af-4c76-4c8c-a3b2-843d7d062c15",
+            "criteria": [
+              {
+                "actionId": "vaction_e816744bca0c44e5157ec6b396747afa",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_0b3aa38feb7d2cf0236a43ee0627c61b",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_2f34f9d9444c16c608141971922fbaf4",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_66c80155c0c8f35f281fea89a89482c2",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_9c6de433ac08853fd24a4ba459650dc3",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_a268579286853e37ba1de36e70e5f85b",
+                "evidenceHashes": [
+                  "583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60"
+                ]
+              },
+              {
+                "actionId": "vaction_fba2b1c53e7987ecc2875ad6372e1fcc",
+                "evidenceHashes": [
+                  "583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60"
+                ]
+              },
+              {
+                "actionId": "vaction_4bbf1f862ef5a4165e4a2203e3f9a256",
+                "evidenceHashes": [
+                  "583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60"
+                ]
+              },
+              {
+                "actionId": "vaction_cd61b2b2264b37fdee828e74841fde91",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_4e2f778247ca24294cc00a28a86b495a",
+                "evidenceHashes": [
+                  "b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321"
+                ]
+              },
+              {
+                "actionId": "vaction_b2d597a184874ebaf7005d1bf05fc1f7",
+                "evidenceHashes": [
+                  "302844093be8f7baf2886df52b7aed6e5bd7b55710deb4ceab53e4e964368d41"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T14:19:20.404Z"
+          }
+        ]
+      }
+    ],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_d1b05b9d-bb5a-4d49-8de3-5ed07d7f24be",
+        "companyId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "subjectTaskId": "task_XOBXQy8wilWjkSJD",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "completion_audit_task_XOBXQy8wilWjkSJD",
+        "taskId": "task_IdgpsOCKU0QRyT2O",
+        "dispatchedAt": "2026-07-31T03:50:40.797Z",
+        "lastError": null,
+        "attemptCount": 5,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_25afe549-f13c-45c9-8803-40c97ba16aef",
+        "companyId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "subjectTaskId": "task_bDmKBswa-IaCooKd",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "completion_audit_task_bDmKBswa-IaCooKd",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task status unavailable: fetch failed",
+        "attemptCount": 14,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_b57e0f0e-383c-408b-b050-843d51035783",
+        "companyId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nova-cli_team_cli-core",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": "NCO audit task status unavailable: fetch failed",
+        "attemptCount": 7,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_789e0b3c-1354-425a-91a7-3d42ec2ac772",
+        "companyId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "subjectTaskId": null,
+        "loopId": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+        "type": "remediation",
+        "status": "completed",
+        "workReportId": "remediation_vloop_b59ed40f-df4d-4767-bfee-1a8228324b56_1",
+        "taskId": null,
+        "dispatchedAt": null,
+        "lastError": null,
+        "attemptCount": 7,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coveredByDirectiveOrLoop": 0,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-31T04:11:53.532Z",
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 101,
+        "registeredActiveScopes": 101,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  }
+}

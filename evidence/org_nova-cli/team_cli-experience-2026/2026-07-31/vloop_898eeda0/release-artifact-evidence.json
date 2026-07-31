@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "packageName": "nova-cli",
+  "version": "1.0.0",
+  "releaseGateScript": "npm run typecheck && npm test && npm run build",
+  "packExitCode": 0,
+  "tarballSha256": "51cc1950ca4c9f33ade14c2b94a814dc0976bfbe67ef88f163a99991fb7648bb",
+  "tarballSha256AfterInstall": "51cc1950ca4c9f33ade14c2b94a814dc0976bfbe67ef88f163a99991fb7648bb",
+  "tarballImmutableAcrossInstall": true,
+  "installedEntrySha256": "16d1d8d3e0ce49ffd375eb790e9e09d4ccc01a52c43a9d1bc1c4be1a365753e3",
+  "installedBins": [
+    "nova",
+    "nova-cli"
+  ],
+  "installPrefix": "/var/folders/qm/z0r7tnzn2ts_kwzg0btt_8hc0000gn/T/nova-cli-immutable-Dtzz9T",
+  "advertisedCommandsProbed": 6,
+  "advertisedCommandsWithLiveOutcome": 6,
+  "allAdvertisedCommandsHaveLiveOutcome": true,
+  "steps": [
+    {
+      "name": "npm-pack-with-release-gate",
+      "exitCode": 0,
+      "durationMs": 21775
+    },
+    {
+      "name": "npm-install-packed-tarball",
+      "exitCode": 0,
+      "durationMs": 7087
+    }
+  ],
+  "surface": [
+    {
+      "command": "nova --version",
+      "exitCode": 0,
+      "durationMs": 118,
+      "outputChars": 6,
+      "liveOutcome": true,
+      "outputSha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03",
+      "outputHead": "1.0.0\n"
+    },
+    {
+      "command": "nova --help",
+      "exitCode": 0,
+      "durationMs": 118,
+      "outputChars": 1147,
+      "liveOutcome": true,
+      "outputSha256": "4349a69616e7ce1050ac3587209c65688538cc90bcc70cc3ad8f311a8f38f0b8",
+      "outputHead": "Usage: nova-cli [options] [command]\n\nNOVA CLI script mode\n\nOptions:\n  -V, --version                 output the version number\n  --json                        print JSON output\n  -o, --output-format <f"
+    },
+    {
+      "command": "nova status",
+      "exitCode": 0,
+      "durationMs": 3572,
+      "outputChars": 36,
+      "liveOutcome": true,
+      "outputSha256": "95e17380203c3c46c2628d46246e9e0ccceb67f55f437fc5d8e89843b518215a",
+      "outputHead": "{\n  \"nco\": true,\n  \"novaAx\": true\n}\n"
+    },
+    {
+      "command": "nova providers",
+      "exitCode": 0,
+      "durationMs": 1333,
+      "outputChars": 120,
+      "liveOutcome": true,
+      "outputSha256": "3db20d4970e1af3d575b34b8ffa3b33d83352fa4d52fda14aa40f9435cf0f48c",
+      "outputHead": "claude-code Commander\nopencode Architect\ncodex Engineer\ncursor-agent Reviewer\nollama Coder\nagy Designer\nhermes ToolUser\n"
+    },
+    {
+      "command": "nova doctor runtime",
+      "exitCode": 0,
+      "durationMs": 724,
+      "outputChars": 211,
+      "liveOutcome": true,
+      "outputSha256": "a886caad290549631bb134ab3fcc639061969e363f31c550bcf5ef812b7c0bd2",
+      "outputHead": "✔ node             v25.9.0\n✔ git              git version 2.50.1 (Apple Git-155)\n✔ AGY CLI          실행 가능 · json/sandbox 기능 확인\n✔ NCO :6200        HTTP 200\n✔ Nova-AX :6300    HTTP 200\n✔ Ollama :11434  "
+    },
+    {
+      "command": "nova api GET nco:/health",
+      "exitCode": 0,
+      "durationMs": 722,
+      "outputChars": 270,
+      "liveOutcome": true,
+      "outputSha256": "5a749cd9f65a25a9bb7f99012b35c99d681db57f6b69ba41acd2f30bece1f99a",
+      "outputHead": "{\n  \"healthy\": true,\n  \"api\": {\n    \"port\": 6200\n  },\n  \"websocket\": {\n    \"port\": 6201\n  },\n  \"redis\": {\n    \"connected\": true\n  },\n  \"storage\": {\n    \"kind\": \"sqlite\",\n    \"path\": \"/Users/nova-ai/pr"
+    }
+  ],
+  "packLogTail": "\n Test Files  63 passed (63)\n      Tests  596 passed (596)\n   Start at  05:19:46\n   Duration  11.26s (transform 22.41s, setup 0ms, import 41.09s, tests 33.23s, environment 28ms)\n\n\n> nova-cli@1.0.0 build\n> tsc\n\nnova-cli-1.0.0.tgz\n",
+  "installLogTail": "\nadded 128 packages in 6s\n",
+  "durationMs": 35452,
+  "producer": "nova-cli-release-artifact-prober",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T20:20:15.999Z"
+}

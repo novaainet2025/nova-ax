@@ -1,0 +1,159 @@
+{
+  "harness": "reverify-claims.mjs",
+  "subjectTask": "task_YLRf9Ehrq9rLSpdD",
+  "companyId": "org_research",
+  "teamId": "team_research-verification",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "R1.narrative_digest_stable",
+      "ok": true,
+      "expected": "c5e9a0d527034b3cb7aba96a4e56126846e7171804a2d519ee6216ceec8b4216",
+      "actual": "c5e9a0d527034b3cb7aba96a4e56126846e7171804a2d519ee6216ceec8b4216",
+      "note": "nco.db tasks.response digest"
+    },
+    {
+      "id": "R2.C-run-1",
+      "ok": true,
+      "expected": {
+        "exists": false
+      },
+      "actual": {
+        "exists": false
+      },
+      "note": "sqlite:nova-ax.db verification_runs primary-key lookup"
+    },
+    {
+      "id": "R2.C-receipt-1",
+      "ok": true,
+      "expected": {
+        "exists": false
+      },
+      "actual": {
+        "exists": false
+      },
+      "note": "sqlite:nova-ax.db verification_receipts primary-key lookup"
+    },
+    {
+      "id": "R2.C-path-1",
+      "ok": true,
+      "expected": {
+        "exists": false,
+        "byteSize": null
+      },
+      "actual": {
+        "exists": false,
+        "byteSize": null
+      },
+      "note": "posix filesystem stat()"
+    },
+    {
+      "id": "R2.C-path-2",
+      "ok": true,
+      "expected": {
+        "exists": false,
+        "byteSize": null
+      },
+      "actual": {
+        "exists": false,
+        "byteSize": null
+      },
+      "note": "posix filesystem stat()"
+    },
+    {
+      "id": "R2.C-bind-1",
+      "ok": true,
+      "expected": {
+        "approvedRuns": "0",
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "actual": {
+        "approvedRuns": "0",
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "note": "sqlite:nova-ax.db approved-run + receipt + consumption triple lookup"
+    },
+    {
+      "id": "R2.C-status-no-remaining-failure",
+      "ok": true,
+      "expected": {
+        "rejectedRuns": 1
+      },
+      "actual": {
+        "rejectedRuns": 1
+      },
+      "note": "sqlite:nova-ax.db rejected verification_runs for the subject task"
+    },
+    {
+      "id": "R2.C-status-no-open-loop",
+      "ok": true,
+      "expected": {
+        "openLoops": 0
+      },
+      "actual": {
+        "openLoops": 0
+      },
+      "note": "sqlite:nova-ax.db verification_loops open-status filter for the subject task"
+    },
+    {
+      "id": "R3.approved_run_exists",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "approved run for subject task"
+    },
+    {
+      "id": "R3.approved_run_six_of_six",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "note": "passed institutions"
+    },
+    {
+      "id": "R3.receipt_issued",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "receipt issued for the approved run"
+    },
+    {
+      "id": "R3.receipt_consumed",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "receipt consumption row"
+    },
+    {
+      "id": "R3.task_complete_activity",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "task_complete rows = 1"
+    },
+    {
+      "id": "R4.no_open_loops_in_scope",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "note": "org_research/team_research-verification"
+    },
+    {
+      "id": "R5.every_loop_closed_by_approved_attempt",
+      "ok": true,
+      "expected": 1,
+      "actual": 1,
+      "note": "loops = 1"
+    },
+    {
+      "id": "R6.finding_count_consistent",
+      "ok": true,
+      "expected": 6,
+      "actual": 6,
+      "note": "artifact finding vs adjudication file"
+    }
+  ]
+}

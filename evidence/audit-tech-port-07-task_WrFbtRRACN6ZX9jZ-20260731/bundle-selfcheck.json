@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-07-31T00:31:10.456Z",
+  "excludedFromSelfcheck": [
+    "measurements.json",
+    "bundle-selfcheck.json"
+  ],
+  "excludedReason": "a measurement file cannot contain the hash of its own final bytes",
+  "files": [
+    {
+      "path": "audit-report.md",
+      "sha256": "65146c72352f7fc0738b0a6d85425b2cfa44a2fb286769e5bee90ac00ceee794"
+    },
+    {
+      "path": "adjudication.json",
+      "sha256": "079eb9140eb5c4fa1d676f920ed1afcc1365096831883b5a64a8682ad36dbc38"
+    }
+  ],
+  "degenerateHashCheck": {
+    "rule": "/^([0-9a-f])\\1{63}$/i",
+    "reason": "the subject run passed 4 institutions on single-character fillers; this bundle asserts none of its own"
+  },
+  "defects": [],
+  "defectCount": 0
+}

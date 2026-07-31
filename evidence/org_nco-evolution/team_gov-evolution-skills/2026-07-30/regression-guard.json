@@ -1,0 +1,63 @@
+{
+  "schema": "nova-ax.remediation-regression-guard.v1",
+  "producer": "sqlite-regression-guard",
+  "baselineRun": {
+    "runId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "evidenceDigest": "12953212a79ca74ae9e0950c6e9f4d557f7190c9b97eadd1afde56c8a8ebfa95",
+    "createdAt": "2026-07-30T07:55:36.040Z"
+  },
+  "correctedRun": {
+    "runId": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "5afb6e3c5f42f4a1793cf887c2c91f023da1fcd294c35e1696c07c66531e121e",
+    "createdAt": "2026-07-30T07:57:09.874Z"
+  },
+  "deltaInstitutions": 2,
+  "regressionGuardPassed": true,
+  "loop": {
+    "loopId": "vloop_0a1cf355-2725-4f79-9824-f4983774ab0e",
+    "originalRunId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+    "taskId": "task_k3A4UTcYGBJpJZ_K",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-skills",
+    "sourceActorId": "cursor-agent",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+    "createdAt": "2026-07-30T07:55:36.050Z",
+    "updatedAt": "2026-07-30T07:57:57.756Z"
+  },
+  "actions": [
+    {
+      "id": "vaction_c8736df34155bb54370a8f4179e75ef3",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "status": "resolved",
+      "iteration": 1
+    },
+    {
+      "id": "vaction_4960d56f59581690193e82c0301e6543",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "status": "resolved",
+      "iteration": 1
+    }
+  ],
+  "attempts": [
+    {
+      "id": "vattempt_81afc4af-5fdb-41c5-a07a-58ccae657a38",
+      "loopId": "vloop_0a1cf355-2725-4f79-9824-f4983774ab0e",
+      "iteration": 1,
+      "actorId": "cursor-agent",
+      "runId": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+      "criteriaJson": "[{\"actionId\":\"vaction_c8736df34155bb54370a8f4179e75ef3\",\"evidenceHashes\":[\"593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096\"]},{\"actionId\":\"vaction_4960d56f59581690193e82c0301e6543\",\"evidenceHashes\":[\"593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096\"]}]",
+      "decision": "approved",
+      "createdAt": "2026-07-30T07:57:57.756Z"
+    }
+  ],
+  "observedAt": "2026-07-30T08:11:05.691Z"
+}

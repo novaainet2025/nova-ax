@@ -1,0 +1,135 @@
+{
+  "taskId": "pub_224134937926692968",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "actorId": "sys_auto",
+  "taskType": "content",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/defi-failure-points.md",
+    "canonicalUri": "https://nova-money-hub.blogspot.com/2026/07/defi-explained-simply-banking-without.html",
+    "expectedSha256": "e4c9273adadb02f6df7e541da6da83d5d81c29ab0be8a4003385a3a8a0669bc0",
+    "status": "final",
+    "publishedAt": "2026-07-29T17:43:20-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "e4c9273adadb02f6df7e541da6da83d5d81c29ab0be8a4003385a3a8a0669bc0",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-live-integrity-verifier-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:41:14.822Z",
+      "evidenceHash": "752de8e246c42c1df8792377dda9206c77cb48dc7923e5b6ca21fcbf0bc9ba5c"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content_quality_score",
+      "unit": "points",
+      "baseline": 73,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-quality-measurer-v2",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:41:14.822Z",
+        "evidenceHash": "bd80b7dc5ea02155480a36a55c830f9928ff3f485dc2cbb44520c66d404e98d1"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "content-quality-evidence-suite",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "d946e72928478c82b94827b4011860f429012fff2c8ae29b4308be77d0ec1b41",
+      "outputHash": "56198d95a0938ea91ddc0dc6f96da4b208c3f13f244e53aaa075318ee8a6f725",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-evidence-test-runner-v2",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:41:14.843Z",
+        "evidenceHash": "56198d95a0938ea91ddc0dc6f96da4b208c3f13f244e53aaa075318ee8a6f725"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "5c82994a7d2748dd6bb3e78ab45b0185c6ded6ebd34b7ae03febfe36b22b3174",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-content-regression-monitor-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:41:14.822Z",
+      "evidenceHash": "5c82994a7d2748dd6bb3e78ab45b0185c6ded6ebd34b7ae03febfe36b22b3174"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-live-published",
+      "satisfied": true,
+      "evidenceHashes": [
+        "752de8e246c42c1df8792377dda9206c77cb48dc7923e5b6ca21fcbf0bc9ba5c",
+        "d6af8c720f153abe3844c289ccb345747c6c2933e57a5f7501d7bcdefdb32dbd",
+        "e4c9273adadb02f6df7e541da6da83d5d81c29ab0be8a4003385a3a8a0669bc0"
+      ]
+    },
+    {
+      "id": "content-quality-target",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bd80b7dc5ea02155480a36a55c830f9928ff3f485dc2cbb44520c66d404e98d1"
+      ]
+    },
+    {
+      "id": "regression-guard",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5c82994a7d2748dd6bb3e78ab45b0185c6ded6ebd34b7ae03febfe36b22b3174"
+      ]
+    },
+    {
+      "id": "source-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f7148bd08986cff8442fb271812c1bde985b48986b92393e18aef3471f18e896"
+      ]
+    },
+    {
+      "id": "ui-inspection-classification",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1b15db793d89b1ef461cb2db6550d652d13ae66fcca3609d0781d1c1480ad4d7"
+      ]
+    },
+    {
+      "id": "evidence-test-suite",
+      "satisfied": true,
+      "evidenceHashes": [
+        "56198d95a0938ea91ddc0dc6f96da4b208c3f13f244e53aaa075318ee8a6f725"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-goal-verifier-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:41:14.845Z",
+      "evidenceHash": "7642ca59121673cd766d690feabdbc7f6e3b11dd79bdacbb549345e5ac354535"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The verification artifact is the final Markdown content source, not a rendered UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-ui-classifier-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:41:14.822Z",
+      "evidenceHash": "1b15db793d89b1ef461cb2db6550d652d13ae66fcca3609d0781d1c1480ad4d7"
+    }
+  }
+}

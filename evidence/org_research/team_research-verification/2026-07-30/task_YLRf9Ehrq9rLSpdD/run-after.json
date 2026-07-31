@@ -1,0 +1,135 @@
+{
+  "status": 200,
+  "body": {
+    "id": "vrun_819c16dd-72d8-4554-984c-383b2b2554b3",
+    "sequence": 395,
+    "taskId": "task_YLRf9Ehrq9rLSpdD",
+    "companyId": "org_research",
+    "teamId": "team_research-verification",
+    "actorId": "claude-code",
+    "taskType": "audit",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "be3ae35d0beb90a5403e2d21d689984893321ba7d1b4265c439010f14ab71701",
+    "evidenceSummary": {
+      "artifact": {
+        "sha256": "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46",
+        "byteSize": 6145,
+        "visibleCharacters": 4988,
+        "contentType": "application/octet-stream",
+        "statusCode": 200,
+        "observedAt": "2026-07-30T20:24:38.402Z",
+        "draftSignals": []
+      },
+      "claimedArtifactHash": "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46",
+      "measurementEvidence": [
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0"
+      ],
+      "testEvidence": [
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "requirementEvidence": [
+        "5f85ec6a7657d0fb2053b58deb3af3c9760c5f70eb2eb580f660d2b5650e685d",
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "5f85ec6a7657d0fb2053b58deb3af3c9760c5f70eb2eb580f660d2b5650e685d",
+        "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46",
+        "1c187b78bb2d11a8233c41b3c658c328564e502bda31845c599694c5e430ed55",
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "1c187b78bb2d11a8233c41b3c658c328564e502bda31845c599694c5e430ed55",
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+        "5ca17272f814b2d7e4089710b24236e3ca0f8b3771c9e8601eec142112fcea38",
+        "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "uiInspection": {
+        "required": false,
+        "reason": "The audited deliverable is a non-interactive JSON audit record read from disk; it exposes no rendered user interface surface.",
+        "provenance": {
+          "kind": "independent_verifier",
+          "producer": "independent-ui-presence-classifier",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T20:22:27.054Z",
+          "evidenceHash": "a61b5a68e90ffa94204648e0574594b7403302db994d4a5caed1754c20789e7e"
+        },
+        "artifactSignalsUi": false,
+        "workEvidenceDigest": null
+      },
+      "ignoredClaims": {
+        "selfReportedScorePresent": false,
+        "workJournalPresent": false
+      }
+    },
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5f85ec6a7657d0fb2053b58deb3af3c9760c5f70eb2eb580f660d2b5650e685d",
+          "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+          "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46",
+          "1c187b78bb2d11a8233c41b3c658c328564e502bda31845c599694c5e430ed55",
+          "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+          "5ca17272f814b2d7e4089710b24236e3ca0f8b3771c9e8601eec142112fcea38",
+          "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f",
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      }
+    ],
+    "createdAt": "2026-07-30T20:24:38.401Z",
+    "requiredInstitutions": 6
+  }
+}

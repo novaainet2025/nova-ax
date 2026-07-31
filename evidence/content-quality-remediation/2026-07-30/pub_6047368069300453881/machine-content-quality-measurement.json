@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "machine-content-quality-measurement",
+  "producer": "nova-sns-content-quality-gate",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T04:45:55.134Z",
+  "taskId": "pub_6047368069300453881",
+  "postId": "6047368069300453881",
+  "sampleSize": 1,
+  "metric": {
+    "name": "content_quality_score",
+    "unit": "points",
+    "baseline": 85,
+    "current": 100,
+    "target": 85,
+    "direction": "higher_is_better",
+    "passed": true
+  },
+  "observedQuality": {
+    "passed": true,
+    "score": 100,
+    "word_count": 2166,
+    "min_words": 1200,
+    "reasons": [],
+    "platform": "blog",
+    "publication_ready": true,
+    "image_count": 1,
+    "images_with_alt": 1,
+    "internal_link_count": 7,
+    "source_link_count": 3,
+    "source_domain_count": 2,
+    "meta_description_length": 151
+  },
+  "command": "python3 automation/prepare_high_quality_draft.py --source data/quality-recovery/2026-07-29/passive-income-reality-check.md --dry-run",
+  "commandSha256": "b5f603901635e3a83872ac98b4fc88e06e33db28bb2816350b930778fb0f6436",
+  "outputSha256": "8566d2f4ed7116542f0dfb0a8643feceed610fa84c0244d07f2fd81a4b0542f2",
+  "exitCode": 0,
+  "durationMs": 1114,
+  "inputs": {
+    "manuscript": {
+      "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/passive-income-reality-check.md",
+      "sha256": "880b661ff44f892a69d236021b856b0803d70223d82da41ed38dc46f298a707f"
+    },
+    "baseline": {
+      "path": "/Users/nova-ai/project/nova-sns/data/recall-20260729/inventory.csv",
+      "sha256": "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737",
+      "rowSha256": "a4f8e4cbd58f925f7f5ccad29e41efdedb542e11c4e3380c334b9bc4a24989ad"
+    }
+  }
+}

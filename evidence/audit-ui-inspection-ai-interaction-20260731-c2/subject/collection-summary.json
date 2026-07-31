@@ -1,0 +1,132 @@
+{
+  "bundlePath": "/Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-ai-interaction-20260731-c2/subject/evidence-bundle.json",
+  "bundleSha256": "46b7bf38ffa86dafd5817602a022a22c4f98c92542549bc2edd60f4e00d4bacd",
+  "hashAgreement": true,
+  "subjectTaskId": "task_zdssa2pbQXMzsp5d",
+  "submittingActor": "claude-code",
+  "counters": {
+    "workResultRecordsCollected": 71,
+    "deliverablesHashed": 29,
+    "deliverableBytesHashed": 124733,
+    "subjectDeliverableBytes": 1125,
+    "independentSourcesProbed": 4,
+    "probedSources": [
+      "nco-http-6200",
+      "nova-ax-http-6300",
+      "sqlite3-nco-db",
+      "sqlite3-nova-ax-db"
+    ]
+  },
+  "openLoopCount": 1,
+  "openLoopCountForSubmittingActor": 0,
+  "pendingRemediationActionCount": 20,
+  "subjectTaskStatus": "reviewing",
+  "subjectTaskPriorRunCount": 0,
+  "executions": [
+    {
+      "name": "curl nco /api/teams",
+      "exitCode": 0,
+      "durationMs": 6963,
+      "commandHash": "a02ed5ae51c2a1671f8743383acf0c0ab961078c76b5c077fcdfa5bcc4125d3a",
+      "outputHash": "bcc13e1ba4de81104469c93eab1d4f2b73421cc0c1af6646ccbb26cfd664dfd8"
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 65,
+      "commandHash": "34a6338fe54256a7edd14202655fbdd107e77b7c7b812fbae5d4709d1303e975",
+      "outputHash": "3aa7cf256705ece179d405ee055a455a6434c71aa9f0bc6d782b696fe7fa53f4"
+    },
+    {
+      "name": "curl nco /api/tasks/subject",
+      "exitCode": 0,
+      "durationMs": 1879,
+      "commandHash": "6a1ba5fdaf4ca630107c6d0acb11272a9c54609fef6be53c333c0f049aad1edf",
+      "outputHash": "dda444b93e3ab1a2998fcb369fd03f175e53f54f430583e857267de5f939ce02"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, created_at, comp",
+      "exitCode": 0,
+      "durationMs": 47,
+      "commandHash": "49cb473e549fdae63f9b506906486b4bab3e9e76fe1afea38bf3f9a861938a9e",
+      "outputHash": "8b92eefb2cafd69867b6a01a237c1361ab9fbfc203eb8a87f46f1c61e7ab070f"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, assigned_to, completed_at, re",
+      "exitCode": 0,
+      "durationMs": 93,
+      "commandHash": "dc05a553f57045f418b83b446b187d44e0a2b01862fb058fbda8596987a51a85",
+      "outputHash": "d1f3194b02d0a2d01d6fcf222bd1df4f8329cb1ca0ff302701a0e6c6a1968782"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT id, status, team_id, assigned_to, created",
+      "exitCode": 0,
+      "durationMs": 36,
+      "commandHash": "6dc23a0e3ea4217af2b54fab02487dde446e23bddd079a8fbda3235058a46f22",
+      "outputHash": "2fe1b8f297b4d6cdf7e8de45c9e2fba8b99f211a14d5236b689cbb981c4c4447"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT response FROM tasks WHERE id='task_zdssa2",
+      "exitCode": 0,
+      "durationMs": 58,
+      "commandHash": "162ad3371a281fbd7d690f9d8e2057111e826d64ed7caa8918ae5af678183eed",
+      "outputHash": "9dd1f85cc77c640c32b8cf6ef6869a76ff58e3026f97c527cdc93e837b417a99"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT count(*) AS rows_for_company FROM work_re",
+      "exitCode": 0,
+      "durationMs": 18,
+      "commandHash": "696513771d8e22f105a59a357210f231e37455e07d9718392d6e38aff3de6722",
+      "outputHash": "8a2728cbe0411a3c81dd0bcb578712c7ae12087ce1d226e897e6a40ae51c31b3"
+    },
+    {
+      "name": "sqlite3 nco.db: SELECT count(*) AS total FROM work_reports",
+      "exitCode": 0,
+      "durationMs": 79,
+      "commandHash": "44a3d4f3b62ca446ac2230a613aae1d851aed09aac1287e7731f075beb984daa",
+      "outputHash": "54c64d8bddbac9c7da4aebed36234da764df6248d9b19e0aea0990c0fc3ccf7a"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, task_id, actor_id, status, passed_ins",
+      "exitCode": 0,
+      "durationMs": 29,
+      "commandHash": "fd6bf025ce9dd375417ed7efbf1c0555ef5f79560802a46d1f8c5ed33d9f121f",
+      "outputHash": "9bb4da6304fcfad903439fdaefb92b70bcef5aa73ba92c1f36e1d16daac2f3b5"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, task_id, source_actor_id, status, cur",
+      "exitCode": 0,
+      "durationMs": 25,
+      "commandHash": "d5b00291413ae7187b3d05afed11dbe663dbd8d8c540301bda9a16fc83db8b19",
+      "outputHash": "9017471158ce24ac53d3fca0bf8e35933ee27e03497113a6b9b48b179c98251c"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT company_id, team_id, team_name, active, s",
+      "exitCode": 0,
+      "durationMs": 266,
+      "commandHash": "e77c434d7c6458addca5470bb2f3409cb6f63373d6a098c685abbc644dd4d022",
+      "outputHash": "5f43ee0cc2c2246844fd2dbb96e3ee6526ccaaeb63ba1c07e0e7c074c88af717"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, actor_id, status, created_at\n    FROM",
+      "exitCode": 0,
+      "durationMs": 78,
+      "commandHash": "ec314d49248fa955ba6dc24073739c79ee6ba04dc81417f4a6e75538b38461f3",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "sqlite3 nova-ax.db: SELECT id, loop_id, institution, iteration, stat",
+      "exitCode": 0,
+      "durationMs": 43,
+      "commandHash": "263dde8d03a4f3cb2f08068f1772b330be42e78791ea3177b7e59e9277757387",
+      "outputHash": "dba0adecf3143df12ac26ce19ddbdfa30b981068ac073e1e2157f755d658afbb"
+    },
+    {
+      "name": "shasum -a 256 evidence-bundle.json",
+      "exitCode": 0,
+      "durationMs": 90,
+      "commandHash": "78e90eb8ff95a2731dfc7dbe857722736dcf090b91e1e4cd2682528dcefe8259",
+      "outputHash": "0efb9b76c6002f030531cb23a3fc4ac36c59cfd70f3d12146c5079af59575f83"
+    }
+  ]
+}

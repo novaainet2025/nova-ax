@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-07-31T04:23:30.000Z",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-routing",
+  "subjectTaskId": "task_sRrMrDhYuVmZuCKs",
+  "auditTaskId": "task_tksy1FFoyRLGzYIk",
+  "directiveId": "vdir_3ee0fcb1-1417-490e-96ff-ef1eabf71091",
+  "newRun": {
+    "runId": "vrun_e7ae00b3-84fd-4439-9f90-94a87e7e389e",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_296bc404-f803-4c4e-acd7-16486dfb1f4a",
+    "actorId": "cursor-agent",
+    "createdAt": "2026-07-31T04:22:51.082Z"
+  },
+  "priorConsumedReceipt": {
+    "receiptId": "vrcpt_c5186266-0968-4abd-a4fa-284ee5a6cd27",
+    "consumptionId": "vuse_b9d6591a-0747-4628-990f-29f4c24a4941",
+    "consumedAt": "2026-07-31T03:48:23.823Z",
+    "priorRunId": "vrun_aa57f28f-40be-458c-89ad-44cc73d06f0e"
+  },
+  "ncoBinding": {
+    "httpStatus": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "completed"
+    },
+    "note": "Subject already completed with prior consumed receipt; new receipt unconsumed"
+  },
+  "subjectTask": {
+    "status": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_c5186266-0968-4abd-a4fa-284ee5a6cd27",
+    "completed_at": "2026-07-31 03:48:23"
+  },
+  "directive": {
+    "status": "completed",
+    "updatedAt": "2026-07-31T04:22:51.082Z"
+  },
+  "openRemediationLoops": 0,
+  "teamLoop": {
+    "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+    "status": "completed"
+  },
+  "workReport": {
+    "id": "wr_zoHgds4njFqTRNn2",
+    "status": "submitted",
+    "body_len": 1109,
+    "lateness_minutes": 76
+  },
+  "dryRun": {
+    "safeToSubmit": true,
+    "honest": "approved 6/6",
+    "counterfactualForcedSatisfied": "rejected",
+    "counterfactualCorruptedArtifact": "rejected"
+  },
+  "evidenceDir": "evidence/org_nco-command/team_gov-command-routing/2026-07-31/task_sRrMrDhYuVmZuCKs"
+}

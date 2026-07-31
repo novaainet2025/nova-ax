@@ -1,0 +1,645 @@
+{
+  "schema": "nova-ax/ui-ai-interaction-audit/1",
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ai-interaction-design",
+    "teamName": "AI 상호작용 설계팀",
+    "subjectTaskId": "task_wh8zk8d9NjmytbAf",
+    "auditTarget": "/Users/nova-ai/project/nco-dashboard"
+  },
+  "status": "final",
+  "collectedAt": "2026-07-30T15:26:49.917Z",
+  "sourceInventory": {
+    "fileCount": 20,
+    "totalLines": 15163,
+    "fileDigests": [
+      {
+        "path": "src/App.css",
+        "sha256": "ecb17ba5edc620af177232a82ac713798f2f14bb3e035d40d047ee23c8aad351",
+        "lines": 551
+      },
+      {
+        "path": "src/App.tsx",
+        "sha256": "af60af276c27b97ddaa2c77392d446f4cf021a523f4e4a8aeab7dfbe1f3f5b87",
+        "lines": 2412
+      },
+      {
+        "path": "src/components/Toast.tsx",
+        "sha256": "bf758f2754f0b619818b0311b10a2e714ca9d30ec2f3f353bb6e526ad5e97804",
+        "lines": 233
+      },
+      {
+        "path": "src/components/canvas/PhysicsGraph.tsx",
+        "sha256": "f1a4d304a496270f3de8a621543eb7f4a378fd2e083b2cbbb6a1f04036be7ee0",
+        "lines": 5253
+      },
+      {
+        "path": "src/components/canvas/clusterPacker.ts",
+        "sha256": "dd227a50452b35b851e5eca2c3b30eced76e123488309f14d46dc16304223347",
+        "lines": 163
+      },
+      {
+        "path": "src/components/modals/OrganizationModal.tsx",
+        "sha256": "c4f4d38605b1e7f39803eee8f84719d3614b374307be59be73dd30528a61d3aa",
+        "lines": 92
+      },
+      {
+        "path": "src/components/modals/TeamEditorModal.tsx",
+        "sha256": "a51508334f2b5d34b48184e4ff2c0be02fd35f1d59bfa339e0e5b15b33f41ba7",
+        "lines": 197
+      },
+      {
+        "path": "src/components/panels/ActivityTicker.tsx",
+        "sha256": "ddfd6639c51a5ab31645148948d1442817c927d04de97671a81b500833801c6b",
+        "lines": 150
+      },
+      {
+        "path": "src/components/panels/CollabPanel.tsx",
+        "sha256": "0f591c6813a493d5b1e4405413677d0dd1ec0b6a58001b95f45dc72d6aea0de5",
+        "lines": 572
+      },
+      {
+        "path": "src/components/panels/Collapsible.tsx",
+        "sha256": "2364a2d07e95cdcd0c90aaf2fab83ca04628b71f28fc663486856d7115dea69b",
+        "lines": 98
+      },
+      {
+        "path": "src/components/panels/CommunicationPanel.tsx",
+        "sha256": "09eb3319918d58d388b43748c82142a62ea29ec4635ea15436d15f96637f2e9e",
+        "lines": 172
+      },
+      {
+        "path": "src/components/panels/MacMemoryPanel.tsx",
+        "sha256": "a714f156f36e4165b57ae71f85bcd358342baa3bc05180e9f9446963e071f8d9",
+        "lines": 147
+      },
+      {
+        "path": "src/components/panels/RightPanel.tsx",
+        "sha256": "dc71dee5fca49e123f3b68c41e5dccbed409e09b4fd6b4d926049001c20b577c",
+        "lines": 2632
+      },
+      {
+        "path": "src/components/panels/SparklineChart.tsx",
+        "sha256": "2568cf99a43e69f2321456d49fb2e03a988882a72af61d02f05e8155c033ca3b",
+        "lines": 210
+      },
+      {
+        "path": "src/hooks/useNCOGraph.ts",
+        "sha256": "038cd3e42dba5c2421997b294205bb1910671554727db7781232fdb5cebe0dd9",
+        "lines": 1189
+      },
+      {
+        "path": "src/main.tsx",
+        "sha256": "0f545c99f35ddf8b209a6e766799486fe1fded9822a139106e2ad67449649741",
+        "lines": 13
+      },
+      {
+        "path": "src/pages/GoalsPage.tsx",
+        "sha256": "0c560eaba300f6f24f3be2475c66db283ea0b4214b797a37eb331f5199b068d2",
+        "lines": 225
+      },
+      {
+        "path": "src/pages/PerformancePage.tsx",
+        "sha256": "cbbe21c6e0b87dbf6bd5c7b1ad125af69e2c7a4405db3bf78a7a5f1f59a6dc9a",
+        "lines": 268
+      },
+      {
+        "path": "src/pages/WorkReportsPage.tsx",
+        "sha256": "b49a00cd35bac75256787b6fd5767e22e620dd05a0b5199cb3dcc004ae12ae1f",
+        "lines": 350
+      },
+      {
+        "path": "src/types/index.ts",
+        "sha256": "673822240da211a8bd6f3d7c509e797d4aa38e9ddcbb542540bd903c9ce4eab6",
+        "lines": 236
+      }
+    ],
+    "treeDigest": "79e71f5eabe135eab1d15b21a04545e0490f01da9d3fde15bbd803d0723be406"
+  },
+  "dimensions": [
+    {
+      "id": "capability-limit-disclosure",
+      "label": "AI 능력·한계 고지",
+      "hits": 318,
+      "fileCount": 11,
+      "files": [
+        "src/App.css",
+        "src/App.tsx",
+        "src/components/Toast.tsx",
+        "src/components/canvas/PhysicsGraph.tsx",
+        "src/components/modals/TeamEditorModal.tsx",
+        "src/components/panels/ActivityTicker.tsx",
+        "src/components/panels/CollabPanel.tsx",
+        "src/components/panels/CommunicationPanel.tsx",
+        "src/components/panels/RightPanel.tsx",
+        "src/hooks/useNCOGraph.ts",
+        "src/types/index.ts"
+      ],
+      "citations": [
+        {
+          "ref": "src/App.css:395",
+          "snippet": ".graph-empty-state.is-unavailable { border-left: 3px solid #f59e0b; }"
+        },
+        {
+          "ref": "src/App.css:403",
+          "snippet": ".graph-empty-state.is-unavailable .graph-empty-state-kicker { color: #fbbf24; }"
+        },
+        {
+          "ref": "src/App.tsx:29",
+          "snippet": "'claude-code', 'codex', 'opencode', 'cursor-agent', 'copilot',"
+        },
+        {
+          "ref": "src/App.tsx:216",
+          "snippet": "agentId: typeof msg.agentId === 'string' ? msg.agentId : undefined,"
+        },
+        {
+          "ref": "src/App.tsx:346",
+          "snippet": "const healthy = agents.filter(a => a.status !== 'error' && a.status !== 'offline').length;"
+        },
+        {
+          "ref": "src/App.tsx:357",
+          "snippet": "(t.assigned_to ?? t.provider ?? '').toLowerCase().includes(q) ||"
+        },
+        {
+          "ref": "src/App.tsx:426",
+          "snippet": "// 기존 fleet 호스트 중 유효 agent가 0개인 경우 합성 agent 주입 (kangnote 등)"
+        },
+        {
+          "ref": "src/App.tsx:536",
+          "snippet": "const transportStatus = dataState === 'unavailable'"
+        },
+        {
+          "ref": "src/App.tsx:559",
+          "snippet": "// 1. allFleetHostNames: 세션 host 귀속 판정용 (세션명 패턴 제외, agent 유무 무관)"
+        },
+        {
+          "ref": "src/App.tsx:561",
+          "snippet": "// 2. validFleetHostList: 실제 fleet agent 노드 생성용 (유효 agent 있는 호스트만)"
+        },
+        {
+          "ref": "src/App.tsx:570",
+          "snippet": "// — 로컬 provider 12종이 이미 이 머신을 대표 (이중 계상 방지)"
+        },
+        {
+          "ref": "src/App.tsx:578",
+          "snippet": "// provider 노드의 host가 비어있음 → 모두 로컬 프로바이더"
+        }
+      ]
+    },
+    {
+      "id": "prompt-input",
+      "label": "프롬프트·지시 입력",
+      "hits": 36,
+      "fileCount": 6,
+      "files": [
+        "src/App.tsx",
+        "src/components/canvas/PhysicsGraph.tsx",
+        "src/components/modals/OrganizationModal.tsx",
+        "src/components/modals/TeamEditorModal.tsx",
+        "src/components/panels/RightPanel.tsx",
+        "src/types/index.ts"
+      ],
+      "citations": [
+        {
+          "ref": "src/App.tsx:74",
+          "snippet": "toast({ type: 'error', message: `태스크 실패: ${(t.prompt ?? '').slice(0, 50)}`, duration: 8000 });"
+        },
+        {
+          "ref": "src/App.tsx:356",
+          "snippet": "t.prompt?.toLowerCase().includes(q) ||"
+        },
+        {
+          "ref": "src/App.tsx:732",
+          "snippet": "label: (t.prompt ?? '').slice(0, 60),"
+        },
+        {
+          "ref": "src/App.tsx:736",
+          "snippet": "fullPrompt: t.prompt ?? '',"
+        },
+        {
+          "ref": "src/App.tsx:1409",
+          "snippet": "const label = (t.prompt ?? '').replace(/\\s+/g, ' ').slice(0, 28);"
+        },
+        {
+          "ref": "src/App.tsx:1574",
+          "snippet": "label: (t.prompt ?? '').trim().replace(/\\s+/g, ' ').slice(0, 24),"
+        },
+        {
+          "ref": "src/App.tsx:1575",
+          "snippet": "fullPrompt: (t.prompt ?? '').trim(),"
+        },
+        {
+          "ref": "src/App.tsx:2360",
+          "snippet": "{task.prompt?.slice(0, 80) ?? '(프롬프트 없음)'}"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:153",
+          "snippet": "const prompt = d.currentTask.trim().replace(/\\s+/g, ' ');"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:154",
+          "snippet": "const slicedPrompt = prompt.length > 60 ? prompt.slice(0, 60) + '…' : prompt;"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:5199",
+          "snippet": "· {t.prompt?.slice(0, 50)}"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:5211",
+          "snippet": "· {t.prompt?.slice(0, 50)}"
+        }
+      ]
+    },
+    {
+      "id": "generation-result",
+      "label": "생성 결과 표출",
+      "hits": 74,
+      "fileCount": 16,
+      "files": [
+        "src/App.css",
+        "src/App.tsx",
+        "src/components/Toast.tsx",
+        "src/components/canvas/PhysicsGraph.tsx",
+        "src/components/modals/OrganizationModal.tsx",
+        "src/components/modals/TeamEditorModal.tsx",
+        "src/components/panels/CollabPanel.tsx",
+        "src/components/panels/Collapsible.tsx",
+        "src/components/panels/CommunicationPanel.tsx",
+        "src/components/panels/MacMemoryPanel.tsx",
+        "src/components/panels/RightPanel.tsx",
+        "src/hooks/useNCOGraph.ts",
+        "src/pages/GoalsPage.tsx",
+        "src/pages/PerformancePage.tsx",
+        "src/pages/WorkReportsPage.tsx",
+        "src/types/index.ts"
+      ],
+      "citations": [
+        {
+          "ref": "src/App.css:308",
+          "snippet": ".graph-layout-controls output { color: #7dd3fc; text-align: right; }"
+        },
+        {
+          "ref": "src/App.css:378",
+          "snippet": "justify-content: center;"
+        },
+        {
+          "ref": "src/App.tsx:59",
+          "snippet": "toast({ type: 'error', message: `${a.name} 오류 발생${a.health?.lastError ? ': ' + a.health.lastError.slice(0, 60) : ''}` });"
+        },
+        {
+          "ref": "src/App.tsx:61",
+          "snippet": "toast({ type: 'info', message: `${a.name} 작업 시작${a.currentTask ? ': ' + a.currentTask.slice(0, 40) : ''}`, duration: 3000 });"
+        },
+        {
+          "ref": "src/App.tsx:74",
+          "snippet": "toast({ type: 'error', message: `태스크 실패: ${(t.prompt ?? '').slice(0, 50)}`, duration: 8000 });"
+        },
+        {
+          "ref": "src/App.tsx:487",
+          "snippet": "for (const message of isMessages) {"
+        },
+        {
+          "ref": "src/App.tsx:488",
+          "snippet": "const target = message.to?.trim().toLowerCase();"
+        },
+        {
+          "ref": "src/App.tsx:491",
+          "snippet": "latestTs = Math.max(latestTs, parseNcoTs(message.ts));"
+        },
+        {
+          "ref": "src/App.tsx:1366",
+          "snippet": "// done:/answer: = 작업 완료/진행 증거, status:idle만 제외"
+        },
+        {
+          "ref": "src/App.tsx:2074",
+          "snippet": "<span>간격</span><output>{graphLayoutControls.spacing}%</output>"
+        },
+        {
+          "ref": "src/App.tsx:2080",
+          "snippet": "<span>움직임</span><output>{graphLayoutControls.motion}%</output>"
+        },
+        {
+          "ref": "src/App.tsx:2086",
+          "snippet": "<span>크기</span><output>{graphLayoutControls.size}%</output>"
+        }
+      ]
+    },
+    {
+      "id": "grounding-evidence",
+      "label": "근거·출처 연결",
+      "hits": 88,
+      "fileCount": 6,
+      "files": [
+        "src/App.tsx",
+        "src/components/canvas/PhysicsGraph.tsx",
+        "src/components/panels/CommunicationPanel.tsx",
+        "src/components/panels/RightPanel.tsx",
+        "src/hooks/useNCOGraph.ts",
+        "src/types/index.ts"
+      ],
+      "citations": [
+        {
+          "ref": "src/App.tsx:709",
+          "snippet": "subagents.filter(subagent => subagent.source === 'nco-task').map(subagent => subagent.id)"
+        },
+        {
+          "ref": "src/App.tsx:721",
+          "snippet": "const taskId = `task:${t.id}`;"
+        },
+        {
+          "ref": "src/App.tsx:725",
+          "snippet": "id: taskId,"
+        },
+        {
+          "ref": "src/App.tsx:743",
+          "snippet": "source: t.assigned_to,"
+        },
+        {
+          "ref": "src/App.tsx:744",
+          "snippet": "target: taskId,"
+        },
+        {
+          "ref": "src/App.tsx:768",
+          "snippet": "const nodeId = `subagent:${subagent.source ?? 'native'}:${subagent.id}`;"
+        },
+        {
+          "ref": "src/App.tsx:802",
+          "snippet": "source: subagent.source ?? 'native',"
+        },
+        {
+          "ref": "src/App.tsx:813",
+          "snippet": "const source = parentNativeNodeId"
+        },
+        {
+          "ref": "src/App.tsx:815",
+          "snippet": "if (source === nodeId || (!providerPosMap.has(source) && !source.startsWith('task:') && !source.startsWith('subagent:'))) {"
+        },
+        {
+          "ref": "src/App.tsx:819",
+          "snippet": "id: `e-subagent-${subagent.source ?? 'native'}-${subagent.id}`,"
+        },
+        {
+          "ref": "src/App.tsx:820",
+          "snippet": "source,"
+        },
+        {
+          "ref": "src/App.tsx:865",
+          "snippet": "source: sessNode?.id ?? 'claude-code',"
+        }
+      ]
+    },
+    {
+      "id": "uncertainty-state",
+      "label": "불확실성·상태 노출",
+      "hits": 546,
+      "fileCount": 17,
+      "files": [
+        "src/App.css",
+        "src/App.tsx",
+        "src/components/Toast.tsx",
+        "src/components/canvas/PhysicsGraph.tsx",
+        "src/components/canvas/clusterPacker.ts",
+        "src/components/modals/OrganizationModal.tsx",
+        "src/components/modals/TeamEditorModal.tsx",
+        "src/components/panels/ActivityTicker.tsx",
+        "src/components/panels/CollabPanel.tsx",
+        "src/components/panels/CommunicationPanel.tsx",
+        "src/components/panels/MacMemoryPanel.tsx",
+        "src/components/panels/RightPanel.tsx",
+        "src/hooks/useNCOGraph.ts",
+        "src/pages/GoalsPage.tsx",
+        "src/pages/PerformancePage.tsx",
+        "src/pages/WorkReportsPage.tsx",
+        "src/types/index.ts"
+      ],
+      "citations": [
+        {
+          "ref": "src/App.css:266",
+          "snippet": ".graph-communication-status {"
+        },
+        {
+          "ref": "src/App.css:276",
+          "snippet": ".graph-communication-status-title { display: flex; gap: 8px; color: #26c6da; letter-spacing: .6px; }"
+        },
+        {
+          "ref": "src/App.css:277",
+          "snippet": ".graph-communication-status-title span:last-child { color: #65758a; }"
+        },
+        {
+          "ref": "src/App.css:278",
+          "snippet": ".graph-communication-status > div:last-child { display: flex; gap: 7px; }"
+        },
+        {
+          "ref": "src/App.css:372",
+          "snippet": "/* ── Loading ───────────────────────── */"
+        },
+        {
+          "ref": "src/App.css:373",
+          "snippet": ".loading-overlay {"
+        },
+        {
+          "ref": "src/App.css:422",
+          "snippet": ".loading-text {"
+        },
+        {
+          "ref": "src/App.tsx:57",
+          "snippet": "if (prevStatus && prevStatus !== a.status) {"
+        },
+        {
+          "ref": "src/App.tsx:58",
+          "snippet": "if (a.status === 'error') {"
+        },
+        {
+          "ref": "src/App.tsx:59",
+          "snippet": "toast({ type: 'error', message: `${a.name} 오류 발생${a.health?.lastError ? ': ' + a.health.lastError.slice(0, 60) : ''}` });"
+        },
+        {
+          "ref": "src/App.tsx:60",
+          "snippet": "} else if (a.status === 'working' && prevStatus !== 'working') {"
+        },
+        {
+          "ref": "src/App.tsx:64",
+          "snippet": "prev.set(a.id, a.status);"
+        }
+      ]
+    },
+    {
+      "id": "safety-approval-flow",
+      "label": "안전 경계·사람 승인/수정 흐름",
+      "hits": 52,
+      "fileCount": 11,
+      "files": [
+        "src/components/Toast.tsx",
+        "src/components/canvas/PhysicsGraph.tsx",
+        "src/components/canvas/clusterPacker.ts",
+        "src/components/modals/OrganizationModal.tsx",
+        "src/components/modals/TeamEditorModal.tsx",
+        "src/components/panels/CollabPanel.tsx",
+        "src/components/panels/RightPanel.tsx",
+        "src/components/panels/SparklineChart.tsx",
+        "src/hooks/useNCOGraph.ts",
+        "src/pages/GoalsPage.tsx",
+        "src/pages/PerformancePage.tsx"
+      ],
+      "citations": [
+        {
+          "ref": "src/components/Toast.tsx:189",
+          "snippet": "timersRef.current.delete(id);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:734",
+          "snippet": "next.delete(groupId);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:735",
+          "snippet": "collapsedGroupCentersRef.current.delete(groupId);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:755",
+          "snippet": "next.delete(node.id);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:756",
+          "snippet": "collapsedGroupCentersRef.current.delete(node.id);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:766",
+          "snippet": "next.delete(sessionGroupKey);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:767",
+          "snippet": "collapsedGroupCentersRef.current.delete(sessionGroupKey);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:781",
+          "snippet": "next.delete(hostGroupKey);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:782",
+          "snippet": "collapsedGroupCentersRef.current.delete(hostGroupKey);"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:1675",
+          "snippet": "simRef.current?.stop();"
+        },
+        {
+          "ref": "src/components/canvas/PhysicsGraph.tsx:3942",
+          "snippet": "sim.stop();"
+        },
+        {
+          "ref": "src/components/canvas/clusterPacker.ts:57",
+          "snippet": "function enclosingRadius(layout: readonly PlacedCluster[]): number {"
+        }
+      ]
+    }
+  ],
+  "coveredDimensions": 6,
+  "totalDimensions": 6,
+  "typecheck": {
+    "command": "npx --no-install tsc --noEmit -p tsconfig.json",
+    "cwd": "/Users/nova-ai/project/nco-dashboard",
+    "exitCode": 0,
+    "durationMs": 7429,
+    "outputSha256": "efefc15c24ee8645a3f5f6958389db729c1577eb6b32aeac4caab2a86d90daa3",
+    "outputBytes": 11
+  },
+  "apiProbe": [
+    {
+      "name": "dashboard-root",
+      "url": "http://127.0.0.1:5173/",
+      "status": 200,
+      "ok": true,
+      "bytes": 599,
+      "bodySha256": "8f29095e43c42c600648c888856d544ca19ada9e3d3fc1c77b42bacb3d1e5015",
+      "durationMs": 45
+    },
+    {
+      "name": "nco-api-health",
+      "url": "http://localhost:6200/api/health",
+      "status": 200,
+      "ok": true,
+      "bytes": 202,
+      "bodySha256": "13f142dd22d822f8f3a87785a7cd03459b609f3ddb94464274bcc8fd56a8fda0",
+      "durationMs": 9
+    },
+    {
+      "name": "nova-ax-api-health",
+      "url": "http://localhost:6300/api/health",
+      "status": 200,
+      "ok": true,
+      "bytes": 354897,
+      "bodySha256": "e8830672c716e63f54a5c31d1f977d6743bde498821dd96d2b53e5485753de8e",
+      "durationMs": 19
+    }
+  ],
+  "reachableEndpoints": 3,
+  "corsCheck": {
+    "status": 200,
+    "accessControlAllowOrigin": null,
+    "allowsDashboardOrigin": false
+  },
+  "browserProbe": {
+    "reportPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-probe-report.json",
+    "reportSha256": "f657cd6d47c55ffe2a8f5b6603e85255e892b580f360223d8d4e8823353f8afe",
+    "httpStatus": 200,
+    "durationMs": 48121,
+    "stepCount": 5,
+    "counts": {
+      "promptInputAffordances": 1,
+      "humanApprovalAffordances": 1,
+      "safetyBoundaryAffordances": 2,
+      "uncertaintyVocabulary": 11,
+      "groundingEvidenceVocabulary": 11,
+      "disclosedAgentIdentities": 11
+    },
+    "maxAriaLive": 0,
+    "labelCoverage": {
+      "ratio": 0.40425531914893614,
+      "step": "03-overlays-opened"
+    },
+    "consoleErrorCount": 5,
+    "screenshots": [
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/01-desktop-default.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/02-after-tab-focus.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/03-overlays-opened.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/04-tablet-1024.png",
+      "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/05-mobile-390.png"
+    ]
+  },
+  "findings": [
+    {
+      "id": "no-aria-live-for-ai-updates",
+      "severity": "high",
+      "dimension": "uncertainty-state",
+      "statement": "AI 작업 상태·생성 결과가 비동기로 갱신되지만 aria-live 라이브 리전이 0개라 스크린리더 사용자에게 변화가 고지되지 않는다.",
+      "observed": "aria-live regions = 0 (5개 뷰 상태 전부)",
+      "evidence": "browser-probe-report.json .steps[].inventory.ariaLiveRegions"
+    },
+    {
+      "id": "low-control-label-coverage",
+      "severity": "high",
+      "dimension": "safety-approval-flow",
+      "statement": "오버레이가 열린 상태에서 접근 가능한 이름이 없는 컨트롤이 과반이라, 사람 승인·수정 조작의 대상이 프로그램적으로 식별되지 않는다.",
+      "observed": "label coverage = 40.4% at step 03-overlays-opened",
+      "evidence": "browser-probe-summary.json .labelCoverage"
+    },
+    {
+      "id": "work-report-surface-cors-blocked",
+      "severity": "high",
+      "dimension": "grounding-evidence",
+      "statement": "업무보고 근거 데이터(/api/work-reports/range)가 127.0.0.1:5173 오리진에서 CORS로 차단되어, 생성 결과의 근거 표면이 런타임에 비어 있다.",
+      "observed": "Access-Control-Allow-Origin = (absent); browser console errors = 5",
+      "evidence": "browser-probe-summary.json .consoleErrors + api-cors-check"
+    },
+    {
+      "id": "sparse-prompt-input-affordance",
+      "severity": "medium",
+      "dimension": "prompt-input",
+      "statement": "렌더된 화면에서 사람이 AI에 지시를 입력할 수 있는 컨트롤이 극소수로, 프롬프트 입력 흐름이 UI에 거의 노출되지 않는다.",
+      "observed": "prompt-input affordances = 1 (팀 생성)",
+      "evidence": "browser-probe-summary.json .dimensions.promptInputAffordances"
+    }
+  ],
+  "findingCount": 4,
+  "verdictOnAuditedSurface": "defects-open"
+}

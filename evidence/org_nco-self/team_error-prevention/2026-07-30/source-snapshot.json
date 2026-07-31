@@ -1,0 +1,99 @@
+{
+  "schema": "nova-ax.audit-source-snapshot.v1",
+  "collectedAt": "2026-07-30T10:54:29.371Z",
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "team_error-prevention",
+    "novaAxScope": {
+      "company_id": "org_nco-self",
+      "team_id": "team_error-prevention",
+      "team_name": "중복에러방지팀",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-07-30T10:50:54.821Z"
+    },
+    "team": {
+      "id": "team_error-prevention",
+      "organization_id": "org_nco-self",
+      "name": "중복에러방지팀",
+      "description": "실패/에러 분석 및 중복에러 방지 룰 설계. False Report 방지.",
+      "lead": "cursor-agent",
+      "charter": "자동 감사(auto-audit) 로그와 tasks 실패 패턴을 분석하여 중복 발생하는 에러를 차단하는 룰(Circuit Breaker/Gate)을 갱신하고, False Report 여부를 교차 검증하여 보고서의 신뢰도 향상.",
+      "is_active": 1
+    }
+  },
+  "directiveTask": {
+    "id": "task_Uqdey7BO9DgzF_w_",
+    "status": "completed",
+    "assigned_to": "ollama",
+    "team_id": "team_error-prevention",
+    "priority": 5,
+    "created_at": "2026-07-30 04:23:17",
+    "updated_at": "2026-07-30 05:01:30"
+  },
+  "latestSubmittedWorkReport": {
+    "id": "wr_RuVWx5we4XQWHojn",
+    "report_date": "2026-07-30",
+    "report_slot": "pm",
+    "status": "submitted",
+    "source_task_id": "task_2GAzQpa-yXYGRDCC",
+    "submitted_at": "2026-07-30T05:15:19.000Z",
+    "title": "2026년 7월 30일 오후 업무보고 — 중복에러방지팀",
+    "summary_json": "{\"source\":\"auto-ingest\",\"task_id\":\"task_2GAzQpa-yXYGRDCC\"}",
+    "created_at": "2026-07-30 05:01:08",
+    "updated_at": "2026-07-30 05:15:39",
+    "bodySha256": "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322",
+    "bodyBytes": 6375
+  },
+  "taskStatusCounts": [
+    {
+      "status": "assigned",
+      "count": 1
+    },
+    {
+      "status": "cancelled",
+      "count": 37
+    },
+    {
+      "status": "completed",
+      "count": 107
+    },
+    {
+      "status": "failed",
+      "count": 33
+    },
+    {
+      "status": "running",
+      "count": 1
+    }
+  ],
+  "teamRunner": {
+    "path": "/Users/nova-ai/project/nco/data/team-runner/team_error-prevention-2026-07-30.md",
+    "sha256": "4b18c39419357ee10a9dae5492ea8fb4277fceb5ab0e644b8a1979b1d74a3ea5",
+    "bytes": 7800
+  },
+  "dupErrorAudit": {
+    "path": "/Users/nova-ai/project/nco/data/error-prevention/tech-port-02-safety-license-cycle5-dup-error-audit-2026-07-30.json",
+    "sha256": "66676691056c0037856dfcc6a64392c6081492c58c1c4e9c9f15cb9a4bceb678",
+    "bytes": 11777
+  },
+  "verificationStateBefore": {
+    "priorRuns": [],
+    "openRemediationLoops": [],
+    "directives": [
+      {
+        "id": "vdir_564fa0c0-d20d-429e-aacd-a2d5e21f7e70",
+        "type": "audit_required",
+        "status": "dispatched",
+        "loop_id": "",
+        "work_report_id": "audit_req_org_nco-self_team_error-prevention",
+        "task_id": "task_sH4N4OXEjwxVZYFP",
+        "attempt_count": 2,
+        "dispatched_at": "2026-07-30T10:44:38.758Z",
+        "last_error": null,
+        "created_at": "2026-07-30T04:14:12.072Z",
+        "updated_at": "2026-07-30T10:44:38.758Z"
+      }
+    ]
+  }
+}

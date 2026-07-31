@@ -1,0 +1,199 @@
+{
+  "taskId": "audit_req_org_technology-porting_team_tech-port-07-value-gate-report",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-07-value-gate-report",
+  "actorId": "nova-ax-tech-port-07-scope-auditor",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-07-value-gate-report/audit-task_WrFbtRRACN6ZX9jZ-20260731/audit-report.md",
+    "expectedSha256": "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "artifact-coverage-checker",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:36:54.618Z",
+      "evidenceHash": "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a"
+    }
+  },
+  "measurements": [
+    {
+      "name": "scope-integrity-assertions-unadjudicated",
+      "unit": "assertions",
+      "baseline": 13,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 13,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "scope-claims-adjudicator",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:54.618Z",
+        "evidenceHash": "dbb5650c89da4de84e9db006ac697a5b6ea8353f5e1ecee04277eb5afdf6258a"
+      }
+    },
+    {
+      "name": "audit-findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 7,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "artifact-coverage-checker",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:54.618Z",
+        "evidenceHash": "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defects",
+      "baseline": 59,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "bundle-selfcheck",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:55.530Z",
+        "evidenceHash": "1fd93e6383a028f32648bf08a8378c7f84a2647e393b6da33883306c87de2c11"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "ledger-probe",
+      "exitCode": 0,
+      "durationMs": 192,
+      "commandHash": "8874e40aa3cdc1d46d486d648d6266bdcf571c582bd44a2e3e4e201080f5a1c1",
+      "outputHash": "db2570c3955d62030bd42bddf0fcee89bbd16ee6af52589ea9a1e7006bc99584",
+      "provenance": {
+        "kind": "ci",
+        "producer": "scope-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:54.811Z",
+        "evidenceHash": "db2570c3955d62030bd42bddf0fcee89bbd16ee6af52589ea9a1e7006bc99584"
+      }
+    },
+    {
+      "name": "fs-probe",
+      "exitCode": 0,
+      "durationMs": 91,
+      "commandHash": "b2adc8a65f91203a4b3eeebad73ee526c39d3e0e6ce040f8f8865a6a8b0211ee",
+      "outputHash": "40f359091acadff992a1aedde5afa69b1f07fdb0fa846ed7dd0a5510ead3e574",
+      "provenance": {
+        "kind": "ci",
+        "producer": "scope-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:54.902Z",
+        "evidenceHash": "40f359091acadff992a1aedde5afa69b1f07fdb0fa846ed7dd0a5510ead3e574"
+      }
+    },
+    {
+      "name": "nco-probe",
+      "exitCode": 0,
+      "durationMs": 437,
+      "commandHash": "a063baf1fbe1e3f807478149da9b8e861bc211011bf9bda80d8f84750c1b75a1",
+      "outputHash": "b9d5f3152efd2d8241c5d1207ee74136700af9f6550a70712801da46981d0503",
+      "provenance": {
+        "kind": "ci",
+        "producer": "scope-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:55.339Z",
+        "evidenceHash": "b9d5f3152efd2d8241c5d1207ee74136700af9f6550a70712801da46981d0503"
+      }
+    },
+    {
+      "name": "scope-digest-scan",
+      "exitCode": 0,
+      "durationMs": 75,
+      "commandHash": "410d7a5db254ffdd5284c91cfbecf7f8eb63a053ad75f9111dcdf8410d6fe676",
+      "outputHash": "4d57bd1f2849a3f648a0bbda632a63162d624e213ecf2711f611d362f3bcaf84",
+      "provenance": {
+        "kind": "ci",
+        "producer": "scope-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:55.414Z",
+        "evidenceHash": "4d57bd1f2849a3f648a0bbda632a63162d624e213ecf2711f611d362f3bcaf84"
+      }
+    },
+    {
+      "name": "harness-replay",
+      "exitCode": 0,
+      "durationMs": 104,
+      "commandHash": "d73fd8caecac8e4fec0f1dfdca39c378f624d1eec179fdcb431d16c682aa762a",
+      "outputHash": "98ffd6e15a899d1f113e0f3ce8e441d5b0c9647124f21c2e1704ecf438f4f3aa",
+      "provenance": {
+        "kind": "ci",
+        "producer": "scope-audit-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:36:55.519Z",
+        "evidenceHash": "98ffd6e15a899d1f113e0f3ce8e441d5b0c9647124f21c2e1704ecf438f4f3aa"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "1fd93e6383a028f32648bf08a8378c7f84a2647e393b6da33883306c87de2c11",
+    "provenance": {
+      "kind": "ci",
+      "producer": "bundle-selfcheck",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:36:55.530Z",
+      "evidenceHash": "1fd93e6383a028f32648bf08a8378c7f84a2647e393b6da33883306c87de2c11"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-scope-assertions-adjudicated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "dbb5650c89da4de84e9db006ac697a5b6ea8353f5e1ecee04277eb5afdf6258a",
+        "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a"
+      ]
+    },
+    {
+      "id": "req-findings-recorded-in-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a"
+      ]
+    },
+    {
+      "id": "req-bundle-binding-defect-free",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1fd93e6383a028f32648bf08a8378c7f84a2647e393b6da33883306c87de2c11"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "scope-claims-adjudicator",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:36:54.618Z",
+      "evidenceHash": "8a57fab6a4cf2365ef1ed8b256f6c2bb2c2775d26524aabcae93b613ec3ce235"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "감사 산출물은 마크다운 원장 기록이며 UI 표면이 없다",
+    "provenance": {
+      "kind": "ci",
+      "producer": "scope-audit-probe-runner",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:36:54.618Z",
+      "evidenceHash": "06f113aa4b8c03918528f518b01f795d94b3c71db022939ced3c4b04ca5f511a"
+    }
+  }
+}

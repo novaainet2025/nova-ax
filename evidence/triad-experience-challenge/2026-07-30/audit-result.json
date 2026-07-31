@@ -1,0 +1,186 @@
+{
+  "auditCompletedAt": "2026-07-30T05:04:32.524Z",
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "team_triad-experience-challenge",
+    "taskId": "task_iHg_Nl9p62dNCZJj"
+  },
+  "commandOutputs": {
+    "dbPath": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+    "health": "{\"healthy\":true,\"version\":\"1.1.0\",\"agents\":35,\"db\":\"sqlite\",\"uptime\":3009028,\"ncoSync\":{\"lastEventSeq\":0,\"lastSyncAt\":1785384852150,\"ncoConnected\":true,\"syncErrors\":0,\"totalSynced\":662},\"engines\":{\"cu",
+    "oversight": "{\"commander\":\"Supreme Verification Commander\",\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":0,\"approved\":0,\"rejected\":0,\"pending\":0,\"consumedReceipts\":0,\"activeScopes\":1,\"compliantScopes\":0,\"unverifiedScopes\":1,\"failedScopes\":0,\"activeRemediationLoops\":0,\"completedRemediationLoops\":0,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":0,\"dispatchedDirectives\":1,\"completedDirectives\":0,\"cancelledDirectives\":0},\"scopes\":[],\"historicalRejectedRuns\":[],\"failureQueue\":[],\"unverifiedScopeQueue\":[{\"companyId\":\"org_nco-triad-ultra\",\"teamId\":\"team_triad-experience-challenge\",\"teamName\":\"Triad Experience Challenge\",\"scopeType\":\"team\",\"latestStatus\":null,\"unresolvedFailures\":0,\"lastSeenAt\":\"2026-07-30T04:59:16.748Z\"}],\"remediationLoops\":[],\"nextActions\":[],\"directives\":[{\"id\":\"vdir_8920e4d5-c282-4d48-9068-aaee833582c8\",\"companyId\":\"org_nco-triad-ultra\",\"teamId\":\"team_triad-experience-challenge\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"dispatched\",\"workReportId\":\"audit_req_org_nco-triad-ultra_team_triad-experience-challenge\",\"taskId\":\"task_iHg_Nl9p62dNCZJj\",\"dispatchedAt\":\"2026-07-30T04:27:17.196Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-30T04:59:16.785Z\"}}",
+    "runsQuery": "",
+    "loopsQuery": "",
+    "testVerification": "\n> nova-ax@0.1.0 test:verification\n> npm run test:verification:unit && npm run test:verification:http\n\n\n> nova-ax@0.1.0 test:verification:unit\n> node --import tsx --test src/core/verification-authority.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts\n\n▶ SupremeVerificationAuthority\n  ✔ 1. 자기보고 95점만 있는 경우 거부 (197.772458ms)\n  ✔ 2. 며칠 된 draft 거부 (6.038083ms)\n  ✔ 3. 저품질 content 거부 (4.180083ms)\n  ✔ 4. 테스트 미실행/exitCode!=0 거부 (4.406125ms)\n  ✔ 5. 5/6 통과 거부 (3.28775ms)\n  ✔ 6. 6/6 실제 증거만 승인 (1.887459ms)\n  ✔ 7. receipt task/subject 재사용 거부 (1.761583ms)\n  ✔ 8. 변조 receipt 거부 (1.014416ms)\n  ✔ 9. (a) & (b) 회사+팀 scope sync 및 누락 audit_required 지시 생성 (6.70125ms)\n  ✔ 10. 감사 지시는 실제 NCO task 응답만 dispatched 처리하고 실패는 백오프한다 (4.104ms)\n  ✔ 11. (d) 반려→자동 루프→새 6/6 승인→영수증 소비 완료 흐름 (2.518792ms)\n  ✔ 12. 기존 directive DB를 재시작하면 retry/backoff schema가 자동 이관된다 (2.555792ms)\n  ✔ 13. 미래 회사·팀은 registry 동기화 전 영수증 소비가 차단된다 (2.185041ms)\n  ✔ 14. 재시작은 기존 활성 loop의 누락 directive를 역보정하고 발행 상태를 보존한다 (2.960791ms)\n✔ SupremeVerificationAuthority (251.489083ms)\nℹ tests 14\nℹ suites 1\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1664.676583\nverification-authority: 28 assertions passed\nverified scenarios: claim-only, stale draft, thin content, 5/6, 6/6, subject binding, single-use, tamper detection, direct file hash, active-scope denominator\nverification-loop: remediation start/attempt/continue/complete/exhausted/reject assertions passed\nverified scenarios: automatic reject-to-loop/restart reconciliation, 2/6 deterministic actions, bindings, chronology, SHA-256 evidence links, global run uniqueness, receipt boundary, oversight, legacy migration\n\n> nova-ax@0.1.0 test:verification:http\n> node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts\n\nverification-http: unverified=409, six-of-six=approved, completion=200, replay=409\nverification-loop-http: auto-start=200, duplicate-start=409, get=200, wrong-actor=409, attempt=200/completed, reuse=409\n{\"runId\":\"vrun_29711567-bd94-412c-b4cb-d2d786459bde\",\"receiptId\":\"vrcpt_347f2d00-b9a7-43b9-bc35-689044513dd5\",\"remediationLoopId\":\"vloop_e38ae69f-c832-4171-9048-add87e3ebef5\",\"completedDelta\":1,\"consumedReceipts\":1,\"completedRemediationLoops\":1}\nverification-loop-http(auto-start off): start=200, overflow=400, unknown-run=404, approved-source=409, duplicate-start=409, get=200/404, attempt=200/iteration-2, replay=409, exhausted=200, terminal-reuse=409\n{\"loopId\":\"vloop_faa41fdc-1f43-4337-8f9f-60e9cf65e7b4\",\"startedActions\":5,\"iterationAfterFirstAttempt\":2,\"finalStatus\":\"exhausted\",\"exhaustedRemediationLoops\":1}\nverification-readiness-http: scopeRegistryReady=false, completion=409\n",
+    "oversightAfter": "{\"commander\":\"Supreme Verification Commander\",\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":1,\"approved\":1,\"rejected\":0,\"pending\":0,\"consumedReceipts\":1,\"activeScopes\":1,\"compliantScopes\":1,\"unverifiedScopes\":0,\"failedScopes\":0,\"activeRemediationLoops\":0,\"completedRemediationLoops\":0,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":0,\"dispatchedDirectives\":0,\"completedDirectives\":1,\"cancelledDirectives\":0},\"scopes\":[{\"companyId\":\"org_nco-triad-ultra\",\"teamId\":\"team_triad-experience-challenge\",\"total\":1,\"approved\":1,\"rejected\":0}],\"historicalRejectedRuns\":[],\"failureQueue\":[],\"unverifiedScopeQueue\":[],\"remediationLoops\":[],\"nextActions\":[],\"directives\":[{\"id\":\"vdir_8920e4d5-c282-4d48-9068-aaee833582c8\",\"companyId\":\"org_nco-triad-ultra\",\"teamId\":\"team_triad-experience-challenge\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"completed\",\"workReportId\":\"audit_req_org_nco-triad-ultra_team_triad-experience-challenge\",\"taskId\":\"task_iHg_Nl9p62dNCZJj\",\"dispatchedAt\":\"2026-07-30T04:27:17.196Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-30T04:59:16.785Z\"}}"
+  },
+  "verificationRun": {
+    "status": 200,
+    "runId": "vrun_f003a582-3940-4c52-abcc-68b5756cc44d",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_2163146b-a4fe-4d04-9092-76728720095f",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "4fadde1515c23fd61e7f914cfd9b02648af39b8d3d47215a3824217bd6a1303a"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "ce9d5d0e422838f27a3a62299a68be154eb943df6b2cc715d66571b7b30ccfb4"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f",
+          "4fadde1515c23fd61e7f914cfd9b02648af39b8d3d47215a3824217bd6a1303a",
+          "6cea804a5c335df55e9be5f5ae91710bb7f36ab537e9d8ae4c9aa56744245291"
+        ]
+      }
+    ],
+    "failures": []
+  },
+  "remediationLoop": null,
+  "completionEvent": {
+    "activityStatus": 200,
+    "activityId": "c6278109-9948-41c6-9992-54e21c4636a1",
+    "receiptConsumed": true
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/triad-experience-challenge/2026-07-30/audit-artifact.json",
+  "artifactSha256": "db49a0baaf326143cf4fb330e26dd50bb8d74175643178a5ff27cc815cdbc61f",
+  "testExitCode": 0,
+  "evidencePaths": {
+    "artifact": "/Users/nova-ai/project/nova-ax/evidence/triad-experience-challenge/2026-07-30/audit-artifact.json",
+    "submission": "/Users/nova-ai/project/nova-ax/evidence/triad-experience-challenge/2026-07-30/submission-final.json",
+    "auditResult": "/Users/nova-ai/project/nova-ax/evidence/triad-experience-challenge/2026-07-30/audit-result.json"
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 1,
+      "approved": 1,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 1,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nco-triad-ultra",
+        "teamId": "team_triad-experience-challenge",
+        "total": 1,
+        "approved": 1,
+        "rejected": 0
+      }
+    ],
+    "historicalRejectedRuns": [],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_8920e4d5-c282-4d48-9068-aaee833582c8",
+        "companyId": "org_nco-triad-ultra",
+        "teamId": "team_triad-experience-challenge",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nco-triad-ultra_team_triad-experience-challenge",
+        "taskId": "task_iHg_Nl9p62dNCZJj",
+        "dispatchedAt": "2026-07-30T04:27:17.196Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T04:59:16.785Z"
+    }
+  }
+}

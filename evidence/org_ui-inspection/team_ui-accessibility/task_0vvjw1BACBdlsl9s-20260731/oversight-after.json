@@ -1,0 +1,1970 @@
+{
+  "commander": "Supreme Verification Commander",
+  "topPriority": {
+    "rank": 1,
+    "absolute": true,
+    "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+    "ncoPriority": 10
+  },
+  "institutions": [
+    {
+      "id": "inspection",
+      "name": "검사기관",
+      "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+    },
+    {
+      "id": "validation",
+      "name": "검증기관",
+      "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+    },
+    {
+      "id": "measurement",
+      "name": "실측기관",
+      "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+    },
+    {
+      "id": "performance",
+      "name": "성능테스트기관",
+      "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+    },
+    {
+      "id": "optimization",
+      "name": "최적화기관",
+      "mandate": "기준선 대비 개선과 무회귀를 검증"
+    },
+    {
+      "id": "goal",
+      "name": "목표달성 체크기관",
+      "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+    }
+  ],
+  "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+  "totals": {
+    "total": 25,
+    "approved": 18,
+    "rejected": 7,
+    "pending": 0,
+    "consumedReceipts": 13,
+    "activeScopes": 1,
+    "compliantScopes": 1,
+    "unverifiedScopes": 0,
+    "failedScopes": 0,
+    "activeRemediationLoops": 0,
+    "completedRemediationLoops": 5,
+    "exhaustedRemediationLoops": 0,
+    "queuedDirectives": 1,
+    "dispatchedDirectives": 0,
+    "completedDirectives": 32,
+    "cancelledDirectives": 0
+  },
+  "scopes": [
+    {
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "total": 25,
+      "approved": 18,
+      "rejected": 7
+    }
+  ],
+  "historicalRejectedRuns": [
+    {
+      "runId": "vrun_bec6a121-ad9b-4ced-9cb9-cf188a660f13",
+      "taskId": "task_K6j93jd2kiyoIOO3",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "codex",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-31T03:14:21.507Z"
+    },
+    {
+      "runId": "vrun_76b97561-e96f-41ee-9a0d-a3eb52e9a671",
+      "taskId": "task_jRTcYjRMmw8C9uXc",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "gemini",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T17:41:04.227Z"
+    },
+    {
+      "runId": "vrun_d759421f-6b34-4504-85f1-2a1a3dd69f6a",
+      "taskId": "task_gOBwvLN25w5I1dF8",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "claude-code",
+      "passedInstitutions": 0,
+      "createdAt": "2026-07-30T17:25:50.121Z"
+    },
+    {
+      "runId": "vrun_e69ec182-c652-4fe9-8eee-6c9210a915ce",
+      "taskId": "task_aVkUJD5qY8buUxmC",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "antigravity",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T17:21:48.945Z"
+    },
+    {
+      "runId": "vrun_d3f8e34a-a133-4d30-a3b9-aa3e9dba09e0",
+      "taskId": "task_aVkUJD5qY8buUxmC",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "antigravity",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T17:21:27.495Z"
+    },
+    {
+      "runId": "vrun_da340788-14e6-435f-96ac-0b7cf88cf602",
+      "taskId": "task_aVkUJD5qY8buUxmC",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "antigravity",
+      "passedInstitutions": 0,
+      "createdAt": "2026-07-30T17:20:55.058Z"
+    },
+    {
+      "runId": "vrun_93cb4d20-2f0a-46d2-b2d5-5015c084b271",
+      "taskId": "task_tTlay3i51TB0Mucu",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "actorId": "hermes",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T17:17:16.902Z"
+    }
+  ],
+  "failureQueue": [],
+  "unverifiedScopeQueue": [],
+  "remediationLoops": [
+    {
+      "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+      "originalRunId": "vrun_bec6a121-ad9b-4ced-9cb9-cf188a660f13",
+      "taskId": "task_K6j93jd2kiyoIOO3",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "actorId": "codex",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_0eb80f34-1fd0-417c-bfb0-4933546e6fc9",
+      "createdAt": "2026-07-31T03:14:21.554Z",
+      "updatedAt": "2026-07-31T04:24:00.740Z",
+      "actions": [
+        {
+          "id": "vaction_4d16c70b49a3aedb1245c18822357f25",
+          "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "mandatory-work-report-received is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: mandatory-work-report-received is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_6d4deb12042cb1685844afa38246aecb",
+          "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "measurement",
+          "failure": "mandatory-work-report-received: target not met",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: mandatory-work-report-received: target not met",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_325bed09-42f5-468e-b786-14fc97859a1c",
+          "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+          "iteration": 1,
+          "actorId": "codex",
+          "runId": "vrun_0eb80f34-1fd0-417c-bfb0-4933546e6fc9",
+          "criteria": [
+            {
+              "actionId": "vaction_4d16c70b49a3aedb1245c18822357f25",
+              "evidenceHashes": [
+                "416773d2f6f283a250629ec4c59d43e06a7a079648274248dbea69eba97db51d",
+                "9a2c3db687b2dfc74fdba7085614021b9e072203aec5236f7305ce3880d32227",
+                "3adadc31e426f8ccc7f0053574c84819c654d94be21bb2be99b0526bc367a39c",
+                "016eca9ec4824ac429c71123d87558560a1fbcf329b4bb1469e9bf2c77184cd6",
+                "89d1b5d0208e28d87dbf8825973c685ef3acef2a350da8ea54dcae5de6bea67c",
+                "d33debe97e1e542bf6436cabfe4940e6eabddc384f9bb9bb26a84f1e07b415bf"
+              ]
+            },
+            {
+              "actionId": "vaction_6d4deb12042cb1685844afa38246aecb",
+              "evidenceHashes": [
+                "3adadc31e426f8ccc7f0053574c84819c654d94be21bb2be99b0526bc367a39c",
+                "016eca9ec4824ac429c71123d87558560a1fbcf329b4bb1469e9bf2c77184cd6",
+                "89d1b5d0208e28d87dbf8825973c685ef3acef2a350da8ea54dcae5de6bea67c"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-31T04:24:00.740Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+      "originalRunId": "vrun_da340788-14e6-435f-96ac-0b7cf88cf602",
+      "taskId": "task_aVkUJD5qY8buUxmC",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "actorId": "antigravity",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_1f456c83-86c6-4c07-a5fe-3a2185cc48ec",
+      "createdAt": "2026-07-30T17:20:55.157Z",
+      "updatedAt": "2026-07-30T17:48:09.783Z",
+      "actions": [
+        {
+          "id": "vaction_f787d9fc95b1b35ba4927cc844f0a4e3",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "evidence timestamp is in the future",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_27e73f002a22649d1ea0a3483f6f2041",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_1b7c511c8973836615b0eac5f231bdc5",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "req-1 has an invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-1 has an invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_ef32ec61ea629396de30c3c37872e9cf",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "inspection",
+          "failure": "artifact is not in a final state",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_d19ebba89114723b029d96eaceee75a0",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "inspection",
+          "failure": "artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/test-artifact'",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/test-artifact'",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_d01ae80441b6de7df0a69c1fe16bce72",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "measurement",
+          "failure": "accessibility_score: evidence timestamp is in the future",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: accessibility_score: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8473cb9ad292c6afaccecf357e19a53b",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "measurement",
+          "failure": "accessibility_score: invalid evidence hash",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: accessibility_score: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_d6b047964e04d190294292ea67bef391",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "evidence timestamp is in the future",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_313caf4118750e7b78480f152474f6cb",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "invalid evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_184703410ecdabd4df9e416dc651b8fa",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "invalid optimization evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_63d08e65341b91ed4620f2e9c721bfa3",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "a11y-check: evidence timestamp is in the future",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: a11y-check: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_6c0b8c3aa666387f992973180c599e22",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "a11y-check: invalid command hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: a11y-check: invalid command hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_63a60fd644dbffac05255af39998bca2",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "a11y-check: invalid evidence hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: a11y-check: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8606b4ed1fa3950498638a772a6dfd51",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "a11y-check: invalid output hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: a11y-check: invalid output hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_94810d9b4f44fa3c7d4134e847e41d43",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "UI inspection classification: evidence timestamp is in the future",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_49ffea0ff3420a0af82acf01da1a4992",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "UI inspection classification: invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_922ad8f886d20883ccb503e7507ad019",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "evidence timestamp is in the future",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_dd3f5ebe3251b41eb3003bafe7dabb91",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8a0e0079e2aad8126abc6bc924a86f80",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_b0dd1889-f282-4312-a2a1-974b2ca636e9",
+          "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+          "iteration": 1,
+          "actorId": "antigravity",
+          "runId": "vrun_1f456c83-86c6-4c07-a5fe-3a2185cc48ec",
+          "criteria": [
+            {
+              "actionId": "vaction_f787d9fc95b1b35ba4927cc844f0a4e3",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_27e73f002a22649d1ea0a3483f6f2041",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_1b7c511c8973836615b0eac5f231bdc5",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_ef32ec61ea629396de30c3c37872e9cf",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_d19ebba89114723b029d96eaceee75a0",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_d01ae80441b6de7df0a69c1fe16bce72",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_8473cb9ad292c6afaccecf357e19a53b",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_d6b047964e04d190294292ea67bef391",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_313caf4118750e7b78480f152474f6cb",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_184703410ecdabd4df9e416dc651b8fa",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_63d08e65341b91ed4620f2e9c721bfa3",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_6c0b8c3aa666387f992973180c599e22",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_63a60fd644dbffac05255af39998bca2",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_8606b4ed1fa3950498638a772a6dfd51",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_94810d9b4f44fa3c7d4134e847e41d43",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_49ffea0ff3420a0af82acf01da1a4992",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_922ad8f886d20883ccb503e7507ad019",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_dd3f5ebe3251b41eb3003bafe7dabb91",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            },
+            {
+              "actionId": "vaction_8a0e0079e2aad8126abc6bc924a86f80",
+              "evidenceHashes": [
+                "8308d593eb56527137532595a60255a3fcfbe4b6b068e29b22d99742bad80f6f"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T17:48:09.783Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_757efd99-8f07-4809-aa64-dffbb46bb624",
+      "originalRunId": "vrun_76b97561-e96f-41ee-9a0d-a3eb52e9a671",
+      "taskId": "task_jRTcYjRMmw8C9uXc",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "actorId": "gemini",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_aeafa105-d148-4e8e-b2d1-8e759cb43d4f",
+      "createdAt": "2026-07-30T17:41:04.228Z",
+      "updatedAt": "2026-07-30T17:41:59.912Z",
+      "actions": [
+        {
+          "id": "vaction_9d79d18789eddf03a7ad8ea98cb40d7d",
+          "loopId": "vloop_757efd99-8f07-4809-aa64-dffbb46bb624",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "inspection",
+          "failure": "artifact observation failed: artifact path is outside approved verification roots",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_bd6afc9d286d053dc68b1fb396da551b",
+          "loopId": "vloop_757efd99-8f07-4809-aa64-dffbb46bb624",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_c85f5c5f-9aee-40dc-8dee-2f764defeb2d",
+          "loopId": "vloop_757efd99-8f07-4809-aa64-dffbb46bb624",
+          "iteration": 1,
+          "actorId": "gemini",
+          "runId": "vrun_aeafa105-d148-4e8e-b2d1-8e759cb43d4f",
+          "criteria": [
+            {
+              "actionId": "vaction_9d79d18789eddf03a7ad8ea98cb40d7d",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_bd6afc9d286d053dc68b1fb396da551b",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T17:41:59.912Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+      "originalRunId": "vrun_d759421f-6b34-4504-85f1-2a1a3dd69f6a",
+      "taskId": "task_gOBwvLN25w5I1dF8",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "actorId": "claude-code",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_7fdf4392-78da-4eb7-b49b-77f2a8d17381",
+      "createdAt": "2026-07-30T17:25:50.122Z",
+      "updatedAt": "2026-07-30T17:28:31.258Z",
+      "actions": [
+        {
+          "id": "vaction_d941ec6edab7e28a227010ac2344bbad",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "evidence is not independently produced",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_c9ece2419d6e00d7f8d0735244e08af4",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "evidence timestamp is in the future",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_7cb0bb288fb3fc5efd38aad7085c7106",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_e1f13be72d96116aa75b85c02d3baaf0",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "goal",
+          "failure": "req-1 has an invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-1 has an invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_24e75d37941f5c8e2e8df39fe8e2ff4b",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "inspection",
+          "failure": "artifact is not in a final state",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_f48e13bbef27bfb7d6aef972c740ed3e",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "inspection",
+          "failure": "artifact observation failed: artifact path is outside approved verification roots",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_b955a35ec83116b47776aaf20bad1077",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "measurement",
+          "failure": "accessibility_score: evidence is not independently produced",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: accessibility_score: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_1b17a2d9339f33c5dc3eb6ea190a02b6",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "measurement",
+          "failure": "accessibility_score: evidence timestamp is in the future",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: accessibility_score: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_d8ac81595ff6aaafdbfef76923c0b17d",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "measurement",
+          "failure": "accessibility_score: invalid evidence hash",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: accessibility_score: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8fe1bef9324c8ac40f0195b7341eb046",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "evidence is not independently produced",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8a6f509d502ce9cba29324a73a4a4658",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "evidence timestamp is in the future",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_ef647985ae7f5151326bf84137d338a0",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "invalid evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_afe6e1b279b96fa65e813f55ff0a1daa",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "optimization",
+          "failure": "invalid optimization evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_09945e46068968edc240fef1d850611a",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "accessibility_test: evidence is not independently produced",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: accessibility_test: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_97a50b3c56ed64cc40a7ff925425e624",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "accessibility_test: evidence timestamp is in the future",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: accessibility_test: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_0baab9ec8eaa230c708e36e5d0c32584",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "accessibility_test: invalid command hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: accessibility_test: invalid command hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_d2bd47c5f13d009fc9ef756b3a9826ce",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "accessibility_test: invalid evidence hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: accessibility_test: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_2c1bd9f8a3622d9b93a176e1a6cb64df",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "performance",
+          "failure": "accessibility_test: invalid output hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: accessibility_test: invalid output hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_9bdf22407387f87aa8fc88eb69120355",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "UI inspection classification: evidence is not independently produced",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_1d802ef1e530b3319ff2a44c935e8293",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "UI inspection classification: evidence timestamp is in the future",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_c0895dede036e48efe1119ea9a1cbfeb",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "UI inspection classification: invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_1a66b69ea2de072abf4150c8fc6ba985",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "evidence is not independently produced",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_82c82379f83cedc855a9b69133e7db1c",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "evidence timestamp is in the future",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_b72ff8b2abaf9e5dcfb635e00a65226b",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_1af7bcdb-32e3-472f-a892-52ddfd2b8a3f",
+          "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+          "iteration": 1,
+          "actorId": "claude-code",
+          "runId": "vrun_7fdf4392-78da-4eb7-b49b-77f2a8d17381",
+          "criteria": [
+            {
+              "actionId": "vaction_d941ec6edab7e28a227010ac2344bbad",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_c9ece2419d6e00d7f8d0735244e08af4",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_7cb0bb288fb3fc5efd38aad7085c7106",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_e1f13be72d96116aa75b85c02d3baaf0",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_24e75d37941f5c8e2e8df39fe8e2ff4b",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_f48e13bbef27bfb7d6aef972c740ed3e",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_b955a35ec83116b47776aaf20bad1077",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_1b17a2d9339f33c5dc3eb6ea190a02b6",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_d8ac81595ff6aaafdbfef76923c0b17d",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_8fe1bef9324c8ac40f0195b7341eb046",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_8a6f509d502ce9cba29324a73a4a4658",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_ef647985ae7f5151326bf84137d338a0",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_afe6e1b279b96fa65e813f55ff0a1daa",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_09945e46068968edc240fef1d850611a",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_97a50b3c56ed64cc40a7ff925425e624",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_0baab9ec8eaa230c708e36e5d0c32584",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_d2bd47c5f13d009fc9ef756b3a9826ce",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_2c1bd9f8a3622d9b93a176e1a6cb64df",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_9bdf22407387f87aa8fc88eb69120355",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_1d802ef1e530b3319ff2a44c935e8293",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_c0895dede036e48efe1119ea9a1cbfeb",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_1a66b69ea2de072abf4150c8fc6ba985",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_82c82379f83cedc855a9b69133e7db1c",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_b72ff8b2abaf9e5dcfb635e00a65226b",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T17:28:31.258Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_905b6b60-8e8b-43f9-9040-998de94ad78e",
+      "originalRunId": "vrun_93cb4d20-2f0a-46d2-b2d5-5015c084b271",
+      "taskId": "task_tTlay3i51TB0Mucu",
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "actorId": "hermes",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_5fb865f6-5a1c-4e48-8c21-d55a56457206",
+      "createdAt": "2026-07-30T17:17:16.902Z",
+      "updatedAt": "2026-07-30T17:17:57.615Z",
+      "actions": [
+        {
+          "id": "vaction_91e777f2b44735f71bf35216bb1969b2",
+          "loopId": "vloop_905b6b60-8e8b-43f9-9040-998de94ad78e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "inspection",
+          "failure": "artifact observation failed: artifact path is outside approved verification roots",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_9cc070f04842aefcfb06501acf895ff3",
+          "loopId": "vloop_905b6b60-8e8b-43f9-9040-998de94ad78e",
+          "iteration": 1,
+          "ownerCompanyId": "org_ui-inspection",
+          "ownerTeamId": "team_ui-accessibility",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_8e324daf-1d84-44b1-9c74-a894167eaba9",
+          "loopId": "vloop_905b6b60-8e8b-43f9-9040-998de94ad78e",
+          "iteration": 1,
+          "actorId": "hermes",
+          "runId": "vrun_5fb865f6-5a1c-4e48-8c21-d55a56457206",
+          "criteria": [
+            {
+              "actionId": "vaction_91e777f2b44735f71bf35216bb1969b2",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            },
+            {
+              "actionId": "vaction_9cc070f04842aefcfb06501acf895ff3",
+              "evidenceHashes": [
+                "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T17:17:57.615Z"
+        }
+      ]
+    }
+  ],
+  "nextActions": [],
+  "directives": [
+    {
+      "id": "vdir_ddee81e6-7e3b-4066-a3f9-5d6a9ea82dc1",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_s4o8FpwQZTudT3eg",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_s4o8FpwQZTudT3eg",
+      "taskId": "task_Z0lPXOd41Zxfvrb9",
+      "dispatchedAt": "2026-07-31T04:19:42.981Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_427c967a-92f7-4842-be31-ba19d507f405",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": null,
+      "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6_1",
+      "taskId": "task_OwpKs55_ZeVLC7Nm",
+      "dispatchedAt": "2026-07-31T03:42:38.219Z",
+      "lastError": null,
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_3dce2f8b-61d9-4067-b738-7e2c6d817cf9",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_K6j93jd2kiyoIOO3",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_K6j93jd2kiyoIOO3",
+      "taskId": "task_IvBAZ49THCPCOM-9",
+      "dispatchedAt": "2026-07-31T04:36:37.079Z",
+      "lastError": null,
+      "attemptCount": 5,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_f3b52e5b-663b-4466-a80e-0961bddd5723",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_MU60h-mvxMdKlIa0",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_MU60h-mvxMdKlIa0",
+      "taskId": "task_HWVwoSMh2BnfLFpZ",
+      "dispatchedAt": "2026-07-31T03:52:35.400Z",
+      "lastError": null,
+      "attemptCount": 5,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_a31e4fd5-8d10-4c79-a1ed-263c10bd0327",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_tfh9GxryaMor69r1",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_tfh9GxryaMor69r1",
+      "taskId": "task_blA40adhkKPjZAeb",
+      "dispatchedAt": "2026-07-31T04:35:35.637Z",
+      "lastError": null,
+      "attemptCount": 8,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_7c9a9e9c-f3f8-4e63-9e76-0ad0fad5d092",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_PG_gL3n6A1Ahtlbk",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_PG_gL3n6A1Ahtlbk",
+      "taskId": "task_--vZiONztrxBkVhP",
+      "dispatchedAt": "2026-07-31T04:35:35.626Z",
+      "lastError": null,
+      "attemptCount": 8,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_f613f8b9-0564-43df-8ed8-c4d1604d09ab",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_GlIevL_nrGCQL2th",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_GlIevL_nrGCQL2th",
+      "taskId": "task_rQ6FtPsHF6cN3DOz",
+      "dispatchedAt": "2026-07-31T04:30:35.920Z",
+      "lastError": null,
+      "attemptCount": 10,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_ab1c7153-0dac-4417-a3bc-8d2c8e981f3d",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_fO0UbGIrXXw7d2wH",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_fO0UbGIrXXw7d2wH",
+      "taskId": "task_InjdjUFIxYnjD1v9",
+      "dispatchedAt": "2026-07-31T04:19:42.951Z",
+      "lastError": null,
+      "attemptCount": 12,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_a15514ba-3f4f-463f-9c3e-1b35dd9b6536",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_-vg280NZzrFM6SPn",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_-vg280NZzrFM6SPn",
+      "taskId": "task_jZeSXpvGn_5PM96_",
+      "dispatchedAt": "2026-07-31T04:34:35.564Z",
+      "lastError": null,
+      "attemptCount": 11,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_e4ab0cd5-e051-4dd1-a1f1-3b9fea16db9d",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_0vvjw1BACBdlsl9s",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "queued",
+      "workReportId": "completion_audit_task_0vvjw1BACBdlsl9s",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "verification receipt subject mismatch",
+      "attemptCount": 11,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_fbeafb11-4bb4-4f43-960c-c0fc6c650707",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_W3ru9r2PfImeoTVm",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_W3ru9r2PfImeoTVm",
+      "taskId": "task_4GM2G5ziWZbCcafp",
+      "dispatchedAt": "2026-07-31T04:31:35.432Z",
+      "lastError": null,
+      "attemptCount": 11,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_8f993d6f-ba71-4f90-8924-bc5326bb74bc",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_ACQqk5A7XqBrYEWA",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_ACQqk5A7XqBrYEWA",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task status unavailable: fetch failed",
+      "attemptCount": 6,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_267dab02-e43b-4896-8c8b-ce9f746e872c",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_WPPxtQ5R5NK1IbQw",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_WPPxtQ5R5NK1IbQw",
+      "taskId": "task_GlIevL_nrGCQL2th",
+      "dispatchedAt": "2026-07-31T01:11:07.090Z",
+      "lastError": null,
+      "attemptCount": 9,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_c189d4d3-dbc7-4f04-b034-4b9d75426f4d",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_fp_Z7UYHXV97r8Vq",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_fp_Z7UYHXV97r8Vq",
+      "taskId": "task_-vg280NZzrFM6SPn",
+      "dispatchedAt": "2026-07-30T22:10:29.643Z",
+      "lastError": null,
+      "attemptCount": 4,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_a33e4c2f-b6fd-4db6-9d5c-e1fef1b84ae8",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_uCiAUfgGGhVJFbdT",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_uCiAUfgGGhVJFbdT",
+      "taskId": "task_W3ru9r2PfImeoTVm",
+      "dispatchedAt": "2026-07-30T21:42:29.560Z",
+      "lastError": null,
+      "attemptCount": 5,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_cf4f8f92-3145-4d5b-bac2-fe0fd16e6f5f",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_iiRzQZ21XHUEE7um",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_iiRzQZ21XHUEE7um",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task status unavailable: fetch failed",
+      "attemptCount": 12,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_76424e18-5967-47a1-a080-f4520644fc66",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_ERWzJjpPwW_me-em",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_ERWzJjpPwW_me-em",
+      "taskId": "task_K6j93jd2kiyoIOO3",
+      "dispatchedAt": "2026-07-31T04:28:35.491Z",
+      "lastError": null,
+      "attemptCount": 16,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_e6453770-4817-43b4-9473-2c5c325aa677",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_I2FM116aXy5I2r6-",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_I2FM116aXy5I2r6-",
+      "taskId": "task_PG_gL3n6A1Ahtlbk",
+      "dispatchedAt": "2026-07-31T04:28:35.486Z",
+      "lastError": null,
+      "attemptCount": 15,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_a405a611-09bc-4fbc-b790-d0ef86293f7c",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_v2LgUaMW_tyCv29w",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_v2LgUaMW_tyCv29w",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+      "attemptCount": 6,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_b8b849ca-6508-4e83-9825-7e0944ff83c5",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": null,
+      "loopId": "vloop_757efd99-8f07-4809-aa64-dffbb46bb624",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_757efd99-8f07-4809-aa64-dffbb46bb624_1",
+      "taskId": "task_houPvjcqPF2YvIPJ",
+      "dispatchedAt": "2026-07-30T17:41:27.900Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_12a9e203-329e-44d2-958b-fab65fc480a2",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": null,
+      "loopId": "vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_b3f1aaee-3bb3-491e-bfd1-aeb039b6e008_1",
+      "taskId": "task_bMGGdzXIXvw6DNm4",
+      "dispatchedAt": "2026-07-30T17:26:32.526Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_14646f63-7a63-4fb1-a48d-20f1bcedf933",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": null,
+      "loopId": "vloop_c1a46123-273d-455b-802d-e33fb05e558e",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_c1a46123-273d-455b-802d-e33fb05e558e_1",
+      "taskId": "task_gUehAnExUXOhZK2t",
+      "dispatchedAt": "2026-07-30T17:21:28.050Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_5fb59b1a-1e65-478f-bc20-7afd6cf278e9",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": null,
+      "loopId": "vloop_905b6b60-8e8b-43f9-9040-998de94ad78e",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_905b6b60-8e8b-43f9-9040-998de94ad78e_1",
+      "taskId": "task_hiyUpE-IBcgwK0Va",
+      "dispatchedAt": "2026-07-30T17:17:27.667Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_e6fa9ae1-832d-445d-bced-9f6b9ce817da",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_jRTcYjRMmw8C9uXc",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_jRTcYjRMmw8C9uXc",
+      "taskId": "task_xH2iAfqm-JVpjjNL",
+      "dispatchedAt": "2026-07-30T16:40:28.831Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_f812c8c9-1163-4e2a-bc40-bc0eae878bcb",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_gOBwvLN25w5I1dF8",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_gOBwvLN25w5I1dF8",
+      "taskId": "task_ERWzJjpPwW_me-em",
+      "dispatchedAt": "2026-07-31T04:31:35.426Z",
+      "lastError": null,
+      "attemptCount": 17,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_6d15682e-1a03-40fc-aa6f-4518415c52a9",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_yVUMVzox6iUTV3yB",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_yVUMVzox6iUTV3yB",
+      "taskId": "task_0vvjw1BACBdlsl9s",
+      "dispatchedAt": "2026-07-31T04:25:35.384Z",
+      "lastError": null,
+      "attemptCount": 18,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_560e4c79-2ed4-47ef-85f8-d8479311da9d",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_aVkUJD5qY8buUxmC",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_aVkUJD5qY8buUxmC",
+      "taskId": "task_hJOXQ0zzYaOPWQfU",
+      "dispatchedAt": "2026-07-30T17:01:27.626Z",
+      "lastError": null,
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_16cb1501-808a-48dd-a30f-263e012a7424",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_tTlay3i51TB0Mucu",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_tTlay3i51TB0Mucu",
+      "taskId": "task_uP7EuLTz1lDJ1239",
+      "dispatchedAt": "2026-07-30T17:00:27.915Z",
+      "lastError": null,
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_12488a9d-bcc2-4c7a-a627-92562d7e8958",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_DwiormXGOkCkHZZA",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_DwiormXGOkCkHZZA",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+      "attemptCount": 4,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_c5c21eda-ab19-4425-a75b-f9b3eabae6a5",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_QiaoWW-V7AoIk2hP",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_QiaoWW-V7AoIk2hP",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task ended as failed",
+      "attemptCount": 7,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_d2d77831-8bf5-40f2-901a-bd9b47d774f1",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_z7L_XnxDTp21BHJP",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_z7L_XnxDTp21BHJP",
+      "taskId": "task_yVUMVzox6iUTV3yB",
+      "dispatchedAt": "2026-07-30T16:37:27.470Z",
+      "lastError": null,
+      "attemptCount": 8,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_9945af9b-5a4a-4ff4-816f-757e912b079c",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": "task_GtlvAXGUd5dkXZyl",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_GtlvAXGUd5dkXZyl",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task ended as failed",
+      "attemptCount": 7,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_fea345fd-5ed8-4052-bb90-eb5931957b9d",
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-accessibility",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_ui-inspection_team_ui-accessibility",
+      "taskId": "task_FuQqJPYVpmnzirHm",
+      "dispatchedAt": "2026-07-31T03:42:38.371Z",
+      "lastError": null,
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    }
+  ],
+  "enforcement": {
+    "mandatory": true,
+    "failClosed": true,
+    "priority": 10,
+    "unverifiedScopes": 0,
+    "coveredByDirectiveOrLoop": 0,
+    "uncoveredScopes": 0,
+    "coverageComplete": true
+  },
+  "runtime": {
+    "scopeRegistryReady": true,
+    "scopeRegistryLastSyncedAt": "2026-07-31T04:37:32.755Z",
+    "scopeRegistryCoverage": {
+      "complete": true,
+      "expectedActiveScopes": 101,
+      "registeredActiveScopes": 101,
+      "missingScopes": [],
+      "unexpectedScopes": [],
+      "error": null
+    },
+    "enforcementActive": true
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "taskId": "task_T94gVwpFweJ_evcj",
+  "companyId": "org_nco-self",
+  "teamId": "company-scope",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-self-company-scope/2026-07-30/company-scope-audit-report.json",
+    "expectedSha256": "77d465363bf670b2adaada08a1be5861bb26f75819a12ffe25eb8160b2ade929",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "77d465363bf670b2adaada08a1be5861bb26f75819a12ffe25eb8160b2ade929",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-self-company-scope-integrity-attester",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:10.460Z",
+      "evidenceHash": "88052987b379ff729965ec69751482b58ea18f41a2626aac26fcbad2bcd70991"
+    }
+  },
+  "measurements": [
+    {
+      "name": "nco_self_company_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 20,
+      "target": 20,
+      "direction": "higher_is_better",
+      "sampleSize": 20,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-self-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:10.072Z",
+        "evidenceHash": "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+      }
+    },
+    {
+      "name": "nco_self_company_completed_tasks",
+      "unit": "tasks",
+      "baseline": 649,
+      "current": 660,
+      "target": 649,
+      "direction": "higher_is_better",
+      "sampleSize": 660,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-self-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:10.072Z",
+        "evidenceHash": "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+      }
+    },
+    {
+      "name": "nco_self_company_completed_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 1,
+      "target": 0,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-self-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:10.072Z",
+        "evidenceHash": "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+      }
+    },
+    {
+      "name": "nco_self_team_scopes_six_of_six",
+      "unit": "teams",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-self-company-scope-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:10.072Z",
+        "evidenceHash": "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-gate-suite",
+      "exitCode": 0,
+      "durationMs": 7000,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "49967d9f428554547a9a44f264410122b8e99adb7b901cab7bcbead0b61877f0",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-self-company-scope-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:10.218Z",
+        "evidenceHash": "61dfbbf054576c5a6b95befb0180fb433b1ed65a8e065885d136e7cf646a7983"
+      }
+    },
+    {
+      "name": "nco-self-json-work-product-integrity",
+      "exitCode": 0,
+      "durationMs": 145,
+      "commandHash": "74f7e02a26b723fa81b49c79c94379f17e09fc428d978fad00a9da2460f5866f",
+      "outputHash": "51e847b855a1fbb0cb0ed3156546801db35e978413467f083d645b3723fd3d18",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-self-company-scope-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:10.218Z",
+        "evidenceHash": "61dfbbf054576c5a6b95befb0180fb433b1ed65a8e065885d136e7cf646a7983"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "3ff4fc31b0905ea6b8c1c6dd2a356f3bb37a579d94ee4b655b5550a15b901b09",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nco-self-company-scope-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:10.225Z",
+      "evidenceHash": "3ff4fc31b0905ea6b8c1c6dd2a356f3bb37a579d94ee4b655b5550a15b901b09"
+    }
+  },
+  "requirements": [
+    {
+      "id": "nco-self-company-scope-work-products-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e394684d8f8111a2a912669dcec398374022d4b1a7885decc4ffddb943a476ba"
+      ]
+    },
+    {
+      "id": "nco-self-company-scope-kpi-targets-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7b9770140e4e40158ad556d0b9ec96c162bf910080add27d085dd4336dedea85"
+      ]
+    },
+    {
+      "id": "nco-self-company-scope-executed-test-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "61dfbbf054576c5a6b95befb0180fb433b1ed65a8e065885d136e7cf646a7983"
+      ]
+    },
+    {
+      "id": "nco-self-company-scope-regression-free",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3ff4fc31b0905ea6b8c1c6dd2a356f3bb37a579d94ee4b655b5550a15b901b09"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-self-company-scope-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:10.460Z",
+      "evidenceHash": "0e19329b322cef9e464089fbc384b144dbdcb26af84b2ee2ea474c3444b0454b"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON company-scope audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:10.225Z",
+      "evidenceHash": "15d7b897a17cd481b9ecdf3c6569140a1dc893b944b9016350716ea96f50765d"
+    }
+  }
+}

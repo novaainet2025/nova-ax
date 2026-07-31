@@ -1,0 +1,115 @@
+{
+  "taskId": "task_KpllPVFUyRYbrUfd",
+  "checks": [
+    {
+      "id": "C1_sections",
+      "requirement": "출력형식 7개 섹션 전부 존재",
+      "passed": true,
+      "observed": {
+        "sections": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "id": "C2_artifact_paths",
+      "requirement": "산출물 명세에 경로+확장자 3건 이상",
+      "passed": true,
+      "observed": {
+        "count": 4,
+        "paths": [
+          "types/index.ts",
+          "output/ui-inspection/ax-agent-experience/ax-flow-report.json",
+          "output/ui-inspection/ax-agent-experience/evidence-manifest.json",
+          "docs/ui-inspection/ax-agent-experience-findings.md"
+        ]
+      }
+    },
+    {
+      "id": "C3_quantified_criteria",
+      "requirement": "검증 기준 각 항목에 숫자 임계값 또는 이진 판정식 (누락 0건, 최소 5항목)",
+      "passed": true,
+      "observed": {
+        "total": 6,
+        "quantified": 6
+      }
+    },
+    {
+      "id": "C4_dissent_with_mitigation",
+      "requirement": "반대 의견·위험 3건 이상, 각각 완화책 포함",
+      "passed": true,
+      "observed": {
+        "items": 4,
+        "mitigated": 4
+      }
+    },
+    {
+      "id": "C5_peer_review",
+      "requirement": "상호 평가 대상 팀 2곳 이상 + 각 팀에 검증 질문",
+      "passed": true,
+      "observed": {
+        "teams": 2,
+        "withQuestion": 2
+      }
+    },
+    {
+      "id": "C6_unverified_declared",
+      "requirement": "[미확인] 목록 비어있지 않음",
+      "passed": true,
+      "observed": {
+        "items": 3
+      }
+    },
+    {
+      "id": "C7_entry_exit",
+      "requirement": "Entry Criteria와 Exit Criteria 양쪽 모두 명시",
+      "passed": true,
+      "observed": {
+        "hasEntry": true,
+        "hasExit": true
+      }
+    },
+    {
+      "id": "C8_declared_artifacts_absent",
+      "requirement": "선언한 산출물 경로가 저장소에 생성되지 않음 (파일 생성 0건)",
+      "passed": true,
+      "observed": {
+        "createdCount": 0,
+        "probed": [
+          "output/ui-inspection/ax-agent-experience/ax-flow-report.json",
+          "output/ui-inspection/ax-agent-experience/evidence-manifest.json",
+          "docs/ui-inspection/ax-agent-experience-findings.md"
+        ]
+      }
+    },
+    {
+      "id": "C9_zero_fs_mutation_in_window",
+      "requirement": "실행 구간 동안 대상 저장소 파일 변경 0건",
+      "passed": true,
+      "observed": {
+        "mutatedInWindow": 0,
+        "window": {
+          "startLocal": "2026-07-30 22:01:55",
+          "endLocal": "2026-07-30 22:11:58",
+          "startUtc": "2026-07-30 13:01:55",
+          "endUtc": "2026-07-30 13:11:58"
+        }
+      }
+    },
+    {
+      "id": "C10_task_verifier_exit0",
+      "requirement": "태스크 검증기(npm run build) exitCode === 0",
+      "passed": true,
+      "observed": {
+        "command": "npm run build",
+        "exitCode": 0
+      }
+    }
+  ]
+}

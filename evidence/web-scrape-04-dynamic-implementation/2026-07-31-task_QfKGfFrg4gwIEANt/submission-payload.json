@@ -1,0 +1,140 @@
+{
+  "taskId": "task_QfKGfFrg4gwIEANt",
+  "companyId": "org_web-scraping",
+  "teamId": "team_web-scrape-04-dynamic-implementation",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/team_web-scrape-04-dynamic-implementation-2026-07-31-am.md",
+    "expectedSha256": "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "sha256-independent-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:19:24.948Z",
+      "evidenceHash": "c3ec4be5c9339cc5c3a955b73865517bd2f019dfc1f4227cbc0ccf4481f22a85"
+    }
+  },
+  "measurements": [
+    {
+      "name": "completed-team-tasks-7d",
+      "unit": "tasks",
+      "baseline": 18,
+      "current": 19,
+      "target": 18,
+      "direction": "higher_is_better",
+      "sampleSize": 43,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-sqlite-readonly-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:19:24.948Z",
+        "evidenceHash": "f0b313096c790dc564213e35970a765f0c8c954b65f7379a5aa704e584122e31"
+      }
+    },
+    {
+      "name": "submitted-work-reports-7d",
+      "unit": "reports",
+      "baseline": 8,
+      "current": 10,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 15,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-sqlite-readonly-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:19:24.948Z",
+        "evidenceHash": "f0b313096c790dc564213e35970a765f0c8c954b65f7379a5aa704e584122e31"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "web-scraping-route-and-service-regression",
+      "exitCode": 0,
+      "durationMs": 3868,
+      "commandHash": "8b108b886aeb98ab037b4849d6e595508dd054be669bd8024cd006080a4fe368",
+      "outputHash": "ad2fcd1cefe6ce957467f00970de9327061c80e13f36f18792a9b1fb586a4e81",
+      "provenance": {
+        "kind": "ci",
+        "producer": "vitest-isolated-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:19:24.952Z",
+        "evidenceHash": "6ba06940c6589eed829ec0ed6fc814537a50321031fc0e50c56ce3f7c9445bed"
+      }
+    },
+    {
+      "name": "scrapling-dynamic-browser-policy-regression",
+      "exitCode": 0,
+      "durationMs": 188,
+      "commandHash": "71d978e582c249af86896a824faf37b37dd23b3c9d5e3d824da233df5bf2741b",
+      "outputHash": "d850ff02e270c01dc8e8bce276a158b1a1f6147e7d49230990eed2be51ed86c3",
+      "provenance": {
+        "kind": "ci",
+        "producer": "python-unittest-scrapling-policy",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:19:28.820Z",
+        "evidenceHash": "1c4ff0c5f22e821e3a7ce77ee632017608d5aa53761368e5955e8eea07b99a70"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "80ea2d73dc42a19c9d04a87f484b4bee9b28cee4309ae82a6dc6a9fc38678d20",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "dynamic-browser-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:19:24.948Z",
+      "evidenceHash": "80ea2d73dc42a19c9d04a87f484b4bee9b28cee4309ae82a6dc6a9fc38678d20"
+    }
+  },
+  "requirements": [
+    {
+      "id": "routine-audit-evidence-bound",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e1661fc338a6569717fef4dc6dda56cef9e41e66b7144028989797e1fc806a50",
+        "f0b313096c790dc564213e35970a765f0c8c954b65f7379a5aa704e584122e31",
+        "ad2fcd1cefe6ce957467f00970de9327061c80e13f36f18792a9b1fb586a4e81",
+        "d850ff02e270c01dc8e8bce276a158b1a1f6147e7d49230990eed2be51ed86c3",
+        "80ea2d73dc42a19c9d04a87f484b4bee9b28cee4309ae82a6dc6a9fc38678d20",
+        "46faa0639608047c04afdda933565e07d7379f4f5130ceb785c52a1c928e03c8"
+      ]
+    },
+    {
+      "id": "dynamic-browser-policy-regression-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ad2fcd1cefe6ce957467f00970de9327061c80e13f36f18792a9b1fb586a4e81",
+        "d850ff02e270c01dc8e8bce276a158b1a1f6147e7d49230990eed2be51ed86c3",
+        "80ea2d73dc42a19c9d04a87f484b4bee9b28cee4309ae82a6dc6a9fc38678d20"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-goal-evidence-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:19:24.948Z",
+      "evidenceHash": "46faa0639608047c04afdda933565e07d7379f4f5130ceb785c52a1c928e03c8"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "This scope produces a markdown operations artifact and backend policy/service implementation; no browser UI surface is present.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "web-scrape-04-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:19:24.948Z",
+      "evidenceHash": "4038dd80f7d1d11cf1781e30970d975f415bda341f05d88b5c13a192380fc035"
+    }
+  }
+}

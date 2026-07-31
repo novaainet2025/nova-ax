@@ -1,0 +1,232 @@
+{
+  "observedAt": "2026-07-30T13:14:45.500Z",
+  "sourceRun": {
+    "id": "vrun_49a70380-4184-4ba1-8090-b70fb277da3d",
+    "task_id": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-experience-2026",
+    "actor_id": "nova-ax-cli-auditor",
+    "task_type": "software",
+    "status": "rejected",
+    "passed_institutions": 2,
+    "evidence_digest": "868929cbbb56d10b2b5fdd99c890904e1c169e9edc95dbbfbab74264b467a74f",
+    "created_at": "2026-07-30T01:21:59.305Z",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": false,
+        "failures": [
+          "mandatory-test-pass-count: target not met",
+          "live-model-inference-receipts: target not met",
+          "immutable-release-installation: target not met"
+        ],
+        "evidenceRefs": [
+          "1445b10b15ddff5259d361cd3ec8322dbb234d963d12edb4bf70c8ca46f94017"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": false,
+        "failures": [
+          "full-mandatory-qa-suite: exitCode 1"
+        ],
+        "evidenceRefs": [
+          "485ae5fbaef3f8c4d213a2316532721e7785f246592001802ae206c7daf36d9b",
+          "fa8a6aa6a8d729f3c14cd070af318035b487644f99ef4e7317ebaaadf94d60f8",
+          "130aa56b0b0b832a16f31eb1acf2b1162470d64644a52ce2ab219ff4b6ef6c28",
+          "4230521ae3e986abb6eb61eeff07ca4fa9e1b5fad2c52a8a405aec3f9b290648"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": false,
+        "failures": [
+          "regression guard did not pass",
+          "no measured improvement over baseline"
+        ],
+        "evidenceRefs": [
+          "85fa3472bcff7ab14868d290fec940e46b71236ed5a651675a3c31819ae13d40"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": false,
+        "failures": [
+          "all-mandatory-tests-pass is not satisfied",
+          "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+          "advertised-models-have-live-inference-receipts is not satisfied",
+          "installed-cli-is-an-immutable-release-artifact is not satisfied",
+          "ci-and-release-gates-are-enforced is not satisfied"
+        ],
+        "evidenceRefs": [
+          "a75ba27d796545b4271e0e6a4fbe8b483936df2dce3e41a3f01f2eb1b4eeaaf7",
+          "1629d42fcbf7c9697a0a894a1aba053afb010a03eb0ab6c61802c6da32faddb2",
+          "1445b10b15ddff5259d361cd3ec8322dbb234d963d12edb4bf70c8ca46f94017",
+          "060f7546f42c47dfbf68b9681e8cd88ff14d16b31392934edaf5e4e78cf11d04",
+          "5be99d9db7c178f958ef98147fa04186db40ea2b4e26ee709f3267a049e2c614"
+        ]
+      }
+    ]
+  },
+  "loop": {
+    "id": "vloop_898eeda0-6f08-425c-bf06-32aafb3039f0",
+    "original_run_id": "vrun_49a70380-4184-4ba1-8090-b70fb277da3d",
+    "task_id": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-experience-2026",
+    "source_actor_id": "nova-ax-cli-auditor",
+    "status": "action_required",
+    "current_iteration": 1,
+    "max_iterations": 5,
+    "latest_run_id": null,
+    "created_at": "2026-07-30T03:27:13.706Z",
+    "updated_at": "2026-07-30T03:27:13.706Z"
+  },
+  "actions": [
+    {
+      "id": "vaction_22fb4f7085d78bd9afaac7669a847bbc",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "advertised-command-surface-has-live-outcome-evidence is not satisfied",
+      "status": "pending",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_648bbdf7a9fb81c3325383111be38798",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "advertised-models-have-live-inference-receipts is not satisfied",
+      "status": "pending",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_9b29e43c9464373d869b482847f6dd97",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "all-mandatory-tests-pass is not satisfied",
+      "status": "pending",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_d1d36dc0ca30f759f4cf4d994f933dd9",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "ci-and-release-gates-are-enforced is not satisfied",
+      "status": "pending",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_2521bf7f74f7a5a693581fd4079adff6",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "installed-cli-is-an-immutable-release-artifact is not satisfied",
+      "status": "pending",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_f79cfdfcc0110a9d5df89019a82b7ae2",
+      "iteration": 1,
+      "institution": "measurement",
+      "failure": "immutable-release-installation: target not met",
+      "status": "pending",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_c409c8934795993493d1a3f1169bdc65",
+      "iteration": 1,
+      "institution": "measurement",
+      "failure": "live-model-inference-receipts: target not met",
+      "status": "pending",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_7dfbddb516093ace901ebecc8149b023",
+      "iteration": 1,
+      "institution": "measurement",
+      "failure": "mandatory-test-pass-count: target not met",
+      "status": "pending",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_ed08d22d32ceefb287bc75a13b76be5e",
+      "iteration": 1,
+      "institution": "optimization",
+      "failure": "no measured improvement over baseline",
+      "status": "pending",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_20c86838421462fc4b2029bf9794173e",
+      "iteration": 1,
+      "institution": "optimization",
+      "failure": "regression guard did not pass",
+      "status": "pending",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ]
+    },
+    {
+      "id": "vaction_20a9ce719fc90cd4dabc6c0a613ef0c1",
+      "iteration": 1,
+      "institution": "performance",
+      "failure": "full-mandatory-qa-suite: exitCode 1",
+      "status": "pending",
+      "evidenceRequired": [
+        "test output SHA-256",
+        "new performance result evidence reference"
+      ]
+    }
+  ],
+  "attempts": [],
+  "receipts": []
+}

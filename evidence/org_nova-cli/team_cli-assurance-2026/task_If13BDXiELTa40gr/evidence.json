@@ -1,0 +1,98 @@
+{
+  "auditSummary": "Independent machine verification of nova-cli by team_cli-assurance-2026. All values below were produced by executing the project's own QA harness on this machine and hashing its output.",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-assurance-2026",
+  "subjectTaskId": "task_If13BDXiELTa40gr",
+  "subjectRepo": "/Users/nova-ai/project/nova-cli",
+  "gitHead": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+  "generatedAt": "2026-07-31T01:36:00Z",
+  "executedChecks": [
+    {
+      "name": "vitest-suite",
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 41230,
+      "testFiles": 63,
+      "testsPassed": 596,
+      "testsFailed": 0,
+      "logSha256": "e2b87d805cc1011eec090ebee68d4f51bb950d4ce22a84eac909d497938297c4"
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "durationMs": 10629,
+      "logSha256": "f601a3f1e0e480dce4a210ab707d522ec6c113dea063d93a18d4ce281dc49488"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 20154,
+      "logSha256": "dbcb5c032825bbb657b2dc850e4debf15ba25eca075b911e5972e1b64669e285"
+    },
+    {
+      "name": "qa-shell-command-smoke",
+      "command": "npm run qa:shell",
+      "exitCode": 0,
+      "durationMs": 126409,
+      "commandsExercised": 35,
+      "failures": 0,
+      "logSha256": "b02773ff3f52e1d1412af4b1a8c5f23b921c8510c5dd23dc52431f60f68b9792"
+    },
+    {
+      "name": "qa-command-model-matrix",
+      "command": "node tools/qa-command-model-matrix.mjs",
+      "exitCode": 0,
+      "durationMs": 13482,
+      "commands": 133,
+      "models": 649,
+      "providers": 7,
+      "builtinHandlerChecks": 69,
+      "failures": 0,
+      "logSha256": "3d70916d7c30edcae9cece81d1eb2bc14c49ced4feac86a148fe66438fe51957"
+    },
+    {
+      "name": "qa-model-evidence",
+      "command": "node tools/qa-model-evidence.mjs",
+      "exitCode": 0,
+      "durationMs": 11179,
+      "modelsCatalogued": 228,
+      "routeContractVerified": 228,
+      "liveInferenceReceipts": 0,
+      "freshProbes": 0,
+      "logSha256": "07d0c73bc4f6d60c59115e71c270f132e5ae81f1ed915b97226620f66530a662"
+    }
+  ],
+  "releaseArtifact": {
+    "distJsFileCount": 160,
+    "distTreeSha256": "c1849e76074fa6e04cb70fb00dff2c12cbea88c364fccadde250abbad58ad8c2",
+    "rebuildProducedIdenticalTree": true,
+    "deterministic": true
+  },
+  "openFindings": [
+    {
+      "id": "models-have-no-live-inference-receipts",
+      "severity": "high",
+      "status": "unresolved",
+      "detail": "qa-model-evidence reports 228/228 advertised models as availability=catalog-only with 0 fresh inference probes. The harness caveat states catalog-only models must not be reported as working. Requirement advertised-models-have-live-inference-receipts is therefore NOT satisfied and is not claimed in this submission.",
+      "evidenceSha256": "07d0c73bc4f6d60c59115e71c270f132e5ae81f1ed915b97226620f66530a662"
+    },
+    {
+      "id": "nco-provider-lookup-latency-exceeds-client-timeout",
+      "severity": "medium",
+      "status": "unresolved",
+      "detail": "GET http://127.0.0.1:6200/api/ai-providers/enabled measured 0.20s min / 1.74s median / 30.08s max over 8 idle samples; 2/8 exceeded the fixed 5000ms LOOKUP_TIMEOUT_MS. This intermittently fails qa:matrix and qa:models on a cold gateway; both passed only after the gateway was warmed.",
+      "evidenceSha256": "8469f8c571f2a122958cd695e2276ee08ff5b9396a5c6cba65ffaa9972277912"
+    }
+  ],
+  "logSha256Index": {
+    "qa-shell.log": "b02773ff3f52e1d1412af4b1a8c5f23b921c8510c5dd23dc52431f60f68b9792",
+    "typecheck.log": "f601a3f1e0e480dce4a210ab707d522ec6c113dea063d93a18d4ce281dc49488",
+    "nco-latency-samples.txt": "8469f8c571f2a122958cd695e2276ee08ff5b9396a5c6cba65ffaa9972277912",
+    "vitest.log": "e2b87d805cc1011eec090ebee68d4f51bb950d4ce22a84eac909d497938297c4",
+    "qa-models.log": "07d0c73bc4f6d60c59115e71c270f132e5ae81f1ed915b97226620f66530a662",
+    "qa-matrix.log": "3d70916d7c30edcae9cece81d1eb2bc14c49ced4feac86a148fe66438fe51957",
+    "build.log": "dbcb5c032825bbb657b2dc850e4debf15ba25eca075b911e5972e1b64669e285"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "name": "validation-institution-evidence-gates",
+  "unit": "passed_gates",
+  "sourceRunId": "vrun_c97e2f48-d99b-473d-8989-b565a68dfe15",
+  "baseline": 1,
+  "current": 3,
+  "target": 3,
+  "direction": "higher_is_better",
+  "sampleSize": 3,
+  "baselineEvidence": {
+    "source": "verification_runs.evidence_summary_json where id=vrun_c97e2f48-d99b-473d-8989-b565a68dfe15",
+    "uiInspection": null,
+    "validationFailures": [
+      "mandatory UI inspection classification is missing"
+    ],
+    "gates": {
+      "uiClassificationPresent": false,
+      "uiClassificationReasonValid": false,
+      "attestationDigestMatchesArtifact": true
+    }
+  },
+  "currentEvidence": {
+    "gates": {
+      "uiClassificationPresent": true,
+      "uiClassificationReasonValid": true,
+      "attestationDigestMatchesArtifact": true
+    },
+    "withinApprovedRoot": true
+  },
+  "producer": "nova-ax-remediation-metrics",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T16:30:37.692Z"
+}

@@ -1,0 +1,93 @@
+{
+  "producer": "work-report-regression-guard",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T15:54:23.602Z",
+  "measurementObservedAt": "2026-07-30T15:53:37.492Z",
+  "regressionGuardPassed": true,
+  "baselineWindow": "2026-07-29",
+  "currentWindow": "2026-07-30",
+  "checks": [
+    {
+      "name": "no_noncompliant_obligations_today",
+      "passed": true,
+      "detail": {
+        "current": 0,
+        "outstanding": 0
+      }
+    },
+    {
+      "name": "noncompliance_did_not_regress",
+      "passed": true,
+      "detail": {
+        "baseline": 3,
+        "current": 0
+      }
+    },
+    {
+      "name": "acceptance_rate_did_not_regress",
+      "passed": true,
+      "detail": {
+        "baseline": 98.35,
+        "current": 100
+      }
+    },
+    {
+      "name": "every_subject_level_fully_accepted",
+      "passed": true,
+      "detail": [
+        {
+          "subject_kind": "organization",
+          "unit_level": "company",
+          "subjects": 2,
+          "obligations": 4,
+          "accepted": 4,
+          "noncompliant": 0
+        },
+        {
+          "subject_kind": "organization",
+          "unit_level": "department",
+          "subjects": 13,
+          "obligations": 26,
+          "accepted": 26,
+          "noncompliant": 0
+        },
+        {
+          "subject_kind": "team",
+          "unit_level": "team",
+          "subjects": 77,
+          "obligations": 154,
+          "accepted": 154,
+          "noncompliant": 0
+        }
+      ]
+    },
+    {
+      "name": "audited_scope_am_pm_accepted",
+      "passed": true,
+      "detail": [
+        {
+          "slot": "am",
+          "status": "submitted"
+        },
+        {
+          "slot": "pm",
+          "status": "submitted"
+        }
+      ]
+    },
+    {
+      "name": "ax_scope_registry_active",
+      "passed": true,
+      "detail": [
+        {
+          "company_id": "org_nco-command",
+          "team_id": "team_gov-command-routing",
+          "team_name": "Orchestrator and Adaptive Routing",
+          "active": 1,
+          "source": "nco",
+          "last_seen_at": "2026-07-30T15:52:32.908Z"
+        }
+      ]
+    }
+  ]
+}

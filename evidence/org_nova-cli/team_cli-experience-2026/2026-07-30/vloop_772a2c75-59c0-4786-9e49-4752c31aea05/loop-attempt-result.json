@@ -1,0 +1,55 @@
+{
+  "statusCode": 200,
+  "body": {
+    "loopId": "vloop_772a2c75-59c0-4786-9e49-4752c31aea05",
+    "originalRunId": "vrun_c97e2f48-d99b-473d-8989-b565a68dfe15",
+    "taskId": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+    "ownerCompanyId": "org_nova-cli",
+    "ownerTeamId": "team_cli-experience-2026",
+    "actorId": "agy",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_6187145e-99a1-4d2d-a8b6-06cdf27aef5b",
+    "createdAt": "2026-07-30T14:19:32.799Z",
+    "updatedAt": "2026-07-30T16:31:54.552Z",
+    "actions": [
+      {
+        "id": "vaction_1f840bcd82884ae169a7f2bd9a12eaf4",
+        "loopId": "vloop_772a2c75-59c0-4786-9e49-4752c31aea05",
+        "iteration": 1,
+        "ownerCompanyId": "org_nova-cli",
+        "ownerTeamId": "team_cli-experience-2026",
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_5524932c-9ffa-459e-a008-89b6400a9746",
+        "loopId": "vloop_772a2c75-59c0-4786-9e49-4752c31aea05",
+        "iteration": 1,
+        "actorId": "agy",
+        "runId": "vrun_6187145e-99a1-4d2d-a8b6-06cdf27aef5b",
+        "criteria": [
+          {
+            "actionId": "vaction_1f840bcd82884ae169a7f2bd9a12eaf4",
+            "evidenceHashes": [
+              "08adcf8421bf20ff4ccb4c74e1a8f611ba1eec49f8d1199a26964e16af59cb98"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T16:31:54.552Z"
+      }
+    ]
+  }
+}

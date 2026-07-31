@@ -1,0 +1,27 @@
+{
+  "producedAt": "2026-07-30T22:45:20.054Z",
+  "totalFindings": 3,
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "fromClaim": "C14",
+      "title": "Service-outage attribution is false; the real blocker is caller-side sandbox egress",
+      "detail": "pm2 reports nova-ax online since 2026-07-30T13:04:42.981Z and nco-backend online since 2026-07-30T20:10:33.301Z, both before the subject's window opened at 2026-07-30T21:52:37.000Z, with no restart inside it. The subject's own probe command returns HTTP 200 and HTTP 200 when run from a shell with loopback egress. The prescription implied by the subject — wait for service recovery — waits on a condition that was never true, which is why this audit task has re-entered the cycle repeatedly."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "fromClaim": "C17",
+      "title": "The delivered re-verification harness cannot pass where the work can be completed",
+      "detail": "verify-ground-truth.sh asserts that curl must fail against both endpoints. Executed unmodified from the documented cwd it exits 1 and writes 0 bytes to stdout, so the documented reproduction output is never produced. The harness encodes the outage as a required precondition, making it self-invalidating in exactly the environment where binding is possible."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "fromClaim": "C06",
+      "title": "Company-scope open remediation loop falls outside the subject's team-scoped query",
+      "detail": "The subject reported zero open loops for company+team, which is correct as scripted. At company scope 1 loop(s) remain open: vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b (team team_tech-port-05-upgrade-regression, actor agy, opened 2026-07-30T21:59:02.207Z). These are outside the audited team and do not gate this task's receipt, but they are undisclosed by the report's phrasing and are carried forward as open items."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "producer": "company-scope-regression-monitor",
+  "evidenceKind": "monitor",
+  "machineProduced": true,
+  "companyId": "org_sns-blog",
+  "teamId": "company-scope",
+  "baselineCutoff": "2026-07-30T04:00:00.000Z",
+  "rule": "every task approved at the cutoff must still hold an approved latest run, and no metric delta may be negative",
+  "regressedTasks": [],
+  "metricDeltas": [
+    {
+      "name": "company_approved_verification_runs",
+      "delta": 3
+    },
+    {
+      "name": "company_completed_remediation_loops",
+      "delta": 3
+    },
+    {
+      "name": "company_live_publication_surface_reachable",
+      "delta": 11
+    }
+  ],
+  "regressionGuardPassed": true,
+  "observedAt": "2026-07-30T04:53:09.537Z"
+}

@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "testedAt": "2026-07-30T03:28:00.000Z",
+  "runtime": "http://127.0.0.1:6300",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/nova-ax-remediation-loop/2026-07-30/implementation-receipt.json",
+    "sha256": "93cc8eadbc09219b5f9a69cd0180dd531a6796109bd02dcbc049d20ae88a2789"
+  },
+  "failedAudit": {
+    "httpStatus": 200,
+    "runId": "vrun_e5f7763d-cae5-4e2b-932c-0b4a22f9dac1",
+    "decision": "rejected",
+    "passedInstitutions": 2
+  },
+  "automaticLoop": {
+    "loopId": "vloop_0613712d-1b36-46a4-a22c-dbd4492120de",
+    "initialActions": 5,
+    "currentIteration": 1,
+    "finalStatus": "completed"
+  },
+  "successfulReaudit": {
+    "httpStatus": 200,
+    "runId": "vrun_75dcae0f-f7c3-475b-a13f-fe35bea18a61",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_cb9d880e-f450-4a54-ac47-68ff536061d6"
+  },
+  "completion": {
+    "httpStatus": 200,
+    "activityStatus": "task_complete",
+    "receiptConsumedOnce": true
+  },
+  "replayPrevention": {
+    "httpStatus": 409,
+    "error": "verification receipt has already been consumed"
+  }
+}
