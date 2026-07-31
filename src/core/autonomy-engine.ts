@@ -76,14 +76,12 @@ export class AutonomyEngine {
           failures++;
           const recovered = this.handleFailure(planId, `Step ${i} failed: ${result}`, step.agentId);
           if (!recovered) {
-            this.db.prepare("UPDATE task_plans SET status='failed', updated_at=datetime('now') WHERE id=?").run(planId);
             return { completed: false, stepsRun: i + 1, failures };
           }
         }
       } catch (err: any) {
         failures++;
         this.handleFailure(planId, err.message || "Unknown error", step.agentId);
-        this.db.prepare("UPDATE task_plans SET status='failed', updated_at=datetime('now') WHERE id=?").run(planId);
         return { completed: false, stepsRun: i + 1, failures };
       }
     }
@@ -95,10 +93,11 @@ export class AutonomyEngine {
 
   handleFailure(planId: string, reason: string, failedAgentId: string): boolean {
     const id = `rec_${Date.now().toString(36)}`;
-    const retryAction = `Retry with fallback agent (original: ${failedAgentId})`;
-    const success = Math.random() > 0.3 ? 1 : 0; // Simulated recovery
+    const retryAction = `Pending recovery loop (original: ${failedAgentId})`;
+    const success = 0; // Simulated recovery removed, now depends on SubagentRecoveryEngine
     this.db.prepare("INSERT INTO recovery_events (id,plan_id,failure_reason,recovery_action,success) VALUES (?,?,?,?,?)").run(id, planId, reason, retryAction, success);
-    return success === 1;
+    this.db.prepare("UPDATE task_plans SET status='recovering', updated_at=datetime('now') WHERE id=?").run(planId);
+    return false;
   }
 
   evolveAgentScore(agentId: string, field: string, oldValue: string, newValue: string, reason: string): void {

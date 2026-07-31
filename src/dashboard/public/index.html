@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nova-AX 대시보드</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306b6d4'/%3E%3Cpath d='M15 45V19h7l20 18V19h7v26h-7L22 27v18z' fill='white'/%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <style>
@@ -15,33 +16,37 @@
     ::-webkit-scrollbar{width:5px}
     ::-webkit-scrollbar-track{background:transparent}
     ::-webkit-scrollbar-thumb{background:#374151;border-radius:3px}
-    @media(max-width:768px){.desktop-flex{flex-direction:column!important} .side-panel{width:100%!important;max-height:40vh;border:none!important;border-bottom:1px solid #1f2937!important} .grid-cols-5,.grid-cols-6{grid-template-columns:repeat(3,1fr)!important}}
+    @media(max-width:768px){.desktop-flex{flex-direction:column!important} .side-panel{width:100%!important;max-height:30vh;border:none!important;border-bottom:1px solid #1f2937!important} .grid-cols-5,.grid-cols-6{grid-template-columns:repeat(3,1fr)!important}}
     @media(max-width:480px){.grid-cols-5,.grid-cols-6{grid-template-columns:repeat(2,1fr)!important} .hide-mobile{display:none!important}}
     .tab-active{border-bottom:2px solid #3b82f6;color:#fff}
     .tab-inactive{border-bottom:2px solid transparent;color:#6b7280}
+    :focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
+    .skip-link{position:fixed;left:1rem;top:-4rem;z-index:100;background:#0e7490;color:#fff;padding:.5rem .75rem;border-radius:.5rem}
+    .skip-link:focus{top:1rem}
   </style>
 </head>
 <body class="bg-gray-950 text-gray-100 min-h-screen" x-data="dashboard()" x-init="init()">
+  <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
   <!-- 헤더 -->
-  <header class="border-b border-gray-800/60 px-6 py-3 flex items-center justify-between sticky top-0 bg-gray-950/95 backdrop-blur z-50">
-    <div class="flex items-center gap-3">
+  <header class="border-b border-gray-800/60 px-3 sm:px-6 py-3 flex items-center justify-between gap-3 sticky top-0 bg-gray-950/95 backdrop-blur z-50">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
       <div class="w-2.5 h-2.5 rounded-full bg-green-500 pulse-dot"></div>
-      <h1 class="text-lg font-bold tracking-tight">Nova-AX</h1>
+      <h1 class="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">Nova-AX</h1>
       <span class="text-[10px] text-gray-600 hidden sm:inline">AI 자율 기업 시스템</span>
     </div>
-    <div class="flex items-center gap-5 text-xs text-gray-400">
+    <div class="flex items-center gap-2 sm:gap-5 text-[10px] sm:text-xs text-gray-400 whitespace-nowrap">
       <span>에이전트 <strong class="text-white" x-text="agents.length"></strong></span>
       <span>활성 <strong class="text-green-400" x-text="activeCount"></strong></span>
-      <span>완료 <strong class="text-blue-400" x-text="metrics.completedToday"></strong></span>
-      <span class="font-mono text-gray-600 text-[11px]" x-text="clock"></span>
+      <span class="hidden sm:inline">완료 <strong class="text-blue-400" x-text="metrics.completedToday"></strong></span>
+      <span class="hidden md:inline font-mono text-gray-600 text-[11px]" x-text="clock"></span>
     </div>
   </header>
 
   <div class="flex h-[calc(100vh-53px)] desktop-flex">
 
     <!-- 좌측: 에이전트 -->
-    <aside class="w-56 border-r border-gray-800/40 overflow-y-auto flex-shrink-0 side-panel">
+    <aside aria-label="에이전트 및 전문가 관리" class="w-56 border-r border-gray-800/40 overflow-y-auto flex-shrink-0 side-panel">
       <div class="p-3 pb-1">
         <h2 class="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">에이전트</h2>
         <template x-for="group in agentGroups" :key="group.layer">
@@ -50,7 +55,10 @@
             <template x-for="agent in group.agents" :key="agent.id">
               <div class="mb-1 p-2 rounded-lg hover:bg-gray-800/60 cursor-pointer transition-all"
                    :class="selectedAgent?.id===agent.id?'bg-gray-800 ring-1 ring-blue-500/50':'bg-gray-900/50'"
-                   @click="selectedAgent=agent;activeTab='detail'">
+                   role="button" tabindex="0"
+                   @click="selectedAgent=agent;activeTab='detail'"
+                   @keydown.enter.prevent="selectedAgent=agent;activeTab='detail'"
+                   @keydown.space.prevent="selectedAgent=agent;activeTab='detail'">
                 <div class="flex items-center justify-between">
                   <span class="font-medium text-[11px] truncate" x-text="agent.name"></span>
                   <span class="text-[9px] px-1.5 py-0.5 rounded-full font-medium ml-1 flex-shrink-0"
@@ -68,8 +76,9 @@
       </div>
       <div class="p-3 border-t border-gray-800/40">
         <h3 class="text-[10px] font-bold text-gray-500 uppercase mb-1.5">전문가 생성</h3>
-        <input x-model="newDomain" placeholder="예: 블록체인, 보안..."
-               class="w-full bg-gray-900/80 border border-gray-800 rounded-lg px-2.5 py-1.5 text-xs outline-none mb-2"
+        <label for="expert-domain" class="sr-only">전문가 도메인</label>
+        <input id="expert-domain" x-model="newDomain" placeholder="예: 블록체인, 보안..."
+               class="w-full bg-gray-900/80 border border-gray-800 rounded-lg px-2.5 py-1.5 text-xs mb-2"
                @keydown.enter="createExpert()">
         <button @click="createExpert()" :disabled="!newDomain"
                 class="w-full bg-blue-600/80 hover:bg-blue-500 disabled:bg-gray-800 disabled:text-gray-600 text-xs py-1.5 rounded-lg font-medium">+ 생성</button>
@@ -77,7 +86,7 @@
     </aside>
 
     <!-- 중앙: 메인 -->
-    <main class="flex-1 overflow-y-auto p-4">
+    <main id="main-content" tabindex="-1" class="flex-1 min-w-0 overflow-y-auto p-3 sm:p-4">
 
       <!-- 지표 -->
       <div class="grid grid-cols-6 gap-2 mb-4">
@@ -107,15 +116,92 @@
         </div>
       </div>
 
+      <!-- 최고 검증 지휘관 -->
+      <div data-testid="verification-gate" class="mb-4 rounded-xl border p-3"
+           :class="verification.enforcement?.coverageComplete===false?'border-red-900/60 bg-red-950/20':((verification.totals?.unverifiedScopes||0)>0?'border-amber-900/60 bg-amber-950/20':'border-green-900/60 bg-green-950/20')">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <div>
+            <div class="text-xs font-bold">절대 최우선 · 전 조직 감사 강제</div>
+            <div class="text-[10px] text-gray-500">모든 회사·팀·작업 보고 6/6 의무 · 통과 전 완료·점수 차단 · UI는 UI회사 설계·검사·독립 승인 필수</div>
+          </div>
+          <span class="shrink-0 whitespace-nowrap text-[10px] px-2 py-1 rounded-full"
+                :class="verification.enforcement?.coverageComplete===false?'bg-red-500/20 text-red-300':((verification.totals?.unverifiedScopes||0)>0?'bg-amber-500/20 text-amber-300':'bg-green-500/20 text-green-300')"
+                x-text="verification.enforcement?.coverageComplete===false?'강제 누락':((verification.totals?.unverifiedScopes||0)>0?'최우선 감사중':'전원 통과')"></span>
+        </div>
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="rounded-lg bg-gray-950/40 p-2">
+            <div class="font-bold" x-text="verification.totals?.activeScopes||0"></div>
+            <div class="text-[9px] text-gray-500">활성 범위</div>
+          </div>
+          <div class="rounded-lg bg-gray-950/40 p-2">
+            <div class="font-bold text-green-400" x-text="verification.totals?.compliantScopes||0"></div>
+            <div class="text-[9px] text-gray-500">검증 통과</div>
+          </div>
+          <div class="rounded-lg bg-gray-950/40 p-2">
+            <div class="font-bold text-red-400" x-text="verification.totals?.unverifiedScopes||0"></div>
+            <div class="text-[9px] text-gray-500">미검증·반려</div>
+          </div>
+          <div class="rounded-lg bg-gray-950/40 p-2">
+            <div class="font-bold text-amber-300"
+                 x-text="(verification.enforcement?.coveredByDirectiveOrLoop||0)+'/'+(verification.enforcement?.unverifiedScopes||0)"></div>
+            <div class="text-[9px] text-gray-500">강제 지시·루프</div>
+          </div>
+        </div>
+        <div x-show="(verification.unverifiedScopeQueue||[]).length>0" class="mt-2 text-[10px] text-red-300/80 truncate">
+          우선 검사:
+          <span x-text="(verification.unverifiedScopeQueue||[]).slice(0,3).map(x=>x.teamName).join(' · ')"></span>
+        </div>
+      </div>
+
+      <!-- 한글 회사·팀 및 UI 설계·검사 조직 -->
+      <section data-testid="organization-directory" class="mb-4 rounded-xl border border-cyan-900/50 bg-cyan-950/10 p-3">
+        <div class="flex items-center justify-between gap-3 mb-2">
+          <div>
+            <div class="text-xs font-bold">회사·팀 감사 디렉터리</div>
+            <div class="text-[10px] text-gray-500">UI·UX·AX·AI 설계 · 기능 E2E · 가독성·디자인·사용성 검사</div>
+          </div>
+          <span class="text-[10px] px-2 py-1 rounded-full bg-cyan-500/15 text-cyan-300"
+                x-text="organizations.reduce((sum,org)=>sum+org.teams.length,0)+'개 팀'"></span>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-2">
+          <template x-for="org in organizations" :key="org.id">
+            <article class="rounded-lg border border-gray-800/60 bg-gray-950/40 p-2"
+                     :data-testid="org.id==='org_ui-inspection'?'ui-inspection-company':null">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] font-semibold" x-text="org.name"></div>
+                <span class="text-[9px] px-1.5 py-0.5 rounded-full"
+                      :class="org.isActive?'bg-green-500/15 text-green-300':'bg-gray-700 text-gray-400'"
+                      x-text="org.isActive?'감사 활성':'비활성'"></span>
+              </div>
+              <div class="text-[9px] text-gray-600 mt-0.5" x-text="'책임자: '+(org.manager||'미지정')"></div>
+              <div class="mt-2 space-y-1">
+                <template x-for="team in org.teams" :key="team.id">
+                  <div class="flex items-center justify-between gap-2 rounded-md bg-gray-900/70 px-2 py-1.5"
+                       :data-testid="'team-card-'+team.id">
+                    <div class="min-w-0">
+                      <div class="text-[10px] text-gray-200 truncate" x-text="team.name"></div>
+                      <div class="text-[9px] text-gray-600 truncate" x-text="team.description||'상시 감사 대상'"></div>
+                    </div>
+                    <span class="flex-shrink-0 text-[9px] px-1.5 py-0.5 rounded-full"
+                          :class="team.organizationId==='org_ui-inspection'?'bg-cyan-500/20 text-cyan-300':'bg-purple-500/15 text-purple-300'"
+                          x-text="uiTeamBadge(team.id)"></span>
+                  </div>
+                </template>
+              </div>
+            </article>
+          </template>
+        </div>
+      </section>
+
       <!-- 탭 네비게이션 -->
-      <div class="flex gap-4 mb-3 border-b border-gray-800/30">
-        <button @click="mainTab='work'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='work'?'tab-active':'tab-inactive'">작업 내역</button>
-        <button @click="mainTab='timeline'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='timeline'?'tab-active':'tab-inactive'">활동 타임라인</button>
-        <button @click="mainTab='kanban'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='kanban'?'tab-active':'tab-inactive'">칸반 보드</button>
+      <div role="tablist" aria-label="대시보드 보기" class="flex gap-4 mb-3 border-b border-gray-800/30">
+        <button type="button" id="tab-work" role="tab" aria-controls="panel-work" :aria-selected="mainTab==='work'" :tabindex="mainTab==='work'?0:-1" @click="mainTab='work'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='work'?'tab-active':'tab-inactive'">작업 내역</button>
+        <button type="button" id="tab-timeline" role="tab" aria-controls="panel-timeline" :aria-selected="mainTab==='timeline'" :tabindex="mainTab==='timeline'?0:-1" @click="mainTab='timeline'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='timeline'?'tab-active':'tab-inactive'">활동 타임라인</button>
+        <button type="button" id="tab-kanban" role="tab" aria-controls="panel-kanban" :aria-selected="mainTab==='kanban'" :tabindex="mainTab==='kanban'?0:-1" @click="mainTab='kanban'" class="pb-2 text-xs font-medium transition-colors" :class="mainTab==='kanban'?'tab-active':'tab-inactive'">칸반 보드</button>
       </div>
 
       <!-- 탭: 작업 내역 (신규) -->
-      <div x-show="mainTab==='work'" x-cloak>
+      <div id="panel-work" role="tabpanel" aria-labelledby="tab-work" x-show="mainTab==='work'" x-cloak>
         <div class="flex items-center justify-between mb-2">
           <div class="flex gap-2">
             <button @click="workFilter='all'" class="text-[10px] px-2 py-0.5 rounded-full" :class="workFilter==='all'?'bg-blue-600 text-white':'bg-gray-800 text-gray-400'">전체</button>
@@ -128,7 +214,10 @@
         <div class="space-y-1.5 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
           <template x-for="task in filteredWork" :key="task.id">
             <div class="p-3 bg-gray-900/40 rounded-xl border border-gray-800/20 hover:bg-gray-800/40 transition-colors slide-in cursor-pointer"
-                 @click="selectedTask=selectedTask?.id===task.id?null:task">
+                 role="button" tabindex="0"
+                 @click="selectedTask=selectedTask?.id===task.id?null:task"
+                 @keydown.enter.prevent="selectedTask=selectedTask?.id===task.id?null:task"
+                 @keydown.space.prevent="selectedTask=selectedTask?.id===task.id?null:task">
               <div class="flex items-center gap-2">
                 <!-- 상태 아이콘 -->
                 <div class="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-[10px]"
@@ -159,10 +248,11 @@
       </div>
 
       <!-- 탭: 활동 타임라인 -->
-      <div x-show="mainTab==='timeline'" x-cloak>
+      <div id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline" x-show="mainTab==='timeline'" x-cloak>
         <div class="flex items-center justify-between mb-2">
           <span class="text-[10px] text-gray-500" x-text="filtered.length+'건'"></span>
-          <select x-model="filter" class="bg-gray-900/60 border border-gray-800/30 text-xs rounded-lg px-2 py-1 outline-none">
+          <label for="activity-filter" class="sr-only">활동 유형 필터</label>
+          <select id="activity-filter" x-model="filter" class="bg-gray-900/60 border border-gray-800/30 text-xs rounded-lg px-2 py-1">
             <option value="all">전체</option><option value="task_start">시작</option><option value="task_complete">완료</option><option value="task_fail">실패</option><option value="decision">의사결정</option><option value="discussion">토론</option>
           </select>
         </div>
@@ -187,7 +277,7 @@
       </div>
 
       <!-- 탭: 칸반 -->
-      <div x-show="mainTab==='kanban'" x-cloak>
+      <div id="panel-kanban" role="tabpanel" aria-labelledby="tab-kanban" x-show="mainTab==='kanban'" x-cloak>
         <div class="grid grid-cols-4 gap-2">
           <template x-for="col in kanbanCols" :key="col.key">
             <div class="bg-gray-900/40 rounded-xl p-2 min-h-[150px] border border-gray-800/20">
@@ -220,11 +310,11 @@
     </main>
 
     <!-- 우측: 에이전트 상세 -->
-    <aside class="w-72 border-l border-gray-800/40 overflow-y-auto flex-shrink-0 side-panel" :class="selectedAgent?'block':'hidden'">
+    <aside aria-label="선택한 에이전트 상세" class="w-72 border-l border-gray-800/40 overflow-y-auto flex-shrink-0 side-panel" :class="selectedAgent?'block':'hidden'">
       <div class="p-4" x-show="selectedAgent" x-cloak>
         <div class="flex items-center justify-between mb-3">
           <h2 class="font-bold text-sm" x-text="selectedAgent?.name"></h2>
-          <button @click="selectedAgent=null" class="text-gray-600 hover:text-white w-6 h-6 flex items-center justify-center rounded hover:bg-gray-800">&times;</button>
+          <button type="button" aria-label="에이전트 상세 닫기" @click="selectedAgent=null" class="text-gray-600 hover:text-white w-6 h-6 flex items-center justify-center rounded hover:bg-gray-800">&times;</button>
         </div>
         <div class="bg-gray-900/50 rounded-xl p-3 mb-3 border border-gray-800/20 space-y-2 text-xs">
           <div class="flex justify-between"><span class="text-gray-500">역할</span><span x-text="roleKo(selectedAgent?.role)"></span></div>
@@ -276,8 +366,9 @@
   <script>
   function dashboard(){
     return{
-      agents:[],activity:[],workHistory:[],kanban:{inProgress:[],done:[],failed:[]},
+      agents:[],organizations:[],activity:[],workHistory:[],kanban:{inProgress:[],done:[],failed:[]},
       metrics:{totalTasksToday:0,completedToday:0,failedToday:0,decisions:0,discussions:0,activeAgents:0,uptime:0},
+      verification:{totals:{activeScopes:0,compliantScopes:0,unverifiedScopes:0},enforcement:{coverageComplete:false,coveredByDirectiveOrLoop:0,unverifiedScopes:0},unverifiedScopeQueue:[]},
       selectedAgent:null,selectedTask:null,filter:'all',workFilter:'all',newDomain:'',clock:'',
       mainTab:'work',
       kanbanCols:[
@@ -305,7 +396,7 @@
         return order.map(l=>({layer:l,label:labels[l],agents:this.agents.filter(a=>a.layer===l)})).filter(g=>g.agents.length>0);
       },
       async init(){await this.refresh();this.sse();setInterval(()=>{this.clock=new Date().toLocaleTimeString('ko-KR')},1000);setInterval(()=>this.refresh(),10000)},
-      async refresh(){try{const r=await fetch('/api/dashboard');const d=await r.json();this.agents=d.agents||[];this.activity=d.recentActivity||[];this.workHistory=d.workHistory||[];this.kanban=d.kanban||this.kanban;this.metrics=d.metrics||this.metrics}catch(e){}},
+      async refresh(){try{const r=await fetch('/api/dashboard');const d=await r.json();this.agents=d.agents||[];this.organizations=d.organizations||[];this.activity=d.recentActivity||[];this.workHistory=d.workHistory||[];this.kanban=d.kanban||this.kanban;this.metrics=d.metrics||this.metrics;this.verification=d.verification||this.verification}catch(e){}},
       sse(){const es=new EventSource('/api/stream');
         es.addEventListener('activity',e=>{const log=JSON.parse(e.data);this.activity.push(log);if(this.activity.length>300)this.activity=this.activity.slice(-300);
           const ag=this.agents.find(a=>a.id===log.agentId);if(ag){if(log.action==='task_start'){ag.status='active';ag.currentTask=log.description}else if(log.action==='task_complete'||log.action==='task_fail'){ag.status='idle';ag.currentTask=null}}
@@ -327,6 +418,7 @@
       roleKo(r){return{ceo:'최고경영자',architect:'아키텍트',analyst:'분석가',designer:'디자이너',developer:'개발자',reviewer:'리뷰어',researcher:'리서처',generalist:'제너럴리스트','git-manager':'Git관리자','discussion-lead':'토론진행자',collaborator:'협업관리자','docs-manager':'문서관리자','domain-expert':'전문가'}[r]||r},
       typeKo(t){return{native:'네이티브',orchestrated:'오케스트레이션',api:'API',virtual:'가상',dynamic:'동적'}[t]||t},
       layerKo(l){return{management:'경영진',information:'정보팀',execution:'실행팀',quality:'품질팀'}[l]||l},
+      uiTeamBadge(id){return{'team_ui-function-design':'기능 설계','team_ui-visual-design':'UI 설계','team_ui-ux-design':'UX 설계','team_ui-ax-design':'AX 설계','team_ui-ai-interaction-design':'AI 설계','team_ui-e2e-verification':'기능 E2E','team_ui-visual-regression':'가독성·디자인','team_ui-accessibility':'접근성·사용성','team_ui-audit-approval':'독립 승인'}[id]||'6/6 감사'},
       layerColor(l){return{management:'text-purple-500',information:'text-blue-500',execution:'text-amber-500',quality:'text-green-500'}[l]||''},
       actionKo(a){return{task_start:'시작',task_complete:'완료',task_fail:'실패',decision:'의사결정',discussion:'토론',deploy:'배포'}[a]||a},
       actionColor(a){return{task_start:'bg-blue-500',task_complete:'bg-green-500',task_fail:'bg-red-500',decision:'bg-purple-500',discussion:'bg-amber-500',deploy:'bg-cyan-500'}[a]||'bg-gray-500'},

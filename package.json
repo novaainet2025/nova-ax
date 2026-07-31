@@ -4,8 +4,12 @@
   "type": "module",
   "scripts": {
     "dev": "tsx src/index.ts",
-    "build": "tsc",
-    "start": "node dist/index.js"
+    "build": "tsc && mkdir -p dist/dashboard/public && cp src/dashboard/public/index.html dist/dashboard/public/index.html",
+    "start": "node dist/index.js",
+    "test:verification": "npm run test:verification:unit && npm run test:verification:http",
+    "test:recovery": "node --import tsx --test src/core/subagent-recovery-engine.test.ts src/core/organization-directory.test.ts",
+    "test:verification:unit": "node --import tsx --test src/core/verification-authority.test.ts src/core/verified-completion.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts",
+    "test:verification:http": "node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts"
   },
   "dependencies": {
     "@fastify/static": "8.0.0",

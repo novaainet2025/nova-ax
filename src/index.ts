@@ -47,7 +47,26 @@ import { AnalyticsEngine } from "./core/analytics-engine.js";
 import { GovernanceEngine } from "./core/governance-engine.js";
 import { InfraEngine } from "./core/infra-engine.js";
 import { AutonomyEngine } from "./core/autonomy-engine.js";
+import { SubagentRecoveryEngine } from "./core/subagent-recovery-engine.js";
 import { CommsEngine } from "./core/comms-engine.js";
+import {
+  ensureKoreanUiInspectionDirectory,
+  loadOrganizationDirectory,
+  NCO_DIRECTORY_TIMEOUT_MS,
+  type OrganizationDirectoryEntry,
+} from "./core/organization-directory.js";
+import {
+  COMPANY_SCOPE_TEAM_ID,
+  NCO_DIRECTIVE_PRIORITY,
+  SupremeVerificationAuthority,
+  VerificationLoopError,
+  type RemediationAttemptInput,
+  type VerificationSubmission,
+} from "./core/verification-authority.js";
+import {
+  COMPLETION_ACTIONS,
+  receiptActionRejectionReason,
+} from "./core/verified-completion.js";
 
 const API_TOKEN = process.env.AX_API_TOKEN;
 if (!API_TOKEN) {
@@ -55,6 +74,11 @@ if (!API_TOKEN) {
   console.error("  실행 예: AX_API_TOKEN=your-secret-token npm run dev");
   process.exit(1);
 }
+const SHOULD_LISTEN = process.env.AX_NO_LISTEN !== "1";
+const TEST_SCOPE_REGISTRY_UNREADY =
+  !SHOULD_LISTEN
+  && process.env.NODE_ENV === "test"
+  && process.env.AX_TEST_SCOPE_REGISTRY_UNREADY === "1";
 
 // ── 상호 인증 공유 시크릿 ──
 const BRIDGE_SECRET = process.env.AX_NCO_SECRET || API_TOKEN;
@@ -66,10 +90,11 @@ const __dirname = dirname(__filename);
 
 // ── A1: SQLite 영속화 ──────────────────────────────────────────
 
-const DB_DIR = join(__dirname, "../db");
+const DB_PATH = process.env.AX_DB_PATH || join(__dirname, "../db/nova-ax.db");
+const DB_DIR = dirname(DB_PATH);
 if (!existsSync(DB_DIR)) mkdirSync(DB_DIR, { recursive: true });
 
-const db = new Database(join(DB_DIR, "nova-ax.db"));
+const db = new Database(DB_PATH);
 db.pragma("journal_mode = WAL");
 db.pragma("synchronous = NORMAL");
 
@@ -108,6 +133,20 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_activity_agent ON activity_log(agent_id);
 `);
 
+// CREATE TABLE IF NOT EXISTS does not evolve existing databases.
+const activityColumns = new Set(
+  (db.prepare("PRAGMA table_info(activity_log)").all() as Array<{ name: string }>).map(column => column.name)
+);
+for (const [name, type] of [
+  ["task_id", "TEXT"],
+  ["company_id", "TEXT"],
+  ["team_id", "TEXT"],
+  ["receipt_id", "TEXT"],
+  ["metadata_json", "TEXT DEFAULT '{}'"],
+] as const) {
+  if (!activityColumns.has(name)) db.exec(`ALTER TABLE activity_log ADD COLUMN ${name} ${type}`);
+}
+
 // ── 에이전트 시딩 ──
 
 interface Agent {
@@ -120,6 +159,8 @@ interface Agent {
 interface ActivityLog {
   id: string; timestamp: string; agentId: string; agentName: string;
   action: string; description: string; result?: string; duration?: number;
+  taskId?: string; companyId?: string; teamId?: string; receiptId?: string;
+  metadata?: Record<string, unknown>;
 }
 
 const CORE_AGENTS: Agent[] = [
@@ -132,6 +173,7 @@ const CORE_AGENTS: Agent[] = [
   { id:"cursor-agent", name:"Cursor Agent", role:"reviewer", type:"orchestrated", model:"cursor", score:78, layer:"quality", capabilities:["code-review","bug-detection","lsp","refactoring"], status:"idle", currentTask:null, successRate:0.91, totalTasks:34 },
   { id:"copilot", name:"GitHub Copilot", role:"researcher", type:"orchestrated", model:"claude-haiku-4.5", score:75, layer:"information", capabilities:["research","documentation","completion","discovery"], status:"idle", currentTask:null, successRate:0.80, totalTasks:15 },
   { id:"openrouter", name:"OpenRouter", role:"generalist", type:"api", model:"nemotron-3-super", score:75, layer:"information", capabilities:["general","routing","cost-efficient","fallback"], status:"idle", currentTask:null, successRate:0.78, totalTasks:12 },
+  { id:"openai", name:"OpenAI", role:"generalist", type:"api", model:"gpt-5.6", score:90, layer:"information", capabilities:["reasoning","general","logic","coding"], status:"idle", currentTask:null, successRate:0.95, totalTasks:10 },
   { id:"ax-research", name:"Research Agent", role:"researcher", type:"virtual", model:"copilot+openrouter", score:80, layer:"information", capabilities:["web-search","trend-tracking","spec-monitoring","paper-analysis"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
   { id:"ax-git", name:"Git Manager", role:"git-manager", type:"virtual", model:"codex", score:78, layer:"execution", capabilities:["branch-strategy","pr-management","conflict-resolution","release"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
   { id:"ax-discuss", name:"Discussion Lead", role:"discussion-lead", type:"virtual", model:"claude-code+nvidia", score:88, layer:"management", capabilities:["facilitation","consensus","minutes","decision-making"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
@@ -149,6 +191,14 @@ const CORE_AGENTS: Agent[] = [
   { id:"governance-officer", name:"Governance Officer", role:"governance-officer", type:"virtual", model:"internal", score:86, layer:"quality", capabilities:["policy-enforcement","audit","risk-management","ethics","compliance"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
   { id:"infra-engineer", name:"Infrastructure Engineer", role:"infra-engineer", type:"virtual", model:"internal", score:82, layer:"execution", capabilities:["cloud-infrastructure","devops","monitoring","security-ops","scaling"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
   { id:"autonomy-controller", name:"Autonomy Controller", role:"autonomy-controller", type:"virtual", model:"internal", score:90, layer:"management", capabilities:["ai-coordination","resource-allocation","autonomy-policy","agent-oversight","decision-arbitration"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  // ── 독립 검증기관 + 최고 지휘관 ──
+  { id:"supreme-verification-commander", name:"Supreme Verification Commander", role:"supreme-verification-commander", type:"virtual", model:"deterministic", score:0, layer:"management", capabilities:["final-approval","receipt-signing","false-report-blocking","cross-institution-command"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"inspection-authority", name:"검사기관", role:"inspection-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["artifact-inspection","draft-detection","direct-observation"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"validation-authority", name:"검증기관", role:"validation-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["integrity-validation","independent-attestation","hash-verification"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"measurement-authority", name:"실측기관", role:"measurement-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["machine-measurement","freshness-check","sample-validation"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"performance-test-authority", name:"성능테스트기관", role:"performance-test-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["test-execution-proof","exit-code-check","performance-validation"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"optimization-authority", name:"최적화기관", role:"optimization-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["baseline-comparison","regression-gate","optimization-proof"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+  { id:"goal-achievement-authority", name:"목표달성 체크기관", role:"goal-achievement-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["requirement-coverage","goal-evidence-linking","acceptance-gate"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
 ];
 
 // DB에서 에이전트 로드 또는 시딩
@@ -174,6 +224,9 @@ function loadActivity(): ActivityLog[] {
   return rows.map(r => ({
     id: r.id, timestamp: r.timestamp, agentId: r.agent_id, agentName: r.agent_name,
     action: r.action, description: r.description, result: r.result, duration: r.duration,
+    taskId: r.task_id || undefined, companyId: r.company_id || undefined,
+    teamId: r.team_id || undefined, receiptId: r.receipt_id || undefined,
+    metadata: r.metadata_json ? JSON.parse(r.metadata_json) : undefined,
   })).reverse();
 }
 
@@ -182,7 +235,12 @@ let activityLog = loadActivity();
 
 // DB 업데이트 헬퍼
 const stmtUpdateAgent = db.prepare("UPDATE agents SET status=?, current_task=?, success_rate=?, total_tasks=?, updated_at=datetime('now') WHERE id=?");
-const stmtInsertActivity = db.prepare("INSERT INTO activity_log (id,timestamp,agent_id,agent_name,action,description,result,duration) VALUES (?,?,?,?,?,?,?,?)");
+const stmtInsertActivity = db.prepare(`
+  INSERT INTO activity_log (
+    id,timestamp,agent_id,agent_name,action,description,result,duration,
+    task_id,company_id,team_id,receipt_id,metadata_json
+  ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+`);
 const stmtInsertAgent = db.prepare("INSERT INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
 const stmtDeleteAgent = db.prepare("DELETE FROM agents WHERE id=? AND type='dynamic'");
 
@@ -229,6 +287,10 @@ const stateSync = new StateSyncEngine({
         action: event.type.replace(":", "_"),
         description: event.data?.prompt?.slice(0, 80) || event.payload?.output?.slice(0, 80) || event.type,
         duration: event.data?.duration || event.payload?.durationMs,
+        taskId: event.taskId || event.data?.taskId || event.payload?.taskId,
+        companyId: event.companyId || event.data?.companyId || event.payload?.companyId,
+        teamId: event.teamId || event.data?.teamId || event.payload?.teamId,
+        receiptId: event.receiptId || event.data?.receiptId || event.payload?.receiptId,
       };
       addActivity(log);
     }
@@ -314,17 +376,208 @@ const salesEngine = new SalesEngine(db);
 const supportEngine = new SupportEngine(db);
 const analyticsEngine = new AnalyticsEngine(db);
 const governanceEngine = new GovernanceEngine(db);
+const verificationAuthority = new SupremeVerificationAuthority(db, {
+  secret: process.env.AX_VERIFICATION_SECRET || BRIDGE_SECRET!,
+  allowedRoots: [
+    join(__dirname, ".."),
+    ...(process.env.AX_VERIFICATION_ROOTS || "").split(":").filter(Boolean),
+  ],
+  autoStartRemediation: process.env.AX_REMEDIATION_AUTO_START !== "0",
+  remediationMaxIterations: Number(process.env.AX_REMEDIATION_MAX_ITERATIONS || 5),
+  requireActiveScope: SHOULD_LISTEN,
+});
+let verificationScopeTimer: NodeJS.Timeout | null = null;
+let verificationDirectiveTimer: NodeJS.Timeout | null = null;
+let verificationScopesReady = !SHOULD_LISTEN && !TEST_SCOPE_REGISTRY_UNREADY;
+let verificationScopesLastSyncedAt: string | null = null;
+let verificationScopeCoverage = {
+  complete: verificationScopesReady,
+  expectedActiveScopes: 0,
+  registeredActiveScopes: 0,
+  missingScopes: [] as string[],
+  unexpectedScopes: [] as string[],
+  error: null as string | null,
+};
+let organizationDirectory: OrganizationDirectoryEntry[] = [];
+async function refreshOrganizationDirectory(ensure = false): Promise<OrganizationDirectoryEntry[]> {
+  try {
+    organizationDirectory = ensure
+      ? await ensureKoreanUiInspectionDirectory(NCO_BASE_URL)
+      : await loadOrganizationDirectory(NCO_BASE_URL);
+  } catch (error) {
+    if (!ensure) throw error;
+    organizationDirectory = await loadOrganizationDirectory(NCO_BASE_URL);
+  }
+  return organizationDirectory;
+}
+
+/**
+ * 조회 요청 경로에서 NCO를 기다리지 않기 위한 비차단 갱신.
+ * NCO가 포화되면 디렉터리 fetch가 8초 abort 한계까지 걸리는데, 이를 요청 안에서
+ * await 하면 NCO 장애가 그대로 Nova-AX API 장애로 전파된다(전 요청 8초 정체).
+ * 따라서 요청은 마지막으로 알려진 스냅샷을 즉시 반환하고, 갱신은 뒤에서 1건만 돈다.
+ */
+let organizationDirectoryRefreshInFlight: Promise<unknown> | null = null;
+function scheduleOrganizationDirectoryRefresh(ensure = false): void {
+  if (organizationDirectoryRefreshInFlight) return;
+  organizationDirectoryRefreshInFlight = refreshOrganizationDirectory(ensure)
+    .catch(error => {
+      logger.child("verification").warn(
+        `Background organization directory refresh failed: ${(error as Error).message}`
+      );
+    })
+    .finally(() => { organizationDirectoryRefreshInFlight = null; });
+}
+async function syncVerificationScopesFromNco(): Promise<{ synced: number; active: number }> {
+  verificationScopesReady = false;
+  try {
+  const [orgRes, teamRes] = await Promise.all([
+    fetch(`${NCO_BASE_URL}/api/organizations`, { signal: AbortSignal.timeout(NCO_DIRECTORY_TIMEOUT_MS) }).catch(() => null),
+    fetch(`${NCO_BASE_URL}/api/teams`, { signal: AbortSignal.timeout(NCO_DIRECTORY_TIMEOUT_MS) }).catch(() => null)
+  ]);
+
+  if (!orgRes?.ok) throw new Error(`NCO organizations returned HTTP ${orgRes?.status}`);
+  if (!teamRes?.ok) throw new Error(`NCO teams returned HTTP ${teamRes?.status}`);
+  const teamPayload = await teamRes.json() as any;
+  const teams = Array.isArray(teamPayload?.teams) ? teamPayload.teams : [];
+
+  const orgPayload = await orgRes.json() as any;
+  const orgs = Array.isArray(orgPayload?.organizations) ? orgPayload.organizations : [];
+  if (orgs.length === 0) throw new Error("NCO organization registry is empty");
+  const validId = (value: unknown): value is string =>
+    typeof value === "string" && /^[a-zA-Z0-9][a-zA-Z0-9._:/-]{0,199}$/.test(value);
+  const organizationIds = new Set<string>();
+  for (const organization of orgs) {
+    if (
+      !validId(organization?.id)
+      || typeof organization?.name !== "string"
+      || organization.name.trim().length === 0
+    ) {
+      throw new Error("NCO organization registry contains an invalid organization");
+    }
+    if (organizationIds.has(organization.id)) {
+      throw new Error(`NCO organization registry contains duplicate id: ${organization.id}`);
+    }
+    organizationIds.add(organization.id);
+  }
+  const organizationActive = new Map(
+    orgs.map((organization: any) => [organization.id, organization.isActive !== false])
+  );
+
+  const teamIds = new Set<string>();
+  const scopes: Array<{
+    companyId: string;
+    teamId: string;
+    teamName: string;
+    active: boolean;
+    source: string;
+  }> = teams.map((team: any) => {
+    const companyId = team.organizationId || "org_nova-ax";
+    if (
+      !validId(team?.id)
+      || typeof team?.name !== "string"
+      || team.name.trim().length === 0
+    ) {
+      throw new Error("NCO team registry contains an invalid team");
+    }
+    if (teamIds.has(team.id)) {
+      throw new Error(`NCO team registry contains duplicate id: ${team.id}`);
+    }
+    if (!organizationIds.has(companyId)) {
+      throw new Error(`NCO team ${team.id} references an unknown organization: ${companyId}`);
+    }
+    teamIds.add(team.id);
+    return {
+      companyId,
+      teamId: team.id,
+      teamName: team.name,
+      active:
+        team.isActive !== false
+        && organizationActive.get(companyId) === true,
+      source: "nco",
+    };
+  });
+
+  for (const org of orgs) {
+    if (org.isActive !== false) {
+      scopes.push({
+        companyId: org.id,
+        teamId: COMPANY_SCOPE_TEAM_ID,
+        teamName: org.name,
+        active: org.isActive !== false,
+        source: "nco"
+      });
+    }
+  }
+
+  const outcome = verificationAuthority.syncScopes(scopes);
+  verificationScopeCoverage = {
+    ...verificationAuthority.getScopeRegistryCoverage(
+      scopes
+        .filter(scope => scope.active)
+        .map(scope => ({ companyId: scope.companyId, teamId: scope.teamId }))
+    ),
+    error: null,
+  };
+  verificationScopesReady = verificationScopeCoverage.complete
+    && outcome.active === verificationScopeCoverage.expectedActiveScopes;
+  if (!verificationScopesReady) {
+    throw new Error(
+      `verification scope registry incomplete: expected=${
+        verificationScopeCoverage.expectedActiveScopes
+      }, registered=${verificationScopeCoverage.registeredActiveScopes}, missing=${
+        verificationScopeCoverage.missingScopes.join(",") || "none"
+      }, unexpected=${verificationScopeCoverage.unexpectedScopes.join(",") || "none"}`
+    );
+  }
+  verificationScopesLastSyncedAt = new Date().toISOString();
+  return outcome;
+  } catch (error) {
+    verificationScopeCoverage = {
+      ...verificationScopeCoverage,
+      complete: false,
+      error: error instanceof Error ? error.message : String(error),
+    };
+    throw error;
+  }
+}
 const infraEngine = new InfraEngine(db);
 const autonomyEngine = new AutonomyEngine(db);
+const recoveryEngine = new SubagentRecoveryEngine(db, ncoClient);
 const commsEngine = new CommsEngine(db);
-try { dbMaintenance.startAutoMaintenance(6 * 3600_000); } catch (e) { console.warn("[WARN] DB maintenance scheduler failed to start:", e); }
+if (SHOULD_LISTEN) {
+  try { dbMaintenance.startAutoMaintenance(6 * 3600_000); } catch (e) { console.warn("[WARN] DB maintenance scheduler failed to start:", e); }
 
-// Curator 자동 큐레이션 시작
-try { curator.startAutoTick(300000); } catch (e) { console.warn("[WARN] Curator auto-tick failed to start:", e); }
+  // Curator 자동 큐레이션 시작
+  try { curator.startAutoTick(300000); } catch (e) { console.warn("[WARN] Curator auto-tick failed to start:", e); }
+}
 
 // ── Server ─────────────────────────────────────────────────────
 
 const app = Fastify({ logger: false });
+let runtimeTimersStopped = false;
+function stopRuntimeTimers(): void {
+  if (runtimeTimersStopped) return;
+  runtimeTimersStopped = true;
+  curator.stop();
+  lsp.stopAll();
+  authBridge.stop();
+  stateSync.stop();
+  dbMaintenance.stop();
+  autonomyEngine.stop();
+  recoveryEngine.stop();
+  if (verificationScopeTimer) {
+    clearInterval(verificationScopeTimer);
+    verificationScopeTimer = null;
+  }
+  if (verificationDirectiveTimer) {
+    clearInterval(verificationDirectiveTimer);
+    verificationDirectiveTimer = null;
+  }
+}
+app.addHook("onClose", async () => {
+  stopRuntimeTimers();
+});
 
 // ── CORS ──
 app.addHook("onRequest", async (req, reply) => {
@@ -353,7 +606,8 @@ app.setErrorHandler((error: any, req: any, reply: any) => {
 });
 
 // D2: API 인증 (public 제외)
-app.addHook("onRequest", async (req, reply) => {
+// HMAC 검증은 JSON body 파싱 뒤에 수행해야 송신자가 서명한 body와 동일한 payload를 사용한다.
+app.addHook("preValidation", async (req, reply) => {
   // Correlation ID 주입
   const corId = (req.headers["x-correlation-id"] as string) || logger.createCorrelationId();
   reply.header("X-Correlation-ID", corId);
@@ -425,13 +679,110 @@ function broadcast(event: string, data: unknown) {
   for (const c of sseClients) { try { c.write(msg); } catch {} }
 }
 
-function addActivity(log: ActivityLog) {
-  log.id = log.id || crypto.randomUUID();
-  log.timestamp = log.timestamp || new Date().toISOString();
+const isVerifiedCompletion = (log: ActivityLog) => log.action === "task_complete" && Boolean(log.receiptId);
+
+function persistActivity(log: ActivityLog): void {
   activityLog.push(log);
   if (activityLog.length > 500) activityLog = activityLog.slice(-500);
-  // DB 저장
-  stmtInsertActivity.run(log.id, log.timestamp, log.agentId, log.agentName, log.action, log.description, log.result || null, log.duration || null);
+  stmtInsertActivity.run(
+    log.id, log.timestamp, log.agentId, log.agentName, log.action, log.description,
+    log.result || null, log.duration || null, log.taskId || null, log.companyId || null,
+    log.teamId || null, log.receiptId || null, JSON.stringify(log.metadata || {})
+  );
+}
+
+function addActivity(log: ActivityLog): { accepted: boolean; id: string; reason?: string } {
+  log.id = log.id || crypto.randomUUID();
+  log.timestamp = log.timestamp || new Date().toISOString();
+
+  const invalidReceiptActionReason = receiptActionRejectionReason(log.action, log.receiptId);
+  if (invalidReceiptActionReason) {
+    const quarantined: ActivityLog = {
+      ...log,
+      action: "verification_rejected",
+      result: invalidReceiptActionReason,
+      metadata: { ...(log.metadata || {}), originalAction: log.action, quarantined: true },
+    };
+    persistActivity(quarantined);
+    broadcast("verification_rejected", quarantined);
+    return { accepted: false, id: log.id, reason: invalidReceiptActionReason };
+  }
+
+    if (COMPLETION_ACTIONS.has(log.action)) {
+      const missing = [
+        !log.taskId ? "taskId" : "",
+        !log.companyId ? "companyId" : "",
+        !log.teamId ? "teamId" : "",
+        !log.receiptId ? "receiptId" : "",
+      ].filter(Boolean);
+      let reason = !verificationScopesReady
+        ? "verification scope registry is not ready"
+        : missing.length > 0
+          ? `verified completion requires ${missing.join(", ")}`
+          : "";
+      if (!reason && db.prepare("SELECT 1 FROM activity_log WHERE id=?").get(log.id)) {
+        reason = "activity event already exists";
+      }
+      if (!reason) {
+        const uiInspectionReceiptId =
+          typeof log.metadata?.uiInspectionReceiptId === "string"
+            ? log.metadata.uiInspectionReceiptId
+            : undefined;
+        const consumed = verificationAuthority.consumeCompletionReceipts({
+          receiptId: log.receiptId!,
+          taskId: log.taskId!,
+          companyId: log.companyId!,
+          teamId: log.teamId!,
+          actorId: log.agentId,
+          eventId: log.id,
+          uiInspectionReceiptId,
+        });
+        if (!consumed.accepted) {
+          reason = consumed.reason || "verification receipt rejected";
+        } else {
+          log.metadata = {
+            ...(log.metadata || {}),
+            verificationRunId: consumed.runId,
+            uiInspectionRequired: consumed.uiInspectionRequired,
+            ...(consumed.uiInspectionRunId
+              ? { uiInspectionRunId: consumed.uiInspectionRunId }
+              : {}),
+          };
+        }
+      }
+
+      if (reason) {
+      verificationAuthority.recordRejectedCompletion({
+        receiptId: log.receiptId, taskId: log.taskId || "missing",
+        companyId: log.companyId || "missing", teamId: log.teamId || "missing",
+        actorId: log.agentId || "missing", eventId: log.id, reason,
+      });
+    }
+    if (reason) {
+      const quarantined: ActivityLog = {
+        ...log,
+        action: "verification_rejected",
+        result: reason,
+        metadata: { ...(log.metadata || {}), originalAction: log.action, quarantined: true },
+      };
+      persistActivity(quarantined);
+      const rejectedAgent = agents.find(a => a.id === log.agentId);
+      if (rejectedAgent) {
+        rejectedAgent.status = "review";
+        rejectedAgent.currentTask = `[검증 반려] ${log.description}`;
+        stmtUpdateAgent.run(
+          rejectedAgent.status, rejectedAgent.currentTask,
+          rejectedAgent.successRate, rejectedAgent.totalTasks, rejectedAgent.id
+        );
+      }
+      broadcast("verification_rejected", quarantined);
+      return { accepted: false, id: log.id, reason };
+    }
+    // Every accepted completion is normalized to the one score-bearing action.
+    log.action = "task_complete";
+  }
+
+  persistActivity(log);
   // 에이전트 상태 업데이트
   const agent = agents.find(a => a.id === log.agentId);
   if (agent) {
@@ -440,8 +791,8 @@ function addActivity(log: ActivityLog) {
       agent.status = "idle"; agent.currentTask = null; agent.totalTasks++;
       // S1: 자동 스킬 생성 (Curator)
       curator.createSkill(log.agentId, log.description, log.result || "completed");
-      // S3: 성과 기반 score 조정 (성공 시 +0.1, 최대 99)
-      const completed = activityLog.filter(l => l.agentId === agent.id && l.action === "task_complete").length;
+      // Only consumed verification receipts can increase completion metrics.
+      const completed = activityLog.filter(l => l.agentId === agent.id && l.action === "task_complete" && l.receiptId).length;
       const failed = activityLog.filter(l => l.agentId === agent.id && l.action === "task_fail").length;
       const total = completed + failed;
       if (total > 0) {
@@ -453,7 +804,7 @@ function addActivity(log: ActivityLog) {
     } else if (log.action === "task_fail") {
       agent.status = "idle"; agent.currentTask = null; agent.totalTasks++;
       // S3: 실패 시 score 하락
-      const completed = activityLog.filter(l => l.agentId === agent.id && l.action === "task_complete").length;
+      const completed = activityLog.filter(l => l.agentId === agent.id && l.action === "task_complete" && l.receiptId).length;
       const failed = activityLog.filter(l => l.agentId === agent.id && l.action === "task_fail").length;
       const total = completed + failed;
       if (total > 0) {
@@ -488,19 +839,47 @@ function addActivity(log: ActivityLog) {
     stmtUpdateAgent.run(agent.status, agent.currentTask, agent.successRate, agent.totalTasks, agent.id);
   }
   broadcast("activity", log);
+  return { accepted: true, id: log.id };
 }
 
 // ── API Endpoints ──
+
+function verifiedAgentViews(): Array<Agent & { capabilityScore: number; verifiedScore: number }> {
+  const rows = db.prepare(`
+    SELECT v.actor_id actorId, COUNT(*) attempts,
+      SUM(CASE WHEN v.status='approved' THEN 1 ELSE 0 END) approved,
+      COUNT(c.id) verifiedCompletions
+    FROM verification_runs v
+    LEFT JOIN verification_receipts r ON r.run_id=v.id
+    LEFT JOIN verification_receipt_consumptions c ON c.receipt_id=r.id
+    GROUP BY v.actor_id
+  `).all() as any[];
+  const byActor = new Map(rows.map(row => [row.actorId, row]));
+  return agents.map(agent => {
+    const evidence = byActor.get(agent.id);
+    const verifiedScore = evidence?.attempts
+      ? Math.round((Number(evidence.verifiedCompletions || 0) / Number(evidence.attempts)) * 100)
+      : 0;
+    return {
+      ...agent,
+      capabilityScore: agent.score,
+      score: verifiedScore,
+      verifiedScore,
+      successRate: verifiedScore / 100,
+      totalTasks: Number(evidence?.verifiedCompletions || 0),
+    };
+  });
+}
 
 // 작업 내역을 활동 로그에서 구조화
 function buildWorkHistory() {
   const tasks: Record<string, { id: string; title: string; agent: string; agentName: string; status: string; startedAt?: string; completedAt?: string; duration?: number; result?: string }> = {};
 
   for (const log of activityLog) {
-    const key = `${log.agentId}_${log.description.slice(0, 40)}`;
+    const key = log.taskId || `${log.agentId}_${log.description.slice(0, 40)}`;
     if (log.action === "task_start") {
       tasks[key] = { id: log.id, title: log.description, agent: log.agentId, agentName: log.agentName, status: "running", startedAt: log.timestamp };
-    } else if (log.action === "task_complete") {
+    } else if (log.action === "task_complete" && log.receiptId) {
       if (tasks[key]) {
         tasks[key].status = "done"; tasks[key].completedAt = log.timestamp; tasks[key].duration = log.duration; tasks[key].result = log.result;
       } else {
@@ -526,26 +905,53 @@ function buildKanban() {
   };
 }
 
-app.get("/api/dashboard", async () => ({
-  agents,
-  recentActivity: activityLog.slice(-100),
-  workHistory: buildWorkHistory(),
-  kanban: buildKanban(),
-  metrics: {
-    totalTasksToday: activityLog.filter(l => l.action === "task_start" || l.action === "task_complete").length,
-    completedToday: activityLog.filter(l => l.action === "task_complete").length,
-    failedToday: activityLog.filter(l => l.action === "task_fail").length,
-    decisions: activityLog.filter(l => l.action === "decision").length,
-    discussions: activityLog.filter(l => l.action === "discussion").length,
-    activeAgents: agents.filter(a => a.status === "active").length,
-    uptime: Date.now() - startTime,
-  },
-}));
+app.get("/api/dashboard", async () => {
+  if (organizationDirectory.length === 0) {
+    // NCO 왕복을 요청 안에서 기다리지 않는다 — 대시보드는 즉시 응답하고 갱신은 뒤에서 돈다.
+    scheduleOrganizationDirectoryRefresh(false);
+  }
+  return {
+    agents: verifiedAgentViews(),
+    organizations: organizationDirectory,
+    recentActivity: activityLog.slice(-100),
+    workHistory: buildWorkHistory(),
+    kanban: buildKanban(),
+    verification: verificationAuthority.getOversight({ limit: 10 }),
+    recovery: recoveryEngine.getStatus(),
+    metrics: {
+      totalTasksToday: activityLog.filter(l => l.action === "task_start" || isVerifiedCompletion(l)).length,
+      completedToday: activityLog.filter(isVerifiedCompletion).length,
+      failedToday: activityLog.filter(l => l.action === "task_fail").length,
+      decisions: activityLog.filter(l => l.action === "decision").length,
+      discussions: activityLog.filter(l => l.action === "discussion").length,
+      activeAgents: agents.filter(a => a.status === "active").length,
+      uptime: Date.now() - startTime,
+    },
+  };
+});
 
-app.get("/api/agents", async () => agents);
+app.get("/api/organization-directory", async () => {
+  try {
+    return { organizations: await refreshOrganizationDirectory(false), stale: false };
+  } catch (error) {
+    // NCO 포화 시에도 마지막 스냅샷을 돌려주되, 신선하지 않음을 명시한다.
+    return {
+      organizations: organizationDirectory,
+      stale: true,
+      error: (error as Error).message,
+    };
+  }
+});
+app.post("/api/organization-directory/sync", async () => {
+  const organizations = await refreshOrganizationDirectory(true);
+  const scopes = await syncVerificationScopesFromNco();
+  return { organizations, scopes };
+});
+
+app.get("/api/agents", async () => verifiedAgentViews());
 app.get("/api/agents/:id", async (req) => {
   const { id } = req.params as { id: string };
-  return agents.find(a => a.id === id) || { error: "Not found" };
+  return verifiedAgentViews().find(a => a.id === id) || { error: "Not found" };
 });
 
 app.get("/api/activity", async (req) => {
@@ -556,10 +962,20 @@ app.get("/api/activity", async (req) => {
   return logs.slice(-Number(limit));
 });
 
-app.post("/api/activity", async (req) => {
+app.post("/api/activity", async (req, reply) => {
   const log = req.body as ActivityLog;
-  addActivity(log);
-  return { ok: true, id: log.id };
+  if (!log || [log.agentId, log.agentName, log.action, log.description].some(
+    value => typeof value !== "string" || value.trim().length === 0
+  )) {
+    reply.status(400);
+    return { ok: false, error: "agentId, agentName, action, and description are required" };
+  }
+  const outcome = addActivity(log);
+  if (!outcome.accepted) {
+    reply.status(409);
+    return { ok: false, id: outcome.id, status: "verification_rejected", error: outcome.reason };
+  }
+  return { ok: true, id: outcome.id, status: log.action };
 });
 
 app.post("/api/agents/create-expert", async (req, reply) => {
@@ -596,13 +1012,13 @@ app.delete("/api/agents/:id", async (req) => {
 });
 
 app.get("/api/leaderboard", async () =>
-  agents.filter(a => a.totalTasks > 0).sort((a, b) => b.successRate - a.successRate)
+  verifiedAgentViews().filter(a => a.totalTasks > 0).sort((a, b) => b.verifiedScore - a.verifiedScore)
 );
 
 app.get("/api/report", async () => ({
   generatedAt: new Date().toISOString(),
-  summary: { totalAgents: agents.length, totalActivity: activityLog.length, dbSize: existsSync(join(DB_DIR, "nova-ax.db")) ? "OK" : "MISSING" },
-  leaderboard: agents.filter(a => a.totalTasks > 0).sort((a, b) => b.successRate - a.successRate).slice(0, 5),
+  summary: { totalAgents: agents.length, totalActivity: activityLog.length, dbSize: existsSync(join(DB_DIR, "nova-ax.db")) ? "OK" : "MISSING", recoveryCases: recoveryEngine.getStatus().total_cases },
+  leaderboard: verifiedAgentViews().filter(a => a.totalTasks > 0).sort((a, b) => b.verifiedScore - a.verifiedScore).slice(0, 5),
   timeline: activityLog.slice(-10),
 }));
 
@@ -614,7 +1030,7 @@ app.get("/api/statusline", async () => {
   const offline = agents.filter(a => a.status === "offline");
   const total = agents.length;
   const sessionStart = new Date(startTime).toISOString();
-  const completed = activityLog.filter(l => (l.action === "task_complete" || l.action === "task_completed") && l.timestamp >= sessionStart).length;
+  const completed = activityLog.filter(l => isVerifiedCompletion(l) && l.timestamp >= sessionStart).length;
   const fails = activityLog.filter(l => (l.action === "task_fail" || l.action === "task_failed") && l.timestamp >= sessionStart).length;
   const decisions = activityLog.filter(l => l.action === "decision" && l.timestamp >= sessionStart).length;
   const lastLog = activityLog[activityLog.length - 1];
@@ -646,11 +1062,11 @@ app.get("/api/statusline", async () => {
   }
 
   // 에이전트별 상세 상태
-  const agentDetails = agents.map(a => {
+  const agentDetails = verifiedAgentViews().map(a => {
     const lastActivity = activityLog.filter(l => l.agentId === a.id).slice(-1)[0];
     return {
       id: a.id, name: a.name, role: a.role, layer: a.layer,
-      status: a.status, score: a.score,
+      status: a.status, score: a.verifiedScore, capabilityScore: a.capabilityScore,
       currentTask: a.currentTask,
       lastAction: lastActivity ? `${lastActivity.action}: ${lastActivity.description.slice(0, 40)}` : null,
       lastActiveAt: lastActivity?.timestamp || null,
@@ -866,7 +1282,7 @@ app.get("/metrics", async (_req, reply) => {
     agents: agents.length,
     activeAgents: agents.filter(a => a.status === "active").length,
     engines: 25,
-    completedTasks: activityLog.filter(l => l.action === "task_complete").length,
+    completedTasks: activityLog.filter(isVerifiedCompletion).length,
     failedTasks: activityLog.filter(l => l.action === "task_fail").length,
     memoryEntries: memorySystem.getStats().totalMemories,
     skills: skillsFramework.getStats().total,
@@ -896,7 +1312,7 @@ app.get("/api/security/score", async () => {
 // Health
 app.get("/api/health", async () => ({
   healthy: true, version: "1.1.0", agents: agents.length, db: "sqlite", uptime: Date.now() - startTime, ncoSync: stateSync.getState(),
-  engines: { curator: curator.getStats(), rag: rag.getStats(), flows: flowEngine.getAll().length, mcp: mcpClient.listServers().length, cache: promptCache.getMetrics(), tools: toolRegistry.listAll().length, channels: channelGateway.getStats(), webSearch: webSearch.getStats(), voice: voiceEngine.getStats(), media: mediaEngine.getStats(), plugins: pluginSystem.getStats(), skills: skillsFramework.getStats(), memory: memorySystem.getStats(), mcpServer: mcpServer.getStats(), context: contextEngine.getStats(), providers: providerRuntime.getStats(), securityLayer: securityLayer.getStats() },
+  engines: { curator: curator.getStats(), rag: rag.getStats(), flows: flowEngine.getAll().length, mcp: mcpClient.listServers().length, cache: promptCache.getMetrics(), tools: toolRegistry.listAll().length, channels: channelGateway.getStats(), webSearch: webSearch.getStats(), voice: voiceEngine.getStats(), media: mediaEngine.getStats(), plugins: pluginSystem.getStats(), skills: skillsFramework.getStats(), memory: memorySystem.getStats(), mcpServer: mcpServer.getStats(), context: contextEngine.getStats(), providers: providerRuntime.getStats(), securityLayer: securityLayer.getStats(), verification: verificationAuthority.getOversight(), recovery: recoveryEngine.getStatus() },
 }));
 
 // ── Graceful Shutdown ──
@@ -905,7 +1321,7 @@ async function shutdown(signal: string) {
 
   // 1. 새 요청 거부
   // 2. 엔진 정지
-  curator.stop(); lsp.stopAll(); authBridge.stop(); stateSync.stop(); dbMaintenance.stop();
+  stopRuntimeTimers();
 
   // 3. SSE 클라이언트 종료
   for (const c of sseClients) { try { c.end(); } catch {} }
@@ -953,12 +1369,97 @@ app.get("/api/engines/governance/stats", async () => governanceEngine.getStats()
 app.get("/api/engines/governance/compliance", async () => ({ score: governanceEngine.getComplianceScore() }));
 app.get("/api/engines/governance/audit", async (req) => governanceEngine.getAuditTrail(req.query as any));
 app.post("/api/engines/governance/policy", async (req) => { const { name, category, rules } = req.body as any; return { id: governanceEngine.createPolicy(name, category, rules) }; });
+// Supreme Verification Commander — all six institutions must approve.
+app.get("/api/verification/institutions", async () => verificationAuthority.getInstitutions());
+app.get("/api/verification/policies", async () => verificationAuthority.getPolicies());
+app.post("/api/verification/runs", async (req) =>
+  verificationAuthority.submit(req.body as VerificationSubmission)
+);
+app.get("/api/verification/runs/:id", async (req, reply) => {
+  const run = verificationAuthority.getRun((req.params as any).id);
+  if (!run) {
+    reply.status(404);
+    return { error: "Verification run not found" };
+  }
+  return run;
+});
+app.get("/api/verification/oversight", async (req) => {
+  const { companyId, teamId, limit } = req.query as any;
+  const oversight = verificationAuthority.getOversight({
+    companyId, teamId, limit: limit ? Number(limit) : undefined,
+  });
+  return {
+    ...oversight,
+    runtime: {
+      scopeRegistryReady: verificationScopesReady,
+      scopeRegistryLastSyncedAt: verificationScopesLastSyncedAt,
+      scopeRegistryCoverage: verificationScopeCoverage,
+      enforcementActive:
+        verificationScopesReady
+        && (oversight as any).enforcement?.coverageComplete === true,
+    },
+  };
+});
+app.post("/api/verification/scopes/sync", async () => {
+  return syncVerificationScopesFromNco();
+});
+app.post("/api/verification/directives/dispatch", async (req) => {
+  const requested = Number((req.body as any)?.limit || process.env.AX_VERIFICATION_DISPATCH_BATCH || 5);
+  return verificationAuthority.dispatchDirectives(ncoClient, {
+    limit: requested,
+    projectDir: join(__dirname, ".."),
+  });
+});
+app.post("/api/verification/loops", async (req, reply) => {
+  const { runId, maxIterations } = (req.body || {}) as any;
+  try {
+    return verificationAuthority.createLoop(runId, maxIterations);
+  } catch (error) {
+    if (error instanceof VerificationLoopError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
+app.get("/api/verification/loops", async (req) => {
+  const { companyId, teamId } = req.query as any;
+  return verificationAuthority.listLoops(companyId, teamId);
+});
+app.get("/api/verification/loops/:id", async (req, reply) => {
+  const loop = verificationAuthority.getLoop((req.params as any).id);
+  if (!loop) {
+    reply.status(404);
+    return { error: "Loop not found" };
+  }
+  return loop;
+});
+app.post("/api/verification/loops/:id/attempts", async (req, reply) => {
+  try {
+    return verificationAuthority.submitAttempt(
+      (req.params as any).id,
+      (req.body || {}) as RemediationAttemptInput
+    );
+  } catch (error) {
+    if (error instanceof VerificationLoopError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
 app.get("/api/engines/infra/stats", async () => infraEngine.getStats());
 app.get("/api/engines/infra/incidents", async () => infraEngine.getActiveIncidents());
 app.post("/api/engines/infra/incident", async (req) => { const { service, severity, description } = req.body as any; return { id: infraEngine.reportIncident(service, severity, description) }; });
 app.get("/api/engines/autonomy/stats", async () => autonomyEngine.getStats());
 app.get("/api/engines/autonomy/level", async () => autonomyEngine.getAutonomyLevel());
 app.post("/api/engines/autonomy/goal", async (req) => { const { title, description, priority, deadline } = req.body as any; return { id: autonomyEngine.setGoal(title, description, priority, deadline) }; });
+
+// ── Recovery Engine ──
+app.get("/api/engines/recovery/policy", async () => recoveryEngine.getPolicy());
+app.get("/api/engines/recovery/status", async () => recoveryEngine.getStatus());
+app.get("/api/engines/recovery/cases", async () => recoveryEngine.getCases());
+app.get("/api/engines/recovery/attempts", async () => recoveryEngine.getAttempts());
+app.post("/api/engines/recovery/run", async () => { await recoveryEngine.tick(); return { ok: true }; });
+app.post("/api/engines/recovery/:id/retry-now", async (req) => recoveryEngine.retryNow((req.params as any).id));
 
 // ── Communications 부서 엔진 ──
 app.get("/api/engines/comms/stats", async () => commsEngine.getStats());
@@ -1028,8 +1529,80 @@ app.post("/api/engines/comms/notify", async (req) => {
 
 // ── Start ──
 
+export { app };
+
+if (SHOULD_LISTEN) {
 await app.listen({ port: Number(process.env.AX_PORT || 6300), host: process.env.AX_HOST || "127.0.0.1" });
 try { stateSync.start(); } catch (e) { console.warn("[WARN] StateSync start failed (NCO may be offline):", (e as Error).message); }
+try { recoveryEngine.start(30_000); } catch (e) {
+  console.warn("[WARN] Recovery engine failed to start:", (e as Error).message);
+}
+try {
+  const directory = await refreshOrganizationDirectory(true);
+  logger.child("verification").info(`Korean organization directory ready (${directory.length} companies)`);
+} catch (e) {
+  console.warn("[WARN] Korean organization directory sync failed:", (e as Error).message);
+}
+try {
+  const scopeSync = await syncVerificationScopesFromNco();
+  logger.child("verification").info(`Verification scopes synced (${scopeSync.active}/${scopeSync.synced} active)`);
+} catch (e) {
+  console.warn("[WARN] Verification scope sync failed:", (e as Error).message);
+}
+const verificationPolicies = verificationAuthority.getPolicies();
+const verificationTopPriority = verificationPolicies.topPriority as {
+  mission: string;
+  ncoPriority: number;
+};
+commsEngine.createAnnouncement(
+  "Supreme Verification Commander Policy",
+  `[최우선 목표] ${verificationTopPriority.mission}\n\n`
+  + `NCO directive priority=${NCO_DIRECTIVE_PRIORITY}. `
+  + "통과 전 완료·점수 반영 금지. 모든 활성 회사·팀 작업 보고 의무 수신 및 6/6 감사 통과가 최우선이다.",
+  "Supreme Verification Commander",
+  {
+    priority: "urgent",
+    audience: "all",
+    pinned: true,
+    expiresAt: new Date(Date.now() + 7 * 86400000).toISOString(),
+  }
+);
+verificationScopeTimer = setInterval(() => {
+  void refreshOrganizationDirectory(true)
+    .then(() => syncVerificationScopesFromNco())
+    .catch(error => logger.child("verification").warn(`Verification scope sync failed: ${error.message}`));
+}, 5 * 60_000);
+
+const dispatchVerificationDirectives = async () => {
+  const outcome = await verificationAuthority.dispatchDirectives(ncoClient, {
+    limit: Number(process.env.AX_VERIFICATION_DISPATCH_BATCH || 5),
+    projectDir: join(__dirname, ".."),
+  });
+  const { dispatched, errors } = outcome;
+    if (dispatched > 0) {
+      logger.child("verification").info(`Dispatched ${dispatched} verification directives to NCO (${errors} errors)`);
+      commsEngine.createAnnouncement(
+        "Supreme Verification Commander Directive",
+        `[최우선 목표] 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과는 필수. 미통과 시 완료·점수 반영 불가.\n\n${dispatched} new verification directives have been dispatched to NCO teams/organizations.`,
+        "Supreme Verification Commander",
+        { priority: "urgent", audience: "all", pinned: true, expiresAt: new Date(Date.now() + 86400000).toISOString() }
+      );
+    }
+  return outcome;
+};
+try {
+  await dispatchVerificationDirectives();
+} catch (error) {
+  logger.child("verification").warn(`Initial directive dispatch failed: ${(error as Error).message}`);
+}
+verificationDirectiveTimer = setInterval(() => {
+  void dispatchVerificationDirectives().catch(error => {
+    logger.child("verification").warn(`Directive dispatch failed: ${error.message}`);
+  });
+}, (() => {
+  const configured = Number(process.env.AX_VERIFICATION_DISPATCH_INTERVAL_MS || 60_000);
+  return Number.isFinite(configured) ? Math.max(10_000, configured) : 60_000;
+})());
 
 // ── Phase 2: 자율 운영 엔진 활성화 ──
 try {
@@ -1057,7 +1630,7 @@ async function selfIngestDocs() {
   }
   if (ingested > 0) {
     console.log(`  [RAG] ${ingested}개 문서 자동 인제스트 완료`);
-    addActivity({ id: crypto.randomUUID(), timestamp: new Date().toISOString(), agentId: "ax-docs", agentName: "Docs & Spec Agent", action: "task_complete", description: `자체 문서 ${ingested}개 RAG 인제스트`, result: `${files.length}개 MD 파일 → 벡터 검색 가능` });
+    addActivity({ id: crypto.randomUUID(), timestamp: new Date().toISOString(), agentId: "ax-docs", agentName: "Docs & Spec Agent", action: "system_event", description: `자체 문서 ${ingested}개 RAG 인제스트`, result: `${files.length}개 MD 파일 → 벡터 검색 가능` });
   }
 }
 
@@ -1092,3 +1665,4 @@ console.log("  ║   Agents: " + agents.length + " | DB: SQLite | SSE: active   
 console.log("  ║   Skills: " + skillStats.total + " | RAG: " + ragStats.totalChunks + " chunks              ║");
 console.log("  ║   Auto: Curator + Score + Fallback + RAG       ║");
 console.log("  ╚════════════════════════════════════════════════╝\n");
+}

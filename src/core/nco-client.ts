@@ -5,10 +5,31 @@
 
 import type { AuthBridge } from "./auth-bridge.js";
 
+export class NCORequestError extends Error {
+  readonly status: number;
+  readonly body: unknown;
+
+  constructor(status: number, body: unknown, message?: string) {
+    super(message ?? `NCO ${status}`);
+    this.name = "NCORequestError";
+    this.status = status;
+    this.body = body;
+  }
+}
+
 export interface NCOHooks {
-  onError?: (info: { method: string; path: string; status: number; agentId?: string; body?: any }) => void;
+  onError?: (info: { method: string; path: string; status: number; agentId?: string; body?: unknown }) => void;
   onSuccess?: (info: { method: string; path: string; agentId?: string; durationMs: number }) => void;
 }
+
+/**
+ * 모든 NCO 호출의 상한 시간(ms). NCO 이벤트 루프가 포화되면 응답이 10초 이상
+ * 지연되므로, 상한이 없으면 호출자가 무한 대기하며 지시 디스패치가 정체된다.
+ */
+export const NCO_REQUEST_TIMEOUT_MS = (() => {
+  const configured = Number(process.env.AX_NCO_REQUEST_TIMEOUT_MS || 20_000);
+  return Number.isFinite(configured) && configured > 0 ? Math.max(1_000, configured) : 20_000;
+})();
 
 export class NCOClient {
   private hooks: NCOHooks = {};
@@ -18,7 +39,7 @@ export class NCOClient {
 
   setHooks(hooks: NCOHooks) { this.hooks = { ...this.hooks, ...hooks }; }
 
-  private async req<T=any>(method: string, path: string, body?: unknown): Promise<T> {
+  private async req<T = any>(method: string, path: string, body?: unknown): Promise<T> {
     const bodyStr = body ? JSON.stringify(body) : undefined;
     const authHeaders = this.auth ? this.auth.signHeaders(method, path, bodyStr) : {};
     const opts: RequestInit = {
@@ -27,21 +48,33 @@ export class NCOClient {
         "Content-Type": "application/json",
         ...authHeaders,
       },
+      signal: AbortSignal.timeout(NCO_REQUEST_TIMEOUT_MS),
     };
     if (bodyStr) opts.body = bodyStr;
     const t0 = Date.now();
     const res = await fetch(`${this.base}${path}`, opts);
-    const agentId = (body as any)?.agent || (body as any)?.ai || undefined;
+    const agentId = (body as { agent?: string; ai?: string } | undefined)?.agent
+      ?? (body as { agent?: string; ai?: string } | undefined)?.ai
+      ?? undefined;
+    let parsedBody: unknown;
+    const text = await res.text();
+    if (text) {
+      try {
+        parsedBody = JSON.parse(text);
+      } catch {
+        parsedBody = text;
+      }
+    }
     if (!res.ok) {
-      try { this.hooks.onError?.({ method, path, status: res.status, agentId, body }); } catch {}
-      throw new Error(`NCO ${method} ${path} → ${res.status}`);
+      try { this.hooks.onError?.({ method, path, status: res.status, agentId, body: parsedBody }); } catch {}
+      throw new NCORequestError(res.status, parsedBody, `NCO ${method} ${path} → ${res.status}`);
     }
     try { this.hooks.onSuccess?.({ method, path, agentId, durationMs: Date.now() - t0 }); } catch {}
-    return res.json() as Promise<T>;
+    return parsedBody as T;
   }
-  private get<T=any>(p: string) { return this.req<T>("GET", p); }
-  private post<T=any>(p: string, b?: any) { return this.req<T>("POST", p, b); }
-  private del<T=any>(p: string) { return this.req<T>("DELETE", p); }
+  private get<T = any>(p: string) { return this.req<T>("GET", p); }
+  private post<T = any>(p: string, b?: unknown) { return this.req<T>("POST", p, b); }
+  private del<T = any>(p: string) { return this.req<T>("DELETE", p); }
 
   // ═══ Health & Stats ═══
   health() { return this.get("/api/health"); }
@@ -57,8 +90,17 @@ export class NCOClient {
   providersStatus() { return this.get("/api/ai-providers/status"); }
 
   // ═══ Tasks ═══
-  createTask(prompt: string, agent?: string, priority?: string) { return this.post("/api/task", { prompt, agent, priority }); }
-  createTasks(tasks: any[]) { return this.post("/api/tasks", { tasks }); }
+  createTask(prompt: string, ai?: string, priority?: number, metadata?: Record<string, unknown>) {
+    return this.post("/api/task", { prompt, ai, priority, metadata });
+  }
+  retryTask(id: string, ai?: string) {
+    return this.post<{ newTaskId: string; retryOf: string }>(`/api/tasks/${id}/retry`, { ai });
+  }
+  createRecoveryTask(payload: Record<string, unknown>) { return this.post("/api/task", payload); }
+  cancelTask(id: string) {
+    return this.post<{ ok: boolean; killed?: boolean; status?: string }>(`/api/tasks/${id}/cancel`, {});
+  }
+  createTasks(tasks: unknown[]) { return this.post("/api/tasks", { tasks }); }
   getTasks(limit = 20) { return this.get(`/api/tasks?limit=${limit}`); }
   getTask(id: string) { return this.get(`/api/tasks/${id}`); }
   getTaskStatus(id: string) { return this.get(`/api/tasks/${id}/status`); }
@@ -116,8 +158,8 @@ export class NCOClient {
   meshMessages(sessionId?: string) { return this.get(sessionId ? `/api/mesh/messages/${sessionId}` : "/api/mesh/messages"); }
   meshDelegations(sessionId?: string) { return this.get(sessionId ? `/api/mesh/delegations/session/${sessionId}` : "/api/mesh/delegations"); }
   meshDelegationRespond(id: string, response: string) { return this.post(`/api/mesh/delegations/${id}/respond`, { response }); }
-  meshDelegationProgress(id: string, progress: any) { return this.post(`/api/mesh/delegations/${id}/progress`, progress); }
-  meshDelegationComplete(id: string, result: any) { return this.post(`/api/mesh/delegations/${id}/complete`, result); }
+  meshDelegationProgress(id: string, progress: unknown) { return this.post(`/api/mesh/delegations/${id}/progress`, progress); }
+  meshDelegationComplete(id: string, result: unknown) { return this.post(`/api/mesh/delegations/${id}/complete`, result); }
   meshDelegationCancel(id: string) { return this.post(`/api/mesh/delegations/${id}/cancel`, {}); }
   meshFlow() { return this.get("/api/mesh/flow"); }
 
@@ -131,7 +173,7 @@ export class NCOClient {
   kanban() { return this.get("/api/kanban"); }
   kanbanMove(taskId: string, to: string) { return this.post("/api/kanban/move", { taskId, to }); }
 
-  // ═══ Knowledge Base ═���═
+  // ═══ Knowledge Base ═══
   learnSave(content: string, tags?: string[]) { return this.post("/api/learn/save", { content, tags }); }
   learnQuery(q: string) { return this.get(`/api/learn/query?q=${encodeURIComponent(q)}`); }
   learnContext() { return this.get("/api/learn/context"); }
@@ -157,7 +199,7 @@ export class NCOClient {
   agentActions() { return this.get("/api/agent-actions"); }
 
   // ═══ Harness ═══
-  harnessCreate(config: any) { return this.post("/api/harness", config); }
+  harnessCreate(config: unknown) { return this.post("/api/harness", config); }
   harnesses() { return this.get("/api/harness"); }
   harness(id: string) { return this.get(`/api/harness/${id}`); }
 
@@ -176,7 +218,7 @@ export class NCOClient {
   // ═══ Improvements ═══
   improvements() { return this.get("/api/improvements"); }
   improvement(id: string) { return this.get(`/api/improvements/${id}`); }
-  suggestImprovement(suggestion: any) { return this.post("/api/improvements", suggestion); }
+  suggestImprovement(suggestion: unknown) { return this.post("/api/improvements", suggestion); }
 
   // ═══ Context ═══
   currentContext() { return this.get("/api/context/current"); }
