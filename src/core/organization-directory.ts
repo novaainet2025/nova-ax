@@ -1,0 +1,401 @@
+export const NOVA_AX_ORGANIZATION_ID = "org_nova-ax";
+export const UI_INSPECTION_ORGANIZATION_ID = "org_ui-inspection";
+export const UI_COMPANY_DISPLAY_NAME = "UI회사";
+export const UI_FUNCTION_DESIGN_TEAM_ID = "team_ui-function-design";
+export const UI_VISUAL_DESIGN_TEAM_ID = "team_ui-visual-design";
+export const UI_UX_DESIGN_TEAM_ID = "team_ui-ux-design";
+export const UI_AX_DESIGN_TEAM_ID = "team_ui-ax-design";
+export const UI_AI_INTERACTION_DESIGN_TEAM_ID = "team_ui-ai-interaction-design";
+export const UI_E2E_TEAM_ID = "team_ui-e2e-verification";
+export const UI_VISUAL_REGRESSION_TEAM_ID = "team_ui-visual-regression";
+export const UI_ACCESSIBILITY_TEAM_ID = "team_ui-accessibility";
+export const UI_AUDIT_APPROVAL_TEAM_ID = "team_ui-audit-approval";
+
+export const NOVA_AX_KOREAN_TEAM_NAMES: Readonly<Record<string, string>> = {
+  "team_governance-officer": "거버넌스 감사팀",
+  "team_ax-security": "보안 검사팀",
+  "team_hr-director": "팀 생애주기 인사팀",
+  "team_ax-docs": "문서·명세 관리팀",
+  "team_ax-git": "Git 형상관리팀",
+  "team_infra-engineer": "인프라 운영팀",
+  "team_marketing-lead": "마케팅 운영팀",
+  "team_ax-research": "조사·연구팀",
+  "team_support-lead": "지원 운영팀",
+  "team_ax-expert-security": "보안 전문가팀",
+  "team_ax-business-operations-2026": "사업운영·매출분석팀",
+  "team_ax-decision-coordination-2026": "의사결정·조정실",
+};
+
+export const UI_INSPECTION_TEAM_DEFINITIONS = [
+  {
+    id: UI_FUNCTION_DESIGN_TEAM_ID,
+    slug: "ui-function-design",
+    name: "기능·정보구조 설계팀",
+    description: "요구 기능, 사용자 흐름, 화면 상태, 정보구조와 오류·복구 동작 설계",
+    color: "#38bdf8",
+    lead: "codex",
+    charter:
+      "구현 전에 기능 요구사항을 화면·상태·전환·오류·복구 흐름으로 설계한다. "
+      + "설계 산출물에는 정상·빈 상태·로딩·실패·권한 차단과 완료 기준을 포함한다.",
+    members: [
+      { type: "provider", ref: "codex" },
+      { type: "provider", ref: "opencode" },
+    ],
+  },
+  {
+    id: UI_VISUAL_DESIGN_TEAM_ID,
+    slug: "ui-visual-design",
+    name: "UI·비주얼 시스템 설계팀",
+    description: "컴포넌트, 레이아웃, 타이포그래피, 색상, 반응형 디자인 시스템 설계",
+    color: "#c084fc",
+    lead: "cursor-agent",
+    charter:
+      "기능 구조를 일관된 컴포넌트와 시각 계층으로 변환하고 데스크톱·모바일 반응형 규칙, "
+      + "타이포그래피, 색상, 간격과 상태 표현을 설계한다.",
+    members: [
+      { type: "provider", ref: "cursor-agent" },
+      { type: "provider", ref: "codex" },
+    ],
+  },
+  {
+    id: UI_UX_DESIGN_TEAM_ID,
+    slug: "ui-ux-design",
+    name: "UX·사용성 설계팀",
+    description: "사용자 목표, 탐색 비용, 피드백, 오류 예방과 학습 용이성 설계",
+    color: "#fb7185",
+    lead: "cursor-agent",
+    charter:
+      "사용자가 최소한의 인지 부하로 목표를 완료하도록 탐색, 문구, 피드백, 오류 예방과 "
+      + "복구 흐름을 설계하고 사용성 확인 기준을 정의한다.",
+    members: [
+      { type: "provider", ref: "cursor-agent" },
+      { type: "provider", ref: "claude-code" },
+    ],
+  },
+  {
+    id: UI_AX_DESIGN_TEAM_ID,
+    slug: "ui-ax-design",
+    name: "AX·에이전트 경험 설계팀",
+    description: "AI 에이전트의 작업 상태, 권한, 진행, 실패, 재시도와 인계 경험 설계",
+    color: "#34d399",
+    lead: "hermes",
+    charter:
+      "에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 "
+      + "사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.",
+    members: [
+      { type: "provider", ref: "hermes" },
+      { type: "provider", ref: "agy" },
+    ],
+  },
+  {
+    id: UI_AI_INTERACTION_DESIGN_TEAM_ID,
+    slug: "ui-ai-interaction-design",
+    name: "AI 상호작용 설계팀",
+    description: "AI 입력·출력, 근거, 불확실성, 안전 경계와 사람 승인 인터페이스 설계",
+    color: "#60a5fa",
+    lead: "claude-code",
+    charter:
+      "AI의 능력과 한계를 명확히 드러내고 프롬프트 입력, 생성 결과, 근거, 불확실성, "
+      + "안전 경계와 사람 승인·수정 흐름을 설계한다.",
+    members: [
+      { type: "provider", ref: "claude-code" },
+      { type: "provider", ref: "ollama" },
+    ],
+  },
+  {
+    id: UI_E2E_TEAM_ID,
+    slug: "ui-e2e-verification",
+    name: "기능 E2E 확인팀",
+    description: "Playwright 실제 브라우저 기능·상태·핵심 사용자 흐름과 콘솔 오류 검사",
+    color: "#22d3ee",
+    lead: "codex",
+    charter:
+      "실제 브라우저에서 스냅샷 후 핵심 흐름을 수행하고 trace·스크린샷·콘솔 오류 증거를 남긴다. "
+      + "자기 결과를 최종 승인하지 않는다.",
+    members: [
+      { type: "provider", ref: "codex" },
+      { type: "provider", ref: "opencode" },
+    ],
+  },
+  {
+    id: UI_VISUAL_REGRESSION_TEAM_ID,
+    slug: "ui-visual-regression",
+    name: "가독성·디자인 검사팀",
+    description: "데스크톱·모바일 가독성, 시각 계층, 한글 잘림, 겹침과 디자인 회귀 검사",
+    color: "#a78bfa",
+    lead: "cursor-agent",
+    charter:
+      "데스크톱과 모바일 뷰포트에서 한글 회사·팀명 잘림, 겹침, 오버플로, 대비와 회귀를 "
+      + "스크린샷으로 비교한다.",
+    members: [
+      { type: "provider", ref: "cursor-agent" },
+      { type: "provider", ref: "claude-code" },
+    ],
+  },
+  {
+    id: UI_ACCESSIBILITY_TEAM_ID,
+    slug: "ui-accessibility",
+    name: "접근성·사용성 검사팀",
+    description: "키보드 탐색, 의미 구조, 상태 전달, 사용성 휴리스틱과 접근성 검사",
+    color: "#f59e0b",
+    lead: "hermes",
+    charter:
+      "키보드 전용 탐색, 의미 구조, 포커스, 상태 전달, 색 대비와 읽기 순서를 검사하고 "
+      + "재현 가능한 실패 증거를 남긴다.",
+    members: [
+      { type: "provider", ref: "hermes" },
+      { type: "provider", ref: "cursor-agent" },
+    ],
+  },
+  {
+    id: UI_AUDIT_APPROVAL_TEAM_ID,
+    slug: "ui-audit-approval",
+    name: "UI 독립 감사 승인팀",
+    description: "설계·기능·가독성·디자인·사용성 증거 교차검토와 6/6 최종 승인 전담",
+    color: "#22c55e",
+    lead: "claude-code",
+    charter:
+      "설계·실행팀과 분리된 독립 승인팀이다. 기능·UI·UX·AX·AI 설계와 E2E·시각·접근성 증거를 "
+      + "교차검토하고 Nova-AX 6/6 영수증 소비 전에는 통과시키지 않는다.",
+    members: [
+      { type: "provider", ref: "claude-code" },
+      { type: "provider", ref: "cursor-agent" },
+      { type: "provider", ref: "ollama" },
+    ],
+  },
+] as const;
+
+export interface OrganizationDirectoryTeam {
+  id: string;
+  organizationId: string;
+  name: string;
+  description: string | null;
+  lead: string | null;
+  color: string | null;
+  isActive: boolean;
+  isAlwaysOn: boolean;
+  status: string;
+}
+
+export interface OrganizationDirectoryEntry {
+  id: string;
+  name: string;
+  manager: string | null;
+  isActive: boolean;
+  isAlwaysOn: boolean;
+  teams: OrganizationDirectoryTeam[];
+}
+
+type FetchLike = typeof fetch;
+
+/**
+ * NCO 디렉터리 조회 상한(ms). NCO가 포화되면 /api/organizations·/api/teams 가
+ * 10초를 넘기므로 기존 8초 고정값은 정상 응답까지 abort 시켰다.
+ */
+export const NCO_DIRECTORY_TIMEOUT_MS = (() => {
+  const configured = Number(process.env.AX_NCO_DIRECTORY_TIMEOUT_MS || 20_000);
+  return Number.isFinite(configured) && configured > 0 ? Math.max(1_000, configured) : 20_000;
+})();
+
+async function requestJson(
+  fetcher: FetchLike,
+  baseUrl: string,
+  path: string,
+  init?: RequestInit,
+  acceptedStatuses: number[] = [],
+): Promise<{ status: number; body: any }> {
+  const response = await fetcher(`${baseUrl}${path}`, {
+    signal: AbortSignal.timeout(NCO_DIRECTORY_TIMEOUT_MS),
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      ...(init?.headers ?? {}),
+    },
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok && !acceptedStatuses.includes(response.status)) {
+    throw new Error(`${init?.method ?? "GET"} ${path} returned HTTP ${response.status}: ${JSON.stringify(body)}`);
+  }
+  return { status: response.status, body };
+}
+
+async function patchJson(
+  fetcher: FetchLike,
+  baseUrl: string,
+  path: string,
+  body: Record<string, unknown>,
+): Promise<void> {
+  await requestJson(fetcher, baseUrl, path, {
+    method: "PATCH",
+    body: JSON.stringify(body),
+  });
+}
+
+export async function loadOrganizationDirectory(
+  baseUrl: string,
+  fetcher: FetchLike = fetch,
+): Promise<OrganizationDirectoryEntry[]> {
+  const [organizationResult, teamResult] = await Promise.all([
+    requestJson(fetcher, baseUrl, "/api/organizations"),
+    requestJson(fetcher, baseUrl, "/api/teams"),
+  ]);
+  const organizations = Array.isArray(organizationResult.body?.organizations)
+    ? organizationResult.body.organizations
+    : [];
+  const teams = Array.isArray(teamResult.body?.teams) ? teamResult.body.teams : [];
+  const trackedIds = new Set([NOVA_AX_ORGANIZATION_ID, UI_INSPECTION_ORGANIZATION_ID]);
+  const uiTeamOrder = new Map<string, number>(
+    UI_INSPECTION_TEAM_DEFINITIONS.map((definition, index) => [definition.id, index]),
+  );
+
+  return organizations
+    .filter((organization: any) => trackedIds.has(organization.id))
+    .map((organization: any) => ({
+      id: organization.id,
+      name: organization.name,
+      manager: organization.manager ?? null,
+      isActive: organization.isActive !== false,
+      isAlwaysOn: organization.isAlwaysOn !== false,
+      teams: teams
+        .filter((team: any) => team.organizationId === organization.id)
+        .map((team: any) => ({
+          id: team.id,
+          organizationId: team.organizationId,
+          name: team.name,
+          description: team.description ?? null,
+          lead: team.lead ?? null,
+          color: team.color ?? null,
+          isActive: team.isActive !== false,
+          isAlwaysOn: team.isAlwaysOn !== false,
+          status: typeof team.status === "string" ? team.status : "idle",
+        }))
+        .sort((left: OrganizationDirectoryTeam, right: OrganizationDirectoryTeam) => {
+          if (organization.id !== UI_INSPECTION_ORGANIZATION_ID) return 0;
+          return (uiTeamOrder.get(left.id) ?? Number.MAX_SAFE_INTEGER)
+            - (uiTeamOrder.get(right.id) ?? Number.MAX_SAFE_INTEGER);
+        }),
+    }))
+    .sort((left: OrganizationDirectoryEntry, right: OrganizationDirectoryEntry) =>
+      left.id === NOVA_AX_ORGANIZATION_ID ? -1 : right.id === NOVA_AX_ORGANIZATION_ID ? 1 : 0
+    );
+}
+
+export async function ensureKoreanUiInspectionDirectory(
+  baseUrl: string,
+  fetcher: FetchLike = fetch,
+): Promise<OrganizationDirectoryEntry[]> {
+  const [organizationResult, teamResult] = await Promise.all([
+    requestJson(fetcher, baseUrl, "/api/organizations"),
+    requestJson(fetcher, baseUrl, "/api/teams"),
+  ]);
+  const organizations = Array.isArray(organizationResult.body?.organizations)
+    ? organizationResult.body.organizations
+    : [];
+  const teams = Array.isArray(teamResult.body?.teams) ? teamResult.body.teams : [];
+
+  const novaAx = organizations.find((organization: any) => organization.id === NOVA_AX_ORGANIZATION_ID);
+  if (novaAx && novaAx.name !== "노바 AX 회사") {
+    await patchJson(fetcher, baseUrl, `/api/organizations/${NOVA_AX_ORGANIZATION_ID}`, {
+      name: "노바 AX 회사",
+    });
+  }
+
+  for (const [teamId, koreanName] of Object.entries(NOVA_AX_KOREAN_TEAM_NAMES)) {
+    const team = teams.find((candidate: any) => candidate.id === teamId);
+    if (team && team.name !== koreanName) {
+      await patchJson(fetcher, baseUrl, `/api/teams/${teamId}`, { name: koreanName });
+    }
+  }
+
+  const uiOrganization = organizations.find(
+    (organization: any) => organization.id === UI_INSPECTION_ORGANIZATION_ID,
+  );
+  if (uiOrganization) {
+    if (
+      uiOrganization.name !== UI_COMPANY_DISPLAY_NAME
+      || uiOrganization.manager !== "최고 검증 지휘관"
+      || uiOrganization.isAlwaysOn === false
+      || uiOrganization.isActive === false
+    ) {
+      await patchJson(fetcher, baseUrl, `/api/organizations/${UI_INSPECTION_ORGANIZATION_ID}`, {
+        name: UI_COMPANY_DISPLAY_NAME,
+        manager: "최고 검증 지휘관",
+        isAlwaysOn: true,
+        isActive: true,
+      });
+    }
+  } else {
+    await requestJson(fetcher, baseUrl, "/api/organizations", {
+      method: "POST",
+      body: JSON.stringify({
+        name: UI_COMPANY_DISPLAY_NAME,
+        slug: "ui-inspection",
+        manager: "최고 검증 지휘관",
+        isAlwaysOn: true,
+        isActive: true,
+      }),
+    }, [409]);
+  }
+
+  for (const definition of UI_INSPECTION_TEAM_DEFINITIONS) {
+    const uiTeam = teams.find((team: any) => team.id === definition.id);
+    const teamDefinition = {
+      name: definition.name,
+      organizationId: UI_INSPECTION_ORGANIZATION_ID,
+      description: definition.description,
+      color: definition.color,
+      lead: definition.lead,
+      charter: definition.charter,
+      isAlwaysOn: true,
+      isActive: true,
+    };
+    if (uiTeam) {
+      const requiresPatch =
+        uiTeam.name !== teamDefinition.name
+        || uiTeam.organizationId !== teamDefinition.organizationId
+        || uiTeam.description !== teamDefinition.description
+        || uiTeam.color !== teamDefinition.color
+        || uiTeam.lead !== teamDefinition.lead
+        || uiTeam.charter !== teamDefinition.charter
+        || uiTeam.isAlwaysOn === false
+        || uiTeam.isActive === false;
+      if (requiresPatch) {
+        await patchJson(fetcher, baseUrl, `/api/teams/${definition.id}`, teamDefinition);
+      }
+      const existingMembers = Array.isArray(uiTeam.members) ? uiTeam.members : [];
+      const desiredKeys = new Set<string>(definition.members.map((member) => `${member.type}:${member.ref}`));
+      const existingKeys = new Set<string>(
+        existingMembers.map((member: any) => `${String(member.type)}:${String(member.ref)}`),
+      );
+      const removals = existingMembers.filter(
+        (member: any) => !desiredKeys.has(`${String(member.type)}:${String(member.ref)}`),
+      );
+      const additions = definition.members.filter(
+        (member) => !existingKeys.has(`${member.type}:${member.ref}`),
+      );
+      if (removals.length > 0) {
+        await requestJson(fetcher, baseUrl, `/api/teams/${definition.id}/members`, {
+          method: "DELETE",
+          body: JSON.stringify({ members: removals }),
+        });
+      }
+      if (additions.length > 0) {
+        await requestJson(fetcher, baseUrl, `/api/teams/${definition.id}/members`, {
+          method: "POST",
+          body: JSON.stringify({ members: additions }),
+        });
+      }
+    } else {
+      await requestJson(fetcher, baseUrl, "/api/teams", {
+        method: "POST",
+        body: JSON.stringify({
+          ...teamDefinition,
+          slug: definition.slug,
+          members: definition.members,
+        }),
+      }, [409]);
+    }
+  }
+
+  return loadOrganizationDirectory(baseUrl, fetcher);
+}

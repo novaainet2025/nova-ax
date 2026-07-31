@@ -1,8 +1,8 @@
 module.exports = {
   apps: [{
     name: "nova-ax",
-    script: "npx",
-    args: "tsx src/index.ts",
+    script: "dist/index.js",
+    interpreter: "node",
     cwd: "/Users/nova-ai/project/nova-ax",
     env: { NODE_ENV: "production", PORT: 6300 },
     instances: 1,

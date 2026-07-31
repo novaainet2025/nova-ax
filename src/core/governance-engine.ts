@@ -99,9 +99,72 @@ export class GovernanceEngine {
   }
 
   getComplianceScore(): number {
+    const verificationTable = this.db.prepare(
+      "SELECT 1 FROM sqlite_master WHERE type='table' AND name='verification_runs'"
+    ).get();
+    if (verificationTable) {
+      const scopeTable = this.db.prepare(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='verification_scopes'"
+      ).get();
+      if (scopeTable) {
+        const scoped = this.db.prepare(`
+          WITH task_latest AS (
+            SELECT company_id, team_id, task_id, status,
+              ROW_NUMBER() OVER (
+                PARTITION BY company_id, team_id, task_id ORDER BY created_at DESC, rowid DESC
+              ) AS position
+            FROM verification_runs
+            WHERE created_at > datetime('now','-30 days')
+          ),
+          resolved AS (
+            SELECT company_id, team_id, COUNT(*) as verified_tasks,
+              SUM(CASE WHEN status='rejected' THEN 1 ELSE 0 END) as unresolved_failures
+            FROM task_latest
+            WHERE position=1
+            GROUP BY company_id, team_id
+          )
+          SELECT COUNT(*) AS total,
+            SUM(CASE
+              WHEN resolved.verified_tasks > 0 AND resolved.unresolved_failures = 0
+              THEN 1 ELSE 0 END
+            ) AS approved
+          FROM verification_scopes scopes
+          LEFT JOIN resolved
+            ON resolved.company_id=scopes.company_id
+            AND resolved.team_id=scopes.team_id
+          WHERE scopes.active=1
+        `).get() as any;
+        return scoped.total > 0
+          ? Math.round(((scoped.approved || 0) / scoped.total) * 100)
+          : 0;
+      }
+      const verified = this.db.prepare(`
+        WITH task_latest AS (
+          SELECT company_id, team_id, task_id, status,
+            ROW_NUMBER() OVER (
+              PARTITION BY company_id, team_id, task_id ORDER BY created_at DESC, rowid DESC
+            ) AS position
+          FROM verification_runs
+          WHERE created_at > datetime('now','-30 days')
+        ),
+        resolved AS (
+          SELECT company_id, team_id, COUNT(*) as verified_tasks,
+            SUM(CASE WHEN status='rejected' THEN 1 ELSE 0 END) as unresolved_failures
+          FROM task_latest
+          WHERE position=1
+          GROUP BY company_id, team_id
+        )
+        SELECT COUNT(*) AS total,
+          SUM(CASE WHEN unresolved_failures = 0 THEN 1 ELSE 0 END) AS approved
+        FROM resolved
+      `).get() as any;
+      // No inspected work means no evidence of compliance. Fail closed.
+      if (!verified.total) return 0;
+      return Math.round(((verified.approved || 0) / verified.total) * 100);
+    }
     const total = (this.db.prepare("SELECT COUNT(*) as c FROM audit_trail WHERE created_at > datetime('now','-30 days')").get() as any).c;
     const allowed = (this.db.prepare("SELECT COUNT(*) as c FROM audit_trail WHERE result='allowed' AND created_at > datetime('now','-30 days')").get() as any).c;
-    return total > 0 ? Math.round((allowed / total) * 100) : 100;
+    return total > 0 ? Math.round((allowed / total) * 100) : 0;
   }
 
   getStats(): { policies: number; auditEvents: number; openRisks: number; boardReports: number; complianceScore: number } {

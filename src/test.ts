@@ -75,7 +75,8 @@ await test("GET /api/agents → 14+ 에이전트", async () => {
 await test("GET /api/agents/claude-code → CEO", async () => {
   const a = await get("/api/agents/claude-code");
   assert(a.role === "ceo");
-  assert(a.score === 95);
+  assert(a.capabilityScore === 95);
+  assert(a.score === a.verifiedScore, "표시 점수는 검증 점수만 사용");
 });
 
 await test("GET /api/leaderboard → 성공률 정렬", async () => {
@@ -114,10 +115,23 @@ await test("DELETE /api/agents/ax-expert-testdomain → 삭제", async () => {
 
 console.log("\n== 활동 로그 ==");
 
-await test("POST /api/activity → 로그 추가", async () => {
+await test("POST /api/activity → 미검증 완료 차단", async () => {
   const { status, data } = await post("/api/activity", { agentId: "codex", agentName: "Codex", action: "task_complete", description: "테스트 태스크", duration: 1000 });
-  assert(status === 200);
-  assert(data.ok === true);
+  assert(status === 409);
+  assert(data.ok === false);
+  assert(data.status === "verification_rejected");
+});
+
+await test("GET /api/verification/institutions → 6개 독립기관", async () => {
+  const institutions = await get("/api/verification/institutions");
+  assert(Array.isArray(institutions));
+  assert(institutions.length === 6);
+});
+
+await test("GET /api/verification/oversight → 최고 지휘 현황", async () => {
+  const oversight = await get("/api/verification/oversight");
+  assert(oversight.commander === "Supreme Verification Commander");
+  assert(oversight.policy.includes("6/6"));
 });
 
 await test("GET /api/activity → 로그 조회", async () => {
