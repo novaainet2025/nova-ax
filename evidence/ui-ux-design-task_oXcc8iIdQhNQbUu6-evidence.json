@@ -1,0 +1,192 @@
+{
+  "schema": "nova-ax/team-scope-evidence/v1",
+  "producer": "nova-ax-ui-ux-design-evidence-collector",
+  "machineProduced": true,
+  "observedAt": "2026-07-31T01:28:12.637Z",
+  "sources": [
+    {
+      "path": "/Users/nova-ai/project/nco/db/nco.db",
+      "kind": "sqlite",
+      "access": "readonly"
+    },
+    {
+      "path": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+      "kind": "sqlite",
+      "access": "readonly"
+    }
+  ],
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ux-design",
+    "subjectTaskId": "task_oXcc8iIdQhNQbUu6"
+  },
+  "team": {
+    "id": "team_ui-ux-design",
+    "name": "UX·사용성 설계팀",
+    "organization_id": "org_ui-inspection",
+    "is_active": 1
+  },
+  "scopeRegistry": {
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-ux-design",
+    "active": 1
+  },
+  "subjectTask": {
+    "id": "task_oXcc8iIdQhNQbUu6",
+    "status": "reviewing",
+    "assignedTo": "codex",
+    "teamId": "team_ui-ux-design",
+    "organizationId": "org_ui-inspection",
+    "createdAt": "2026-07-30 18:13:04",
+    "updatedAt": "2026-07-31 01:23:07",
+    "completedAt": null,
+    "hasVerificationMetadata": false
+  },
+  "ncoTaskStats": {
+    "total": 61,
+    "byStatus": [
+      {
+        "status": "cancelled",
+        "n": 24
+      },
+      {
+        "status": "completed",
+        "n": 7
+      },
+      {
+        "status": "failed",
+        "n": 24
+      },
+      {
+        "status": "queued",
+        "n": 2
+      },
+      {
+        "status": "reviewing",
+        "n": 2
+      },
+      {
+        "status": "timed_out",
+        "n": 2
+      }
+    ]
+  },
+  "ncoWorkReports": [
+    {
+      "id": "wr_vNMOB6bBcKDBeQkr",
+      "report_date": "2026-07-31",
+      "report_slot": "am",
+      "status": "pending",
+      "source_task_id": "task_hoaSAFeEKqrXPLFG",
+      "submitted_at": null
+    }
+  ],
+  "axVerificationRuns": [
+    {
+      "id": "vrun_25391c62-cae3-4273-836d-4a96e9e20c3a",
+      "task_id": "task_fJg32GBz8EhFZiMQ",
+      "actor_id": "claude-code",
+      "task_type": "software",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T22:32:26.893Z"
+    },
+    {
+      "id": "vrun_bed29207-afc9-4e6c-8dae-558b4e113e38",
+      "task_id": "task_HR3DMkIa2vgSs86P",
+      "actor_id": "codex",
+      "task_type": "general",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T17:50:09.034Z"
+    }
+  ],
+  "axReceipts": [
+    {
+      "id": "vrcpt_bd6fbd4d-c30d-4b86-bfe5-d73aa3a184f5",
+      "run_id": "vrun_25391c62-cae3-4273-836d-4a96e9e20c3a",
+      "task_id": "task_fJg32GBz8EhFZiMQ",
+      "actor_id": "claude-code",
+      "issued_at": "2026-07-30T22:32:26.893Z",
+      "consumed": 1
+    },
+    {
+      "id": "vrcpt_09d493c0-1581-401a-8c00-74c18c501f99",
+      "run_id": "vrun_bed29207-afc9-4e6c-8dae-558b4e113e38",
+      "task_id": "task_HR3DMkIa2vgSs86P",
+      "actor_id": "codex",
+      "issued_at": "2026-07-30T17:50:09.034Z",
+      "consumed": 0
+    }
+  ],
+  "axLoops": [],
+  "axOpenLoops": [],
+  "axDirectives": [
+    {
+      "id": "vdir_829e28cf-7b75-440f-b04a-cb136664d585",
+      "subject_task_id": "task_1yDQ0bBQFpHJ4yLt",
+      "status": "queued",
+      "type": "audit_required",
+      "attempt_count": 6,
+      "last_error": "NCO audit task ended as failed"
+    },
+    {
+      "id": "vdir_10765db2-cdc6-4634-88f6-8689d8e2631c",
+      "subject_task_id": "task_oXcc8iIdQhNQbUu6",
+      "status": "queued",
+      "type": "audit_required",
+      "attempt_count": 8,
+      "last_error": "NCO audit task ended as failed"
+    },
+    {
+      "id": "vdir_b4fb1612-802b-4895-8d4a-4e1069a3c594",
+      "subject_task_id": "task_fJg32GBz8EhFZiMQ",
+      "status": "queued",
+      "type": "audit_required",
+      "attempt_count": 8,
+      "last_error": "NCO audit task remained reviewing beyond 45 minutes"
+    },
+    {
+      "id": "vdir_136675d4-b526-4527-8643-9cdf294fc950",
+      "subject_task_id": "task_HR3DMkIa2vgSs86P",
+      "status": "completed",
+      "type": "audit_required",
+      "attempt_count": 2,
+      "last_error": null
+    },
+    {
+      "id": "vdir_f7f674d4-d09b-44cf-a7e0-36c4cf62b3d3",
+      "subject_task_id": "task_aOL3lRG0WdIfxr0u",
+      "status": "completed",
+      "type": "audit_required",
+      "attempt_count": 7,
+      "last_error": "NCO audit task remained queued beyond 45 minutes"
+    },
+    {
+      "id": "vdir_fe696ac9-50c2-4ce8-aa27-95416f7bd967",
+      "subject_task_id": "task_Ci1cHNsOKotoAhaC",
+      "status": "completed",
+      "type": "audit_required",
+      "attempt_count": 7,
+      "last_error": "NCO audit task remained running beyond 45 minutes"
+    },
+    {
+      "id": "vdir_b3c238db-a059-4e4d-a999-c9afb565d1bb",
+      "subject_task_id": null,
+      "status": "completed",
+      "type": "audit_required",
+      "attempt_count": 9,
+      "last_error": "NCO audit task remained queued beyond 45 minutes"
+    }
+  ],
+  "derived": {
+    "subjectPriorApprovedRunCount": 0,
+    "scopeApprovedRunCount": 2,
+    "scopeRejectedRunCount": 0,
+    "scopeConsumedReceiptCount": 1,
+    "openRemediationLoopCount": 0,
+    "queuedDirectiveForSubject": 1,
+    "subjectTaskAwaitingVerification": true
+  },
+  "status": "final"
+}

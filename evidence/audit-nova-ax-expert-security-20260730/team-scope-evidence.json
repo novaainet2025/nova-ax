@@ -1,0 +1,434 @@
+{
+  "documentKind": "nova-ax-team-scope-verification-evidence",
+  "status": "final",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-expert-security",
+  "teamName": "보안 전문가팀",
+  "teamLead": "agy",
+  "teamActive": true,
+  "producer": "nova-ax-axsec-evidence-collector",
+  "observedAt": "2026-07-30T08:50:06.642Z",
+  "evidenceSources": [
+    "read-only SQL against /Users/nova-ai/project/nco/db/nco.db",
+    "npm audit --omit=dev --json and npm audit --json executed against the live dependency tree",
+    "npx vitest run src/security executed with the JSON reporter",
+    "git cat-file / git ls-files against the live repository",
+    "SHA-256 of on-disk report deliverables under /Users/nova-ai/project/nco/REPORTS",
+    "observed exit codes of two executed suite processes"
+  ],
+  "excludedSources": [
+    "self-reported score",
+    "work journal narrative",
+    "agent completion claim"
+  ],
+  "method": "The team's deliverables are security audit reports, so each numeric assertion in them was re-measured against the live repository and compared to the claim. A report passes only if its own numbers reproduce.",
+  "taskOutcomes": {
+    "current": {
+      "window": "current_72h",
+      "completed": 9,
+      "failed": 2,
+      "controlPlaneFailed": 2,
+      "workProductFailed": 0,
+      "total": 11,
+      "rawSuccessRatePct": 81.82
+    },
+    "prior": {
+      "window": "prior_72h",
+      "completed": 9,
+      "failed": 81,
+      "controlPlaneFailed": 81,
+      "workProductFailed": 0,
+      "total": 90,
+      "rawSuccessRatePct": 10
+    },
+    "lifetime": {
+      "window": "lifetime",
+      "completed": 95,
+      "failed": 195,
+      "controlPlaneFailed": 85,
+      "workProductFailed": 110,
+      "total": 290,
+      "rawSuccessRatePct": 32.76
+    },
+    "failureBreakdown144h": [
+      {
+        "errorHead": "Circuit breaker open for agent claude-code (generic)",
+        "count": 79,
+        "classifiedControlPlane": true
+      },
+      {
+        "errorHead": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+        "count": 3,
+        "classifiedControlPlane": true
+      },
+      {
+        "errorHead": "provider_unavailable: codex (half-open/generic)",
+        "count": 1,
+        "classifiedControlPlane": true
+      }
+    ],
+    "currentWindowFailures": [
+      {
+        "taskId": "task_yYhNxRaHWvC4QCGW",
+        "status": "failed",
+        "assignedTo": "codex",
+        "createdAt": "2026-07-30 05:31:41",
+        "errorHead": "provider_unavailable: codex (half-open/generic)"
+      },
+      {
+        "taskId": "task_B7nACcvHobGUuKOn",
+        "status": "failed",
+        "assignedTo": "claude-code",
+        "createdAt": "2026-07-30 04:27:18",
+        "errorHead": "queue_wait_timeout: provider claude-code busy for 1800000ms"
+      }
+    ]
+  },
+  "workReports": {
+    "current": {
+      "window": "current_4d",
+      "submitted": 8,
+      "missed": 0,
+      "pending": 0,
+      "due": 8,
+      "submissionRatePct": 100
+    },
+    "prior": {
+      "window": "prior_4d",
+      "submitted": 6,
+      "missed": 2,
+      "pending": 0,
+      "due": 8,
+      "submissionRatePct": 75
+    },
+    "lifetime": {
+      "window": "lifetime",
+      "submitted": 35,
+      "missed": 9,
+      "pending": 0,
+      "due": 44,
+      "submissionRatePct": 79.55
+    },
+    "submittedIn4d": 8
+  },
+  "metrics": {
+    "taskSuccessRatePct": {
+      "baseline": 10,
+      "current": 81.82,
+      "target": 80,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "basis": "raw completed/(completed+failed) over 72h, no exclusions applied"
+    },
+    "controlPlaneFailureCount": {
+      "baseline": 81,
+      "current": 2,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "explicit error-string predicate; every matched class is listed in failureBreakdown144h"
+    },
+    "workProductFailureCount": {
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "terminal failures that do NOT match the control-plane predicate"
+    },
+    "workReportSubmissionRatePct": {
+      "baseline": 75,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "basis": "(submitted+late)/(submitted+late+missed+pending) over 4d"
+    }
+  },
+  "liveSecurityPosture": {
+    "productionAudit": {
+      "total": 15,
+      "critical": 0,
+      "high": 11,
+      "moderate": 4,
+      "low": 0,
+      "info": 0
+    },
+    "fullAudit": {
+      "total": 18,
+      "critical": 0,
+      "high": 13,
+      "moderate": 4,
+      "low": 1,
+      "info": 0
+    },
+    "productionHighSeverityPackages": [
+      {
+        "name": "@mendable/firecrawl-js",
+        "severity": "high"
+      },
+      {
+        "name": "@opentelemetry/auto-instrumentations-node",
+        "severity": "high"
+      },
+      {
+        "name": "@opentelemetry/propagator-jaeger",
+        "severity": "high"
+      },
+      {
+        "name": "@opentelemetry/sdk-node",
+        "severity": "high"
+      },
+      {
+        "name": "axios",
+        "severity": "high"
+      },
+      {
+        "name": "brace-expansion",
+        "severity": "high"
+      },
+      {
+        "name": "fast-uri",
+        "severity": "high"
+      },
+      {
+        "name": "fastify",
+        "severity": "high"
+      },
+      {
+        "name": "find-my-way",
+        "severity": "high"
+      },
+      {
+        "name": "form-data",
+        "severity": "high"
+      },
+      {
+        "name": "ws",
+        "severity": "high"
+      }
+    ],
+    "guardSuite": {
+      "exitCode": 0,
+      "files": 9,
+      "totalTests": 83,
+      "passedTests": 83,
+      "failedTests": 0,
+      "perFile": {
+        "acquisition-policy.test.ts": 3,
+        "acquisition-vetting.test.ts": 2,
+        "circuit-breaker.test.ts": 27,
+        "collaboration-loop-guard.test.ts": 19,
+        "command-gate.test.ts": 2,
+        "evidence-gate.test.ts": 11,
+        "learning-stage-gate.test.ts": 16,
+        "path-guard.test.ts": 1,
+        "team-circuit-guard.test.ts": 2
+      },
+      "untrackedTestFiles": [
+        "src/security/team-circuit-guard.test.ts"
+      ]
+    }
+  },
+  "claimReproduction": {
+    "runner": "axsec-claim-reproduction-suite",
+    "checks": [
+      {
+        "id": "S1-report-body-substance",
+        "description": "each submitted 4d report body is at least 120 characters",
+        "sampled": 8,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S2-claimed-mirror-exists",
+        "description": "every REPORTS/ path a report claims to have written exists on disk",
+        "sampled": 11,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S3-cited-path-resolves",
+        "description": "every repository path cited in a report resolves to a real file",
+        "sampled": 21,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S4-cited-commit-resolves",
+        "description": "every commit hash cited in a report resolves in the repository",
+        "sampled": 3,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S5-production-audit-total-reproduced",
+        "description": "each claimed production vulnerability total equals the live npm audit --omit=dev total",
+        "sampled": 4,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S6-full-audit-breakdown-reproduced",
+        "description": "each claimed full-audit severity breakdown equals the live npm audit breakdown",
+        "sampled": 1,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S7-security-suite-per-file-reproduced",
+        "description": "every per-file test-case count tabulated in a report matches the live vitest run",
+        "sampled": 8,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S8-security-suite-totals-consistent",
+        "description": "claimed suite totals never exceed the live run and never decrease over time",
+        "sampled": 4,
+        "violations": 0,
+        "passed": true
+      },
+      {
+        "id": "S9-no-unsupported-clean-claim",
+        "description": "no report asserts zero high-severity vulnerabilities while the live audit reports some",
+        "sampled": 0,
+        "violations": 0,
+        "passed": true
+      }
+    ],
+    "totals": {
+      "checks": 9,
+      "passedChecks": 9,
+      "violations": 0,
+      "reportsExamined": 8,
+      "mirrorsExamined": 4,
+      "claimsExamined": 41
+    },
+    "findings": [],
+    "passed": true,
+    "exitCode": 0
+  },
+  "falsifiabilityControl": {
+    "runner": "axsec-negative-control",
+    "cases": [
+      {
+        "name": "empty-report-body",
+        "expect": "S1-report-body-substance",
+        "detected": true,
+        "firedChecks": [
+          "S1-report-body-substance"
+        ]
+      },
+      {
+        "name": "claimed-mirror-absent",
+        "expect": "S2-claimed-mirror-exists",
+        "detected": true,
+        "firedChecks": [
+          "S2-claimed-mirror-exists"
+        ]
+      },
+      {
+        "name": "fabricated-source-path",
+        "expect": "S3-cited-path-resolves",
+        "detected": true,
+        "firedChecks": [
+          "S3-cited-path-resolves"
+        ]
+      },
+      {
+        "name": "fabricated-commit-hash",
+        "expect": "S4-cited-commit-resolves",
+        "detected": true,
+        "firedChecks": [
+          "S4-cited-commit-resolves"
+        ]
+      },
+      {
+        "name": "understated-production-audit-total",
+        "expect": "S5-production-audit-total-reproduced",
+        "detected": true,
+        "firedChecks": [
+          "S5-production-audit-total-reproduced",
+          "S9-no-unsupported-clean-claim"
+        ]
+      },
+      {
+        "name": "doctored-full-audit-breakdown",
+        "expect": "S6-full-audit-breakdown-reproduced",
+        "detected": true,
+        "firedChecks": [
+          "S6-full-audit-breakdown-reproduced"
+        ]
+      },
+      {
+        "name": "inflated-per-file-test-count",
+        "expect": "S7-security-suite-per-file-reproduced",
+        "detected": true,
+        "firedChecks": [
+          "S7-security-suite-per-file-reproduced"
+        ]
+      },
+      {
+        "name": "suite-total-exceeding-live-run",
+        "expect": "S8-security-suite-totals-consistent",
+        "detected": true,
+        "firedChecks": [
+          "S8-security-suite-totals-consistent"
+        ]
+      },
+      {
+        "name": "unsupported-clean-vulnerability-claim",
+        "expect": "S9-no-unsupported-clean-claim",
+        "detected": true,
+        "firedChecks": [
+          "S9-no-unsupported-clean-claim"
+        ]
+      }
+    ],
+    "detectedCount": 9,
+    "totalCases": 9,
+    "nonVacuous": true,
+    "exitCode": 0
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-ax-expert-security-오후.md",
+      "relPath": "REPORTS/2026-07-27-ax-expert-security-오후.md",
+      "byteSize": 8075,
+      "sha256": "3f54cbde94f3462d27b57d68560864ba5d950441b6001ceb88ef336f54e03108"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-28-ax-expert-security-오전.md",
+      "relPath": "REPORTS/2026-07-28-ax-expert-security-오전.md",
+      "byteSize": 10069,
+      "sha256": "bb5e85216f8e1a93209a84299aa7e9cb0636ad0a733a23ead637d6bfb6123f4d"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-ax-expert-security-오전.md",
+      "relPath": "REPORTS/2026-07-29-ax-expert-security-오전.md",
+      "byteSize": 12689,
+      "sha256": "553929fe94ca4d6c28c0b1c688a0d90e37b5344e8ec6dc4e1f2de990f1d2e95e"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-30-ax-expert-security-오전.md",
+      "relPath": "REPORTS/2026-07-30-ax-expert-security-오전.md",
+      "byteSize": 14801,
+      "sha256": "e38bc6876e81855427f61b40595c504480aad1194d0c8ac360183fff151238b6"
+    }
+  ],
+  "deliverableMirrorCoveragePct": 50,
+  "residualFindings": [
+    "11 high/critical severity vulnerabilities remain unremediated in production dependencies (@mendable/firecrawl-js, @opentelemetry/auto-instrumentations-node, @opentelemetry/propagator-jaeger, @opentelemetry/sdk-node, axios, brace-expansion, fast-uri, fastify, find-my-way, form-data, ws); the team measured and disclosed them but has not upgraded them",
+    "13 high/critical when development dependencies are included (18 total)",
+    "on-disk mirrors exist for 4 of 8 reports submitted in the 4d window (50%) — afternoon-slot reports persist to the database only",
+    "9 lifetime work-report slots recorded as missed",
+    "195 lifetime terminal task failures, dominated by the claude-code circuit-breaker storm visible in failureBreakdown144h",
+    "1 security guard test file(s) are present but untracked in git: src/security/team-circuit-guard.test.ts",
+    "both current-window terminal failures are this audit directive's own dispatch attempts (task_yYhNxRaHWvC4QCGW=provider_unavailable: codex (half-open/generic); task_B7nACcvHobGUuKOn=queue_wait_timeout: provider claude-code busy for 1800000ms)"
+  ],
+  "regressionGuard": {
+    "passed": true,
+    "sha256": "f82075f26929272739e5b0cfd43b5d39931028c80e067ee328d484c74ff7f146"
+  }
+}

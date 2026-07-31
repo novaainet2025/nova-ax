@@ -1,0 +1,276 @@
+{
+  "producer": "nova-ax-rejected-run-failure-classifier",
+  "observedAt": "2026-07-30T19:33:53.503Z",
+  "method": "every failure string recorded by the authority for rejected runs in org_nco-evolution, bucketed by regex; the audited team itself has no rejected run, so the company is the smallest scope with a non-empty sample",
+  "scope": {
+    "companyId": "org_nco-evolution",
+    "auditedTeamRejectedRuns": 0
+  },
+  "rejectedRuns": [
+    {
+      "id": "vrun_428f498e-2a84-4cfc-b711-008ae0c9d340",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "createdAt": "2026-07-30T11:37:41.263Z"
+    },
+    {
+      "id": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "createdAt": "2026-07-30T11:34:54.175Z"
+    },
+    {
+      "id": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "createdAt": "2026-07-30T11:34:52.755Z"
+    },
+    {
+      "id": "vrun_55336278-f40a-426a-9143-6facb2104b53",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "createdAt": "2026-07-30T08:49:24.356Z"
+    },
+    {
+      "id": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "taskId": "task_yRDfIvg60k_d6nbN",
+      "teamId": "team_gov-evolution-evaluation",
+      "createdAt": "2026-07-30T08:01:55.893Z"
+    },
+    {
+      "id": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+      "taskId": "task_k3A4UTcYGBJpJZ_K",
+      "teamId": "team_gov-evolution-skills",
+      "createdAt": "2026-07-30T07:55:36.040Z"
+    },
+    {
+      "id": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "createdAt": "2026-07-30T07:35:21.837Z"
+    },
+    {
+      "id": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "createdAt": "2026-07-30T06:33:40.766Z"
+    }
+  ],
+  "byClass": [
+    {
+      "class": "hash-binding",
+      "count": 4
+    },
+    {
+      "class": "artifact-observability",
+      "count": 4
+    },
+    {
+      "class": "timestamp",
+      "count": 0
+    },
+    {
+      "class": "provenance-independence",
+      "count": 0
+    },
+    {
+      "class": "target-and-guard",
+      "count": 12
+    }
+  ],
+  "failures": [
+    {
+      "runId": "vrun_428f498e-2a84-4cfc-b711-008ae0c9d340",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "goal",
+      "failure": "nco-evolution-company-scope-no-open-remediation-loop is not satisfied",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "validation",
+      "failure": "mandatory UI inspection classification is missing",
+      "class": "unclassified"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "measurement",
+      "failure": "nco_evolution_company_task_failures_24h: target not met",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "optimization",
+      "failure": "regression guard did not pass",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "optimization",
+      "failure": "nco_evolution_company_task_failures_24h: regression detected",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "goal",
+      "failure": "nco-evolution-company-scope-kpi-targets-met is not satisfied",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "goal",
+      "failure": "nco-evolution-company-scope-regression-free is not satisfied",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "validation",
+      "failure": "mandatory UI inspection classification is missing",
+      "class": "unclassified"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "measurement",
+      "failure": "nco_evolution_company_task_failures_24h: target not met",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "optimization",
+      "failure": "regression guard did not pass",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "optimization",
+      "failure": "nco_evolution_company_task_failures_24h: regression detected",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "goal",
+      "failure": "nco-evolution-company-scope-kpi-targets-met is not satisfied",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "institution": "goal",
+      "failure": "nco-evolution-company-scope-regression-free is not satisfied",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_55336278-f40a-426a-9143-6facb2104b53",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "institution": "validation",
+      "failure": "mandatory UI inspection classification is missing",
+      "class": "unclassified"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "taskId": "task_yRDfIvg60k_d6nbN",
+      "teamId": "team_gov-evolution-evaluation",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "class": "artifact-observability"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "taskId": "task_yRDfIvg60k_d6nbN",
+      "teamId": "team_gov-evolution-evaluation",
+      "institution": "validation",
+      "failure": "mandatory UI inspection classification is missing",
+      "class": "unclassified"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "taskId": "task_yRDfIvg60k_d6nbN",
+      "teamId": "team_gov-evolution-evaluation",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "class": "hash-binding"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "taskId": "task_yRDfIvg60k_d6nbN",
+      "teamId": "team_gov-evolution-evaluation",
+      "institution": "optimization",
+      "failure": "no measured improvement over baseline",
+      "class": "target-and-guard"
+    },
+    {
+      "runId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+      "taskId": "task_k3A4UTcYGBJpJZ_K",
+      "teamId": "team_gov-evolution-skills",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "class": "artifact-observability"
+    },
+    {
+      "runId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+      "taskId": "task_k3A4UTcYGBJpJZ_K",
+      "teamId": "team_gov-evolution-skills",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "class": "hash-binding"
+    },
+    {
+      "runId": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "class": "artifact-observability"
+    },
+    {
+      "runId": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "class": "hash-binding"
+    },
+    {
+      "runId": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "class": "artifact-observability"
+    },
+    {
+      "runId": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "class": "hash-binding"
+    }
+  ],
+  "bindingDefectBaseline": 24
+}

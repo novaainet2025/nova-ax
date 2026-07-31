@@ -1,0 +1,725 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T03:20:54.143Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "work-report-received-with-body: target not met",
+            "subject-response-bound-to-work-report: target not met",
+            "open-remediation-loops: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "45db85c949f757e48fbcdea7ceee89d8cd4a85bb93dec2c4983c9a55c37177a1",
+    "exitCode": 0,
+    "durationMs": 1219,
+    "adjTotals": {
+      "upheld": 10,
+      "contradicted": 0,
+      "unadjudicated": 0,
+      "findings": 3
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+        "originalRunId": "vrun_a7ffd7fc-1030-4e36-97e6-f0654782963e",
+        "taskId": "task_uLZLiAP35WU0oQeI",
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "team_gov-assurance-redteam",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+        "createdAt": "2026-07-30T04:22:43.505Z",
+        "updatedAt": "2026-07-30T04:52:10.553Z",
+        "actions": [
+          {
+            "id": "vaction_34537847fa08761d271360d1aa2baf5a",
+            "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "inspection",
+            "failure": "artifact hash mismatch",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_6ccebc1df1f3a9a6d3577d67886bcc5f",
+            "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_231e4435-9fce-4cdb-8b67-15f327ee9f92",
+            "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+            "criteria": [
+              {
+                "actionId": "vaction_34537847fa08761d271360d1aa2baf5a",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_6ccebc1df1f3a9a6d3577d67886bcc5f",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T04:52:10.553Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+        "originalRunId": "vrun_a3da0dda-d3e7-4a71-81de-ef2c29415ea4",
+        "taskId": "task_uLZLiAP35WU0oQeI",
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "team_gov-assurance-redteam",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d5eb0052-e3c2-4d26-a977-7da8721b8700",
+        "createdAt": "2026-07-30T04:19:57.207Z",
+        "updatedAt": "2026-07-30T04:21:32.039Z",
+        "actions": [
+          {
+            "id": "vaction_8f7e0b025b1740b8ac63b335db997895",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "goal",
+            "failure": "evidence timestamp is in the future",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_8e5c65be1304b174c43790bc6fe4db71",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "inspection",
+            "failure": "artifact hash mismatch",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d814b63cf3c95ec7cde7658d9508e38b",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "measurement",
+            "failure": "deliverables-cataloged: evidence timestamp is in the future",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: deliverables-cataloged: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f263c3eef2e960f925e3ffcb1164643e",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "optimization",
+            "failure": "evidence timestamp is in the future",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_1ffee643342d8b1f35f5f90000e95855",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "performance",
+            "failure": "oversight-endpoint-probe: evidence timestamp is in the future",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: oversight-endpoint-probe: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_c7996b812fce2dd8cbaa0e775642ebc5",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "validation",
+            "failure": "evidence timestamp is in the future",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_270b6e9fbbaae8e72813bd277a2fbf22",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_c2d4c50f-72e1-4063-a0c0-0a876a4bdc6e",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_d5eb0052-e3c2-4d26-a977-7da8721b8700",
+            "criteria": [
+              {
+                "actionId": "vaction_8f7e0b025b1740b8ac63b335db997895",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_8e5c65be1304b174c43790bc6fe4db71",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_d814b63cf3c95ec7cde7658d9508e38b",
+                "evidenceHashes": [
+                  "c58c1217110f949a11bf24823cf2ad6e6c2addb3fc2be6f4f8f13cb0a70231c1"
+                ]
+              },
+              {
+                "actionId": "vaction_f263c3eef2e960f925e3ffcb1164643e",
+                "evidenceHashes": [
+                  "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854"
+                ]
+              },
+              {
+                "actionId": "vaction_1ffee643342d8b1f35f5f90000e95855",
+                "evidenceHashes": [
+                  "89f814a3d109ba2c6f28832d137a3e2c85b1fd2997a41aedaa000b0e229348dd"
+                ]
+              },
+              {
+                "actionId": "vaction_c7996b812fce2dd8cbaa0e775642ebc5",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_270b6e9fbbaae8e72813bd277a2fbf22",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T04:21:32.039Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_81a9da6e-bc3d-4ed3-9111-0d853d59b813",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_ee77ea0e-c799-4e0f-bf81-f8ce01183b31",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_2lFq2b1hGxM4xkrV",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_ee77ea0e-c799-4e0f-bf81-f8ce01183b31"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+        "originalRunId": "vrun_a7ffd7fc-1030-4e36-97e6-f0654782963e",
+        "taskId": "task_uLZLiAP35WU0oQeI",
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "team_gov-assurance-redteam",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+        "createdAt": "2026-07-30T04:22:43.505Z",
+        "updatedAt": "2026-07-30T04:52:10.553Z",
+        "actions": [
+          {
+            "id": "vaction_34537847fa08761d271360d1aa2baf5a",
+            "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "inspection",
+            "failure": "artifact hash mismatch",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_6ccebc1df1f3a9a6d3577d67886bcc5f",
+            "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_231e4435-9fce-4cdb-8b67-15f327ee9f92",
+            "loopId": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+            "criteria": [
+              {
+                "actionId": "vaction_34537847fa08761d271360d1aa2baf5a",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_6ccebc1df1f3a9a6d3577d67886bcc5f",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T04:52:10.553Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+        "originalRunId": "vrun_a3da0dda-d3e7-4a71-81de-ef2c29415ea4",
+        "taskId": "task_uLZLiAP35WU0oQeI",
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "team_gov-assurance-redteam",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d5eb0052-e3c2-4d26-a977-7da8721b8700",
+        "createdAt": "2026-07-30T04:19:57.207Z",
+        "updatedAt": "2026-07-30T04:21:32.039Z",
+        "actions": [
+          {
+            "id": "vaction_8f7e0b025b1740b8ac63b335db997895",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "goal",
+            "failure": "evidence timestamp is in the future",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_8e5c65be1304b174c43790bc6fe4db71",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "inspection",
+            "failure": "artifact hash mismatch",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d814b63cf3c95ec7cde7658d9508e38b",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "measurement",
+            "failure": "deliverables-cataloged: evidence timestamp is in the future",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: deliverables-cataloged: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f263c3eef2e960f925e3ffcb1164643e",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "optimization",
+            "failure": "evidence timestamp is in the future",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_1ffee643342d8b1f35f5f90000e95855",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "performance",
+            "failure": "oversight-endpoint-probe: evidence timestamp is in the future",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: oversight-endpoint-probe: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_c7996b812fce2dd8cbaa0e775642ebc5",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "validation",
+            "failure": "evidence timestamp is in the future",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_270b6e9fbbaae8e72813bd277a2fbf22",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-assurance",
+            "ownerTeamId": "team_gov-assurance-redteam",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_c2d4c50f-72e1-4063-a0c0-0a876a4bdc6e",
+            "loopId": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_d5eb0052-e3c2-4d26-a977-7da8721b8700",
+            "criteria": [
+              {
+                "actionId": "vaction_8f7e0b025b1740b8ac63b335db997895",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_8e5c65be1304b174c43790bc6fe4db71",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_d814b63cf3c95ec7cde7658d9508e38b",
+                "evidenceHashes": [
+                  "c58c1217110f949a11bf24823cf2ad6e6c2addb3fc2be6f4f8f13cb0a70231c1"
+                ]
+              },
+              {
+                "actionId": "vaction_f263c3eef2e960f925e3ffcb1164643e",
+                "evidenceHashes": [
+                  "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854"
+                ]
+              },
+              {
+                "actionId": "vaction_1ffee643342d8b1f35f5f90000e95855",
+                "evidenceHashes": [
+                  "89f814a3d109ba2c6f28832d137a3e2c85b1fd2997a41aedaa000b0e229348dd"
+                ]
+              },
+              {
+                "actionId": "vaction_c7996b812fce2dd8cbaa0e775642ebc5",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              },
+              {
+                "actionId": "vaction_270b6e9fbbaae8e72813bd277a2fbf22",
+                "evidenceHashes": [
+                  "b43f7a746adf1cd16036d3a566034c0a668ddf66b2ad7306ae7011ba8734502e"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T04:21:32.039Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 5,
+      "approved": 3,
+      "rejected": 2,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 2,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 4,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_nco-assurance",
+        "teamId": "team_gov-assurance-redteam",
+        "total": 5,
+        "approved": 3,
+        "rejected": 2
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_2lFq2b1hGxM4xkrV",
+    "status": "completed",
+    "completed_at": "2026-07-31 03:21:08",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": false,
+      "organizationId": "org_nco-assurance",
+      "teamId": "team_gov-assurance-redteam",
+      "workReportId": "wr_sNno-HWImzmHM7td",
+      "workflowRunId": "wfr_RsYxOAAo6m63_LM6",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nco-assurance",
+      "auditPriority": 10,
+      "requestedProvider": "hermes",
+      "promptGate": {
+        "score": 100
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T03:21:06.740Z",
+      "verificationReceiptId": "vrcpt_ee77ea0e-c799-4e0f-bf81-f8ce01183b31",
+      "verificationApprovedAt": "2026-07-31T03:21:08.654Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_2lFq2b1hGxM4xkrV",
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-redteam",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-assurance/team_gov-assurance-redteam/2026-07-31/task_2lFq2b1hGxM4xkrV"
+}

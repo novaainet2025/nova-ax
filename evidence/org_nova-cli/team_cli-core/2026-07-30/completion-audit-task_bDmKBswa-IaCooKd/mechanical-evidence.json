@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-07-30T14:47:45.296Z",
+  "evidenceTier": 1,
+  "scope": {
+    "taskId": "task_bDmKBswa-IaCooKd",
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-core",
+    "actorId": "codex"
+  },
+  "sourceDatabases": {
+    "nco": "/Users/nova-ai/project/nco/db/nco.db",
+    "novaAx": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "sourceQueries": {
+    "task": "tasks.id = task_bDmKBswa-IaCooKd",
+    "reports": "work_reports organization/team/date = org_nova-cli/team_cli-core/2026-07-30",
+    "authority": "verification runs, loops, receipts, consumptions and task-bound directive"
+  },
+  "checks": [
+    {
+      "id": "original-task-exists-and-awaits-verification",
+      "passed": true,
+      "observed": {
+        "exists": true,
+        "status": "reviewing",
+        "verificationStatus": "pending"
+      }
+    },
+    {
+      "id": "scope-is-active",
+      "passed": true,
+      "observed": {
+        "organizationActive": 1,
+        "teamActive": 1,
+        "teamOrganizationId": "org_nova-cli",
+        "novaAxScopeActive": 1
+      }
+    },
+    {
+      "id": "today-work-report-obligations-received",
+      "passed": true,
+      "observed": {
+        "requiredSlots": [
+          "am",
+          "pm"
+        ],
+        "receivedSlots": [
+          "am",
+          "pm"
+        ],
+        "missingSlots": [],
+        "reportCount": 2
+      }
+    },
+    {
+      "id": "prior-completion-claim-is-not-attributable-to-original-task",
+      "passed": true,
+      "observed": {
+        "claimedRunTaskId": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "claimedReceiptTaskId": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "claimedLoopTaskId": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "originalTaskId": "task_bDmKBswa-IaCooKd"
+      }
+    },
+    {
+      "id": "original-task-has-no-prior-authoritative-completion",
+      "passed": true,
+      "observed": {
+        "runCount": 0,
+        "loopCount": 0,
+        "receiptConsumptionCount": 0
+      }
+    },
+    {
+      "id": "task-bound-audit-directive-is-open",
+      "passed": true,
+      "observed": {
+        "id": "vdir_25afe549-f13c-45c9-8803-40c97ba16aef",
+        "company_id": "org_nova-cli",
+        "team_id": "team_cli-core",
+        "type": "audit_required",
+        "status": "dispatched",
+        "work_report_id": "completion_audit_task_bDmKBswa-IaCooKd",
+        "task_id": "task_RyiaHD1ixEg0YW9A",
+        "subject_task_id": "task_bDmKBswa-IaCooKd",
+        "dispatched_at": "2026-07-30T14:20:49.475Z",
+        "last_error": null,
+        "attempt_count": 1,
+        "created_at": "2026-07-30T14:20:23.063Z",
+        "updated_at": "2026-07-30T14:20:49.475Z"
+      }
+    }
+  ],
+  "allChecksPassed": true,
+  "logicalSnapshots": {
+    "task": {
+      "id": "task_bDmKBswa-IaCooKd",
+      "status": "reviewing",
+      "assigned_to": "agy",
+      "evidence_json": null,
+      "team_id": "team_cli-core",
+      "created_at": "2026-07-30 12:57:17",
+      "updated_at": "2026-07-30 14:41:14",
+      "completed_at": null,
+      "responseSha256": "98a474040ce414ae3eafe70af7af00a09734ba162e48e9a6ed65424dd9efb612",
+      "metadata": {
+        "projectDir": "/Users/nova-ai/project/nco",
+        "allowProviderFailover": true,
+        "organizationId": "org_nova-cli",
+        "teamId": "team_cli-core",
+        "workReportId": "audit_req_org_nova-cli_team_cli-core",
+        "workflowRunId": "wfr_qYdy5Yi_m_PE7ape",
+        "workflowStage": "implementation",
+        "organizationAuditRequired": true,
+        "companyId": "org_nova-cli",
+        "auditPriority": 10,
+        "requestedProvider": "cursor-agent",
+        "promptGate": {
+          "score": 100
+        },
+        "attemptedAgents": [
+          "codex",
+          "agy"
+        ],
+        "reassignedFrom": "codex",
+        "verificationStatus": "pending",
+        "verificationAuditQueuedAt": "2026-07-30T14:41:14.390Z"
+      }
+    },
+    "organization": {
+      "id": "org_nova-cli",
+      "name": "NOVA CLI 회사",
+      "is_active": 1,
+      "is_always_on": 1
+    },
+    "team": {
+      "id": "team_cli-core",
+      "organization_id": "org_nova-cli",
+      "name": "CLI 코어 개발팀",
+      "is_active": 1,
+      "is_always_on": 1,
+      "charter": "NCO 및 Nova-AX 엔진의 REST/WebSocket 연동, 다중 프로바이더 핫스왑, 설정 파일 파싱, 그리고 명령 히스토리 자동완성 제어 모듈 개발을 담당."
+    },
+    "todayReports": [
+      {
+        "id": "wr_NYH4PocZUsKphO9n",
+        "report_date": "2026-07-30",
+        "report_slot": "am",
+        "subject_kind": "team",
+        "subject_id": "team_cli-core",
+        "organization_id": "org_nova-cli",
+        "team_id": "team_cli-core",
+        "org_path": "nova-ax/nova-cli/cli-core",
+        "status": "submitted",
+        "due_at": "2026-07-30T02:30:00.000Z",
+        "submitted_at": "2026-07-30T00:43:08.000Z",
+        "source_task_id": "task_-TCo-6AtObaOYVBd",
+        "title": "done: [증거 등급 1] 제공된 실데이터 원문과 재계산 결과 `완료율=17.7%`, `성공률=46.7%`를 직접 대조했습니다."
+      },
+      {
+        "id": "wr_78aEELMtW2RuXIEx",
+        "report_date": "2026-07-30",
+        "report_slot": "pm",
+        "subject_kind": "team",
+        "subject_id": "team_cli-core",
+        "organization_id": "org_nova-cli",
+        "team_id": "team_cli-core",
+        "org_path": "nova-ax/nova-cli/cli-core",
+        "status": "submitted",
+        "due_at": "2026-07-30T09:00:00.000Z",
+        "submitted_at": "2026-07-30T05:43:52.000Z",
+        "source_task_id": "task_VXhh3wAKdnoHb4HN",
+        "title": "done: [Evidence Tier 1] 제공된 실데이터 본문 텍스트 대조 검증 완료"
+      }
+    ],
+    "recentReportCounts": [
+      {
+        "status": "missed",
+        "count": 2
+      },
+      {
+        "status": "submitted",
+        "count": 12
+      }
+    ],
+    "scope": {
+      "company_id": "org_nova-cli",
+      "team_id": "team_cli-core",
+      "team_name": "CLI 코어 개발팀",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-07-30T14:46:02.985Z"
+    },
+    "taskDirective": {
+      "id": "vdir_25afe549-f13c-45c9-8803-40c97ba16aef",
+      "company_id": "org_nova-cli",
+      "team_id": "team_cli-core",
+      "type": "audit_required",
+      "status": "dispatched",
+      "work_report_id": "completion_audit_task_bDmKBswa-IaCooKd",
+      "task_id": "task_RyiaHD1ixEg0YW9A",
+      "subject_task_id": "task_bDmKBswa-IaCooKd",
+      "dispatched_at": "2026-07-30T14:20:49.475Z",
+      "last_error": null,
+      "attempt_count": 1,
+      "created_at": "2026-07-30T14:20:23.063Z",
+      "updated_at": "2026-07-30T14:20:49.475Z"
+    },
+    "claimedAttribution": {
+      "run": {
+        "id": "vrun_09f986af-4c76-4c8c-a3b2-843d7d062c15",
+        "task_id": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "company_id": "org_nova-cli",
+        "team_id": "team_cli-core",
+        "actor_id": "nova-ax-cli-auditor",
+        "task_type": "software",
+        "status": "approved",
+        "passed_institutions": 6,
+        "evidence_digest": "e51f2affde4e0e234f1ff2e0ebb3a2ffdf29c6c2469414bab9b3240c05b02344",
+        "evidence_summary_json": "{\"artifact\":{\"sha256\":\"139320223c9c5438c1165adb93cd437f5f86bd8deb2e2b5dbfa93067c210d45b\",\"byteSize\":35,\"visibleCharacters\":34,\"contentType\":\"application/octet-stream\",\"statusCode\":200,\"observedAt\":\"2026-07-30T14:19:20.382Z\",\"draftSignals\":[]},\"claimedArtifactHash\":\"139320223c9c5438c1165adb93cd437f5f86bd8deb2e2b5dbfa93067c210d45b\",\"measurementEvidence\":[\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\",\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\",\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\"],\"testEvidence\":[\"302844093be8f7baf2886df52b7aed6e5bd7b55710deb4ceab53e4e964368d41\"],\"requirementEvidence\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\",\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\",\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\",\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\",\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"],\"uiInspection\":{\"required\":false,\"reason\":\"Backend logic\",\"provenance\":{\"kind\":\"ci\",\"producer\":\"ci-system\",\"machineProduced\":true,\"observedAt\":\"2026-07-30T14:19:20.259Z\",\"evidenceHash\":\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"},\"artifactSignalsUi\":false,\"workEvidenceDigest\":null},\"ignoredClaims\":{\"selfReportedScorePresent\":false,\"workJournalPresent\":false}}",
+        "results_json": "[{\"institution\":\"inspection\",\"name\":\"검사기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"139320223c9c5438c1165adb93cd437f5f86bd8deb2e2b5dbfa93067c210d45b\"]},{\"institution\":\"validation\",\"name\":\"검증기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"139320223c9c5438c1165adb93cd437f5f86bd8deb2e2b5dbfa93067c210d45b\"]},{\"institution\":\"measurement\",\"name\":\"실측기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\"]},{\"institution\":\"performance\",\"name\":\"성능테스트기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"302844093be8f7baf2886df52b7aed6e5bd7b55710deb4ceab53e4e964368d41\"]},{\"institution\":\"optimization\",\"name\":\"최적화기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"institution\":\"goal\",\"name\":\"목표달성 체크기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]}]",
+        "created_at": "2026-07-30T14:19:20.380Z"
+      },
+      "receipt": {
+        "id": "vrcpt_b4b28251-0e57-4ec4-b227-344570cda0a3",
+        "run_id": "vrun_09f986af-4c76-4c8c-a3b2-843d7d062c15",
+        "task_id": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "company_id": "org_nova-cli",
+        "team_id": "team_cli-core",
+        "actor_id": "nova-ax-cli-auditor",
+        "evidence_digest": "e51f2affde4e0e234f1ff2e0ebb3a2ffdf29c6c2469414bab9b3240c05b02344",
+        "issued_at": "2026-07-30T14:19:20.380Z",
+        "signature": "d80a53b92175f2792ecbed49ac4caceed1e1f7b2073984529db1853531f28582"
+      },
+      "loop": {
+        "id": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+        "original_run_id": "vrun_96876e0c-d68e-4384-947e-599ece9fe476",
+        "task_id": "nova-cli-readiness-audit-20260730-team_cli-core",
+        "company_id": "org_nova-cli",
+        "team_id": "team_cli-core",
+        "source_actor_id": "nova-ax-cli-auditor",
+        "status": "completed",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "latest_run_id": "vrun_09f986af-4c76-4c8c-a3b2-843d7d062c15",
+        "created_at": "2026-07-30T03:27:13.705Z",
+        "updated_at": "2026-07-30T14:19:20.404Z"
+      },
+      "attempt": {
+        "id": "vattempt_908be2b4-0a42-4e49-803b-10eecff180ec",
+        "loop_id": "vloop_b59ed40f-df4d-4767-bfee-1a8228324b56",
+        "iteration": 1,
+        "actor_id": "nova-ax-cli-auditor",
+        "run_id": "vrun_09f986af-4c76-4c8c-a3b2-843d7d062c15",
+        "criteria_json": "[{\"actionId\":\"vaction_e816744bca0c44e5157ec6b396747afa\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_0b3aa38feb7d2cf0236a43ee0627c61b\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_2f34f9d9444c16c608141971922fbaf4\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_66c80155c0c8f35f281fea89a89482c2\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_9c6de433ac08853fd24a4ba459650dc3\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_a268579286853e37ba1de36e70e5f85b\",\"evidenceHashes\":[\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\"]},{\"actionId\":\"vaction_fba2b1c53e7987ecc2875ad6372e1fcc\",\"evidenceHashes\":[\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\"]},{\"actionId\":\"vaction_4bbf1f862ef5a4165e4a2203e3f9a256\",\"evidenceHashes\":[\"583d51345b1c9f7fb84909491b75c9599e967e941125a045a3bf1e54bb81cd60\"]},{\"actionId\":\"vaction_cd61b2b2264b37fdee828e74841fde91\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_4e2f778247ca24294cc00a28a86b495a\",\"evidenceHashes\":[\"b025627063c0e16d936da435b5cd0a091c81d3e62d97edc793ef393160f5c321\"]},{\"actionId\":\"vaction_b2d597a184874ebaf7005d1bf05fc1f7\",\"evidenceHashes\":[\"302844093be8f7baf2886df52b7aed6e5bd7b55710deb4ceab53e4e964368d41\"]}]",
+        "decision": "approved",
+        "created_at": "2026-07-30T14:19:20.404Z"
+      }
+    },
+    "originalTaskAuthorityState": {
+      "runs": [],
+      "loops": [],
+      "consumptions": []
+    }
+  },
+  "snapshotHashes": {
+    "task": "3ea0e414a76784b303311c53e6eb98fd4ffa29180f39ec8f9d039c6561811aa2",
+    "organization": "7ee18d8585ba10adbb13ffe126e99885ea2c930fd6bec084833f0a91adf46a30",
+    "team": "6742845de8288708e8a7dc669a8dcbd061ee0bf63ecd6eb6317a7df1f9397359",
+    "todayReports": "a4439773b485e713b4b6b7df0cb7ed916d86a529b38914486ba225318a4ebae1",
+    "recentReportCounts": "936c6d2bc3a1fe1bfde27aa3362f6b54a78ae70d776d8735a0a16957cf50f18d",
+    "scope": "e9b902c0f603a79f3209f5d0d6ff1eed2609cd32d241d6cd44f61317df95623a",
+    "taskDirective": "2ab8d5e1e1de79d1b2adb5bd3dcdcb5ff503088b2fd6ebe6c0e9ae145314751b",
+    "claimedAttribution": "8264a20ab2648e9c55b22302f4e439f9f04574a67957b1acd33a204309536e87",
+    "originalTaskAuthorityState": "423bfee9002d4481b08e190c1183c4b43831034310cab60eb240b52f01788172"
+  }
+}

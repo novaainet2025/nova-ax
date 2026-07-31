@@ -1,0 +1,89 @@
+{
+  "producer": "optimization-regression-monitor",
+  "observedAt": "2026-07-30T11:41:47.896Z",
+  "team": "team_gov-command-incident",
+  "companyId": "org_nco-command",
+  "scope": "audit-quality KPIs for the 2026-07-30 PM deliverable",
+  "outOfScope": "team throughput and the frozen performance summary -- measured in carriedForwardRisks, not claimed resolved",
+  "groundTruthSources": [
+    "/Users/nova-ai/project/nco/db/nco.db",
+    "metrics.json",
+    "claim-verification.json",
+    "negative-control.json",
+    "drift-attestation.json",
+    "integrity-attestation.json"
+  ],
+  "checks": [
+    {
+      "metric": "audit-claims-verified-against-ground-truth",
+      "baseline": 14,
+      "current": 73,
+      "delta": 59,
+      "regression": false
+    },
+    {
+      "metric": "audit-claim-mismatches",
+      "baseline": 0,
+      "current": 0,
+      "delta": 0,
+      "regression": false
+    },
+    {
+      "metric": "verifier-mutation-detection-cases",
+      "baseline": 7,
+      "current": 12,
+      "delta": 5,
+      "regression": false
+    },
+    {
+      "metric": "cross-implementation-rollup-agreements",
+      "baseline": 0,
+      "current": 12,
+      "delta": 12,
+      "regression": false
+    }
+  ],
+  "regressions": [],
+  "collectorDisagreements": [],
+  "failedEvidence": [],
+  "carriedForwardRisks": [
+    {
+      "id": "team-7day-completion-rate-declined",
+      "measured": {
+        "amSnapshotPct": 75,
+        "pmSnapshotPct": 72.2
+      },
+      "detail": "7-day completion rate fell between the two 2026-07-30 snapshots; this audit certifies that the report states the decline accurately, not that throughput improved",
+      "claimedResolved": false
+    },
+    {
+      "id": "failure-like-tasks-not-reduced",
+      "measured": {
+        "atPmSnapshot": 4,
+        "currentState": 5
+      },
+      "detail": "failure-like count is unchanged at the snapshot and one higher in current state (task_zLuh07iEdMjtfPJH was cancelled after the snapshot); per-task causes are still absent from source data",
+      "claimedResolved": false
+    },
+    {
+      "id": "agent-performance-summary-frozen",
+      "measured": {
+        "stalestDaysAtSnapshot": 49,
+        "monitoredRows": 5
+      },
+      "detail": "every monitored agent_performance_summary row predates the snapshot by weeks, which corroborates the report's priority-1 issue; the freeze itself is unfixed",
+      "claimedResolved": false
+    },
+    {
+      "id": "source-data-gaps-persist",
+      "measured": {
+        "disclosedUnverifiableItems": 11
+      },
+      "detail": "incident logs, emergency-authority records and independent-audit key usage are still not in the reporting pipeline; 6/6 proves the report's numbers match ground truth, not that the missing sources exist",
+      "claimedResolved": false
+    }
+  ],
+  "regressionGuardPassed": true,
+  "verdict": "PASS"
+}
+

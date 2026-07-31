@@ -1,0 +1,297 @@
+{
+  "schema": "nova-ax.axdesign-workreport-machine-probe.v1",
+  "observedAt": "2026-07-31T03:26:07.596Z",
+  "producer": "node-sqlite-filesystem-probe",
+  "machineProduced": true,
+  "subject": {
+    "taskId": "task_XyzCpAkCMQjwbkot",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design",
+    "workReportId": "wr_3xLWHxZ7xtJ_fKYp"
+  },
+  "ncoTask": {
+    "id": "task_XyzCpAkCMQjwbkot",
+    "status": "reviewing",
+    "teamId": "team_ui-ax-design",
+    "assignedTo": "ollama",
+    "organizationId": "org_ui-inspection",
+    "completedAt": null,
+    "responseSha256": "99d9b0013d00a85baf92ffd94fe2d6241145178df25762896c46494c1970e351",
+    "responseBytes": 1345
+  },
+  "auditTask": {
+    "id": "task_aWgyl51nUU8uQCqs",
+    "status": "running",
+    "assigned_to": "cursor-agent",
+    "team_id": "team_ui-ax-design"
+  },
+  "workReport": {
+    "id": "wr_3xLWHxZ7xtJ_fKYp",
+    "organization_id": "org_ui-inspection",
+    "team_id": "team_ui-ax-design",
+    "status": "missed",
+    "created_at": "2026-07-30 23:28:36",
+    "submitted_at": null
+  },
+  "databaseIntegrity": {
+    "nco": {
+      "integrity_check": "ok"
+    },
+    "novaAx": {
+      "integrity_check": "ok"
+    }
+  },
+  "promptSnapshot": {
+    "sha256": "35693beb91b4ee1cd6881c5d2d509ed539c547078071281fbec2cd66e881d116",
+    "taskTotals": {
+      "total": 119,
+      "completed": 25,
+      "failedish": 79,
+      "inProgress": 15,
+      "completionRate": "21.0"
+    },
+    "perfFromPrompt": [
+      {
+        "agentId": "opencode",
+        "taskType": "code",
+        "totalRuns": 26,
+        "successPct": "80.8",
+        "avgQuality": "68.47",
+        "avgDurationMs": "33154.73"
+      },
+      {
+        "agentId": "hermes",
+        "taskType": "code",
+        "totalRuns": 5,
+        "successPct": "0.0",
+        "avgQuality": "0",
+        "avgDurationMs": "518.60"
+      },
+      {
+        "agentId": "hermes",
+        "taskType": "design",
+        "totalRuns": 4,
+        "successPct": "0.0",
+        "avgQuality": "0",
+        "avgDurationMs": "0"
+      },
+      {
+        "agentId": "hermes",
+        "taskType": "research",
+        "totalRuns": 3,
+        "successPct": "0.0",
+        "avgQuality": "0",
+        "avgDurationMs": "0"
+      },
+      {
+        "agentId": "hermes",
+        "taskType": "review",
+        "totalRuns": 3,
+        "successPct": "0.0",
+        "avgQuality": "0",
+        "avgDurationMs": "0"
+      },
+      {
+        "agentId": "hermes",
+        "taskType": "verify",
+        "totalRuns": 3,
+        "successPct": "0.0",
+        "avgQuality": "0",
+        "avgDurationMs": "0"
+      },
+      {
+        "agentId": "hermes",
+        "taskType": "ui",
+        "totalRuns": 2,
+        "successPct": "0.0",
+        "avgQuality": "0",
+        "avgDurationMs": "0"
+      },
+      {
+        "agentId": "opencode",
+        "taskType": "design",
+        "totalRuns": 1,
+        "successPct": "100.0",
+        "avgQuality": "82.57",
+        "avgDurationMs": "50112"
+      }
+    ],
+    "hermesPromptSum": 20
+  },
+  "livePerfRows": [
+    {
+      "agent_id": "hermes",
+      "task_type": "code",
+      "total_runs": 5,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 518.6
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "design",
+      "total_runs": 4,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "research",
+      "total_runs": 3,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "review",
+      "total_runs": 3,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "ui",
+      "total_runs": 2,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "hermes",
+      "task_type": "verify",
+      "total_runs": 3,
+      "success_rate": 0,
+      "avg_quality": 0,
+      "avg_duration_ms": 0
+    },
+    {
+      "agent_id": "opencode",
+      "task_type": "code",
+      "total_runs": 26,
+      "success_rate": 0.8076923076923077,
+      "avg_quality": 68.46703296703298,
+      "avg_duration_ms": 33154.730769230766
+    },
+    {
+      "agent_id": "opencode",
+      "task_type": "design",
+      "total_runs": 1,
+      "success_rate": 1,
+      "avg_quality": 82.57142857142857,
+      "avg_duration_ms": 50112
+    }
+  ],
+  "claimChecks": {
+    "tasksTotal119": true,
+    "tasksCompleted25": true,
+    "tasksCompletionRate21": true,
+    "tasksFailed79": true,
+    "tasksInProgress15": true,
+    "opencodeCode26": true,
+    "opencodeSuccess808": true,
+    "opencodeQuality6847": true,
+    "opencodeDuration33154": true,
+    "hermesSuccess0": true
+  },
+  "findings": {
+    "hermesAggregateReported": 19,
+    "hermesPromptSum": 20,
+    "hermesAggregateMatchesPromptSum": false,
+    "hermesAggregateMismatch": true,
+    "note": "Subject report aggregates hermes runs as 19; prompt line sum and live agent_performance_summary sum are 20. Direct [실데이터] figures cited in the report otherwise match. Aggregate mismatch recorded; hard checks require direct claim corroboration, not the derived sum."
+  },
+  "scopeRunTotals": {
+    "total": 29,
+    "approved": 20,
+    "rejected": 9
+  },
+  "subjectRuns": [],
+  "subjectLoops": [],
+  "openRemediationLoops": 0,
+  "unresolvedRemediationActions": 0,
+  "auditDirective": {
+    "id": "vdir_de4f63ee-05e7-4350-aa2f-0bf4fc138422",
+    "type": "audit_required",
+    "status": "dispatched",
+    "work_report_id": "completion_audit_task_XyzCpAkCMQjwbkot",
+    "task_id": "task_aWgyl51nUU8uQCqs",
+    "subject_task_id": "task_XyzCpAkCMQjwbkot",
+    "created_at": "2026-07-31T01:35:50.649Z"
+  },
+  "verificationScopeActive": true,
+  "deliverable": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_XyzCpAkCMQjwbkot/work-report.md",
+    "sha256": "99d9b0013d00a85baf92ffd94fe2d6241145178df25762896c46494c1970e351",
+    "byteSize": 1345,
+    "modifiedAt": "2026-07-31T03:25:20.547Z"
+  },
+  "negativeControls": [
+    {
+      "name": "append-byte",
+      "detected": true,
+      "mutatedSha256": "d7e42a2b1d2949b2b74d1f2a2f60850d29c2ef5cf8d15a4905e03399cc024fbf"
+    },
+    {
+      "name": "prepend-byte",
+      "detected": true,
+      "mutatedSha256": "b047082365225c410f9e3656fdd5be6ae12cbde8704860fed7b55f1ab84d642d"
+    },
+    {
+      "name": "flip-first-byte",
+      "detected": true,
+      "mutatedSha256": "66c5e16eab89c9e5ce1424314a3474f56e9c78d58f4169be6f258594ddea3156"
+    },
+    {
+      "name": "flip-last-byte",
+      "detected": true,
+      "mutatedSha256": "f5087fc8520d906dd3c3367d14952e2fc77a8cec106e161e5a2d4d9a86aa9b80"
+    },
+    {
+      "name": "truncate-one",
+      "detected": true,
+      "mutatedSha256": "3d3fb9b4b5e7df621b6d3f457421e0d6c0cffed684734124727e7d796c349f17"
+    },
+    {
+      "name": "zero-middle",
+      "detected": true,
+      "mutatedSha256": "cb93623194968345d267c5eacd360dc491c208a15d648b8f17cc82e2df675039"
+    },
+    {
+      "name": "duplicate-body",
+      "detected": true,
+      "mutatedSha256": "ada3e668c2c37162a40872fd82e8f7944c9f236868948aef476bad7937fd0c32"
+    }
+  ],
+  "checks": {
+    "ncoTaskExists": true,
+    "ncoTaskScopeMatches": true,
+    "ncoTaskAwaitingVerification": true,
+    "ncoTaskNotYetBound": true,
+    "isFirstRunForSubject": true,
+    "ncoDatabaseIntegrityOk": true,
+    "axDatabaseIntegrityOk": true,
+    "workReportRowExists": true,
+    "auditDirectiveBoundToSubject": true,
+    "auditWorkerTaskExists": true,
+    "verificationScopeActive": true,
+    "noOpenRemediationLoopsInScope": true,
+    "noUnresolvedRemediationActions": true,
+    "noOpenSubjectLoops": true,
+    "reportHasBytes": true,
+    "reportHashStable": true,
+    "reportMatchesNcoResponse": true,
+    "promptSnapshotParsed": true,
+    "directPromptClaimsPresentInReport": true,
+    "livePerfStillMatchesPromptSnapshot": true,
+    "negativeControlDetectsEveryMutation": true,
+    "reportIsPrimarilyKorean": true
+  },
+  "passedChecks": 22,
+  "totalChecks": 22,
+  "commandSha256": "0c4e1e971ef682fceea3acf3a983cc55167e3487fb23b45991ade8df49484b81",
+  "outputSha256": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+  "durationMs": 28615
+}

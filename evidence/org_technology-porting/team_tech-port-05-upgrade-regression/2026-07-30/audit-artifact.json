@@ -1,0 +1,101 @@
+{
+  "schema": "nova-ax.tech-port-05-upgrade-regression-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T22:53:17.116Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-05-upgrade-regression",
+    "teamName": "05 Upgrade Regression",
+    "directiveId": "vdir_e80eb620-27da-46aa-9b57-95aa51d409f4",
+    "directiveTaskId": "task_6FKWFMV3v0TfRu9e",
+    "actorId": "agy"
+  },
+  "repository": {
+    "path": "/Users/nova-ai/project/nco",
+    "gitHead": "1cbe199c362c7f81ceda71e2c0469400fe620200",
+    "fixCommit": "f99052ebb7f8a4bb77eeb23e49cab527048a74bc",
+    "fixCommitIsAncestor": true,
+    "fixPatchSha256": "7c4c6348c215e48a96fb4ff13eeb6997f5010097c16f6e92d5eda559eccdae88",
+    "targetWorkingDiffSha256": "57d4e56958db98622f00ce7b2eb81d75c07205bc5e303de2f9c7f04be5dbac3c"
+  },
+  "observedWorkProducts": [
+    {
+      "path": "/Users/nova-ai/project/nco/src/core/company-orchestrator.ts",
+      "relativePath": "src/core/company-orchestrator.ts",
+      "byteSize": 90291,
+      "sha256": "9db891d20b9fbe9a69eebadc6559e95cac53f5270831a9f39b2177ded421a936",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/core/company-orchestrator.test.ts",
+      "relativePath": "src/core/company-orchestrator.test.ts",
+      "byteSize": 38803,
+      "sha256": "cc78092d67ab9fe24676d4f50bf973ca9fcff11c6211d1df31883c9d4bb9eeec",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/core/response-contract.ts",
+      "relativePath": "src/core/response-contract.ts",
+      "byteSize": 1453,
+      "sha256": "87a95cf7487b8c7102c59608406506b7391da4ec584d9a0de0bca3fdf84a56d1",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/src/server/task-intake.test.ts",
+      "relativePath": "src/server/task-intake.test.ts",
+      "byteSize": 25571,
+      "sha256": "0451a6f5bb12ec8c5c47d074a9536d52adcf55e93feaa22adddbe126b23ac0d8",
+      "evidenceTier": "T1-file-bytes"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_tech-port-05-upgrade-regression-2026-07-30.md",
+      "relativePath": "data/team-runner/team_tech-port-05-upgrade-regression-2026-07-30.md",
+      "byteSize": 2996,
+      "sha256": "6c7188bdf098a44976081d5960a2c78b9adc62e7e0435387dbb636401ad8037c",
+      "evidenceTier": "T1-file-bytes"
+    }
+  ],
+  "independentMachineEvidence": {
+    "sqlitePreflight": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/sqlite-preflight.json",
+      "sha256": "febd9ef490825dc3b68bf10a7753432e62ad81057da5b1f7be3513efe8f1a502",
+      "integrityCheck": "ok",
+      "openRemediationLoopCount": 1
+    },
+    "isolatedAbProbe": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/ab-measurement.json",
+      "sha256": "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a",
+      "baselinePassed": 0,
+      "currentPassed": 8,
+      "totalChecks": 8
+    },
+    "targetedRegressionTests": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/targeted-regression-tests.log",
+      "sha256": "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb",
+      "exitCode": 0,
+      "durationMs": 3717
+    }
+  },
+  "requirements": [
+    {
+      "id": "active-scope-and-dispatched-directive",
+      "satisfied": true
+    },
+    {
+      "id": "actual-work-product-file-bytes-observed",
+      "satisfied": true
+    },
+    {
+      "id": "isolated-ab-improvement-observed",
+      "satisfied": true
+    },
+    {
+      "id": "targeted-regression-tests-pass",
+      "satisfied": true
+    },
+    {
+      "id": "completion-binding-ready",
+      "satisfied": false
+    }
+  ]
+}

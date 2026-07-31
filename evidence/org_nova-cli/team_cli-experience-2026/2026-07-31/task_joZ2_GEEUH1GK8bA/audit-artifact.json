@@ -1,0 +1,63 @@
+{
+  "schema": "nova-ax.team-completion-audit.v1",
+  "status": "final",
+  "observedAt": "2026-07-31T04:06:17.956Z",
+  "subject": {
+    "taskId": "task_joZ2_GEEUH1GK8bA",
+    "sourceTaskId": "task_0ErbIZXQrrzv8LTC",
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-experience-2026",
+    "actorId": "codex"
+  },
+  "verifiedFacts": {
+    "targetTaskStatus": "reviewing",
+    "targetVerificationStatus": "pending",
+    "sourceTaskStatus": "completed",
+    "sourceVerificationStatus": "approved",
+    "sourceApprovedRunId": "vrun_4512a46f-45cb-4463-9ab0-688669a4f155",
+    "sourceApprovedReceiptId": "vrcpt_11f86671-fcea-48a0-93b1-1bd18a5eaaea",
+    "sourceReceiptConsumptionId": "vuse_3dfe5fc7-b44a-4b0a-8ccf-5ce36ee96efb",
+    "sourcePassedInstitutions": 6,
+    "reportId": "wr_Y7xtV7K3SgjecoM3",
+    "reportStatus": "missed",
+    "reportSubmittedAt": null,
+    "reportTaskId": "task_mguHbBzXmuGEGZ9V",
+    "reportTaskStatus": "queued",
+    "reportingObligationReceived": false,
+    "openTargetLoopsBeforeSubmission": 0
+  },
+  "independentMachineChecks": [
+    {
+      "id": "target-task-row-and-scope",
+      "passed": true
+    },
+    {
+      "id": "target-task-awaits-verification",
+      "passed": true
+    },
+    {
+      "id": "source-task-completed-with-approved-metadata",
+      "passed": true
+    },
+    {
+      "id": "source-task-has-consumed-six-of-six-receipt",
+      "passed": true
+    },
+    {
+      "id": "report-obligation-row-and-source-task-exist",
+      "passed": true
+    },
+    {
+      "id": "no-open-target-loop-before-submission",
+      "passed": true
+    }
+  ],
+  "decision": {
+    "completionEligible": false,
+    "reason": "Work report wr_Y7xtV7K3SgjecoM3 is missed; source task task_mguHbBzXmuGEGZ9V is queued."
+  },
+  "evidencePaths": [
+    "/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-experience-2026/2026-07-31/task_joZ2_GEEUH1GK8bA/nco-ground-truth.json",
+    "/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-experience-2026/2026-07-31/task_joZ2_GEEUH1GK8bA/nova-ax-ground-truth.json"
+  ]
+}

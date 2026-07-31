@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-07-30T14:17:02.741Z",
+  "taskId": "task_computer-use-queue-audit",
+  "companyId": "org_computer-use",
+  "teamId": "team_computer-use-queue",
+  "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+  "iteration": 1,
+  "runId": "vrun_51aa91e2-c7c1-48ee-9e8b-21a8c3f32b34",
+  "receiptId": null,
+  "verificationHttpStatus": 200,
+  "verificationStatus": "rejected",
+  "passedInstitutions": 5,
+  "requiredInstitutions": 6,
+  "institutions": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "6299a107f74d97014d0d7626c59fbad5665c25c4b9a52666136b2b69e89f0ae5"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "030ca98d9a531e75072b76d0dbf14d2124a59711063eb45ed9428c1e7021f9f6"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "81aea41ca70dd291094a8bab6edae96d41b3ca2a558eec23ca37689ec2b886d9"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": false,
+      "failures": [
+        "queue-integrity-attested is not satisfied"
+      ],
+      "evidenceRefs": [
+        "dd540f49bb3dc4b288fa27620a9c18e1f953fde6b9a9c476210ab44db231228f",
+        "6299a107f74d97014d0d7626c59fbad5665c25c4b9a52666136b2b69e89f0ae5",
+        "cf75fc225ac663f3826050d941d253a34c79bf0362e4b68e93d898b18293488b",
+        "030ca98d9a531e75072b76d0dbf14d2124a59711063eb45ed9428c1e7021f9f6",
+        "81aea41ca70dd291094a8bab6edae96d41b3ca2a558eec23ca37689ec2b886d9",
+        "0507880941433ebd2cc39fed7c726cf8258199095f7fc8463778c3d6ad0e105d",
+        "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2",
+        "f0a54c8d7560d99f4a7ebc3572d3c8c50ba64ab3fa6a6b2627579a10e1c81731"
+      ]
+    }
+  ],
+  "loopAttemptHttpStatus": null,
+  "loopStatus": "action_required",
+  "completionEventHttpStatus": null,
+  "completionEventResponse": null,
+  "remainingFailures": [
+    {
+      "institution": "goal",
+      "failure": "queue-integrity-attested is not satisfied"
+    }
+  ],
+  "hashes": {
+    "artifact": "759bea8bb4d036f611d10ae72d4ebe25d38c03379d88af42039d2054225681b2",
+    "sourceObservation": "dd540f49bb3dc4b288fa27620a9c18e1f953fde6b9a9c476210ab44db231228f",
+    "measurement": "6299a107f74d97014d0d7626c59fbad5665c25c4b9a52666136b2b69e89f0ae5",
+    "performance": "cf75fc225ac663f3826050d941d253a34c79bf0362e4b68e93d898b18293488b",
+    "testOutput": "030ca98d9a531e75072b76d0dbf14d2124a59711063eb45ed9428c1e7021f9f6",
+    "optimization": "81aea41ca70dd291094a8bab6edae96d41b3ca2a558eec23ca37689ec2b886d9",
+    "integrity": "0507880941433ebd2cc39fed7c726cf8258199095f7fc8463778c3d6ad0e105d",
+    "goal": "f0a54c8d7560d99f4a7ebc3572d3c8c50ba64ab3fa6a6b2627579a10e1c81731"
+  },
+  "evidencePaths": {
+    "sourceObservation": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/source-observation.json",
+    "measurement": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/machine-measurement.json",
+    "performance": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/performance-test-run.json",
+    "testOutput": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/verification-suite.log",
+    "optimization": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/optimization-regression-guard.json",
+    "auditArtifact": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/audit-artifact.json",
+    "integrity": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/independent-integrity-attestation.json",
+    "goal": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-queue/2026-07-30/vloop_2498441d-f92e-4b79-897a-299b7c89e88c/attempt-1/goal-attestation.json"
+  }
+}

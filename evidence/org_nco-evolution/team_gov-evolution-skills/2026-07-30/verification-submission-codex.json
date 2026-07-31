@@ -1,0 +1,125 @@
+{
+  "taskId": "task_k3A4UTcYGBJpJZ_K",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-skills",
+  "actorId": "codex",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-skills/2026-07-30/audit-artifact.json",
+    "expectedSha256": "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096",
+    "status": "final",
+    "publishedAt": "2026-07-30T07:57:03.570Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-shasum-openssl-cross-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:11:05.691Z",
+      "evidenceHash": "f593665478cf669606377249713ff9e826ed19706bb6064578d4b698fffbb641"
+    }
+  },
+  "measurements": [
+    {
+      "name": "institution approvals",
+      "unit": "institutions",
+      "baseline": 4,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "sqlite-verification-metric-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:11:05.691Z",
+        "evidenceHash": "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "artifact-hash-and-loop-verification",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "569b1a0f0ed9379bd39a51b3a2be10b3412c462e9b3811d170321f93ba9924d2",
+      "outputHash": "066e9759139070dac26a55490430895275f551139e1d88ffe0977dfdbd07d9b4",
+      "provenance": {
+        "kind": "ci",
+        "producer": "artifact-verification-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:11:05.691Z",
+        "evidenceHash": "066e9759139070dac26a55490430895275f551139e1d88ffe0977dfdbd07d9b4"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "sqlite-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:11:05.691Z",
+      "evidenceHash": "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-inspection-corrected",
+      "satisfied": true,
+      "evidenceHashes": [
+        "593225c8014bfa7c61641883d750f38ff8416e7423bc4abd0e2f17008fdfb096"
+      ]
+    },
+    {
+      "id": "independent-integrity-attestation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f593665478cf669606377249713ff9e826ed19706bb6064578d4b698fffbb641"
+      ]
+    },
+    {
+      "id": "six-institutions-approved",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1022f34d270aab6cdf722bb7082033e998401dbaa7e1a71d7f341d39db116097"
+      ]
+    },
+    {
+      "id": "remediation-loop-attempt-completed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "37503c0edc9fa275bf26107338fa10f0447686c617f0e25431268026275639d9"
+      ]
+    },
+    {
+      "id": "goal-evidence-linked",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a612578e6ba8e3992c1e4d82df8cb049bdfd022459a12b1a2f775498d2e773e0"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "sqlite-scope-goal-checker",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:11:05.691Z",
+      "evidenceHash": "a612578e6ba8e3992c1e4d82df8cb049bdfd022459a12b1a2f775498d2e773e0"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON operations audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:11:05.691Z",
+      "evidenceHash": "798a426d8baae2a7e69cd18e3db30709afc342f0a6573dc2f419ca14afd2bec8"
+    }
+  }
+}

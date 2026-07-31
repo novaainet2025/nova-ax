@@ -1,0 +1,87 @@
+{
+  "taskId": "task_f0WRXpFJ0giwjmQC",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-safety",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-safety/2026-07-30/audit-artifact.json",
+    "expectedSha256": "307173dc37982c59ae754eb41a095641a3fd8967c796a9e2822556f6c9bc0ca9",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "307173dc37982c59ae754eb41a095641a3fd8967c796a9e2822556f6c9bc0ca9",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-safety-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:35:42.377Z",
+      "evidenceHash": "4796948552ee2a15fc3aaec5edf36912df5ae7eb62e6f51d4c9a0715398dc963"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-safety-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:35:42.377Z",
+        "evidenceHash": "0020aedf7b65729b04a3037af0f4c387501087bc41d2b4abec8682ebe44a6857"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 12404,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "0cb61848b6128217167245f69335ac45d60c37545dd45c9765b7c43c94f178b9",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-safety-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:35:42.377Z",
+        "evidenceHash": "02580835983c7badfd3740d46d3b9cc055c039998aaf7120f07130cf35bb5cc2"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-safety-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:35:42.377Z",
+      "evidenceHash": "7dc8c7ffa976e1b62ce3d06de6841620af42e8654915ccc5229e76efd1ed13f2"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "307173dc37982c59ae754eb41a095641a3fd8967c796a9e2822556f6c9bc0ca9",
+        "0020aedf7b65729b04a3037af0f4c387501087bc41d2b4abec8682ebe44a6857",
+        "02580835983c7badfd3740d46d3b9cc055c039998aaf7120f07130cf35bb5cc2"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-safety-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:35:42.377Z",
+      "evidenceHash": "0864a1ded463bae096de114ea2425c7ff61761f341e252f267e99b60e0517663"
+    }
+  }
+}

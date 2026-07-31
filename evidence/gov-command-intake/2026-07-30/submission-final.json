@@ -1,0 +1,87 @@
+{
+  "taskId": "task_XapPMHHfswFVm8Fw",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-intake",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-command-intake/2026-07-30/audit-artifact.json",
+    "expectedSha256": "83a5e99ae17eb58a31f40e0d8045c7ad4c6ffe855ca2776a9ed6ebae45bbb464",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "83a5e99ae17eb58a31f40e0d8045c7ad4c6ffe855ca2776a9ed6ebae45bbb464",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-cmd-intake-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:47:15.719Z",
+      "evidenceHash": "85d52dfb14e9f8aec4245171b851ff27654ba0dda5d333ef96cc1640574ab94e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-cmd-intake-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:47:15.719Z",
+        "evidenceHash": "8dbdabd5cd5b0df2905b11b9ca14840e37d59cd416ea4680d029d29b70dd17de"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 7778,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "94f6c6023a2ad26bde4e2c458a0093f170e4aa4e2a222e47843d850420c76291",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-cmd-intake-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:47:15.719Z",
+        "evidenceHash": "26fa22b52447a5e0c2b7f654c582d933d29b42f7ee628482527360c204ba8513"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-cmd-intake-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:47:15.719Z",
+      "evidenceHash": "8ecd393153ba76281a6d50b896317722ee0f599eadce86d9249b7c33fd1c5f2a"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "83a5e99ae17eb58a31f40e0d8045c7ad4c6ffe855ca2776a9ed6ebae45bbb464",
+        "8dbdabd5cd5b0df2905b11b9ca14840e37d59cd416ea4680d029d29b70dd17de",
+        "26fa22b52447a5e0c2b7f654c582d933d29b42f7ee628482527360c204ba8513"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-cmd-intake-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:47:15.719Z",
+      "evidenceHash": "6ee80dba1b296d7a5dd115e15a250fb0d4d63a23ee0880090b1d82616b203319"
+    }
+  }
+}

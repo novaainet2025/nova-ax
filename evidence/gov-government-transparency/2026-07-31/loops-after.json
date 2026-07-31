@@ -1,0 +1,57 @@
+{
+  "statusCode": 200,
+  "body": [
+    {
+      "loopId": "vloop_0fc908d2-fc79-49f2-aba8-8ca5d53afefa",
+      "originalRunId": "vrun_ad0e4a1f-9620-4ea2-9552-b23024fc6747",
+      "taskId": "task_3U6dw43IfxL6sKiR",
+      "ownerCompanyId": "org_nco-government",
+      "ownerTeamId": "team_gov-government-transparency",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_fe9cf39c-88dc-4047-9676-1ae86a59d1f7",
+      "createdAt": "2026-07-30T08:28:02.963Z",
+      "updatedAt": "2026-07-30T08:36:37.074Z",
+      "actions": [
+        {
+          "id": "vaction_6f63a4affad53fa7e883b1fb0d787d5a",
+          "loopId": "vloop_0fc908d2-fc79-49f2-aba8-8ca5d53afefa",
+          "iteration": 1,
+          "ownerCompanyId": "org_nco-government",
+          "ownerTeamId": "team_gov-government-transparency",
+          "institution": "validation",
+          "failure": "mandatory UI inspection classification is missing",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_4a866d5c-9022-4aad-bc15-906c8a2c5452",
+          "loopId": "vloop_0fc908d2-fc79-49f2-aba8-8ca5d53afefa",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_fe9cf39c-88dc-4047-9676-1ae86a59d1f7",
+          "criteria": [
+            {
+              "actionId": "vaction_6f63a4affad53fa7e883b1fb0d787d5a",
+              "evidenceHashes": [
+                "802c8357cbacf359e6aa7bb8894b16734aa50ce81004394a7e93af551d53f11d"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T08:36:37.074Z"
+        }
+      ]
+    }
+  ]
+}

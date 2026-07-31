@@ -1,0 +1,87 @@
+{
+  "taskId": "task_QoU6kj0WNhw2vkmK",
+  "companyId": "org_nco-engineering",
+  "teamId": "team_gov-engineering-build",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-build/2026-07-30/audit-artifact.json",
+    "expectedSha256": "035ed3de515a4c1d29e733b6b1713156ed85801c10af0305dc83e714b2242dfe",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "035ed3de515a4c1d29e733b6b1713156ed85801c10af0305dc83e714b2242dfe",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-eng-build-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:06:28.206Z",
+      "evidenceHash": "188b2b9d65cf759195477c47dc5546755cc285979a7f68bf9cf474764f57a78d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-build-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:06:28.206Z",
+        "evidenceHash": "7381caa3224efcee934b87c2fc5bfd6768802f7aca47a5195506e12588f740be"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 12940,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "5870653274eca1481021322d99881020c2c0582c24b315dbcf109dc677267d18",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-build-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:06:28.206Z",
+        "evidenceHash": "51f145d5bf33bf8cffaf0c29f41c81592a04e0a01d13134bc76498ad35a5cf20"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "76d25b9fa7aa8ea3bda3963b4fb73926c81ea47a1c07d3cbb5e86e8d1d3b770d",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-eng-build-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:06:28.206Z",
+      "evidenceHash": "eccb570d1cc39e016439eea4ce76a2dd62d183d80aaf1bd455c64126c39acc27"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "035ed3de515a4c1d29e733b6b1713156ed85801c10af0305dc83e714b2242dfe",
+        "7381caa3224efcee934b87c2fc5bfd6768802f7aca47a5195506e12588f740be",
+        "51f145d5bf33bf8cffaf0c29f41c81592a04e0a01d13134bc76498ad35a5cf20"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-eng-build-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:06:28.206Z",
+      "evidenceHash": "7c7184016bbfaae78bdf346a744607c76e5194f0c6971d6a3f4f5ef5f2833cf7"
+    }
+  }
+}

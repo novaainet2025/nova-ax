@@ -1,0 +1,92 @@
+{
+  "schema": "nova-ax.research-strategy-2026-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T05:10:00.000Z",
+  "scope": {
+    "companyId": "org_research",
+    "teamId": "team_research-strategy-2026",
+    "teamName": "리서치 전략·방법론팀",
+    "directiveTaskId": "task_jpE3t161jQL9bTIT",
+    "directiveId": "vdir_f5c2fabd-cf56-492a-876d-399cd5bdf84e"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_research&teamId=team_research-strategy-2026",
+    "observedAt": "2026-07-30T04:59:16.748Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true,
+    "directiveStatus": "dispatched"
+  },
+  "deliverables": [
+    {
+      "type": "daily-team-runner",
+      "taskId": "task_c62JanIVYRul1V-4",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_research-strategy-2026-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "7-day tasks total=5 completed=4 (80%), failure=0, in-progress=1; work_reports submitted=2; api/teams 4/4 (100%); agent success rates claude-code 22% to agy 90%"
+    },
+    {
+      "type": "team-charter",
+      "path": "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json",
+      "evidenceTier": "T1",
+      "finding": "team_research-strategy-2026 registered with has_charter=true, slug research-strategy, name 리서치 전략·방법론팀"
+    },
+    {
+      "type": "rootcause-cycle4",
+      "path": "/Users/nova-ai/project/nco/docs/self-improve/research-strategy-rootcause-2026-07-26.md",
+      "evidenceTier": "T1",
+      "finding": "cycle4 T1 DB replay: score 81.4 completion 85.7% n=7; single SIGINT abort failure task__zXpjggKrqmyv0Of; scorer diff 0"
+    },
+    {
+      "type": "improvement-note-cycle5",
+      "path": "/Users/nova-ai/project/nco/obsidian_vault/improvement_notes/team-research-strategy-cycle5-shutdown-sigint-20260726.md",
+      "evidenceTier": "T1",
+      "finding": "cycle5 supersedes cycle4 user-interrupt conclusion with PM2 shutdown + simultaneous SIGINT evidence across providers"
+    }
+  ],
+  "crossValidationFindings": {
+    "teamOperationalMetrics": {
+      "tasksLast7Days": 5,
+      "completedLast7Days": 4,
+      "completionRate": 80.0,
+      "failuresLast7Days": 0,
+      "inProgress": 1,
+      "workReportsSubmittedLast7Days": 2,
+      "apiTeamsCompletionRate": 100.0,
+      "source": "team_research-strategy-2026-2026-07-30.md T1 file content"
+    },
+    "metricDiscrepancy": {
+      "tasksCompletionRate": 80.0,
+      "apiTeamsCompletionRate": 100.0,
+      "judgment": "unverified — different task population definitions; flagged in daily deliverable as 미확인",
+      "source": "daily-team-runner deliverable sections (1)-(3)"
+    },
+    "agentPerformanceSpread": {
+      "claudeCodeSuccessRate": 22,
+      "opencodeSuccessRate": 30,
+      "ollamaSuccessRate": 77,
+      "agySuccessRate": 90,
+      "agyFailures24h": 0,
+      "source": "daily-team-runner [api/agents] block"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit (oversight totals approved=0 rejected=0)"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start per oversight HTTP body"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, deliverable file paths, and artifact SHA-256 collected independently — not sole work-log claims"
+    }
+  ]
+}

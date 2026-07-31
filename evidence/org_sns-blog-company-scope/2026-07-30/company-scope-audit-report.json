@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-company-scope-six-institution-audit",
+  "status": "final",
+  "commander": "Supreme Verification Commander",
+  "scope": {
+    "companyId": "org_sns-blog",
+    "teamId": "company-scope",
+    "scopeType": "company"
+  },
+  "startedAt": "2026-07-30T04:53:01.769Z",
+  "completedAt": "2026-07-30T04:53:09.538Z",
+  "evidencePolicy": "machine evidence only; self-report, work log, and LLM claims carry no weight",
+  "livePublicationSurface": {
+    "registrySource": "/Users/nova-ai/project/nova-sns/data/published_posts.json",
+    "registryPostCount": 156,
+    "probeCount": 11,
+    "reachableCount": 11,
+    "noindexCount": 0,
+    "evidenceSha256": "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+  },
+  "verificationPosture": {
+    "approvedRunsAtCutoff": 7,
+    "approvedRunsNow": 10,
+    "completedRemediationLoopsAtCutoff": 0,
+    "completedRemediationLoopsNow": 3,
+    "consumedCompletionReceipts": 10,
+    "companyScopeRunsBeforeThisAudit": 0,
+    "openRemediationLoops": [
+      {
+        "id": "vloop_6778f824-a59a-4ac4-b737-17e2f79611ae",
+        "task_id": "pub_2105630616789044400",
+        "team_id": "team_content-quality",
+        "source_actor_id": "sys_auto",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+        "task_id": "pub_358633405030996903",
+        "team_id": "team_content-quality",
+        "source_actor_id": "sys_auto",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_5f36f705-5b7b-4769-8024-980f59bf4109",
+        "task_id": "pub_3394211178661849875",
+        "team_id": "team_content-quality",
+        "source_actor_id": "sys_auto",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_b2c4196d-2acb-4372-b681-8fe381e538d4",
+        "task_id": "pub_224134937926692968",
+        "team_id": "team_content-quality",
+        "source_actor_id": "sys_auto",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+        "task_id": "sns-blog-publish-358633405030996903-20260730",
+        "team_id": "team_sns",
+        "source_actor_id": "sns-blog-publisher",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+        "task_id": "probe",
+        "team_id": "team_content-strategy-2026",
+        "source_actor_id": "cursor-agent",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+        "task_id": "hash-probe",
+        "team_id": "team_content-strategy-2026",
+        "source_actor_id": "cursor-agent",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      },
+      {
+        "id": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+        "task_id": "task_trend_collector",
+        "team_id": "team_content-strategy-2026",
+        "source_actor_id": "cursor-agent",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5
+      }
+    ],
+    "evidenceSha256": "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+  },
+  "executedTests": {
+    "command": "npm run test:verification",
+    "exitCode": 0,
+    "evidenceSha256": "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8"
+  },
+  "regressionGuard": {
+    "passed": true,
+    "regressedTasks": [],
+    "evidenceSha256": "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+  },
+  "requirements": [
+    {
+      "id": "company-scope-live-publication-surface",
+      "statement": "all 11 probed company artifacts answer HTTP 2xx without noindex",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+      ]
+    },
+    {
+      "id": "company-scope-verification-kpi-improvement",
+      "statement": "every declared KPI meets target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+      ]
+    },
+    {
+      "id": "company-scope-executed-test-evidence",
+      "statement": "the Nova-AX verification gate suite ran to completion with exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8"
+      ]
+    },
+    {
+      "id": "company-scope-regression-free",
+      "statement": "no previously approved company task regressed and no metric went backwards",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+      ]
+    }
+  ],
+  "overallMachineVerdict": "all-requirements-met"
+}

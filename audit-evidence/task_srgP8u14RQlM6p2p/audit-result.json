@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-07-31T04:10:08.214Z",
+  "subject": {
+    "taskId": "task_srgP8u14RQlM6p2p",
+    "companyId": "org_nova-ax",
+    "teamId": "team_hr-director",
+    "actorId": "hermes"
+  },
+  "endpoints": {
+    "verificationRun": "http://127.0.0.1:6300/api/verification/runs",
+    "remediationLoops": "http://127.0.0.1:6300/api/verification/loops",
+    "ncoVerification": "http://127.0.0.1:6200/api/tasks/task_srgP8u14RQlM6p2p/verification"
+  },
+  "failedAt": "2026-07-31T04:10:08.385Z",
+  "ok": false,
+  "error": {
+    "name": "TypeError",
+    "message": "fetch failed",
+    "cause": {
+      "name": "Error",
+      "message": "connect EPERM 127.0.0.1:6300 - Local (0.0.0.0:0)",
+      "code": "EPERM"
+    }
+  }
+}

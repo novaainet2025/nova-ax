@@ -1,0 +1,153 @@
+{
+  "taskId": "task_pn2XtLQR-ILOvf0T",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-transparency",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-government-transparency/2026-07-31/audit-artifact.json",
+    "expectedSha256": "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "transparency-independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:34:08.997Z",
+      "evidenceHash": "967685e70dddd52ffc2989bae6333e9e90c4ae940a05d10d5dbf61983e429be5"
+    }
+  },
+  "measurements": [
+    {
+      "name": "resolved-remediation-actions",
+      "unit": "actions",
+      "baseline": 0,
+      "current": 1,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "transparency-audit-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:34:35.848Z",
+        "evidenceHash": "0113c2796a3321eeb22b0bc8af1aecc1362e1655de0db1826b9ded3be1d441cc"
+      }
+    },
+    {
+      "name": "open-remediation-loops",
+      "unit": "loops",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "transparency-audit-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:34:35.848Z",
+        "evidenceHash": "0113c2796a3321eeb22b0bc8af1aecc1362e1655de0db1826b9ded3be1d441cc"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 26832,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "7815ee7b2b7652432880f5d16e749ab9081129a39d50def8c54136ac4fdd42a6",
+      "provenance": {
+        "kind": "ci",
+        "producer": "transparency-audit-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:34:35.848Z",
+        "evidenceHash": "890122639a7f6ace1e325855002dff285a723752b8b05cc65ba4eda8cbd97b12"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "d0893e41aef16ee53551ba5d91c30bffd7421861938feef9c4edebed9e8b8a13",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "transparency-audit-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:34:35.848Z",
+      "evidenceHash": "d0893e41aef16ee53551ba5d91c30bffd7421861938feef9c4edebed9e8b8a13"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-direct-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+        "5dd9bb3de9edae511f668fd901ea53586cae1218b79caa1b17f3a44e7a50c725"
+      ]
+    },
+    {
+      "id": "independent-integrity-match",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+        "967685e70dddd52ffc2989bae6333e9e90c4ae940a05d10d5dbf61983e429be5"
+      ]
+    },
+    {
+      "id": "verification-suite-executed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7815ee7b2b7652432880f5d16e749ab9081129a39d50def8c54136ac4fdd42a6",
+        "890122639a7f6ace1e325855002dff285a723752b8b05cc65ba4eda8cbd97b12"
+      ]
+    },
+    {
+      "id": "transparency-scope-active",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+        "5dd9bb3de9edae511f668fd901ea53586cae1218b79caa1b17f3a44e7a50c725"
+      ]
+    },
+    {
+      "id": "remediation-loops-closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+        "0113c2796a3321eeb22b0bc8af1aecc1362e1655de0db1826b9ded3be1d441cc"
+      ]
+    },
+    {
+      "id": "remediation-actions-resolved",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cd0bf28ff86593e88744c1cfa5e2232f8595e33ced230ae835eb644029d300b6",
+        "0113c2796a3321eeb22b0bc8af1aecc1362e1655de0db1826b9ded3be1d441cc"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "transparency-audit-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:34:35.848Z",
+      "evidenceHash": "667ede6fb9b781c38123b863e4d008da85d74fab556ae5b46ba0434ac8848c57"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: final JSON state artifact with no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "transparency-audit-artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:34:35.848Z",
+      "evidenceHash": "0afc40065ef57b38581d9b701d667e97675a2ff8b717873e0bc45f4a8dae3505"
+    }
+  }
+}

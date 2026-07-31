@@ -1,0 +1,194 @@
+{
+  "schema": "nova-ax.routine-audit-report.v1",
+  "generatedAt": "2026-07-30T10:57:17.300Z",
+  "status": "completed",
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "team_error-prevention",
+    "taskId": "task_Uqdey7BO9DgzF_w_",
+    "actorId": "codex"
+  },
+  "verification": {
+    "runId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_a30bcef6-8e3f-4673-ac06-3e4a7fce9fd0",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "75f76a8ffcebb003e4380165a8d6edf7c7f2e75f89e1e4dc1b47d9cf9498cd7c"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "55405db595cd556f33db867e1baf7a2d28ecadca34d14b70c8a40d27b3043a29",
+          "033eb260e3447fa8c3dc1a67718fc0c514150b607b6137c55a3f61b09a3c01bf",
+          "0c74cc1cdd651b2e1a25ea2fb90ef682bb48e5b6c710ac2c78c17b01269f212e"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "309efe1ed972459d55a4491dd5296755798b88bb760a4a159631f4ab70af5c6e"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322",
+          "4b18c39419357ee10a9dae5492ea8fb4277fceb5ab0e644b8a1979b1d74a3ea5",
+          "66676691056c0037856dfcc6a64392c6081492c58c1c4e9c9f15cb9a4bceb678",
+          "afb2516f5b999a8675ca2e036f203ff5d33381335530f33a2bf07b03071b8c9c",
+          "55405db595cd556f33db867e1baf7a2d28ecadca34d14b70c8a40d27b3043a29",
+          "033eb260e3447fa8c3dc1a67718fc0c514150b607b6137c55a3f61b09a3c01bf",
+          "0c74cc1cdd651b2e1a25ea2fb90ef682bb48e5b6c710ac2c78c17b01269f212e",
+          "75f76a8ffcebb003e4380165a8d6edf7c7f2e75f89e1e4dc1b47d9cf9498cd7c"
+        ]
+      }
+    ]
+  },
+  "remediation": {
+    "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+    "loopAttempt": {
+      "statusCode": 200,
+      "headers": {
+        "access-control-allow-origin": "http://localhost:6300",
+        "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+        "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+        "x-correlation-id": "cor_ms7efy0d_31f779fb",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "1622",
+        "date": "Thu, 30 Jul 2026 10:57:17 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+        "originalRunId": "vrun_f74a7c94-bd3e-44e7-ad44-efee79e522fe",
+        "taskId": "task_Uqdey7BO9DgzF_w_",
+        "ownerCompanyId": "org_nco-self",
+        "ownerTeamId": "team_error-prevention",
+        "actorId": "codex",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+        "createdAt": "2026-07-30T10:54:45.812Z",
+        "updatedAt": "2026-07-30T10:57:17.293Z",
+        "actions": [
+          {
+            "id": "vaction_1a0ebe1b5dc99aa2aa8bfbfa2050bc7f",
+            "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-self",
+            "ownerTeamId": "team_error-prevention",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_36acf09e-b51c-4090-a053-b0b5bd1b7ed7",
+            "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+            "iteration": 1,
+            "actorId": "codex",
+            "runId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+            "criteria": [
+              {
+                "actionId": "vaction_1a0ebe1b5dc99aa2aa8bfbfa2050bc7f",
+                "evidenceHashes": [
+                  "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:57:17.293Z"
+          }
+        ]
+      }
+    },
+    "openLoopsAfter": []
+  },
+  "completionBinding": {
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "access-control-allow-origin": "http://localhost:6300",
+        "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+        "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+        "x-correlation-id": "cor_ms7efy0f_31da648f",
+        "content-type": "application/json; charset=utf-8",
+        "content-length": "95",
+        "date": "Thu, 30 Jul 2026 10:57:17 GMT",
+        "connection": "keep-alive"
+      },
+      "body": {
+        "ok": true,
+        "id": "audit-complete-d68306d3-e8f2-4fbb-823c-4285c94af365",
+        "status": "task_complete"
+      }
+    },
+    "persistedReceiptConsumption": {
+      "id": "vuse_2c7f2393-55e2-4a4a-a804-5022669ba4d1",
+      "receipt_id": "vrcpt_a30bcef6-8e3f-4673-ac06-3e4a7fce9fd0",
+      "event_id": "audit-complete-d68306d3-e8f2-4fbb-823c-4285c94af365",
+      "consumed_at": "2026-07-30T10:57:17.295Z"
+    }
+  },
+  "persistedRun": {
+    "id": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+    "task_id": "task_Uqdey7BO9DgzF_w_",
+    "company_id": "org_nco-self",
+    "team_id": "team_error-prevention",
+    "actor_id": "codex",
+    "task_type": "operations",
+    "status": "approved",
+    "passed_institutions": 6,
+    "evidence_digest": "77a35bb9f4fab1730e72d17b3391a943b243127a862342d4a6bd3e758a139fb9",
+    "results_json": "[{\"institution\":\"inspection\",\"name\":\"검사기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322\"]},{\"institution\":\"validation\",\"name\":\"검증기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322\"]},{\"institution\":\"measurement\",\"name\":\"실측기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"75f76a8ffcebb003e4380165a8d6edf7c7f2e75f89e1e4dc1b47d9cf9498cd7c\"]},{\"institution\":\"performance\",\"name\":\"성능테스트기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"55405db595cd556f33db867e1baf7a2d28ecadca34d14b70c8a40d27b3043a29\",\"033eb260e3447fa8c3dc1a67718fc0c514150b607b6137c55a3f61b09a3c01bf\",\"0c74cc1cdd651b2e1a25ea2fb90ef682bb48e5b6c710ac2c78c17b01269f212e\"]},{\"institution\":\"optimization\",\"name\":\"최적화기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"309efe1ed972459d55a4491dd5296755798b88bb760a4a159631f4ab70af5c6e\"]},{\"institution\":\"goal\",\"name\":\"목표달성 체크기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322\",\"4b18c39419357ee10a9dae5492ea8fb4277fceb5ab0e644b8a1979b1d74a3ea5\",\"66676691056c0037856dfcc6a64392c6081492c58c1c4e9c9f15cb9a4bceb678\",\"afb2516f5b999a8675ca2e036f203ff5d33381335530f33a2bf07b03071b8c9c\",\"55405db595cd556f33db867e1baf7a2d28ecadca34d14b70c8a40d27b3043a29\",\"033eb260e3447fa8c3dc1a67718fc0c514150b607b6137c55a3f61b09a3c01bf\",\"0c74cc1cdd651b2e1a25ea2fb90ef682bb48e5b6c710ac2c78c17b01269f212e\",\"75f76a8ffcebb003e4380165a8d6edf7c7f2e75f89e1e4dc1b47d9cf9498cd7c\"]}]",
+    "created_at": "2026-07-30T10:57:17.282Z",
+    "receipt_id": "vrcpt_a30bcef6-8e3f-4673-ac06-3e4a7fce9fd0",
+    "issued_at": "2026-07-30T10:57:17.282Z"
+  },
+  "remainingFailures": []
+}

@@ -1,0 +1,1085 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T04:03:04.927Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "work-report-received-with-body: target not met",
+            "subject-response-bound-to-work-report: target not met",
+            "open-remediation-loops: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "6e68950f90d38c314e2ab715af411d9f342262aa27496003ba90d4df216c25d5",
+    "exitCode": 0,
+    "durationMs": 826,
+    "adjTotals": {
+      "upheld": 10,
+      "contradicted": 0,
+      "unadjudicated": 0,
+      "findings": 3
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+        "originalRunId": "vrun_fd65fa94-336e-4851-9902-fb486e5e9cfb",
+        "taskId": "hash-probe",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_7744db23-5702-4359-8af7-f4ef42786250",
+        "createdAt": "2026-07-30T04:30:09.278Z",
+        "updatedAt": "2026-07-30T18:29:48.699Z",
+        "actions": [
+          {
+            "id": "vaction_fe390bddf6fa4d0849e318d18059896a",
+            "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "inspection",
+            "failure": "artifact hash mismatch",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_509d400a810f309f8f9f76d443ab0641",
+            "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_77361bba-674a-413d-bffe-45b139c7ed42",
+            "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_7744db23-5702-4359-8af7-f4ef42786250",
+            "criteria": [
+              {
+                "actionId": "vaction_fe390bddf6fa4d0849e318d18059896a",
+                "evidenceHashes": [
+                  "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d"
+                ]
+              },
+              {
+                "actionId": "vaction_509d400a810f309f8f9f76d443ab0641",
+                "evidenceHashes": [
+                  "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T18:29:48.699Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+        "originalRunId": "vrun_0100e7df-c162-4e6e-b6a0-abdb0afe274b",
+        "taskId": "probe",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+        "createdAt": "2026-07-30T04:29:05.340Z",
+        "updatedAt": "2026-07-30T12:13:17.080Z",
+        "actions": [
+          {
+            "id": "vaction_78234a9e5792f95b12340cf632804b16",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "goal",
+            "failure": "at least one requirement is required",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: at least one requirement is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e1839bee2e931da1b68966ea18f38f36",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "measurement",
+            "failure": "at least one measured KPI is required",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: at least one measured KPI is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_afeb9b7affb261032dbb04d539b49521",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "optimization",
+            "failure": "optimization requires baseline measurements",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: optimization requires baseline measurements",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_b8dae836093c744c053ef71b433ce8bc",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "performance",
+            "failure": "at least one executed test is required",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_d02555cc-c1d4-45c0-9e19-5aa9b2b5f01b",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+            "criteria": [
+              {
+                "actionId": "vaction_78234a9e5792f95b12340cf632804b16",
+                "evidenceHashes": [
+                  "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+                ]
+              },
+              {
+                "actionId": "vaction_e1839bee2e931da1b68966ea18f38f36",
+                "evidenceHashes": [
+                  "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+                ]
+              },
+              {
+                "actionId": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+                "evidenceHashes": [
+                  "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+                ]
+              },
+              {
+                "actionId": "vaction_afeb9b7affb261032dbb04d539b49521",
+                "evidenceHashes": [
+                  "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+                ]
+              },
+              {
+                "actionId": "vaction_b8dae836093c744c053ef71b433ce8bc",
+                "evidenceHashes": [
+                  "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+                ]
+              },
+              {
+                "actionId": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+                "evidenceHashes": [
+                  "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T12:13:17.080Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_97dfbec6-7fd1-4434-aa41-1ba1fc1d56c6",
+        "originalRunId": "vrun_51def182-ee6e-466f-8dd4-d3255a20b4c0",
+        "taskId": "task_PhoUwRkdA-ALW-F-",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_a4051a45-8f8e-497c-9648-6897c4772325",
+        "createdAt": "2026-07-30T08:43:34.544Z",
+        "updatedAt": "2026-07-30T09:02:48.201Z",
+        "actions": [
+          {
+            "id": "vaction_c6d014669dd00891c68ff14406c66b32",
+            "loopId": "vloop_97dfbec6-7fd1-4434-aa41-1ba1fc1d56c6",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_c7fa1440-78c3-405d-9f2a-4b01ae283702",
+            "loopId": "vloop_97dfbec6-7fd1-4434-aa41-1ba1fc1d56c6",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_a4051a45-8f8e-497c-9648-6897c4772325",
+            "criteria": [
+              {
+                "actionId": "vaction_c6d014669dd00891c68ff14406c66b32",
+                "evidenceHashes": [
+                  "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T09:02:48.201Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+        "originalRunId": "vrun_4ee34f19-4f43-4847-b024-64683e498b0e",
+        "taskId": "task_trend_collector",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+        "createdAt": "2026-07-30T04:31:54.651Z",
+        "updatedAt": "2026-07-30T08:45:02.364Z",
+        "actions": [
+          {
+            "id": "vaction_f6e3d166fb7e967ef88f1d9a83fe7dde",
+            "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_999df4a49bb3a15ea48c34cbcc41f8cc",
+            "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_77bbafd5-0db2-4a39-a636-14c7cece4c19",
+            "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+            "criteria": [
+              {
+                "actionId": "vaction_f6e3d166fb7e967ef88f1d9a83fe7dde",
+                "evidenceHashes": [
+                  "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4"
+                ]
+              },
+              {
+                "actionId": "vaction_999df4a49bb3a15ea48c34cbcc41f8cc",
+                "evidenceHashes": [
+                  "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T08:45:02.364Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+        "originalRunId": "vrun_7572f706-8fbe-4d38-90c0-e9b56e778483",
+        "taskId": "task_PhoUwRkdA-ALW-F-",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_206ccee4-f3ed-4a04-b440-e82c17fc9ef3",
+        "createdAt": "2026-07-30T05:25:53.575Z",
+        "updatedAt": "2026-07-30T05:28:15.970Z",
+        "actions": [
+          {
+            "id": "vaction_40b871d413bbec5a6c3306afd3fec316",
+            "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_3c800ff912f2b4b74647eb87a2c77892",
+            "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "performance",
+            "failure": "verification-suite: exitCode 1",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: verification-suite: exitCode 1",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_462f0e39-792a-44ab-8f0e-45c5c738b8e0",
+            "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_206ccee4-f3ed-4a04-b440-e82c17fc9ef3",
+            "criteria": [
+              {
+                "actionId": "vaction_40b871d413bbec5a6c3306afd3fec316",
+                "evidenceHashes": [
+                  "3534588d6f6afd83c6dd9167e1f868d530d057ce3d9509a19a66c4f06b6ba005"
+                ]
+              },
+              {
+                "actionId": "vaction_3c800ff912f2b4b74647eb87a2c77892",
+                "evidenceHashes": [
+                  "41011efc0eec84e112129faf0e46a3f2ce4757e4a01a5eb0321362260984e2e1"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T05:28:15.970Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_5a6b3245-71a2-49a0-876b-035b0337daf6",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_dbd4dc31-ebdd-4f60-883b-cd059c0c8121",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_Zeb1bU33fs9dLvoj",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_dbd4dc31-ebdd-4f60-883b-cd059c0c8121"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+        "originalRunId": "vrun_fd65fa94-336e-4851-9902-fb486e5e9cfb",
+        "taskId": "hash-probe",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_7744db23-5702-4359-8af7-f4ef42786250",
+        "createdAt": "2026-07-30T04:30:09.278Z",
+        "updatedAt": "2026-07-30T18:29:48.699Z",
+        "actions": [
+          {
+            "id": "vaction_fe390bddf6fa4d0849e318d18059896a",
+            "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "inspection",
+            "failure": "artifact hash mismatch",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_509d400a810f309f8f9f76d443ab0641",
+            "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_77361bba-674a-413d-bffe-45b139c7ed42",
+            "loopId": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_7744db23-5702-4359-8af7-f4ef42786250",
+            "criteria": [
+              {
+                "actionId": "vaction_fe390bddf6fa4d0849e318d18059896a",
+                "evidenceHashes": [
+                  "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d"
+                ]
+              },
+              {
+                "actionId": "vaction_509d400a810f309f8f9f76d443ab0641",
+                "evidenceHashes": [
+                  "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T18:29:48.699Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+        "originalRunId": "vrun_0100e7df-c162-4e6e-b6a0-abdb0afe274b",
+        "taskId": "probe",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+        "createdAt": "2026-07-30T04:29:05.340Z",
+        "updatedAt": "2026-07-30T12:13:17.080Z",
+        "actions": [
+          {
+            "id": "vaction_78234a9e5792f95b12340cf632804b16",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "goal",
+            "failure": "at least one requirement is required",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: at least one requirement is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e1839bee2e931da1b68966ea18f38f36",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "measurement",
+            "failure": "at least one measured KPI is required",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: at least one measured KPI is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_afeb9b7affb261032dbb04d539b49521",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "optimization",
+            "failure": "optimization requires baseline measurements",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: optimization requires baseline measurements",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_b8dae836093c744c053ef71b433ce8bc",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "performance",
+            "failure": "at least one executed test is required",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_d02555cc-c1d4-45c0-9e19-5aa9b2b5f01b",
+            "loopId": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_07d42ffe-2b19-406e-ad5f-64df2036db79",
+            "criteria": [
+              {
+                "actionId": "vaction_78234a9e5792f95b12340cf632804b16",
+                "evidenceHashes": [
+                  "f16476c2d5e21c9e57a451c1dd28e823a31c4e6a5e103ac197ef0b05213797e5"
+                ]
+              },
+              {
+                "actionId": "vaction_e1839bee2e931da1b68966ea18f38f36",
+                "evidenceHashes": [
+                  "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+                ]
+              },
+              {
+                "actionId": "vaction_af2bc09e36d55ac55ebe08f8cb1f25b0",
+                "evidenceHashes": [
+                  "e08036cdf36f9742b059a11049a5a5c66d74fd3c435b7a381cb3847e8d3bea33"
+                ]
+              },
+              {
+                "actionId": "vaction_afeb9b7affb261032dbb04d539b49521",
+                "evidenceHashes": [
+                  "5c32e0f05d8b556c45e2312c4cb8c3bb85b27c4aa729363a302c0e5ffb00433d"
+                ]
+              },
+              {
+                "actionId": "vaction_b8dae836093c744c053ef71b433ce8bc",
+                "evidenceHashes": [
+                  "d43e3ed465ad3dba384424b55ed46109a284a2023c57e287db153931c67c1377"
+                ]
+              },
+              {
+                "actionId": "vaction_9fc5769d0b9e18400766896a0d8661aa",
+                "evidenceHashes": [
+                  "7636f88096483004413daea2a7f2e12a38199749c3ad9e849ee3bafa455b6bd6"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T12:13:17.080Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_97dfbec6-7fd1-4434-aa41-1ba1fc1d56c6",
+        "originalRunId": "vrun_51def182-ee6e-466f-8dd4-d3255a20b4c0",
+        "taskId": "task_PhoUwRkdA-ALW-F-",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_a4051a45-8f8e-497c-9648-6897c4772325",
+        "createdAt": "2026-07-30T08:43:34.544Z",
+        "updatedAt": "2026-07-30T09:02:48.201Z",
+        "actions": [
+          {
+            "id": "vaction_c6d014669dd00891c68ff14406c66b32",
+            "loopId": "vloop_97dfbec6-7fd1-4434-aa41-1ba1fc1d56c6",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_c7fa1440-78c3-405d-9f2a-4b01ae283702",
+            "loopId": "vloop_97dfbec6-7fd1-4434-aa41-1ba1fc1d56c6",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_a4051a45-8f8e-497c-9648-6897c4772325",
+            "criteria": [
+              {
+                "actionId": "vaction_c6d014669dd00891c68ff14406c66b32",
+                "evidenceHashes": [
+                  "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T09:02:48.201Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+        "originalRunId": "vrun_4ee34f19-4f43-4847-b024-64683e498b0e",
+        "taskId": "task_trend_collector",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+        "createdAt": "2026-07-30T04:31:54.651Z",
+        "updatedAt": "2026-07-30T08:45:02.364Z",
+        "actions": [
+          {
+            "id": "vaction_f6e3d166fb7e967ef88f1d9a83fe7dde",
+            "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_999df4a49bb3a15ea48c34cbcc41f8cc",
+            "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_77bbafd5-0db2-4a39-a636-14c7cece4c19",
+            "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+            "criteria": [
+              {
+                "actionId": "vaction_f6e3d166fb7e967ef88f1d9a83fe7dde",
+                "evidenceHashes": [
+                  "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4"
+                ]
+              },
+              {
+                "actionId": "vaction_999df4a49bb3a15ea48c34cbcc41f8cc",
+                "evidenceHashes": [
+                  "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T08:45:02.364Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+        "originalRunId": "vrun_7572f706-8fbe-4d38-90c0-e9b56e778483",
+        "taskId": "task_PhoUwRkdA-ALW-F-",
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-strategy-2026",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_206ccee4-f3ed-4a04-b440-e82c17fc9ef3",
+        "createdAt": "2026-07-30T05:25:53.575Z",
+        "updatedAt": "2026-07-30T05:28:15.970Z",
+        "actions": [
+          {
+            "id": "vaction_40b871d413bbec5a6c3306afd3fec316",
+            "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_3c800ff912f2b4b74647eb87a2c77892",
+            "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-strategy-2026",
+            "institution": "performance",
+            "failure": "verification-suite: exitCode 1",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: verification-suite: exitCode 1",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_462f0e39-792a-44ab-8f0e-45c5c738b8e0",
+            "loopId": "vloop_fd05ff25-b046-4850-b396-6fb391629c67",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_206ccee4-f3ed-4a04-b440-e82c17fc9ef3",
+            "criteria": [
+              {
+                "actionId": "vaction_40b871d413bbec5a6c3306afd3fec316",
+                "evidenceHashes": [
+                  "3534588d6f6afd83c6dd9167e1f868d530d057ce3d9509a19a66c4f06b6ba005"
+                ]
+              },
+              {
+                "actionId": "vaction_3c800ff912f2b4b74647eb87a2c77892",
+                "evidenceHashes": [
+                  "41011efc0eec84e112129faf0e46a3f2ce4757e4a01a5eb0321362260984e2e1"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T05:28:15.970Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 17,
+      "approved": 7,
+      "rejected": 10,
+      "pending": 0,
+      "consumedReceipts": 7,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 5,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 7,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_sns-blog",
+        "teamId": "team_content-strategy-2026",
+        "total": 17,
+        "approved": 7,
+        "rejected": 10
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_Zeb1bU33fs9dLvoj",
+    "status": "completed",
+    "completed_at": "2026-07-31 04:03:15",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": true,
+      "workReportId": "wr_DF00D44PT3CSRiwf",
+      "subjectKind": "team",
+      "subjectId": "team_content-strategy-2026",
+      "organizationId": "org_sns-blog",
+      "teamId": "team_content-strategy-2026",
+      "workflowRunId": "wfr_sfdjJdSNwmppkTa0",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_sns-blog",
+      "auditPriority": 10,
+      "requestedProvider": "agy",
+      "promptGate": {
+        "score": 60
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T04:01:53.325Z",
+      "verificationReceiptId": "vrcpt_dbd4dc31-ebdd-4f60-883b-cd059c0c8121",
+      "verificationApprovedAt": "2026-07-31T04:03:15.532Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_Zeb1bU33fs9dLvoj",
+    "companyId": "org_sns-blog",
+    "teamId": "team_content-strategy-2026",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_content-strategy-2026/2026-07-31/task_Zeb1bU33fs9dLvoj"
+}

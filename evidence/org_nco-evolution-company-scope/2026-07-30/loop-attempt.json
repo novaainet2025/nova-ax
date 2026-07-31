@@ -1,0 +1,211 @@
+{
+  "httpStatus": 200,
+  "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+  "runId": "vrun_0915f4e1-bc81-4171-810c-e5f5c413310f",
+  "criteria": [
+    {
+      "actionId": "vaction_c9b0837c8eb0a0ec9bbbc3e7e4f49369",
+      "evidenceHashes": [
+        "40a7e1f4d74b6a93e135a0a37d9b3a8232bd51e829289c40580c6f60f02d5186"
+      ]
+    },
+    {
+      "actionId": "vaction_04603b242b0f8dfab0470a7f4c6d54a2",
+      "evidenceHashes": [
+        "40a7e1f4d74b6a93e135a0a37d9b3a8232bd51e829289c40580c6f60f02d5186"
+      ]
+    },
+    {
+      "actionId": "vaction_800457bc4a5a73edff9b0f6e9d5a065d",
+      "evidenceHashes": [
+        "6ef220bda413098df9e9ae4b342d44f2cf0e176cc5ca28689d1fa9a8bcf586c2"
+      ]
+    },
+    {
+      "actionId": "vaction_ce7cf1bf8cffa78644fea0af661abe6b",
+      "evidenceHashes": [
+        "f10f5a8c987086218777472eeadd7b9a92b01723bf7e9f65b5aa4f0ceb82703c"
+      ]
+    },
+    {
+      "actionId": "vaction_9192a9cd5d5454164aa5c1b62ddcfb25",
+      "evidenceHashes": [
+        "f10f5a8c987086218777472eeadd7b9a92b01723bf7e9f65b5aa4f0ceb82703c"
+      ]
+    },
+    {
+      "actionId": "vaction_29f15fd5baa3cf66111a9929c4391afc",
+      "evidenceHashes": [
+        "614e074556a4e2de0d3580effb1f1ab3784271bbf341214fdff44974142d1e51"
+      ]
+    }
+  ],
+  "response": {
+    "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+    "originalRunId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+    "taskId": "task_gU6Yz0Otd_-Te2ex",
+    "ownerCompanyId": "org_nco-evolution",
+    "ownerTeamId": "company-scope",
+    "actorId": "claude-code",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_0915f4e1-bc81-4171-810c-e5f5c413310f",
+    "createdAt": "2026-07-30T11:34:52.768Z",
+    "updatedAt": "2026-07-30T11:39:18.559Z",
+    "actions": [
+      {
+        "id": "vaction_c9b0837c8eb0a0ec9bbbc3e7e4f49369",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "company-scope",
+        "institution": "goal",
+        "failure": "nco-evolution-company-scope-kpi-targets-met is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: nco-evolution-company-scope-kpi-targets-met is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_04603b242b0f8dfab0470a7f4c6d54a2",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "company-scope",
+        "institution": "goal",
+        "failure": "nco-evolution-company-scope-regression-free is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: nco-evolution-company-scope-regression-free is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_800457bc4a5a73edff9b0f6e9d5a065d",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "company-scope",
+        "institution": "measurement",
+        "failure": "nco_evolution_company_task_failures_24h: target not met",
+        "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: nco_evolution_company_task_failures_24h: target not met",
+        "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "machine-produced measurement SHA-256",
+          "new measurement result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_ce7cf1bf8cffa78644fea0af661abe6b",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "company-scope",
+        "institution": "optimization",
+        "failure": "nco_evolution_company_task_failures_24h: regression detected",
+        "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: nco_evolution_company_task_failures_24h: regression detected",
+        "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "optimization or regression-guard SHA-256",
+          "new optimization result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_9192a9cd5d5454164aa5c1b62ddcfb25",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "company-scope",
+        "institution": "optimization",
+        "failure": "regression guard did not pass",
+        "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+        "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "optimization or regression-guard SHA-256",
+          "new optimization result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_29f15fd5baa3cf66111a9929c4391afc",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-evolution",
+        "ownerTeamId": "company-scope",
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_97d9ffdf-3fcd-40e5-bbb4-8ad6fe0ee53e",
+        "loopId": "vloop_a1ad47a6-d652-4738-a86c-3b583567764b",
+        "iteration": 1,
+        "actorId": "claude-code",
+        "runId": "vrun_0915f4e1-bc81-4171-810c-e5f5c413310f",
+        "criteria": [
+          {
+            "actionId": "vaction_c9b0837c8eb0a0ec9bbbc3e7e4f49369",
+            "evidenceHashes": [
+              "40a7e1f4d74b6a93e135a0a37d9b3a8232bd51e829289c40580c6f60f02d5186"
+            ]
+          },
+          {
+            "actionId": "vaction_04603b242b0f8dfab0470a7f4c6d54a2",
+            "evidenceHashes": [
+              "40a7e1f4d74b6a93e135a0a37d9b3a8232bd51e829289c40580c6f60f02d5186"
+            ]
+          },
+          {
+            "actionId": "vaction_800457bc4a5a73edff9b0f6e9d5a065d",
+            "evidenceHashes": [
+              "6ef220bda413098df9e9ae4b342d44f2cf0e176cc5ca28689d1fa9a8bcf586c2"
+            ]
+          },
+          {
+            "actionId": "vaction_ce7cf1bf8cffa78644fea0af661abe6b",
+            "evidenceHashes": [
+              "f10f5a8c987086218777472eeadd7b9a92b01723bf7e9f65b5aa4f0ceb82703c"
+            ]
+          },
+          {
+            "actionId": "vaction_9192a9cd5d5454164aa5c1b62ddcfb25",
+            "evidenceHashes": [
+              "f10f5a8c987086218777472eeadd7b9a92b01723bf7e9f65b5aa4f0ceb82703c"
+            ]
+          },
+          {
+            "actionId": "vaction_29f15fd5baa3cf66111a9929c4391afc",
+            "evidenceHashes": [
+              "614e074556a4e2de0d3580effb1f1ab3784271bbf341214fdff44974142d1e51"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T11:39:18.559Z"
+      }
+    ]
+  },
+  "submittedAt": "2026-07-30T11:39:18.568Z"
+}

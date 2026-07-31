@@ -1,0 +1,137 @@
+{
+  "taskId": "task_mffX44hvwxXgcyMd",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-collaboration",
+  "actorId": "ollama",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nco/data/team-runner/team_gov-command-collaboration-2026-07-30.md",
+    "expectedSha256": "748737e43f7f1553b0a81c33c1084e144da63ff2139576441d69d77cc2ab0247",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "748737e43f7f1553b0a81c33c1084e144da63ff2139576441d69d77cc2ab0247",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "sha256-independent-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:04:48.618Z",
+      "evidenceHash": "f6f7962601b6f0bd1092b2426510b3d488766ac9b4b057d3d152ec11792b42b2"
+    }
+  },
+  "measurements": [
+    {
+      "name": "completed-team-tasks-7d",
+      "unit": "tasks",
+      "baseline": 12,
+      "current": 16,
+      "target": 12,
+      "direction": "higher_is_better",
+      "sampleSize": 23,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-sqlite-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:04:48.618Z",
+        "evidenceHash": "47baac2ab3cb420f245b48d31aa3dc27460a06f935447456a5da1571bf76e0f0"
+      }
+    },
+    {
+      "name": "submitted-work-reports-7d",
+      "unit": "reports",
+      "baseline": 7,
+      "current": 9,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-sqlite-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:04:48.618Z",
+        "evidenceHash": "47baac2ab3cb420f245b48d31aa3dc27460a06f935447456a5da1571bf76e0f0"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "collaboration-mesh-engine-regression",
+      "exitCode": 0,
+      "durationMs": 1436,
+      "commandHash": "a41ea0b7cab192c15e7c753aab90a7e60d83890afcd5f7f8de56a28dbfa30c04",
+      "outputHash": "557a3feeb93c94daf89bfe714235dadfe785136a5deafb1158fd114554d91edc",
+      "provenance": {
+        "kind": "ci",
+        "producer": "vitest-collaboration-engine-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:04:48.618Z",
+        "evidenceHash": "aa7dfdde1e37584d3a74130a866232c1c287887a9970858aa91783a2923a6c9b"
+      }
+    },
+    {
+      "name": "mesh-delivery-protocol-and-loop-guard-regression",
+      "exitCode": 0,
+      "durationMs": 1524,
+      "commandHash": "bc685c86bbf37ebac7858b0776246dcb1c07ed3a6dbe18009b42fdc91bd5b717",
+      "outputHash": "7f895b29e9be05c615ae56e90739975964789a10d406c95f875b228368f4b3ae",
+      "provenance": {
+        "kind": "ci",
+        "producer": "vitest-mesh-protocol-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:04:48.618Z",
+        "evidenceHash": "4eec7bf3b1ca11900d2fdbd21a9900bfbd069bfbfa02530304a00f3dd296e975"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "8f143f8e82921b5d2ae62409bf6a46de7457313d195986beea971f9aa12f5760",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "collaboration-mesh-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:04:48.618Z",
+      "evidenceHash": "8f143f8e82921b5d2ae62409bf6a46de7457313d195986beea971f9aa12f5760"
+    }
+  },
+  "requirements": [
+    {
+      "id": "routine-audit-evidence-bound",
+      "satisfied": true,
+      "evidenceHashes": [
+        "748737e43f7f1553b0a81c33c1084e144da63ff2139576441d69d77cc2ab0247",
+        "47baac2ab3cb420f245b48d31aa3dc27460a06f935447456a5da1571bf76e0f0",
+        "09991aa215a97d5a9be2ba7ffd35ed3a7c2358f49fc86963f57f4d89726f126c"
+      ]
+    },
+    {
+      "id": "collaboration-mesh-protocol-regression-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "557a3feeb93c94daf89bfe714235dadfe785136a5deafb1158fd114554d91edc",
+        "7f895b29e9be05c615ae56e90739975964789a10d406c95f875b228368f4b3ae",
+        "8f143f8e82921b5d2ae62409bf6a46de7457313d195986beea971f9aa12f5760"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-goal-evidence-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:04:48.618Z",
+      "evidenceHash": "09991aa215a97d5a9be2ba7ffd35ed3a7c2358f49fc86963f57f4d89726f126c"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Deliverable is a markdown operations report plus backend collaboration/mesh protocol tests; this team scope produces no browser UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-command-collaboration-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:04:48.618Z",
+      "evidenceHash": "dfd76534a8beaf3d981133fcc8cd097180330b6f218464804512d7d3f35d36d0"
+    }
+  }
+}

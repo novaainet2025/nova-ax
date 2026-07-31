@@ -1,0 +1,108 @@
+{
+  "taskId": "pub_3394211178661849875",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "actorId": "ui-independent-auditor",
+  "taskType": "blog",
+  "artifact": {
+    "uri": "https://nova-money-hub.blogspot.com/2026/07/the-2026-bitcoin-investment-strategy.html",
+    "expectedSha256": "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc",
+    "status": "published",
+    "publishedAt": "2026-07-29T17:40:19-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-independent-ui-integrity-verifier-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:09:17.560Z",
+      "evidenceHash": "508b6367bee9312ee6a5eb5cc5f42c1fe0c1ddba6bdd6dcb6e9319394b7c4687"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content_quality_score",
+      "unit": "points",
+      "baseline": 85,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-quality-measurer-v1",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:06:35.961Z",
+        "evidenceHash": "971a99df7118720da55e32ba6ab6d8c3dd9d3b9c2e83dd7acb72991795d3da7d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "visual-ui-e2e-independent-inspection",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "9d321a9e5241971b8ea7dd7717898808aaedfd425dee05ee835695b75993d1d7",
+      "outputHash": "ed57ddabccfdf6b6032aad5715de04596476b1d3eb0c032ce5f35b465b2962ab",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-independent-ui-test-runner-v1",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:09:17.560Z",
+        "evidenceHash": "ed57ddabccfdf6b6032aad5715de04596476b1d3eb0c032ce5f35b465b2962ab"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ff50cb3256c4b2da463d474e517773ae286f741afd737a4039fbb142b807d196",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-content-regression-monitor-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:06:35.961Z",
+      "evidenceHash": "ff50cb3256c4b2da463d474e517773ae286f741afd737a4039fbb142b807d196"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ui-independent-inspection",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc",
+        "ed57ddabccfdf6b6032aad5715de04596476b1d3eb0c032ce5f35b465b2962ab",
+        "c18c88ba8c73ea209800d778f45e858964d7ad59969a11e7031251e079d4214f"
+      ]
+    },
+    {
+      "id": "ui-work-evidence-binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9a7b8e52ffec98e6a9c566227a41c7b614d26d69afbf9012eaed8ad95d024c0b",
+        "3bc96c52e26d8ecb94c46ec7cc19ffda7cbf4caddfa7c7d76dab4871771d253f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-independent-ui-goal-verifier-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:09:17.560Z",
+      "evidenceHash": "3bc96c52e26d8ecb94c46ec7cc19ffda7cbf4caddfa7c7d76dab4871771d253f"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Published blog HTML is a directly observed user-interface artifact.",
+    "workEvidenceDigest": "9a7b8e52ffec98e6a9c566227a41c7b614d26d69afbf9012eaed8ad95d024c0b",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-ui-classifier-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:06:35.961Z",
+      "evidenceHash": "c18c88ba8c73ea209800d778f45e858964d7ad59969a11e7031251e079d4214f"
+    }
+  }
+}

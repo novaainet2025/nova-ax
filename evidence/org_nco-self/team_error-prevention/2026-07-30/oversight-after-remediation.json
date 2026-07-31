@@ -1,0 +1,206 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "access-control-allow-origin": "http://localhost:6300",
+    "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+    "x-correlation-id": "cor_ms7efy0h_18460d89",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "4691",
+    "date": "Thu, 30 Jul 2026 10:57:17 GMT",
+    "connection": "keep-alive"
+  },
+  "body": {
+    "commander": "Supreme Verification Commander",
+    "topPriority": {
+      "rank": 1,
+      "absolute": true,
+      "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+      "ncoPriority": 10
+    },
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 2,
+      "approved": 1,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 2,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nco-self",
+        "teamId": "team_error-prevention",
+        "total": 2,
+        "approved": 1,
+        "rejected": 1
+      }
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_f74a7c94-bd3e-44e7-ad44-efee79e522fe",
+        "taskId": "task_Uqdey7BO9DgzF_w_",
+        "companyId": "org_nco-self",
+        "teamId": "team_error-prevention",
+        "actorId": "codex",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T10:54:45.798Z"
+      }
+    ],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+        "originalRunId": "vrun_f74a7c94-bd3e-44e7-ad44-efee79e522fe",
+        "taskId": "task_Uqdey7BO9DgzF_w_",
+        "ownerCompanyId": "org_nco-self",
+        "ownerTeamId": "team_error-prevention",
+        "actorId": "codex",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+        "createdAt": "2026-07-30T10:54:45.812Z",
+        "updatedAt": "2026-07-30T10:57:17.293Z",
+        "actions": [
+          {
+            "id": "vaction_1a0ebe1b5dc99aa2aa8bfbfa2050bc7f",
+            "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-self",
+            "ownerTeamId": "team_error-prevention",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_36acf09e-b51c-4090-a053-b0b5bd1b7ed7",
+            "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+            "iteration": 1,
+            "actorId": "codex",
+            "runId": "vrun_ebaa1fb0-55bc-4b70-8fea-b270cfe8cd2f",
+            "criteria": [
+              {
+                "actionId": "vaction_1a0ebe1b5dc99aa2aa8bfbfa2050bc7f",
+                "evidenceHashes": [
+                  "326ea8a8f51042abcd2cc5bfda71ce48cdae310a464edb4f9f0c466c1fbeb322"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:57:17.293Z"
+          }
+        ]
+      }
+    ],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_c58f6025-a43b-4c50-bcf4-33c6206867f3",
+        "companyId": "org_nco-self",
+        "teamId": "team_error-prevention",
+        "subjectTaskId": null,
+        "loopId": "vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b",
+        "type": "remediation",
+        "status": "completed",
+        "workReportId": "remediation_vloop_8cae38d9-ba38-4a70-b4a3-6f657855d50b_1",
+        "taskId": "task_yT7c79IYtJKOxmb0",
+        "dispatchedAt": "2026-07-30T10:54:59.332Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_564fa0c0-d20d-429e-aacd-a2d5e21f7e70",
+        "companyId": "org_nco-self",
+        "teamId": "team_error-prevention",
+        "subjectTaskId": null,
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nco-self_team_error-prevention",
+        "taskId": "task_sH4N4OXEjwxVZYFP",
+        "dispatchedAt": "2026-07-30T10:44:38.758Z",
+        "lastError": null,
+        "attemptCount": 2,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "enforcement": {
+      "mandatory": true,
+      "failClosed": true,
+      "priority": 10,
+      "unverifiedScopes": 0,
+      "coveredByDirectiveOrLoop": 0,
+      "uncoveredScopes": 0,
+      "coverageComplete": true
+    },
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": null,
+      "scopeRegistryCoverage": {
+        "complete": true,
+        "expectedActiveScopes": 0,
+        "registeredActiveScopes": 0,
+        "missingScopes": [],
+        "unexpectedScopes": [],
+        "error": null
+      },
+      "enforcementActive": true
+    }
+  }
+}

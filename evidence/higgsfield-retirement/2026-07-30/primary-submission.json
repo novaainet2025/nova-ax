@@ -1,0 +1,190 @@
+{
+  "taskId": "task_higgsfield_retirement_20260730",
+  "companyId": "org_nova-ax",
+  "teamId": "team_governance-officer",
+  "actorId": "codex",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/higgsfield-retirement/2026-07-30/audit-artifact.json",
+    "expectedSha256": "7cd6da094307694e8cfefc900736e4a79ac839fd6c0fe4b9938a1d92f8fe5d9b",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "7cd6da094307694e8cfefc900736e4a79ac839fd6c0fe4b9938a1d92f8fe5d9b",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "higgsfield-retirement-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:32:17.000Z",
+      "evidenceHash": "7cd6da094307694e8cfefc900736e4a79ac839fd6c0fe4b9938a1d92f8fe5d9b"
+    }
+  },
+  "measurements": [
+    {
+      "name": "retired_provider_active_reference_count",
+      "unit": "references",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "ci",
+        "producer": "active-reference-search",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:32:17.000Z",
+        "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+      }
+    },
+    {
+      "name": "retired_provider_runtime_exposure",
+      "unit": "surfaces",
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nco-nova-runtime-api-db-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:32:17.000Z",
+        "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+      }
+    },
+    {
+      "name": "browser_console_errors",
+      "unit": "errors",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "playwright-browser-console-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:32:17.000Z",
+        "evidenceHash": "aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nco-retirement-targeted-typecheck-tests",
+      "exitCode": 0,
+      "durationMs": 6580,
+      "commandHash": "15b63c9a81bf898db089adda0f6848f77503d7a25ad0ca5cdb926fb730720e7c",
+      "outputHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-vitest-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:32:17.000Z",
+        "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+      }
+    },
+    {
+      "name": "nova-ax-typecheck-recovery-build",
+      "exitCode": 0,
+      "durationMs": 2870,
+      "commandHash": "726f24bd4687bf2d8052043855b5b89caa6420eee9ff26f7269b94934290a200",
+      "outputHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-test-build-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:32:17.000Z",
+        "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+      }
+    },
+    {
+      "name": "playwright-dashboard-retirement-visual-e2e",
+      "exitCode": 0,
+      "durationMs": 3500,
+      "commandHash": "c52a2ef9ec8b8fa4f64e50d4a051b8575e76646a1bce8e8fc86e5c29fd5f7db8",
+      "outputHash": "aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29",
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "playwright-real-browser-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:32:17.000Z",
+        "evidenceHash": "aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "retirement-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:32:17.000Z",
+      "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+    }
+  },
+  "requirements": [
+    {
+      "id": "active_code_config_and_skill_references_zero",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08",
+        "b288c35a6418231162487ae6c1bfaafee7322d7bf6210a68a4c85e0799320b9c"
+      ]
+    },
+    {
+      "id": "runtime_provider_agent_db_and_queue_exposure_zero",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08",
+        "86284d49f103744780c495f79c6af30df6cc701c510aab2c02c9d6d659a4252c"
+      ]
+    },
+    {
+      "id": "dashboard_visual_e2e_shows_no_retired_provider",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29",
+        "01c5fcc18fbd29efba52277d78da3fe1540a0774c475136e9ee270c5b12e8656"
+      ]
+    },
+    {
+      "id": "historical_audit_evidence_preserved",
+      "satisfied": true,
+      "evidenceHashes": [
+        "86284d49f103744780c495f79c6af30df6cc701c510aab2c02c9d6d659a4252c",
+        "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+      ]
+    },
+    {
+      "id": "independent_cross_review_approved",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-conductor-cross-review",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:32:17.000Z",
+      "evidenceHash": "f6035433ff812e8fef3fed1a24b3709f04aad17bcca5fe9b0b6090ab00750d08"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "The Nova-AX dashboard visibly exposes the active agent directory, so provider retirement requires real-browser visual verification.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-presence-browser-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:32:17.000Z",
+      "evidenceHash": "aa12433e04c9ab0c3fbc2b68fc8c4eeec1cd11c9539f8d69014cfa807e56bb29"
+    }
+  },
+  "selfReportedScore": 100,
+  "workJournal": "Ignored by policy."
+}

@@ -1,0 +1,150 @@
+{
+  "taskId": "task_pgIXdpXnblMgsiSt",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-09-post-migration-verify",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-09-post-migration-verify/2026-07-30/audit-artifact.json",
+    "expectedSha256": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "openssl-sha256-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:50:05.289Z",
+      "evidenceHash": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+    }
+  },
+  "measurements": [
+    {
+      "name": "post-migration-verification-controls",
+      "unit": "controls",
+      "baseline": 0,
+      "current": 14,
+      "target": 14,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "post-migration-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:50:05.289Z",
+        "evidenceHash": "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "typescript-production-build",
+      "exitCode": 0,
+      "durationMs": 1616,
+      "commandHash": "16c0e4305ac213dff39fc82b69b6e08aeeb8758e33cd72d7c409752a70e9f054",
+      "outputHash": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npm-build-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:50:05.289Z",
+        "evidenceHash": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae"
+      }
+    },
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 1922,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npm-verification-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:50:05.289Z",
+        "evidenceHash": "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e"
+      }
+    },
+    {
+      "name": "post-migration-recovery-suite",
+      "exitCode": 0,
+      "durationMs": 343,
+      "commandHash": "f9ea1c2c64a5b9ad679338b42fb1a4ccab5d9c27b220a23ac4d9eb6b64580bed",
+      "outputHash": "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npm-recovery-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:50:05.289Z",
+        "evidenceHash": "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "4a44f27d4b9bee72a9ce5fde7a4b099c86d202d3f49dfb0258ec0d6eda6872ed",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "post-migration-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:50:05.289Z",
+      "evidenceHash": "4a44f27d4b9bee72a9ce5fde7a4b099c86d202d3f49dfb0258ec0d6eda6872ed"
+    }
+  },
+  "requirements": [
+    {
+      "id": "active-scope-and-dispatched-directive",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+        "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd"
+      ]
+    },
+    {
+      "id": "post-migration-deliverables-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+      ]
+    },
+    {
+      "id": "build-verification-recovery-pass",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+        "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+        "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad"
+      ]
+    },
+    {
+      "id": "new-six-institution-run-and-completion-binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+        "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd",
+        "eb7864a2c093b45a3bb90724393087a7df63cf8fe28f9b231e6d69ed0b35e5f6"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "post-migration-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:50:05.289Z",
+      "evidenceHash": "eb7864a2c093b45a3bb90724393087a7df63cf8fe28f9b231e6d69ed0b35e5f6"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON post-migration audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:50:05.289Z",
+      "evidenceHash": "3be327658730ef108c302b3cf47b7f9f114374d18b752e8afba0b995cf9e8fc1"
+    }
+  }
+}

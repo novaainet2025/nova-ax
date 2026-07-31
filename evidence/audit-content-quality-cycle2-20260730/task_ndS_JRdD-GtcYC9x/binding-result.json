@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-07-30T21:26:05.132Z",
+  "receiptId": "vrcpt_ce553898-423c-494f-90c9-26fbf2a8be65",
+  "taskId": "task_ndS_JRdD-GtcYC9x",
+  "actorId": "nova-ax-content-quality-auditor",
+  "runId": "vrun_57c228d4-babb-4bab-8748-14561da01bc5",
+  "gateway": {
+    "endpoint": "http://127.0.0.1:6200/api/tasks/task_ndS_JRdD-GtcYC9x/verification",
+    "httpStatus": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "completed"
+    }
+  },
+  "direct": {
+    "endpoint": "http://127.0.0.1:6300/api/activity",
+    "eventId": "ax-audit-cycle2:task_ndS_JRdD-GtcYC9x:1785446765126",
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "ax-audit-cycle2:task_ndS_JRdD-GtcYC9x:1785446765126",
+      "status": "task_complete"
+    }
+  }
+}

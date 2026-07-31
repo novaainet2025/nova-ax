@@ -1,0 +1,32 @@
+{
+  "producer": "ax-decision-optimization-monitor",
+  "observedAt": "2026-07-30T05:25:43.288Z",
+  "baselineSource": "2026-07-29 pm real snapshot (NCO work_reports + REPORTS filesystem)",
+  "checks": [
+    {
+      "name": "work-reports-submitted",
+      "delta": 1,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "latest-report-bytes",
+      "delta": 2067,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "late-report-submissions",
+      "delta": 0,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "failed-team-tasks-7d",
+      "delta": 0,
+      "regressed": false,
+      "targetMet": true
+    }
+  ],
+  "passed": true
+}

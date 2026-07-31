@@ -1,0 +1,112 @@
+{
+  "producer": "nco-work-report-ledger-probe",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T15:53:37.492Z",
+  "measurementDurationMs": 44.825,
+  "sources": [
+    {
+      "db": "/Users/nova-ai/project/nco/db/nco.db",
+      "table": "work_reports",
+      "mode": "read-only"
+    },
+    {
+      "db": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+      "table": "verification_scopes",
+      "mode": "read-only"
+    }
+  ],
+  "window": {
+    "current": "2026-07-30",
+    "baseline": "2026-07-29"
+  },
+  "totals": {
+    "current": {
+      "report_date": "2026-07-30",
+      "total": 184,
+      "submitted": 182,
+      "waived": 2,
+      "noncompliant": 0
+    },
+    "baseline": {
+      "report_date": "2026-07-29",
+      "total": 182,
+      "submitted": 179,
+      "waived": 0,
+      "noncompliant": 3
+    }
+  },
+  "derived": {
+    "noncompliant": {
+      "baseline": 3,
+      "current": 0,
+      "target": 0
+    },
+    "acceptanceRatePct": {
+      "baseline": 98.35,
+      "current": 100,
+      "target": 100
+    },
+    "sampleSize": 184
+  },
+  "subjectBreakdown": [
+    {
+      "subject_kind": "organization",
+      "unit_level": "company",
+      "subjects": 2,
+      "obligations": 4,
+      "accepted": 4,
+      "noncompliant": 0
+    },
+    {
+      "subject_kind": "organization",
+      "unit_level": "department",
+      "subjects": 13,
+      "obligations": 26,
+      "accepted": 26,
+      "noncompliant": 0
+    },
+    {
+      "subject_kind": "team",
+      "unit_level": "team",
+      "subjects": 77,
+      "obligations": 154,
+      "accepted": 154,
+      "noncompliant": 0
+    }
+  ],
+  "outstandingSubjects": [],
+  "targetScopeRows": [
+    {
+      "id": "wr_qc7TRxjZbHmabTs3",
+      "report_slot": "am",
+      "status": "submitted",
+      "submitted_at": "2026-07-30T00:35:57.000Z",
+      "source_task_id": "task_E0TRGzGDbEeUN5ke",
+      "due_at": "2026-07-30T02:30:00.000Z",
+      "lateness_minutes": 0
+    },
+    {
+      "id": "wr_a43fsy6Wf-NJZo-b",
+      "report_slot": "pm",
+      "status": "submitted",
+      "submitted_at": "2026-07-30T06:11:42.000Z",
+      "source_task_id": "task_ZqNE9_CZGd0EboI5",
+      "due_at": "2026-07-30T09:00:00.000Z",
+      "lateness_minutes": 0
+    }
+  ],
+  "axScope": [
+    {
+      "company_id": "org_nco-command",
+      "team_id": "team_gov-command-routing",
+      "team_name": "Orchestrator and Adaptive Routing",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-07-30T15:52:32.908Z"
+    }
+  ],
+  "axScopeTotals": {
+    "scopes": 102,
+    "active_scopes": 101
+  }
+}

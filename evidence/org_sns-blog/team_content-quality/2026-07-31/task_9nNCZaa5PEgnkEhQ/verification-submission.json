@@ -1,0 +1,137 @@
+{
+  "taskId": "task_9nNCZaa5PEgnkEhQ",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "actorId": "codex",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_content-quality/2026-07-31/task_9nNCZaa5PEgnkEhQ/ground-truth-evidence.json",
+    "expectedSha256": "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-scope-snapshot-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:57:32.696Z",
+      "evidenceHash": "14abdf68b2877f01c1c2e228b056e16c415352e19ff6f62f9917dd8dc448bb3e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "verified-scope-obligations",
+      "unit": "obligations",
+      "baseline": 0,
+      "current": 9,
+      "target": 9,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "sqlite-scope-obligation-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:57:32.696Z",
+        "evidenceHash": "a822dd2bb9e21c6d041d3ef3fc475c12234dbbd0a4f50a5359ad6e807f9d6cf1"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "readonly-dual-sqlite-audit-evidence-suite",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "643a129a14a2b1f5b9cc34878f0fb4839b276a884a4eccf470cf8b88c44eec9b",
+      "outputHash": "99ff99c803dcc9dcae03b5d8f3495ae6607df85ddb4238361142cf635393e915",
+      "provenance": {
+        "kind": "ci",
+        "producer": "readonly-dual-sqlite-audit-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:57:32.725Z",
+        "evidenceHash": "99ff99c803dcc9dcae03b5d8f3495ae6607df85ddb4238361142cf635393e915"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "a70f4199cf94f15b0820b638cdf78e629e7d802bacc645cbdc1f80369de6e4b1",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "sqlite-scope-remediation-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:57:32.696Z",
+      "evidenceHash": "a70f4199cf94f15b0820b638cdf78e629e7d802bacc645cbdc1f80369de6e4b1"
+    }
+  },
+  "requirements": [
+    {
+      "id": "target-task-awaits-valid-receipt",
+      "satisfied": true,
+      "evidenceHashes": [
+        "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+        "14abdf68b2877f01c1c2e228b056e16c415352e19ff6f62f9917dd8dc448bb3e"
+      ]
+    },
+    {
+      "id": "company-team-scope-is-active",
+      "satisfied": true,
+      "evidenceHashes": [
+        "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1"
+      ]
+    },
+    {
+      "id": "latest-work-report-obligations-received",
+      "satisfied": true,
+      "evidenceHashes": [
+        "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+        "a822dd2bb9e21c6d041d3ef3fc475c12234dbbd0a4f50a5359ad6e807f9d6cf1"
+      ]
+    },
+    {
+      "id": "actual-scope-work-has-six-of-six-approval",
+      "satisfied": true,
+      "evidenceHashes": [
+        "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+        "14abdf68b2877f01c1c2e228b056e16c415352e19ff6f62f9917dd8dc448bb3e",
+        "a822dd2bb9e21c6d041d3ef3fc475c12234dbbd0a4f50a5359ad6e807f9d6cf1"
+      ]
+    },
+    {
+      "id": "all-remediation-loops-closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+        "a70f4199cf94f15b0820b638cdf78e629e7d802bacc645cbdc1f80369de6e4b1"
+      ]
+    },
+    {
+      "id": "new-run-required-for-target-task",
+      "satisfied": true,
+      "evidenceHashes": [
+        "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+        "99ff99c803dcc9dcae03b5d8f3495ae6607df85ddb4238361142cf635393e915"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-scope-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:57:32.696Z",
+      "evidenceHash": "6fbf70adfcc44adea41ae8882c67b0884d33696ec2ce978b3fec9abe9557c571"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The submitted audit artifact is a machine-readable JSON ground-truth snapshot, not a UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:57:32.696Z",
+      "evidenceHash": "fdb1d26d1c2dc21632447f0b4d77489778a9295a8a9e349be65652835c12684d"
+    }
+  }
+}

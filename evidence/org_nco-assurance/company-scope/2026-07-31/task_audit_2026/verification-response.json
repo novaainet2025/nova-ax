@@ -1,0 +1,83 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "access-control-allow-origin": "http://localhost:6300",
+    "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+    "x-correlation-id": "cor_ms7up3n1_e75e290c",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "1648",
+    "date": "Thu, 30 Jul 2026 18:32:18 GMT",
+    "connection": "keep-alive"
+  },
+  "body": {
+    "runId": "vrun_e88e1a61-dbd7-4301-80f0-7e9c69bdff19",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "03db719f531f29d362294344c7ef49d8ca97b086c7eea0d390d7170125c051a2"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "03db719f531f29d362294344c7ef49d8ca97b086c7eea0d390d7170125c051a2"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "64bcf9fd7310c0d27cf9b5868d3f7c251f54d737ae913509a094466d18c8865e"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "01fbb600817971f7fb9b8daed54a77859b67f735c500e05fa8505fb078643cd7"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "903fb9d2bee32176f4fbbbe712430dbbfceadbdd5e125fa0671c297fdabbedff"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "64bcf9fd7310c0d27cf9b5868d3f7c251f54d737ae913509a094466d18c8865e",
+          "03db719f531f29d362294344c7ef49d8ca97b086c7eea0d390d7170125c051a2",
+          "01fbb600817971f7fb9b8daed54a77859b67f735c500e05fa8505fb078643cd7",
+          "903fb9d2bee32176f4fbbbe712430dbbfceadbdd5e125fa0671c297fdabbedff",
+          "635bd813e00f3abd62b93d99a7dc3cfdbcfe9c4c7b4b89fde25c3b280eb0eb4d",
+          "e6ca2ac446af2a6e80132542a4da7925738b5df79d09f798fa45613091a87983"
+        ]
+      }
+    ],
+    "evidenceDigest": "ca11fcc994bd47d06ad715eadad6ed9c039d34f33b10a0825b5ee8ee50c21c94",
+    "receiptId": "vrcpt_7db3a85a-5a72-4f66-bed9-9fbce90f9cce",
+    "issuedAt": "2026-07-30T18:32:18.350Z"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "producer": "nova-ax-rejected-run-failure-classifier",
+  "observedAt": "2026-07-30T21:37:13.061Z",
+  "method": "every failure string recorded by the authority for rejected runs in org_nco-evolution, bucketed by regex; the audited team itself has no rejected run, so the company is the smallest scope with a non-empty sample",
+  "scope": {
+    "companyId": "org_nco-evolution",
+    "auditedTeamRejectedRuns": 0
+  },
+  "rejectedRuns": [
+    {
+      "id": "vrun_428f498e-2a84-4cfc-b711-008ae0c9d340",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "createdAt": "2026-07-30T11:37:41.263Z"
+    },
+    {
+      "id": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "createdAt": "2026-07-30T11:34:54.175Z"
+    },
+    {
+      "id": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "taskId": "task_gU6Yz0Otd_-Te2ex",
+      "teamId": "company-scope",
+      "createdAt": "2026-07-30T11:34:52.755Z"
+    },
+    {
+      "id": "vrun_55336278-f40a-426a-9143-6facb2104b53",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "createdAt": "2026-07-30T08:49:24.356Z"
+    },
+    {
+      "id": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "taskId": "task_yRDfIvg60k_d6nbN",
+      "teamId": "team_gov-evolution-evaluation",
+      "createdAt": "2026-07-30T08:01:55.893Z"
+    },
+    {
+      "id": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+      "taskId": "task_k3A4UTcYGBJpJZ_K",
+      "teamId": "team_gov-evolution-skills",
+      "createdAt": "2026-07-30T07:55:36.040Z"
+    },
+    {
+      "id": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "createdAt": "2026-07-30T07:35:21.837Z"
+    },
+    {
+      "id": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "taskId": "task_gov_evolution_memory",
+      "teamId": "team_gov-evolution-memory",
+      "createdAt": "2026-07-30T06:33:40.766Z"
+    }
+  ],
+  "failureStringCount": 24,
+  "byBucket": {
+    "requirement-not-satisfied": 5,
+    "other": 4,
+    "measurement-or-sample": 3,
+    "test-or-regression": 4,
+    "artifact-hash-or-path": 8
+  },
+  "failureStrings": [
+    {
+      "runId": "vrun_428f498e-2a84-4cfc-b711-008ae0c9d340",
+      "institution": "goal",
+      "bucket": "requirement-not-satisfied",
+      "failure": "nco-evolution-company-scope-no-open-remediation-loop is not satisfied"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "institution": "validation",
+      "bucket": "other",
+      "failure": "mandatory UI inspection classification is missing"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "institution": "measurement",
+      "bucket": "measurement-or-sample",
+      "failure": "nco_evolution_company_task_failures_24h: target not met"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "institution": "optimization",
+      "bucket": "test-or-regression",
+      "failure": "regression guard did not pass"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "institution": "optimization",
+      "bucket": "test-or-regression",
+      "failure": "nco_evolution_company_task_failures_24h: regression detected"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "institution": "goal",
+      "bucket": "requirement-not-satisfied",
+      "failure": "nco-evolution-company-scope-kpi-targets-met is not satisfied"
+    },
+    {
+      "runId": "vrun_ed0438f8-ee84-4671-8a58-c4026639ea00",
+      "institution": "goal",
+      "bucket": "requirement-not-satisfied",
+      "failure": "nco-evolution-company-scope-regression-free is not satisfied"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "institution": "validation",
+      "bucket": "other",
+      "failure": "mandatory UI inspection classification is missing"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "institution": "measurement",
+      "bucket": "measurement-or-sample",
+      "failure": "nco_evolution_company_task_failures_24h: target not met"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "institution": "optimization",
+      "bucket": "test-or-regression",
+      "failure": "regression guard did not pass"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "institution": "optimization",
+      "bucket": "test-or-regression",
+      "failure": "nco_evolution_company_task_failures_24h: regression detected"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "institution": "goal",
+      "bucket": "requirement-not-satisfied",
+      "failure": "nco-evolution-company-scope-kpi-targets-met is not satisfied"
+    },
+    {
+      "runId": "vrun_12e8a920-7b19-4506-801c-f0f16213449c",
+      "institution": "goal",
+      "bucket": "requirement-not-satisfied",
+      "failure": "nco-evolution-company-scope-regression-free is not satisfied"
+    },
+    {
+      "runId": "vrun_55336278-f40a-426a-9143-6facb2104b53",
+      "institution": "validation",
+      "bucket": "other",
+      "failure": "mandatory UI inspection classification is missing"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "institution": "inspection",
+      "bucket": "artifact-hash-or-path",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "institution": "validation",
+      "bucket": "other",
+      "failure": "mandatory UI inspection classification is missing"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "institution": "validation",
+      "bucket": "artifact-hash-or-path",
+      "failure": "independent attestation does not match the observed artifact"
+    },
+    {
+      "runId": "vrun_716efca7-0d42-435c-aeb6-7eb0cc22caf2",
+      "institution": "optimization",
+      "bucket": "measurement-or-sample",
+      "failure": "no measured improvement over baseline"
+    },
+    {
+      "runId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+      "institution": "inspection",
+      "bucket": "artifact-hash-or-path",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots"
+    },
+    {
+      "runId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+      "institution": "validation",
+      "bucket": "artifact-hash-or-path",
+      "failure": "independent attestation does not match the observed artifact"
+    },
+    {
+      "runId": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "institution": "inspection",
+      "bucket": "artifact-hash-or-path",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots"
+    },
+    {
+      "runId": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "institution": "validation",
+      "bucket": "artifact-hash-or-path",
+      "failure": "independent attestation does not match the observed artifact"
+    },
+    {
+      "runId": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "institution": "inspection",
+      "bucket": "artifact-hash-or-path",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots"
+    },
+    {
+      "runId": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "institution": "validation",
+      "bucket": "artifact-hash-or-path",
+      "failure": "independent attestation does not match the observed artifact"
+    }
+  ]
+}

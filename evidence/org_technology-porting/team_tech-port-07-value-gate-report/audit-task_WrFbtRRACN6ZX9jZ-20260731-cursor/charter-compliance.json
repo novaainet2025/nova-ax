@@ -1,0 +1,221 @@
+{
+  "producedBy": "techport07-charter-gate-collector",
+  "observedAt": "2026-07-31T03:49:34.624Z",
+  "source": {
+    "db": "/Users/nova-ai/project/nco/db/nco.db",
+    "table": "work_reports",
+    "teamId": "team_tech-port-07-value-gate-report"
+  },
+  "charterRule": "7단계 가치판단 게이트. 안전, 복구 가능성, 기능·성능, 유지보수, 라이선스와 적합성을 종합한다. 첫 부분에 정확히 한 줄 PORT_DECISION: APPROVE 또는 PORT_DECISION: REJECT를 기록하며 증거 부족 시 기본값은 거부다.",
+  "charterFirstLinePattern": "^PORT_DECISION:\\s*(APPROVE|REJECT)\\s*$",
+  "windowSplitAt": "2026-07-29T00:00:00.000Z",
+  "allTime": {
+    "dueReports": 15,
+    "received": 13,
+    "receptionRatePct": 86.67,
+    "charterCompliant": 6,
+    "charterComplianceRatePct": 40,
+    "protocolLeaks": 2,
+    "protocolLeakRatePct": 13.33
+  },
+  "baselineWindow": {
+    "dueReports": 10,
+    "received": 8,
+    "receptionRatePct": 80,
+    "charterCompliant": 1,
+    "charterComplianceRatePct": 10,
+    "protocolLeaks": 2,
+    "protocolLeakRatePct": 20
+  },
+  "currentWindow": {
+    "dueReports": 5,
+    "received": 5,
+    "receptionRatePct": 100,
+    "charterCompliant": 5,
+    "charterComplianceRatePct": 100,
+    "protocolLeaks": 0,
+    "protocolLeakRatePct": 0
+  },
+  "rows": [
+    {
+      "id": "wr_cEPfuhMTo_FkQo6t",
+      "date": "2026-07-24 am",
+      "dueAt": "2026-07-24T02:30:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 777,
+      "firstLine": "done: [Evidence Tier 1] 파일 내용을 직접 검증했습니다.",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_nwbmWSClRu_-Mxk1",
+      "date": "2026-07-24 pm",
+      "dueAt": "2026-07-24T09:00:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 789,
+      "firstLine": "done: [Evidence Tier 1] 보고서 파일 내용을 직접 검증했습니다.",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_dSezpxtdW_LU7Pnx",
+      "date": "2026-07-25 am",
+      "dueAt": "2026-07-25T02:30:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 1938,
+      "firstLine": "PORT_DECISION: REJECT",
+      "charterCompliant": true,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_BZMjyQlMeMMCQBXF",
+      "date": "2026-07-25 pm",
+      "dueAt": "2026-07-25T09:00:00.000Z",
+      "status": "missed",
+      "received": false,
+      "bodyBytes": 0,
+      "firstLine": "",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr__2dv6cYX9JvlSr6K",
+      "date": "2026-07-26 am",
+      "dueAt": "2026-07-26T02:30:00.000Z",
+      "status": "missed",
+      "received": false,
+      "bodyBytes": 0,
+      "firstLine": "",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_EglMriFeCneNusfC",
+      "date": "2026-07-26 pm",
+      "dueAt": "2026-07-26T09:00:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 542,
+      "firstLine": "done: [Evidence Tier 1] 파일 내용과 빌드 출력을 직접 검증했습니다.",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_W5SEWlj1mWdNrwRS",
+      "date": "2026-07-27 am",
+      "dueAt": "2026-07-27T02:30:00.000Z",
+      "status": "late",
+      "received": true,
+      "bodyBytes": 1083,
+      "firstLine": "이미 요청된 데이터와 완전히 동일한 오늘 오전 보고서(`REPORTS/2026-07-27-07-가치판단게이트-오전.md`, 11:12 작성)가 존재합니다. 태스크 34/21/13/0/61.8%, 업무보고 미제출2/제",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_xl52kjXhPO7IqliV",
+      "date": "2026-07-27 pm",
+      "dueAt": "2026-07-27T09:00:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 968,
+      "firstLine": "done: 2026-07-27 오후 업무보고 작성·저장 완료. `PORT_DECISION: REJECT` (일곱 가지 게이트 직접 증거 부족 → 기본 거부). [Evidence Tier 1] 파일 본문 확인 — `R",
+      "charterCompliant": false,
+      "protocolLeak": null,
+      "window": "baseline"
+    },
+    {
+      "id": "wr_gTO_BOSaRwH7b6Nw",
+      "date": "2026-07-28 am",
+      "dueAt": "2026-07-28T02:30:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 2600,
+      "firstLine": "<thinking>",
+      "charterCompliant": false,
+      "protocolLeak": "thinking-tag",
+      "window": "baseline"
+    },
+    {
+      "id": "wr_3djGX7H8Ae7LmuN5",
+      "date": "2026-07-28 pm",
+      "dueAt": "2026-07-28T09:00:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 12272,
+      "firstLine": "{\"name\": \"writeFile\", \"parameters\": {\"content\":\"### 업무 보고 (2026-07-28 오후)\\n#### 팀: 07 Value Gate Report\\n#### 조직 경로: nov",
+      "charterCompliant": false,
+      "protocolLeak": "raw-tool-call-json",
+      "window": "baseline"
+    },
+    {
+      "id": "wr_dijYT6H5sv_NK0K6",
+      "date": "2026-07-29 am",
+      "dueAt": "2026-07-29T02:30:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 3419,
+      "firstLine": "PORT_DECISION: REJECT",
+      "charterCompliant": true,
+      "protocolLeak": null,
+      "window": "current"
+    },
+    {
+      "id": "wr_8CCLDEwdE4CxIKTm",
+      "date": "2026-07-29 pm",
+      "dueAt": "2026-07-29T09:00:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 2562,
+      "firstLine": "PORT_DECISION: REJECT",
+      "charterCompliant": true,
+      "protocolLeak": null,
+      "window": "current"
+    },
+    {
+      "id": "wr_obd1qWUyCRF3SjiW",
+      "date": "2026-07-30 am",
+      "dueAt": "2026-07-30T02:30:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 2100,
+      "firstLine": "PORT_DECISION: REJECT",
+      "charterCompliant": true,
+      "protocolLeak": null,
+      "window": "current"
+    },
+    {
+      "id": "wr_lrtOlwZogIi9BGvb",
+      "date": "2026-07-30 pm",
+      "dueAt": "2026-07-30T09:00:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 1462,
+      "firstLine": "PORT_DECISION: REJECT",
+      "charterCompliant": true,
+      "protocolLeak": null,
+      "window": "current"
+    },
+    {
+      "id": "wr__3Mf8rjt0JZ_IUUf",
+      "date": "2026-07-31 am",
+      "dueAt": "2026-07-31T02:30:00.000Z",
+      "status": "submitted",
+      "received": true,
+      "bodyBytes": 2646,
+      "firstLine": "PORT_DECISION: REJECT",
+      "charterCompliant": true,
+      "protocolLeak": null,
+      "window": "current"
+    }
+  ]
+}

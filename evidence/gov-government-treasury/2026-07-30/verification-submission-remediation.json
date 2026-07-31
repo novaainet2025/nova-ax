@@ -1,0 +1,113 @@
+{
+  "taskId": "task_xvV9Pw13uv63Tn0v",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-treasury",
+  "actorId": "codex",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json",
+    "expectedSha256": "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "treasury-independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:14:37.098Z",
+      "evidenceHash": "e912b101d608d61a9720f6cec975697dde5f24e65af11bf68434af4ee434d027"
+    }
+  },
+  "measurements": [
+    {
+      "name": "directly-observed-artifact-bytes",
+      "unit": "bytes",
+      "baseline": 0,
+      "current": 10975,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "treasury-remediation-filesystem-observer",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:15:05.606Z",
+        "evidenceHash": "7c06d1cb25de8db42a265f1dc0b69f21dec2c2d3c857b7c0ea7ecdb6acf3d265"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite-remediation",
+      "exitCode": 0,
+      "durationMs": 28490,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "926fa3f9a1cdcb2c8d4cc979aca22da11b1491e1e0205c207efbd6737058d4b2",
+      "provenance": {
+        "kind": "ci",
+        "producer": "treasury-remediation-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:15:05.606Z",
+        "evidenceHash": "b356556c01dd5f3614580de3b09416cdf6da3adf958e2374d212acfaab23edaf"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "7ddc0a195ca9db1e4f553a0ae9c025640662326ed2cb1a0272731946ee204724",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "treasury-remediation-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:15:05.606Z",
+      "evidenceHash": "7ddc0a195ca9db1e4f553a0ae9c025640662326ed2cb1a0272731946ee204724"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-direct-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c",
+        "7c06d1cb25de8db42a265f1dc0b69f21dec2c2d3c857b7c0ea7ecdb6acf3d265"
+      ]
+    },
+    {
+      "id": "independent-integrity-match",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c",
+        "e912b101d608d61a9720f6cec975697dde5f24e65af11bf68434af4ee434d027"
+      ]
+    },
+    {
+      "id": "verification-suite-executed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "926fa3f9a1cdcb2c8d4cc979aca22da11b1491e1e0205c207efbd6737058d4b2",
+        "b356556c01dd5f3614580de3b09416cdf6da3adf958e2374d212acfaab23edaf"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "treasury-remediation-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:15:05.606Z",
+      "evidenceHash": "32e19bdc9a967b2442d717d10ebe5c339f8a2a9805c266460bdb0b47ad9e62f6"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: final JSON audit evidence with no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "treasury-remediation-artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:15:05.606Z",
+      "evidenceHash": "ce9999946b86fe3ca480024273325eb60c614c29e47dc07e0dcea208301b8cad"
+    }
+  }
+}

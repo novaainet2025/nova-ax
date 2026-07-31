@@ -1,0 +1,94 @@
+{
+  "auditSummary": "Independent machine verification of nova-cli at git HEAD d4695e8b71b4978ded952fc08cc5bbf31e0f359c, executed by team_cli-assurance-2026 on 2026-07-31. Every number below was produced by running the project's own harness on this machine and hashing its stdout. No self-reported score, work journal, or model claim contributes to any value here.",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-assurance-2026",
+  "subjectTaskId": "task_XWww9xwU-zOX9qZ1",
+  "subjectRepo": "/Users/nova-ai/project/nova-cli",
+  "gitHead": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+  "generatedAt": "2026-07-31T03:52:00Z",
+  "baselineRunId": "vrun_dd602fee-5526-48a6-85ba-12d170bc0265",
+  "executedChecks": [
+    {
+      "name": "vitest-suite",
+      "command": "npm test",
+      "exitCode": 0,
+      "durationMs": 25762,
+      "testFiles": 64,
+      "testsPassed": 604,
+      "testsFailed": 0,
+      "logSha256": "54fcf3ba2cede19ee7acca7be8217606c138016124e17838a939e9a0c47db1ba"
+    },
+    {
+      "name": "typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "durationMs": 8726,
+      "errors": 0,
+      "logSha256": "2a0eede035e2ed77cf1c3878f731ea228971bd349f438178534a9d71b2d33119"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 11105,
+      "errors": 0,
+      "logSha256": "254f9819f226c002c1704a423d087158cb0ca35d7fd865b179a116f2f02e100c"
+    },
+    {
+      "name": "qa-command-model-matrix",
+      "command": "npm run qa:matrix",
+      "exitCode": 0,
+      "durationMs": 51626,
+      "commands": 133,
+      "models": 646,
+      "providers": 7,
+      "builtinHandlerChecks": 70,
+      "executedSideEffectFreeChecks": 15093,
+      "failures": 0,
+      "logSha256": "dd72855a561538aaba307f4789373a2deecc973904828f46599408267bdca881"
+    },
+    {
+      "name": "qa-shell-command-smoke",
+      "command": "npm run qa:shell",
+      "exitCode": 0,
+      "durationMs": 31418,
+      "discoveredShellCommands": 35,
+      "executed": 35,
+      "passed": 35,
+      "failures": 0,
+      "logSha256": "2ac4d3449025a8347c1bf990b513fa9c60c20f398768aefbd4033d87a707720e"
+    },
+    {
+      "name": "qa-model-evidence",
+      "command": "npm run qa:models",
+      "exitCode": 0,
+      "durationMs": 36474,
+      "modelsCatalogued": 646,
+      "routeContractVerified": 646,
+      "liveInferenceReceipts": 0,
+      "catalogOnly": 646,
+      "freshProbes": 0,
+      "logSha256": "83671ac86d4133e23b63dcf745669dea85f70520f2f633f70432a86653251fe1"
+    }
+  ],
+  "openFindings": [
+    {
+      "id": "advertised-models-have-live-inference-receipts",
+      "state": "NOT_SATISFIED",
+      "assertedSatisfied": false,
+      "machineEvidence": "qa-model-evidence output counts.verified=0, counts['catalog-only']=646, freshProbes=[]",
+      "rootCause": "src/models.ts:46 MODEL_EVIDENCE_OBSERVED_AT='2026-07-28T23:30:00Z' is a hardcoded constant with a 24h TTL (src/models.ts:112-121 hasCurrentModelEvidence). It expired on 2026-07-29T23:30Z and no execution path refreshes it, so every catalogued model is downgraded to catalog-only.",
+      "whyNotFixedHere": "A live inference receipt for the advertised catalog would require live probes against 646 model IDs across 7 providers, most of which are not locally executable. Narrowing the advertised catalog or adding a refresh probe is a nova-cli product change, not an audit action.",
+      "blocksLoop": "vloop_1bf7fffc-9aa4-4dfe-a4f2-936ff62e9111",
+      "rootCauseNote": "evidence/org_nova-cli/team_cli-assurance-2026/task_If13BDXiELTa40gr/OPEN-LOOP-ROOTCAUSE.md"
+    }
+  ],
+  "logSha256Index": {
+    "logs/vitest.log": "54fcf3ba2cede19ee7acca7be8217606c138016124e17838a939e9a0c47db1ba",
+    "logs/typecheck.log": "2a0eede035e2ed77cf1c3878f731ea228971bd349f438178534a9d71b2d33119",
+    "logs/build.log": "254f9819f226c002c1704a423d087158cb0ca35d7fd865b179a116f2f02e100c",
+    "logs/qa-matrix.log": "dd72855a561538aaba307f4789373a2deecc973904828f46599408267bdca881",
+    "logs/qa-shell.log": "2ac4d3449025a8347c1bf990b513fa9c60c20f398768aefbd4033d87a707720e",
+    "logs/qa-models.log": "83671ac86d4133e23b63dcf745669dea85f70520f2f633f70432a86653251fe1"
+  }
+}

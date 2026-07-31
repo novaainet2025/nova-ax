@@ -1,0 +1,156 @@
+{
+  "subject": {
+    "id": "task_4b1w9qEFbE2TrJOW",
+    "status": "completed",
+    "assignee": "cursor-agent",
+    "teamId": "team_tech-port-03-recovery-checkpoint",
+    "responseChars": 1679,
+    "responseSha256": "69afa1dd29a1dcec3071efd121eb7b0c25694028691b23f8a28a315f2f5fde76",
+    "completedAt": "2026-07-31 04:22:04",
+    "verificationStatus": "approved",
+    "workReportId": "wr_a1mj5-8Pl0RksfhJ",
+    "createdAt": "2026-07-31 02:49:10",
+    "updatedAt": "2026-07-31 04:22:04"
+  },
+  "workReport": {
+    "id": "wr_a1mj5-8Pl0RksfhJ",
+    "status": "submitted",
+    "submitted_at": "2026-07-31T04:19:06.802Z",
+    "lateness_minutes": 110,
+    "due_at": "2026-07-31T02:30:00.000Z",
+    "title": null,
+    "body_len": 1679,
+    "body_prefix": "# 2026년 7월 31일 오전 업무보고\n\n- 팀: 03 Recovery Checkpoint\n- 조직 경로: nova-ax/technology-porting/tech-port-03-recovery-checkpoint",
+    "summary_json": "{\"was_missed\":true}",
+    "source_task_id": null,
+    "report_date": "2026-07-31",
+    "report_slot": "am"
+  },
+  "taskCounts7d": {
+    "total": 28,
+    "completed": 19,
+    "failedish": 8,
+    "reviewing": 0,
+    "progressing": 1
+  },
+  "wrCounts7d": {
+    "total": 15,
+    "submitted": 13,
+    "late": 0,
+    "missed": 2,
+    "pending": 0
+  },
+  "axRunsSubject": [
+    {
+      "id": "vrun_292cadb6-2a62-426b-a632-e4c336e75225",
+      "status": "approved",
+      "passed_institutions": 6,
+      "actor_id": "cursor-agent",
+      "created_at": "2026-07-31T04:22:04.535Z"
+    }
+  ],
+  "openLoopsTeam": 0,
+  "openLoopsSubject": 0,
+  "teamLoops": [
+    {
+      "id": "vloop_d622bbc8-c56a-412f-bc0b-f00bfcea0270",
+      "status": "completed",
+      "task_id": "task_audit_tech_port_03",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_26b3cb27-2adc-444a-acb0-18e93d0a02f4",
+      "created_at": "2026-07-30T08:20:45.485Z",
+      "updated_at": "2026-07-30T08:22:08.564Z"
+    }
+  ],
+  "failureLatest": [],
+  "directive": {
+    "id": "vdir_4dcaab9a-30bd-492f-9ce6-ebb4084a7969",
+    "status": "dispatched",
+    "task_id": "task_o2E2exEbMVeU_sas",
+    "work_report_id": "completion_audit_task_4b1w9qEFbE2TrJOW",
+    "subject_task_id": "task_4b1w9qEFbE2TrJOW",
+    "type": "audit_required",
+    "dispatched_at": "2026-07-31T04:22:36.874Z",
+    "attempt_count": 4,
+    "last_error": null
+  },
+  "scope": {
+    "company_id": "org_technology-porting",
+    "team_id": "team_tech-port-03-recovery-checkpoint",
+    "team_name": "03 Recovery Checkpoint",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-31T04:25:16.368Z"
+  },
+  "claims": {
+    "claimsTasks26": true,
+    "claimsCompleted18": true,
+    "claimsFailed8": true,
+    "claimsProgress0": true,
+    "claimsCompletion692": true,
+    "claimsWorkReports": true,
+    "claimsCursorCode100": true,
+    "claimsCodex467": true,
+    "claimsOpencode808": true,
+    "claimsKoreanOnly": true,
+    "claimsNextAction": true
+  },
+  "executions": [
+    {
+      "name": "sqlite3 nco subject task",
+      "exitCode": 0,
+      "durationMs": 12,
+      "commandHash": "c57c4d85d7f51fb85111ebc52be9599829c5de62633e75133e895007ce4e3590",
+      "outputHash": "6c4dc025ea03530b9c60edeeb84c29d268babe2760df68c2b392acc99b671ee0",
+      "outputBytes": 108
+    },
+    {
+      "name": "sqlite3 nco work_report",
+      "exitCode": 0,
+      "durationMs": 9,
+      "commandHash": "a36c936b4a8d7241d7471e8b23906a03dd05241daaff6a30fdc2cc48f205cb40",
+      "outputHash": "8cce839d42a67bff39ccbb54573515b98998d2b5e14bafd90f5edb27ac6666fc",
+      "outputBytes": 65
+    },
+    {
+      "name": "sqlite3 ax verification_runs",
+      "exitCode": 0,
+      "durationMs": 11,
+      "commandHash": "492203170ab7a229b907508de6b70b9a663b5a4b87fd5b0aa9e0c77b00b137cd",
+      "outputHash": "9d9b3d71696d2212d18ee9fad71febe565ac73821c1b10f15db91c7253619492",
+      "outputBytes": 91
+    },
+    {
+      "name": "sqlite3 ax open_loops",
+      "exitCode": 0,
+      "durationMs": 8,
+      "commandHash": "6d4b9a318d5fc764658122414c9612b05098c89687768526b6c3ae46098ea553",
+      "outputHash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "outputBytes": 2
+    },
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 21,
+      "commandHash": "60ec1d62c4a4a5870b73cc8cc96bb13492f2ad797f7337fc54ac6a1055e5e524",
+      "outputHash": "05c22937cf9a405d73d7b3b9e7501d195566307b980c72711081fad6322109ad",
+      "outputBytes": 7507
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 51,
+      "commandHash": "51e1f9a26d20ab662a324e6658dc524d08dd964c6e1ce3c945641a8560c84a2c",
+      "outputHash": "644e965b8e40f7b6b362e0accfa5f5344ae145342131f57f9e72ae305675794e",
+      "outputBytes": 7275
+    },
+    {
+      "name": "curl nco work-reports am",
+      "exitCode": 0,
+      "durationMs": 14,
+      "commandHash": "6f26412f9e14451d627cfbe028473031fb899f763057c047611ea470684a2d94",
+      "outputHash": "ed891886e272a0241bbd437a2542e12594c5614ad2f2fa2ddf7b1ee4797ad5f6",
+      "outputBytes": 355421
+    }
+  ]
+}

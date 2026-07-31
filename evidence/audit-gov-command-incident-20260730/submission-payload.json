@@ -1,0 +1,174 @@
+{
+  "taskId": "task_y2GeDmiqppbfaIMW",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-incident",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+    "expectedSha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+    "status": "final",
+    "publishedAt": "2026-07-30T14:32:30Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-openssl-cross-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T06:00:13.000Z",
+      "evidenceHash": "9fa933a6c269147ce95f9a271378385ef942b40a31905c9296234874ef06e678"
+    }
+  },
+  "measurements": [
+    {
+      "name": "report-claims-unverified-against-nco-db",
+      "unit": "unmatched-assertions",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 14,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-db-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:01:00.750Z",
+        "evidenceHash": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+      }
+    },
+    {
+      "name": "report-claims-verified-against-nco-db",
+      "unit": "matched-assertions",
+      "baseline": 11,
+      "current": 14,
+      "target": 12,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-db-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:01:00.750Z",
+        "evidenceHash": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+      }
+    },
+    {
+      "name": "verifier-mutation-detection-rate",
+      "unit": "cases-passed",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-db-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:01:00.750Z",
+        "evidenceHash": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+      }
+    },
+    {
+      "name": "team-7day-task-completion-rate",
+      "unit": "percent",
+      "baseline": 69.2,
+      "current": 75,
+      "target": 75,
+      "direction": "higher_is_better",
+      "sampleSize": 16,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-db-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:01:00.750Z",
+        "evidenceHash": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "work-report-claim-verification-vs-nco-db",
+      "exitCode": 0,
+      "durationMs": 529,
+      "commandHash": "c6d5de6d289f0314fcb70fa8f54277e26b499c2479cd97071da09496424301f2",
+      "outputHash": "1b3721f8ae9f133249a4243e53222c7c30330cc77881c05450d37f51b6e6e125",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:01:00.750Z",
+        "evidenceHash": "1b3721f8ae9f133249a4243e53222c7c30330cc77881c05450d37f51b6e6e125"
+      }
+    },
+    {
+      "name": "claim-verifier-mutation-negative-control",
+      "exitCode": 0,
+      "durationMs": 1021,
+      "commandHash": "3186507f7300d763d15c6338588560cd5216b4c5783a164dd4c27bedd8bd082a",
+      "outputHash": "39c4df5301573e67234c52d28e1680c23da8193681f6baa11e6f94b32fd8ae3b",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:01:00.750Z",
+        "evidenceHash": "39c4df5301573e67234c52d28e1680c23da8193681f6baa11e6f94b32fd8ae3b"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ca6b84a811ebe1fd2a9aa3702c57b2894de3399ef76f3217e743e2ac0e78834a",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "optimization-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T06:01:41.376Z",
+      "evidenceHash": "ca6b84a811ebe1fd2a9aa3702c57b2894de3399ef76f3217e743e2ac0e78834a"
+    }
+  },
+  "requirements": [
+    {
+      "id": "report-claims-match-nco-database",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+        "1b3721f8ae9f133249a4243e53222c7c30330cc77881c05450d37f51b6e6e125",
+        "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+      ]
+    },
+    {
+      "id": "claim-verifier-detects-injected-mismatch",
+      "satisfied": true,
+      "evidenceHashes": [
+        "39c4df5301573e67234c52d28e1680c23da8193681f6baa11e6f94b32fd8ae3b",
+        "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55"
+      ]
+    },
+    {
+      "id": "artifact-integrity-independently-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9fa933a6c269147ce95f9a271378385ef942b40a31905c9296234874ef06e678",
+        "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55"
+      ]
+    },
+    {
+      "id": "team-kpis-meet-target-without-regression",
+      "satisfied": true,
+      "evidenceHashes": [
+        "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1",
+        "ca6b84a811ebe1fd2a9aa3702c57b2894de3399ef76f3217e743e2ac0e78834a"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "monitor",
+      "producer": "acceptance-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T06:02:18.152Z",
+      "evidenceHash": "c9663dd9d78300794e12365c3d595a3817612c45de8f55a5b580d02ef492ac89"
+    }
+  }
+}

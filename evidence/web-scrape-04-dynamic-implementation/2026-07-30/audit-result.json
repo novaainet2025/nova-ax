@@ -1,0 +1,174 @@
+{
+  "outcome": "approved_6_of_6",
+  "runId": "vrun_77a6fe63-cffe-4bd0-85c0-1a9acce6e160",
+  "receiptId": "vrcpt_3c2b3e44-aafa-4641-bfe8-6443c72f9461",
+  "status": "approved",
+  "passedInstitutions": 6,
+  "evidenceDigest": "d1c11a19ca26394a1d015d7db7f36c130c05141587bbf75efc81828afdb4bf5b",
+  "institutions": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "evidence": {
+    "artifact": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-04-dynamic-implementation-2026-07-30.md",
+    "artifactSha256": "6b7a63d55bb00494ec64d21f653775099e6a6dfc822392e138326a52b603d886",
+    "ncoDb": "/Users/nova-ai/project/nco/db/nco.db",
+    "machineSnapshot": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-04-dynamic-implementation/2026-07-30/machine-snapshot.json",
+    "vitestOutput": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-04-dynamic-implementation/2026-07-30/vitest-output.txt",
+    "pythonOutput": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-04-dynamic-implementation/2026-07-30/scrapling-policy-output.txt",
+    "submissionPayload": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-04-dynamic-implementation/2026-07-30/submission-payload.json"
+  },
+  "before": {
+    "oversight": {
+      "commander": "Supreme Verification Commander",
+      "topPriority": {
+        "rank": 1,
+        "absolute": true,
+        "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+        "ncoPriority": 10
+      },
+      "institutions": [
+        {
+          "id": "inspection",
+          "name": "검사기관",
+          "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+        },
+        {
+          "id": "validation",
+          "name": "검증기관",
+          "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+        },
+        {
+          "id": "measurement",
+          "name": "실측기관",
+          "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+        },
+        {
+          "id": "performance",
+          "name": "성능테스트기관",
+          "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+        },
+        {
+          "id": "optimization",
+          "name": "최적화기관",
+          "mandate": "기준선 대비 개선과 무회귀를 검증"
+        },
+        {
+          "id": "goal",
+          "name": "목표달성 체크기관",
+          "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+        }
+      ],
+      "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+      "totals": {
+        "total": 0,
+        "approved": 0,
+        "rejected": 0,
+        "pending": 0,
+        "consumedReceipts": 0,
+        "activeScopes": 1,
+        "compliantScopes": 0,
+        "unverifiedScopes": 1,
+        "failedScopes": 0,
+        "activeRemediationLoops": 0,
+        "completedRemediationLoops": 0,
+        "exhaustedRemediationLoops": 0,
+        "queuedDirectives": 0,
+        "dispatchedDirectives": 1,
+        "completedDirectives": 0,
+        "cancelledDirectives": 0
+      },
+      "scopes": [],
+      "historicalRejectedRuns": [],
+      "failureQueue": [],
+      "unverifiedScopeQueue": [
+        {
+          "companyId": "org_web-scraping",
+          "teamId": "team_web-scrape-04-dynamic-implementation",
+          "teamName": "04 Dynamic Browser Implementation",
+          "scopeType": "team",
+          "latestStatus": null,
+          "unresolvedFailures": 0,
+          "lastSeenAt": "2026-07-30T11:55:55.076Z"
+        }
+      ],
+      "remediationLoops": [],
+      "nextActions": [],
+      "directives": [
+        {
+          "id": "vdir_3862d60f-3333-480a-a613-af4d7f10d76b",
+          "companyId": "org_web-scraping",
+          "teamId": "team_web-scrape-04-dynamic-implementation",
+          "subjectTaskId": null,
+          "loopId": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "workReportId": "audit_req_org_web-scraping_team_web-scrape-04-dynamic-implementation",
+          "taskId": "task_LthBfI5eTvwMrGqp",
+          "dispatchedAt": "2026-07-30T11:28:26.169Z",
+          "lastError": null,
+          "attemptCount": 4,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        }
+      ],
+      "enforcement": {
+        "mandatory": true,
+        "failClosed": true,
+        "priority": 10,
+        "unverifiedScopes": 1,
+        "coveredByDirectiveOrLoop": 1,
+        "uncoveredScopes": 0,
+        "coverageComplete": true
+      },
+      "runtime": {
+        "scopeRegistryReady": true,
+        "scopeRegistryLastSyncedAt": null,
+        "scopeRegistryCoverage": {
+          "complete": true,
+          "expectedActiveScopes": 0,
+          "registeredActiveScopes": 0,
+          "missingScopes": [],
+          "unexpectedScopes": [],
+          "error": null
+        },
+        "enforcementActive": true
+      }
+    },
+    "loops": []
+  }
+}

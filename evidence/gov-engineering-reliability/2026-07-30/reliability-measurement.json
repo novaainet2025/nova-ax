@@ -1,0 +1,42 @@
+{
+  "schema": "nova-ax.gov-engineering-reliability-measurement.v1",
+  "observedAt": "2026-07-30T05:27:25.445Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-reliability",
+    "taskId": "task_xRquRKC-rQLLSEMA",
+    "actorId": "codex"
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/audit-artifact.json",
+  "artifactSha256": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+  "independentArtifactHashes": {
+    "node": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+    "shasum": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50",
+    "openssl": "8e282889170bf328b336722aca06e945fcbc651fcf55dbd848c1e8e62c3e2b50"
+  },
+  "metric": {
+    "name": "independently-verified-reliability-controls",
+    "unit": "controls",
+    "baseline": 0,
+    "current": 12,
+    "target": 12,
+    "sampleSize": 12,
+    "definition": "Nine file-byte controls plus SQLite integrity, TypeScript build, and verification-suite controls."
+  },
+  "commands": {
+    "build": {
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 3165,
+      "outputSha256": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/build.log"
+    },
+    "verificationSuite": {
+      "command": "npm run test:verification",
+      "exitCode": 0,
+      "durationMs": 3938,
+      "outputSha256": "2e596f215b641af1fa7a4ec0286dfd6c18b482103a7df4816b3090f65c6bb2bd",
+      "outputPath": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-reliability/2026-07-30/verification-suite.log"
+    }
+  }
+}

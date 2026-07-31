@@ -1,0 +1,207 @@
+{
+  "producer": "nova-ax-research-verification-claim-collector",
+  "observedAt": "2026-07-30T20:21:13.866Z",
+  "narrativeSha256": "c5e9a0d527034b3cb7aba96a4e56126846e7171804a2d519ee6216ceec8b4216",
+  "extraction": {
+    "runIds": [
+      "vrun_8a3c12f0-1b2d-4e0a-8f0c-9a0b2d1e3f7a"
+    ],
+    "receiptIds": [
+      "vrcpt_4c2d0f1e-3a0b-4d6e-8a0b-2c3d4e5f6a7b"
+    ],
+    "paths": [
+      "/Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/evidence-bundle.json",
+      "/Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/performance-measurement.json"
+    ],
+    "bindTargets": [
+      "task_7p8j1K56qFPsjc4I"
+    ],
+    "assertsNoOpenLoop": true,
+    "assertsNoRemainingFailure": true
+  },
+  "adjudications": [
+    {
+      "id": "C-run-1",
+      "kind": "identifier",
+      "claim": "report cites verification run vrun_8a3c12f0-1b2d-4e0a-8f0c-9a0b2d1e3f7a",
+      "method": "sqlite:nova-ax.db verification_runs primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-receipt-1",
+      "kind": "identifier",
+      "claim": "report cites verification receipt vrcpt_4c2d0f1e-3a0b-4d6e-8a0b-2c3d4e5f6a7b",
+      "method": "sqlite:nova-ax.db verification_receipts primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-path-1",
+      "kind": "evidence_path",
+      "claim": "report cites evidence path /Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/evidence-bundle.json",
+      "method": "posix filesystem stat()",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false,
+        "byteSize": null
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-path-2",
+      "kind": "evidence_path",
+      "claim": "report cites evidence path /Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/performance-measurement.json",
+      "method": "posix filesystem stat()",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false,
+        "byteSize": null
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-bind-1",
+      "kind": "binding",
+      "claim": "report claims a successful receipt-bound NCO completion for task_7p8j1K56qFPsjc4I",
+      "method": "sqlite:nova-ax.db approved-run + receipt + consumption triple lookup",
+      "expected": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "observed": {
+        "approvedRuns": "0",
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-status-no-remaining-failure",
+      "kind": "status",
+      "claim": "report asserts \"남은 실패: 없음\"",
+      "method": "sqlite:nova-ax.db rejected verification_runs for the subject task",
+      "expected": {
+        "rejectedRuns": 0
+      },
+      "observed": {
+        "rejectedRuns": 1
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-status-no-open-loop",
+      "kind": "status",
+      "claim": "report asserts \"열린 반시드 루프 없음\"",
+      "method": "sqlite:nova-ax.db verification_loops open-status filter for the subject task",
+      "expected": {
+        "openLoops": 0
+      },
+      "observed": {
+        "openLoops": 0
+      },
+      "substantiated": true
+    }
+  ],
+  "unsubstantiated": [
+    {
+      "id": "C-run-1",
+      "kind": "identifier",
+      "claim": "report cites verification run vrun_8a3c12f0-1b2d-4e0a-8f0c-9a0b2d1e3f7a",
+      "method": "sqlite:nova-ax.db verification_runs primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-receipt-1",
+      "kind": "identifier",
+      "claim": "report cites verification receipt vrcpt_4c2d0f1e-3a0b-4d6e-8a0b-2c3d4e5f6a7b",
+      "method": "sqlite:nova-ax.db verification_receipts primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-path-1",
+      "kind": "evidence_path",
+      "claim": "report cites evidence path /Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/evidence-bundle.json",
+      "method": "posix filesystem stat()",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false,
+        "byteSize": null
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-path-2",
+      "kind": "evidence_path",
+      "claim": "report cites evidence path /Users/nova-ai/project/nova-ax/evidence/audit-research-verification/task_7p8j1K56qFPsjc4I/performance-measurement.json",
+      "method": "posix filesystem stat()",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": false,
+        "byteSize": null
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-bind-1",
+      "kind": "binding",
+      "claim": "report claims a successful receipt-bound NCO completion for task_7p8j1K56qFPsjc4I",
+      "method": "sqlite:nova-ax.db approved-run + receipt + consumption triple lookup",
+      "expected": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "observed": {
+        "approvedRuns": "0",
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-status-no-remaining-failure",
+      "kind": "status",
+      "claim": "report asserts \"남은 실패: 없음\"",
+      "method": "sqlite:nova-ax.db rejected verification_runs for the subject task",
+      "expected": {
+        "rejectedRuns": 0
+      },
+      "observed": {
+        "rejectedRuns": 1
+      },
+      "substantiated": false
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "taskId": "pub_6047368069300453881",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "actorId": "sys_auto",
+  "taskType": "content",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/passive-income-reality-check.md",
+    "expectedSha256": "880b661ff44f892a69d236021b856b0803d70223d82da41ed38dc46f298a707f",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "880b661ff44f892a69d236021b856b0803d70223d82da41ed38dc46f298a707f",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-independent-content-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:45:55.134Z",
+      "evidenceHash": "ea9ea634f6418475a37d81e72bc95e2564af608d9d16912c3863ed3d5e811db3"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content_quality_score",
+      "unit": "points",
+      "baseline": 85,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-sns-content-quality-gate",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:45:55.134Z",
+        "evidenceHash": "dee4d2d69e3641299453b56431f1b38dda377d26112d9b86132d70a4ec031c8a"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-sns-required-test-suite",
+      "exitCode": 0,
+      "durationMs": 1754,
+      "commandHash": "39d3036f94a9cc3bc3046a7d5f53186112534d4578c8988b0fb163c0408ece70",
+      "outputHash": "1898c3fe932014f1c046cf86f59584badcd9ea73fd7357a1472f2ba5486ff9f7",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-sns-unittest-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:45:55.134Z",
+        "evidenceHash": "65995e0dd1f8e73364d19d18a2d7026ebd90efe1ca2c64f2daebc5bb501a9c10"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "a4b320ffe3e5daaf6153356f760db005513b5ca3ada849b14899a519063c784c",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-content-quality-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:45:55.134Z",
+      "evidenceHash": "a4b320ffe3e5daaf6153356f760db005513b5ca3ada849b14899a519063c784c"
+    }
+  },
+  "requirements": [
+    {
+      "id": "content-quality-remediation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6678fe3107b9a6d91b0a89f2d288e330a63038b9936a8d5da57d76adbe227bb9",
+        "880b661ff44f892a69d236021b856b0803d70223d82da41ed38dc46f298a707f",
+        "ea9ea634f6418475a37d81e72bc95e2564af608d9d16912c3863ed3d5e811db3",
+        "dee4d2d69e3641299453b56431f1b38dda377d26112d9b86132d70a4ec031c8a",
+        "1898c3fe932014f1c046cf86f59584badcd9ea73fd7357a1472f2ba5486ff9f7",
+        "a4b320ffe3e5daaf6153356f760db005513b5ca3ada849b14899a519063c784c"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-requirement-evidence-binder",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:45:55.134Z",
+      "evidenceHash": "6678fe3107b9a6d91b0a89f2d288e330a63038b9936a8d5da57d76adbe227bb9"
+    }
+  }
+}

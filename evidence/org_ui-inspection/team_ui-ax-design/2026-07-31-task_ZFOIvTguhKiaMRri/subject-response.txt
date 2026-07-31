@@ -1,0 +1,17 @@
+error: NCO 최종 완료 결박은 수행되지 않았습니다. `localhost:6200`과 `localhost:6300` 모두 `curl: (7) Failed to connect ...`, `__HTTP_STATUS=000`입니다.
+
+[Evidence Tier 1] Nova‑AX SQLite·증거 파일 직접 대조:
+
+- runId: `vrun_b764f955-8ce9-4ccc-8481-783823cf030d`
+- 기관 판정: inspection, validation, measurement, performance, optimization, goal 모두 `approved` (6/6)
+- receiptId: `vrcpt_0072c67e-c322-4481-9e80-cea6b6163c3d` (actorId `designer`)
+- loop/attempt: `vloop_d0e92c63-b5ee-4914-bfea-e55818210072` = `completed`; `vattempt_746d4753-a2e7-406d-bf27-bc4c1980a8ee` = `approved`
+- Nova‑AX 완료 이벤트는 이미 `nco-audit-completed:task_Z55VUS68zSp7itqY:1785419910623`로 소비·수락됨.
+
+증거: [machine-probe-output.json](/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/machine-probe-output.json), [final-audit-report.json](/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-30/final-audit-report.json), [Nova‑AX DB](/Users/nova-ai/project/nova-ax/db/nova-ax.db).
+
+unverified/remaining:
+
+- NCO 원본 작업은 현재 `reviewing`, `verificationStatus=pending`, receipt 미기록이며 workflow도 `running`: [NCO DB](/Users/nova-ai/project/nco/db/nco.db).
+- 회사 보고 의무는 10건 중 `submitted=1`, `pending=9`; 따라서 “모든 회사·팀 보고 수신”은 미충족입니다.
+- 서비스 복구 후에만 `POST /api/tasks/task_Z55VUS68zSp7itqY/verification`을 실행·응답 본문으로 최종 `completed`를 검증할 수 있습니다. 이미 소비된 receipt의 재제출 수용 여부는 서비스 불가로 unverified입니다.

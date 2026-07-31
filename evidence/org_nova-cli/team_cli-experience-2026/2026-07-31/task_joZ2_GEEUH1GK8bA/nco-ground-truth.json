@@ -1,0 +1,112 @@
+{
+  "schema": "nova-ax.nco-ground-truth.v1",
+  "observedAt": "2026-07-31T04:06:17.956Z",
+  "evidenceTier": "T1",
+  "source": "/Users/nova-ai/project/nco/db/nco.db",
+  "targetTask": {
+    "id": "task_joZ2_GEEUH1GK8bA",
+    "status": "reviewing",
+    "team_id": "team_cli-experience-2026",
+    "assigned_to": "hermes",
+    "progress": 0,
+    "response": "error: 새 Nova-AX 검증 제출 및 이번 요청의 완료 결박은 수행되지 않았습니다.\n\n[Evidence Tier 1] NCO·Nova-AX SQLite 원본 행을 직접 확인했습니다.\n\n- 이번 요청의 새 runId: 없음\n- 이번 요청의 새 receiptId: 없음\n- MCP 제출 시도 2회: `user cancelled MCP tool call`\n- 로컬 HTTP 제출 경로: `curl: (7) Failed to connect to localhost port 6300 after 0 ms: Couldn't connect to server`\n\n기존 감사 기록(이번 요청에서 생성한 것은 아님):\n\n- runId: `vrun_4512a46f-45cb-4463-9ab0-688669a4f155`\n- 판정: `approved`, 6/6\n- receiptId: `vrcpt_11f86671-fcea-48a0-93b1-1bd18a5eaaea`\n- 기관별: inspection / validation / measurement / performance / optimization / goal — 모두 `passed`\n- 영수증 소비 기록: `vuse_3dfe5fc7-b44a-4b0a-8ccf-5ce36ee96efb`\n- 증거: `/Users/nova-ai/project/nova-ax/db/nova-ax.db`, `verification_runs`, `verification_receipts`, `verification_receipt_consumptions`\n\n반시드 루프:\n\n- loopId: `vloop_898eeda0-6f08-425c-bf06-32aafb3039f0`\n- 상태: `completed`\n- attempt: `vattempt_66e63f7c-9dcc-4987-80fd-246aac0f0191`, `approved`\n- 증거: `/Users/nova-ai/project/nova-ax/db/nova-ax.db`, `verification_loops`, `verification_loop_attempts`\n\n남은 실패/미해결:\n\n- 팀 보고 의무가 완결되지 않았습니다: `wr_Y7xtV7K3SgjecoM3`는 `pending`, 원천 작업 `task_mguHbBzXmuGEGZ9V`는 `queued`.\n- 증거: `/Users/nova-ai/project/nco/db/nco.db`, `work_reports`, `tasks`.\n- 따라서 “모든 회사·팀의 작업 보고 의무 수신”은 미충족입니다.\n- 원본 작업은 NCO DB에서 이미 `completed`이고 기존 receipt는 `vrcpt_1d39f1cd-e183-4df2-8275-a5e8a4306ea3`입니다. 이번 요청의 새 영수증을 원본 완료 이벤트에 결박했다는 주장은 unverified입니다.",
+    "error": null,
+    "metadata_json": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": true,
+      "organizationId": "org_nova-cli",
+      "teamId": "team_cli-experience-2026",
+      "workReportId": "completion_audit_task_0ErbIZXQrrzv8LTC",
+      "workflowRunId": "wfr_cLCE7OARirwWMMaH",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nova-cli",
+      "auditPriority": 10,
+      "requestedProvider": "hermes",
+      "promptGate": {
+        "score": 100
+      },
+      "verificationStatus": "pending",
+      "verificationAuditQueuedAt": "2026-07-31T04:03:53.288Z"
+    },
+    "created_at": "2026-07-31 01:47:34",
+    "updated_at": "2026-07-31 04:03:53",
+    "completed_at": null,
+    "organization_id": "org_nova-cli"
+  },
+  "sourceTask": {
+    "id": "task_0ErbIZXQrrzv8LTC",
+    "status": "completed",
+    "team_id": "team_cli-experience-2026",
+    "assigned_to": "agy",
+    "progress": 0,
+    "response": "status: working — NCO Conductor를 통해 감사 실패 항목 교정을 NCO 워커(합의 모드: hermes, ollama, opencode, agy)에게 위임했습니다(taskId: `task_3ix-lNsBJvyUSmBf`). 저는 NCO AI 팀의 Designer(agy)이므로, 해당 CLI 기능 및 인프라 구현 작업이 완료된 후 최종 T1 증거를 검토하겠습니다. 현재는 수정 사항이 반영되지 않았으므로 아래 항목은 모두 미검증(unverified) 상태입니다.\n\n## 감사 보고\n- **검증 runId**: `vloop_898eeda0-6f08-425c-bf06-32aafb3039f0` (반복: 1)\n- **기관별 판정**: 0/6 승인 (현재 모든 항목 unverified 및 failed 상태)\n- **receiptId**: 미발급 (pending new verification run)\n\n### 남은 실패 (Unverified/Remaining) 및 필요 증거\n1. **advertised-command-surface-has-live-outcome-evidence**: is not satisfied\n   - **증거 경로**: 미확보 (CLI 커맨드 실행 결과 및 stdout/stderr 영수증 필요)\n2. **advertised-models-have-live-inference-receipts**: is not satisfied\n   - **증거 경로**: 미확보 (실제 모델 API 추론 HTTP body 영수증 필요)\n3. **all-mandatory-tests-pass**: is not satisfied\n   - **증거 경로**: 미확보 (전체 테스트 통과 로그 SHA-256 필요)\n4. **ci-and-release-gates-are-enforced**: is not satisfied\n   - **증거 경로**: 미확보 (CI 통과 및 Release Gate 검증 기록 필요)\n5. **installed-cli-is-an-immutable-release-artifact**: is not satisfied\n   - **증거 경로**: 미확보 (Release artifact의 SHA-256 무결성 검증 필요)\n6. **immutable-release-installation**: target not met\n   - **증거 경로**: 미확보 (측정 샘플 필요)\n7. **live-model-inference-receipts**: target not met\n   - **증거 경로**: 미확보 (측정 샘플 필요)\n8. **mandatory-test-pass-count**: target not met\n   - **증거 경로**: 미확보 (측정 샘플 필요)\n9. **no measured improvement over baseline**: optimization failed\n   - **증거 경로**: 미확보 (성능 개선 및 baseline 비교 결과 필요)\n10. **regression guard did not pass**: optimization failed\n    - **증거 경로**: 미확보 (Regression guard 통과 결과 필요)\n11. **full-mandatory-qa-suite**: exitCode 1\n    - **증거 경로**: 미확보 (QA Suite exitCode 0 및 소요 시간 증명 필요)\n\n> [Evidence Tier 4] LLM 상태 추적(NCO Conductor 응답)에 기반하여 작성되었습니다. 실질적인 T1 지상 진실(파일 변경 및 테스트 통과 로그)은 NCO 워커 합의가 완료된 이후에 수집될 예정입니다.",
+    "error": null,
+    "metadata_json": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": true,
+      "organizationId": "org_nova-cli",
+      "teamId": "team_cli-experience-2026",
+      "workReportId": "remediation_vloop_898eeda0-6f08-425c-bf06-32aafb3039f0_1",
+      "workflowRunId": "wfr_AI7mbZL9GMJho7NV",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nova-cli",
+      "auditPriority": 10,
+      "requestedProvider": "codex",
+      "promptGate": {
+        "score": 100
+      },
+      "attemptedAgents": [
+        "codex",
+        "agy"
+      ],
+      "reassignedFrom": "codex",
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-30T23:19:02.443Z",
+      "verificationReceiptId": "vrcpt_1d39f1cd-e183-4df2-8275-a5e8a4306ea3",
+      "verificationApprovedAt": "2026-07-30T23:21:31.980Z"
+    },
+    "created_at": "2026-07-30 13:04:07",
+    "updated_at": "2026-07-30 23:21:31",
+    "completed_at": "2026-07-30 23:21:31",
+    "organization_id": "org_nova-cli"
+  },
+  "workReport": {
+    "id": "wr_Y7xtV7K3SgjecoM3",
+    "report_date": "2026-07-31",
+    "report_slot": "am",
+    "subject_kind": "team",
+    "subject_id": "team_cli-experience-2026",
+    "organization_id": "org_nova-cli",
+    "team_id": "team_cli-experience-2026",
+    "org_path": "nova-ax/nova-cli/cli-design",
+    "source_task_id": "task_mguHbBzXmuGEGZ9V",
+    "status": "missed",
+    "due_at": "2026-07-31T02:30:00.000Z",
+    "submitted_at": null,
+    "title": null,
+    "body_md": null,
+    "summary_json": null,
+    "created_at": "2026-07-30 23:28:36",
+    "updated_at": "2026-07-31 03:00:18",
+    "report_kind": "work",
+    "redispatch_attempts": 3,
+    "next_redispatch_at": "2026-07-31 01:15:57"
+  },
+  "reportTask": {
+    "id": "task_mguHbBzXmuGEGZ9V",
+    "status": "queued",
+    "team_id": "team_cli-experience-2026",
+    "assigned_to": "claude-code",
+    "progress": 0,
+    "response": null,
+    "error": null,
+    "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"allowProviderFailover\":true,\"workReportId\":\"wr_Y7xtV7K3SgjecoM3\",\"subjectKind\":\"team\",\"subjectId\":\"team_cli-experience-2026\",\"organizationId\":\"org_nova-cli\",\"teamId\":\"team_cli-experience-2026\",\"workflowRunId\":\"wfr_WhrKtwL25X7U2rSK\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_nova-cli\",\"auditPriority\":10,\"requestedProvider\":\"claude-code\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true}}",
+    "created_at": "2026-07-31 00:55:57",
+    "updated_at": "2026-07-31 03:40:36",
+    "completed_at": null,
+    "organization_id": "org_nova-cli"
+  },
+  "reportingObligationReceived": false
+}

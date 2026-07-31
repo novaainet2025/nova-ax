@@ -1,0 +1,895 @@
+{
+  "schema": "nova-ax/audit-evidence-bundle/1",
+  "observedAt": "2026-07-31T00:40:35.361Z",
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ai-interaction-design",
+    "subjectTaskId": "task_WO90iqBARiCEBEZq",
+    "actorId": "claude-code"
+  },
+  "subjectIsAuditReport": true,
+  "reportObservationInstant": "2026-07-30T17:54:21.324Z",
+  "groundTruthSources": [
+    {
+      "id": "sqlite3-nova-ax-db",
+      "path": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+    },
+    {
+      "id": "sqlite3-nco-db",
+      "path": "/Users/nova-ai/project/nco/db/nco.db"
+    },
+    {
+      "id": "nco-http-6200",
+      "url": "http://127.0.0.1:6200"
+    },
+    {
+      "id": "nova-ax-http-6300",
+      "url": "http://127.0.0.1:6300"
+    },
+    {
+      "id": "pm2-supervisor",
+      "command": "pm2 jlist"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "verification run vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6 exists, status approved, 6/6, scope org_ui-inspection/team_ui-ai-interaction-design",
+      "verdict": "upheld",
+      "groundTruth": {
+        "id": "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6",
+        "task_id": "task_AHyCSPQjRaQjSTZY",
+        "company_id": "org_ui-inspection",
+        "team_id": "team_ui-ai-interaction-design",
+        "actor_id": "claude-code",
+        "task_type": "software",
+        "status": "approved",
+        "passed_institutions": 6,
+        "evidence_digest": "58540b6fd1df4d3cc3f24ce79d86bde44a26efcd3e38c98e08d40247c5e3c721",
+        "created_at": "2026-07-30T17:53:44.221Z"
+      },
+      "source": "SELECT prior run row"
+    },
+    {
+      "id": "C02",
+      "claim": "receipt vrcpt_cbd66e19-451d-4f51-9784-073e054693b3 was issued for that run",
+      "verdict": "upheld",
+      "groundTruth": {
+        "id": "vrcpt_cbd66e19-451d-4f51-9784-073e054693b3",
+        "run_id": "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6",
+        "task_id": "task_AHyCSPQjRaQjSTZY",
+        "company_id": "org_ui-inspection",
+        "team_id": "team_ui-ai-interaction-design",
+        "actor_id": "claude-code",
+        "evidence_digest": "58540b6fd1df4d3cc3f24ce79d86bde44a26efcd3e38c98e08d40247c5e3c721",
+        "issued_at": "2026-07-30T17:53:44.221Z"
+      },
+      "source": "SELECT prior receipt row"
+    },
+    {
+      "id": "C03",
+      "claim": "evidenceDigest 58540b6fd1df… is the digest of both run and receipt",
+      "verdict": "upheld",
+      "groundTruth": {
+        "run": "58540b6fd1df4d3cc3f24ce79d86bde44a26efcd3e38c98e08d40247c5e3c721",
+        "receipt": "58540b6fd1df4d3cc3f24ce79d86bde44a26efcd3e38c98e08d40247c5e3c721"
+      },
+      "source": "SELECT prior run row"
+    },
+    {
+      "id": "C04",
+      "claim": "receipt was consumed as vuse_8a696fd7-8608-4e95-935e-6231572dba0d at 2026-07-30T17:54:21.324Z",
+      "verdict": "upheld",
+      "groundTruth": {
+        "id": "vuse_8a696fd7-8608-4e95-935e-6231572dba0d",
+        "receipt_id": "vrcpt_cbd66e19-451d-4f51-9784-073e054693b3",
+        "event_id": "nco-audit-approved:task_AHyCSPQjRaQjSTZY:1785434061289",
+        "consumed_at": "2026-07-30T17:54:21.324Z"
+      },
+      "source": "SELECT prior consumption row"
+    },
+    {
+      "id": "C05",
+      "claim": "audit directive vdir_75436518-4f07-4e24-9a3f-e538ee5a1dfc reached status completed",
+      "verdict": "upheld",
+      "groundTruth": {
+        "id": "vdir_75436518-4f07-4e24-9a3f-e538ee5a1dfc",
+        "task_id": "task_WO90iqBARiCEBEZq",
+        "subject_task_id": "task_AHyCSPQjRaQjSTZY",
+        "company_id": "org_ui-inspection",
+        "team_id": "team_ui-ai-interaction-design",
+        "status": "completed",
+        "type": "audit_required",
+        "created_at": "2026-07-30T16:23:04.854Z",
+        "updated_at": "2026-07-30T17:53:44.221Z"
+      },
+      "source": "SELECT directive row"
+    },
+    {
+      "id": "C06",
+      "claim": "all six institutions passed with zero failures",
+      "verdict": "upheld",
+      "groundTruth": [
+        {
+          "institution": "inspection",
+          "passed": true,
+          "failures": 0
+        },
+        {
+          "institution": "validation",
+          "passed": true,
+          "failures": 0
+        },
+        {
+          "institution": "measurement",
+          "passed": true,
+          "failures": 0
+        },
+        {
+          "institution": "performance",
+          "passed": true,
+          "failures": 0
+        },
+        {
+          "institution": "optimization",
+          "passed": true,
+          "failures": 0
+        },
+        {
+          "institution": "goal",
+          "passed": true,
+          "failures": 0
+        }
+      ],
+      "source": "SELECT prior run results_json"
+    },
+    {
+      "id": "C07",
+      "claim": "at report time the scope held 5 runs, 5 approved, 0 rejected",
+      "verdict": "upheld_at_observation",
+      "groundTruth": {
+        "atReportTime": {
+          "total": 5,
+          "approved": 5,
+          "rejected": 0
+        },
+        "now": {
+          "total": 10,
+          "approved": 9,
+          "rejected": 1
+        }
+      },
+      "source": "SELECT team scope runs"
+    },
+    {
+      "id": "C08",
+      "claim": "the team had zero verification_loops rows",
+      "verdict": "upheld_at_observation_superseded",
+      "groundTruth": {
+        "atReportTime": 0,
+        "now": 1,
+        "loops": [
+          {
+            "id": "vloop_d6ffb967-e833-4b82-b0da-f564118b4e46",
+            "task_id": "task_w2PcbJd836780k06",
+            "source_actor_id": "agy",
+            "status": "completed",
+            "created_at": "2026-07-30T23:27:22.570Z",
+            "updated_at": "2026-07-31T00:31:44.076Z"
+          }
+        ]
+      },
+      "source": "SELECT team scope loops"
+    },
+    {
+      "id": "C09",
+      "claim": "all 14 collector executions of the prior cycle exited 0",
+      "verdict": "upheld",
+      "groundTruth": "prior collection-summary.json",
+      "source": "shasum -a 256 prior binding artifacts"
+    },
+    {
+      "id": "C10",
+      "claim": "50 team work-result records and 18 deliverables were collected",
+      "verdict": "upheld_at_observation_superseded",
+      "groundTruth": {
+        "claimedAtReportTime": 50,
+        "teamTasksNow": 73,
+        "histogram": [
+          {
+            "status": "cancelled",
+            "n": 30
+          },
+          {
+            "status": "failed",
+            "n": 19
+          },
+          {
+            "status": "completed",
+            "n": 12
+          },
+          {
+            "status": "queued",
+            "n": 6
+          },
+          {
+            "status": "reviewing",
+            "n": 3
+          },
+          {
+            "status": "timed_out",
+            "n": 3
+          }
+        ]
+      },
+      "source": "SELECT team task status histogram"
+    },
+    {
+      "id": "C11",
+      "claim": "prior target deliverable was 3253 bytes",
+      "verdict": "upheld",
+      "groundTruth": {
+        "measuredBytesNow": 3253,
+        "claimed": 3253,
+        "chars": 2122
+      },
+      "source": "SELECT nco prior target response body"
+    },
+    {
+      "id": "C12",
+      "claim": "task_AHyCSPQjRaQjSTZY status is cancelled and both sources agree",
+      "verdict": "upheld",
+      "groundTruth": {
+        "sqlite": "cancelled",
+        "http": "cancelled"
+      },
+      "source": "SELECT nco prior target row"
+    },
+    {
+      "id": "C13",
+      "claim": "the prior target had no earlier verification run; the 4 prior scope runs belonged to other tasks",
+      "verdict": "upheld",
+      "groundTruth": {
+        "runsForTarget": [
+          "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6"
+        ],
+        "earlierScopeRuns": [
+          "vrun_1fb75917-15fa-482f-b212-88c848ccc285:task_TP92niGodDS1v5Qj",
+          "vrun_710b896f-8f70-47ac-b8eb-ca15f9369ac4:task_ui_ai_audit_1",
+          "vrun_95bd4d92-d95f-4e4e-b93c-a9ff28929037:task_ui_ai_audit_2",
+          "vrun_5613d4f8-c723-4992-a24b-c40976879ab0:task_wh8zk8d9NjmytbAf"
+        ]
+      },
+      "source": "SELECT team scope runs"
+    },
+    {
+      "id": "C14",
+      "claim": "NCO binding returned 409 task_not_waiting_for_verification (status=cancelled)",
+      "verdict": "upheld",
+      "groundTruth": "{\"error\":\"task_not_waiting_for_verification\",\"status\":\"cancelled\"}\nHTTP 409",
+      "source": "cat prior nco binding response"
+    },
+    {
+      "id": "C15",
+      "claim": "org_ui-inspection had 0 work reports (of 2185 system-wide)",
+      "verdict": "upheld_at_observation_superseded",
+      "groundTruth": {
+        "atReportTime": 0,
+        "now": 10,
+        "submittedNow": 1,
+        "systemWideNow": 2287,
+        "claimedSystemWide": 2185,
+        "firstCreatedAt": "2026-07-30 23:28:36"
+      },
+      "source": "SELECT org work reports"
+    },
+    {
+      "id": "C16",
+      "claim": "70% of team tasks ended cancelled/failed/timed_out",
+      "verdict": "upheld",
+      "groundTruth": {
+        "total": 73,
+        "unsuccessful": 52,
+        "ratio": 0.7123
+      },
+      "source": "SELECT team task status histogram"
+    },
+    {
+      "id": "C17",
+      "claim": "the receipt consumption was performed by the NCO gateway's own code path",
+      "verdict": "contradicted",
+      "groundTruth": {
+        "consumptionEventId": "nco-audit-approved:task_AHyCSPQjRaQjSTZY:1785434061289",
+        "ncoGatewayResponse": "{\"error\":\"task_not_waiting_for_verification\",\"status\":\"cancelled\"}\nHTTP 409",
+        "locallyAuthoredRequestId": "nco-audit-approved:task_AHyCSPQjRaQjSTZY:1785434061289",
+        "locallyAuthoredAgentId": "claude-code",
+        "locallyAuthoredAgentName": "ollama",
+        "note": "event_id carries the gateway prefix but the gateway refused the call with 409; the request body was authored by the audit harness itself."
+      },
+      "source": "shasum -a 256 prior binding artifacts"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "title": "gateway-prefixed event_id was authored by the audit harness, not the NCO gateway",
+      "detail": "Consumption vuse_8a696fd7-8608-4e95-935e-6231572dba0d carries event_id \"nco-audit-approved:task_AHyCSPQjRaQjSTZY:1785434061289\", whose \"nco-audit-approved:\" prefix is the documented signature of the NCO gateway's internal binding path. Ground truth contradicts that attribution: the gateway refused the request with {\"error\":\"task_not_waiting_for_verification\",\"status\":\"cancelled\"}\nHTTP 409, and /Users/nova-ai/project/nova-ax/evidence/audit-ui-inspection-ai-interaction-20260731/consumption-request.json shows the identical id was composed locally by the audit harness (agentId=claude-code, agentName=ollama). The prefix-based provenance check therefore yields a false positive."
+    },
+    {
+      "id": "F2",
+      "severity": "high",
+      "title": "4 of 10 scope runs were approved on degenerate placeholder digests",
+      "detail": "Runs vrun_7fe7fbc6-a50b-42c5-b563-23ccc9da164b (sys_auto, approved); vrun_396ff47b-d192-40e1-b50c-6559f6cea64a (sys_auto, approved); vrun_95bd4d92-d95f-4e4e-b93c-a9ff28929037 (sys_auto, approved); vrun_710b896f-8f70-47ac-b8eb-ca15f9369ac4 (sys_auto, approved) contain 64-character hex strings whose characters are all identical (e.g. 1111…, 2222…), which cannot be the SHA-256 of any observed bytes. All 4 are approved 6/6."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "title": "6 of 9 scope receipts are never consumed",
+      "detail": "Unconsumed receipts: vrcpt_737ce6f0-dd60-4906-97af-9b4c4750a018 (designer); vrcpt_1c4fa671-8000-45bd-9c1c-b4265e276778 (sys_auto); vrcpt_f60c8aa2-ffe6-4232-a714-4d40c77cb335 (sys_auto); vrcpt_7765525d-a123-4695-86a7-490497f5fe4e (designer); vrcpt_4746863d-4d38-4572-89e1-ec41f9482397 (sys_auto); vrcpt_7e1ae6b5-d71c-4783-845a-e7ba7c977673 (sys_auto). Approvals are produced without a corresponding completion binding."
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "title": "assertion C08 has been superseded since the report was written",
+      "detail": "The team had 0 verification_loops rows at 2026-07-30T17:54:21.324Z; it now has 1 (vloop_d6ffb967-e833-4b82-b0da-f564118b4e46:completed)."
+    },
+    {
+      "id": "F5",
+      "severity": "informational",
+      "title": "the report's top-priority defect (zero work reports) has since been remediated",
+      "detail": "org_ui-inspection held 0 work reports at report time and holds 10 now (first created 2026-07-30 23:28:36), of which 1 is submitted and 9 are pending."
+    },
+    {
+      "id": "F6",
+      "severity": "medium",
+      "title": "team task failure rate remains at 71.2%",
+      "detail": "52 of 73 team tasks ended cancelled/failed/timed_out. The prior report disclosed this and it has not improved."
+    },
+    {
+      "id": "F7",
+      "severity": "informational",
+      "title": "the subject task itself is still awaiting its own completion binding",
+      "detail": "task_WO90iqBARiCEBEZq is status=reviewing with 0 verification run(s) of its own, which is why this audit directive exists."
+    }
+  ],
+  "digestScan": [
+    {
+      "runId": "vrun_084916b9-a4a0-4874-955a-7363a9cab151",
+      "actorId": "agy",
+      "status": "approved",
+      "taskId": "task_w2PcbJd836780k06",
+      "hashCount": 14,
+      "degenerateCount": 0,
+      "degenerate": []
+    },
+    {
+      "runId": "vrun_abd43aed-4960-4fcd-bd9f-e23c8e00ba2e",
+      "actorId": "claude-code",
+      "status": "approved",
+      "taskId": "task_zdssa2pbQXMzsp5d",
+      "hashCount": 14,
+      "degenerateCount": 0,
+      "degenerate": []
+    },
+    {
+      "runId": "vrun_c4de8630-1a51-4bbb-b26f-8f08cd118803",
+      "actorId": "agy",
+      "status": "rejected",
+      "taskId": "task_w2PcbJd836780k06",
+      "hashCount": 0,
+      "degenerateCount": 0,
+      "degenerate": []
+    },
+    {
+      "runId": "vrun_7fe7fbc6-a50b-42c5-b563-23ccc9da164b",
+      "actorId": "sys_auto",
+      "status": "approved",
+      "taskId": "task_RKKLAOG4wqzhyK3F",
+      "hashCount": 6,
+      "degenerateCount": 5,
+      "degenerate": [
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "4444444444444444444444444444444444444444444444444444444444444444",
+        "5555555555555555555555555555555555555555555555555555555555555555",
+        "6666666666666666666666666666666666666666666666666666666666666666"
+      ]
+    },
+    {
+      "runId": "vrun_396ff47b-d192-40e1-b50c-6559f6cea64a",
+      "actorId": "sys_auto",
+      "status": "approved",
+      "taskId": "task_RKKLAOG4wqzhyK3F",
+      "hashCount": 6,
+      "degenerateCount": 5,
+      "degenerate": [
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "4444444444444444444444444444444444444444444444444444444444444444",
+        "5555555555555555555555555555555555555555555555555555555555555555",
+        "6666666666666666666666666666666666666666666666666666666666666666"
+      ]
+    },
+    {
+      "runId": "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6",
+      "actorId": "claude-code",
+      "status": "approved",
+      "taskId": "task_AHyCSPQjRaQjSTZY",
+      "hashCount": 12,
+      "degenerateCount": 0,
+      "degenerate": []
+    },
+    {
+      "runId": "vrun_5613d4f8-c723-4992-a24b-c40976879ab0",
+      "actorId": "designer",
+      "status": "approved",
+      "taskId": "task_wh8zk8d9NjmytbAf",
+      "hashCount": 11,
+      "degenerateCount": 0,
+      "degenerate": []
+    },
+    {
+      "runId": "vrun_95bd4d92-d95f-4e4e-b93c-a9ff28929037",
+      "actorId": "sys_auto",
+      "status": "approved",
+      "taskId": "task_ui_ai_audit_2",
+      "hashCount": 6,
+      "degenerateCount": 5,
+      "degenerate": [
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "4444444444444444444444444444444444444444444444444444444444444444",
+        "5555555555555555555555555555555555555555555555555555555555555555",
+        "6666666666666666666666666666666666666666666666666666666666666666"
+      ]
+    },
+    {
+      "runId": "vrun_710b896f-8f70-47ac-b8eb-ca15f9369ac4",
+      "actorId": "sys_auto",
+      "status": "approved",
+      "taskId": "task_ui_ai_audit_1",
+      "hashCount": 6,
+      "degenerateCount": 5,
+      "degenerate": [
+        "1111111111111111111111111111111111111111111111111111111111111111",
+        "2222222222222222222222222222222222222222222222222222222222222222",
+        "4444444444444444444444444444444444444444444444444444444444444444",
+        "5555555555555555555555555555555555555555555555555555555555555555",
+        "6666666666666666666666666666666666666666666666666666666666666666"
+      ]
+    },
+    {
+      "runId": "vrun_1fb75917-15fa-482f-b212-88c848ccc285",
+      "actorId": "designer",
+      "status": "approved",
+      "taskId": "task_TP92niGodDS1v5Qj",
+      "hashCount": 6,
+      "degenerateCount": 0,
+      "degenerate": []
+    }
+  ],
+  "ledger": {
+    "priorRun": {
+      "id": "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6",
+      "task_id": "task_AHyCSPQjRaQjSTZY",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ai-interaction-design",
+      "actor_id": "claude-code",
+      "task_type": "software",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "58540b6fd1df4d3cc3f24ce79d86bde44a26efcd3e38c98e08d40247c5e3c721",
+      "created_at": "2026-07-30T17:53:44.221Z"
+    },
+    "priorReceipt": {
+      "id": "vrcpt_cbd66e19-451d-4f51-9784-073e054693b3",
+      "run_id": "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6",
+      "task_id": "task_AHyCSPQjRaQjSTZY",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ai-interaction-design",
+      "actor_id": "claude-code",
+      "evidence_digest": "58540b6fd1df4d3cc3f24ce79d86bde44a26efcd3e38c98e08d40247c5e3c721",
+      "issued_at": "2026-07-30T17:53:44.221Z"
+    },
+    "priorUse": {
+      "id": "vuse_8a696fd7-8608-4e95-935e-6231572dba0d",
+      "receipt_id": "vrcpt_cbd66e19-451d-4f51-9784-073e054693b3",
+      "event_id": "nco-audit-approved:task_AHyCSPQjRaQjSTZY:1785434061289",
+      "consumed_at": "2026-07-30T17:54:21.324Z"
+    },
+    "directive": {
+      "id": "vdir_75436518-4f07-4e24-9a3f-e538ee5a1dfc",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "subject_task_id": "task_AHyCSPQjRaQjSTZY",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ai-interaction-design",
+      "status": "completed",
+      "type": "audit_required",
+      "created_at": "2026-07-30T16:23:04.854Z",
+      "updated_at": "2026-07-30T17:53:44.221Z"
+    },
+    "scopeRuns": [
+      {
+        "id": "vrun_1fb75917-15fa-482f-b212-88c848ccc285",
+        "task_id": "task_TP92niGodDS1v5Qj",
+        "actor_id": "designer",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T13:27:18.551Z"
+      },
+      {
+        "id": "vrun_710b896f-8f70-47ac-b8eb-ca15f9369ac4",
+        "task_id": "task_ui_ai_audit_1",
+        "actor_id": "sys_auto",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T13:30:08.106Z"
+      },
+      {
+        "id": "vrun_95bd4d92-d95f-4e4e-b93c-a9ff28929037",
+        "task_id": "task_ui_ai_audit_2",
+        "actor_id": "sys_auto",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T13:32:48.803Z"
+      },
+      {
+        "id": "vrun_5613d4f8-c723-4992-a24b-c40976879ab0",
+        "task_id": "task_wh8zk8d9NjmytbAf",
+        "actor_id": "designer",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T15:30:19.094Z"
+      },
+      {
+        "id": "vrun_29be6bc7-5bcf-475b-80bd-6878e1d6bbc6",
+        "task_id": "task_AHyCSPQjRaQjSTZY",
+        "actor_id": "claude-code",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T17:53:44.221Z"
+      },
+      {
+        "id": "vrun_396ff47b-d192-40e1-b50c-6559f6cea64a",
+        "task_id": "task_RKKLAOG4wqzhyK3F",
+        "actor_id": "sys_auto",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T18:17:25.466Z"
+      },
+      {
+        "id": "vrun_7fe7fbc6-a50b-42c5-b563-23ccc9da164b",
+        "task_id": "task_RKKLAOG4wqzhyK3F",
+        "actor_id": "sys_auto",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T18:17:39.182Z"
+      },
+      {
+        "id": "vrun_c4de8630-1a51-4bbb-b26f-8f08cd118803",
+        "task_id": "task_w2PcbJd836780k06",
+        "actor_id": "agy",
+        "status": "rejected",
+        "passed_institutions": 0,
+        "created_at": "2026-07-30T23:27:22.568Z"
+      },
+      {
+        "id": "vrun_abd43aed-4960-4fcd-bd9f-e23c8e00ba2e",
+        "task_id": "task_zdssa2pbQXMzsp5d",
+        "actor_id": "claude-code",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-31T00:30:38.739Z"
+      },
+      {
+        "id": "vrun_084916b9-a4a0-4874-955a-7363a9cab151",
+        "task_id": "task_w2PcbJd836780k06",
+        "actor_id": "agy",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-31T00:31:18.622Z"
+      }
+    ],
+    "scopeLoops": [
+      {
+        "id": "vloop_d6ffb967-e833-4b82-b0da-f564118b4e46",
+        "task_id": "task_w2PcbJd836780k06",
+        "source_actor_id": "agy",
+        "status": "completed",
+        "created_at": "2026-07-30T23:27:22.570Z",
+        "updated_at": "2026-07-31T00:31:44.076Z"
+      }
+    ],
+    "scopeReceipts": [
+      {
+        "receipt_id": "vrcpt_737ce6f0-dd60-4906-97af-9b4c4750a018",
+        "actor_id": "designer",
+        "task_id": "task_TP92niGodDS1v5Qj",
+        "issued_at": "2026-07-30T13:27:18.551Z",
+        "use_id": null,
+        "event_id": null,
+        "consumed_at": null
+      },
+      {
+        "receipt_id": "vrcpt_1c4fa671-8000-45bd-9c1c-b4265e276778",
+        "actor_id": "sys_auto",
+        "task_id": "task_ui_ai_audit_1",
+        "issued_at": "2026-07-30T13:30:08.106Z",
+        "use_id": null,
+        "event_id": null,
+        "consumed_at": null
+      },
+      {
+        "receipt_id": "vrcpt_f60c8aa2-ffe6-4232-a714-4d40c77cb335",
+        "actor_id": "sys_auto",
+        "task_id": "task_ui_ai_audit_2",
+        "issued_at": "2026-07-30T13:32:48.803Z",
+        "use_id": null,
+        "event_id": null,
+        "consumed_at": null
+      },
+      {
+        "receipt_id": "vrcpt_7765525d-a123-4695-86a7-490497f5fe4e",
+        "actor_id": "designer",
+        "task_id": "task_wh8zk8d9NjmytbAf",
+        "issued_at": "2026-07-30T15:30:19.094Z",
+        "use_id": null,
+        "event_id": null,
+        "consumed_at": null
+      },
+      {
+        "receipt_id": "vrcpt_cbd66e19-451d-4f51-9784-073e054693b3",
+        "actor_id": "claude-code",
+        "task_id": "task_AHyCSPQjRaQjSTZY",
+        "issued_at": "2026-07-30T17:53:44.221Z",
+        "use_id": "vuse_8a696fd7-8608-4e95-935e-6231572dba0d",
+        "event_id": "nco-audit-approved:task_AHyCSPQjRaQjSTZY:1785434061289",
+        "consumed_at": "2026-07-30T17:54:21.324Z"
+      },
+      {
+        "receipt_id": "vrcpt_4746863d-4d38-4572-89e1-ec41f9482397",
+        "actor_id": "sys_auto",
+        "task_id": "task_RKKLAOG4wqzhyK3F",
+        "issued_at": "2026-07-30T18:17:25.466Z",
+        "use_id": null,
+        "event_id": null,
+        "consumed_at": null
+      },
+      {
+        "receipt_id": "vrcpt_7e1ae6b5-d71c-4783-845a-e7ba7c977673",
+        "actor_id": "sys_auto",
+        "task_id": "task_RKKLAOG4wqzhyK3F",
+        "issued_at": "2026-07-30T18:17:39.182Z",
+        "use_id": null,
+        "event_id": null,
+        "consumed_at": null
+      },
+      {
+        "receipt_id": "vrcpt_902e65ab-5d29-4a6f-9b14-f6a223a4f418",
+        "actor_id": "claude-code",
+        "task_id": "task_zdssa2pbQXMzsp5d",
+        "issued_at": "2026-07-31T00:30:38.739Z",
+        "use_id": "vuse_5655f782-57cd-42a4-9a6f-d2d308cb3fab",
+        "event_id": "nco-audit-approved:task_zdssa2pbQXMzsp5d:1785457847105",
+        "consumed_at": "2026-07-31T00:30:47.108Z"
+      },
+      {
+        "receipt_id": "vrcpt_0fb9846a-008f-4582-bb20-6c3ef50ac209",
+        "actor_id": "agy",
+        "task_id": "task_w2PcbJd836780k06",
+        "issued_at": "2026-07-31T00:31:18.622Z",
+        "use_id": "vuse_1d809c6e-c6a7-48ad-9fe7-8b6597f24eee",
+        "event_id": "nco-audit-approved:task_w2PcbJd836780k06:1785457939582",
+        "consumed_at": "2026-07-31T00:32:19.666Z"
+      }
+    ],
+    "subjectRuns": []
+  },
+  "ncoState": {
+    "subjectRow": {
+      "id": "task_WO90iqBARiCEBEZq",
+      "status": "reviewing",
+      "team_id": "team_ui-ai-interaction-design",
+      "assigned_to": "claude-code",
+      "created_at": "2026-07-30 16:51:35",
+      "updated_at": "2026-07-31 00:32:50",
+      "completed_at": null,
+      "response_chars": 3447
+    },
+    "subjectHttpStatus": "reviewing",
+    "priorTargetRow": {
+      "id": "task_AHyCSPQjRaQjSTZY",
+      "status": "cancelled",
+      "team_id": "team_ui-ai-interaction-design",
+      "assigned_to": "ollama",
+      "created_at": "2026-07-30 16:15:43",
+      "completed_at": null,
+      "response_chars": 2122
+    },
+    "priorTargetHttpStatus": "cancelled",
+    "teamTaskHistogram": [
+      {
+        "status": "cancelled",
+        "n": 30
+      },
+      {
+        "status": "failed",
+        "n": 19
+      },
+      {
+        "status": "completed",
+        "n": 12
+      },
+      {
+        "status": "queued",
+        "n": 6
+      },
+      {
+        "status": "reviewing",
+        "n": 3
+      },
+      {
+        "status": "timed_out",
+        "n": 3
+      }
+    ],
+    "workReports": [
+      {
+        "id": "wr_KFdHfv0g4lJsmp5x",
+        "team_id": null,
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_1ZfLoMaxQxbisYnB",
+        "team_id": "team_ui-e2e-verification",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_PEqMteh-O8VC80YK",
+        "team_id": "team_ui-audit-approval",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_mw_jzxljStKO8W75",
+        "team_id": "team_ui-visual-regression",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_2iYppPPAH5DnmN2W",
+        "team_id": "team_ui-accessibility",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_U7MZKoDhzbt8yqk0",
+        "team_id": "team_ui-visual-design",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_srmQOMYuhWrSLEhf",
+        "team_id": "team_ui-function-design",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_N6HPUQiVuPLl47vr",
+        "team_id": "team_ui-ai-interaction-design",
+        "status": "submitted",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": "2026-07-30T23:28:59.772Z"
+      },
+      {
+        "id": "wr_3xLWHxZ7xtJ_fKYp",
+        "team_id": "team_ui-ax-design",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      },
+      {
+        "id": "wr_vNMOB6bBcKDBeQkr",
+        "team_id": "team_ui-ux-design",
+        "status": "pending",
+        "created_at": "2026-07-30 23:28:36",
+        "submitted_at": null
+      }
+    ],
+    "workReportsSystemWide": 2287
+  },
+  "oversightTotals": {
+    "total": 483,
+    "approved": 324,
+    "rejected": 159,
+    "pending": 0,
+    "consumedReceipts": 219,
+    "activeScopes": 101,
+    "compliantScopes": 94,
+    "unverifiedScopes": 7,
+    "failedScopes": 4,
+    "activeRemediationLoops": 10,
+    "completedRemediationLoops": 85,
+    "exhaustedRemediationLoops": 0,
+    "queuedDirectives": 60,
+    "dispatchedDirectives": 68,
+    "completedDirectives": 252,
+    "cancelledDirectives": 0
+  },
+  "processSupervisor": [
+    {
+      "name": "nova-scheduler",
+      "status": "online",
+      "restarts": 0,
+      "uptime": 1785365470988
+    },
+    {
+      "name": "nova-dashboard",
+      "status": "online",
+      "restarts": 0,
+      "uptime": 1785365470994
+    },
+    {
+      "name": "nco-dashboard-vite",
+      "status": "online",
+      "restarts": 1,
+      "uptime": 1785404493358
+    },
+    {
+      "name": "nco-bridge-manager",
+      "status": "online",
+      "restarts": 0,
+      "uptime": 1785366650547
+    },
+    {
+      "name": "nova-ax",
+      "status": "online",
+      "restarts": 23,
+      "uptime": 1785416682981
+    },
+    {
+      "name": "nova-duplicate-absence-guard",
+      "status": "stopped",
+      "restarts": 7,
+      "uptime": 1785458400003
+    },
+    {
+      "name": "nco-backend",
+      "status": "online",
+      "restarts": 8,
+      "uptime": 1785457231368
+    },
+    {
+      "name": "nco",
+      "status": "online",
+      "restarts": 117,
+      "uptime": 1785458432016
+    }
+  ],
+  "counters": {
+    "assertionsTotal": 17,
+    "assertionsAdjudicated": 17,
+    "assertionsUpheld": 16,
+    "assertionsContradicted": 1,
+    "findingsTotal": 7,
+    "scopeRunsScanned": 10,
+    "degenerateDigestRuns": 4,
+    "degenerateDigestApprovedRuns": 4,
+    "unconsumedScopeReceipts": 6,
+    "independentSourcesProbed": 5,
+    "subjectDeliverableBytes": 4756,
+    "priorTargetDeliverableBytes": 3253,
+    "executionsRecorded": 23,
+    "executionsFailed": 0
+  }
+}

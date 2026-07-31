@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-07-30T21:01:28.187Z",
+  "producer": "nova-ax-regression-guard-monitor",
+  "subjectTaskId": "task_6uILhkP8bM6xsoqK",
+  "regressionGuardPassed": true,
+  "checks": [
+    {
+      "id": "G1-source-run-unaltered",
+      "passed": true,
+      "observed": {
+        "id": "vrun_84b981fd-266f-45d4-8b26-9103c1d8a72e",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "task_type": "blog"
+      }
+    },
+    {
+      "id": "G2-unrelated-loop-untouched",
+      "passed": true,
+      "observed": {
+        "id": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+        "status": "action_required",
+        "current_iteration": 1
+      }
+    },
+    {
+      "id": "G3-no-false-completion-bound",
+      "passed": true,
+      "observed": {
+        "boundCompletions": 0
+      }
+    },
+    {
+      "id": "G4-no-run-deleted",
+      "passed": true,
+      "observed": {
+        "runsForTask": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "schema": "nova-ax.tech-port-09-post-migration-audit-result.v1",
+  "evidenceTier": "[Evidence Tier 1] file bytes, command outputs, HTTP bodies, SQLite rows",
+  "startedAt": "2026-07-30T08:50:01.086Z",
+  "completedAt": "2026-07-30T08:50:05.326Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-09-post-migration-verify",
+    "taskId": "task_pgIXdpXnblMgsiSt",
+    "actorId": "cursor-agent",
+    "directiveId": "vdir_7869eb91-980b-4328-89fb-b979e83dc50c"
+  },
+  "verificationRun": {
+    "httpStatus": 200,
+    "runId": "vrun_1a8ae882-b481-4ac6-a73b-2397cf6ea256",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_a31638d7-681c-407d-a277-6a7d1f09aeac",
+    "issuedAt": "2026-07-30T08:50:05.322Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+          "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+          "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "4a44f27d4b9bee72a9ce5fde7a4b099c86d202d3f49dfb0258ec0d6eda6872ed"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+          "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd",
+          "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+          "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+          "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad",
+          "eb7864a2c093b45a3bb90724393087a7df63cf8fe28f9b231e6d69ed0b35e5f6"
+        ]
+      }
+    ],
+    "failures": [],
+    "remediationLoop": null
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-09-post-migration-verify/2026-07-30/audit-artifact.json",
+  "artifactSha256": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+  "machineChecks": {
+    "buildExitCode": 0,
+    "verificationExitCode": 0,
+    "recoveryExitCode": 0
+  },
+  "remediationLoopAttempt": {
+    "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+    "originalRunId": "vrun_2db5957b-bb4e-4210-b3f0-c51722ec1d9b",
+    "taskId": "task_pgIXdpXnblMgsiSt",
+    "ownerCompanyId": "org_technology-porting",
+    "ownerTeamId": "team_tech-port-09-post-migration-verify",
+    "actorId": "cursor-agent",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_1a8ae882-b481-4ac6-a73b-2397cf6ea256",
+    "createdAt": "2026-07-30T08:39:57.481Z",
+    "updatedAt": "2026-07-30T08:50:05.329Z",
+    "actions": [
+      {
+        "id": "vaction_eac8ece5ca1e315318f032cd41b6e3ec",
+        "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+        "iteration": 1,
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-09-post-migration-verify",
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_1ddf3990-ab30-48ae-b732-71826beb06a0",
+        "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+        "iteration": 1,
+        "actorId": "cursor-agent",
+        "runId": "vrun_1a8ae882-b481-4ac6-a73b-2397cf6ea256",
+        "criteria": [
+          {
+            "actionId": "vaction_eac8ece5ca1e315318f032cd41b6e3ec",
+            "evidenceHashes": [
+              "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T08:50:05.329Z"
+      }
+    ]
+  },
+  "completionEvent": {
+    "httpStatus": 200,
+    "activityId": "36fc50bb-fb02-48a7-83a2-f441af4f2283",
+    "receiptConsumed": true,
+    "body": {
+      "ok": true,
+      "id": "36fc50bb-fb02-48a7-83a2-f441af4f2283",
+      "status": "task_complete"
+    }
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 3,
+      "approved": 2,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 1,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 2,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-09-post-migration-verify",
+        "total": 3,
+        "approved": 2,
+        "rejected": 1
+      }
+    ],
+    "historicalRejectedRuns": [
+      {
+        "runId": "vrun_2db5957b-bb4e-4210-b3f0-c51722ec1d9b",
+        "taskId": "task_pgIXdpXnblMgsiSt",
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-09-post-migration-verify",
+        "actorId": "cursor-agent",
+        "passedInstitutions": 5,
+        "createdAt": "2026-07-30T08:39:57.480Z"
+      }
+    ],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [
+      {
+        "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+        "originalRunId": "vrun_2db5957b-bb4e-4210-b3f0-c51722ec1d9b",
+        "taskId": "task_pgIXdpXnblMgsiSt",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-09-post-migration-verify",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_1a8ae882-b481-4ac6-a73b-2397cf6ea256",
+        "createdAt": "2026-07-30T08:39:57.481Z",
+        "updatedAt": "2026-07-30T08:50:05.329Z",
+        "actions": [
+          {
+            "id": "vaction_eac8ece5ca1e315318f032cd41b6e3ec",
+            "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-09-post-migration-verify",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_1ddf3990-ab30-48ae-b732-71826beb06a0",
+            "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_1a8ae882-b481-4ac6-a73b-2397cf6ea256",
+            "criteria": [
+              {
+                "actionId": "vaction_eac8ece5ca1e315318f032cd41b6e3ec",
+                "evidenceHashes": [
+                  "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T08:50:05.329Z"
+          }
+        ]
+      }
+    ],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_0b6b0c51-5514-4bd5-91f9-7d44559c45cd",
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-09-post-migration-verify",
+        "loopId": "vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e",
+        "type": "remediation",
+        "status": "completed",
+        "workReportId": "remediation_vloop_ed66a8cb-90c5-46c9-ac55-e761edbd8a1e_1",
+        "taskId": "task_YJ4siRBPgHFEw_dj",
+        "dispatchedAt": "2026-07-30T08:42:08.445Z",
+        "lastError": null,
+        "attemptCount": 2,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      },
+      {
+        "id": "vdir_7869eb91-980b-4328-89fb-b979e83dc50c",
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-09-post-migration-verify",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_technology-porting_team_tech-port-09-post-migration-verify",
+        "taskId": "task_pgIXdpXnblMgsiSt",
+        "dispatchedAt": "2026-07-30T04:25:16.059Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T08:46:07.738Z"
+    }
+  },
+  "runDetail": {
+    "id": "vrun_1a8ae882-b481-4ac6-a73b-2397cf6ea256",
+    "sequence": 143,
+    "taskId": "task_pgIXdpXnblMgsiSt",
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-09-post-migration-verify",
+    "actorId": "cursor-agent",
+    "taskType": "software",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "253fd29bb375004d2fb1cff50c7c9520a38688a81496ffe74b3b8a70b6151b38",
+    "evidenceSummary": {
+      "artifact": {
+        "sha256": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+        "byteSize": 9610,
+        "visibleCharacters": 8173,
+        "contentType": "application/octet-stream",
+        "statusCode": 200,
+        "observedAt": "2026-07-30T08:50:05.322Z",
+        "draftSignals": []
+      },
+      "claimedArtifactHash": "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+      "measurementEvidence": [
+        "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd"
+      ],
+      "testEvidence": [
+        "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+        "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+        "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad"
+      ],
+      "requirementEvidence": [
+        "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+        "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd",
+        "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+        "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+        "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+        "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad",
+        "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+        "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd",
+        "eb7864a2c093b45a3bb90724393087a7df63cf8fe28f9b231e6d69ed0b35e5f6"
+      ],
+      "uiInspection": {
+        "required": false,
+        "reason": "Machine classification: JSON post-migration audit artifact; no HTML or interactive UI surface.",
+        "provenance": {
+          "kind": "monitor",
+          "producer": "artifact-surface-classification-monitor",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T08:50:05.289Z",
+          "evidenceHash": "3be327658730ef108c302b3cf47b7f9f114374d18b752e8afba0b995cf9e8fc1"
+        },
+        "artifactSignalsUi": false,
+        "workEvidenceDigest": null
+      },
+      "ignoredClaims": {
+        "selfReportedScorePresent": false,
+        "workJournalPresent": false
+      }
+    },
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+          "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+          "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "4a44f27d4b9bee72a9ce5fde7a4b099c86d202d3f49dfb0258ec0d6eda6872ed"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "b0687073a906967fa6173cf877b1c674ad014fbe0ce17fd8870ecc0a05d80eb3",
+          "dd29a6fb86aa59a202de9950e4eec8a9cfa2b6453453985ec4e4cb85493eb5fd",
+          "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae",
+          "98b35a55c4ef4a48f5d5142d32191a89617f57b9f040077510370a4382044e2e",
+          "f0225f9e0a663b6ce2601f4b463a6ddc2ca74e286c2fb5c27ae35cbb5c53e6ad",
+          "eb7864a2c093b45a3bb90724393087a7df63cf8fe28f9b231e6d69ed0b35e5f6"
+        ]
+      }
+    ],
+    "createdAt": "2026-07-30T08:50:05.322Z",
+    "requiredInstitutions": 6
+  }
+}

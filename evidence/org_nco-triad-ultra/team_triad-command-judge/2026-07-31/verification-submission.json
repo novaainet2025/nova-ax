@@ -1,0 +1,176 @@
+{
+  "taskId": "task_khRCXFO0tPRJ1VNA",
+  "companyId": "org_nco-triad-ultra",
+  "teamId": "team_triad-command-judge",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/audited-work-report.md",
+    "expectedSha256": "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-sqlite-work-report-hasher",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:43:15.478Z",
+      "evidenceHash": "520410be0c38d97a169cffdbcbd4b2db13bfc07c86981c937747a1b587d2740c"
+    }
+  },
+  "measurements": [
+    {
+      "name": "independent-evidence-classes",
+      "unit": "evidence-classes",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "triad-command-judge-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:43:15.478Z",
+        "evidenceHash": "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c"
+      }
+    },
+    {
+      "name": "scope-integrity-checks-passed",
+      "unit": "checks",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "triad-command-judge-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:43:15.478Z",
+        "evidenceHash": "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c"
+      }
+    },
+    {
+      "name": "verification-suite-tests-passed",
+      "unit": "tests",
+      "baseline": 0,
+      "current": 22,
+      "target": 22,
+      "direction": "higher_is_better",
+      "sampleSize": 22,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "triad-command-judge-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:43:15.478Z",
+        "evidenceHash": "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c"
+      }
+    },
+    {
+      "name": "typecheck-errors",
+      "unit": "errors",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "triad-command-judge-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:43:15.478Z",
+        "evidenceHash": "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "typescript-typecheck",
+      "exitCode": 0,
+      "durationMs": 4856,
+      "commandHash": "81940cc0844279f0d90d852e821a172d335ba1f607826deed7dfcc0ce2bbd8d3",
+      "outputHash": "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e",
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-command-judge-typecheck-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:43:15.478Z",
+        "evidenceHash": "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e"
+      }
+    },
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 1755,
+      "commandHash": "b730da08f6dd597079e9729966a3da40088a5788d00c5ad6a762bac8ebd8fa07",
+      "outputHash": "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff",
+      "provenance": {
+        "kind": "ci",
+        "producer": "triad-command-judge-verification-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:43:15.478Z",
+        "evidenceHash": "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "61b1c2784d56d962ebe8dd2a9daf99a622583072b1ab57c920f95dccf3650837",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "triad-command-judge-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:43:15.478Z",
+      "evidenceHash": "61b1c2784d56d962ebe8dd2a9daf99a622583072b1ab57c920f95dccf3650837"
+    }
+  },
+  "requirements": [
+    {
+      "id": "actual-team-work-result-collected",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ffa313cb082ea5c96d0f98fb2b4fd5f954c25c00659ab9039ec896cfc859852d",
+        "601958ecd3b1e0fcd9ed4780e215f3b4c12ef243ffc5a3cbc88426421b3ab244"
+      ]
+    },
+    {
+      "id": "independent-machine-evidence-only",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e",
+        "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff",
+        "9e6880e3eb9dd52001a27fda56415cb7ffba7052bb469c4878e48d0d6e1e004c"
+      ]
+    },
+    {
+      "id": "scope-and-loop-gate-clear",
+      "satisfied": true,
+      "evidenceHashes": [
+        "601958ecd3b1e0fcd9ed4780e215f3b4c12ef243ffc5a3cbc88426421b3ab244",
+        "61b1c2784d56d962ebe8dd2a9daf99a622583072b1ab57c920f95dccf3650837"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "triad-command-judge-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:43:15.478Z",
+      "evidenceHash": "c7913aac857648fedab942a5d4c4bbdc2c2aecccc2127d1912343bec0cefee38"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "operations audit artifact is a plain-markdown team work report with no rendered UI surface",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "triad-command-judge-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:43:15.478Z",
+      "evidenceHash": "601958ecd3b1e0fcd9ed4780e215f3b4c12ef243ffc5a3cbc88426421b3ab244"
+    }
+  }
+}

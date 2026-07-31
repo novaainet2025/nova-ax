@@ -1,0 +1,185 @@
+{
+  "taskId": "task_TiY9F_c5BWZHD_vl",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-ax-design",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_TiY9F_c5BWZHD_vl/audit-deliverable.json",
+    "expectedSha256": "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:38:23.181Z",
+      "evidenceHash": "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8"
+    }
+  },
+  "measurements": [
+    {
+      "name": "axdesign-forensic-prerequisite-checks",
+      "unit": "passed-checks",
+      "baseline": 0,
+      "current": 26,
+      "target": 26,
+      "direction": "higher_is_better",
+      "sampleSize": 26,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "sqlite-filesystem-forensic-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:38:23.181Z",
+        "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+      }
+    },
+    {
+      "name": "axdesign-nested-fabrication-detections",
+      "unit": "detections",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nested-claim-receipt-ownership-crosscheck",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:38:23.181Z",
+        "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+      }
+    },
+    {
+      "name": "axdesign-evidence-mutation-detections",
+      "unit": "detected-mutations",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "deliverable-mutation-negative-control",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:38:23.181Z",
+        "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+      }
+    },
+    {
+      "name": "axdesign-open-remediation-loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "verification-loop-state-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:38:23.181Z",
+        "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "axdesign-failed-audit-forensic-suite",
+      "exitCode": 0,
+      "durationMs": 16896,
+      "commandHash": "ebfc5cf2a9445f436f75fe02db80623fa8f1b3c20aea0148d9de4af45e38159d",
+      "outputHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-forensic-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:38:23.181Z",
+        "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "axdesign-forensic-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:38:23.181Z",
+      "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+    }
+  },
+  "requirements": [
+    {
+      "id": "axdesign_subject_response_artifact_intact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+        "cbaf3f6d5fe951cd78e11043d3cc3b1e205bcbf85b1273e1d82a41eeccd1030a"
+      ]
+    },
+    {
+      "id": "axdesign_nested_fabrication_corroborated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+        "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8"
+      ]
+    },
+    {
+      "id": "axdesign_leaf_prior_completion_confirmed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+        "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8"
+      ]
+    },
+    {
+      "id": "axdesign_remediation_loops_closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+        "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8"
+      ]
+    },
+    {
+      "id": "axdesign_audit_scope_binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+        "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8"
+      ]
+    },
+    {
+      "id": "axdesign_evidence_independent_of_self_report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d",
+        "f676ca8609b38fb9dac776b929fc761737c5af291fb449c1102279ae59adc0c8"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "axdesign-forensic-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:38:23.181Z",
+      "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited work product is a text failure report and SQLite forensic extract for a completion-audit task. The independent probe observed no HTML artifact, no browser-rendered surface, and no UI file mutated by this task, so no UI inspection surface exists.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:38:23.181Z",
+      "evidenceHash": "aafdb72ca38cfd01775c96030ddec5fef446b32f7ffbb5716561ab97459cbd8d"
+    }
+  }
+}

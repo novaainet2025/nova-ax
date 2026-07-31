@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-qh-goal-verifier",
+  "evidenceKind": "independent_verifier",
+  "machineProduced": true,
+  "method": "re-derive each requirement from the raw evidence files and a fresh query of nco.db and nova-ax.db, then compare against the artifact's claims",
+  "reobservedDeliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-27.md",
+      "sha256": "085b43fd9edb54a3d606c30038c925f616c3a24421bf702a88de246f0a6a73c2",
+      "matchesObserver": true,
+      "nonEmpty": true
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-28.md",
+      "sha256": "6df85bfb11567050734a5256be003818c31feb0621a673cb3e62ddc3637596e5",
+      "matchesObserver": true,
+      "nonEmpty": true
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-29.md",
+      "sha256": "8b1a70dbada09de40230dc065189d6a397bf4c89010597ef9faa60616e9a7603",
+      "matchesObserver": true,
+      "nonEmpty": true
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_kd-quality-hygiene-2026-07-30.md",
+      "sha256": "976388fd5e4b1cc4cc0493a8d3b1d8a83f9845d6fba4ad8e194fc38bc752d862",
+      "matchesObserver": true,
+      "nonEmpty": true
+    }
+  ],
+  "reparsedTestExits": [
+    {
+      "name": "kd-qh-deliverable-structure",
+      "parsedExit": 0,
+      "outputHashMatches": true
+    },
+    {
+      "name": "kd-qh-report-task-linkage",
+      "parsedExit": 0,
+      "outputHashMatches": true
+    },
+    {
+      "name": "kd-qh-duplicate-hygiene",
+      "parsedExit": 0,
+      "outputHashMatches": true
+    }
+  ],
+  "freshQueries": {
+    "openRemediationLoops": [],
+    "unlinkedSubmittedReports": [],
+    "failedTasks": [
+      {
+        "id": "task_WJqun1yLpgaCFoSK"
+      },
+      {
+        "id": "task_CI4G-wwE6xm9H0hz"
+      }
+    ],
+    "unsupersededFailures": []
+  },
+  "derived": {
+    "kd-qh-work-products-observed": true,
+    "kd-qh-kpi-targets-met": true,
+    "kd-qh-executed-test-evidence": true,
+    "kd-qh-failures-superseded": true,
+    "kd-qh-regression-free": true,
+    "kd-qh-no-open-remediation-loop": true
+  },
+  "artifactClaims": {
+    "kd-qh-work-products-observed": true,
+    "kd-qh-kpi-targets-met": true,
+    "kd-qh-executed-test-evidence": true,
+    "kd-qh-failures-superseded": true,
+    "kd-qh-regression-free": true,
+    "kd-qh-no-open-remediation-loop": true
+  },
+  "disagreements": [],
+  "agreesWithArtifact": true,
+  "allRequirementsSatisfied": true,
+  "observedAt": "2026-07-30T09:12:09.695Z"
+}

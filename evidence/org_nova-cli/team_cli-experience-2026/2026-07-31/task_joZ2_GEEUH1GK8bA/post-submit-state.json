@@ -1,0 +1,117 @@
+{
+  "observedAt": "2026-07-31T04:06:32.601Z",
+  "evidenceTier": "T1",
+  "source": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "storedRun": {
+    "id": "vrun_15dada99-5da8-42de-b004-4bd71c6395c4",
+    "task_id": "task_joZ2_GEEUH1GK8bA",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-experience-2026",
+    "actor_id": "codex",
+    "status": "rejected",
+    "passed_institutions": 5,
+    "evidence_digest": "bf4c0ab551a3b6dd65403ddf0724f4d0d17a054ad2845a003cd5599e39dd5d49",
+    "results_json": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "557901e01ebf1c715ddb0c1cf6e4b7b18749789dd65114a75a2ee6d9bb639378"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "557901e01ebf1c715ddb0c1cf6e4b7b18749789dd65114a75a2ee6d9bb639378"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5be29c478307a188c40b41bdf26e2daf741b17c5eab2a566c67288aa576ce999",
+          "df7be67721a24943ec5e8a877aed2ff1d9bb71c3c16657755e46eb741652802d",
+          "764830382bab822f8a395c8cfa3802b4c150fe0cf1e260c8008a45ff59331a8f"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5be29c478307a188c40b41bdf26e2daf741b17c5eab2a566c67288aa576ce999",
+          "2aedef59c73c671991e027a488f6ab65fed273bffcdf87accfdc1b73eddb7dad"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "6d4ed42bcb239bf8dbb28e13ca25ea06ed4f78f1abf339c383235830cf59cf9e"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": false,
+        "failures": [
+          "team-reporting-obligation-received is not satisfied"
+        ],
+        "evidenceRefs": [
+          "557901e01ebf1c715ddb0c1cf6e4b7b18749789dd65114a75a2ee6d9bb639378",
+          "27291ec68a91110989cb529f28d7d48a76bbe65a0380466a2134bb5606146aa7",
+          "2b5bb8eac1b925f36d3afd46e4135cf0e4c1fb12869905cc5a3197437e6c226e",
+          "df7be67721a24943ec5e8a877aed2ff1d9bb71c3c16657755e46eb741652802d",
+          "764830382bab822f8a395c8cfa3802b4c150fe0cf1e260c8008a45ff59331a8f",
+          "2aedef59c73c671991e027a488f6ab65fed273bffcdf87accfdc1b73eddb7dad"
+        ]
+      }
+    ],
+    "created_at": "2026-07-31T04:06:32.583Z"
+  },
+  "storedLoop": {
+    "id": "vloop_7c4d3990-836f-4c9d-874a-7b082e47c408",
+    "original_run_id": "vrun_15dada99-5da8-42de-b004-4bd71c6395c4",
+    "task_id": "task_joZ2_GEEUH1GK8bA",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-experience-2026",
+    "source_actor_id": "codex",
+    "status": "action_required",
+    "current_iteration": 1,
+    "max_iterations": 5,
+    "latest_run_id": null,
+    "created_at": "2026-07-31T04:06:32.595Z",
+    "updated_at": "2026-07-31T04:06:32.595Z"
+  },
+  "remediationActions": [
+    {
+      "id": "vaction_bf705fa899917894971d9b59f19f36d4",
+      "loop_id": "vloop_7c4d3990-836f-4c9d-874a-7b082e47c408",
+      "iteration": 1,
+      "institution": "goal",
+      "failure": "team-reporting-obligation-received is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team-reporting-obligation-received is not satisfied",
+      "pass_criteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidence_required_json": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    }
+  ],
+  "ncoCompletionBinding": {
+    "attempted": false,
+    "reason": "No approved receipt was issued; policy permits NCO binding only after 6/6 approval."
+  }
+}

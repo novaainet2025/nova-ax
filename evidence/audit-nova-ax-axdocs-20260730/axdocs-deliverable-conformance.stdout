@@ -1,0 +1,38 @@
+{
+  "runner": "axdocs-deliverable-conformance-runner",
+  "source": "nco-sqlite-readonly",
+  "checks": {
+    "C1_substantive_body": {
+      "scope": 35,
+      "violations": 0
+    },
+    "C2_slot_uniqueness": {
+      "scope": 44,
+      "violations": 0
+    },
+    "C3_org_placement": {
+      "scope": 44,
+      "violations": 0
+    },
+    "C4_source_task_linkage": {
+      "scope": 33,
+      "violations": 0
+    },
+    "C5_disk_mirror_integrity": {
+      "scope": 18,
+      "violations": 0
+    }
+  },
+  "legacyExceptions": [
+    "2026-07-09/am predates source-task linkage",
+    "2026-07-09/pm predates source-task linkage"
+  ],
+  "totals": {
+    "reports": 44,
+    "submitted": 35,
+    "missed": 9,
+    "diskMirrors": 18
+  },
+  "findings": [],
+  "passed": true
+}

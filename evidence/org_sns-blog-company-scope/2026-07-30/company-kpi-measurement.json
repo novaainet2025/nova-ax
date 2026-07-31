@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "producer": "company-scope-kpi-collector",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_sns-blog",
+  "teamId": "company-scope",
+  "baselineCutoff": "2026-07-30T04:00:00.000Z",
+  "database": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "metrics": [
+    {
+      "name": "company_approved_verification_runs",
+      "unit": "runs",
+      "baseline": 7,
+      "current": 10,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "source": "verification_runs",
+      "delta": 3,
+      "targetMet": true
+    },
+    {
+      "name": "company_completed_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 3,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "source": "verification_loops",
+      "delta": 3,
+      "targetMet": true
+    },
+    {
+      "name": "company_live_publication_surface_reachable",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 11,
+      "target": 11,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "source": "live HTTP re-observation",
+      "delta": 11,
+      "targetMet": true
+    }
+  ],
+  "context": {
+    "consumedReceipts": 10,
+    "companyScopeRunsBeforeThisAudit": 0,
+    "openLoopCount": 8
+  },
+  "observedAt": "2026-07-30T04:53:09.536Z"
+}

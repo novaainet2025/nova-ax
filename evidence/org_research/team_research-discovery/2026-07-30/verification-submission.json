@@ -1,0 +1,141 @@
+{
+  "taskId": "task_F9mqqIHEz73t0gjO",
+  "companyId": "org_research",
+  "teamId": "team_research-discovery",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-discovery/2026-07-30/audit-artifact.json",
+    "expectedSha256": "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-independent-integrity-attester",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:53:49.927Z",
+      "evidenceHash": "717b9f9f6ae036d9d2f73922a876a9499f951c4425ac3f578bd4e0cbb982744d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "discovery_daily_artifact_visible_characters",
+      "unit": "characters",
+      "baseline": 1116,
+      "current": 1345,
+      "target": 900,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "cursor-independent-artifact-metric-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:53:49.926Z",
+        "evidenceHash": "77f06d77d401b9377505b2738f633adb389494f266e834e2c760f9db9bd733c6"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "discovery-daily-artifact-fact-and-integrity-suite",
+      "exitCode": 0,
+      "durationMs": 245,
+      "commandHash": "91b0283cf205685bc722c46928169de61e3e55dad9693ea1965e6fe37b7751fb",
+      "outputHash": "58d10406836003d682857f281f97649a0788d4ab38f6e13df8754f47df3f546a",
+      "provenance": {
+        "kind": "ci",
+        "producer": "cursor-independent-artifact-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:53:49.921Z",
+        "evidenceHash": "ddbb8c88922c70dfbb2067324fdc0b92670e9f4a559214e89f8dea79b12b4ae5"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "b2bf77436cee4cc64464141db45214a39071058d2bd1d568f6bb9860498c3d64",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "cursor-independent-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:53:49.926Z",
+      "evidenceHash": "b2bf77436cee4cc64464141db45214a39071058d2bd1d568f6bb9860498c3d64"
+    }
+  },
+  "requirements": [
+    {
+      "id": "disc-actual-source-artifact-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "29d081a2145104b091ed520ae6f612aa428a7a094680f7767bc59fb3989a48f0"
+      ]
+    },
+    {
+      "id": "disc-source-task-ground-truth-matched",
+      "satisfied": true,
+      "evidenceHashes": [
+        "29d081a2145104b091ed520ae6f612aa428a7a094680f7767bc59fb3989a48f0",
+        "58d10406836003d682857f281f97649a0788d4ab38f6e13df8754f47df3f546a"
+      ]
+    },
+    {
+      "id": "disc-machine-measurement-target-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "77f06d77d401b9377505b2738f633adb389494f266e834e2c760f9db9bd733c6"
+      ]
+    },
+    {
+      "id": "disc-executed-test-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "58d10406836003d682857f281f97649a0788d4ab38f6e13df8754f47df3f546a",
+        "ddbb8c88922c70dfbb2067324fdc0b92670e9f4a559214e89f8dea79b12b4ae5"
+      ]
+    },
+    {
+      "id": "disc-regression-guard-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b2bf77436cee4cc64464141db45214a39071058d2bd1d568f6bb9860498c3d64"
+      ]
+    },
+    {
+      "id": "disc-independent-integrity-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "717b9f9f6ae036d9d2f73922a876a9499f951c4425ac3f578bd4e0cbb982744d",
+        "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3"
+      ]
+    },
+    {
+      "id": "disc-goal-machine-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6e865551678e178535d197baa37a11a44b400d09b160191f623c44e13e03040f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-independent-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:53:49.928Z",
+      "evidenceHash": "6e865551678e178535d197baa37a11a44b400d09b160191f623c44e13e03040f"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The discovery daily deliverable is a non-interactive markdown document with no browser UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:53:49.927Z",
+      "evidenceHash": "3cd7bf46b731d8d6207b6455579b3993aa4f234a9da1131191f2a470f3ef84b6"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "ledger-invariants",
+  "producedBy": "techport07-ledger-invariant-probe",
+  "observedAt": "2026-07-31T03:52:32.785Z",
+  "latestRunPerTaskGroup": [
+    {
+      "task_id": "",
+      "status": "rejected",
+      "runId": "vrun_8b939586-3c08-48fd-a9d6-8ac13fbe0db4",
+      "created_at": "2026-07-30T17:32:55.841Z"
+    },
+    {
+      "task_id": "audit_req_org_technology-porting_team_tech-port-07-value-gate-report",
+      "status": "approved",
+      "runId": "vrun_a559ba18-1506-4423-92a8-2f0df533d8c9",
+      "created_at": "2026-07-31T00:38:09.322Z"
+    },
+    {
+      "task_id": "task_1Uvs1cwmZdVne4KJ",
+      "status": "approved",
+      "runId": "vrun_53947f99-8b67-4fe2-b600-c9a4fa464398",
+      "created_at": "2026-07-31T01:36:37.946Z"
+    },
+    {
+      "task_id": "task_NaAusuFjzF6IyL3n",
+      "status": "approved",
+      "runId": "vrun_f8707472-5095-4294-b87b-6b93a2895f93",
+      "created_at": "2026-07-30T22:45:54.643Z"
+    },
+    {
+      "task_id": "task_TgTcqgP6cEZRG1Ei",
+      "status": "approved",
+      "runId": "vrun_0456d9d0-52e1-48e7-9855-97b883ea7a58",
+      "created_at": "2026-07-30T18:45:50.179Z"
+    },
+    {
+      "task_id": "task_WrFbtRRACN6ZX9jZ",
+      "status": "approved",
+      "runId": "vrun_02d47599-083e-4f39-ba79-48c6fd91bb6e",
+      "created_at": "2026-07-31T03:49:40.190Z"
+    },
+    {
+      "task_id": "task_pximRcfB6RefFcJF",
+      "status": "approved",
+      "runId": "vrun_9e1ec892-98cb-45bc-b9be-20c311740d1e",
+      "created_at": "2026-07-30T17:14:18.503Z"
+    },
+    {
+      "task_id": "task_t8BnF0kFKYO6O07v",
+      "status": "approved",
+      "runId": "vrun_7d514bd9-9af0-4012-986a-1ad2109527e3",
+      "created_at": "2026-07-31T02:20:33.882Z"
+    }
+  ],
+  "unresolvedFailureGroups": [
+    {
+      "task_id": "",
+      "status": "rejected",
+      "runId": "vrun_8b939586-3c08-48fd-a9d6-8ac13fbe0db4",
+      "created_at": "2026-07-30T17:32:55.841Z"
+    }
+  ],
+  "openRemediationLoops": [],
+  "scopeLevelDirectives": [
+    {
+      "id": "vdir_b8905d39-5bc3-468e-ba58-5fc5111a0f9f",
+      "subject_task_id": null,
+      "status": "queued",
+      "task_id": null,
+      "attempt_count": 10
+    }
+  ],
+  "assertions": [
+    {
+      "name": "scope has verified task groups",
+      "passed": true
+    },
+    {
+      "name": "exactly one unresolved failure group remains",
+      "passed": true
+    },
+    {
+      "name": "the unresolved group is the empty-taskId group",
+      "passed": true
+    },
+    {
+      "name": "authority still enforces the identity rule this probe models",
+      "passed": true
+    },
+    {
+      "name": "an empty taskId can never satisfy the identity rule",
+      "passed": true
+    },
+    {
+      "name": "a valid taskId still satisfies it (rule is not vacuous)",
+      "passed": true
+    },
+    {
+      "name": "no remediation loop is left open for this scope",
+      "passed": true
+    },
+    {
+      "name": "the scope-level directive is still open with an empty subject",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,101 @@
+{
+  "workRun": {
+    "runId": "vrun_d971dbdd-24f0-4447-a7a9-6a3514440d92",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "taskId": "task_gpLhwvfaPdvEEYjR",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-visual-design",
+    "actorId": "cursor-agent",
+    "evidenceDigest": "328c9f2a0a49d4ac879ac4bbf9dd6eca7af122ff41bcc6b5c429bf07dbcb0bb8",
+    "createdAt": "2026-07-30T12:54:40.135Z"
+  },
+  "uiApprovalRun": {
+    "runId": "vrun_af4335f3-1f1b-4dcf-b65a-a7e69dfdf040",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "taskId": "task_gpLhwvfaPdvEEYjR",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-audit-approval",
+    "actorId": "codex-ui-auditor",
+    "evidenceDigest": "17d009c6979775ad5e21b8195c5c2b67c2ed6f3a0d8d896f5c85855d2faf18f2",
+    "createdAt": "2026-07-30T12:54:40.211Z"
+  },
+  "loop": {
+    "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+    "status": "completed",
+    "currentIteration": 1,
+    "originalRunId": "vrun_0189910b-9568-4b59-a672-056c86ed465f",
+    "latestRunId": "vrun_d971dbdd-24f0-4447-a7a9-6a3514440d92",
+    "updatedAt": "2026-07-30T12:54:40.206Z"
+  },
+  "attempt": {
+    "attemptId": "vattempt_89ffafbc-f947-4ea6-89d4-7b90cc3e4a0b",
+    "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03",
+    "iteration": 1,
+    "actorId": "cursor-agent",
+    "runId": "vrun_d971dbdd-24f0-4447-a7a9-6a3514440d92",
+    "decision": "approved",
+    "createdAt": "2026-07-30T12:54:40.206Z"
+  },
+  "consumptions": [
+    {
+      "consumptionId": "vuse_6071f1f3-6d3c-4307-bb36-8ff81a215606",
+      "receiptId": "vrcpt_654df747-764e-4eb5-b62e-48c2ced14ac2",
+      "eventId": "b40eba23-26ff-436b-8d55-7f85eb09c01d",
+      "consumedAt": "2026-07-30T12:54:40.217Z"
+    },
+    {
+      "consumptionId": "vuse_ea7dd6c0-412f-4ad3-92d8-dad4af17be56",
+      "receiptId": "vrcpt_05b90fb0-377e-495e-a2dd-c686932e9b6b",
+      "eventId": "b40eba23-26ff-436b-8d55-7f85eb09c01d:ui",
+      "consumedAt": "2026-07-30T12:54:40.217Z"
+    }
+  ],
+  "activity": {
+    "eventId": "b40eba23-26ff-436b-8d55-7f85eb09c01d",
+    "action": "task_complete",
+    "taskId": "task_gpLhwvfaPdvEEYjR",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-visual-design",
+    "receiptId": "vrcpt_654df747-764e-4eb5-b62e-48c2ced14ac2",
+    "timestamp": "2026-07-30T12:54:40.214Z",
+    "metadataJson": "{\"uiInspectionReceiptId\":\"vrcpt_05b90fb0-377e-495e-a2dd-c686932e9b6b\",\"evidenceArtifact\":\"/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30/audit-artifact-remediation.json\",\"verificationMode\":\"fastify-inject-no-socket\",\"verificationRunId\":\"vrun_d971dbdd-24f0-4447-a7a9-6a3514440d92\",\"uiInspectionRequired\":true,\"uiInspectionRunId\":\"vrun_af4335f3-1f1b-4dcf-b65a-a7e69dfdf040\"}"
+  },
+  "directives": [
+    {
+      "directiveId": "vdir_cd92d250-401f-4483-bb32-6d16ecc684d4",
+      "type": "audit_required",
+      "status": "completed",
+      "ncoTaskId": null,
+      "workReportId": "audit_req_org_ui-inspection_team_ui-visual-design",
+      "updatedAt": "2026-07-30T12:54:40.135Z"
+    },
+    {
+      "directiveId": "vdir_8767318e-ad23-4aa5-86e7-0b3adc67ef8b",
+      "type": "remediation",
+      "status": "completed",
+      "ncoTaskId": "task_4kU3ZyY-tzV31UVB",
+      "workReportId": "remediation_vloop_75c54b54-1af2-4d37-8293-952a894b6f03_1",
+      "updatedAt": "2026-07-30T12:54:40.206Z"
+    }
+  ],
+  "activeScopes": [
+    {
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-audit-approval",
+      "teamName": "UI 독립 감사 승인팀",
+      "active": 1,
+      "source": "nco",
+      "lastSeenAt": "2026-07-30T12:51:20.993Z"
+    },
+    {
+      "companyId": "org_ui-inspection",
+      "teamId": "team_ui-visual-design",
+      "teamName": "UI·비주얼 시스템 설계팀",
+      "active": 1,
+      "source": "nco",
+      "lastSeenAt": "2026-07-30T12:51:20.993Z"
+    }
+  ]
+}

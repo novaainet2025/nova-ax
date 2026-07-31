@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-qh-reaudit-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "testRuns": [
+    {
+      "name": "kd-qh-deliverable-structure",
+      "command": "node -e \"structure check over 4 team-runner deliverables\"",
+      "commandHash": "923bd2c88c27459b39d81dbf02b2aac80ab3a024ecefed82e70bbb45d4787d0a",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-deliverable-structure.log",
+      "outputHash": "879b853e0bae0ba51fd9c0686d5992e4cb92150dc48462b75fc3fd17d2d7aca2",
+      "exitCode": 0,
+      "durationMs": 64
+    },
+    {
+      "name": "kd-qh-report-task-linkage",
+      "command": "node -e \"linkage check: submitted work_reports -> completed tasks (team team_kd-quality-hygiene)\"",
+      "commandHash": "c1a98e7ea03c7a320307e8abcd10d73bbee197454ec703971b5aec9801c8c070",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-report-task-linkage.log",
+      "outputHash": "89fffc80a3618abeb8b6970772d36544d37d8ad7a2fff60728905efe6940a149",
+      "exitCode": 0,
+      "durationMs": 78
+    },
+    {
+      "name": "kd-qh-duplicate-hygiene",
+      "command": "node -e \"duplicate-group check over deliverables + submitted report bodies\"",
+      "commandHash": "bf1244edd168141d7282adcec2b0f0f168075c7da03daa6188ad64e6eae5c09c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-duplicate-hygiene.log",
+      "outputHash": "8ad384f2d8005c6b073f1a930910f126863e86b65a0175fa1afffd8ec549d3d5",
+      "exitCode": 0,
+      "durationMs": 87
+    },
+    {
+      "name": "kd-qh-artifact-continuity",
+      "command": "node -e \"continuity check of 4 deliverables vs previously certified sha256 set\"",
+      "commandHash": "7bbb036f7b41851dbd28ea78c4fb595dc7c3644063ae057d2616aa45d5a036d1",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-artifact-continuity.log",
+      "outputHash": "83844a53d4fce59099a3d7440120f73eecaca1306790e00f794219d3d8497010",
+      "exitCode": 0,
+      "durationMs": 61
+    }
+  ],
+  "allPassed": true,
+  "observedAt": "2026-07-30T09:56:30.549Z"
+}

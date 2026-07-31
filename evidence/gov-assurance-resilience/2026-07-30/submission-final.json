@@ -1,0 +1,87 @@
+{
+  "taskId": "task_qFswBRLtS2dkNV5d",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-resilience",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-resilience/2026-07-30/audit-artifact.json",
+    "expectedSha256": "c4c8f02af5f5dfc5f61150d8cc9f465bcbb36c890d3e413a32a9a1d737b83336",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "c4c8f02af5f5dfc5f61150d8cc9f465bcbb36c890d3e413a32a9a1d737b83336",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-resilience-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:41:04.880Z",
+      "evidenceHash": "bb53e177c45c8bb8af89693cea251cbf5f651add8636da1572048e32c87368b6"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-resilience-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:41:04.880Z",
+        "evidenceHash": "ce487c017c8c32a381ed08455d0705c5e45d92f57933dd65887158d99b23a766"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 21077,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "ebd62c7472cedf72356bc9f72be3d825723c82ec83f4f0032e566b91f2ee74f9",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-resilience-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:41:04.880Z",
+        "evidenceHash": "6a32157603a2b4bcab5e3da48801e860a94247899b8cc971c5dab0d32648085d"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-resilience-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:41:04.880Z",
+      "evidenceHash": "2a39fa6c4297c05dd4a5edd94f708808f7c57f626190d9497e9803f733b51702"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c4c8f02af5f5dfc5f61150d8cc9f465bcbb36c890d3e413a32a9a1d737b83336",
+        "ce487c017c8c32a381ed08455d0705c5e45d92f57933dd65887158d99b23a766",
+        "6a32157603a2b4bcab5e3da48801e860a94247899b8cc971c5dab0d32648085d"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-resilience-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:41:04.880Z",
+      "evidenceHash": "bcc3f206de1d5673fb4ddcd697d9fbca9d294d2a5e94d8a330e0c438a7335f2a"
+    }
+  }
+}

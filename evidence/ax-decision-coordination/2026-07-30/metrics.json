@@ -1,0 +1,91 @@
+{
+  "producer": "ax-decision-metrics-collector",
+  "observedAt": "2026-07-30T05:25:43.288Z",
+  "source": {
+    "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+    "reportsDirectory": "/Users/nova-ai/project/nco/REPORTS"
+  },
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-decision-coordination-2026",
+    "teamActive": true
+  },
+  "raw": {
+    "submittedThrough0729pm": 2,
+    "submittedNow": 3,
+    "lateSubmissions": 0,
+    "completedTasks7d": 6,
+    "failedTasks7d": 0,
+    "baselineReportBytes": 12740,
+    "currentReportBytes": 14807
+  },
+  "metrics": [
+    {
+      "name": "work-reports-submitted",
+      "unit": "reports",
+      "baseline": 2,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3
+    },
+    {
+      "name": "latest-report-bytes",
+      "unit": "bytes",
+      "baseline": 12740,
+      "current": 14807,
+      "target": 12740,
+      "direction": "higher_is_better",
+      "sampleSize": 2
+    },
+    {
+      "name": "late-report-submissions",
+      "unit": "reports",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 3
+    },
+    {
+      "name": "failed-team-tasks-7d",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6
+    }
+  ],
+  "regressionGuard": {
+    "producer": "ax-decision-optimization-monitor",
+    "checks": [
+      {
+        "name": "work-reports-submitted",
+        "delta": 1,
+        "regressed": false,
+        "targetMet": true
+      },
+      {
+        "name": "latest-report-bytes",
+        "delta": 2067,
+        "regressed": false,
+        "targetMet": true
+      },
+      {
+        "name": "late-report-submissions",
+        "delta": 0,
+        "regressed": false,
+        "targetMet": true
+      },
+      {
+        "name": "failed-team-tasks-7d",
+        "delta": 0,
+        "regressed": false,
+        "targetMet": true
+      }
+    ],
+    "passed": true
+  },
+  "selfHash": "e5ff3c54ddae665cf13d27280a19596a0c5ac5a3abd280cfef85cae24d2e9f87"
+}

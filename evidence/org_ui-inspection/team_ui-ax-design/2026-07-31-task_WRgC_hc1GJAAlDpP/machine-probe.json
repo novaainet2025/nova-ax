@@ -1,0 +1,140 @@
+{
+  "schema": "nova-ax.independent-ui-machine-probe.v1",
+  "observedAt": "2026-07-30T17:39:07.080Z",
+  "producer": "node-sqlite-file-probe",
+  "machineProduced": true,
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/package.json",
+    "sha256": "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4",
+    "byteSize": 1222
+  },
+  "visualArtifact": {
+    "path": "/Users/nova-ai/project/nova-ax/src/dashboard/public/index.html",
+    "sha256": "e03cb855e8e02109b205edb40708fe3ac46e848eac838f14fbb263ff6e67ab5d",
+    "byteSize": 32006
+  },
+  "run": {
+    "id": "vrun_d0ef1677-c2dd-4982-8c48-d24678f61f7c",
+    "status": "approved",
+    "passed_institutions": 6,
+    "evidence_digest": "179564757ee6aefcd1b1811533e76906978f737568e39c77b461c204f0a7aae4",
+    "task_id": "task_WRgC_hc1GJAAlDpP",
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-ax-design",
+    "actor_id": "hermes"
+  },
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+      ]
+    }
+  ],
+  "loop": {
+    "id": "vloop_0f056309-3232-48fe-b152-0269fac6e142",
+    "status": "completed",
+    "current_iteration": 1,
+    "latest_run_id": "vrun_d0ef1677-c2dd-4982-8c48-d24678f61f7c"
+  },
+  "attempt": {
+    "id": "vattempt_66b6b6e1-0d30-4428-9c9e-6c7fcf9d3c76",
+    "iteration": 1,
+    "run_id": "vrun_d0ef1677-c2dd-4982-8c48-d24678f61f7c",
+    "decision": "approved"
+  },
+  "actionCounts": {
+    "total": 13,
+    "resolved": 13
+  },
+  "receipt": {
+    "id": "vrcpt_821105ca-efe1-43e0-9d74-0103490e954a",
+    "run_id": "vrun_d0ef1677-c2dd-4982-8c48-d24678f61f7c",
+    "task_id": "task_WRgC_hc1GJAAlDpP",
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-ax-design",
+    "actor_id": "hermes",
+    "evidence_digest": "179564757ee6aefcd1b1811533e76906978f737568e39c77b461c204f0a7aae4"
+  },
+  "activeScopes": [
+    {
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-audit-approval",
+      "active": 1
+    },
+    {
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ax-design",
+      "active": 1
+    }
+  ],
+  "checks": {
+    "artifactHashMatches": true,
+    "artifactHasBytes": true,
+    "runSubjectMatches": true,
+    "runApprovedSixOfSix": true,
+    "loopCompleted": true,
+    "loopAttemptApproved": true,
+    "allActionsResolved": true,
+    "primaryReceiptMatchesRun": true,
+    "primaryReceiptUnconsumed": true,
+    "requiredScopesActive": true,
+    "visualVerificationGatePresent": true,
+    "visualUiCompanyContractPresent": true,
+    "visualAxTeamBadgePresent": true,
+    "visualArtifactHasSubstantialContent": true
+  },
+  "passedChecks": 14,
+  "totalChecks": 14,
+  "commandSha256": "d949633a94bd5e577435b6d91f7f8670b6ea378f912bf1f1e1af06083e99ead6",
+  "outputSha256": "efa318a78b1bd53ab7b14365c2a49f1476953a1e7c323e4ce07d118a084cdd5c",
+  "durationMs": 68
+}

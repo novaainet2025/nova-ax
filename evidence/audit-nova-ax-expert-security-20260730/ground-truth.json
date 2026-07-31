@@ -1,0 +1,96 @@
+{
+  "observedAt": "2026-07-30T08:50:08.714Z",
+  "prodAudit": {
+    "total": 15,
+    "critical": 0,
+    "high": 11,
+    "moderate": 4,
+    "low": 0,
+    "info": 0
+  },
+  "fullAudit": {
+    "total": 18,
+    "critical": 0,
+    "high": 13,
+    "moderate": 4,
+    "low": 1,
+    "info": 0
+  },
+  "prodHighPackages": [
+    {
+      "name": "@mendable/firecrawl-js",
+      "severity": "high"
+    },
+    {
+      "name": "@opentelemetry/auto-instrumentations-node",
+      "severity": "high"
+    },
+    {
+      "name": "@opentelemetry/propagator-jaeger",
+      "severity": "high"
+    },
+    {
+      "name": "@opentelemetry/sdk-node",
+      "severity": "high"
+    },
+    {
+      "name": "axios",
+      "severity": "high"
+    },
+    {
+      "name": "brace-expansion",
+      "severity": "high"
+    },
+    {
+      "name": "fast-uri",
+      "severity": "high"
+    },
+    {
+      "name": "fastify",
+      "severity": "high"
+    },
+    {
+      "name": "find-my-way",
+      "severity": "high"
+    },
+    {
+      "name": "form-data",
+      "severity": "high"
+    },
+    {
+      "name": "ws",
+      "severity": "high"
+    }
+  ],
+  "securitySuite": {
+    "exitCode": 0,
+    "files": 9,
+    "totalTests": 83,
+    "passedTests": 83,
+    "failedTests": 0,
+    "perFile": {
+      "acquisition-policy.test.ts": 3,
+      "acquisition-vetting.test.ts": 2,
+      "circuit-breaker.test.ts": 27,
+      "collaboration-loop-guard.test.ts": 19,
+      "command-gate.test.ts": 2,
+      "evidence-gate.test.ts": 11,
+      "learning-stage-gate.test.ts": 16,
+      "path-guard.test.ts": 1,
+      "team-circuit-guard.test.ts": 2
+    },
+    "trackedTestFiles": [
+      "src/security/acquisition-policy.test.ts",
+      "src/security/acquisition-vetting.test.ts",
+      "src/security/circuit-breaker.test.ts",
+      "src/security/collaboration-loop-guard.test.ts",
+      "src/security/command-gate.test.ts",
+      "src/security/evidence-gate.test.ts",
+      "src/security/learning-stage-gate.test.ts",
+      "src/security/path-guard.test.ts"
+    ],
+    "untrackedTestFiles": [
+      "src/security/team-circuit-guard.test.ts"
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "verifiedAt": "2026-07-30T15:43:29Z",
+  "evidenceTier": 1,
+  "cycle": "binding-retry (prior attempt failed with connect EPERM 127.0.0.1:6200)",
+  "run": {
+    "id": "vrun_255516c1-070a-47ff-b03b-13ee231830c0",
+    "taskId": "task_UcTeoNlvuMZLj8DH",
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-routing",
+    "actorId": "codex",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "createdAt": "2026-07-30T15:07:12.773Z"
+  },
+  "receipt": {
+    "id": "vrcpt_6f04e0f2-f226-4214-94ed-a8acd4722e51",
+    "signatureValid": true,
+    "signatureSecretSource": "AX_NCO_SECRET",
+    "artifactSha256Rechecked": "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f",
+    "artifactHashStable": true
+  },
+  "binding": {
+    "method": "POST",
+    "url": "http://localhost:6200/api/tasks/task_UcTeoNlvuMZLj8DH/verification",
+    "body": { "receiptId": "vrcpt_6f04e0f2-f226-4214-94ed-a8acd4722e51", "actorId": "codex" },
+    "httpStatus": 200,
+    "response": {
+      "ok": true,
+      "taskId": "task_UcTeoNlvuMZLj8DH",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_6f04e0f2-f226-4214-94ed-a8acd4722e51"
+    }
+  },
+  "postConditions": {
+    "ncoTaskStatus": "completed",
+    "ncoCompletedAt": "2026-07-30 15:42:38",
+    "ncoVerificationStatus": "approved",
+    "axConsumptionId": "vuse_b7dd72fe-881b-4e6d-a6e2-6290d4b17bf5",
+    "axConsumedAt": "2026-07-30T15:42:38.481Z",
+    "axAuditEvent": "completion_accepted (actor codex)",
+    "openRemediationLoopsInScope": 0,
+    "inScopeLoopStatus": "vloop_609edb32 = completed (attempt 1 decision=approved)",
+    "scopeAuditDirective": "vdir_aff5466a = completed",
+    "replayProbeHttp": 409,
+    "consumptionRowCount": 1,
+    "novaAxQuickCheck": "ok",
+    "ncoQuickCheck": "ok"
+  },
+  "knownBenignSideEffect": {
+    "event": "a091c047-493e-4b02-93fe-16d6fd5b43c4",
+    "actorId": "agy",
+    "action": "verification_rejected",
+    "reason": "verification receipt subject mismatch",
+    "explanation": "AX<->NCO bridge replayed the NCO task_completed transition using the task assignee (agy) instead of the receipt actor (codex). AX fail-closed and quarantined it 16ms AFTER the authoritative completion_accepted. Receipt remained single-use; consumption count stayed 1.",
+    "quarantined": true
+  },
+  "nextCycle": {
+    "directiveId": "vdir_0e94f6bf-2a28-4342-8517-6ccf39e0b2a1",
+    "status": "dispatched",
+    "ncoTaskId": "task_Oa-I7Mw306242UQa",
+    "note": "expected per design: an accepted completion spawns the next completion-audit directive"
+  }
+}

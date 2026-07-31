@@ -1,0 +1,68 @@
+{
+  "rejectedRunUsedForBaselines": "vrun_c4de8630-1a51-4bbb-b26f-8f08cd118803",
+  "defectClasses": 12,
+  "checks": [
+    {
+      "defectClass": "artifact observation failed",
+      "eliminated": true,
+      "detail": "artifact exists at /Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/audit-task_WO90iqBARiCEBEZq-20260731/evidence-bundle.json, 29770 bytes"
+    },
+    {
+      "defectClass": "at least one measured KPI is required",
+      "eliminated": true,
+      "detail": "7 KPIs"
+    },
+    {
+      "defectClass": "optimization requires baseline measurements",
+      "eliminated": true,
+      "detail": "baselines present on every KPI"
+    },
+    {
+      "defectClass": "at least one executed test is required",
+      "eliminated": true,
+      "detail": "12 recorded executions"
+    },
+    {
+      "defectClass": "at least one requirement is required",
+      "eliminated": true,
+      "detail": "7 requirements"
+    },
+    {
+      "defectClass": "evidence is not machine-produced",
+      "eliminated": true,
+      "detail": "23 provenance records, all machineProduced"
+    },
+    {
+      "defectClass": "evidence is not independently produced",
+      "eliminated": true,
+      "detail": "producers: shasum-256, node-crypto-hasher, nova-ax-oversight-api, artifact-content-classifier, sqlite3-cli, ledger-integrity-scanner, curl-http-probe, process-executor, coreutils-cat, pm2-supervisor"
+    },
+    {
+      "defectClass": "invalid evidence hash",
+      "eliminated": true,
+      "detail": "all hashes match /^[a-f0-9]{64}$/"
+    },
+    {
+      "defectClass": "invalid observedAt",
+      "eliminated": true,
+      "detail": "observedAt=2026-07-31T00:42:43.842Z (UTC, within the 24h freshness window)"
+    },
+    {
+      "defectClass": "mandatory UI inspection classification is missing",
+      "eliminated": true,
+      "detail": "uiInspection classification attached"
+    },
+    {
+      "defectClass": "independent attestation does not match the observed artifact",
+      "eliminated": true,
+      "detail": "shasum binary and node:crypto both report 3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9"
+    },
+    {
+      "defectClass": "invalid optimization evidence hash",
+      "eliminated": true,
+      "detail": "optimization evidenceHash=1fea0840075bd96d488a43c4601a048b035891f97d95bd2313784788955e5a91 is the sha256 of regression-guard.json"
+    }
+  ],
+  "notEliminated": [],
+  "observedAt": "2026-07-31T00:42:43.842Z"
+}

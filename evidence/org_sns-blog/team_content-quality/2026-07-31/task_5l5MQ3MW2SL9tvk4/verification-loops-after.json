@@ -1,0 +1,126 @@
+{
+  "httpStatus": 200,
+  "loops": [
+    {
+      "loopId": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+      "originalRunId": "vrun_e812d2ab-2495-422e-8504-d9ae064d5809",
+      "taskId": "task_5l5MQ3MW2SL9tvk4",
+      "ownerCompanyId": "org_sns-blog",
+      "ownerTeamId": "team_content-quality",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+      "createdAt": "2026-07-30T17:08:39.876Z",
+      "updatedAt": "2026-07-30T17:09:28.029Z",
+      "actions": [
+        {
+          "id": "vaction_f192d10dc6f38a58bc9a256fdd65854a",
+          "loopId": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-quality",
+          "institution": "inspection",
+          "failure": "artifact hash mismatch",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_ac6657e8135c223cb403522b1c879fd8",
+          "loopId": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-quality",
+          "institution": "inspection",
+          "failure": "valid publish proof is required",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: valid publish proof is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_4669434a8134564e0000e9b387a46000",
+          "loopId": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-quality",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_df1443260b63b3d3ce8edc190839a320",
+          "loopId": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+          "iteration": 1,
+          "ownerCompanyId": "org_sns-blog",
+          "ownerTeamId": "team_content-quality",
+          "institution": "validation",
+          "failure": "observed UI artifact cannot be classified as non-UI",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: observed UI artifact cannot be classified as non-UI",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_dbcdd7e4-b8fc-44c0-8563-9f53fb842e67",
+          "loopId": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+          "criteria": [
+            {
+              "actionId": "vaction_f192d10dc6f38a58bc9a256fdd65854a",
+              "evidenceHashes": [
+                "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08"
+              ]
+            },
+            {
+              "actionId": "vaction_ac6657e8135c223cb403522b1c879fd8",
+              "evidenceHashes": [
+                "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08"
+              ]
+            },
+            {
+              "actionId": "vaction_4669434a8134564e0000e9b387a46000",
+              "evidenceHashes": [
+                "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08"
+              ]
+            },
+            {
+              "actionId": "vaction_df1443260b63b3d3ce8edc190839a320",
+              "evidenceHashes": [
+                "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T17:09:28.029Z"
+        }
+      ]
+    }
+  ]
+}

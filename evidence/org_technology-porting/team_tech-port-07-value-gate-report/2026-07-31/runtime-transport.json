@@ -1,0 +1,20 @@
+{
+  "observedAt": "2026-07-30T18:45:50.085Z",
+  "novaHealth": {
+    "command": "curl -sS --max-time 5 http://localhost:6300/api/health",
+    "exitCode": 7,
+    "durationMs": 49,
+    "stdout": "",
+    "stderr": "curl: (7) Failed to connect to localhost port 6300 after 0 ms: Couldn't connect to server\n",
+    "error": null
+  },
+  "ncoActivity": {
+    "command": "curl -sS --max-time 5 http://localhost:6200/api/activity",
+    "exitCode": 7,
+    "durationMs": 194,
+    "stdout": "",
+    "stderr": "curl: (7) Failed to connect to localhost port 6200 after 0 ms: Couldn't connect to server\n",
+    "error": null
+  },
+  "conclusion": "HTTP transports are diagnostic only; submission uses the production Authority class and operating SQLite DB."
+}

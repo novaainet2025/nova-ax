@@ -1,0 +1,91 @@
+{
+  "taskId": "pub_8175326543191535666",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "actorId": "sys_auto",
+  "taskType": "blog",
+  "artifact": {
+    "uri": "https://nova-money-hub.blogspot.com/2026/07/the-complete-s-500-investing-guide.html",
+    "expectedSha256": "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf",
+    "status": "published",
+    "publishedAt": "2026-07-29T17:40:27-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-recorded-publication-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:31.911Z",
+      "evidenceHash": "c5a22445fad499b3a8297153d7d50cfaeb5194705e635e8fbd3161b1bb673607"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content_quality_score",
+      "unit": "points",
+      "baseline": 85,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-sns-content-quality-gate",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:25:31.911Z",
+        "evidenceHash": "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-sns-required-test-suite",
+      "exitCode": 0,
+      "durationMs": 3365,
+      "commandHash": "71d978e582c249af86896a824faf37b37dd23b3c9d5e3d824da233df5bf2741b",
+      "outputHash": "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-sns-unittest-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:25:31.911Z",
+        "evidenceHash": "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-content-quality-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:31.911Z",
+      "evidenceHash": "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+    }
+  },
+  "requirements": [
+    {
+      "id": "content-quality-remediation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "efa1062fcc891f4ad740295994dee4c7c5707d9661d1611ce8c85af4fb0e8653",
+        "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf",
+        "c5a22445fad499b3a8297153d7d50cfaeb5194705e635e8fbd3161b1bb673607",
+        "8f79c8fceacd6ed362b72533246503837de806a6fb40b3b0d2e00b8cdca0c923",
+        "f3426e7e3b37bd99467da78d8769a3a24fce56239f618f188b6f78dce9fe33a6",
+        "72d700fa2f1d53c9d56541506fa4d69759bbfc727f065cc1d848d2547f3db43b"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-requirement-evidence-binder",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:31.911Z",
+      "evidenceHash": "efa1062fcc891f4ad740295994dee4c7c5707d9661d1611ce8c85af4fb0e8653"
+    }
+  }
+}

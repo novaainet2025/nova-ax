@@ -1,0 +1,57 @@
+[컨텍스트]
+Nova-AX 최고 검증 지휘관의 반시드 교정 지시다.
+회사=org_sns-blog, 범위=team_content-quality
+검증 작업=pub_358633405030996903, 루프=vloop_a246b6cc-6409-4b60-84a7-39205bb71b11, 반복=1
+[목표]
+최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.
+실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.
+[제약]
+자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.
+[조치]
+- goal: Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: provenance is required
+  통과기준: A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.
+  필요증거: requirement evidence SHA-256, new goal result evidence reference
+- measurement: Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: evidence is not independently produced
+  통과기준: A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.
+  필요증거: machine-produced measurement SHA-256, new measurement result evidence reference
+- measurement: Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: evidence is not machine-produced
+  통과기준: A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.
+  필요증거: machine-produced measurement SHA-256, new measurement result evidence reference
+- measurement: Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: invalid observedAt
+  통과기준: A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.
+  필요증거: machine-produced measurement SHA-256, new measurement result evidence reference
+- optimization: Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash
+  통과기준: A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.
+  필요증거: optimization or regression-guard SHA-256, new optimization result evidence reference
+- optimization: Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: provenance is required
+  통과기준: A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.
+  필요증거: optimization or regression-guard SHA-256, new optimization result evidence reference
+- optimization: Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass
+  통과기준: A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.
+  필요증거: optimization or regression-guard SHA-256, new optimization result evidence reference
+- performance: Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required
+  통과기준: A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.
+  필요증거: test output SHA-256, new performance result evidence reference
+- validation: Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced
+  통과기준: A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.
+  필요증거: independent integrity attestation SHA-256, new validation result evidence reference
+- validation: Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not machine-produced
+  통과기준: A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.
+  필요증거: independent integrity attestation SHA-256, new validation result evidence reference
+- validation: Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash
+  통과기준: A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.
+  필요증거: independent integrity attestation SHA-256, new validation result evidence reference
+- validation: Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid observedAt
+  통과기준: A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.
+  필요증거: independent integrity attestation SHA-256, new validation result evidence reference
+[출력형식]
+검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.
+[검증기준]
+Nova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.
+
+[Quality Audit 응답 계약]
+- 감사·검수를 실제로 완료했으면 첫 줄을 `done:`으로 시작한다.
+- 자료·권한 부족, 부분 감사 또는 차단 상태이면 첫 줄을 `status:`로 시작하고 `[미검증]` 항목을 명시한다.
+- 실행 실패를 보고할 때는 첫 줄을 `error:`로 시작하고 실제 오류와 재현 조건을 기록한다.
+- 주장하는 모든 수치·파일·검증 결과는 재검증 가능한 근거(DB 행, 파일 내용, 명령 출력)가 있어야 한다.
+- 도구 함수 설명, 이전 단계 출력 반복, grep 문자열 존재만으로 현재 작업의 완료를 주장하지 않는다.

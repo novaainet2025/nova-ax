@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "baseline": {
+    "testsPassed": 594,
+    "qaSuiteExitCode": 1,
+    "inferenceReceipts": 0,
+    "immutableInstalls": 0,
+    "liveCommandOutcomes": 0
+  },
+  "measurements": [
+    {
+      "name": "mandatory-test-pass-count",
+      "unit": "tests",
+      "baseline": 594,
+      "current": 596,
+      "target": 596,
+      "direction": "higher_is_better",
+      "sampleSize": 596,
+      "producer": "nova-cli-qa-harness",
+      "observedAt": "2026-07-30T20:19:24.675000Z",
+      "evidenceHash": "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442"
+    },
+    {
+      "name": "mandatory-qa-suite-exit-code",
+      "unit": "exitCode",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "producer": "nova-cli-qa-harness",
+      "observedAt": "2026-07-30T20:19:24.675000Z",
+      "evidenceHash": "c7b1124b79aa317323c00c503b524c92fe26b5642d410b1e6b0c8d9babfcedd0"
+    },
+    {
+      "name": "live-model-inference-receipts",
+      "unit": "receipts",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "producer": "nova-cli-live-inference-prober",
+      "observedAt": "2026-07-30T20:13:28.308Z",
+      "evidenceHash": "1cae40600aa65387f0696b7741fc55505076a5d90e0d6c50375f3a85b8d3cd4f"
+    },
+    {
+      "name": "immutable-release-installation",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 1,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "producer": "nova-cli-release-artifact-prober",
+      "observedAt": "2026-07-30T20:20:15.999Z",
+      "evidenceHash": "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+    },
+    {
+      "name": "advertised-command-live-outcomes",
+      "unit": "commands",
+      "baseline": 0,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "producer": "nova-cli-release-artifact-prober",
+      "observedAt": "2026-07-30T20:20:15.999Z",
+      "evidenceHash": "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "harness": "reverify-claims.mjs",
+  "subjectTask": "task_7p8j1K56qFPsjc4I",
+  "companyId": "org_research",
+  "teamId": "team_research-verification",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "id": "R1.narrative_digest_stable",
+      "ok": true,
+      "expected": "3ca510b861dfddcbb4fa95995dad8e1f361ec0ef4211f1212a94c09351b8e28f",
+      "actual": "3ca510b861dfddcbb4fa95995dad8e1f361ec0ef4211f1212a94c09351b8e28f",
+      "note": "nco.db tasks.response digest"
+    },
+    {
+      "id": "R2.C-run-1",
+      "ok": true,
+      "expected": {
+        "exists": true
+      },
+      "actual": {
+        "exists": true
+      },
+      "note": "sqlite:nova-ax.db verification_runs primary-key lookup"
+    },
+    {
+      "id": "R2.C-run-owner-1",
+      "ok": true,
+      "expected": {
+        "taskId": "task_DXRPT_EtE8KpHmsK"
+      },
+      "actual": {
+        "taskId": "task_DXRPT_EtE8KpHmsK"
+      },
+      "note": "sqlite:nova-ax.db verification_runs.task_id"
+    },
+    {
+      "id": "R2.C-run-not-subject-1",
+      "ok": true,
+      "expected": {
+        "ownedBySubject": false
+      },
+      "actual": {
+        "ownedBySubject": false
+      },
+      "note": "sqlite:nova-ax.db verification_runs.task_id vs subject"
+    },
+    {
+      "id": "R2.C-receipt-1",
+      "ok": true,
+      "expected": {
+        "exists": true
+      },
+      "actual": {
+        "exists": true
+      },
+      "note": "sqlite:nova-ax.db verification_receipts primary-key lookup"
+    },
+    {
+      "id": "R2.C-bind-1",
+      "ok": true,
+      "expected": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "actual": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "note": "sqlite:nova-ax.db approved-run + receipt + consumption triple lookup"
+    },
+    {
+      "id": "R2.C-status-no-open-loop",
+      "ok": true,
+      "expected": {
+        "openLoops": 0
+      },
+      "actual": {
+        "openLoops": 0
+      },
+      "note": "sqlite:nova-ax.db verification_loops open-status filter for the subject task"
+    },
+    {
+      "id": "R2.C-self-nco-status-completed",
+      "ok": true,
+      "expected": {
+        "status": "reviewing"
+      },
+      "actual": {
+        "status": "reviewing"
+      },
+      "note": "sqlite:nco.db tasks.status for subject"
+    },
+    {
+      "id": "R2.C-self-approved-run",
+      "ok": true,
+      "expected": {
+        "approvedRuns": "0"
+      },
+      "actual": {
+        "approvedRuns": "0"
+      },
+      "note": "sqlite:nova-ax.db verification_runs WHERE task_id=subject AND status=approved"
+    },
+    {
+      "id": "R2.C-self-receipt-consumed",
+      "ok": true,
+      "expected": {
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "actual": {
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "note": "sqlite:nova-ax.db receipt + consumption for subject task_id"
+    },
+    {
+      "id": "R3.subject_still_reviewing",
+      "ok": true,
+      "expected": "reviewing",
+      "actual": "reviewing",
+      "note": "nco.db tasks.status"
+    },
+    {
+      "id": "R3.subject_zero_approved_runs",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "note": "subject has no own approved run yet"
+    },
+    {
+      "id": "R3.subject_zero_receipts",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "note": "subject has no own receipt yet"
+    },
+    {
+      "id": "R4.no_open_loops_in_scope",
+      "ok": true,
+      "expected": 0,
+      "actual": 0,
+      "note": "org_research/team_research-verification"
+    },
+    {
+      "id": "R5.finding_count_consistent",
+      "ok": true,
+      "expected": 4,
+      "actual": 4,
+      "note": "artifact finding vs adjudication file"
+    },
+    {
+      "id": "R6.cited_run_not_owned_by_subject",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "note": "cited run owner=task_DXRPT_EtE8KpHmsK"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "taskId": "task_trend_collector",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-strategy-2026",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-sns/data/trends_2026-07-30.json",
+    "expectedSha256": "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "trend-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:31:44.000Z",
+      "evidenceHash": "3c0e522858152a68c176fcdcf84c3157552b1e40c66793a2595c1261dccefd2d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "combined_keywords_collected",
+      "unit": "keywords",
+      "baseline": 0,
+      "current": 50,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "trend-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:31:44.000Z",
+        "evidenceHash": "dc50cc7afcdfc8fcadca4027d2ae88d6ac89114f4f374c56641d7b8a69ef5714"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "trend-json-validation",
+      "exitCode": 0,
+      "durationMs": 420,
+      "commandHash": "05e904a660572df440f87d581afdc2696f857e9142554d62aae130ad68ed908e",
+      "outputHash": "222bbe14b6e22ee2135148c3dfd91f5b27ec4f0d41602fd3f38d7a48a4aab7da",
+      "provenance": {
+        "kind": "ci",
+        "producer": "trend-ci-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:31:44.000Z",
+        "evidenceHash": "0c74e323f3bea895a5898d2d43a934f04d7c151979db456b5bfa208272d0bab9"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "a18598eb5f5500d4223d75476cb9b8c68d76bcbc3b0f8773d3678df79cac1633",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "trend-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:31:44.000Z",
+      "evidenceHash": "f53e19a11a7675d39975ffbdc8a5b148cdce4e0e4ad53ee70007fa4e50d52ccb"
+    }
+  },
+  "requirements": [
+    {
+      "id": "trend-collection-gate",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cc6513b80c21e1780f62ea054fbaa426ad223b6b9f0c97d6684882456f0d298d",
+        "dc50cc7afcdfc8fcadca4027d2ae88d6ac89114f4f374c56641d7b8a69ef5714",
+        "0c74e323f3bea895a5898d2d43a934f04d7c151979db456b5bfa208272d0bab9"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "trend-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:31:44.000Z",
+      "evidenceHash": "9796663325067fca228dc7a43fd6f14dac8b712caff4f1d186976b57311e17d8"
+    }
+  },
+  "selfReportedScore": 100,
+  "workJournal": "Ignored by policy."
+}

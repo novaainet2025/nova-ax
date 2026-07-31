@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "evidenceType": "machine-content-quality-measurement",
+  "producer": "nova-sns-content-quality-gate",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T04:25:28.541Z",
+  "taskId": "pub_8175326543191535666",
+  "postId": "8175326543191535666",
+  "sampleSize": 1,
+  "metric": {
+    "name": "content_quality_score",
+    "unit": "points",
+    "baseline": 85,
+    "current": 100,
+    "target": 85,
+    "direction": "higher_is_better",
+    "passed": true
+  },
+  "observedQuality": {
+    "passed": true,
+    "score": 100,
+    "word_count": 2782,
+    "min_words": 1200,
+    "reasons": [],
+    "platform": "blog",
+    "publication_ready": true,
+    "image_count": 1,
+    "images_with_alt": 1,
+    "internal_link_count": 7,
+    "source_link_count": 4,
+    "source_domain_count": 3,
+    "meta_description_length": 151
+  },
+  "command": "python3 automation/prepare_high_quality_draft.py --source data/quality-recovery/2026-07-29/sp500-investing-risk-first.md --dry-run",
+  "commandSha256": "30af1463e4141c0b1c213809d34ab10e83f16055674bd4b3a11f2999d2da9861",
+  "outputSha256": "fd485c91ee9d067c545aec2c1812134d4e2c24a7931aa44e2a6de26c4938188f",
+  "exitCode": 0,
+  "durationMs": 1509,
+  "inputs": {
+    "manuscript": {
+      "path": "/Users/nova-ai/project/nova-sns/data/quality-recovery/2026-07-29/sp500-investing-risk-first.md",
+      "sha256": "9ed159ad1ac3e081b02ffaaa54de9e81539b7a4c1598805f79f97587f4303355"
+    },
+    "baselineInventory": {
+      "path": "/Users/nova-ai/project/nova-sns/data/recall-20260729/inventory.csv",
+      "sha256": "63d7b29581088b64456bd93f0b828fb57dfade5293d6bf5ec702b602b7e1d737",
+      "rowSha256": "9e3fa57297f5873d10c9fbd53a86a23eb5064883c02c9e7a774c9ce8f2381964"
+    }
+  }
+}

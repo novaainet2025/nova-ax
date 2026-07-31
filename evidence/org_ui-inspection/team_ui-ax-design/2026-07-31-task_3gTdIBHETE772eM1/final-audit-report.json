@@ -1,0 +1,242 @@
+{
+  "schema": "nova-ax.team-verification-audit-report.v1",
+  "generatedAt": "2026-07-30T20:37:02.091Z",
+  "scope": {
+    "taskId": "task_3gTdIBHETE772eM1",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design",
+    "actorId": "hermes"
+  },
+  "verificationRun": {
+    "id": "vrun_9acf61d5-a811-42f3-a47f-2075be026d2b",
+    "task_id": "task_3gTdIBHETE772eM1",
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-ax-design",
+    "actor_id": "hermes",
+    "status": "approved",
+    "passed_institutions": 6,
+    "evidence_digest": "f52616559f582703b06bf8d8ac66c33999169fbfd82d06ff5464c1e4527b8e8d",
+    "created_at": "2026-07-30T20:34:13.980Z"
+  },
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "240fe735c022b7be51c0a025073b1494e3489d3f0acf756078323c2ad588f67c"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "240fe735c022b7be51c0a025073b1494e3489d3f0acf756078323c2ad588f67c"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "412f2924b275380aba54fb20969dcfd97b98489e5be9c9706868d72b56e792a3"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "412f2924b275380aba54fb20969dcfd97b98489e5be9c9706868d72b56e792a3"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "412f2924b275380aba54fb20969dcfd97b98489e5be9c9706868d72b56e792a3"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "412f2924b275380aba54fb20969dcfd97b98489e5be9c9706868d72b56e792a3",
+        "240fe735c022b7be51c0a025073b1494e3489d3f0acf756078323c2ad588f67c",
+        "b8d3a2f09baa6d5945e0466880de71cedd6cc4f7ead0cd5f7f90d1f90657532e"
+      ]
+    }
+  ],
+  "receipt": {
+    "id": "vrcpt_850c4365-f06b-487d-8b75-78dac4374954",
+    "run_id": "vrun_9acf61d5-a811-42f3-a47f-2075be026d2b",
+    "task_id": "task_3gTdIBHETE772eM1",
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-ax-design",
+    "actor_id": "hermes",
+    "evidence_digest": "f52616559f582703b06bf8d8ac66c33999169fbfd82d06ff5464c1e4527b8e8d",
+    "issued_at": "2026-07-30T20:34:13.980Z"
+  },
+  "receiptConsumption": {
+    "id": "vuse_ed6dac2a-379f-4485-96ba-ad9c335aa572",
+    "receipt_id": "vrcpt_850c4365-f06b-487d-8b75-78dac4374954",
+    "event_id": "nco-audit-approved:task_3gTdIBHETE772eM1:1785443654270",
+    "consumed_at": "2026-07-30T20:34:14.271Z"
+  },
+  "remediationLoops": [
+    {
+      "id": "vloop_d0e92c63-b5ee-4914-bfea-e55818210072",
+      "task_id": "task_Z55VUS68zSp7itqY",
+      "status": "completed",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_b764f955-8ce9-4ccc-8481-783823cf030d"
+    },
+    {
+      "id": "vloop_0f056309-3232-48fe-b152-0269fac6e142",
+      "task_id": "task_WRgC_hc1GJAAlDpP",
+      "status": "completed",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_d0ef1677-c2dd-4982-8c48-d24678f61f7c"
+    },
+    {
+      "id": "vloop_8ecabc82-2d2a-439a-8151-2cf409a455e8",
+      "task_id": "task_3gTdIBHETE772eM1",
+      "status": "completed",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_4a94f998-1289-4f6e-86b2-4dbd8bfd2cbb"
+    }
+  ],
+  "openRemediationLoops": 0,
+  "unresolvedRemediationActions": 0,
+  "loopAttempts": [
+    {
+      "id": "vattempt_f2bef0d1-cc04-421e-8f45-ac880676639a",
+      "loop_id": "vloop_8ecabc82-2d2a-439a-8151-2cf409a455e8",
+      "iteration": 1,
+      "actor_id": "designer",
+      "run_id": "vrun_4a94f998-1289-4f6e-86b2-4dbd8bfd2cbb",
+      "decision": "approved",
+      "created_at": "2026-07-30T19:25:40.567Z"
+    }
+  ],
+  "ncoTaskAfter": {
+    "id": "task_3gTdIBHETE772eM1",
+    "status": "completed",
+    "completed_at": "2026-07-30 20:34:14",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_850c4365-f06b-487d-8b75-78dac4374954"
+  },
+  "auditTrail": [
+    {
+      "event_type": "completion_rejected",
+      "created_at": "2026-07-30T20:34:14.388Z",
+      "details_json": "{\"eventId\":\"74a8ffaa-58c8-498a-8d06-5a36111f9ba7\",\"reason\":\"verification receipt has already been consumed\",\"directiveQueued\":true,\"priority\":10}"
+    },
+    {
+      "event_type": "completion_audit_queued",
+      "created_at": "2026-07-30T20:34:14.387Z",
+      "details_json": "{\"priority\":10,\"reason\":\"verification receipt has already been consumed\"}"
+    },
+    {
+      "event_type": "completion_rejected",
+      "created_at": "2026-07-30T20:34:14.386Z",
+      "details_json": "{\"eventId\":\"74a8ffaa-58c8-498a-8d06-5a36111f9ba7\",\"uiInspectionRequired\":false,\"reason\":\"verification receipt has already been consumed\",\"atomicBundle\":true}"
+    },
+    {
+      "event_type": "completion_accepted",
+      "created_at": "2026-07-30T20:34:14.271Z",
+      "details_json": "{\"eventId\":\"nco-audit-approved:task_3gTdIBHETE772eM1:1785443654270\",\"uiInspectionRequired\":false,\"atomicBundle\":true}"
+    },
+    {
+      "event_type": "verification_approved",
+      "created_at": "2026-07-30T20:34:13.987Z",
+      "details_json": "{\"passedInstitutions\":6,\"requiredInstitutions\":6,\"evidenceDigest\":\"f52616559f582703b06bf8d8ac66c33999169fbfd82d06ff5464c1e4527b8e8d\"}"
+    },
+    {
+      "event_type": "completion_rejected",
+      "created_at": "2026-07-30T20:27:01.075Z",
+      "details_json": "{\"eventId\":\"nco-audit-pending:task_3gTdIBHETE772eM1:1785443221075\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+    },
+    {
+      "event_type": "completion_rejected",
+      "created_at": "2026-07-30T20:16:59.608Z",
+      "details_json": "{\"eventId\":\"nco-audit-pending:task_3gTdIBHETE772eM1:1785442619433\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+    },
+    {
+      "event_type": "directive_requeued",
+      "created_at": "2026-07-30T20:10:28.890Z",
+      "details_json": "{\"directiveId\":\"vdir_f06f4f25-c84a-4ba6-b03e-a1cce12f8dde\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_dIPG4q24hkunOiqI\",\"reason\":\"NCO audit task status unavailable: fetch failed\",\"retryAt\":\"2026-07-30T20:14:28.890Z\"}"
+    },
+    {
+      "event_type": "completion_rejected",
+      "created_at": "2026-07-30T20:06:39.796Z",
+      "details_json": "{\"eventId\":\"nco-audit-pending:task_3gTdIBHETE772eM1:1785441999795\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+    },
+    {
+      "event_type": "completion_rejected",
+      "created_at": "2026-07-30T19:56:39.230Z",
+      "details_json": "{\"eventId\":\"nco-audit-pending:task_3gTdIBHETE772eM1:1785441399224\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+    }
+  ],
+  "residualIssue": {
+    "directive": {
+      "id": "vdir_f06f4f25-c84a-4ba6-b03e-a1cce12f8dde",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attempt_count": 5,
+      "dispatched_at": "2026-07-30T20:34:29.617Z",
+      "task_id": "task_dIPG4q24hkunOiqI",
+      "subject_task_id": "task_3gTdIBHETE772eM1",
+      "updated_at": "2026-07-30T20:34:29.617Z"
+    },
+    "cause": "A duplicate event-bus delivery of the same completion event is re-evaluated after the receipt has already been consumed. completion_rejected then re-opens the audit_required directive (src/core/verification-authority.ts:1246-1252), so the identical audit instruction is dispatched again.",
+    "impactOnThisAudit": "none — tasks.status=completed and verification_receipt_consumptions both confirm the binding independently of the activity_log duplicate",
+    "state": "known, unfixed, awaiting commander approval"
+  },
+  "evidenceFiles": [
+    {
+      "file": "probe.cjs",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/probe.cjs",
+      "sha256": "ae36940c6738fccb7bcbfc94a5d97baddddfe575c655db71768b49d80b267826"
+    },
+    {
+      "file": "collect-and-submit.mjs",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/collect-and-submit.mjs",
+      "sha256": "bcc4fa61744ba2768b2b567c5512f2a9d099011dbaa8192aa71d8e81c9cd74b5"
+    },
+    {
+      "file": "machine-probe.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/machine-probe.json",
+      "sha256": "3fb13d500a76edb2eda96f3375f06bffb44f12073dfbe66d0acc74654fddc3cb"
+    },
+    {
+      "file": "audit-deliverable.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/audit-deliverable.json",
+      "sha256": "240fe735c022b7be51c0a025073b1494e3489d3f0acf756078323c2ad588f67c"
+    },
+    {
+      "file": "submission.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/submission.json",
+      "sha256": "cc0bb7e5866ee5cebebc85aa29410edea1b14b669aef866e7cfe95d0968cbe0a"
+    },
+    {
+      "file": "verification-response.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/verification-response.json",
+      "sha256": "d958dc9499d44f2742cca3e18dd5f3875745a04a0b9c600474ed6d7660ea28b4"
+    },
+    {
+      "file": "nco-binding-response.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_3gTdIBHETE772eM1/nco-binding-response.json",
+      "sha256": "723cdabca9c38c707ac1ada23f712c7bf4018d7373d1e261deb09528f1e67bbb"
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "nova-ax.axdesign-failed-nco-bind-forensic-deliverable.v1",
+  "status": "final",
+  "generatedAt": "2026-07-31T03:47:38.444Z",
+  "scope": {
+    "subjectTaskId": "task_ZFOIvTguhKiaMRri",
+    "auditTaskId": "task_M6YvZXzVybCJjBEq",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design",
+    "actorId": "cursor-agent",
+    "directiveId": "vdir_63cba379-77f5-4921-9b6b-e1f0a68ade20"
+  },
+  "auditedWorkProduct": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_ZFOIvTguhKiaMRri/subject-response.txt",
+    "sha256": "3a8d400b0a06b34ca2650236f7cdc36a22a15fa888184590e8ddebfcd96f20dd",
+    "byteSize": 1678,
+    "modifiedAt": "2026-07-31T03:45:09.355Z"
+  },
+  "groundTruth": {
+    "ncoTask": {
+      "id": "task_ZFOIvTguhKiaMRri",
+      "status": "reviewing",
+      "teamId": "team_ui-ax-design",
+      "assignedTo": "hermes",
+      "organizationId": "org_ui-inspection",
+      "completedAt": null,
+      "verificationStatus": "pending",
+      "responseSha256": "3a8d400b0a06b34ca2650236f7cdc36a22a15fa888184590e8ddebfcd96f20dd",
+      "responseBytes": 1678
+    },
+    "nestedTask": {
+      "id": "task_Z55VUS68zSp7itqY",
+      "status": "reviewing",
+      "teamId": "team_ui-ax-design",
+      "assignedTo": "ollama",
+      "organizationId": "org_ui-inspection",
+      "completedAt": null,
+      "verificationStatus": "pending",
+      "responseSha256": "52a74060faab247ec0184447a6dd239f65ec93618c2a27fa879a7062aade463f",
+      "responseBytes": 2241
+    },
+    "auditTask": {
+      "id": "task_M6YvZXzVybCJjBEq",
+      "status": "running",
+      "assigned_to": "cursor-agent",
+      "team_id": "team_ui-ax-design"
+    },
+    "databaseIntegrity": {
+      "nco": {
+        "integrity_check": "ok"
+      },
+      "novaAx": {
+        "integrity_check": "ok"
+      }
+    },
+    "subjectTruthClaims": {
+      "namesClaimedRun": true,
+      "namesClaimedReceipt": true,
+      "namesClaimedLoop": true,
+      "namesNestedSubject": true,
+      "reportsConnectivityFailure": true,
+      "reportsNcoBindIncomplete": true
+    },
+    "axCorroboration": {
+      "claimedRunExistsAndApprovedSixOfSix": true,
+      "claimedReceiptBelongsToNestedRun": true,
+      "claimedReceiptConsumedWithExpectedEvent": true,
+      "claimedLoopCompletedForNested": true,
+      "claimedAttemptApproved": true,
+      "nestedHasAtLeastOneApprovedSixOfSix": true
+    },
+    "bindingGap": {
+      "nestedAxReceiptConsumedButNcoUnbound": true,
+      "subjectHasZeroVerificationRuns": true,
+      "subjectNcoUnbound": true
+    },
+    "claimedArtifacts": {
+      "run": {
+        "id": "vrun_b764f955-8ce9-4ccc-8481-783823cf030d",
+        "task_id": "task_Z55VUS68zSp7itqY",
+        "actor_id": "designer",
+        "status": "approved",
+        "passed_institutions": 6
+      },
+      "receipt": {
+        "id": "vrcpt_0072c67e-c322-4481-9e80-cea6b6163c3d",
+        "run_id": "vrun_b764f955-8ce9-4ccc-8481-783823cf030d",
+        "task_id": "task_Z55VUS68zSp7itqY",
+        "actor_id": "designer"
+      },
+      "consumption": {
+        "id": "vuse_54c8c889-f380-4c88-aa72-b5f0163e3e17",
+        "receipt_id": "vrcpt_0072c67e-c322-4481-9e80-cea6b6163c3d",
+        "event_id": "nco-audit-completed:task_Z55VUS68zSp7itqY:1785419910623",
+        "consumed_at": "2026-07-30T13:58:30.625Z"
+      },
+      "loop": {
+        "id": "vloop_d0e92c63-b5ee-4914-bfea-e55818210072",
+        "task_id": "task_Z55VUS68zSp7itqY",
+        "status": "completed",
+        "latest_run_id": "vrun_b764f955-8ce9-4ccc-8481-783823cf030d"
+      },
+      "attempt": {
+        "id": "vattempt_746d4753-a2e7-406d-bf27-bc4c1980a8ee",
+        "loop_id": "vloop_d0e92c63-b5ee-4914-bfea-e55818210072",
+        "run_id": "vrun_b764f955-8ce9-4ccc-8481-783823cf030d",
+        "decision": "approved"
+      }
+    },
+    "findings": {
+      "note": "Subject task_ZFOIvTguhKiaMRri produced zero verification_runs and remains NCO-unbound. Nested task_Z55VUS68zSp7itqY has AX 6/6 approved run/receipt/loop+attempt with receipt already consumed, but NCO status is still reviewing/pending — confirming the subject's reported NCO bind gap."
+    },
+    "scopeRunTotals": {
+      "total": 31,
+      "approved": 22,
+      "rejected": 9
+    },
+    "subjectRuns": [],
+    "nestedRuns": [
+      {
+        "id": "vrun_255c5d04-2e18-4b0f-9fb2-7f51aa4e9dbb",
+        "status": "rejected",
+        "passed_institutions": 1,
+        "actor_id": "designer",
+        "created_at": "2026-07-30T13:50:55.033Z"
+      },
+      {
+        "id": "vrun_b764f955-8ce9-4ccc-8481-783823cf030d",
+        "status": "approved",
+        "passed_institutions": 6,
+        "actor_id": "designer",
+        "created_at": "2026-07-30T13:51:26.851Z"
+      },
+      {
+        "id": "vrun_b42fed90-a1b8-441b-bdd0-b074eb4cbe2a",
+        "status": "approved",
+        "passed_institutions": 6,
+        "actor_id": "codex-independent-ui-auditor",
+        "created_at": "2026-07-30T13:58:30.600Z"
+      }
+    ],
+    "subjectLoops": [],
+    "openRemediationLoops": 0,
+    "unresolvedRemediationActions": 0,
+    "auditDirective": {
+      "id": "vdir_63cba379-77f5-4921-9b6b-e1f0a68ade20",
+      "type": "audit_required",
+      "status": "dispatched",
+      "work_report_id": "completion_audit_task_ZFOIvTguhKiaMRri",
+      "task_id": "task_M6YvZXzVybCJjBEq",
+      "subject_task_id": "task_ZFOIvTguhKiaMRri",
+      "created_at": "2026-07-31T02:19:55.374Z"
+    },
+    "verificationScopeActive": true
+  },
+  "machineChecks": {
+    "ncoTaskExists": true,
+    "ncoTaskScopeMatches": true,
+    "ncoTaskAwaitingVerification": true,
+    "ncoTaskNotYetBound": true,
+    "isFirstRunForSubject": true,
+    "ncoDatabaseIntegrityOk": true,
+    "axDatabaseIntegrityOk": true,
+    "auditDirectiveBoundToSubject": true,
+    "auditWorkerTaskExists": true,
+    "verificationScopeActive": true,
+    "noOpenRemediationLoopsInScope": true,
+    "noUnresolvedRemediationActions": true,
+    "noOpenSubjectLoops": true,
+    "subjectResponseExportedHasBytes": true,
+    "subjectResponseHashStable": true,
+    "subjectResponseMatchesLiveNco": true,
+    "nestedTaskExists": true,
+    "nestedTaskSameTeam": true,
+    "nestedResponseExportedHasBytes": true,
+    "nestedResponseMatchesLiveNco": true,
+    "subjectTruthClaimsPresent": true,
+    "axClaimsCorroborated": true,
+    "nestedBindingGapConfirmed": true,
+    "subjectZeroRunsConfirmed": true,
+    "negativeControlDetectsEveryMutation": true
+  },
+  "negativeControls": [
+    {
+      "name": "append-byte",
+      "detected": true,
+      "mutatedSha256": "0870c8f5a30e4b0307dcbe69cd764c08b98789c9db56b447a63f837caab1c6df"
+    },
+    {
+      "name": "prepend-byte",
+      "detected": true,
+      "mutatedSha256": "fcc4a30068275cb66252225519bf87be7bc5df1f633168bf4735105c4402a9a3"
+    },
+    {
+      "name": "flip-first-byte",
+      "detected": true,
+      "mutatedSha256": "f4ce18b2795797bddd7d9ce790472b0a8815db0d7a29f3c33e1d02b35f24a166"
+    },
+    {
+      "name": "flip-last-byte",
+      "detected": true,
+      "mutatedSha256": "3014fe87ddad20fe4c6136f67af024a9acc3db07a9fe1406886af4a4da0ea34f"
+    },
+    {
+      "name": "truncate-one",
+      "detected": true,
+      "mutatedSha256": "60db54cbe412fe7423e7aec208db23089e066fb3f7e1a1954793afc0b92346c3"
+    },
+    {
+      "name": "zero-middle",
+      "detected": true,
+      "mutatedSha256": "2ea9d4d0dcae3ab76e8a2d114a175c835d3bec2b19dc04ddb48eee04f539dbf2"
+    },
+    {
+      "name": "duplicate-body",
+      "detected": true,
+      "mutatedSha256": "ea0502ae0c00b942715cf0a2df4aca103ffb581f472cfb2d4985405fb6ee1a4d"
+    },
+    {
+      "name": "fabricated-run-id-does-not-resolve",
+      "detected": true,
+      "mutatedSha256": "7781b529627690d5e76da484777c4f2d8bb89f83a177a84aa5828561e510a556"
+    }
+  ],
+  "probeEvidence": {
+    "commandSha256": "c92f2876a9967928891d99509774b5adfe6e655a4ca86c5503b3c2a5057b9a42",
+    "outputSha256": "74c6019197de62eb1048d330e07bb90825bf46bf60eaeb443bc4529a9b3bb674",
+    "exitCode": 0,
+    "durationMs": 12243
+  },
+  "excludedInputs": [
+    "self_report",
+    "work_log",
+    "llm_claim",
+    "self_assigned_score"
+  ]
+}

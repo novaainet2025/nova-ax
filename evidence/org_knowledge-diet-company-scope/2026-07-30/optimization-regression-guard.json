@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-company-scope-regression-monitor",
+  "evidenceKind": "monitor",
+  "machineProduced": true,
+  "companyId": "org_knowledge-diet",
+  "teamId": "company-scope",
+  "rule": "no previously approved company task may lose approval, no KPI delta may be negative, and 24h failures may not exceed the prior 24h window",
+  "regressedTasks": [],
+  "negativeDeltas": [],
+  "failures24h": {
+    "prior": 0,
+    "current": 0
+  },
+  "metricDeltas": [
+    {
+      "name": "kd_company_work_products_reobserved",
+      "delta": 14
+    },
+    {
+      "name": "kd_company_completed_tasks",
+      "delta": 2
+    },
+    {
+      "name": "kd_company_task_failures_24h",
+      "delta": 0
+    },
+    {
+      "name": "kd_company_submitted_work_reports",
+      "delta": 3
+    }
+  ],
+  "regressionGuardPassed": true,
+  "observedAt": "2026-07-30T05:10:44.171Z"
+}

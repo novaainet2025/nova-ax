@@ -1,0 +1,35 @@
+{
+  "schema": "nova-ax.tech-port-05-upgrade-regression-task-audit-result.v2",
+  "status": "blocked",
+  "evidenceTier": "[Evidence Tier 1] file bytes, command outputs, and SQLite rows; HTTP unavailable",
+  "startedAt": "2026-07-31T02:41:28.908Z",
+  "stoppedAt": "2026-07-31T02:41:33.447Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-05-upgrade-regression",
+    "taskId": "task_Lc6M0v8dnAvDL5vI",
+    "actorId": "agy",
+    "directiveId": "vdir_7b678295-e077-4158-8577-31645823ac0b"
+  },
+  "error": "/Users/nova-ai/project/nco/node_modules/.bin/tsx upgrade-regression-probe.mts failed with exit code 1: node:net:1986\n      const error = new UVExceptionWithHostPort(rval, 'listen', address, port);\n                    ^\n\nError: listen EPERM: operation not permitted /var/folders/qm/z0r7tnzn2ts_kwzg0btt_8hc0000gn/T/tsx-501/39449.pipe\n    at Server.setupListenHandle [as _listen2] (node:net:1986:21)\n    at listenInCluster (node:net:2065:12)\n    at Server.listen (node:net:2187:5)\n    at file:///Users/nova-ai/project/nco/node_modules/tsx/dist/cli.mjs:53:31537\n    at new Promise (<anonymous>)\n    at createIpcServer (file:///Users/nova-ai/project/nco/node_modules/tsx/dist/cli.mjs:53:31515)\n    at async file:///Users/nova-ai/project/nco/node_modules/tsx/dist/cli.mjs:55:459 {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '/var/folders/qm/z0r7tnzn2ts_kwzg0btt_8hc0000gn/T/tsx-501/39449.pipe',\n  port: -1\n}\n\nNode.js v25.9.0\n",
+  "evidencePaths": {
+    "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/audit-artifact.json",
+    "preflightPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/sqlite-preflight.json",
+    "baselineProbePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/baseline-probe.log",
+    "currentProbePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/current-probe.log",
+    "regressionLogPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/targeted-regression-tests.log",
+    "measurementPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/ab-measurement.json",
+    "submissionPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/verification-submission.json",
+    "verificationResponsePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/verification-response.json",
+    "completionResponsePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/completion-response.json",
+    "runDetailPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/run-detail.json",
+    "oversightPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/oversight-after.json",
+    "loopsAfterPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/loops-after.json",
+    "dbVerificationPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-31-task_Lc6M0v8dnAvDL5vI/db-verification.json"
+  },
+  "unverifiedRemaining": [
+    "POST /api/verification/runs",
+    "POST /api/tasks/task_Lc6M0v8dnAvDL5vI/verification",
+    "receipt consumption and final task completion"
+  ]
+}

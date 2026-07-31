@@ -1,0 +1,114 @@
+{
+  "commander": "Supreme Verification Commander",
+  "topPriority": {
+    "rank": 1,
+    "absolute": true,
+    "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+    "ncoPriority": 10
+  },
+  "institutions": [
+    {
+      "id": "inspection",
+      "name": "검사기관",
+      "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+    },
+    {
+      "id": "validation",
+      "name": "검증기관",
+      "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+    },
+    {
+      "id": "measurement",
+      "name": "실측기관",
+      "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+    },
+    {
+      "id": "performance",
+      "name": "성능테스트기관",
+      "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+    },
+    {
+      "id": "optimization",
+      "name": "최적화기관",
+      "mandate": "기준선 대비 개선과 무회귀를 검증"
+    },
+    {
+      "id": "goal",
+      "name": "목표달성 체크기관",
+      "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+    }
+  ],
+  "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+  "totals": {
+    "total": 1,
+    "approved": 1,
+    "rejected": 0,
+    "pending": 0,
+    "consumedReceipts": 1,
+    "activeScopes": 1,
+    "compliantScopes": 1,
+    "unverifiedScopes": 0,
+    "failedScopes": 0,
+    "activeRemediationLoops": 0,
+    "completedRemediationLoops": 0,
+    "exhaustedRemediationLoops": 0,
+    "queuedDirectives": 0,
+    "dispatchedDirectives": 0,
+    "completedDirectives": 1,
+    "cancelledDirectives": 0
+  },
+  "scopes": [
+    {
+      "companyId": "org_web-scraping",
+      "teamId": "team_web-scrape-03-static-implementation",
+      "total": 1,
+      "approved": 1,
+      "rejected": 0
+    }
+  ],
+  "historicalRejectedRuns": [],
+  "failureQueue": [],
+  "unverifiedScopeQueue": [],
+  "remediationLoops": [],
+  "nextActions": [],
+  "directives": [
+    {
+      "id": "vdir_85bd03b9-ee7f-414a-9b91-fd17e71a4aa0",
+      "companyId": "org_web-scraping",
+      "teamId": "team_web-scrape-03-static-implementation",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_web-scraping_team_web-scrape-03-static-implementation",
+      "taskId": "task_z2viGvP1rgiuuTZ9",
+      "dispatchedAt": "2026-07-30T11:30:30.711Z",
+      "lastError": null,
+      "attemptCount": 4,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    }
+  ],
+  "enforcement": {
+    "mandatory": true,
+    "failClosed": true,
+    "priority": 10,
+    "unverifiedScopes": 0,
+    "coveredByDirectiveOrLoop": 0,
+    "uncoveredScopes": 0,
+    "coverageComplete": true
+  },
+  "runtime": {
+    "scopeRegistryReady": true,
+    "scopeRegistryLastSyncedAt": null,
+    "scopeRegistryCoverage": {
+      "complete": true,
+      "expectedActiveScopes": 0,
+      "registeredActiveScopes": 0,
+      "missingScopes": [],
+      "unexpectedScopes": [],
+      "error": null
+    },
+    "enforcementActive": true
+  }
+}

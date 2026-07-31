@@ -1,0 +1,54 @@
+{
+  "status": 200,
+  "ok": true,
+  "body": {
+    "loopId": "vloop_ec97ee4b-2ff5-465c-bcf1-3bd7240b9b48",
+    "originalRunId": "vrun_a9de1798-5f85-4afb-83c4-2c269f4a13f4",
+    "taskId": "pub_224134937926692968",
+    "ownerCompanyId": "org_sns-blog",
+    "ownerTeamId": "team_content-quality",
+    "actorId": "sys_auto",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "createdAt": "2026-07-30T13:41:16.205Z",
+    "updatedAt": "2026-07-30T13:41:16.205Z",
+    "actions": [
+      {
+        "id": "vaction_ef152d2175e488bebe3de83b5fbe664c",
+        "loopId": "vloop_ec97ee4b-2ff5-465c-bcf1-3bd7240b9b48",
+        "iteration": 1,
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-quality",
+        "institution": "inspection",
+        "failure": "artifact observation failed: artifact path is outside approved verification roots",
+        "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+        "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "directly observed artifact SHA-256",
+          "new inspection result evidence reference"
+        ],
+        "priority": "high",
+        "status": "pending"
+      },
+      {
+        "id": "vaction_e5f9657525c9c687b606a0b0e11aa72f",
+        "loopId": "vloop_ec97ee4b-2ff5-465c-bcf1-3bd7240b9b48",
+        "iteration": 1,
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_content-quality",
+        "institution": "validation",
+        "failure": "independent attestation does not match the observed artifact",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "pending"
+      }
+    ],
+    "attempts": []
+  }
+}

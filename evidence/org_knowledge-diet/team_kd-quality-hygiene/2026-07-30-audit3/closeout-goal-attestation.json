@@ -1,0 +1,31 @@
+{
+  "producer": "kd-qh-audit3-closeout-goal-attestor",
+  "evidenceKind": "independent_verifier",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T10:57:32.417Z",
+  "derivationRule": "requirements re-derived from the live database and the signing secret via python3; the closeout manifest supplied no booleans",
+  "inputs": {
+    "signatureValid": true,
+    "runApprovedSixOfSix": true,
+    "consumptions": 1,
+    "eventReceiptBound": true,
+    "openLoops": 0,
+    "replayProbe": {
+      "ok": false,
+      "id": "fb84a104-f0ed-4558-b382-3a48f25ce4df",
+      "status": "verification_rejected",
+      "error": "verification receipt has already been consumed"
+    },
+    "testLogsIntact": true
+  },
+  "derived": {
+    "kd-qh-audit3-receipt-signature-valid": true,
+    "kd-qh-audit3-receipt-single-use-enforced": true,
+    "kd-qh-audit3-completion-event-receipt-bound": true,
+    "kd-qh-audit3-six-of-six-persisted": true,
+    "kd-qh-audit3-closeout-kpi-targets-met": true,
+    "kd-qh-audit3-closeout-test-evidence": true,
+    "kd-qh-audit3-no-open-remediation-loop-at-closeout": true
+  },
+  "disagreementsWithCollector": []
+}

@@ -1,0 +1,135 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "access-control-allow-origin": "http://localhost:6300",
+    "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+    "x-correlation-id": "cor_ms7ps7vg_4914a909",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "3469",
+    "date": "Thu, 30 Jul 2026 16:14:45 GMT",
+    "connection": "keep-alive"
+  },
+  "body": {
+    "id": "vrun_278b6b71-9c06-4f54-af99-ce2a3231a0f4",
+    "sequence": 305,
+    "taskId": "task_KWLJPApZhax6BnTg",
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-business-operations-2026",
+    "actorId": "agy",
+    "taskType": "operations",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "a773a00e27e0fedc1640e742542609dc924b7c9f12c3ecbea3937b42630e1c5e",
+    "evidenceSummary": {
+      "artifact": {
+        "sha256": "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6",
+        "byteSize": 2191,
+        "visibleCharacters": 2182,
+        "contentType": "application/octet-stream",
+        "statusCode": 200,
+        "observedAt": "2026-07-30T16:14:45.716Z",
+        "draftSignals": []
+      },
+      "claimedArtifactHash": "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6",
+      "measurementEvidence": [
+        "558bf056d0efea99660ef2ab396c5dfccf2fbddd8d9b3ef60b1c4e77eb852fd2"
+      ],
+      "testEvidence": [
+        "44349b7e9ce247c5166524ba339f79cf00d3610b4c5524e68e3a5a9e9d413e19"
+      ],
+      "requirementEvidence": [
+        "3157f71b93d3c1c32fb69fcb92035639148ffa4a5a27c0d9220d55192a12df39",
+        "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6",
+        "92e145f7db43cfd5945d8224b288a187415747d778a17102f4f8cc3033f24783",
+        "558bf056d0efea99660ef2ab396c5dfccf2fbddd8d9b3ef60b1c4e77eb852fd2",
+        "44349b7e9ce247c5166524ba339f79cf00d3610b4c5524e68e3a5a9e9d413e19",
+        "b957cf52f9f5959092b11614a725437490b591df25cc052f980624bc4bce79a8",
+        "4d77b5e7f800a75b441c138175ddd0f634f44ae7691e31cad9cb140ef0c41212",
+        "68816313728746114a3435b26f353c81df8b3e979f4fe42566470798ff507dbf"
+      ],
+      "uiInspection": {
+        "required": false,
+        "reason": "The artifact is a plain-text operational audit record with no interactive browser user interface.",
+        "provenance": {
+          "kind": "independent_verifier",
+          "producer": "codex-machine-auditor",
+          "machineProduced": true,
+          "observedAt": "2026-07-30T16:11:41.435Z",
+          "evidenceHash": "a666e08cd04f0500d33a66db14bcf8d514ce97f2082e42969a6ec27a3266a7d1"
+        },
+        "artifactSignalsUi": false,
+        "workEvidenceDigest": null
+      },
+      "ignoredClaims": {
+        "selfReportedScorePresent": false,
+        "workJournalPresent": false
+      }
+    },
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "558bf056d0efea99660ef2ab396c5dfccf2fbddd8d9b3ef60b1c4e77eb852fd2"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "44349b7e9ce247c5166524ba339f79cf00d3610b4c5524e68e3a5a9e9d413e19"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "4d77b5e7f800a75b441c138175ddd0f634f44ae7691e31cad9cb140ef0c41212"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "3157f71b93d3c1c32fb69fcb92035639148ffa4a5a27c0d9220d55192a12df39",
+          "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6",
+          "92e145f7db43cfd5945d8224b288a187415747d778a17102f4f8cc3033f24783",
+          "558bf056d0efea99660ef2ab396c5dfccf2fbddd8d9b3ef60b1c4e77eb852fd2",
+          "44349b7e9ce247c5166524ba339f79cf00d3610b4c5524e68e3a5a9e9d413e19",
+          "b957cf52f9f5959092b11614a725437490b591df25cc052f980624bc4bce79a8",
+          "4d77b5e7f800a75b441c138175ddd0f634f44ae7691e31cad9cb140ef0c41212",
+          "68816313728746114a3435b26f353c81df8b3e979f4fe42566470798ff507dbf"
+        ]
+      }
+    ],
+    "createdAt": "2026-07-30T16:14:45.708Z",
+    "requiredInstitutions": 6
+  }
+}

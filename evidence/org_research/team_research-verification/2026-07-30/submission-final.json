@@ -1,0 +1,100 @@
+{
+  "taskId": "task_DO0KEacTR_aKXREZ",
+  "companyId": "org_research",
+  "teamId": "team_research-verification",
+  "actorId": "cursor-agent",
+  "taskType": "audit",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/research-artifact.html",
+    "expectedSha256": "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313",
+    "status": "published",
+    "publishedAt": "2026-07-30T09:48:19.612Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:48:19.612Z",
+      "evidenceHash": "4da5a1f9157ab9256fa0cff22e86673a8cabf717530a46e49c8f7aa77f5f445e"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Published HTML research report is rendered through a browser user interface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:48:19.612Z",
+      "evidenceHash": "d0466f98ce3751b84e6477f7332943dea3a858a3b7765f20bc3cd73105030831"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content-quality-checks",
+      "unit": "passed-checks",
+      "baseline": 7,
+      "current": 10,
+      "target": 9,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:48:19.612Z",
+        "evidenceHash": "c030432c5272fdc7de6d4eea03fd85c9d244f6f8a541d01ad0561e15f25505b7"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "published-url-and-content-suite",
+      "exitCode": 0,
+      "durationMs": 1980,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "cd97368e0a2eb30756c4ed73c8edf6be2009058b0ffc6e9c71b9b11c5b1dfb1c",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:48:19.612Z",
+        "evidenceHash": "22c0a3e5eb5b7f3900d3494ba902841d3dfe13f6e2d8563e195d68d7325a67e3"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "9df6d64bbc74989b34296da0de79798e2a60da12acd7e0acd8ee7f17c6814239",
+    "provenance": {
+      "kind": "ci",
+      "producer": "optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:48:19.612Z",
+      "evidenceHash": "87b0916d6cbda8f4e6438132d557cdfc83a9734d82490fe2c751a30a2486a9fe"
+    }
+  },
+  "requirements": [
+    {
+      "id": "publish-high-quality-post",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313",
+        "c030432c5272fdc7de6d4eea03fd85c9d244f6f8a541d01ad0561e15f25505b7",
+        "22c0a3e5eb5b7f3900d3494ba902841d3dfe13f6e2d8563e195d68d7325a67e3",
+        "7d5f45408399dc6f252fc4d82ea737d67a512bed16427f8a340411f113ae1ad4"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "acceptance-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:48:19.612Z",
+      "evidenceHash": "7d5f45408399dc6f252fc4d82ea737d67a512bed16427f8a340411f113ae1ad4"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "taskId": "task_KxRHLCfqiYzIe4uK",
+  "companyId": "org_nco-command",
+  "teamId": "company-scope",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-command-company/2026-07-30/audit-artifact.json",
+    "expectedSha256": "82bb10182de00d00d487a6f09c89acd2a772d403379026bb2f852571e420357f",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "82bb10182de00d00d487a6f09c89acd2a772d403379026bb2f852571e420357f",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-command-company-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:56:16.372Z",
+      "evidenceHash": "917724a958cf8f7b4213d62da20121fb1851418453ad36acea5bfd5deafd34fd"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-command-company-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:56:16.372Z",
+        "evidenceHash": "842ded8f4c8e528942ac6f007a7e04bb0b9c3b9adc052eebf069bd3bb71fb92d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 18857,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "2a2b13fe6719722d5811ff9feaa68c0b1223c34a033a5b1bea012f9103992516",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-command-company-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:56:16.372Z",
+        "evidenceHash": "94c762fc3eaff308d6599880d16e1fd4b5ebc7f88afe6d2eb43d5c44e463b775"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "c2bf346b688a35683d3047c2eb226337fee92bdf4e0e203184119557b18edbfa",
+    "provenance": {
+      "kind": "ci",
+      "producer": "nco-command-company-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:56:16.372Z",
+      "evidenceHash": "8cb59bac13cedee35d6d43cc97ef39fe44cf5c6c755dcc6c4efe1f9aaaa80c96"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "82bb10182de00d00d487a6f09c89acd2a772d403379026bb2f852571e420357f",
+        "842ded8f4c8e528942ac6f007a7e04bb0b9c3b9adc052eebf069bd3bb71fb92d",
+        "94c762fc3eaff308d6599880d16e1fd4b5ebc7f88afe6d2eb43d5c44e463b775"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nco-command-company-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:56:16.372Z",
+      "evidenceHash": "423403e12e82516368b7e7beb489f7d2463299047cc80fce8d4cf91b497d5982"
+    }
+  }
+}

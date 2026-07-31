@@ -1,0 +1,295 @@
+{
+  "schema": "nova-ax.axdesign-reaudit-machine-probe.v1",
+  "observedAt": "2026-07-31T03:13:57.783Z",
+  "producer": "node-sqlite-filesystem-reaudit-probe",
+  "machineProduced": true,
+  "subject": {
+    "taskId": "task_9ICApsTF7zYQYKnc",
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-ax-design"
+  },
+  "auditWorker": {
+    "taskId": "task_pKbVDr-Z1ChJrcHx"
+  },
+  "auditedPriorSubject": "task_JLy5Id08xgu598mc",
+  "ncoTask": {
+    "id": "task_9ICApsTF7zYQYKnc",
+    "status": "completed",
+    "teamId": "team_ui-ax-design",
+    "assignedTo": "agy",
+    "organizationId": "org_ui-inspection",
+    "completedAt": "2026-07-31 01:34:14",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_680b1436-bb7f-49d4-9dc4-b20df7454906"
+  },
+  "auditTask": {
+    "id": "task_pKbVDr-Z1ChJrcHx",
+    "status": "running",
+    "teamId": "team_ui-ax-design",
+    "assignedTo": "cursor-agent",
+    "organizationId": "org_ui-inspection"
+  },
+  "databaseIntegrity": {
+    "nco": {
+      "integrity_check": "ok"
+    },
+    "novaAx": {
+      "integrity_check": "ok"
+    }
+  },
+  "scopeRunTotals": {
+    "total": 28,
+    "approved": 19,
+    "rejected": 9
+  },
+  "subjectRuns": [
+    {
+      "id": "vrun_a18ef4ea-46c7-41c8-a2f1-d25df67f5e2e",
+      "task_id": "task_9ICApsTF7zYQYKnc",
+      "actor_id": "hermes",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-31T01:34:13.206Z"
+    }
+  ],
+  "openRemediationLoops": 0,
+  "openRemediationLoopIds": [],
+  "subjectLoops": [],
+  "unresolvedRemediationActions": 0,
+  "auditDirective": {
+    "id": "vdir_f7df008f-ae1b-4548-a047-0eb652cbea0f",
+    "type": "audit_required",
+    "status": "dispatched",
+    "work_report_id": "completion_audit_task_9ICApsTF7zYQYKnc",
+    "task_id": "task_pKbVDr-Z1ChJrcHx",
+    "subject_task_id": "task_9ICApsTF7zYQYKnc",
+    "attempt_count": 9,
+    "last_error": null,
+    "updated_at": "2026-07-31T03:04:43.456Z",
+    "created_at": "2026-07-30T22:46:32.599Z"
+  },
+  "verificationScopeActive": true,
+  "durableBinding": {
+    "run": {
+      "id": "vrun_a18ef4ea-46c7-41c8-a2f1-d25df67f5e2e",
+      "task_id": "task_9ICApsTF7zYQYKnc",
+      "actor_id": "hermes",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "f3fcaf3eaa823130e65339fdaff50737df0d9e0b8f9386f64b1681688aa50f15",
+      "created_at": "2026-07-31T01:34:13.206Z"
+    },
+    "receipt": {
+      "id": "vrcpt_680b1436-bb7f-49d4-9dc4-b20df7454906",
+      "run_id": "vrun_a18ef4ea-46c7-41c8-a2f1-d25df67f5e2e",
+      "task_id": "task_9ICApsTF7zYQYKnc",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ax-design",
+      "actor_id": "hermes",
+      "evidence_digest": "f3fcaf3eaa823130e65339fdaff50737df0d9e0b8f9386f64b1681688aa50f15",
+      "issued_at": "2026-07-31T01:34:13.206Z"
+    },
+    "consumption": {
+      "id": "vuse_3399641c-7ba0-424b-aeb8-a3df3eb36c8a",
+      "receipt_id": "vrcpt_680b1436-bb7f-49d4-9dc4-b20df7454906",
+      "event_id": "nco-audit-approved:task_9ICApsTF7zYQYKnc:1785461654625",
+      "consumed_at": "2026-07-31T01:34:14.629Z"
+    },
+    "institutionResults": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "workProduct": {
+    "bundleDir": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_9ICApsTF7zYQYKnc",
+    "entries": [
+      "audit-deliverable.json",
+      "collect-and-submit.mjs",
+      "final-audit-report.json",
+      "machine-probe.json",
+      "nco-binding-response.json",
+      "probe.cjs",
+      "scope-sync-response.json",
+      "submission.json",
+      "verification-response.json",
+      "write-final-report.cjs"
+    ],
+    "files": [
+      {
+        "name": "audit-deliverable.json",
+        "byteSize": 7404,
+        "sha256": "3a1ab7fe97d4212c32c2b140febe83ad87ad655c2e11243741f107baacc98331"
+      },
+      {
+        "name": "collect-and-submit.mjs",
+        "byteSize": 10712,
+        "sha256": "00a50e8a0f2a88797dde9e7db4db888a6d78d3e043d6ad10711787bc59b2015f"
+      },
+      {
+        "name": "final-audit-report.json",
+        "byteSize": 7862,
+        "sha256": "d554a7afa3e3c862c596829a6018978c8ec861431a324cbbdc5946ca5d166bc6"
+      },
+      {
+        "name": "machine-probe.json",
+        "byteSize": 7066,
+        "sha256": "63ee4cb370c7999ff24ee86dee61f58ace039941e0445da354067d0ba7d0a3de"
+      },
+      {
+        "name": "nco-binding-response.json",
+        "byteSize": 223,
+        "sha256": "197b7e541a4636006f63d08b94ae5c00f27b46404691d8817470f5e886b2ba1a"
+      },
+      {
+        "name": "probe.cjs",
+        "byteSize": 11849,
+        "sha256": "58eefa8f0715926acae582af12bf93b8c11b0f021544f357cc2cef5e34497fd3"
+      },
+      {
+        "name": "submission.json",
+        "byteSize": 6364,
+        "sha256": "b76cbd22bc88b2d98735661fc54d2ffd340498e4bbfcfbd158f6a6091936a204"
+      },
+      {
+        "name": "verification-response.json",
+        "byteSize": 2143,
+        "sha256": "fc5e830cbc89c82796b41a5632625d268a36a99eb62655e8c3305f253f7f3691"
+      },
+      {
+        "name": "write-final-report.cjs",
+        "byteSize": 6481,
+        "sha256": "b3fb805cc251f71bac07bd0ec3b30ecd699e84bde23b6808f779d48600ea9592"
+      }
+    ],
+    "manifestSha256": "d5ed9a540ec611236c304ad9a7a02f12c2753a50fff92468fb21228a549f55c9",
+    "totalByteSize": 60104
+  },
+  "deliverable": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_9ICApsTF7zYQYKnc/final-audit-report.json",
+    "sha256": "d554a7afa3e3c862c596829a6018978c8ec861431a324cbbdc5946ca5d166bc6",
+    "byteSize": 7862,
+    "modifiedAt": "2026-07-31T01:36:53.076Z"
+  },
+  "reportClaims": {
+    "assertedRunId": "vrun_a18ef4ea-46c7-41c8-a2f1-d25df67f5e2e",
+    "assertedReceiptId": "vrcpt_680b1436-bb7f-49d4-9dc4-b20df7454906",
+    "assertedConsumptionId": "vuse_3399641c-7ba0-424b-aeb8-a3df3eb36c8a",
+    "verified": {
+      "deliverableAssertsRunId": true,
+      "deliverableAssertsReceiptId": true,
+      "deliverableAssertsConsumptionId": true,
+      "durableRunExists": true,
+      "durableRunApprovedSixOfSix": true,
+      "durableRunScopeMatches": true,
+      "durableReceiptExists": true,
+      "durableReceiptChainsToRun": true,
+      "durableConsumptionExists": true,
+      "durableConsumptionChainsToReceipt": true,
+      "durableConsumptionBindsSubject": true,
+      "ncoSubjectCompletedApproved": true,
+      "priorSubjectCompleted": true,
+      "institutionResultsAllPassed": true
+    }
+  },
+  "negativeControls": [
+    {
+      "name": "append-byte",
+      "detected": true,
+      "mutatedSha256": "383eb3c6fe639322787cfb8b4a1683953924c37cc4c6a9589a59fcd53bf9078d"
+    },
+    {
+      "name": "prepend-byte",
+      "detected": true,
+      "mutatedSha256": "6acdd0b678ddbd896f40b4335be6daf8d243cbd3d436cc6384e4e972f6a3d679"
+    },
+    {
+      "name": "flip-first-byte",
+      "detected": true,
+      "mutatedSha256": "1460761198bd8162ea6cce2649cbe4343637445bd09a8514cbdd8db25d098039"
+    },
+    {
+      "name": "flip-last-byte",
+      "detected": true,
+      "mutatedSha256": "c4733ea4edaee54bca8271d8d0ac3887899e322bdb43150945b8dac1d437895f"
+    },
+    {
+      "name": "truncate-one",
+      "detected": true,
+      "mutatedSha256": "b70175ebcff916828d3d1c2179976e6516adbcd3cfa3ca9bcffd567667e20e0f"
+    },
+    {
+      "name": "zero-middle",
+      "detected": true,
+      "mutatedSha256": "b66e93f5f4a18bfaa16c552b2cd243f7dc4098e0833eb2d7eb044d68de68ed27"
+    },
+    {
+      "name": "duplicate-body",
+      "detected": true,
+      "mutatedSha256": "df91238209cb0a9540e9159744b35f00acb30d6661e9bad8a5bf271b89188d4c"
+    },
+    {
+      "name": "fabricated-run-id-does-not-resolve",
+      "detected": true,
+      "mutatedSha256": "7781b529627690d5e76da484777c4f2d8bb89f83a177a84aa5828561e510a556"
+    }
+  ],
+  "checks": {
+    "subjectTaskExists": true,
+    "subjectTaskScopeMatches": true,
+    "subjectTaskCompletedApproved": true,
+    "auditTaskExists": true,
+    "auditTaskIsWorkerForDirective": true,
+    "auditDirectiveOpenForSubject": true,
+    "ncoDatabaseIntegrityOk": true,
+    "axDatabaseIntegrityOk": true,
+    "verificationScopeActive": true,
+    "noOpenRemediationLoopsInScope": true,
+    "noUnresolvedRemediationActions": true,
+    "noOpenSubjectLoops": true,
+    "workProductBundleComplete": true,
+    "workProductFilesNonEmpty": true,
+    "deliverableHasBytes": true,
+    "deliverableHashStable": true,
+    "durablePriorSixOfSixBound": true,
+    "negativeControlDetectsEveryMutation": true
+  },
+  "passedChecks": 18,
+  "totalChecks": 18,
+  "commandSha256": "c54cf6d0f205991fe0cbe7b2204af1b526823847dfb4b6faff1a1d168a36ce6f",
+  "outputSha256": "f4f9c24a7f2cb9c4ee861d089280c86dca89eba4f6f8ce4afbe13ba6b5ca7cd4",
+  "durationMs": 9626
+}

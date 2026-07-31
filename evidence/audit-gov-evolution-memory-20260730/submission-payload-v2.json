@@ -1,0 +1,142 @@
+{
+  "taskId": "task_r2wmynbAjiwzvZmo",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-memory",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/audit-gov-evolution-memory-20260730/work-report.md",
+    "expectedSha256": "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f",
+    "status": "final",
+    "publishedAt": "2026-07-30T15:38:08Z"
+  },
+  "integrityAttestation": {
+    "observedSha256": "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-openssl-cross-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T06:39:52Z",
+      "evidenceHash": "7a7d2e6c3cf406c1eef2d8d2dc03d87649ff598131ab4cb5d1a08077f7a8b8d7"
+    }
+  },
+  "measurements": [
+    {
+      "name": "knowledge-store-redundancy",
+      "unit": "percent-redundant-rows",
+      "baseline": 33.33,
+      "current": 0,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 54,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-knowledge-store-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:40:15.144Z",
+        "evidenceHash": "63a0db2a581330ff56d5cb15a3a1c56c4c65e3414414279e4dd1ef7368aed3a8"
+      }
+    },
+    {
+      "name": "canonical-single-source-ratio",
+      "unit": "percent-rows-that-are-canonical",
+      "baseline": 66.67,
+      "current": 100,
+      "target": 95,
+      "direction": "higher_is_better",
+      "sampleSize": 54,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-knowledge-store-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:40:15.144Z",
+        "evidenceHash": "63a0db2a581330ff56d5cb15a3a1c56c4c65e3414414279e4dd1ef7368aed3a8"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "work-report-claim-verification-vs-source-databases",
+      "exitCode": 0,
+      "durationMs": 4725,
+      "commandHash": "6bb0a190811a65c1309c0d2795385784dbf03cbe08d6c5ea124106c6d4f60793",
+      "outputHash": "19fc81b93ef9712573fa9f50465a6037338a3496b9dd3ff7aa913fc71dedf0a0",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:39:01.034Z",
+        "evidenceHash": "19fc81b93ef9712573fa9f50465a6037338a3496b9dd3ff7aa913fc71dedf0a0"
+      }
+    },
+    {
+      "name": "claim-verifier-mutation-negative-control",
+      "exitCode": 0,
+      "durationMs": 15169,
+      "commandHash": "fcdc2b1d1c2ca0cf72bfb27e95af187ff0840c581a4f9df131bcc4b241684efd",
+      "outputHash": "d65a18ffbcf0de96cc608010ba4692e854ec6e72490284378d1cac4fdc853ea2",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ci-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T06:39:38.073Z",
+        "evidenceHash": "d65a18ffbcf0de96cc608010ba4692e854ec6e72490284378d1cac4fdc853ea2"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ddce50ea991a9b645490838470d2fef4e59b11adc28c98e56202d94bf0e02676",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "optimization-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T06:40:43.622Z",
+      "evidenceHash": "ddce50ea991a9b645490838470d2fef4e59b11adc28c98e56202d94bf0e02676"
+    }
+  },
+  "requirements": [
+    {
+      "id": "collect-in-scope-work-results",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f",
+        "19fc81b93ef9712573fa9f50465a6037338a3496b9dd3ff7aa913fc71dedf0a0"
+      ]
+    },
+    {
+      "id": "remediate-knowledge-duplication",
+      "satisfied": true,
+      "evidenceHashes": [
+        "155a493fdd4acd07f773dfbc1b5458a3585c4b00d2191f6e7f0048af6d56eb22",
+        "63a0db2a581330ff56d5cb15a3a1c56c4c65e3414414279e4dd1ef7368aed3a8",
+        "ca5ae3a69eb5abda943b41b90058450821f9cb89ad7fb7f3d84a0ef9aa73b7ee"
+      ]
+    },
+    {
+      "id": "preserve-knowledge-and-retrieval",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ddce50ea991a9b645490838470d2fef4e59b11adc28c98e56202d94bf0e02676"
+      ]
+    },
+    {
+      "id": "independent-machine-evidence-only",
+      "satisfied": true,
+      "evidenceHashes": [
+        "d65a18ffbcf0de96cc608010ba4692e854ec6e72490284378d1cac4fdc853ea2",
+        "7a7d2e6c3cf406c1eef2d8d2dc03d87649ff598131ab4cb5d1a08077f7a8b8d7",
+        "8c2610371a12ade9349e219dfdf2d902413d57bfcff5a945ad0281cef831103f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "monitor",
+      "producer": "acceptance-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T06:41:08.123Z",
+      "evidenceHash": "248a0e10cf32c332092a9eec8be885fae0b5e25f4e653742e7a327319708ebfd"
+    }
+  }
+}

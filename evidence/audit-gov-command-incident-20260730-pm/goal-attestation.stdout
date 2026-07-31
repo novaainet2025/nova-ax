@@ -1,0 +1,93 @@
+{
+  "producer": "acceptance-monitor",
+  "observedAt": "2026-07-30T11:41:48.486Z",
+  "team": "team_gov-command-incident",
+  "companyId": "org_nco-command",
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report-pm.md",
+  "evidenceFiles": {
+    "artifact": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report-pm.md",
+    "artifactProvenance": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/artifact-provenance.json",
+    "claimVerification": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/claim-verification.json",
+    "negativeControl": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/negative-control.json",
+    "driftAttestation": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/drift-attestation.json",
+    "integrityAttestation": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/integrity-attestation.json",
+    "metrics": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/metrics.json",
+    "regressionGuard": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/regression-guard.json"
+  },
+  "evidenceHashes": {
+    "artifact": "2f031fba047322ec91dc10910a71fc5518b5cfe272a067536d3a63f9d1b1e2f4",
+    "artifactProvenance": "de1a8134ef4cd23e9f07e61cb3709f0c240dafa67e5b6308b3bde795b822f83d",
+    "claimVerification": "f7b21f6066dc5cdcbf235d287fd0beb01c13b0497151282e912672edef5c956a",
+    "negativeControl": "3d5fc12671a56b3356342fa125570e685a99ce8a4c592ba4321f8a1d0b9f9b94",
+    "driftAttestation": "f41bcaeb303a23a12e6640f8c884c3d2dbbf03b62b8692196c24ddc828de84c7",
+    "integrityAttestation": "c8d31cd6e4ca95ea442b432b7c869505df33132a02646c0694d3520761611eff",
+    "metrics": "e7eb0954afcaae22dcfe538ecabc79d3b29a27e5cf5d222ef2fa0110c96a2349",
+    "regressionGuard": "0451cfa498eb60092ec871c3bf10c00da848196cbdf13c2d683a808fdfc6d4b5"
+  },
+  "requirements": [
+    {
+      "id": "pm-report-numeric-claims-match-nco-db",
+      "satisfied": true,
+      "detail": "73/73 assertions re-derived from the NCO database and the previous cycle's report file",
+      "evidenceHashes": [
+        "f7b21f6066dc5cdcbf235d287fd0beb01c13b0497151282e912672edef5c956a",
+        "2f031fba047322ec91dc10910a71fc5518b5cfe272a067536d3a63f9d1b1e2f4"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "verifier-rejects-corrupted-claims",
+      "satisfied": true,
+      "detail": "12/12 control cases behaved correctly (11 mutations plus an unmutated control)",
+      "evidenceHashes": [
+        "3d5fc12671a56b3356342fa125570e685a99ce8a4c592ba4321f8a1d0b9f9b94",
+        "f7b21f6066dc5cdcbf235d287fd0beb01c13b0497151282e912672edef5c956a"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "artifact-bytes-attested-independently",
+      "satisfied": true,
+      "detail": "shasum, openssl, python-hashlib and the NCO work_reports row all produce the same digest for the audited bytes",
+      "evidenceHashes": [
+        "c8d31cd6e4ca95ea442b432b7c869505df33132a02646c0694d3520761611eff",
+        "de1a8134ef4cd23e9f07e61cb3709f0c240dafa67e5b6308b3bde795b822f83d",
+        "2f031fba047322ec91dc10910a71fc5518b5cfe272a067536d3a63f9d1b1e2f4"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "snapshot-drift-explained-by-db-timestamps",
+      "satisfied": true,
+      "detail": "1 row(s) reached a terminal state after the snapshot; three implementations agree on all 12 rollup fields",
+      "evidenceHashes": [
+        "f41bcaeb303a23a12e6640f8c884c3d2dbbf03b62b8692196c24ddc828de84c7",
+        "f7b21f6066dc5cdcbf235d287fd0beb01c13b0497151282e912672edef5c956a"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "audit-kpis-met-without-regression",
+      "satisfied": true,
+      "detail": "4 KPIs met their targets; an independent guard reproduced every baseline, current value and delta",
+      "evidenceHashes": [
+        "e7eb0954afcaae22dcfe538ecabc79d3b29a27e5cf5d222ef2fa0110c96a2349",
+        "0451cfa498eb60092ec871c3bf10c00da848196cbdf13c2d683a808fdfc6d4b5"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "carried-forward-risks-disclosed",
+      "satisfied": true,
+      "detail": "4 unresolved risks measured and recorded as unresolved",
+      "evidenceHashes": [
+        "0451cfa498eb60092ec871c3bf10c00da848196cbdf13c2d683a808fdfc6d4b5"
+      ],
+      "allEvidenceReproducible": true
+    }
+  ],
+  "unsatisfied": [],
+  "unreproducibleEvidence": [],
+  "verdict": "PASS"
+}
+

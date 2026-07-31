@@ -1,0 +1,75 @@
+{
+  "checkedAt": "2026-07-30T19:35:46.853Z",
+  "runId": "vrun_d59d41ac-6f81-4ce8-a918-10c9f49f9129",
+  "receiptId": "vrcpt_89e92730-3d12-410e-a7a5-11c1b80dce45",
+  "run": {
+    "id": "vrun_d59d41ac-6f81-4ce8-a918-10c9f49f9129",
+    "status": "approved",
+    "passed_institutions": 6,
+    "actor_id": "nova-ax-gov-evolution-learning-auditor",
+    "created_at": "2026-07-30T19:34:32.459Z"
+  },
+  "consumption": [
+    {
+      "id": "vuse_68d83203-a99b-4381-81d9-66efb28426d1",
+      "receipt_id": "vrcpt_89e92730-3d12-410e-a7a5-11c1b80dce45",
+      "event_id": "ax-audit-cycle2:task_Z6gfmfEVrGGA5w-N:1785440117388",
+      "consumed_at": "2026-07-30T19:35:17.471Z"
+    }
+  ],
+  "audit": [
+    {
+      "event_type": "verification_approved",
+      "actor_id": "nova-ax-gov-evolution-learning-auditor",
+      "created_at": "2026-07-30T19:34:32.463Z"
+    },
+    {
+      "event_type": "completion_accepted",
+      "actor_id": "nova-ax-gov-evolution-learning-auditor",
+      "created_at": "2026-07-30T19:35:17.473Z"
+    }
+  ],
+  "activity": [
+    {
+      "id": "ax-audit-cycle2:task_Z6gfmfEVrGGA5w-N:1785440117388",
+      "agent_id": "nova-ax-gov-evolution-learning-auditor",
+      "action": "task_complete",
+      "result": "approved",
+      "created_at": "2026-07-30 19:35:17"
+    }
+  ],
+  "openLoopsInScope": [],
+  "rejectedRunsInTeam": 0,
+  "ncoBindingProbe": {
+    "endpoint": "POST http://127.0.0.1:6200/api/tasks/task_Z6gfmfEVrGGA5w-N/verification",
+    "httpStatus": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "completed"
+    }
+  },
+  "ncoTaskAfter": {
+    "status": "completed",
+    "updated_at": "2026-07-30 18:15:16",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": true,
+      "organizationId": "org_nco-evolution",
+      "teamId": "team_gov-evolution-learning",
+      "workReportId": "completion_audit_task_5qJo8TXshKPOFxo_",
+      "workflowRunId": "wfr_C4mFwFwX0Lxb0n97",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nco-evolution",
+      "auditPriority": 10,
+      "requestedProvider": "codex",
+      "promptGate": {
+        "score": 100
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-30T18:14:26.828Z",
+      "verificationReceiptId": "vrcpt_173337c8-8c2e-4bfc-97ce-31c821fd2bb9",
+      "verificationApprovedAt": "2026-07-30T18:15:16.304Z"
+    }
+  }
+}

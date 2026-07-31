@@ -1,0 +1,79 @@
+{
+  "typecheckRun": {
+    "name": "typecheck",
+    "command": "npx tsc --noEmit",
+    "cwd": "/Users/nova-ai/project/nova-ax",
+    "exitCode": 0,
+    "signal": null,
+    "startedAt": "2026-07-30T16:43:08.863Z",
+    "completedAt": "2026-07-30T16:43:13.720Z",
+    "durationMs": 4856,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/typecheck-output.txt",
+    "outputSha256": "f6c8a16e42614a348aca2cb6948f01eea41d8498c9c64937c6ff9c297d71371e",
+    "outputBytes": 20
+  },
+  "verificationRun": {
+    "name": "verification-suite",
+    "command": "npm run test:verification:unit",
+    "cwd": "/Users/nova-ai/project/nova-ax",
+    "exitCode": 0,
+    "signal": null,
+    "startedAt": "2026-07-30T16:43:13.720Z",
+    "completedAt": "2026-07-30T16:43:15.476Z",
+    "durationMs": 1755,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-command-judge/2026-07-31/verification-suite-output.txt",
+    "outputSha256": "f26174685c61ad58f6cdd330eea1fa58147da0a4718d504b51fa140e59d379ff",
+    "outputBytes": 2808
+  },
+  "integrityChecks": [
+    {
+      "id": "work-report-row-submitted",
+      "passed": true
+    },
+    {
+      "id": "work-report-body-non-empty",
+      "passed": true
+    },
+    {
+      "id": "work-report-source-task-resolves",
+      "passed": true
+    },
+    {
+      "id": "nco-team-active-in-company",
+      "passed": true
+    },
+    {
+      "id": "directive-task-bound-to-team",
+      "passed": true
+    },
+    {
+      "id": "nova-ax-scope-active",
+      "passed": true
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "passed": true
+    },
+    {
+      "id": "task-status-partition-sums-to-total",
+      "passed": true
+    }
+  ],
+  "regressionGuard": {
+    "schema": "nova-ax.audit-regression-guard.v1",
+    "observedAt": "2026-07-30T16:43:15.477Z",
+    "checks": {
+      "typecheckExitCode": 0,
+      "typecheckErrors": 0,
+      "verificationSuiteExitCode": 0,
+      "verificationSuiteFail": 0,
+      "integrityChecksPassed": 8,
+      "integrityChecksTotal": 8,
+      "openRemediationLoopsBefore": 0
+    },
+    "passed": true
+  },
+  "suitePass": 22,
+  "suiteFail": 0,
+  "typecheckErrors": 0
+}

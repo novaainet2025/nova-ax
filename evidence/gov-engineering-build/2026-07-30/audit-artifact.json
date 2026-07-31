@@ -1,0 +1,92 @@
+{
+  "schema": "nova-ax.gov-engineering-build-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T05:05:00.000Z",
+  "scope": {
+    "companyId": "org_nco-engineering",
+    "teamId": "team_gov-engineering-build",
+    "teamName": "Build and Automation",
+    "directiveTaskId": "task_QoU6kj0WNhw2vkmK",
+    "directiveId": "vdir_d9df3b93-3e02-4fd0-a586-5fc540cacd90"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-engineering&teamId=team_gov-engineering-build",
+    "observedAt": "2026-07-30T05:00:00.000Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "build-artifact",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/verification-authority.ts",
+      "evidenceTier": "T1",
+      "finding": "Supreme Verification Authority core module implemented for build gate automation"
+    },
+    {
+      "type": "build-artifact",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/verification-authority.test.ts",
+      "evidenceTier": "T1",
+      "finding": "Unit test suite for six-institution verification gate"
+    },
+    {
+      "type": "automation-config",
+      "path": "/Users/nova-ai/project/nova-ax/package.json",
+      "evidenceTier": "T1",
+      "finding": "test:verification npm scripts wired for CI/build automation"
+    },
+    {
+      "type": "deployment-config",
+      "path": "/Users/nova-ai/project/nova-ax/ecosystem.config.cjs",
+      "evidenceTier": "T1",
+      "finding": "PM2 cluster config for Nova-AX port 6300 production runtime"
+    },
+    {
+      "type": "operational-doc",
+      "path": "/Users/nova-ai/project/nova-ax/docs/10-verification-authority.md",
+      "evidenceTier": "T1",
+      "finding": "Verification authority operational documentation for build team"
+    }
+  ],
+  "buildAutomationFindings": {
+    "verificationGateBuild": {
+      "observed": true,
+      "module": "verification-authority.ts",
+      "testSuite": "npm run test:verification",
+      "institutions": 6,
+      "source": "docs/10-verification-authority.md"
+    },
+    "teamOperationalMetrics": {
+      "tasksLast7Days": 16,
+      "completedLast7Days": 10,
+      "failedLast7Days": 6,
+      "completionRate": 62.5,
+      "workReportsLast7Days": 4,
+      "source": "wr_WW65lfEKfy0qehEC operational summary"
+    },
+    "providerQualityGap": {
+      "codexSuccessRate": 46.7,
+      "opencodeSuccessRate": 80.8,
+      "buildImpact": "failed provider runs require independent mechanical verification before merge"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Artifact file hashes and test suite exit code collected independently"
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "taskId": "task_WrFbtRRACN6ZX9jZ",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-07-value-gate-report",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-07-value-gate-report/audit-task_WrFbtRRACN6ZX9jZ-20260731-cursor/audit-report.md",
+    "expectedSha256": "405ba41ae7856b91bf9c48903166a7fd2dcb9f19ed9c44cecbf9b142d89552d8",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "405ba41ae7856b91bf9c48903166a7fd2dcb9f19ed9c44cecbf9b142d89552d8",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "techport07-artifact-observer",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:49:36.845Z",
+      "evidenceHash": "405ba41ae7856b91bf9c48903166a7fd2dcb9f19ed9c44cecbf9b142d89552d8"
+    }
+  },
+  "measurements": [
+    {
+      "name": "charter-port-decision-compliance-rate",
+      "unit": "percent",
+      "baseline": 10,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "techport07-charter-gate-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:49:34.624Z",
+        "evidenceHash": "f3382d28d54cb224e7988323b70af96faea039447a365d96339b0c2c2690330b"
+      }
+    },
+    {
+      "name": "work-report-reception-rate-current-window",
+      "unit": "percent",
+      "baseline": 80,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "techport07-report-reception-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:49:34.624Z",
+        "evidenceHash": "cc193f2e25f8ffdb4d95b3e29c15cfe487c82ed6ffd79e5eb909faccff792ec9"
+      }
+    },
+    {
+      "name": "agent-protocol-residue-rate",
+      "unit": "percent",
+      "baseline": 20,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "techport07-charter-gate-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:49:34.624Z",
+        "evidenceHash": "f3382d28d54cb224e7988323b70af96faea039447a365d96339b0c2c2690330b"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "charter-gate-probe",
+      "exitCode": 0,
+      "durationMs": 821,
+      "commandHash": "0b99ec196cc36071d70a21011449f5e66c31b7b54efa631a1a53ae36682dd792",
+      "outputHash": "d75bfff331e9a8a395328c16a1abb017fc46daebf4f01ae720b2fdd1ff2221b2",
+      "provenance": {
+        "kind": "ci",
+        "producer": "techport07-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:49:35.465Z",
+        "evidenceHash": "d75bfff331e9a8a395328c16a1abb017fc46daebf4f01ae720b2fdd1ff2221b2"
+      }
+    },
+    {
+      "name": "ledger-invariant-probe",
+      "exitCode": 0,
+      "durationMs": 1333,
+      "commandHash": "c15625f2f9a9b5deb1274856fe275cdde79d406560f834845d8183b30d38ce70",
+      "outputHash": "966a0ede3517b17fc6dd7b507991eac3341e71a48d9d0e7157fe11aa8c96888a",
+      "provenance": {
+        "kind": "ci",
+        "producer": "techport07-probe-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:49:36.799Z",
+        "evidenceHash": "966a0ede3517b17fc6dd7b507991eac3341e71a48d9d0e7157fe11aa8c96888a"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6c3d47c21630114f801eefb6f22d86cac7a42246a13de147ae8db2835ad8b1bd",
+    "provenance": {
+      "kind": "ci",
+      "producer": "techport07-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:49:36.845Z",
+      "evidenceHash": "6c3d47c21630114f801eefb6f22d86cac7a42246a13de147ae8db2835ad8b1bd"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-charter-port-decision-gate-honoured",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f3382d28d54cb224e7988323b70af96faea039447a365d96339b0c2c2690330b",
+        "405ba41ae7856b91bf9c48903166a7fd2dcb9f19ed9c44cecbf9b142d89552d8"
+      ]
+    },
+    {
+      "id": "req-current-window-report-reception-complete",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cc193f2e25f8ffdb4d95b3e29c15cfe487c82ed6ffd79e5eb909faccff792ec9"
+      ]
+    },
+    {
+      "id": "req-agent-protocol-residue-eliminated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f3382d28d54cb224e7988323b70af96faea039447a365d96339b0c2c2690330b",
+        "d75bfff331e9a8a395328c16a1abb017fc46daebf4f01ae720b2fdd1ff2221b2"
+      ]
+    },
+    {
+      "id": "req-open-remediation-loops-closed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a0cf1073a8e2b37f3eb765379a60c23b2172d407b0b4bf67646e110d672bf662",
+        "9c04bb5e42b1713ce733188f4b505976eef27f257eb8c2ed5111d53b7dd58df0"
+      ]
+    },
+    {
+      "id": "req-open-failures-disclosed-in-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "405ba41ae7856b91bf9c48903166a7fd2dcb9f19ed9c44cecbf9b142d89552d8",
+        "8fbb8e4b3b2440403582f1e0a32e80694cdf3ae610abbb2e1ec664b79e33930c",
+        "9c04bb5e42b1713ce733188f4b505976eef27f257eb8c2ed5111d53b7dd58df0"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "techport07-requirement-adjudicator",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:49:34.624Z",
+      "evidenceHash": "8fbb8e4b3b2440403582f1e0a32e80694cdf3ae610abbb2e1ec664b79e33930c"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "감사 산출물은 마크다운 원장 기록이며 렌더링되는 UI 표면이 없다",
+    "provenance": {
+      "kind": "ci",
+      "producer": "techport07-probe-runner",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:49:36.845Z",
+      "evidenceHash": "405ba41ae7856b91bf9c48903166a7fd2dcb9f19ed9c44cecbf9b142d89552d8"
+    }
+  }
+}

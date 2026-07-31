@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "regressionGuardPassed": true,
+  "guard": "every measured KPI is >= its 2026-07-30 baseline and the mandatory suite exits 0",
+  "deltas": [
+    {
+      "name": "mandatory-test-pass-count",
+      "baseline": 594,
+      "current": 596,
+      "delta": 2
+    },
+    {
+      "name": "mandatory-qa-suite-exit-code",
+      "baseline": 1,
+      "current": 0,
+      "delta": 1
+    },
+    {
+      "name": "live-model-inference-receipts",
+      "baseline": 0,
+      "current": 2,
+      "delta": 2
+    },
+    {
+      "name": "immutable-release-installation",
+      "baseline": 0,
+      "current": 1,
+      "delta": 1
+    },
+    {
+      "name": "advertised-command-live-outcomes",
+      "baseline": 0,
+      "current": 6,
+      "delta": 6
+    }
+  ],
+  "producer": "nova-cli-regression-guard",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T23:15:16.915Z"
+}

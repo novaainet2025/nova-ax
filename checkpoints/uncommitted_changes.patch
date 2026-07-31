@@ -1,0 +1,34 @@
+diff --git a/src/agents/registry.ts b/src/agents/registry.ts
+index e0e3e05..eba0cfb 100644
+--- a/src/agents/registry.ts
++++ b/src/agents/registry.ts
+@@ -180,6 +180,17 @@ export class AgentRegistry {
+         capabilities: ["image-generation", "video-generation", "media", "creative"],
+         status: "idle",
+       },
++      {
++        id: "openai",
++        name: "OpenAI",
++        role: "generalist",
++        type: "api",
++        model: "gpt-5.6",
++        score: 90,
++        layer: "information",
++        capabilities: ["reasoning", "general", "logic", "coding"],
++        status: "idle",
++      },
+     ];
+ 
+     for (const agent of coreAgents) {
+diff --git a/src/index.ts b/src/index.ts
+index c5f68c3..fd87e8b 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -132,6 +132,7 @@ const CORE_AGENTS: Agent[] = [
+   { id:"cursor-agent", name:"Cursor Agent", role:"reviewer", type:"orchestrated", model:"cursor", score:78, layer:"quality", capabilities:["code-review","bug-detection","lsp","refactoring"], status:"idle", currentTask:null, successRate:0.91, totalTasks:34 },
+   { id:"copilot", name:"GitHub Copilot", role:"researcher", type:"orchestrated", model:"claude-haiku-4.5", score:75, layer:"information", capabilities:["research","documentation","completion","discovery"], status:"idle", currentTask:null, successRate:0.80, totalTasks:15 },
+   { id:"openrouter", name:"OpenRouter", role:"generalist", type:"api", model:"nemotron-3-super", score:75, layer:"information", capabilities:["general","routing","cost-efficient","fallback"], status:"idle", currentTask:null, successRate:0.78, totalTasks:12 },
++  { id:"openai", name:"OpenAI", role:"generalist", type:"api", model:"gpt-5.6", score:90, layer:"information", capabilities:["reasoning","general","logic","coding"], status:"idle", currentTask:null, successRate:0.95, totalTasks:10 },
+   { id:"ax-research", name:"Research Agent", role:"researcher", type:"virtual", model:"copilot+openrouter", score:80, layer:"information", capabilities:["web-search","trend-tracking","spec-monitoring","paper-analysis"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+   { id:"ax-git", name:"Git Manager", role:"git-manager", type:"virtual", model:"codex", score:78, layer:"execution", capabilities:["branch-strategy","pr-management","conflict-resolution","release"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
+   { id:"ax-discuss", name:"Discussion Lead", role:"discussion-lead", type:"virtual", model:"claude-code+nvidia", score:88, layer:"management", capabilities:["facilitation","consensus","minutes","decision-making"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },

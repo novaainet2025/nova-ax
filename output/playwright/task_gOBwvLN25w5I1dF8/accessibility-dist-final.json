@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "tool": "nova-ax-static-accessibility-audit",
+  "producer": "node-static-a11y-audit",
+  "artifactPath": "/Users/nova-ai/project/nova-ax/dist/dashboard/public/index.html",
+  "artifactSha256": "ad8fe61d14641c7bfb79e467738b0c9e0e08f43f73c8e93c8d074463dd46115f",
+  "observedAt": "2026-07-30T18:02:37.845Z",
+  "durationMs": 6,
+  "sampleSize": 12,
+  "passed": 12,
+  "failed": 0,
+  "score": 100,
+  "target": 100,
+  "checks": [
+    {
+      "id": "document-language",
+      "passed": true,
+      "evidence": "html[lang]"
+    },
+    {
+      "id": "document-title",
+      "passed": true,
+      "evidence": "non-empty <title>"
+    },
+    {
+      "id": "responsive-viewport",
+      "passed": true,
+      "evidence": "meta[name=viewport]"
+    },
+    {
+      "id": "primary-landmarks",
+      "passed": true,
+      "evidence": "headers=1; mains=1"
+    },
+    {
+      "id": "named-complementary-landmarks",
+      "passed": true,
+      "evidence": "asides=2; unnamed=0"
+    },
+    {
+      "id": "skip-navigation",
+      "passed": true,
+      "evidence": "skip link bound to #main-content"
+    },
+    {
+      "id": "form-control-labels",
+      "passed": true,
+      "evidence": "controls=2; unlabeled=0"
+    },
+    {
+      "id": "button-accessible-names",
+      "passed": true,
+      "evidence": "buttons=10; unnamed=0"
+    },
+    {
+      "id": "custom-control-keyboard-support",
+      "passed": true,
+      "evidence": "clickHandlers=12; inaccessible=0"
+    },
+    {
+      "id": "visible-keyboard-focus",
+      "passed": true,
+      "evidence": "focus-visible style present and outline-none absent"
+    },
+    {
+      "id": "tab-semantics",
+      "passed": true,
+      "evidence": "mainTabButtons=3"
+    },
+    {
+      "id": "single-page-heading",
+      "passed": true,
+      "evidence": "h1=1"
+    }
+  ]
+}

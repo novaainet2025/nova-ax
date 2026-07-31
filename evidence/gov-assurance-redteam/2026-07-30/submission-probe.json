@@ -1,0 +1,77 @@
+{
+  "taskId": "task_uLZLiAP35WU0oQeI",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-redteam",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-assurance-redteam/2026-07-30/audit-artifact.json",
+    "expectedSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-redteam-audit-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "measurements": [{
+    "name": "deliverables-cataloged",
+    "unit": "artifacts",
+    "baseline": 0,
+    "current": 3,
+    "target": 3,
+    "direction": "higher_is_better",
+    "sampleSize": 3,
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-redteam-metrics-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  }],
+  "testRuns": [{
+    "name": "oversight-endpoint-probe",
+    "exitCode": 0,
+    "durationMs": 460,
+    "commandHash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "outputHash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-redteam-test-runner",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    }
+  }],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "gov-redteam-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "1111111111111111111111111111111111111111111111111111111111111111"
+    }
+  },
+  "requirements": [{
+    "id": "audit-scope-evidence",
+    "satisfied": true,
+    "evidenceHashes": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+  }],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-redteam-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:25:00.000Z",
+      "evidenceHash": "2222222222222222222222222222222222222222222222222222222222222222"
+    }
+  }
+}

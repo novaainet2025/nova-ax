@@ -1,0 +1,47 @@
+{
+  "attemptedAt": "2026-07-30T15:38:28.016Z",
+  "request": {
+    "method": "POST",
+    "path": "/api/tasks/task_UcTeoNlvuMZLj8DH/verification",
+    "body": {
+      "receiptId": "vrcpt_6f04e0f2-f226-4214-94ed-a8acd4722e51",
+      "actorId": "codex"
+    }
+  },
+  "before": {
+    "task": {
+      "id": "task_UcTeoNlvuMZLj8DH",
+      "status": "reviewing",
+      "completedAt": null,
+      "updatedAt": "2026-07-30 15:36:23",
+      "verificationStatus": "pending",
+      "verificationReceiptId": null
+    },
+    "receiptConsumptions": []
+  },
+  "post": {
+    "statusCode": null,
+    "ok": false,
+    "error": {
+      "name": "TypeError",
+      "message": "fetch failed",
+      "cause": {
+        "code": "EPERM",
+        "message": "connect EPERM 127.0.0.1:6200 - Local (0.0.0.0:0)"
+      }
+    }
+  },
+  "after": {
+    "task": {
+      "id": "task_UcTeoNlvuMZLj8DH",
+      "status": "reviewing",
+      "completedAt": null,
+      "updatedAt": "2026-07-30 15:36:23",
+      "verificationStatus": "pending",
+      "verificationReceiptId": null
+    },
+    "receiptConsumptions": []
+  },
+  "authoritativeComplete": false,
+  "finishedAt": "2026-07-30T15:38:28.077Z"
+}

@@ -1,0 +1,84 @@
+{
+  "schema": "nova-ax.audit-measurement.v1",
+  "observedAt": "2026-07-30T16:43:15.477Z",
+  "metrics": [
+    {
+      "name": "independent-evidence-classes",
+      "unit": "evidence-classes",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "classes": [
+        "nco-sqlite-submitted-work-report-row",
+        "nco-sqlite-team-membership-and-task-rows",
+        "nova-ax-sqlite-scope-and-loop-rows",
+        "typescript-typecheck-process-output",
+        "nova-ax-verification-suite-process-output"
+      ]
+    },
+    {
+      "name": "scope-integrity-checks-passed",
+      "unit": "checks",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "checks": [
+        {
+          "id": "work-report-row-submitted",
+          "passed": true
+        },
+        {
+          "id": "work-report-body-non-empty",
+          "passed": true
+        },
+        {
+          "id": "work-report-source-task-resolves",
+          "passed": true
+        },
+        {
+          "id": "nco-team-active-in-company",
+          "passed": true
+        },
+        {
+          "id": "directive-task-bound-to-team",
+          "passed": true
+        },
+        {
+          "id": "nova-ax-scope-active",
+          "passed": true
+        },
+        {
+          "id": "no-open-remediation-loop",
+          "passed": true
+        },
+        {
+          "id": "task-status-partition-sums-to-total",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "name": "verification-suite-tests-passed",
+      "unit": "tests",
+      "baseline": 0,
+      "current": 22,
+      "target": 22,
+      "direction": "higher_is_better",
+      "sampleSize": 22,
+      "suiteFail": 0
+    },
+    {
+      "name": "typecheck-errors",
+      "unit": "errors",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1
+    }
+  ]
+}

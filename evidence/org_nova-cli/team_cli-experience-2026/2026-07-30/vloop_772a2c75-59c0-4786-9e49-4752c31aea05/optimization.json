@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "metric": "validation-institution-evidence-gates",
+  "baseline": 1,
+  "current": 3,
+  "delta": 2,
+  "regressionGuardPassed": true,
+  "basis": [
+    "no gate that passed in the source run fails in this iteration",
+    "artifact realpath is within the Nova-AX project verification root",
+    "re-read artifact SHA-256 equals the independent attestation SHA-256"
+  ],
+  "producer": "nova-ax-remediation-regression-monitor",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T16:30:37.692Z"
+}

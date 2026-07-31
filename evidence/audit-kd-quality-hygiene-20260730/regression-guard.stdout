@@ -1,0 +1,7 @@
+PASS scan is deterministic across runs
+PASS on-disk artifact matches a fresh scan
+PASS shasum(1) and node crypto agree on the artifact digest
+PASS corpus coverage did not regress
+PASS defect detection did not regress
+PASS scope baseline had no observable artifact
+{"state":"final","regressionGuardPassed":true,"artifactSha256":"6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0","crossToolDigest":"6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0","baseline":{"source":"sqlite:db/nova-ax.db verification_runs","scope":{"companyId":"org_knowledge-diet","teamId":"team_kd-quality-hygiene","taskId":"task_audit_kd"},"priorRejectedRuns":[{"runId":"vrun_0291bd16-01b1-4798-8766-5e80e28e5a37","passedInstitutions":0,"createdAt":"2026-07-30T08:14:27.578Z","observableArtifactBytes":0},{"runId":"vrun_b9923413-aa96-49f7-a72b-48c47954be58","passedInstitutions":4,"createdAt":"2026-07-30T08:15:38.607Z","observableArtifactBytes":0}],"observableArtifactBytes":0,"memoryFilesScanned":0,"hygieneDefectsDetected":0,"note":"No prior run in this scope carried a machine-observable corpus hygiene artifact; both rejected runs recorded a null artifact observation."},"current":{"storesScanned":15,"memoryFilesScanned":342,"danglingIndexLinks":0,"unindexedOrphans":10,"invalidFrontmatter":8,"redundantDuplicateFiles":3,"hygieneDefectsDetected":21}}

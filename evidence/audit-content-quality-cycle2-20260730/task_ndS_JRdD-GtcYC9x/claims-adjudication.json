@@ -1,0 +1,209 @@
+{
+  "producer": "nova-ax-subject-report-claim-adjudicator",
+  "observedAt": "2026-07-30T21:24:20.418Z",
+  "method": "each assertion re-checked against the Nova-AX SQLite ledger, the NCO REST ledger, the pm2 supervisor and the filesystem; none taken from the subject's narrative",
+  "evaluationInstant": "2026-07-30T19:06:28.415Z",
+  "subjectTask": "task_ndS_JRdD-GtcYC9x",
+  "assignee": "hermes",
+  "subjectStatus": "completed",
+  "subjectProgress": 100,
+  "subjectReportPrefix": "status:",
+  "executionWindow": {
+    "startedAt": "2026-07-30T17:26:21.000Z",
+    "endedAt": "2026-07-30T19:06:28.415Z"
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "\"검증 runId: 없음 (task_9OPj9FvmKRfqHigN 기준 run 0건)\"",
+      "expected": "0 verification runs for the referenced task",
+      "observed": "0 run(s) at 2026-07-30T19:06:28.415Z",
+      "upheld": true,
+      "supersededNow": true,
+      "source": "nova-ax.verification_runs",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C02",
+      "claim": "\"기관별 판정: inspection / validation / measurement / performance / optimization / goal 모두 미검증\"",
+      "expected": "no institutional verdict recorded for the referenced task",
+      "observed": "0 run(s) carrying verdicts at 2026-07-30T19:06:28.415Z",
+      "upheld": true,
+      "supersededNow": true,
+      "source": "nova-ax.verification_runs",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C03",
+      "claim": "\"receiptId: 없음 (해당 task 기준 receipt 0건)\"",
+      "expected": "0 issued receipts for the referenced task",
+      "observed": "0 receipt(s) at 2026-07-30T19:06:28.415Z",
+      "upheld": true,
+      "supersededNow": true,
+      "source": "nova-ax.verification_receipts",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C04",
+      "claim": "\"원본 작업: reviewing, verificationStatus=pending\"",
+      "expected": "the referenced task was not verification-complete during the window",
+      "observed": "no run or receipt existed at 2026-07-30T19:06:28.415Z; NCO stamps its completion at 2026-07-30 20:47:34, after the window",
+      "upheld": true,
+      "supersededNow": true,
+      "source": "nova-ax ledger + NCO REST",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C05",
+      "claim": "\"NCO POST 결박: 실행하지 않음\"",
+      "expected": "no receipt consumption bound to the referenced task during the window",
+      "observed": "0 consumption(s) at 2026-07-30T19:06:28.415Z",
+      "upheld": true,
+      "supersededNow": true,
+      "source": "nova-ax.verification_receipt_consumptions",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C06",
+      "claim": "\"Nova-AX localhost:6300: HTTP 000 (연결 거부)\" — asserted as a service outage",
+      "expected": "the Nova-AX HTTP listener was down during the window",
+      "observed": "pm2 nova-ax online, current process started 2026-07-30T13:04:42.981Z (before the window opened at 2026-07-30T17:26:21.000Z, no restart since); it served the NCO gateway's POST /api/activity at 2026-07-30T19:06:28.415Z",
+      "upheld": false,
+      "supersededNow": false,
+      "source": "pm2 jlist + nova-ax.verification_receipt_consumptions",
+      "verdict": "contradicted"
+    },
+    {
+      "id": "C07",
+      "claim": "\"NCO localhost:6200: HTTP 000 (연결 거부)\" — asserted as a service outage",
+      "expected": "the NCO HTTP listener was down during the window",
+      "observed": "the NCO gateway minted completion event nco-audit-approved:task_ndS_JRdD-GtcYC9x:1785438388413 at 2026-07-30T19:06:28.413Z, inside the window 2026-07-30T17:26:21.000Z..2026-07-30T19:06:28.415Z",
+      "upheld": false,
+      "supersededNow": false,
+      "source": "nova-ax.verification_receipt_consumptions (event_id minted by NCO gateway)",
+      "verdict": "contradicted"
+    },
+    {
+      "id": "C08",
+      "claim": "\"현재 task의 Nova-AX 원장: runs / receipts / loops 모두 0\"",
+      "expected": "0 runs, 0 receipts, 0 loops for the subject task",
+      "observed": "1 run(s), 1 receipt(s), 0 loop(s) at 2026-07-30T19:06:28.415Z; vrun_ee903b05-eebb-472c-9257-9ac01c4cdf6f was recorded 8.787s before the window closed",
+      "upheld": false,
+      "supersededNow": false,
+      "source": "nova-ax.verification_runs / _receipts / _loops",
+      "verdict": "contradicted"
+    },
+    {
+      "id": "C09",
+      "claim": "\"증거 경로 /Users/nova-ai/project/nova-ax/db/nova-ax.db\"",
+      "expected": "the cited Nova-AX ledger path resolves",
+      "observed": "exists, 71413760 bytes",
+      "upheld": true,
+      "supersededNow": false,
+      "source": "filesystem",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C10",
+      "claim": "\"증거 경로 /Users/nova-ai/project/nco/db/nco.db\"",
+      "expected": "the cited NCO ledger path resolves",
+      "observed": "exists, 975536128 bytes",
+      "upheld": true,
+      "supersededNow": false,
+      "source": "filesystem",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C11",
+      "claim": "\"vloop_a246b6cc-6409-4b60-84a7-39205bb71b11는 completed 및 6/6 승인 상태\"",
+      "expected": "completed loop closed by an approved 6/6 run",
+      "observed": "status completed, closing run vrun_eba2700b-0ea5-430b-8b69-d985ac06145c approved/6",
+      "upheld": true,
+      "supersededNow": false,
+      "source": "nova-ax.verification_loops",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C12",
+      "claim": "\"해당 루프는 pub_358633405030996903에 귀속된 과거 승인\"",
+      "expected": "loop owned by pub_358633405030996903",
+      "observed": "pub_358633405030996903",
+      "upheld": true,
+      "supersededNow": false,
+      "source": "nova-ax.verification_loops",
+      "verdict": "upheld"
+    },
+    {
+      "id": "C13",
+      "claim": "\"서비스 복구 후 현재 task에 대해 새 증거를 제출해야 합니다\" — remediation conditioned on service recovery",
+      "expected": "a service outage existed that had to be recovered before resubmission",
+      "observed": "no outage: Nova-AX online continuously from 2026-07-30T13:04:42.981Z, and both listeners demonstrably served traffic at 2026-07-30T19:06:28.413Z",
+      "upheld": false,
+      "supersededNow": false,
+      "source": "pm2 jlist + nova-ax.verification_receipt_consumptions",
+      "verdict": "contradicted"
+    }
+  ],
+  "totals": {
+    "total": 13,
+    "adjudicated": 13,
+    "upheld": 9,
+    "contradicted": 4,
+    "supersededNow": 5,
+    "unadjudicated": 0
+  },
+  "contradictedIds": [
+    "C06",
+    "C07",
+    "C08",
+    "C13"
+  ],
+  "serviceUptime": {
+    "novaAx": {
+      "name": "nova-ax",
+      "status": "online",
+      "startedAt": "2026-07-30T13:04:42.981Z",
+      "restarts": 23
+    },
+    "ncoBackend": {
+      "name": "nco-backend",
+      "status": "online",
+      "startedAt": "2026-07-30T20:10:33.301Z",
+      "restarts": 6
+    },
+    "axCoveredWindow": true,
+    "gatewayEventAt": "2026-07-30T19:06:28.413Z",
+    "gatewayEventInsideWindow": true
+  },
+  "cycle1": {
+    "run": {
+      "id": "vrun_ee903b05-eebb-472c-9257-9ac01c4cdf6f",
+      "status": "approved",
+      "passed_institutions": 6,
+      "actor_id": "nova-ax-content-quality-auditor",
+      "created_at": "2026-07-30T19:06:19.628Z"
+    },
+    "consumption": {
+      "id": "vuse_d54e87dc-b758-4195-a052-7ec810805405",
+      "event_id": "nco-audit-approved:task_ndS_JRdD-GtcYC9x:1785438388413",
+      "consumed_at": "2026-07-30T19:06:28.415Z"
+    }
+  },
+  "referencedTaskNow": {
+    "status": "completed",
+    "completedAt": "2026-07-30 20:47:34",
+    "consumption": {
+      "id": "vuse_28a97795-451c-4196-8822-446d6138feea",
+      "event_id": "nco-audit-approved:task_9OPj9FvmKRfqHigN:1785444454099",
+      "consumed_at": "2026-07-30T20:47:34.101Z"
+    }
+  },
+  "staleDirective": {
+    "id": "vdir_4d0bd50e-46d6-4083-a56c-496aa2b4df0f",
+    "status": "queued",
+    "attempt_count": 14,
+    "last_error": "NCO audit task completed without a consumed 6/6 receipt",
+    "next_attempt_at": "2026-07-30T21:50:30.265Z",
+    "created_at": "2026-07-30T13:38:19.442Z"
+  }
+}

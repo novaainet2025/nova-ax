@@ -1,0 +1,144 @@
+{
+  "schema": "nova-ax.all-organization-audit-ui-company.audit.v1",
+  "status": "final",
+  "observedAt": "2026-07-30T10:47:41.000Z",
+  "taskId": "task_nova_ax_all_org_audit_ui_company_20260730",
+  "policy": {
+    "rank": 1,
+    "absolute": true,
+    "mandatory": true,
+    "failClosed": true,
+    "ncoPriority": 10,
+    "completionAndScoreBlockedBeforeSixOfSix": true,
+    "terminalWithoutReceiptRequeued": true,
+    "uiWorkRequiresIndependentUiCompanyApproval": true
+  },
+  "runtime": {
+    "activeScopes": 101,
+    "compliantScopes": 56,
+    "unverifiedScopes": 45,
+    "coveredByDirectiveOrLoop": 45,
+    "uncoveredScopes": 0,
+    "scopeRegistryReady": true,
+    "scopeRegistryExpected": 101,
+    "scopeRegistryRegistered": 101,
+    "missingScopes": [],
+    "unexpectedScopes": []
+  },
+  "uiCompany": {
+    "id": "org_ui-inspection",
+    "name": "UI회사",
+    "active": true,
+    "alwaysOn": true,
+    "teamCount": 9,
+    "teams": [
+      "기능·정보구조 설계팀",
+      "UI·비주얼 시스템 설계팀",
+      "UX·사용성 설계팀",
+      "AX·에이전트 경험 설계팀",
+      "AI 상호작용 설계팀",
+      "기능 E2E 확인팀",
+      "가독성·디자인 검사팀",
+      "접근성·사용성 검사팀",
+      "UI 독립 감사 승인팀"
+    ],
+    "newTeamAuditCoverage": {
+      "unverified": 5,
+      "priorityTenDirectives": 5,
+      "uncovered": 0
+    }
+  },
+  "deliverables": [
+    {
+      "path": "src/core/verification-authority.ts",
+      "sha256": "46b35e87580595d1204e5c2a317f85fae5575f7518fd9052e256e0fc0341830a"
+    },
+    {
+      "path": "src/core/organization-directory.ts",
+      "sha256": "fc43bd60fc53af6f3876eddf66bc313a93f120b4cf40ee40ee316681fbaa61e2"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "071da2111e74036f51a19a51288009693e493c8c8dc940febb435c287f4a18ec"
+    },
+    {
+      "path": "src/dashboard/public/index.html",
+      "sha256": "e03cb855e8e02109b205edb40708fe3ac46e848eac838f14fbb263ff6e67ab5d"
+    },
+    {
+      "path": "../nco/src/core/task-state.ts",
+      "sha256": "67a836e9e1c97e800ce7847f43aaba59ca9d9fb0b6fbfffe2145d2e2edb39f7d"
+    },
+    {
+      "path": "../nco/src/core/task-queue.ts",
+      "sha256": "64de2118cb41a8f4de6f7c206491a72b51a56004e69b09f3b7b3423876dc4860"
+    },
+    {
+      "path": "../nco/src/core/team-scorer.ts",
+      "sha256": "0fe114443530e76374fa0ee5070d62461a2834a81a266ba8943fa5134b720aad"
+    },
+    {
+      "path": "../nco/src/server/gateway.ts",
+      "sha256": "9f13c8ed990a82164d8f6bf050d637994ff0df26d5920c4c45ef97818878207d"
+    }
+  ],
+  "automatedChecks": [
+    {
+      "name": "nova-ax-verification-authority-and-http",
+      "command": "npm run test:verification",
+      "exitCode": 0,
+      "authorityTestsPassed": 22,
+      "negativeControls": [
+        "unverified completion=409",
+        "receipt replay=409",
+        "UI receipt missing=409",
+        "scope registry unready=409"
+      ],
+      "positiveControls": [
+        "6/6 approval=approved",
+        "verified completion=200",
+        "atomic UI receipt bundle=200"
+      ],
+      "commandSha256": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputSha256": "58a033ff0d64ba855ad2334e9b05ee2b8d6224a522f772a759dc892777153284"
+    },
+    {
+      "name": "nco-completion-score-recovery-gates",
+      "command": "npm run typecheck && focused vitest suites && npm run build",
+      "exitCode": 0,
+      "testFilesPassed": 5,
+      "testsPassed": 29,
+      "commandSha256": "0d705c000b445397ea6428db0b0a4d920abc40d8628ce69b83cbdce8ad519184",
+      "outputSha256": "66f221b58155bbd571247bcea06a0c7c3cf81220b7c05c9e1d5c17f925005e0d"
+    },
+    {
+      "name": "ui-company-directory-idempotence",
+      "command": "node --import tsx --test src/core/organization-directory.test.ts",
+      "exitCode": 0,
+      "testsPassed": 1,
+      "commandSha256": "c2fd2f2051e3de23bd43f5bcf548e381354967cd9a15f0dd698beeaee23c1186",
+      "outputSha256": "9b8f17522bf861c3581a6e47269e6b3855c39c04100c3475aca2190855a252eb"
+    }
+  ],
+  "browserChecks": {
+    "desktop": {
+      "viewport": "1440x1200",
+      "screenshot": "output/playwright/ui-company-audit-20260730/.playwright-cli/page-2026-07-30T10-47-29-188Z.png",
+      "sha256": "ba7c9685b86c34af9f4df0583930dd0ca06bbab6ddcf2b3f7d35086e684fd384"
+    },
+    "mobileHeaderAndGate": {
+      "viewport": "390x844",
+      "screenshot": "output/playwright/ui-company-audit-20260730/.playwright-cli/page-2026-07-30T10-46-00-927Z.png",
+      "sha256": "97fcd54f26fd8c0840abf49303d6866912e5a67522e6a634551fc31927c5d55f"
+    },
+    "mobileUiCompanyTeams": {
+      "viewport": "390x844",
+      "screenshot": "output/playwright/ui-company-audit-20260730/.playwright-cli/page-2026-07-30T10-46-24-637Z.png",
+      "sha256": "d374c0a497076575c4feb8002f44055b3d24aaec48a670412d667f80a5442522"
+    },
+    "consoleErrors": 0,
+    "visibleUiCompanyTeams": 9,
+    "mobileHeaderClipping": false,
+    "teamOrder": "기능·UI·UX·AX·AI 설계 → 기능·가독성·접근성 검사 → 독립 승인"
+  }
+}

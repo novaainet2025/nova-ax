@@ -1,0 +1,140 @@
+{
+  "schema": "nova-ax.independent-evidence-bundle/v1",
+  "generatedAt": "2026-07-31T03:14:08.385Z",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-accessibility",
+  "subjectTaskId": "task_K6j93jd2kiyoIOO3",
+  "collectorProducers": [
+    "sqlite3-cli",
+    "node-crypto",
+    "shasum-256"
+  ],
+  "subjectTask": {
+    "id": "task_K6j93jd2kiyoIOO3",
+    "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_ui-inspection, 범위=team_ui-accessibility\n감사 대상 원본 작업=task_ERWzJjpPwW_me-em\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_ERWzJjpPwW_me-em/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+    "status": "reviewing",
+    "assigned_to": "hermes",
+    "team_id": "team_ui-accessibility",
+    "response": "## 감사 결과: 미통과\n\n- 대상 `task_ERWzJjpPwW_me-em`은 NCO에서 `reviewing`, 검증 상태 `pending`, 완료 시각 없음입니다.\n- 새 Nova-AX 검증 실행: 없음\n- 기관별 판정: 검사·검증·실측·성능·최적화·목표달성 모두 미실행\n- 승인 영수증 및 소비 기록: 없음\n- 따라서 NCO 완료 결박 POST는 수행하지 않았습니다.\n\n업무보고 수신 의무도 미충족입니다. `wr_2iYppPPAH5DnmN2W`는 `pending`이며 제출 시각과 본문이 없습니다.\n\n참고로 과거 원본 `task_gOBwvLN25w5I1dF8`에는 6/6 승인 및 소비된 영수증 2건이 있으나, 대상 작업이 다르고 이미 소비되어 `task_ERWzJjpPwW_me-em`에 재사용할 수 없습니다. 해당 범위의 과거 반시드 루프는 모두 완료 상태이고, 대상 작업 자체에는 루프 행이 없습니다.\n\n남은 실패:\n\n- 대기 중인 감사 지시 `vdir_76424e18-5967-47a1-a080-f4520644fc66`가 있으며, 마지막 오류는 NCO 감사 작업 상태 조회 실패입니다.\n- 현재 실행 환경에서 `:6200`, `:6300` HTTP 연결이 거부되었고, Nova-AX MCP 조회도 취소되어 새 증거 제출·영수증 발급을 진행할 수 없었습니다.\n\n증거:\n\n- [NCO 원본 DB](/Users/nova-ai/project/nco/db/nco.db)\n- [Nova-AX 검증 원장](/Users/nova-ai/project/nova-ax/db/nova-ax.db)\n- [과거 원본 작업의 결박 기록](/Users/nova-ai/project/nova-ax/output/playwright/task_gOBwvLN25w5I1dF8/completion-binding.json)\n\n다음 실행에서는 미제출 업무보고를 수신한 뒤, `task_ERWzJjpPwW_me-em` 전용의 새 독립 검증 6/6 승인·미소비 영수증을 발급하고, 그 영수증과 행위자 식별자로 완료 결박을 수행해야 합니다.",
+    "completed_at": null,
+    "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"teamId\":\"team_ui-accessibility\",\"workReportId\":\"completion_audit_task_ERWzJjpPwW_me-em\",\"workflowRunId\":\"wfr_X4_68-BESSEO7XcG\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_ui-inspection\",\"auditPriority\":10,\"requestedProvider\":\"cursor-agent\",\"promptGate\":{\"score\":100},\"attemptedAgents\":[\"agy\",\"hermes\"],\"reassignedFrom\":\"agy\",\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-07-31T03:06:03.879Z\"}",
+    "created_at": "2026-07-31 02:18:06",
+    "updated_at": "2026-07-31 03:06:03",
+    "response_bytes": 1010
+  },
+  "actualTaskResponse": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-accessibility/task_K6j93jd2kiyoIOO3-20260731/actual-task-response.md",
+    "bytes": 1739,
+    "sha256": "9a2c3db687b2dfc74fdba7085614021b9e072203aec5236f7305ce3880d32227"
+  },
+  "workReportObligation": {
+    "report": {
+      "id": "wr_2iYppPPAH5DnmN2W",
+      "organization_id": "org_ui-inspection",
+      "team_id": "team_ui-accessibility",
+      "status": "missed",
+      "due_at": "2026-07-31T02:30:00.000Z",
+      "submitted_at": null,
+      "title": null,
+      "body_md": null,
+      "summary_json": null,
+      "source_task_id": "task_tfh9GxryaMor69r1",
+      "updated_at": "2026-07-31 03:00:18",
+      "body_bytes": 0
+    },
+    "received": false,
+    "submitAttempt": {
+      "observedAt": "2026-07-31T03:14:08.115Z",
+      "route": "POST /api/work-reports/wr_2iYppPPAH5DnmN2W/submit",
+      "subjectTaskId": "task_K6j93jd2kiyoIOO3",
+      "statusCode": 500,
+      "responseBody": "{\"statusCode\":500,\"code\":\"SQLITE_READONLY\",\"error\":\"Internal Server Error\",\"message\":\"attempt to write a readonly database\"}"
+    },
+    "submitAttemptSha256": "2b057050649c1a779fcd9781466e183bf4ea07d8b1e199d67842feb526359a5d"
+  },
+  "novaAxBeforeSubmission": {
+    "priorRuns": [],
+    "priorReceipts": [],
+    "priorLoops": [],
+    "openLoops": [],
+    "scope": {
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-accessibility",
+      "team_name": "접근성·사용성 검사팀",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-07-31T03:13:48.254Z"
+    }
+  },
+  "factualChecks": {
+    "subjectExists": true,
+    "subjectIsReviewing": true,
+    "actualResponsePresent": true,
+    "workReportReceived": false,
+    "newRunAbsentBeforeThisSubmission": true,
+    "receiptAbsentBeforeThisSubmission": true,
+    "openLoopAbsentBeforeThisSubmission": true
+  },
+  "executions": [
+    {
+      "name": "nco subject task row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nco/db/nco.db -json SELECT id, prompt, status, assigned_to, team_id, response, completed_at,\n      metadata_json, created_at, updated_at,\n      length(coalesce(response,'')) AS response_bytes\n   FROM tasks WHERE id='task_K6j93jd2kiyoIOO3'",
+      "exitCode": 0,
+      "durationMs": 14,
+      "commandHash": "97595025f1162054dc09fd69a8b54f1ed2ad0a92e0188b5f89d01e048a16d44e",
+      "outputHash": "803d674dba7bab8fc0ec8ece166e3d846b3b77953d4b672e86dbda4693f9b6c9",
+      "outputBytes": 3788,
+      "observedAt": "2026-07-31T03:14:08.301Z"
+    },
+    {
+      "name": "nco work report obligation row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nco/db/nco.db -json SELECT id, organization_id, team_id, status, due_at, submitted_at, title,\n      body_md, summary_json, source_task_id, updated_at,\n      length(coalesce(body_md,'')) AS body_bytes\n   FROM work_reports WHERE id='wr_2iYppPPAH5DnmN2W'",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "85d719b71bd9770f6a2d0a44d7f9c3d00b129bc0c60379c91bc0324d393f2735",
+      "outputHash": "608906743cdc1c32207a161ebc3e7e3041a5383d30729a1ac96ba5219c4e8948",
+      "outputBytes": 316,
+      "observedAt": "2026-07-31T03:14:08.309Z"
+    },
+    {
+      "name": "nova ax verification runs for subject",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT id, task_id, company_id, team_id, actor_id, status,\n      passed_institutions, evidence_digest, created_at\n   FROM verification_runs WHERE task_id='task_K6j93jd2kiyoIOO3' ORDER BY created_at",
+      "exitCode": 0,
+      "durationMs": 17,
+      "commandHash": "2ad75c9175332c8c7809ac2ee40c7c7bf85632f2bc8663aa1ff84f2436bb81a8",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputBytes": 0,
+      "observedAt": "2026-07-31T03:14:08.325Z"
+    },
+    {
+      "name": "nova ax receipts for subject",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT id, run_id, task_id, company_id, team_id, actor_id,\n      evidence_digest, issued_at\n   FROM verification_receipts WHERE task_id='task_K6j93jd2kiyoIOO3' ORDER BY issued_at",
+      "exitCode": 0,
+      "durationMs": 42,
+      "commandHash": "88ef6c9cc16033d8803482484084b634de30e888812f8eab029d2e7960fcd341",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputBytes": 0,
+      "observedAt": "2026-07-31T03:14:08.367Z"
+    },
+    {
+      "name": "nova ax remediation loops for subject",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT id, original_run_id, task_id, source_actor_id, status,\n      current_iteration, max_iterations, latest_run_id, created_at, updated_at\n   FROM verification_loops WHERE task_id='task_K6j93jd2kiyoIOO3' ORDER BY created_at",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "7927dce9a702f0ba2fae0dc2912ccc7b2c3d625f9e586fc2bc3e47e5ea4bbc93",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "outputBytes": 0,
+      "observedAt": "2026-07-31T03:14:08.374Z"
+    },
+    {
+      "name": "nova ax verification scope row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT company_id, team_id, team_name, active, source, last_seen_at\n   FROM verification_scopes\n   WHERE company_id='org_ui-inspection' AND team_id='team_ui-accessibility'",
+      "exitCode": 0,
+      "durationMs": 8,
+      "commandHash": "c08a624ff83dcc2b6f462ba8553581d246f2babc125b5b9196a6fef87943fdb8",
+      "outputHash": "857118b09da536637cfb03704337cde05b71a9835a397c2aaf29eb28bdaaf58c",
+      "outputBytes": 184,
+      "observedAt": "2026-07-31T03:14:08.382Z"
+    }
+  ]
+}

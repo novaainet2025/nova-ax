@@ -1,0 +1,83 @@
+{
+  "schema": "nova-ax.gov-assurance-resilience-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:40:00.000Z",
+  "scope": {
+    "companyId": "org_nco-assurance",
+    "teamId": "team_gov-assurance-resilience",
+    "teamName": "Reliability and Resilience Review",
+    "directiveTaskId": "task_qFswBRLtS2dkNV5d",
+    "directiveId": "vdir_1801fc09-2862-45ab-9e73-f91b09c88af1"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-assurance&teamId=team_gov-assurance-resilience",
+    "observedAt": "2026-07-30T04:39:12.762Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "improvement-diagnostic",
+      "taskId": "task_Vv1Dr24X0FtxAJyn",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/TASKS/2026-07/task_Vv1Dr24X0FtxAJyn.md",
+      "evidenceTier": "T1",
+      "finding": "score=90 from computeVolume(n=1)=0 volume formula; not agent failure — re-work prohibited"
+    },
+    {
+      "type": "work-report",
+      "taskId": "wr__zIg10gCbpSTybaL",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr__zIg10gCbpSTybaL.md",
+      "reportDate": "2026-07-30",
+      "slot": "am",
+      "note": "morning work report — not used as sole verification evidence per policy"
+    },
+    {
+      "type": "work-report",
+      "taskId": "wr_8P0O08NGSD0YD2va",
+      "path": "/Users/nova-ai/obsidian/mac-obsidian/07-SESSIONS/NCO-WORK-JOURNAL/WORK-REPORTS/2026-07/wr_8P0O08NGSD0YD2va.md",
+      "reportDate": "2026-07-28",
+      "slot": "am",
+      "note": "prior morning work report for same team"
+    }
+  ],
+  "resilienceReviewFindings": {
+    "volumeFormulaRootCause": {
+      "observed": true,
+      "teamTaskCount": 1,
+      "computeVolumeAtN1": 0,
+      "scoreFormula": "0.9*completion + 0.1*volume",
+      "resultingScore": 90.0,
+      "falseReport": false,
+      "reworkProhibited": true,
+      "source": "task_Vv1Dr24X0FtxAJyn improvement diagnostic"
+    },
+    "resilienceTeamOperationalMetrics": {
+      "completionRate": 100.0,
+      "tasksLast7Days": 13,
+      "workReportsLast7Days": 7,
+      "cursorAgentSuccessRate": 100.0,
+      "hermesSuccessRate": 0.0,
+      "source": "wr__zIg10gCbpSTybaL agent performance table"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body and artifact file hashes collected independently"
+    }
+  ]
+}

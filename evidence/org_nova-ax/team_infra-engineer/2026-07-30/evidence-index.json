@@ -1,0 +1,48 @@
+{
+  "producer": "nova-ax-infra-evidence-collector",
+  "observedAt": "2026-07-30T09:20:59.955Z",
+  "companyId": "org_nova-ax",
+  "teamId": "team_infra-engineer",
+  "taskId": "task_BGQMsOcF_Oc5pVw1",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_infra-engineer/2026-07-30/audit-artifact.json",
+    "sha256": "1e20c0e6d5f27c761c2058d52b63f9cc58656ac2bee15ac72973c87e8afe0370",
+    "byteSize": 8939
+  },
+  "catalogedCount": 5,
+  "testRun": {
+    "exitCode": 0,
+    "durationMs": 2122
+  },
+  "metricEvidenceHashes": {
+    "infra-deliverables-cataloged": "f0003259e7a05417ddcea88129cc85a976a3a15058c8dff24b76dbbbffdf99d2",
+    "nco-actions-7d": "82cf576f9bba651c895c3f950a62be8a28247c0f39088e7d23b3ffc823604bc8",
+    "nco-messages-7d": "52e4db04728c4c54f18969786ae83f9ac2e7f76fd5062ffcb285ee3ccf6811ab",
+    "nco-agents-snapshot": "01b7cb7340e5066307a8fff80c214614b0c606440ac5ec9fdc03dc65da8c42ea"
+  },
+  "independentEvidence": [
+    {
+      "producer": "nova-ax-infra-evidence-collector",
+      "kind": "ci",
+      "source": "read-only NCO SQLite queries",
+      "output": "audit-artifact.json#ncoDbEvidence",
+      "sha256": "25a7f6f276e8d378c247821c726cc1d472829df28e78c3be357908d008f933d4"
+    },
+    {
+      "producer": "nova-ax-infra-evidence-collector",
+      "kind": "ci",
+      "source": "filesystem SHA-256 of infra deliverables",
+      "output": "audit-artifact.json#deliverables",
+      "sha256": "31f8c16104b9a1befc9e261c4ffc09ed8cc88f315cc3a7029210219367a47522",
+      "catalogedCount": 5
+    },
+    {
+      "producer": "nova-ax-infra-evidence-collector",
+      "kind": "ci",
+      "command": "npm run test:verification",
+      "output": "verification-suite.log",
+      "sha256": "2244d620c55cb878cb76f6cd33f85f6bc3bf4b33f3dd913d73e1b7dfd0440f7e",
+      "exitCode": 0
+    }
+  ]
+}

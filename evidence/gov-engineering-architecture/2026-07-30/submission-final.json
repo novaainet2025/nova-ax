@@ -1,0 +1,98 @@
+{
+  "taskId": "task_3tpMcA_3bdrVaA52",
+  "companyId": "org_nco-engineering",
+  "teamId": "team_gov-engineering-architecture",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/gov-engineering-architecture/2026-07-30/audit-artifact.json",
+    "expectedSha256": "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-eng-architecture-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:52:25.157Z",
+      "evidenceHash": "7670c02ed73a4103f13d2215212a72e6aab017c86b12f19b2c5bc35fd19fff2e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "architecture-deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 7,
+      "target": 7,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-architecture-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:52:25.157Z",
+        "evidenceHash": "6206b3e1bfa52050cf332ae50cc9900cd3e577e732e277e0960f63ae0be2a15d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 4908,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "fb47eb07f5b2c70652a38a6f7493cc1b982afa96919b1342a83bbfd2d01610c0",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-eng-architecture-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:52:25.157Z",
+        "evidenceHash": "7cd4559e67a1d0deab10a493c06fec7866cd0aad41232cc60bec0d090c12955c"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6a53e7dba0e7274db9795ab09e0e28142edf5d694bbf1309716a97fd4589507e",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-eng-architecture-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:52:25.157Z",
+      "evidenceHash": "f96f554bde2015efea1f44df59f5080140c989cbfc642d9b227633a1db7980f9"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c45d90ffae151bd185d3a72f6739169146efa3bc5672dc8d5628e911cd77fbe9",
+        "6206b3e1bfa52050cf332ae50cc9900cd3e577e732e277e0960f63ae0be2a15d",
+        "7cd4559e67a1d0deab10a493c06fec7866cd0aad41232cc60bec0d090c12955c"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-eng-architecture-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:52:25.157Z",
+      "evidenceHash": "9b084169b13c9d61674b13e07c4259fffd71fe7ce659acc6cb870a360f5f8d40"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON architecture audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:52:25.157Z",
+      "evidenceHash": "d0171b5a6bd0b9525a988a9c4d24a261201c1b23262a6a28271a72d773e8f365"
+    }
+  }
+}

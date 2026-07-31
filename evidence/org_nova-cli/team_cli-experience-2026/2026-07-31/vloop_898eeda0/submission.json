@@ -1,0 +1,239 @@
+{
+  "taskId": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-experience-2026",
+  "actorId": "nova-ax-cli-auditor",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-cli/team_cli-experience-2026/2026-07-31/vloop_898eeda0/readiness-audit-artifact.md",
+    "expectedSha256": "0be02360b1eb36513cbd94f10f93732fa28768475488810ba80821cdde593256",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "0be02360b1eb36513cbd94f10f93732fa28768475488810ba80821cdde593256",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-evidence-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:21:48.306Z",
+      "evidenceHash": "6b70b8fb6ccdb6372b53333817f022f8c0a61a1b35586e141baae108191fcf97"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "nova-cli is a terminal CLI; the audited artifact is a Markdown report and the probed surface is stdout of a Node entrypoint. No rendered UI exists to inspect.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-ui-classification-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:19:24.675000Z",
+      "evidenceHash": "e8d795336defd70ceb6be8c8b50b212a18df936a8ba7a72cbc9d3158f0fb227f"
+    }
+  },
+  "measurements": [
+    {
+      "name": "mandatory-test-pass-count",
+      "unit": "tests",
+      "baseline": 594,
+      "current": 596,
+      "target": 596,
+      "direction": "higher_is_better",
+      "sampleSize": 596,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-cli-qa-harness",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:19:24.675000Z",
+        "evidenceHash": "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442"
+      }
+    },
+    {
+      "name": "mandatory-qa-suite-exit-code",
+      "unit": "exitCode",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-cli-qa-harness",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:19:24.675000Z",
+        "evidenceHash": "c7b1124b79aa317323c00c503b524c92fe26b5642d410b1e6b0c8d9babfcedd0"
+      }
+    },
+    {
+      "name": "live-model-inference-receipts",
+      "unit": "receipts",
+      "baseline": 0,
+      "current": 2,
+      "target": 2,
+      "direction": "higher_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-cli-live-inference-prober",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:13:28.308Z",
+        "evidenceHash": "1cae40600aa65387f0696b7741fc55505076a5d90e0d6c50375f3a85b8d3cd4f"
+      }
+    },
+    {
+      "name": "immutable-release-installation",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 1,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-cli-release-artifact-prober",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:20:15.999Z",
+        "evidenceHash": "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      }
+    },
+    {
+      "name": "advertised-command-live-outcomes",
+      "unit": "commands",
+      "baseline": 0,
+      "current": 6,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-cli-release-artifact-prober",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:20:15.999Z",
+        "evidenceHash": "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "full-mandatory-qa-suite",
+      "exitCode": 0,
+      "durationMs": 61227,
+      "commandHash": "5d209c154c603099bd34f593af8bb049d5b08ec58e7709f1a29ac43a67708336",
+      "outputHash": "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-cli-qa-harness",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:19:24.675000Z",
+        "evidenceHash": "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442"
+      }
+    },
+    {
+      "name": "immutable-release-pack-install-and-command-surface",
+      "exitCode": 0,
+      "durationMs": 35452,
+      "commandHash": "26d0f8373486b3715a3277889fa41dc2d733aa33e9b07627f3d678d8a8f55139",
+      "outputHash": "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-cli-release-artifact-prober",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:20:15.999Z",
+        "evidenceHash": "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      }
+    },
+    {
+      "name": "live-model-inference-probe",
+      "exitCode": 0,
+      "durationMs": 15326,
+      "commandHash": "578265c2e0b92d3304ee62be3a8bc220c6b1d949e6ab3bbff02f21c65717e1b8",
+      "outputHash": "1cae40600aa65387f0696b7741fc55505076a5d90e0d6c50375f3a85b8d3cd4f",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-cli-live-inference-prober",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:13:28.308Z",
+        "evidenceHash": "1cae40600aa65387f0696b7741fc55505076a5d90e0d6c50375f3a85b8d3cd4f"
+      }
+    },
+    {
+      "name": "validation-institution-gates",
+      "exitCode": 0,
+      "durationMs": 8,
+      "commandHash": "b9a4a3520b81c840e086a730b18282e1caabf3e64adfa80f573df95f514e9e71",
+      "outputHash": "6acf2d5c090bc0773a89a0ae592c263d5a3ac2ff0ae0adeaf162e1100bfacca0",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-validation-gate-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:21:48.295Z",
+        "evidenceHash": "6acf2d5c090bc0773a89a0ae592c263d5a3ac2ff0ae0adeaf162e1100bfacca0"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "4b860a27e61305179eda27da125087b7468dfd4d781ed7819d570a1e85baeae2",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-cli-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:19:24.675000Z",
+      "evidenceHash": "4b860a27e61305179eda27da125087b7468dfd4d781ed7819d570a1e85baeae2"
+    }
+  },
+  "requirements": [
+    {
+      "id": "mandatory-test-suite-fully-green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442",
+        "c7b1124b79aa317323c00c503b524c92fe26b5642d410b1e6b0c8d9babfcedd0"
+      ]
+    },
+    {
+      "id": "full-mandatory-qa-suite-exits-zero",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c7b1124b79aa317323c00c503b524c92fe26b5642d410b1e6b0c8d9babfcedd0",
+        "6a0e52e7020b23b9aa52f5f9accc3d200381777f3d28cab1570a2320ca3a5442"
+      ]
+    },
+    {
+      "id": "ci-and-release-gates-are-enforced",
+      "satisfied": true,
+      "evidenceHashes": [
+        "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      ]
+    },
+    {
+      "id": "installed-cli-is-an-immutable-release-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      ]
+    },
+    {
+      "id": "advertised-command-surface-has-live-outcome-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "15c8cb59fc66435ec79e27a44f392bc48794ae404cb9948c5c0f323df789bcc6"
+      ]
+    },
+    {
+      "id": "local-provider-advertised-models-have-live-inference-receipts",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1cae40600aa65387f0696b7741fc55505076a5d90e0d6c50375f3a85b8d3cd4f"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-cli-readiness-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:19:24.675000Z",
+      "evidenceHash": "b4244c938036ad59745d24a1b14ef3302d32c9add2ec61acd680398a45725f32"
+    }
+  }
+}

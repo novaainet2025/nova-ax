@@ -1,0 +1,55 @@
+{
+  "generatedAt": "2026-07-30T21:01:28.735Z",
+  "producer": "nova-ax-requirement-evidence-linker",
+  "requirements": [
+    {
+      "id": "subject-completion-claims-fully-adjudicated",
+      "satisfied": true,
+      "detail": "11 claims, 0 unadjudicated, 0 false completions",
+      "evidenceHashes": [
+        "14b87fe330390ccdf10086932c65b54f189219bd1ea227042c76b98a14fe044b"
+      ],
+      "evidenceFiles": [
+        "claims-adjudication.json"
+      ]
+    },
+    {
+      "id": "artifact-classification-corrected",
+      "satisfied": true,
+      "detail": "baseline 1 -> current 0; derived kind operations_record",
+      "evidenceHashes": [
+        "904ae355d6fcea698c35249758cfb60a3e5dbeadff83bc620deb1f43cf50ba0d",
+        "8e5efbdec8bc2d58c09ab3484697d03fd3a56ed0ea85cf3e3f2c48a64050c3d0"
+      ],
+      "evidenceFiles": [
+        "classification-adjudication.json",
+        "audit-artifact.md"
+      ]
+    },
+    {
+      "id": "evidence-bundle-binding-integrity",
+      "satisfied": true,
+      "detail": "20 files bound, 0 defects",
+      "evidenceHashes": [
+        "061396a14a3a05993436d505ef6a3cde36602efaefe1b47ee15f64dbfb8fe877"
+      ],
+      "evidenceFiles": [
+        "bundle-selfcheck.json"
+      ]
+    },
+    {
+      "id": "outstanding-scope-risk-disclosed",
+      "satisfied": true,
+      "detail": "1 outstanding loop(s) disclosed in the artifact",
+      "evidenceHashes": [
+        "8e5efbdec8bc2d58c09ab3484697d03fd3a56ed0ea85cf3e3f2c48a64050c3d0",
+        "56827c50ffefaa23051a09ccc96f1b2d5d29c9c7c675b1ca552f0c55209edfb0"
+      ],
+      "evidenceFiles": [
+        "audit-artifact.md",
+        "facts.json"
+      ]
+    }
+  ],
+  "allSatisfied": true
+}

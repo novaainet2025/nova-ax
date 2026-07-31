@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-qh-reaudit-regression-monitor",
+  "evidenceKind": "monitor",
+  "machineProduced": true,
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "rule": "since the previous certification: no previously approved team task may lose approval; no KPI delta may be negative; every failed task must be superseded by a submitted deliverable produced by a completed task; no report slot may be missing; no previously certified artifact may change without a newer mtime",
+  "ruleNote": "the raw 24h failure count is NOT a pass criterion — it is disclosed in full and each failure is individually checked for supersession",
+  "baseline": {
+    "priorAuditRunId": "vrun_edc2c1ca-abe9-426d-b8d7-f0074bba928b",
+    "cutoff": "2026-07-30T09:12:41.318Z"
+  },
+  "regressedTasks": [],
+  "negativeDeltas": [],
+  "rawFailures24h": {
+    "prior": 0,
+    "current": 2,
+    "increased": true
+  },
+  "failureSupersession": [
+    {
+      "failedTaskId": "task_WJqun1yLpgaCFoSK",
+      "assignedTo": "cursor-agent",
+      "failedAt": "2026-07-30 07:06:50",
+      "errorClass": "queue_wait_timeout",
+      "error": "queue_wait_timeout: provider cursor-agent busy for 1800000ms",
+      "targetSlot": "2026-07-30/pm",
+      "supersededByWorkReport": "wr_jgFzjW-M_KGPt7xa",
+      "supersededBySourceTask": "task_v4CEFkJQSLeNrPRQ",
+      "supersedingTaskStatus": "completed",
+      "supersedingCompletedAt": "2026-07-30 08:05:21",
+      "superseded": true
+    },
+    {
+      "failedTaskId": "task_CI4G-wwE6xm9H0hz",
+      "assignedTo": "claude-code",
+      "failedAt": "2026-07-30 07:52:19",
+      "errorClass": "queue_wait_timeout",
+      "error": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+      "targetSlot": "2026-07-30/pm",
+      "supersededByWorkReport": "wr_jgFzjW-M_KGPt7xa",
+      "supersededBySourceTask": "task_v4CEFkJQSLeNrPRQ",
+      "supersedingTaskStatus": "completed",
+      "supersedingCompletedAt": "2026-07-30 08:05:21",
+      "superseded": true
+    }
+  ],
+  "unsupersededFailures": [],
+  "missingReportSlots": [],
+  "continuityViolations": [],
+  "metricDeltas": [
+    {
+      "name": "kd_qh_work_products_reobserved",
+      "delta": 4
+    },
+    {
+      "name": "kd_qh_deliverable_continuity_violations",
+      "delta": 0
+    },
+    {
+      "name": "kd_qh_completed_tasks",
+      "delta": 0
+    },
+    {
+      "name": "kd_qh_submitted_work_reports",
+      "delta": 0
+    },
+    {
+      "name": "kd_qh_approved_verification_runs",
+      "delta": 1
+    },
+    {
+      "name": "kd_qh_missing_report_slots",
+      "delta": 0
+    },
+    {
+      "name": "kd_qh_unsuperseded_task_failures",
+      "delta": 0
+    },
+    {
+      "name": "kd_qh_deliverable_stub_markers",
+      "delta": 0
+    }
+  ],
+  "regressionGuardPassed": true,
+  "observedAt": "2026-07-30T09:56:30.560Z"
+}

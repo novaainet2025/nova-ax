@@ -1,0 +1,43 @@
+[회사 목표] [컨텍스트]
+대상 저장소=/Users/nova-ai/project/nco-dashboard (React 18 + TypeScript + Vite, D3 물리그래프 기반 NCO 멀티에이전트 관제 대시보드).
+주요 화면: App.tsx(2410줄, 상단 헤더/탭/토스트), PhysicsGraph.tsx(5252줄, D3 force 캔버스 - 회사/팀/에이전트/세션 노드), RightPanel.tsx(2629줄, 우측 상세 패널), CollabPanel/CommunicationPanel/MacMemoryPanel/ActivityTicker(패널), OrganizationModal/TeamEditorModal(모달), GoalsPage/PerformancePage/WorkReportsPage(페이지), App.css(550줄).
+기존 자산: scripts/ui-audit.mjs, scripts/viewport-check-temp.mjs, scripts/verify-communication.mjs, tests/dashboard-visual-test.ts, devDependency=playwright. npm scripts: dev(vite), build(tsc && vite build), test:communication. 접근성/시각회귀 전용 스크립트·CI는 아직 없음.
+알려진 문제: 한글 회사명·팀명 잘림 의혹, 백엔드 teams/scores 500 오류로 인한 빈 상태 노출, 초기 로딩 지연.
+
+[목표]
+UI 점검(inspection)을 실제로 착수하기 "전" 단계의 실행 설계만 합의한다. 너희 팀의 역할 범위 안에서 (1) 점검 대상 스코프 (2) 산출물 형식(파일 경로·스키마·필드까지 구체적으로) (3) 기계적으로 판정 가능한 검증 기준 (4) 다른 8개 팀 중 최소 2개 팀 산출물에 대한 상호 평가 관점 (5) 반대 의견·위험·실패 시나리오 (6) 착수 전 선행 조건(Entry Criteria)과 완료 정의(Exit Criteria)를 제시하라.
+
+[제약]
+- 절대 파일을 생성·수정·삭제하지 말 것. git 상태를 바꾸지 말 것. npm install 금지.
+- 실제 점검 작업(스크린샷 촬영, Playwright 실행, 코드 수정)을 시작하지 말 것. 읽기 전용 조사만 허용.
+- 추측을 사실로 쓰지 말 것. 확인하지 않은 항목은 [미확인]으로 표시.
+- 다른 팀 영역을 침범해 대신 설계하지 말 것. 자기 역할 범위만.
+- 산출물은 한국어. 2000자 이내로 압축.
+
+[출력형식]
+## 팀명
+### 1. 점검 스코프 (대상 컴포넌트·뷰포트·시나리오 목록)
+### 2. 산출물 명세 (경로 + 형식 + 필수 필드 표)
+### 3. 검증 기준 (측정 가능한 PASS 조건, 임계값 숫자 포함)
+### 4. 상호 평가 관점 (평가할 팀 2개 + 각 팀에 던질 검증 질문)
+### 5. 반대 의견·위험 (최소 3건, 각각 완화책 포함)
+### 6. Entry/Exit Criteria
+### 7. [미확인] 목록
+
+[검증기준]
+- 검증 기준 항목마다 숫자 임계값 또는 이진 판정식이 있어야 함 (예: "대비비 4.5:1 이상", "콘솔 error 0건").
+- 산출물 명세에 파일 경로와 확장자가 명시되어야 함.
+- 반대 의견 3건 이상, 각각 완화책 포함.
+- 파일 시스템 변경 0건 (git status 불변).
+
+당신은 'AX·에이전트 경험 설계팀' 팀입니다 (역할: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.).
+이 역할 관점에서 위 목표를 수행하고, 무엇을 했는지·산출물을 명확히 보고하세요.
+
+[구조화 단계 결과 계약]
+검증된 선행조건 부재로 안전하게 진행할 수 없을 때만 아래 네 필드를 그대로 포함하세요.
+응답 첫 줄은 status: 또는 error: 협업 프로토콜이어야 합니다.
+STAGE_OUTCOME: BLOCKED
+BLOCKER_FINGERPRINT: <같은 원인에 재사용할 안정적인 식별자>
+BLOCKER_EVIDENCE: <직접 확인한 파일/DB/HTTP 근거와 관측값>
+EVIDENCE_TIER: 1
+네 필드 중 하나라도 없거나 근거가 미검증이면 일반 실패로 처리되어 기존 재시도 동작을 유지합니다.

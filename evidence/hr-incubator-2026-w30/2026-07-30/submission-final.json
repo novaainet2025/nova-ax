@@ -1,0 +1,98 @@
+{
+  "taskId": "task_2SB46aWf3hqPfl01",
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_hr-incubator-2026-w30",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/hr-incubator-2026-w30/2026-07-30/audit-artifact.json",
+    "expectedSha256": "581adbce41dd2bb334423922c97782c7a392e2716657f2fffefbba67626abb7d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "581adbce41dd2bb334423922c97782c7a392e2716657f2fffefbba67626abb7d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "hr-incubator-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:59:47.670Z",
+      "evidenceHash": "1dbb990d3b6ae84c238652aab248b437cfc8554aadaa0a10fc0b66489ca84a12"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "hr-incubator-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:59:47.670Z",
+        "evidenceHash": "38b0c30fdbe332f224eea192336f10922d887db51679b1e2ab87d490aee151b5"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 10560,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "cd3dc4d8aae9fbfaf45c5986e7abc57280730f1f9c0b0aaa8c940acd13ce2932",
+      "provenance": {
+        "kind": "ci",
+        "producer": "hr-incubator-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:59:47.670Z",
+        "evidenceHash": "793bc76d3a41d6e9d9d71cc5b16893ecee90bdacba84c652dedcb30b46c74f17"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "f3c3522e60bc654be8f228f6dffcd61b73f73eb00e1eaca1a205059a977abf45",
+    "provenance": {
+      "kind": "ci",
+      "producer": "hr-incubator-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:59:47.670Z",
+      "evidenceHash": "97ca0debf42ff69190db211890738a02ef3988a04c3eec3aa6a5ae5ae1d2aa90"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "581adbce41dd2bb334423922c97782c7a392e2716657f2fffefbba67626abb7d",
+        "38b0c30fdbe332f224eea192336f10922d887db51679b1e2ab87d490aee151b5",
+        "793bc76d3a41d6e9d9d71cc5b16893ecee90bdacba84c652dedcb30b46c74f17"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "hr-incubator-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:59:47.670Z",
+      "evidenceHash": "65b2219b3f9a2dbb9cff8bc22c94123535f7db6a4667b2ca5d7f921e46cacdc9"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON audit artifact and NCO markdown/JSON deliverables; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:59:47.670Z",
+      "evidenceHash": "e03007b89aafea3b879a870726fff41d431cc34f107fd74025620f9beacb4245"
+    }
+  }
+}

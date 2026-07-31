@@ -1,0 +1,124 @@
+{
+  "checkedAt": "2026-07-30T08:45:14.974Z",
+  "runs": [
+    {
+      "id": "vrun_08d3e9a3-74b7-4c20-9b64-23c2aa7db6a1",
+      "task_id": "task_gov_evolution_memory",
+      "actor_id": "agy",
+      "status": "rejected",
+      "passed_institutions": 4,
+      "created_at": "2026-07-30T06:33:40.766Z"
+    },
+    {
+      "id": "vrun_8adf361d-ba80-40a7-80f4-dd108272a21c",
+      "task_id": "task_hFwVTSCSzlrfBeoK",
+      "actor_id": "claude-code",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T06:41:42.222Z"
+    },
+    {
+      "id": "vrun_daa574d4-1cff-4dcf-a387-f81ebfb7de5e",
+      "task_id": "task_gov_evolution_memory",
+      "actor_id": "agy",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T06:44:28.330Z"
+    },
+    {
+      "id": "vrun_5e00142d-63f9-4ca7-989d-f9cdaa07dee1",
+      "task_id": "task_gov_evolution_memory",
+      "actor_id": "agy",
+      "status": "rejected",
+      "passed_institutions": 4,
+      "created_at": "2026-07-30T07:35:21.837Z"
+    },
+    {
+      "id": "vrun_f5d4c876-f7d7-4805-a492-3766f9dc1cdd",
+      "task_id": "task_r2wmynbAjiwzvZmo",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T07:43:02.962Z"
+    },
+    {
+      "id": "vrun_10b80b5d-2008-4836-b0b4-021312666d63",
+      "task_id": "task_gov_evolution_memory",
+      "actor_id": "agy",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T07:43:02.976Z"
+    },
+    {
+      "id": "vrun_9c1f4761-eab4-48f1-abb5-a7f1523d38ab",
+      "task_id": "task_gov_evolution_memory",
+      "actor_id": "agy",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T07:48:44.513Z"
+    }
+  ],
+  "loops": [
+    {
+      "id": "vloop_bfefc37f-5a0e-4245-aa55-b7f1180722b6",
+      "task_id": "task_gov_evolution_memory",
+      "status": "completed",
+      "latest_run_id": "vrun_daa574d4-1cff-4dcf-a387-f81ebfb7de5e"
+    },
+    {
+      "id": "vloop_c59d4d86-3fc6-4b62-9662-d63fbd05395e",
+      "task_id": "task_gov_evolution_memory",
+      "status": "completed",
+      "latest_run_id": "vrun_10b80b5d-2008-4836-b0b4-021312666d63"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "vattempt_4b253b81-1fe0-44c7-8559-f575082bbcce",
+      "loop_id": "vloop_bfefc37f-5a0e-4245-aa55-b7f1180722b6",
+      "iteration": 1,
+      "actor_id": "agy",
+      "run_id": "vrun_daa574d4-1cff-4dcf-a387-f81ebfb7de5e",
+      "decision": "approved",
+      "created_at": "2026-07-30T06:44:28.456Z"
+    }
+  ],
+  "receipt": {
+    "id": "vrcpt_30ae2ece-f8c9-40a5-8b7c-211b84d9dc1f",
+    "run_id": "vrun_8adf361d-ba80-40a7-80f4-dd108272a21c",
+    "issued_at": "2026-07-30T06:41:42.222Z"
+  },
+  "consumption": {
+    "receipt_id": "vrcpt_30ae2ece-f8c9-40a5-8b7c-211b84d9dc1f",
+    "event_id": "4edbafca-10a3-40f8-9b58-bc23a2a4ec05",
+    "consumed_at": "2026-07-30T06:42:21.285Z"
+  },
+  "event": {
+    "id": "4edbafca-10a3-40f8-9b58-bc23a2a4ec05",
+    "action": "task_complete",
+    "agent_id": "claude-code",
+    "task_id": "task_hFwVTSCSzlrfBeoK",
+    "receipt_id": "vrcpt_30ae2ece-f8c9-40a5-8b7c-211b84d9dc1f",
+    "timestamp": "2026-07-30T06:42:21.284Z"
+  },
+  "outstandingRejected": [],
+  "scopeFromOversight": {
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-memory",
+    "total": 7,
+    "approved": 5,
+    "rejected": 2
+  },
+  "checks": {
+    "primary run approved 6/6": true,
+    "receipt issued for that run": true,
+    "receipt consumed exactly once": true,
+    "completion event bound to receipt": true,
+    "remediation loop completed": true,
+    "loop attempt decision approved": true,
+    "loop remediation run approved 6/6": true,
+    "no open remediation loop for scope": true,
+    "no outstanding rejected run": true
+  },
+  "allPass": true
+}

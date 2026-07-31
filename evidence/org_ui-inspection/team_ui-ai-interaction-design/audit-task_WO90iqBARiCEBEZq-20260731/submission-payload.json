@@ -1,0 +1,399 @@
+{
+  "taskId": "task_WO90iqBARiCEBEZq",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-ai-interaction-design",
+  "actorId": "claude-code",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/audit-task_WO90iqBARiCEBEZq-20260731/evidence-bundle.json",
+    "expectedSha256": "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-256",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:42:43.842Z",
+      "evidenceHash": "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab"
+    }
+  },
+  "measurements": [
+    {
+      "name": "subject-report-assertions-unadjudicated",
+      "unit": "assertions",
+      "baseline": 17,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 17,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "3eca91e8973332c17348471d63b6f592d7f7f76e99180c9ec19e5beaac2f5244"
+      }
+    },
+    {
+      "name": "audit-findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 7,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "node-crypto-hasher",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defect_classes",
+      "baseline": 12,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 12,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "shasum-256",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab"
+      }
+    },
+    {
+      "name": "scope-runs-scanned-for-degenerate-digests",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 10,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "ledger-integrity-scanner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "6e823ddff809c4af1bf573a39171e2fd1d52f70b1792f2415ca435331c394a25"
+      }
+    },
+    {
+      "name": "scope-receipts-consumption-state-resolved",
+      "unit": "receipts",
+      "baseline": 0,
+      "current": 9,
+      "target": 9,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "e0a664f9688d3f916b652ea35ee60c31b5752d5655da6cb8fba931bff5aa40f5"
+      }
+    },
+    {
+      "name": "independent-ground-truth-sources-cross-probed",
+      "unit": "sources",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "curl-http-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "556e2808915776a4f6c04d5d8911806a253bb37ef9cacdc2bd0a288f4b60056f"
+      }
+    },
+    {
+      "name": "machine-executions-recorded-with-exit-code",
+      "unit": "executions",
+      "baseline": 0,
+      "current": 23,
+      "target": 23,
+      "direction": "higher_is_better",
+      "sampleSize": 23,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "process-executor",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "b4a43e5b13a5ffe529ca8db1fe93f7f71a5721a08986e39c4085a69db70324ff"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "SELECT team scope runs",
+      "exitCode": 0,
+      "durationMs": 11.1675,
+      "commandHash": "1bdcf9a0ed1c99b88e8dcce39531c63538d8b2c58b22e941018072aad26a4c6d",
+      "outputHash": "3eca91e8973332c17348471d63b6f592d7f7f76e99180c9ec19e5beaac2f5244",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "3eca91e8973332c17348471d63b6f592d7f7f76e99180c9ec19e5beaac2f5244"
+      }
+    },
+    {
+      "name": "SELECT team receipts with consumption",
+      "exitCode": 0,
+      "durationMs": 11.294416,
+      "commandHash": "4e762f412c2a87116c8c476d3a5961862b0a55d6b85fccce2756b9bd66494558",
+      "outputHash": "e0a664f9688d3f916b652ea35ee60c31b5752d5655da6cb8fba931bff5aa40f5",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "e0a664f9688d3f916b652ea35ee60c31b5752d5655da6cb8fba931bff5aa40f5"
+      }
+    },
+    {
+      "name": "SELECT scope run digest blobs",
+      "exitCode": 0,
+      "durationMs": 93.750125,
+      "commandHash": "b3b90c6706cdd55eba897137be4b87fbda67b922c109962e25e2ca9a74abb5c5",
+      "outputHash": "6e823ddff809c4af1bf573a39171e2fd1d52f70b1792f2415ca435331c394a25",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "6e823ddff809c4af1bf573a39171e2fd1d52f70b1792f2415ca435331c394a25"
+      }
+    },
+    {
+      "name": "SELECT prior consumption row",
+      "exitCode": 0,
+      "durationMs": 13.084625,
+      "commandHash": "0ac35819a4e7a691eddebc007bf9c33e0e68daf97e6179c205035da5abad879d",
+      "outputHash": "7a265f50c3f3f1359b24c21deae2fc040057aef7f839f94d2c60a4ae0784f563",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "7a265f50c3f3f1359b24c21deae2fc040057aef7f839f94d2c60a4ae0784f563"
+      }
+    },
+    {
+      "name": "cat prior nco binding response",
+      "exitCode": 0,
+      "durationMs": 18.627791,
+      "commandHash": "2296ea4360d01550174864c48f6d5afc47f308308d8e8ed2edbdadace75acd8b",
+      "outputHash": "43342823f18457cd668f7afd3e2e7fcf9a672029496f85224d02478e26cee2c8",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "coreutils-cat",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "43342823f18457cd668f7afd3e2e7fcf9a672029496f85224d02478e26cee2c8"
+      }
+    },
+    {
+      "name": "shasum -a 256 prior binding artifacts",
+      "exitCode": 0,
+      "durationMs": 189.513583,
+      "commandHash": "782cf577cf8a7708bf0d2116b911a3ab00f275642602dc686cc0d8b26db78cb4",
+      "outputHash": "130775148550f61101573f46d0c59752f8aa4a89b848faf3f9063d207a38b126",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "shasum-256",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "130775148550f61101573f46d0c59752f8aa4a89b848faf3f9063d207a38b126"
+      }
+    },
+    {
+      "name": "SELECT team task status histogram",
+      "exitCode": 0,
+      "durationMs": 7.801,
+      "commandHash": "d71ef94841378f56e24996e39a1313ec4db2ab246895e617c6a80531f3b16cb4",
+      "outputHash": "45c794c12ac4b547de36f146fb9186f4eb8c86d87cc564a28b7b0baf0180393d",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "45c794c12ac4b547de36f146fb9186f4eb8c86d87cc564a28b7b0baf0180393d"
+      }
+    },
+    {
+      "name": "SELECT org work reports",
+      "exitCode": 0,
+      "durationMs": 8.033667,
+      "commandHash": "784bbb3f2a728f4afddcfbc2db462e31df5e52d7e2aeba44af073c1c556b98b4",
+      "outputHash": "e49098d2ddeba9309e0071832b66ffc8e32d81ce80aa852d217aabcfbf8609f9",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "sqlite3-cli",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "e49098d2ddeba9309e0071832b66ffc8e32d81ce80aa852d217aabcfbf8609f9"
+      }
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 185.421917,
+      "commandHash": "170708e483a4c2fca7fb8e4617ac582c7a4feda322a7b585464635eff6dd2365",
+      "outputHash": "556e2808915776a4f6c04d5d8911806a253bb37ef9cacdc2bd0a288f4b60056f",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "curl-http-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "556e2808915776a4f6c04d5d8911806a253bb37ef9cacdc2bd0a288f4b60056f"
+      }
+    },
+    {
+      "name": "curl nco /api/tasks/subject",
+      "exitCode": 0,
+      "durationMs": 470.882458,
+      "commandHash": "e30dbee5d80c696d1f896615613770401b4a5fd383d86a4a8a4963f183a26158",
+      "outputHash": "e4f40d731c40706100d6468c716b726367a9373d96d038282ce1a5e2637da837",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "curl-http-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "e4f40d731c40706100d6468c716b726367a9373d96d038282ce1a5e2637da837"
+      }
+    },
+    {
+      "name": "pm2 jlist",
+      "exitCode": 0,
+      "durationMs": 2174.734375,
+      "commandHash": "53d4833b5fbab3ceea4f95d7c3310d094d0a7aad3764f4fb51b52cc6faaab22d",
+      "outputHash": "b4a43e5b13a5ffe529ca8db1fe93f7f71a5721a08986e39c4085a69db70324ff",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "pm2-supervisor",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "b4a43e5b13a5ffe529ca8db1fe93f7f71a5721a08986e39c4085a69db70324ff"
+      }
+    },
+    {
+      "name": "shasum -a 256 evidence bundle",
+      "exitCode": 0,
+      "durationMs": 191.198375,
+      "commandHash": "b81c0fd05067c224345071544b7bbfdf6ee33f2cf9b6b4f1949dc8d9e84e1ceb",
+      "outputHash": "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "shasum-256",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:42:43.842Z",
+        "evidenceHash": "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "1fea0840075bd96d488a43c4601a048b035891f97d95bd2313784788955e5a91",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-crypto-hasher",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:42:43.842Z",
+      "evidenceHash": "1fea0840075bd96d488a43c4601a048b035891f97d95bd2313784788955e5a91"
+    }
+  },
+  "requirements": [
+    {
+      "id": "every-subject-report-assertion-adjudicated-against-ground-truth",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9",
+        "3eca91e8973332c17348471d63b6f592d7f7f76e99180c9ec19e5beaac2f5244"
+      ]
+    },
+    {
+      "id": "contradicted-assertion-recorded-with-its-ground-truth",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7a265f50c3f3f1359b24c21deae2fc040057aef7f839f94d2c60a4ae0784f563",
+        "43342823f18457cd668f7afd3e2e7fcf9a672029496f85224d02478e26cee2c8",
+        "130775148550f61101573f46d0c59752f8aa4a89b848faf3f9063d207a38b126"
+      ]
+    },
+    {
+      "id": "scope-ledger-scanned-for-degenerate-evidence-digests",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6e823ddff809c4af1bf573a39171e2fd1d52f70b1792f2415ca435331c394a25",
+        "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9"
+      ]
+    },
+    {
+      "id": "all-findings-written-into-the-verified-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9",
+        "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab"
+      ]
+    },
+    {
+      "id": "every-collector-execution-exited-zero",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b4a43e5b13a5ffe529ca8db1fe93f7f71a5721a08986e39c4085a69db70324ff",
+        "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab"
+      ]
+    },
+    {
+      "id": "artifact-hash-independently-attested-by-external-binary",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2854b183c70da51f8782b56fd704264833c2acf5a8def111acedc13e9dd44dab",
+        "3326912534d92f75736600b049add95ee3c6d2af8b0d159fb12808990555c8a9"
+      ]
+    },
+    {
+      "id": "subject-and-scope-state-cross-read-from-two-ledgers-and-two-apis",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e4f40d731c40706100d6468c716b726367a9373d96d038282ce1a5e2637da837",
+        "556e2808915776a4f6c04d5d8911806a253bb37ef9cacdc2bd0a288f4b60056f",
+        "45c794c12ac4b547de36f146fb9186f4eb8c86d87cc564a28b7b0baf0180393d"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-oversight-api",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:42:43.842Z",
+      "evidenceHash": "556e2808915776a4f6c04d5d8911806a253bb37ef9cacdc2bd0a288f4b60056f"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "verified artifact is a machine-generated JSON audit-evidence bundle with no rendered interface",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "artifact-content-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:42:43.842Z",
+      "evidenceHash": "e4493e6bc083d7c38c3120087af9736bb0f018c4f4d3d4426705196dd66c1965"
+    }
+  },
+  "selfReportedScore": 0,
+  "workJournal": "Audit of the audit report task_WO90iqBARiCEBEZq. 17 assertions re-adjudicated against the Nova-AX ledger, the NCO ledger, both live HTTP APIs and pm2; 7 findings recorded in evidence-bundle.json. No counter in this payload is authored by claude-code."
+}

@@ -1,0 +1,76 @@
+{
+  "runId": "vrun_9427ba0c-96f7-4a37-90e2-5128a8812946",
+  "receiptId": "vrcpt_881d82e9-8d64-4a99-88b9-55ee24a2bca8",
+  "passedInstitutions": 6,
+  "results": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": []
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "activity": {
+    "statusCode": 200,
+    "body": {
+      "ok": true,
+      "id": "nco-audit-approved:task_XyzCpAkCMQjwbkot:1785468368144",
+      "status": "task_complete"
+    }
+  },
+  "ncoBinding": {
+    "statusCode": 409,
+    "body": {
+      "error": "nova_ax_verification_rejected",
+      "novaAxStatus": 409,
+      "detail": {
+        "ok": false,
+        "id": "nco-audit-approved:task_XyzCpAkCMQjwbkot:1785468368951",
+        "status": "verification_rejected",
+        "error": "verification receipt has already been consumed"
+      }
+    }
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_XyzCpAkCMQjwbkot/audit-deliverable.json",
+  "artifactSha256": "d3fac7ad35a6fae64b598306eca2140bbb6f3e77ca279219cc09fb035d02e29a",
+  "probeOutputSha256": "e09195ec12bc943832a248cdf766037769265351c371017345e495e333f58562",
+  "findings": {
+    "hermesAggregateReported": 19,
+    "hermesPromptSum": 20,
+    "hermesAggregateMatchesPromptSum": false,
+    "hermesAggregateMismatch": true,
+    "note": "Subject report aggregates hermes runs as 19; prompt line sum and live agent_performance_summary sum are 20. Direct [실데이터] figures cited in the report otherwise match. Aggregate mismatch recorded; hard checks require direct claim corroboration, not the derived sum."
+  },
+  "openLoopsAfter": [],
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ax-design/2026-07-31-task_XyzCpAkCMQjwbkot"
+}

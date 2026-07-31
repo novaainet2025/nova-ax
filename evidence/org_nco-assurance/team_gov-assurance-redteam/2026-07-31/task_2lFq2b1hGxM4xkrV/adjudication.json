@@ -1,0 +1,194 @@
+{
+  "subject": "task_2lFq2b1hGxM4xkrV",
+  "companyId": "org_nco-assurance",
+  "teamId": "team_gov-assurance-redteam",
+  "workReportId": "wr_sNno-HWImzmHM7td",
+  "auditedAt": "2026-07-31T03:21:07.585Z",
+  "totals": {
+    "upheld": 10,
+    "contradicted": 0,
+    "unadjudicated": 0,
+    "findings": 3
+  },
+  "adjudications": [
+    {
+      "id": "C01",
+      "claim": "원본 작업 status=reviewing 이고 completed_at=null 이며 verificationStatus=pending",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "completedAt": null,
+        "verificationStatus": "pending",
+        "source": "nco.db tasks"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "workReportId=wr_sNno-HWImzmHM7td 가 metadata에 기록되어 있다",
+      "verdict": "upheld",
+      "evidence": {
+        "workReportId": "wr_sNno-HWImzmHM7td",
+        "source": "nco.db tasks.metadata_json"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "업무보고 원장이 수신되어 body가 비어 있지 않다 (status in submitted|late)",
+      "verdict": "upheld",
+      "evidence": {
+        "id": "wr_sNno-HWImzmHM7td",
+        "status": "late",
+        "bodyLen": 843,
+        "submittedAt": "2026-07-31T03:17:23.663Z",
+        "latenessMinutes": 48,
+        "source": "nco.db work_reports"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "업무보고 bodyMd는 원본 tasks.response와 길이·접두가 일치한다",
+      "verdict": "upheld",
+      "evidence": {
+        "responseLen": 843,
+        "bodyLen": 843,
+        "bodyPrefix": "# 2026년 7월 31일 오전 업무보고\n\n## 핵심 업무 현황\n\n- 오늘의 개별 수행 내역과 산출물은 제공되지 않아 확인할 수 없습니다.\n- 최근 7일 기준 작업은 총 22건이며, 완료 19건, 실패성 3건, 진행",
+        "responseSha256": "c6a1f1cc8c40262994c3cede5598bdad7cd71d2012f0fc7842fee7582621a04b",
+        "source": "nco.db cross-check"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "task_2lFq2b1hGxM4xkrV에 대한 Nova-AX verification_runs 행이 없다 (감사 전 상태)",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [],
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "팀·대상에 열린 remediation loop가 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0,
+        "loops": [
+          {
+            "id": "vloop_b5568688-772a-4206-8078-2e0b5bea8693",
+            "status": "completed",
+            "task_id": "task_uLZLiAP35WU0oQeI",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_d5eb0052-e3c2-4d26-a977-7da8721b8700",
+            "created_at": "2026-07-30T04:19:57.207Z",
+            "updated_at": "2026-07-30T04:21:32.039Z"
+          },
+          {
+            "id": "vloop_f48e128b-7b58-411a-9dc4-2371b8e4dd63",
+            "status": "completed",
+            "task_id": "task_uLZLiAP35WU0oQeI",
+            "current_iteration": 1,
+            "latest_run_id": "vrun_ef087680-1e49-4cb7-8aa4-bbf93150995e",
+            "created_at": "2026-07-30T04:22:43.505Z",
+            "updated_at": "2026-07-30T04:52:10.553Z"
+          }
+        ],
+        "source": "nova-ax.db verification_loops"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "대상 응답은 제공된 실데이터 수치(22/19/3/0/86.4%/9)를 그대로 인용했다",
+      "verdict": "upheld",
+      "evidence": {
+        "claims": {
+          "claimsTasks22": true,
+          "claimsCompleted19": true,
+          "claimsFailed3": true,
+          "claimsProgress0": true,
+          "claimsCompletionRate864": true,
+          "claimsWorkReports9": true,
+          "claimsHermesZero": true,
+          "claimsNoDailyDetail": true,
+          "claimsKoreanOnly": true
+        },
+        "note": "실데이터는 프롬프트 스냅샷; 현재 재조회 수치는 스냅샷 이후 변동 가능",
+        "source": "tasks.response regex"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "감사 지시가 subjectTaskId로 dispatched 되어 있다",
+      "verdict": "upheld",
+      "evidence": {
+        "directive": {
+          "id": "vdir_0212091f-ea10-47f4-ae93-da5be5a3e388",
+          "status": "dispatched",
+          "task_id": "task_4GH7ctrrVW8_Uksf",
+          "work_report_id": "completion_audit_task_2lFq2b1hGxM4xkrV",
+          "subject_task_id": "task_2lFq2b1hGxM4xkrV",
+          "type": "audit_required",
+          "dispatched_at": "2026-07-31T03:09:35.388Z",
+          "attempt_count": 4,
+          "last_error": null
+        },
+        "expectedAuditTask": "task_4GH7ctrrVW8_Uksf",
+        "source": "nova-ax.db verification_directives"
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "대상 응답에 개별 당일 산출물·실패 원인·잔여위험이 없다고 명시했다",
+      "verdict": "upheld",
+      "evidence": {
+        "excerptPresent": true,
+        "source": "tasks.response"
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "live HTTP로 subject·oversight·work-reports 조회가 성공했다",
+      "verdict": "upheld",
+      "evidence": {
+        "task": {
+          "exitCode": 0,
+          "outputHash": "37c50aff25cdf75d7b94e59c79ffc034f915e2eddafa0721e4ce1806cb6c89b9"
+        },
+        "oversight": {
+          "exitCode": 0,
+          "outputHash": "72904209eae6044aba096253d158f6143f35a766a8a2c2c826a1a749c8a9bce1"
+        },
+        "workReports": {
+          "exitCode": 0,
+          "outputHash": "1e39eabc00cf3842dd1bb12b4b1cbe7e6002e8978dc786890d31b3613b2cac8d"
+        },
+        "source": "curl HTTP probes"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "업무보고가 due 이후 late로 수신됐다",
+      "detail": "wr=wr_sNno-HWImzmHM7td status=late lateness_minutes=48 due_at=2026-07-31T02:30:00.000Z submitted_at=2026-07-31T03:17:23.663Z. was_missed 이력이 있을 수 있다.",
+      "claims": [
+        "C03"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "대상 task에 대한 Nova-AX 검증 실행이 아직 없다",
+      "detail": "task_2lFq2b1hGxM4xkrV verification_runs=0. 6/6 통과를 위해 새 POST /api/verification/runs 가 필요하다.",
+      "claims": [
+        "C05"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "원본 작업이 reviewing/pending — 영수증 결박 필요",
+      "detail": "task_2lFq2b1hGxM4xkrV completed_at=null, evidence_json=null. NCO POST /api/tasks/task_2lFq2b1hGxM4xkrV/verification 결박이 필요하다.",
+      "claims": [
+        "C01"
+      ]
+    }
+  ]
+}

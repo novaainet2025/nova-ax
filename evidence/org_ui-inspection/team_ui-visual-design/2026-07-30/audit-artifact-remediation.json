@@ -1,0 +1,94 @@
+{
+  "schema": "nova-ax.ui-visual-design-remediation.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T12:51:49.913Z",
+  "producer": "ui-visual-design-remediation-collector",
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-visual-design",
+    "teamName": "UI·비주얼 시스템 설계팀",
+    "directiveTaskId": "task_gpLhwvfaPdvEEYjR",
+    "remediationTaskId": "task_4kU3ZyY-tzV31UVB",
+    "loopId": "vloop_75c54b54-1af2-4d37-8293-952a894b6f03"
+  },
+  "deliverables": [
+    {
+      "type": "visual-design-surface",
+      "path": "/Users/nova-ai/project/nova-ax/src/dashboard/public/index.html",
+      "relativePath": "src/dashboard/public/index.html",
+      "exists": true,
+      "sha256": "e03cb855e8e02109b205edb40708fe3ac46e848eac838f14fbb263ff6e67ab5d",
+      "byteSize": 32006,
+      "modifiedAt": "2026-07-30T10:45:33.019Z",
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "design-system-registry",
+      "path": "/Users/nova-ai/project/nova-ax/src/core/organization-directory.ts",
+      "relativePath": "src/core/organization-directory.ts",
+      "exists": true,
+      "sha256": "22ba4e18572a07cfa3ca65ca01d91cf8cfd8b288e6d3fb1ad43931664c2bcb97",
+      "byteSize": 14941,
+      "modifiedAt": "2026-07-30T12:04:27.915Z",
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "browser-rendered-mobile-screenshot",
+      "path": "/Users/nova-ai/project/nova-ax/output/playwright/nova-ax-ui-mobile-inspection-company.png",
+      "relativePath": "output/playwright/nova-ax-ui-mobile-inspection-company.png",
+      "exists": true,
+      "sha256": "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710",
+      "byteSize": 25129,
+      "modifiedAt": "2026-07-30T06:19:30.382Z",
+      "evidenceTier": "T1",
+      "width": 322,
+      "height": 234
+    }
+  ],
+  "designSignals": {
+    "responsiveMediaQueries": 2,
+    "tailwindUtilityClasses": 216,
+    "uiTeamBadgeMappings": 9,
+    "organizationDirectorySection": true,
+    "verificationGateSection": true,
+    "uiInspectionCompanyCard": true,
+    "statusColorTokens": 46,
+    "roundedComponentShells": 46
+  },
+  "verificationUnitSuite": {
+    "command": "npm run test:verification:unit",
+    "exitCode": 0,
+    "durationMs": 11957,
+    "outputHash": "fd3c5a1d1bae0a1e62b9a1a85cd29d2a0ccc9ba6acf1897c70dee2f661714d51",
+    "logPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30/verification-unit-remediation.log"
+  },
+  "dashboardRouteProbe": {
+    "command": "Fastify app.inject GET / and GET /api/dashboard",
+    "exitCode": 0,
+    "durationMs": 494,
+    "outputHash": "db8d1cb6e46589fb08fc45d5e29cd0a552d424db92254eaef9299bf0ac43039f",
+    "logPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-visual-design/2026-07-30/dashboard-inject-remediation.log",
+    "checks": {
+      "dashboardPageStatus": 200,
+      "dashboardDataStatus": 200,
+      "organizationDirectoryMarker": true,
+      "verificationGateMarker": true,
+      "uiInspectionCompanyMarker": true
+    }
+  },
+  "requirement": {
+    "id": "visual-design-system-surface",
+    "checks": {
+      "organizationDirectorySection": true,
+      "verificationGateSection": true,
+      "uiInspectionCompanyCard": true,
+      "atLeastEightUiTeamBadges": true,
+      "responsiveBreakpoints": true,
+      "verificationUnitSuitePassed": true,
+      "dashboardRouteProbePassed": true,
+      "screenshotPresent": true,
+      "screenshotDimensionsObserved": true
+    },
+    "satisfied": true
+  }
+}

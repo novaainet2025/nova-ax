@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "producer": "kd-company-scope-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_knowledge-diet",
+  "teamId": "company-scope",
+  "testRuns": [
+    {
+      "name": "kd-org-design-audit-suite",
+      "command": "npx vitest run src/core/organization-design-audit.test.ts --reporter=verbose",
+      "commandHash": "8c6ec2f1beb0689b995d2b388137a13c98b0f890ff03a0f7edeab160a95ce13a",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/kd-org-design-audit-test.log",
+      "outputHash": "137070f9b9c7d898897df65f83a59936f87be8c0f00d8cc8d9d2efcf99ed0e90",
+      "exitCode": 0,
+      "startedAt": "2026-07-30T05:06:46.000Z",
+      "endedAt": "2026-07-30T05:06:52.000Z",
+      "testsPassed": "5",
+      "durationMs": 6000
+    },
+    {
+      "name": "kd-json-work-product-integrity",
+      "command": "node --input-type=module -e \"JSON.parse each of 4 KD json work products\"",
+      "commandHash": "345d584004a279caf8ce4ab280f69682d42d17e61803e6079dcf7d16010287d2",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet-company-scope/2026-07-30/kd-json-integrity-test.log",
+      "outputHash": "decb5f60bd65cab5c2f2f416e966acad941d1cdd2f285b5f74e53473577a1452",
+      "exitCode": 0,
+      "durationMs": 519,
+      "targets": [
+        "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/hr-incubator-2026-w30-audit.json",
+        "/Users/nova-ai/project/nco/data/error-prevention/hr-incubator-2026-w30-live-scores-capture-2026-07-28.json",
+        "/Users/nova-ai/project/nco/data/error-prevention/hr-incubator-2026-w30-live-hr-object.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json"
+      ]
+    }
+  ],
+  "allPassed": true,
+  "observedAt": "2026-07-30T05:10:43.959Z"
+}

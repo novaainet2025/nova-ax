@@ -1,0 +1,127 @@
+{
+  "taskId": "task_TgTcqgP6cEZRG1Ei",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-07-value-gate-report",
+  "actorId": "codex",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-07-value-gate-report/2026-07-31/audit-artifact.json",
+    "expectedSha256": "4169f007e72f79185b6b1cfd0c62ab27dca2601c8c0c5a63f7e348f57d10660e",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "4169f007e72f79185b6b1cfd0c62ab27dca2601c8c0c5a63f7e348f57d10660e",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "openssl-sha256-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:45:50.086Z",
+      "evidenceHash": "780ebd2e62903595dcb5bb522ad3877bcf1e791f39ffe39ea5a2151b37474374"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: final JSON audit evidence; no rendered or interactive UI.",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:45:50.086Z",
+      "evidenceHash": "972a01ea7a991821588c185a1e648297d66b247437b8a5cab1fb52536e7bd25e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "freshly_verified_value_gate_report_controls",
+      "unit": "controls",
+      "baseline": 0,
+      "current": 19,
+      "target": 19,
+      "direction": "higher_is_better",
+      "sampleSize": 19,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "value-gate-readonly-measurement-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:45:50.086Z",
+        "evidenceHash": "5657cc0be3051c9443dfc0db9597d90f450bd8be00fda345d9aa6262fbf596b4"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "hash-bound-existing-value-gate-vitest",
+      "exitCode": 0,
+      "durationMs": 3840,
+      "commandHash": "287726d5ef68a82a6c9fbaf238dc5ea332897b7d5cb06ffd0384ffb0c93037d1",
+      "outputHash": "d30236b2562992b0217c6456f794ca7877275acd75c6fb2f690823b2f9a2efda",
+      "provenance": {
+        "kind": "ci",
+        "producer": "preexisting-nco-vitest-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T18:45:50.086Z",
+        "evidenceHash": "d30236b2562992b0217c6456f794ca7877275acd75c6fb2f690823b2f9a2efda"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "cbb4c92a5c3ee4da9461983aa1033adf0dcfd688faa2ef321f8c8c25160b8de3",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "value-gate-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:45:50.086Z",
+      "evidenceHash": "cbb4c92a5c3ee4da9461983aa1033adf0dcfd688faa2ef321f8c8c25160b8de3"
+    }
+  },
+  "requirements": [
+    {
+      "id": "canonical-value-gate-deliverables-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "780ebd2e62903595dcb5bb522ad3877bcf1e791f39ffe39ea5a2151b37474374",
+        "4169f007e72f79185b6b1cfd0c62ab27dca2601c8c0c5a63f7e348f57d10660e"
+      ]
+    },
+    {
+      "id": "decisions-and-limitations-machine-verified",
+      "satisfied": true,
+      "evidenceHashes": [
+        "4169f007e72f79185b6b1cfd0c62ab27dca2601c8c0c5a63f7e348f57d10660e",
+        "5657cc0be3051c9443dfc0db9597d90f450bd8be00fda345d9aa6262fbf596b4"
+      ]
+    },
+    {
+      "id": "hash-bound-existing-scope-test-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "d30236b2562992b0217c6456f794ca7877275acd75c6fb2f690823b2f9a2efda",
+        "cbb4c92a5c3ee4da9461983aa1033adf0dcfd688faa2ef321f8c8c25160b8de3"
+      ]
+    },
+    {
+      "id": "active-scope-and-audit-directive-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "4169f007e72f79185b6b1cfd0c62ab27dca2601c8c0c5a63f7e348f57d10660e"
+      ]
+    },
+    {
+      "id": "no-foreign-open-remediation-loop",
+      "satisfied": true,
+      "evidenceHashes": [
+        "4169f007e72f79185b6b1cfd0c62ab27dca2601c8c0c5a63f7e348f57d10660e"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "value-gate-goal-linkage-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T18:45:50.086Z",
+      "evidenceHash": "de949737141524e5abd2f40610cd4ec2ead33ca66920bed05a4c0a69bbd17cb2"
+    }
+  }
+}

@@ -1,0 +1,238 @@
+{
+  "artifact": {
+    "name": "team-scope-reaudit-report.json",
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/team-scope-reaudit-report.json",
+    "sha256": "ef079d253daacb6ced7d82fad9d8b91e946e603510f96756ea77ac8ef889058c",
+    "byteSize": 14967
+  },
+  "evidence": {
+    "surface": {
+      "name": "work-product-observation.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/work-product-observation.json",
+      "sha256": "bf7eb691e24d3e95cede3db1372ce1ca6faacd4612535628e77861cb8acf56cd",
+      "byteSize": 4704
+    },
+    "kpi": {
+      "name": "team-kpi-measurement.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/team-kpi-measurement.json",
+      "sha256": "00b7cd5fcd6af5fd79c84756428fac7abd6218c0a694925baac23dfa8465d1e8",
+      "byteSize": 11191
+    },
+    "tests": {
+      "name": "performance-test-runs.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/performance-test-runs.json",
+      "sha256": "3938c4cc988c62ab5c26f839a59e2c5011110993708490c236f5d19456eae1e3",
+      "byteSize": 2403
+    },
+    "guard": {
+      "name": "optimization-regression-guard.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/optimization-regression-guard.json",
+      "sha256": "9ad9c08ba3c4c7aa5d18704bc8bbf4288dd334e03aec9f9150f5e8f9a18f0541",
+      "byteSize": 2842
+    }
+  },
+  "metrics": [
+    {
+      "name": "kd_qh_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "source": "filesystem re-observation of team-runner deliverables (sha256 recomputed per file in THIS run)",
+      "delta": 4,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_deliverable_continuity_violations",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "source": "current sha256 vs the sha256 recorded in the previously certified observation set",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_completed_tasks",
+      "unit": "tasks",
+      "baseline": 13,
+      "current": 13,
+      "target": 13,
+      "direction": "higher_is_better",
+      "sampleSize": 13,
+      "source": "nco.db tasks WHERE team_id='team_kd-quality-hygiene' (baseline = prior audit instant)",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 8,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "source": "nco.db work_reports (submission state only; bodies are not used as evidence)",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_approved_verification_runs",
+      "unit": "runs",
+      "baseline": 5,
+      "current": 6,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "source": "nova-ax.db verification_runs (team scope, baseline = prior audit instant)",
+      "delta": 1,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_missing_report_slots",
+      "unit": "slots",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "source": "nco.db work_reports am/pm slot coverage, 2026-07-27..2026-07-30",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_unsuperseded_task_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "source": "nco.db failed tasks joined to work_reports slot + superseding completed task",
+      "delta": 0,
+      "targetMet": true
+    },
+    {
+      "name": "kd_qh_deliverable_stub_markers",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "source": "regex scan of re-observed deliverable bodies",
+      "delta": 0,
+      "targetMet": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "kd-qh-work-products-observed",
+      "statement": "all 4 declared team deliverables are present, non-empty, and free of stub markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bf7eb691e24d3e95cede3db1372ce1ca6faacd4612535628e77861cb8acf56cd"
+      ]
+    },
+    {
+      "id": "kd-qh-artifact-continuity",
+      "statement": "every previously certified deliverable is still present, non-empty, and either byte-identical or explained by a newer mtime",
+      "satisfied": true,
+      "evidenceHashes": [
+        "bf7eb691e24d3e95cede3db1372ce1ca6faacd4612535628e77861cb8acf56cd",
+        "3938c4cc988c62ab5c26f839a59e2c5011110993708490c236f5d19456eae1e3"
+      ]
+    },
+    {
+      "id": "kd-qh-kpi-targets-met",
+      "statement": "every declared team KPI meets its target with a non-negative delta against the previously certified baseline",
+      "satisfied": true,
+      "evidenceHashes": [
+        "00b7cd5fcd6af5fd79c84756428fac7abd6218c0a694925baac23dfa8465d1e8"
+      ]
+    },
+    {
+      "id": "kd-qh-executed-test-evidence",
+      "statement": "all 4 executed team-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3938c4cc988c62ab5c26f839a59e2c5011110993708490c236f5d19456eae1e3"
+      ]
+    },
+    {
+      "id": "kd-qh-failures-superseded",
+      "statement": "every failed team task is superseded by a submitted deliverable produced by a completed task, and no report slot is missing",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9ad9c08ba3c4c7aa5d18704bc8bbf4288dd334e03aec9f9150f5e8f9a18f0541",
+        "00b7cd5fcd6af5fd79c84756428fac7abd6218c0a694925baac23dfa8465d1e8"
+      ]
+    },
+    {
+      "id": "kd-qh-regression-free",
+      "statement": "no approval regression, no negative KPI delta, and no artifact continuity violation since the previous certification",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9ad9c08ba3c4c7aa5d18704bc8bbf4288dd334e03aec9f9150f5e8f9a18f0541"
+      ]
+    },
+    {
+      "id": "kd-qh-no-open-remediation-loop",
+      "statement": "no active remediation loop is open for this team at submission time",
+      "satisfied": true,
+      "evidenceHashes": [
+        "00b7cd5fcd6af5fd79c84756428fac7abd6218c0a694925baac23dfa8465d1e8",
+        "9ad9c08ba3c4c7aa5d18704bc8bbf4288dd334e03aec9f9150f5e8f9a18f0541"
+      ]
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "kd-qh-deliverable-structure",
+      "command": "node -e \"structure check over 4 team-runner deliverables\"",
+      "commandHash": "923bd2c88c27459b39d81dbf02b2aac80ab3a024ecefed82e70bbb45d4787d0a",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-deliverable-structure.log",
+      "outputHash": "879b853e0bae0ba51fd9c0686d5992e4cb92150dc48462b75fc3fd17d2d7aca2",
+      "exitCode": 0,
+      "durationMs": 64
+    },
+    {
+      "name": "kd-qh-report-task-linkage",
+      "command": "node -e \"linkage check: submitted work_reports -> completed tasks (team team_kd-quality-hygiene)\"",
+      "commandHash": "c1a98e7ea03c7a320307e8abcd10d73bbee197454ec703971b5aec9801c8c070",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-report-task-linkage.log",
+      "outputHash": "89fffc80a3618abeb8b6970772d36544d37d8ad7a2fff60728905efe6940a149",
+      "exitCode": 0,
+      "durationMs": 78
+    },
+    {
+      "name": "kd-qh-duplicate-hygiene",
+      "command": "node -e \"duplicate-group check over deliverables + submitted report bodies\"",
+      "commandHash": "bf1244edd168141d7282adcec2b0f0f168075c7da03daa6188ad64e6eae5c09c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-duplicate-hygiene.log",
+      "outputHash": "8ad384f2d8005c6b073f1a930910f126863e86b65a0175fa1afffd8ec549d3d5",
+      "exitCode": 0,
+      "durationMs": 87
+    },
+    {
+      "name": "kd-qh-artifact-continuity",
+      "command": "node -e \"continuity check of 4 deliverables vs previously certified sha256 set\"",
+      "commandHash": "7bbb036f7b41851dbd28ea78c4fb595dc7c3644063ae057d2616aa45d5a036d1",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30-reaudit/kd-qh-artifact-continuity.log",
+      "outputHash": "83844a53d4fce59099a3d7440120f73eecaca1306790e00f794219d3d8497010",
+      "exitCode": 0,
+      "durationMs": 61
+    }
+  ],
+  "regressionGuardPassed": true,
+  "openLoops": [],
+  "scope": {
+    "companyId": "org_knowledge-diet",
+    "teamId": "team_kd-quality-hygiene",
+    "taskId": "task_kd-qh-reaudit-2026-07-30"
+  }
+}

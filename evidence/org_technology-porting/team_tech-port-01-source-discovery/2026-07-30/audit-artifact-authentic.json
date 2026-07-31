@@ -1,0 +1,104 @@
+{
+  "schema": "nova-ax.source-discovery-remediation-evidence.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T07:39:19.400Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-01-source-discovery",
+    "taskId": "task_zK1hZox7FsRadm39",
+    "loopId": "vloop_8cbb3dd3-20c5-45fd-95f9-0a617aacb884",
+    "originalRunId": "vrun_903fbd1e-37c9-492f-a537-e2c47abd2cff"
+  },
+  "sourceDecision": {
+    "status": "rejected",
+    "passedInstitutions": 1,
+    "requiredInstitutions": 6,
+    "createdAt": "2026-07-30T07:32:11.990Z"
+  },
+  "remediationSample": [
+    {
+      "actionId": "vaction_085a11655d3a62baf17146e0b42dcc0e",
+      "institution": "validation",
+      "failure": "evidence is not machine-produced",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_227302d8b78f94400524614210963168",
+      "institution": "measurement",
+      "failure": "coverage: evidence is not machine-produced",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_47a81b403af98fafeff93fe52f6ee4a8",
+      "institution": "goal",
+      "failure": "evidence is not machine-produced",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_531b624e167623d74cd56348f2ececa4",
+      "institution": "optimization",
+      "failure": "no measured improvement over baseline",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_5c83f0ade1f17e41a6afc17adae24a6a",
+      "institution": "performance",
+      "failure": "suite: evidence is not machine-produced",
+      "evidenceRequired": [
+        "test output SHA-256",
+        "new performance result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_7d499874f0f110060fddd34ff4ddfe23",
+      "institution": "measurement",
+      "failure": "coverage: target not met",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_c8c782a8c4d3b1ec4604a222b1a186b1",
+      "institution": "measurement",
+      "failure": "coverage: non-finite measurement",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ]
+    },
+    {
+      "actionId": "vaction_fc2ef89aec97774b1679bd070dbfc19b",
+      "institution": "optimization",
+      "failure": "evidence is not machine-produced",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ]
+    }
+  ],
+  "executedTest": {
+    "command": "npm run test:verification",
+    "exitCode": 0,
+    "durationMs": 14129.993667,
+    "outputSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+  },
+  "ignoredAsEvidence": [
+    "self report",
+    "work log",
+    "LLM claim",
+    "self score"
+  ]
+}

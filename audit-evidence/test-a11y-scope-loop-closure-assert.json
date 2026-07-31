@@ -1,0 +1,9 @@
+{
+  "command": "python3 -c \"import sqlite3;c=sqlite3.connect('file:/Users/nova-ai/project/nova-ax/db/nova-ax.db?mode=ro',uri=True);n=c.execute(\\\"SELECT COUNT(*) FROM verification_loops WHERE team_id='team_ui-accessibility' AND status!='completed'\\\").fetchone()[0];assert n==0,n\" ",
+  "durationMs": 365,
+  "exitCode": 0,
+  "name": "a11y-scope-loop-closure-assert",
+  "observedAt": "2026-07-31T01:33:17.578516Z",
+  "output": "",
+  "producer": "shell-exec-harness"
+}

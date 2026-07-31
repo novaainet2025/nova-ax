@@ -1,0 +1,53 @@
+{
+  "producer": "ax-decision-coordination-probe-runner",
+  "machineProduced": true,
+  "observedAt": "2026-07-31T04:32:56.317Z",
+  "exitCode": 0,
+  "durationMs": 172,
+  "commandSha256": "72f836b3c4666ea2a8961ac6b14ce7b59caa697edcd3c1455bffce1bfb56341d",
+  "outputSha256": "2502c453ed6e350053790dd8229c2fe4476c11b2e5857fb28369ed20f80d30b1",
+  "executions": [
+    {
+      "name": "sqlite3 nco subject task",
+      "exitCode": 0,
+      "durationMs": 29,
+      "commandHash": "c815656145545736f2f109f6aed73ef4235c8023cc46cf625cbee3f49d8c9599",
+      "outputHash": "48577593f329e0d965770814aad1ab72915a7f5130bc14b3e5308d4e6b85797a"
+    },
+    {
+      "name": "sqlite3 nco work_reports_7d",
+      "exitCode": 0,
+      "durationMs": 44,
+      "commandHash": "47c787aa90a49bcc1b3e9b3482d55566e68fb944d7e14eed2d78094ca4ffca49",
+      "outputHash": "48fe905749690d59b4bda01295a9643de00a7e8833bb7a71b1ed794ea83956f7"
+    },
+    {
+      "name": "sqlite3 ax open_loops",
+      "exitCode": 0,
+      "durationMs": 30,
+      "commandHash": "4ea4089aff97c3f1af72870a43857a1f6205b97d55d49c4c0bca7d9d7c463e78",
+      "outputHash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "name": "curl ax health",
+      "exitCode": 0,
+      "durationMs": 39,
+      "commandHash": "116455bcda7caf7f93b3af46e16b29c64378985191d3f638926864191dc79912",
+      "outputHash": "db4f33529970eeaea7ededf309339380fb803ea577053450e52baa856fdf05ad"
+    },
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 10,
+      "commandHash": "cb3f12d1b1c17c56b0d5290f0e07fd4d6606c363beae69e8cea70f7423745118",
+      "outputHash": "d4a19b6b261aee3dabfc513110f5516afd140546c108ac117f132f13938e3c5a"
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 20,
+      "commandHash": "249bd4d0ce14a9c67fbdc2ab853d82a34bc7b2e8ce49595d14aa728e26ef6389",
+      "outputHash": "19544fb36281b145032ead8a0e6c94ed04569e7c019295b8b84f1492d003347f"
+    }
+  ]
+}

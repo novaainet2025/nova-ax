@@ -1,0 +1,155 @@
+{
+  "taskId": "task_wh8zk8d9NjmytbAf",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/independent-approval/independent-approval-artifact.json",
+    "expectedSha256": "7f31fabd0f8a6ea99f1991d7d1915274277bd1afe814b30bdf5a8080c24a8489",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "7f31fabd0f8a6ea99f1991d7d1915274277bd1afe814b30bdf5a8080c24a8489",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-independent-approval-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:33:15.076Z",
+      "evidenceHash": "3afbc462e37bf47384f1bb763afd64c2eca4f8de2c1931f0a218e86c671411df"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "UI 독립 감사 승인팀이 AI 상호작용 설계팀의 감사 산출물을 독립적으로 재해시하고, 접근성 트리 기반 별도 브라우저 실측으로 보고된 결함을 재확인한다.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-independent-approval-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:33:15.076Z",
+      "evidenceHash": "6c6d04b1379d22b518b4a11820360d92692122771f1ba67b94ef9b1e6098ec3d"
+    },
+    "workEvidenceDigest": "35b59a303814f32028647f87cf57e815f639a02e7f4d79bb24f1d7bf70e6909b"
+  },
+  "measurements": [
+    {
+      "name": "work-artifact-files-rehashed",
+      "unit": "files",
+      "baseline": 0,
+      "current": 20,
+      "target": 15,
+      "direction": "higher_is_better",
+      "sampleSize": 20,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "ui-independent-approval-recomputation",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:33:15.076Z",
+        "evidenceHash": "ee6b935c2ce12d8219943c4c891965e4e66f7cfc0cf97df2a1161b73f23d615e"
+      }
+    },
+    {
+      "name": "source-hash-mismatches",
+      "unit": "files",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 20,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "ui-independent-approval-recomputation",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:33:15.076Z",
+        "evidenceHash": "ee6b935c2ce12d8219943c4c891965e4e66f7cfc0cf97df2a1161b73f23d615e"
+      }
+    },
+    {
+      "name": "findings-independently-confirmed",
+      "unit": "findings",
+      "baseline": 0,
+      "current": 2,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "ui-independent-approval-accessibility-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:33:15.076Z",
+        "evidenceHash": "2c9ae922d1babdad870a3f983773a2c9eda4601c5bd60b8d0d59a4e8ac1bc6d5"
+      }
+    },
+    {
+      "name": "accessibility-nodes-inspected",
+      "unit": "nodes",
+      "baseline": 0,
+      "current": 29,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 42,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "ui-independent-approval-accessibility-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:33:15.076Z",
+        "evidenceHash": "2c9ae922d1babdad870a3f983773a2c9eda4601c5bd60b8d0d59a4e8ac1bc6d5"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "ui-independent-accessibility-browser-inspection",
+      "exitCode": 0,
+      "durationMs": 8227,
+      "commandHash": "90c66b73b6752670dd4ad0f7de98db3f7ce2a0cd356b68a31a52d410bdf4d3f4",
+      "outputHash": "7f31fabd0f8a6ea99f1991d7d1915274277bd1afe814b30bdf5a8080c24a8489",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "ui-independent-approval-accessibility-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:33:15.076Z",
+        "evidenceHash": "2c9ae922d1babdad870a3f983773a2c9eda4601c5bd60b8d0d59a4e8ac1bc6d5"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "027bc07fde15e72633067d2169510a63ecffcba09ce0e02d6fbc4e87f5b9f8c6",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "ui-independent-approval-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:33:15.076Z",
+      "evidenceHash": "184cb90eea90523f27214535defb037fada4a2d74adac49bb9a4ec3324763371"
+    }
+  },
+  "requirements": [
+    {
+      "id": "ui-independent-approval-evidence-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7f31fabd0f8a6ea99f1991d7d1915274277bd1afe814b30bdf5a8080c24a8489",
+        "396a3fff66dceba85641b2f6e3ef54af0ece5031398c148b59fe6dcab9e4b75c",
+        "ee6b935c2ce12d8219943c4c891965e4e66f7cfc0cf97df2a1161b73f23d615e"
+      ]
+    },
+    {
+      "id": "ui-independent-approval-findings-reconfirmed",
+      "satisfied": false,
+      "evidenceHashes": [
+        "7f31fabd0f8a6ea99f1991d7d1915274277bd1afe814b30bdf5a8080c24a8489",
+        "2c9ae922d1babdad870a3f983773a2c9eda4601c5bd60b8d0d59a4e8ac1bc6d5"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-independent-approval-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:33:15.076Z",
+      "evidenceHash": "ca8921b1c11b8f26ed316e9a08dec4a6b16d18bcebdcaf7e339992316584a9e6"
+    }
+  }
+}

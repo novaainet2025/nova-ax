@@ -1,0 +1,173 @@
+{
+  "artifact": "AUDIT-FINDINGS.json",
+  "artifactSha256": "33442217ca08e24950c10f98337843baa5eed449983df66936a08d36546d6d55",
+  "snapshot": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-assurance-audit-20260730/verification-snapshot.db",
+  "snapshotSha256": "375c58a555e4c436ec43e68d66fbee329885720966d25f674b69c4349843a292",
+  "verifierImplementation": "node v25.9.0 node:sqlite",
+  "producer": "sqlite-crossimpl-claim-verifier",
+  "machineProduced": true,
+  "claimSurfaceTotal": 31,
+  "verifiedClaims": 31,
+  "unverifiedClaims": 0,
+  "mismatchCount": 0,
+  "verified": [
+    {
+      "claim": "snapshotSha256",
+      "value": "375c58a555e4c436ec43e68d66fbee329885720966d25f674b69c4349843a292"
+    },
+    {
+      "claim": "INV-01-approved-run-receipt-issued",
+      "passed": true,
+      "recordsChecked": 51,
+      "violations": 0
+    },
+    {
+      "claim": "INV-02-receipt-only-for-approved-run",
+      "passed": true,
+      "recordsChecked": 51,
+      "violations": 0
+    },
+    {
+      "claim": "INV-03-approved-run-unanimous-six",
+      "passed": true,
+      "recordsChecked": 51,
+      "violations": 0
+    },
+    {
+      "claim": "INV-04-rejected-run-below-unanimity",
+      "passed": true,
+      "recordsChecked": 30,
+      "violations": 0
+    },
+    {
+      "claim": "INV-05-receipt-single-consumption",
+      "passed": true,
+      "recordsChecked": 46,
+      "violations": 0
+    },
+    {
+      "claim": "INV-06-receipt-bound-to-completion-event",
+      "passed": false,
+      "recordsChecked": 51,
+      "violations": 5
+    },
+    {
+      "claim": "INV-07-rejected-run-remediation-linkage",
+      "passed": false,
+      "recordsChecked": 30,
+      "violations": 2
+    },
+    {
+      "claim": "INV-08-completed-loop-latest-run-approved",
+      "passed": true,
+      "recordsChecked": 12,
+      "violations": 0
+    },
+    {
+      "claim": "INV-09-exhausted-loop-at-max-iterations",
+      "passed": true,
+      "recordsChecked": 0,
+      "violations": 0
+    },
+    {
+      "claim": "INV-10-loop-attempt-matches-run",
+      "passed": true,
+      "recordsChecked": 12,
+      "violations": 0
+    },
+    {
+      "claim": "INV-11-active-loop-has-pending-action",
+      "passed": true,
+      "recordsChecked": 12,
+      "violations": 0
+    },
+    {
+      "claim": "INV-12-approval-independence-intact",
+      "passed": true,
+      "recordsChecked": 51,
+      "violations": 0
+    },
+    {
+      "claim": "INV-13-run-has-audit-trail-entry",
+      "passed": true,
+      "recordsChecked": 81,
+      "violations": 0
+    },
+    {
+      "claim": "INV-14-directive-not-closed-before-loop",
+      "passed": true,
+      "recordsChecked": 23,
+      "violations": 0
+    },
+    {
+      "claim": "INV-15-active-scope-registry-fresh",
+      "passed": true,
+      "recordsChecked": 96,
+      "violations": 0
+    },
+    {
+      "claim": "counts.runsTotal",
+      "value": 81
+    },
+    {
+      "claim": "counts.runsApproved",
+      "value": 51
+    },
+    {
+      "claim": "counts.runsRejected",
+      "value": 30
+    },
+    {
+      "claim": "counts.receiptsIssued",
+      "value": 51
+    },
+    {
+      "claim": "counts.receiptsConsumed",
+      "value": 46
+    },
+    {
+      "claim": "counts.receiptsUnbound",
+      "value": 5
+    },
+    {
+      "claim": "counts.loopsTotal",
+      "value": 24
+    },
+    {
+      "claim": "counts.loopsActive",
+      "value": 12
+    },
+    {
+      "claim": "counts.loopsCompleted",
+      "value": 12
+    },
+    {
+      "claim": "counts.loopsExhausted",
+      "value": 0
+    },
+    {
+      "claim": "counts.loopAttempts",
+      "value": 12
+    },
+    {
+      "claim": "counts.remediationActionsPending",
+      "value": 112
+    },
+    {
+      "claim": "counts.directivesTotal",
+      "value": 118
+    },
+    {
+      "claim": "counts.activeScopes",
+      "value": 96
+    },
+    {
+      "claim": "counts.auditTrailEntries",
+      "value": 775
+    }
+  ],
+  "unverified": [],
+  "mismatches": [],
+  "observedAt": "2026-07-30T06:26:58.000Z",
+  "verdict": "PASS"
+}

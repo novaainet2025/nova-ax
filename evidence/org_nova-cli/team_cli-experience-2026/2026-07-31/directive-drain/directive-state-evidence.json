@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "probe": "nova-ax-directive-and-loop-state",
+  "source": "sqlite:db/nova-ax.db (readonly, direct table reads)",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-experience-2026",
+  "loop": {
+    "id": "vloop_898eeda0-6f08-425c-bf06-32aafb3039f0",
+    "status": "completed",
+    "currentIteration": 1,
+    "latestRunId": "vrun_78a4dafd-3060-4858-b766-4631d8543378",
+    "actorId": "nova-ax-cli-auditor",
+    "updatedAt": "2026-07-30T20:23:02.318Z"
+  },
+  "loopIsCompleted": true,
+  "closingRun": {
+    "id": "vrun_78a4dafd-3060-4858-b766-4631d8543378",
+    "taskId": "nova-cli-readiness-audit-20260730-team_cli-experience-2026",
+    "actorId": "nova-ax-cli-auditor",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "createdAt": "2026-07-30T20:23:02.299Z"
+  },
+  "closingRunWasUnanimous": true,
+  "closingReceiptId": "vrcpt_e8526cdd-007f-429b-bfa7-63ddc298bbb4",
+  "closingReceiptConsumptionId": "vuse_8ba73ed9-48f4-4ac0-b3a7-fda78917fb17",
+  "closingReceiptConsumedAt": "2026-07-30T20:23:02.322Z",
+  "closingReceiptWasConsumed": true,
+  "openDirectiveCount": 1,
+  "openDirectives": [
+    {
+      "id": "vdir_45ffd701-a497-4984-b2a5-3c57431b0af1",
+      "subject_task_id": "task_0ErbIZXQrrzv8LTC",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attempt_count": 12,
+      "last_error": null,
+      "next_attempt_at": null
+    }
+  ],
+  "subjectState": [
+    {
+      "subjectTaskId": "task_0ErbIZXQrrzv8LTC",
+      "directiveId": "vdir_45ffd701-a497-4984-b2a5-3c57431b0af1",
+      "directiveStatus": "dispatched",
+      "attemptCount": 12,
+      "lastError": null,
+      "approvedRunId": "vrun_9226acc8-6897-41db-bee6-5b8874aab4f8",
+      "receiptConsumed": true,
+      "consumptionId": "vuse_13f90a39-f250-4801-af99-c1d71da3b013",
+      "consumptionEventId": "nco-audit-approved:task_0ErbIZXQrrzv8LTC:1785453538845",
+      "clearsOnConsumedReceiptForSubject": true
+    },
+    {
+      "subjectTaskId": "task_4dMJmmnNYNaiHg6i",
+      "directiveId": "vdir_65542cd8-2afa-4ceb-8e6a-4e859ffc72fc",
+      "directiveStatus": "completed",
+      "attemptCount": 3,
+      "lastError": null,
+      "approvedRunId": null,
+      "receiptConsumed": false,
+      "consumptionId": null,
+      "consumptionEventId": null,
+      "clearsOnConsumedReceiptForSubject": true
+    }
+  ],
+  "durationMs": 25,
+  "producer": "nova-ax-directive-state-prober",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T23:21:26.367Z"
+}

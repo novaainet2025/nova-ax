@@ -1,0 +1,139 @@
+{
+  "taskId": "task_KWLJPApZhax6BnTg",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-business-operations-2026",
+  "actorId": "agy",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "file:///Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-business-operations-2026/task_KWLJPApZhax6BnTg/remediation-1/audit-artifact.md",
+    "expectedSha256": "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-machine-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:11:41.435Z",
+      "evidenceHash": "92e145f7db43cfd5945d8224b288a187415747d778a17102f4f8cc3033f24783"
+    }
+  },
+  "measurements": [
+    {
+      "name": "artifact-visible-character-count",
+      "unit": "characters",
+      "baseline": 0,
+      "current": 2182,
+      "target": 500,
+      "direction": "higher_is_better",
+      "sampleSize": 2191,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "codex-machine-auditor",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:11:41.435Z",
+        "evidenceHash": "558bf056d0efea99660ef2ab396c5dfccf2fbddd8d9b3ef60b1c4e77eb852fd2"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-build-and-verification-suite",
+      "exitCode": 0,
+      "durationMs": 15009,
+      "commandHash": "59ba0f5e9c86d5de9b84e41f993bcd3950f5ef7c5648f2f8a7d6962af0dadad8",
+      "outputHash": "44349b7e9ce247c5166524ba339f79cf00d3610b4c5524e68e3a5a9e9d413e19",
+      "provenance": {
+        "kind": "ci",
+        "producer": "codex-machine-auditor",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T16:11:41.435Z",
+        "evidenceHash": "b957cf52f9f5959092b11614a725437490b591df25cc052f980624bc4bce79a8"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "4d77b5e7f800a75b441c138175ddd0f634f44ae7691e31cad9cb140ef0c41212",
+    "provenance": {
+      "kind": "ci",
+      "producer": "codex-machine-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:11:41.435Z",
+      "evidenceHash": "4d77b5e7f800a75b441c138175ddd0f634f44ae7691e31cad9cb140ef0c41212"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-task-scope-binding",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3157f71b93d3c1c32fb69fcb92035639148ffa4a5a27c0d9220d55192a12df39"
+      ]
+    },
+    {
+      "id": "req-final-artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "093e780ae10f3be288de5d38af1740b03af36f5f3c95ee52fc703aa2ce52fcf6"
+      ]
+    },
+    {
+      "id": "req-independent-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "92e145f7db43cfd5945d8224b288a187415747d778a17102f4f8cc3033f24783"
+      ]
+    },
+    {
+      "id": "req-fresh-measurement",
+      "satisfied": true,
+      "evidenceHashes": [
+        "558bf056d0efea99660ef2ab396c5dfccf2fbddd8d9b3ef60b1c4e77eb852fd2"
+      ]
+    },
+    {
+      "id": "req-verification-tests",
+      "satisfied": true,
+      "evidenceHashes": [
+        "44349b7e9ce247c5166524ba339f79cf00d3610b4c5524e68e3a5a9e9d413e19",
+        "b957cf52f9f5959092b11614a725437490b591df25cc052f980624bc4bce79a8"
+      ]
+    },
+    {
+      "id": "req-regression-guard",
+      "satisfied": true,
+      "evidenceHashes": [
+        "4d77b5e7f800a75b441c138175ddd0f634f44ae7691e31cad9cb140ef0c41212"
+      ]
+    },
+    {
+      "id": "req-independent-goal-attestation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "68816313728746114a3435b26f353c81df8b3e979f4fe42566470798ff507dbf"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-machine-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:11:41.435Z",
+      "evidenceHash": "68816313728746114a3435b26f353c81df8b3e979f4fe42566470798ff507dbf"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The artifact is a plain-text operational audit record with no interactive browser user interface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "codex-machine-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T16:11:41.435Z",
+      "evidenceHash": "a666e08cd04f0500d33a66db14bcf8d514ce97f2082e42969a6ec27a3266a7d1"
+    }
+  }
+}

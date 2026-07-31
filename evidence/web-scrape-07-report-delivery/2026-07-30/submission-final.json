@@ -1,0 +1,87 @@
+{
+  "taskId": "task_SYpi1MvTF6Qi_c8C",
+  "companyId": "org_web-scraping",
+  "teamId": "team_web-scrape-07-report-delivery",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/web-scrape-07-report-delivery/2026-07-30/audit-artifact.json",
+    "expectedSha256": "5fd53c4495fee9bf6edc2ffd0cbec3332506b1b48b1ed81bcfafa06e54d5f513",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "5fd53c4495fee9bf6edc2ffd0cbec3332506b1b48b1ed81bcfafa06e54d5f513",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "web-scrape-07-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:02:44.358Z",
+      "evidenceHash": "f0f8460aca39e4042426b9f1a147b721f2c789f352d963032caa191e0dea1f68"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "ci",
+        "producer": "web-scrape-07-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:02:44.358Z",
+        "evidenceHash": "2b790cd403b82b0001d65fb1d226e08d924496a96beefc368c3eaf5f84ef500d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 14207,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "6936885ab7bc4f4520e1cc1b905bd70cf3980b1b9b438c94b1251c0fdf7a9e10",
+      "provenance": {
+        "kind": "ci",
+        "producer": "web-scrape-07-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T05:02:44.358Z",
+        "evidenceHash": "0eaff632a9aa53c72c4fbc2d0e2f7591b3a36a97acf40aba8c4f5746175d7178"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "6de187301e7899132b3f936044e7c9f3c8b1d1d1c73f26537ddfa92ee5613854",
+    "provenance": {
+      "kind": "ci",
+      "producer": "web-scrape-07-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:02:44.358Z",
+      "evidenceHash": "e03dcf6e0e36745e18ce52b50d9bb3a5779439919196abf85b17e7e904d5c7d3"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5fd53c4495fee9bf6edc2ffd0cbec3332506b1b48b1ed81bcfafa06e54d5f513",
+        "2b790cd403b82b0001d65fb1d226e08d924496a96beefc368c3eaf5f84ef500d",
+        "0eaff632a9aa53c72c4fbc2d0e2f7591b3a36a97acf40aba8c4f5746175d7178"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "web-scrape-07-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T05:02:44.358Z",
+      "evidenceHash": "367086dacae0503fc7513701f0f24b275750a9bf6730745a23176141b969a01e"
+    }
+  }
+}

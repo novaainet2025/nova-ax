@@ -1,0 +1,130 @@
+{
+  "taskId": "task_6U9HdSXrBErDX2CZ",
+  "companyId": "org_nova-ax",
+  "teamId": "team_hr-director",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_hr-director/2026-07-30/hr-director-audit-bundle-cycle1.json",
+    "expectedSha256": "957db8ec2511e0e5b7ff34734b0885fb0497c7bced451fbb933b94592908a3f1",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "957db8ec2511e0e5b7ff34734b0885fb0497c7bced451fbb933b94592908a3f1",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "hr-director-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:16:44.843Z",
+      "evidenceHash": "0a3bd8c666ea77f4f83202e9209b7ae88a7c38e94e45f131a3ec08aeef0102fc"
+    }
+  },
+  "measurements": [
+    {
+      "name": "artifact-files-cataloged",
+      "unit": "files",
+      "baseline": 0,
+      "current": 37,
+      "target": 37,
+      "direction": "higher_is_better",
+      "sampleSize": 37,
+      "provenance": {
+        "kind": "ci",
+        "producer": "hr-director-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:16:44.843Z",
+        "evidenceHash": "48ff3f4faaccb1bc637b084147118336e1b7e6f95517c9d8d19b83fe3fd3cf52"
+      }
+    },
+    {
+      "name": "work-reports-submitted",
+      "unit": "reports",
+      "baseline": 0,
+      "current": 28,
+      "target": 28,
+      "direction": "higher_is_better",
+      "sampleSize": 28,
+      "provenance": {
+        "kind": "ci",
+        "producer": "hr-director-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:16:44.843Z",
+        "evidenceHash": "48ff3f4faaccb1bc637b084147118336e1b7e6f95517c9d8d19b83fe3fd3cf52"
+      }
+    },
+    {
+      "name": "runner-coverage-dates",
+      "unit": "dates",
+      "baseline": 0,
+      "current": 22,
+      "target": 22,
+      "direction": "higher_is_better",
+      "sampleSize": 22,
+      "provenance": {
+        "kind": "ci",
+        "producer": "hr-director-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:16:44.843Z",
+        "evidenceHash": "48ff3f4faaccb1bc637b084147118336e1b7e6f95517c9d8d19b83fe3fd3cf52"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 2965,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "a12ee47d7219c1d235bea665e8fc26f02a602ae6435b5a8622c1ad5cc8b45149",
+      "provenance": {
+        "kind": "ci",
+        "producer": "hr-director-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T10:16:44.843Z",
+        "evidenceHash": "9c79552607daf2c24b57baa433ac76dd1da22cf838d305662a95a3aa7e9f8451"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "fbd15ebeaf9511bc13c38b9185498a8928b78b75c0e46a6bff834984ca7b8ade",
+    "provenance": {
+      "kind": "ci",
+      "producer": "hr-director-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:16:44.843Z",
+      "evidenceHash": "e49369deda97cf6e02be8e52ba12c83eab3323501d63eff7da52aff25c9244da"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "957db8ec2511e0e5b7ff34734b0885fb0497c7bced451fbb933b94592908a3f1",
+        "48ff3f4faaccb1bc637b084147118336e1b7e6f95517c9d8d19b83fe3fd3cf52",
+        "9c79552607daf2c24b57baa433ac76dd1da22cf838d305662a95a3aa7e9f8451"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "hr-director-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:16:44.843Z",
+      "evidenceHash": "ad67748da71f65533347f99b658e1aaa0ca721446618641197f1c2fe52e47404"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON HR director audit bundle; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "artifact-surface-classification-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T10:16:44.843Z",
+      "evidenceHash": "177bbe4e1fb3b3367b1f2195eff63661406839019265c2c50f9d41802981c38b"
+    }
+  }
+}

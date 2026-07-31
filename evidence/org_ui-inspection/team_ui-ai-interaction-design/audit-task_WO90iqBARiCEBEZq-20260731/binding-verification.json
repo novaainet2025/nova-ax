@@ -1,0 +1,106 @@
+{
+  "observedAt": "2026-07-31T00:45:10.894Z",
+  "run": [
+    {
+      "id": "vrun_4edaf69f-01dd-478f-b0ec-99438a555781",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ai-interaction-design",
+      "actor_id": "claude-code",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "4d8ecf7c785420492437f0a80c9586e5ffc3378a02acdd32f875dbd5662c8f95",
+      "created_at": "2026-07-31T00:43:24.325Z"
+    }
+  ],
+  "receipt": [
+    {
+      "id": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+      "run_id": "vrun_4edaf69f-01dd-478f-b0ec-99438a555781",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "actor_id": "claude-code",
+      "issued_at": "2026-07-31T00:43:24.325Z"
+    }
+  ],
+  "consumption": [
+    {
+      "id": "vuse_5681f831-32dd-4f79-a90b-d17117076230",
+      "receipt_id": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+      "event_id": "nco-audit-approved:task_WO90iqBARiCEBEZq:1785458615292",
+      "consumed_at": "2026-07-31T00:43:35.297Z"
+    }
+  ],
+  "loopsForSubject": [],
+  "openLoopsInScope": [],
+  "rejectedRunsForSubject": [
+    {
+      "n": 0
+    }
+  ],
+  "auditTrail": [
+    {
+      "id": "vaud_2a717c32-1191-4115-a77a-a2ebddda440d",
+      "event_type": "verification_approved",
+      "receipt_id": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "actor_id": "claude-code",
+      "details_json": "{\"passedInstitutions\":6,\"requiredInstitutions\":6,\"evidenceDigest\":\"4d8ecf7c785420492437f0a80c9586e5ffc3378a02acdd32f875dbd5662c8f95\"}",
+      "created_at": "2026-07-31T00:43:24.328Z"
+    },
+    {
+      "id": "vaud_3d871edf-3899-4c17-b329-4fc33e6f0851",
+      "event_type": "completion_accepted",
+      "receipt_id": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "actor_id": "claude-code",
+      "details_json": "{\"eventId\":\"nco-audit-approved:task_WO90iqBARiCEBEZq:1785458615292\",\"uiInspectionRequired\":false,\"atomicBundle\":true}",
+      "created_at": "2026-07-31T00:43:35.298Z"
+    },
+    {
+      "id": "vaud_8741f4e5-44ea-4215-b750-3b2030f457b1",
+      "event_type": "completion_audit_queued",
+      "receipt_id": null,
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "actor_id": null,
+      "details_json": "{\"priority\":10,\"reason\":\"verification receipt has already been consumed\"}",
+      "created_at": "2026-07-31T00:43:35.540Z"
+    },
+    {
+      "id": "vaud_9bd0f7f3-384c-48c2-b580-dfd8180c2e9c",
+      "event_type": "completion_rejected",
+      "receipt_id": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "actor_id": "claude-code",
+      "details_json": "{\"eventId\":\"562f5d7d-dbee-42c7-8fa1-b6f8fe9aceef\",\"uiInspectionRequired\":false,\"reason\":\"verification receipt has already been consumed\",\"atomicBundle\":true}",
+      "created_at": "2026-07-31T00:43:35.540Z"
+    },
+    {
+      "id": "vaud_626dc93b-55f2-4bb0-bac9-9dd02e4f6ec8",
+      "event_type": "completion_rejected",
+      "receipt_id": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+      "task_id": "task_WO90iqBARiCEBEZq",
+      "actor_id": "claude-code",
+      "details_json": "{\"eventId\":\"562f5d7d-dbee-42c7-8fa1-b6f8fe9aceef\",\"reason\":\"verification receipt has already been consumed\",\"directiveQueued\":true,\"priority\":10}",
+      "created_at": "2026-07-31T00:43:35.541Z"
+    }
+  ],
+  "directivesForSubject": [
+    {
+      "id": "vdir_994deb78-c46b-4c40-b12b-b294b867fa03",
+      "status": "dispatched",
+      "type": "audit_required",
+      "subject_task_id": "task_WO90iqBARiCEBEZq",
+      "task_id": "task_8IpXwqhc7QXK1szy",
+      "attempt_count": 10,
+      "dispatched_at": "2026-07-31T00:43:42.645Z",
+      "updated_at": "2026-07-31T00:43:42.645Z"
+    }
+  ],
+  "ncoTask": {
+    "status": "completed",
+    "completed_at": "2026-07-31 00:43:35",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_9f1fd76e-8741-4e43-a0ec-a84db84ddfdd",
+    "verificationApprovedAt": "2026-07-31T00:43:35.321Z"
+  }
+}

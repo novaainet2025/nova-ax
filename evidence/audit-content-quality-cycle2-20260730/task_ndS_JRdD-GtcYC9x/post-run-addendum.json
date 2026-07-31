@@ -1,0 +1,17 @@
+{
+  "producer": "nova-ax-content-quality-auditor",
+  "note": "Recorded after the bound artifact was hashed; the artifact is immutable once its digest is bound to vrun_57c228d4-babb-4bab-8748-14561da01bc5, so this observation is kept separate.",
+  "subject": "F-05 (stale queued directive)",
+  "observedAtCollection": {
+    "at": "2026-07-30T21:24:2xZ",
+    "vdir_4d0bd50e-46d6-4083-a56c-496aa2b4df0f": "queued, attempt_count 14",
+    "vdir_b5e46c54-6c38-499e-8e79-7077282dd138": "queued, attempt_count 10"
+  },
+  "observedAfterRun": {
+    "at": "2026-07-30T21:26:1xZ",
+    "vdir_4d0bd50e-46d6-4083-a56c-496aa2b4df0f": "completed, updated_at 2026-07-30T21:25:08.385Z",
+    "vdir_b5e46c54-6c38-499e-8e79-7077282dd138": "completed, updated_at 2026-07-30T21:25:08.385Z"
+  },
+  "interpretation": "Both directives transitioned to completed at exactly the creation timestamp of this audit's approved run (2026-07-30T21:25:08.385Z). The reconciler therefore does close queued directives, but it is driven by a new approved run landing in the team scope rather than by the specific blocking condition clearing. F-05's observation was accurate when recorded; its stated cause is refined by this note: vdir_4d0bd50e sat queued for 7h47m with attempt_count 14 even though its own last_error condition had cleared at 2026-07-30T20:47:34Z, because nothing re-evaluates that condition between approved runs.",
+  "newDirectivesSpawnedByThisCompletion": 0
+}

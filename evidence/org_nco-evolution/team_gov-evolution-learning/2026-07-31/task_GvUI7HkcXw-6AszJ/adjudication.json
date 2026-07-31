@@ -1,0 +1,339 @@
+{
+  "producer": "nco-ax-ledger-adjudication-probe",
+  "observedAt": "2026-07-31T04:38:40.365Z",
+  "subjectTask": "task_GvUI7HkcXw-6AszJ",
+  "nestedTask": "task_5qJo8TXshKPOFxo_",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "probes": {
+    "subject": {
+      "status": "reviewing",
+      "assignee": "ollama",
+      "teamId": "team_gov-evolution-learning",
+      "createdAt": "2026-07-30 19:05:23",
+      "updatedAt": "2026-07-31 04:30:04",
+      "completedAt": null,
+      "evidenceJson": null,
+      "verificationStatus": "pending",
+      "workReportId": "completion_audit_task_5qJo8TXshKPOFxo_",
+      "organizationId": "org_nco-evolution",
+      "responseChars": 950,
+      "responseSha256": "f91bddaab71af9666e3c671ba080a0843c0f1b93a468745256a81aa660c70665"
+    },
+    "nested": {
+      "id": "task_5qJo8TXshKPOFxo_",
+      "status": "reviewing",
+      "assignee": "ollama",
+      "teamId": "team_gov-evolution-learning",
+      "responseChars": 1222,
+      "evidenceJson": null,
+      "metadata": {
+        "projectDir": "/Users/nova-ai/project/nco",
+        "teamId": "team_gov-evolution-learning",
+        "allowProviderFailover": false,
+        "workflowRunId": "wfr_VDXZyaAMyu0Jg_18",
+        "workflowStage": "implementation",
+        "organizationAuditRequired": true,
+        "companyId": "org_nco-evolution",
+        "auditPriority": 10,
+        "requestedProvider": "ollama",
+        "promptGate": {
+          "score": 60
+        },
+        "verificationStatus": "pending",
+        "verificationAuditQueuedAt": "2026-07-31T04:34:03.638Z"
+      },
+      "createdAt": "2026-07-30 16:02:55",
+      "updatedAt": "2026-07-31 04:34:03",
+      "completedAt": null
+    },
+    "claimedReceipt": {
+      "id": "vrcpt_118f657d-09ea-4eab-8a24-d4f344c44849",
+      "run_id": "vrun_62926672-1aa1-40d9-925f-06d9c0a796e8",
+      "task_id": "task_v2LgUaMW_tyCv29w",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-accessibility",
+      "actor_id": "ollama",
+      "issued_at": "2026-07-30T18:20:52.477Z"
+    },
+    "claimedEvidence": {
+      "relativePath": "evidence/org_nco-evolution/team_gov-evolution-learning/audit_logs/vrun_5qJo8TXshKPOFxo_.json",
+      "absolutePath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/audit_logs/vrun_5qJo8TXshKPOFxo_.json",
+      "exists": false
+    },
+    "axRunsSubject": [],
+    "axReceiptsSubject": [],
+    "axRunsNested": [
+      {
+        "id": "vrun_2bb99657-9312-4b2d-acd5-ad5ff8af52e3",
+        "status": "approved",
+        "passed_institutions": 6,
+        "actor_id": "ollama",
+        "created_at": "2026-07-30T19:02:04.789Z"
+      }
+    ],
+    "axReceiptsNested": [
+      {
+        "id": "vrcpt_30158391-b973-4cb6-993d-5ade7a6f8336",
+        "run_id": "vrun_2bb99657-9312-4b2d-acd5-ad5ff8af52e3",
+        "actor_id": "ollama",
+        "issued_at": "2026-07-30T19:02:04.789Z"
+      }
+    ],
+    "axOpenLoopsTeam": 0,
+    "teamCounts": {
+      "total": 65,
+      "completed": 34,
+      "failed": 15,
+      "reviewing": 5
+    },
+    "subjectClaimsText": {
+      "claimsApproved66": true,
+      "claimsReceipt": true,
+      "claimsRun": true,
+      "claimsEvidencePath": true,
+      "claimsReadonlyDb": true
+    },
+    "http": {
+      "axHealth": {
+        "name": "curl-ax-health",
+        "url": "http://127.0.0.1:6300/api/health",
+        "exitCode": 0,
+        "durationMs": 41,
+        "outputHash": "7ab7c5a131e3f3f33ac990339da646e239f8f0607658b91f0a123c74fe06613e",
+        "bytes": 403138,
+        "bodyHead": "{\"healthy\":true,\"version\":\"1.1.0\",\"agents\":34,\"db\":\"sqlite\",\"uptime\":10906782,\"ncoSync\":{\"lastEventSeq\":0,\"lastSyncAt\":1785469238019,\"ncoConnected\":true,\"syncErrors\":0,\"totalSynced\":2129},\"engines\":{\"curator\":{\"total\":194,\"active\":21,\"stale\":0,\"archived\":173,\"categories\":8},\"rag\":{\"totalDocs\":7,\"totalChunks\":37},\"flows\":0,\"mcp\":0,\"cache\":{\"size\":0,\"hits\":0,\"misses\":0,\"hitRate\":0,\"savedTokens\":0},\""
+      },
+      "ncoSubject": {
+        "name": "curl-nco-subject",
+        "url": "http://127.0.0.1:6200/api/tasks/task_GvUI7HkcXw-6AszJ",
+        "exitCode": 0,
+        "durationMs": 35,
+        "outputHash": "d02a69a9a30e4e24686d6310a13bd2cb4f0ec45b7a9fca0ce23b071765ab2a80",
+        "bytes": 3777,
+        "bodyHead": "{\"task\":{\"id\":\"task_GvUI7HkcXw-6AszJ\",\"mode\":\"task\",\"prompt\":\"[컨텍스트]\\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\\n회사=org_nco-evolution, 범위=team_gov-evolution-learning\\n감사 대상 원본 작업=task_5qJo8TXshKPOFxo_\\n[목표]\\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\\n[제약]\\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\\n[조치]\\n- 현재 회사/팀 범위"
+      },
+      "axLoops": {
+        "name": "curl-ax-loops",
+        "url": "http://127.0.0.1:6300/api/verification/loops?companyId=org_nco-evolution&teamId=team_gov-evolution-learning",
+        "exitCode": 0,
+        "durationMs": 15,
+        "outputHash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "bytes": 2,
+        "bodyHead": "[]"
+      },
+      "axOversight": {
+        "name": "curl-ax-oversight",
+        "url": "http://127.0.0.1:6300/api/verification/oversight?companyId=org_nco-evolution&teamId=team_gov-evolution-learning",
+        "exitCode": 0,
+        "durationMs": 20,
+        "outputHash": "27b8bbb5b029172e12e798ece54d786550418b518f08d57cf78dd72f3e551843",
+        "bytes": 6714,
+        "bodyHead": "{\"commander\":\"Supreme Verification Commander\",\"topPriority\":{\"rank\":1,\"absolute\":true,\"rule\":\"전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지\",\"ncoPriority\":10},\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\""
+      }
+    }
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "대상이 주장한 runId=vrun_5qJo8TXshKPOFxo_ 가 Nova-AX verification_runs에 존재한다",
+      "verdict": "contradicted",
+      "evidence": {
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "대상이 주장한 receiptId=vrcpt_118f657d-09ea-4eab-8a24-d4f344c44849 가 task_GvUI7HkcXw-6AszJ 소속이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "claimedReceipt": {
+          "id": "vrcpt_118f657d-09ea-4eab-8a24-d4f344c44849",
+          "run_id": "vrun_62926672-1aa1-40d9-925f-06d9c0a796e8",
+          "task_id": "task_v2LgUaMW_tyCv29w",
+          "company_id": "org_ui-inspection",
+          "team_id": "team_ui-accessibility",
+          "actor_id": "ollama",
+          "issued_at": "2026-07-30T18:20:52.477Z"
+        },
+        "expected": {
+          "taskId": "task_GvUI7HkcXw-6AszJ",
+          "companyId": "org_nco-evolution",
+          "teamId": "team_gov-evolution-learning"
+        },
+        "rationale": "receipt은 존재하나 task_id=task_v2LgUaMW_tyCv29w, company_id=org_ui-inspection, team_id=team_ui-accessibility — 대상 스코프와 불일치(타 조직 영수증 오인용)."
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "task_GvUI7HkcXw-6AszJ에 대한 Nova-AX verification_runs 행이 없다 (실제출 0건)",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": []
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "task_GvUI7HkcXw-6AszJ에 대한 verification_receipts 행이 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "receipts": []
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "인용 증거 경로 evidence/org_nco-evolution/team_gov-evolution-learning/audit_logs/vrun_5qJo8TXshKPOFxo_.json 이 파일시스템에 존재한다",
+      "verdict": "contradicted",
+      "evidence": {
+        "relativePath": "evidence/org_nco-evolution/team_gov-evolution-learning/audit_logs/vrun_5qJo8TXshKPOFxo_.json",
+        "absolutePath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/audit_logs/vrun_5qJo8TXshKPOFxo_.json",
+        "exists": false
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "task_GvUI7HkcXw-6AszJ status=reviewing 이고 verificationStatus=pending 이며 completed_at=null",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "verificationStatus": "pending",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "중첩 원본 task_5qJo8TXshKPOFxo_ 는 reviewing / 미완료이다",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "completedAt": null,
+        "verificationStatus": "pending"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "중첩 task_5qJo8TXshKPOFxo_ 는 승인 run·receipt이 AX 원장에 실재한다 (결박 전)",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [
+          {
+            "id": "vrun_2bb99657-9312-4b2d-acd5-ad5ff8af52e3",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "ollama",
+            "created_at": "2026-07-30T19:02:04.789Z"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "vrcpt_30158391-b973-4cb6-993d-5ade7a6f8336",
+            "run_id": "vrun_2bb99657-9312-4b2d-acd5-ad5ff8af52e3",
+            "actor_id": "ollama",
+            "issued_at": "2026-07-30T19:02:04.789Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "팀 스코프 열린 remediation loop가 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "과거 성공 사례 task_oaN6v1Lat0_vvH0A 는 승인 run·receipt이 실재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "approvedRuns": [
+          {
+            "id": "vrun_f0bce21a-973f-49fb-8e0d-4a0b5a5e538a",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "nova-ax-gov-evolution-learning-auditor",
+            "created_at": "2026-07-31T03:12:07.900Z"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "vrcpt_bdf56c1b-f862-45f0-908b-f1cbced46274",
+            "actor_id": "nova-ax-gov-evolution-learning-auditor",
+            "issued_at": "2026-07-31T03:12:07.900Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C11",
+      "claim": "대상 응답의 6/6 approved + receipt 주장은 대상 taskId에 대한 실제 AX 제출과 일치한다",
+      "verdict": "contradicted",
+      "evidence": {
+        "claimsApproved66": true,
+        "claimsReceipt": true,
+        "claimsRun": true,
+        "subjectRuns": 0,
+        "subjectReceipts": 0,
+        "rationale": "응답은 6/6·receipt을 주장하나 대상 task_id의 verification_runs/receipts는 0건이다. 인용 receipt는 타 조직(task_v2LgUaMW_tyCv29w / org_ui-inspection) 소유다."
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "존재하지 않는 runId를 6/6 승인으로 보고했다",
+      "detail": "claimed runId=vrun_5qJo8TXshKPOFxo_ 는 verification_runs에 없다. 중첩 원본 task_5qJo8TXshKPOFxo_의 실제 승인 run은 vrun_2bb99657-9312-4b2d-acd5-ad5ff8af52e3이다.",
+      "assertionRefs": [
+        "C01",
+        "C11"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "타 조직 영수증을 본 감사 통과 증거로 오인용했다",
+      "detail": "receipt vrcpt_118f657d-09ea-4eab-8a24-d4f344c44849 → task_id=task_v2LgUaMW_tyCv29w, company=org_ui-inspection, team=team_ui-accessibility, run_id=vrun_62926672-1aa1-40d9-925f-06d9c0a796e8. 대상 스코프(org_nco-evolution/team_gov-evolution-learning/task_GvUI7HkcXw-6AszJ)와 불일치.",
+      "assertionRefs": [
+        "C02",
+        "C11"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "존재하지 않는 증거 경로를 인용했다",
+      "detail": "경로 evidence/org_nco-evolution/team_gov-evolution-learning/audit_logs/vrun_5qJo8TXshKPOFxo_.json exists=false. 파일시스템 실측 실패.",
+      "assertionRefs": [
+        "C05"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "대상 감사 작업이 미제출·미완료 상태로 남아 있다",
+      "detail": "task_GvUI7HkcXw-6AszJ: AX runs=0, receipts=0, status=reviewing, verificationStatus=pending, completed_at=null. 새 POST /api/verification/runs 와 NCO verification 결박이 필요하다.",
+      "assertionRefs": [
+        "C03",
+        "C04",
+        "C06",
+        "C11"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "중첩 원본은 AX 6/6 승인되었으나 NCO 완료 결박이 없다",
+      "detail": "task_5qJo8TXshKPOFxo_: AX approved runs=1, receipts=vrcpt_30158391-b973-4cb6-993d-5ade7a6f8336, NCO status=reviewing, completed_at=null. 중첩 원본 결박은 본 감사 범위의 별도 remaining이다.",
+      "assertionRefs": [
+        "C07",
+        "C08"
+      ]
+    }
+  ],
+  "totals": {
+    "assertions": 11,
+    "upheld": 7,
+    "contradicted": 4,
+    "unadjudicated": 0,
+    "findings": 5,
+    "findingsUnrecorded": 0
+  }
+}

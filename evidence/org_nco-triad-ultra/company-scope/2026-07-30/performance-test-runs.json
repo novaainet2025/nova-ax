@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "producer": "triad-company-scope-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_nco-triad-ultra",
+  "teamId": "company-scope",
+  "testRuns": [
+    {
+      "name": "triad-verification-suite",
+      "command": "npm run test:verification",
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/triad-verification-suite.log",
+      "outputHash": "573f9eaa5965d104b748d2c29d93ebfe7d6958340a2c7ca834fff1a0483f2024",
+      "exitCode": 0,
+      "durationMs": 2179
+    },
+    {
+      "name": "triad-json-work-product-integrity",
+      "command": "node --input-type=module -e \"JSON.parse each of 3 triad json work products\"",
+      "commandHash": "af0868a9c5326cc30fb326600de4cb0186cfe8658c00f8c7c9f4edba1be3366c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/triad-json-integrity-test.log",
+      "outputHash": "62de131259faadaabad027a90e8530ed0d9133fd3d048bee79d39e283fb07896",
+      "exitCode": 0,
+      "durationMs": 63,
+      "targets": [
+        "/Users/nova-ai/project/nco/config/triad-orchestration.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/team_triad-build-verify/2026-07-30/audit-report.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30/team_triad-experience-challenge-approved-run.json"
+      ]
+    }
+  ],
+  "allPassed": true,
+  "observedAt": "2026-07-30T12:15:14.345Z"
+}

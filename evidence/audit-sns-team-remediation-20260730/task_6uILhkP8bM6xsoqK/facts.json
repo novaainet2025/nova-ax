@@ -1,0 +1,185 @@
+{
+  "generatedAt": "2026-07-30T21:01:27.296Z",
+  "producer": "nova-ax-sns-remediation-fact-collector",
+  "source": {
+    "database": "db/nova-ax.db",
+    "mode": "readonly"
+  },
+  "subject": {
+    "taskId": "task_6uILhkP8bM6xsoqK",
+    "companyId": "org_sns-blog",
+    "teamId": "team_sns",
+    "actorId": "antigravity"
+  },
+  "priorRun": {
+    "runId": "vrun_84b981fd-266f-45d4-8b26-9103c1d8a72e",
+    "taskType": "blog",
+    "status": "rejected",
+    "passedInstitutions": 5,
+    "createdAt": "2026-07-30T20:15:09.741Z",
+    "failures": [
+      {
+        "institution": "inspection",
+        "failure": "published content requires a live HTTP artifact"
+      }
+    ],
+    "observedArtifact": {
+      "sha256": "66dd8c5ce44ea21aaa28dbeadb66a4924501c0ecffaad4a603eeacba961c3f61",
+      "byteSize": 2877,
+      "visibleCharacters": 2649,
+      "contentType": "application/octet-stream",
+      "statusCode": 200,
+      "observedAt": "2026-07-30T20:15:09.751Z",
+      "draftSignals": []
+    }
+  },
+  "completionClaims": {
+    "total": 11,
+    "unadjudicated": 11,
+    "records": [
+      {
+        "activityId": "ca77ea09-951b-4829-bb4d-c3d417c2d2ff",
+        "observedAt": "2026-07-30T19:19:05.954Z",
+        "claimant": "hermes",
+        "originalAction": "task_completed",
+        "gateVerdict": "verified completion requires companyId, teamId, receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785439152559",
+        "observedAt": "2026-07-30T19:19:12.559Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785439775229",
+        "observedAt": "2026-07-30T19:29:35.229Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785440376405",
+        "observedAt": "2026-07-30T19:39:36.405Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785440977707",
+        "observedAt": "2026-07-30T19:49:37.707Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785441579384",
+        "observedAt": "2026-07-30T19:59:39.384Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785442311877",
+        "observedAt": "2026-07-30T20:11:51.877Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verification scope registry is not ready",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785442921056",
+        "observedAt": "2026-07-30T20:22:01.056Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785443524549",
+        "observedAt": "2026-07-30T20:32:04.549Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785444130787",
+        "observedAt": "2026-07-30T20:42:10.787Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      },
+      {
+        "activityId": "nco-audit-pending:task_6uILhkP8bM6xsoqK:1785444733447",
+        "observedAt": "2026-07-30T20:52:13.447Z",
+        "claimant": "hermes",
+        "originalAction": "task_complete",
+        "gateVerdict": "verified completion requires receiptId",
+        "receiptId": null,
+        "quarantined": true
+      }
+    ]
+  },
+  "remediationLoop": {
+    "loopId": "vloop_99e5adb6-5d6f-42d6-b4ee-1f8ee4a3a7fb",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "sourceActorId": "antigravity",
+    "originalRunId": "vrun_84b981fd-266f-45d4-8b26-9103c1d8a72e",
+    "actions": [
+      {
+        "id": "vaction_8d45c886c71f462831c17db3dfb303da",
+        "iteration": 1,
+        "institution": "inspection",
+        "failure": "published content requires a live HTTP artifact",
+        "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: published content requires a live HTTP artifact",
+        "pass_criteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+        "evidence_required_json": "[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"]",
+        "priority": "high",
+        "status": "pending",
+        "evidenceRequired": [
+          "directly observed artifact SHA-256",
+          "new inspection result evidence reference"
+        ]
+      }
+    ]
+  },
+  "outstandingScopeRisks": [
+    {
+      "id": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+      "task_id": "sns-blog-publish-358633405030996903-20260730",
+      "source_actor_id": "sns-blog-publisher",
+      "status": "action_required",
+      "current_iteration": 1
+    }
+  ],
+  "classificationDefects": [
+    {
+      "runId": "vrun_84b981fd-266f-45d4-8b26-9103c1d8a72e",
+      "declaredTaskType": "blog",
+      "declaredAsPublishedContent": true,
+      "observedContentType": "application/octet-stream",
+      "observedOverHttp": false,
+      "defect": "audit-record deliverable declared as published web content"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "sentinel": "NOVA-AX-LIVE-PROBE-OK",
+  "prompt": "Reply with exactly NOVA-AX-LIVE-PROBE-OK and nothing else.",
+  "generatedAt": "2026-07-30T15:15:13.566Z",
+  "totals": {
+    "probed": 4,
+    "liveReceipts": 2,
+    "failed": 2
+  },
+  "receipts": [
+    {
+      "selection": "ollama:qwen3:14b",
+      "provider": "ollama",
+      "model": "qwen3:14b",
+      "command": "ollama run qwen3:14b Reply with exactly NOVA-AX-LIVE-PROBE-OK and nothing else.",
+      "spawned": true,
+      "exitCode": null,
+      "timedOut": true,
+      "durationMs": 184165,
+      "sentinelMatched": true,
+      "responseSha256": "3d8ad5e78ba3b9750aa33bc07198763e51309035cfb6fe9d77d753ad4f2cb036",
+      "responseBytes": 22442,
+      "responseExcerpt": "Thinking... Okay, the user wants me to reply with exactly \"NOVA-AX-LIVE-PROBE-OK\" and n\u001b[1D\u001b[K nothing else. Let me make sure I understand the instruction correctly. They\u001b[4D\u001b[K They specified that the response should be that exact string without any ad\u001b[2D\u001b[K additional text or formatting. First, I need to confirm that there's no hidden request or context here. Th\u001b[2D\u001b[K The user might be testing",
+      "observedAt": "2026-07-30T15:10:58.082Z"
+    },
+    {
+      "selection": "opencode/ling-3.0-flash-free",
+      "provider": "opencode",
+      "model": "opencode/ling-3.0-flash-free",
+      "command": "opencode run --pure --model opencode/ling-3.0-flash-free Reply with exactly NOVA-AX-LIVE-PROBE-OK and nothing else.",
+      "spawned": true,
+      "exitCode": null,
+      "timedOut": true,
+      "durationMs": 240575,
+      "sentinelMatched": false,
+      "responseSha256": "6ea2259d400f8d85b37084d3f43bd1ad29f1908f49a20fb11730d985a1602c3f",
+      "responseBytes": 41,
+      "responseExcerpt": "\u001b[0m > build · ling-3.0-flash-free \u001b[0m",
+      "observedAt": "2026-07-30T15:14:59.556Z"
+    },
+    {
+      "selection": "claude-code:haiku",
+      "provider": "claude-code",
+      "model": "haiku",
+      "command": "claude --model haiku --dangerously-skip-permissions -p Reply with exactly NOVA-AX-LIVE-PROBE-OK and nothing else. --output-format text",
+      "spawned": true,
+      "exitCode": 0,
+      "timedOut": false,
+      "durationMs": 8919,
+      "sentinelMatched": true,
+      "responseSha256": "19ab65c2f9f1417741af35532ffaed7cfc37971a94943f1e9de07d3176dcc6ad",
+      "responseBytes": 22,
+      "responseExcerpt": "NOVA-AX-LIVE-PROBE-OK",
+      "observedAt": "2026-07-30T15:15:08.576Z"
+    },
+    {
+      "selection": "cursor-agent:gpt-5.6",
+      "provider": "cursor-agent",
+      "model": "gpt-5.6",
+      "command": "cursor-agent -p --output-format text --mode ask --trust --model gpt-5.6 Reply with exactly NOVA-AX-LIVE-PROBE-OK and nothing else.",
+      "spawned": true,
+      "exitCode": 1,
+      "timedOut": false,
+      "durationMs": 4975,
+      "sentinelMatched": false,
+      "responseSha256": "016e0e3c78d9223600f7bbb06b6da808f1e87ecdd6fd8f9a93c7b2ebbd6791a3",
+      "responseBytes": 4531,
+      "responseExcerpt": "Cannot use this model: gpt-5.6. Available models: auto, gpt-5.3-codex-low, gpt-5.3-codex-low-fast, gpt-5.3-codex, gpt-5.3-codex-fast, gpt-5.3-codex-high, gpt-5.3-codex-high-fast, gpt-5.3-codex-xhigh, gpt-5.3-codex-xhigh-fast, gpt-5.2, cursor-grok-4.5-high, cursor-grok-4.5-high-fast, composer-2.5, claude-opus-5-thinking-high, claude-opus-5-thinking-high-fast, claude-opus-4-8-thinking-high, claude-o",
+      "observedAt": "2026-07-30T15:15:13.566Z"
+    }
+  ]
+}

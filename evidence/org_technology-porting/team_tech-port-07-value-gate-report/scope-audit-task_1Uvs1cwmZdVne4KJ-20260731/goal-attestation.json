@@ -1,0 +1,32 @@
+{
+  "producedBy": "techport07-requirement-adjudicator",
+  "observedAt": "2026-07-31T01:35:00.898Z",
+  "artifactSha256": "27e27bd3e714e1e3fdbf922b7431c217c7d4c36bd02a98569ca4f5297c752ce6",
+  "openFailuresDisclosed": [
+    "OF-1-empty-taskid-poison-group",
+    "OF-2-scope-directive-deadlock",
+    "OF-3-all-time-reception-below-target"
+  ],
+  "requirementChecks": [
+    {
+      "id": "req-charter-port-decision-gate-honoured",
+      "basis": "currentWindow.charterCompliant=4/4",
+      "satisfied": true
+    },
+    {
+      "id": "req-current-window-report-reception-complete",
+      "basis": "currentWindow.received=4/4",
+      "satisfied": true
+    },
+    {
+      "id": "req-agent-protocol-residue-eliminated",
+      "basis": "currentWindow.protocolLeaks=0",
+      "satisfied": true
+    },
+    {
+      "id": "req-open-failures-disclosed-in-artifact",
+      "basis": "artifact contains 3 open-failure ids",
+      "satisfied": true
+    }
+  ]
+}

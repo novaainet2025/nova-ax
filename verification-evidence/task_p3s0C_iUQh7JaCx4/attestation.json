@@ -1,0 +1,65 @@
+{
+  "attestation": "sns-report-evidence-bundle",
+  "producer": "ax-independent-integrity-verifier",
+  "observedAt": "2026-07-31T04:38:56.324Z",
+  "subject": {
+    "ncoTaskId": "task_p3s0C_iUQh7JaCx4",
+    "companyId": "org_sns-blog",
+    "teamId": "team_sns",
+    "workReportId": "wr_4YI-JAnDN_euCbNq",
+    "deliverable": "2026-07-31 오전 업무보고 (SNS 블로그 홍보팀)"
+  },
+  "files": [
+    {
+      "file": "report-snapshot.md",
+      "sha256": "e27da6d433585f2ee695c4b9d3dd60ca444e63cb3969deb55cfa9f801fc8ab9e",
+      "bytes": 7235
+    },
+    {
+      "file": "probe-result.json",
+      "sha256": "15edb5de1c1b8e2fca2d81f336ca9da5c1cc7f18d5e7e63e38a8d8107109f40d",
+      "bytes": 4187
+    },
+    {
+      "file": "regression-guard.json",
+      "sha256": "7300539211eb39f9ff00a45501cba0c4275e4bffec33d159cd8e2dd4e1b8a852",
+      "bytes": 920
+    },
+    {
+      "file": "probe.mjs",
+      "sha256": "7822718d4754dd8e00c592db26a05acf11d6bee9db29da52d6bceb4e4f44f60a",
+      "bytes": 5819
+    },
+    {
+      "file": "regression-guard.mjs",
+      "sha256": "df73a731b55d505f85410605ee4582fc79e7721ef5ce8c13415f8e4d5f8808b4",
+      "bytes": 2753
+    }
+  ],
+  "probeSummary": {
+    "totalChecks": 16,
+    "passedChecks": 16,
+    "identifiersChecked": 9,
+    "fabricatedIdentifiers": 0,
+    "reportSha256": "e27da6d433585f2ee695c4b9d3dd60ca444e63cb3969deb55cfa9f801fc8ab9e",
+    "reportBytes": 7235
+  },
+  "regressionSummary": {
+    "regressionGuardPassed": true,
+    "baseline": {
+      "machineVerifiedClaims": 0,
+      "fabricatedIdentifiers": 0
+    },
+    "current": {
+      "machineVerifiedClaims": 16,
+      "fabricatedIdentifiers": 0
+    }
+  },
+  "openFindings": {
+    "workReportId": "wr_4YI-JAnDN_euCbNq",
+    "workReportStatus": "missed",
+    "sourceTaskStatus": "reviewing",
+    "note": "ingestCompletedReportTasks() (src/core/work-report-scheduler.ts) only auto-submits when the source task is 'completed'; the task is held in 'reviewing' by organizationAuditRequired, so 'missed' is a downstream consequence of the pending audit, not an independent authoring failure."
+  },
+  "status": "final"
+}

@@ -1,0 +1,222 @@
+{
+  "schema": "nova-ax.validation-remediation-audit.v1",
+  "generatedAt": "2026-07-30T12:13:57.647Z",
+  "status": "completed",
+  "scope": {
+    "taskId": "task_wizYO7_5W_d8W6Gs",
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "company-scope",
+    "actorId": "cursor-agent"
+  },
+  "evidence": {
+    "artifactSha256": "5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3",
+    "integrityAttestationSha256": "452273f4d9142b5908a4ddfe9b34a7986522a43a2c6cdef4025efad06b7859fe",
+    "uiInspectionClassificationSha256": "837e1dbd852bb0c203c9da1a5a451c8fffd7cad64df52352535505f998f19a33",
+    "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30"
+  },
+  "verification": {
+    "runId": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_075aee49-f521-4f91-b45f-f295775b19cd",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "c0b64c3bfeea448986fa26a2da030a81f163e689ed02b5138a22fc4e77c73c42"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "dc2d0f13bf30813a1b6f498ee0d2b4289962b3761f3a3d8be3f3bcefdfbff37b",
+          "62de131259faadaabad027a90e8530ed0d9133fd3d048bee79d39e283fb07896"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "7b888e9d2fb4b60e0c9516af0c370cbf917cae88a4c25c765f4c996968f75732"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "445abfb7b95bc411713f8bdef4277fe20103ba3f25e2e15e99b7767635936bbd",
+          "c0b64c3bfeea448986fa26a2da030a81f163e689ed02b5138a22fc4e77c73c42",
+          "432aa96f2d9e915f8d18e45c22d0efe6540741042b501fab77c78112c946bef3",
+          "7b888e9d2fb4b60e0c9516af0c370cbf917cae88a4c25c765f4c996968f75732"
+        ]
+      }
+    ],
+    "persistedRun": {
+      "id": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+      "task_id": "task_wizYO7_5W_d8W6Gs",
+      "company_id": "org_nco-triad-ultra",
+      "team_id": "company-scope",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "064be7939b9334a17880a6592c4b9401e1f9bf88f24fd78e3664f433d93b10bb",
+      "results_json": "[{\"institution\":\"inspection\",\"name\":\"검사기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3\"]},{\"institution\":\"validation\",\"name\":\"검증기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3\"]},{\"institution\":\"measurement\",\"name\":\"실측기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"c0b64c3bfeea448986fa26a2da030a81f163e689ed02b5138a22fc4e77c73c42\"]},{\"institution\":\"performance\",\"name\":\"성능테스트기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"dc2d0f13bf30813a1b6f498ee0d2b4289962b3761f3a3d8be3f3bcefdfbff37b\",\"62de131259faadaabad027a90e8530ed0d9133fd3d048bee79d39e283fb07896\"]},{\"institution\":\"optimization\",\"name\":\"최적화기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"7b888e9d2fb4b60e0c9516af0c370cbf917cae88a4c25c765f4c996968f75732\"]},{\"institution\":\"goal\",\"name\":\"목표달성 체크기관\",\"passed\":true,\"failures\":[],\"evidenceRefs\":[\"445abfb7b95bc411713f8bdef4277fe20103ba3f25e2e15e99b7767635936bbd\",\"c0b64c3bfeea448986fa26a2da030a81f163e689ed02b5138a22fc4e77c73c42\",\"432aa96f2d9e915f8d18e45c22d0efe6540741042b501fab77c78112c946bef3\",\"7b888e9d2fb4b60e0c9516af0c370cbf917cae88a4c25c765f4c996968f75732\"]}]",
+      "created_at": "2026-07-30T12:13:57.625Z",
+      "receipt_id": "vrcpt_075aee49-f521-4f91-b45f-f295775b19cd",
+      "issued_at": "2026-07-30T12:13:57.625Z"
+    }
+  },
+  "remediation": {
+    "loopId": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+    "loopAttempt": {
+      "statusCode": 200,
+      "body": {
+        "loopId": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+        "originalRunId": "vrun_7b8f8f9c-55c2-4324-984c-a2cd30be5145",
+        "taskId": "task_wizYO7_5W_d8W6Gs",
+        "ownerCompanyId": "org_nco-triad-ultra",
+        "ownerTeamId": "company-scope",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+        "createdAt": "2026-07-30T12:05:08.164Z",
+        "updatedAt": "2026-07-30T12:13:57.640Z",
+        "actions": [
+          {
+            "id": "vaction_fb67f56f6cd01616a846fe4c86e6c621",
+            "loopId": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-triad-ultra",
+            "ownerTeamId": "company-scope",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_0b89bcc3-876b-4de0-9843-bbc69a16255f",
+            "loopId": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+            "criteria": [
+              {
+                "actionId": "vaction_fb67f56f6cd01616a846fe4c86e6c621",
+                "evidenceHashes": [
+                  "5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T12:13:57.640Z"
+          }
+        ]
+      }
+    },
+    "persistedLoop": {
+      "id": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+      "original_run_id": "vrun_7b8f8f9c-55c2-4324-984c-a2cd30be5145",
+      "latest_run_id": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+      "task_id": "task_wizYO7_5W_d8W6Gs",
+      "company_id": "org_nco-triad-ultra",
+      "team_id": "company-scope",
+      "source_actor_id": "cursor-agent",
+      "status": "completed",
+      "current_iteration": 1,
+      "max_iterations": 5,
+      "created_at": "2026-07-30T12:05:08.164Z",
+      "updated_at": "2026-07-30T12:13:57.640Z"
+    },
+    "actions": [
+      {
+        "id": "vaction_fb67f56f6cd01616a846fe4c86e6c621",
+        "loop_id": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+        "iteration": 1,
+        "institution": "validation",
+        "failure": "mandatory UI inspection classification is missing",
+        "status": "resolved",
+        "updated_at": "2026-07-30T12:13:57.640Z"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_0b89bcc3-876b-4de0-9843-bbc69a16255f",
+        "loop_id": "vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3",
+        "iteration": 1,
+        "actor_id": "cursor-agent",
+        "run_id": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+        "criteria_json": "[{\"actionId\":\"vaction_fb67f56f6cd01616a846fe4c86e6c621\",\"evidenceHashes\":[\"5b4ba96237f7b5ca29ece4e8438314b084d07b157d829c18a75b1ae0e18470d3\"]}]",
+        "decision": "approved",
+        "created_at": "2026-07-30T12:13:57.640Z"
+      }
+    ]
+  },
+  "completionBinding": {
+    "response": {
+      "statusCode": 200,
+      "body": {
+        "ok": true,
+        "id": "triad-company-audit-complete-42c784f1-d411-465f-b06c-b2410138ab88",
+        "status": "task_complete"
+      }
+    },
+    "receiptConsumption": {
+      "id": "vuse_fb458699-4e6e-4be7-a829-4f1615e9ba65",
+      "receipt_id": "vrcpt_075aee49-f521-4f91-b45f-f295775b19cd",
+      "event_id": "triad-company-audit-complete-42c784f1-d411-465f-b06c-b2410138ab88",
+      "consumed_at": "2026-07-30T12:13:57.644Z"
+    },
+    "activityEvent": {
+      "id": "triad-company-audit-complete-42c784f1-d411-465f-b06c-b2410138ab88",
+      "timestamp": "2026-07-30T12:13:57.642Z",
+      "agent_id": "cursor-agent",
+      "action": "task_complete",
+      "task_id": "task_wizYO7_5W_d8W6Gs",
+      "company_id": "org_nco-triad-ultra",
+      "team_id": "company-scope",
+      "receipt_id": "vrcpt_075aee49-f521-4f91-b45f-f295775b19cd",
+      "result": "success",
+      "metadata_json": "{\"verificationRunId\":\"vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552\",\"remediationLoopId\":\"vloop_71312c12-ed2b-4406-acec-d4e5fde0f2f3\",\"integrityAttestationSha256\":\"452273f4d9142b5908a4ddfe9b34a7986522a43a2c6cdef4025efad06b7859fe\",\"uiInspectionClassificationSha256\":\"837e1dbd852bb0c203c9da1a5a451c8fffd7cad64df52352535505f998f19a33\",\"evidenceDir\":\"/Users/nova-ai/project/nova-ax/evidence/org_nco-triad-ultra/company-scope/2026-07-30\",\"uiInspectionRequired\":false}"
+    }
+  },
+  "remainingFailures": []
+}

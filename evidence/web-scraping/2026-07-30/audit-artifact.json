@@ -1,0 +1,115 @@
+{
+  "schema": "nova-ax.web-scraping-company-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T04:50:00.000Z",
+  "scope": {
+    "companyId": "org_web-scraping",
+    "teamId": "company-scope",
+    "teamName": "NCO Web Scraping Company",
+    "directiveTaskId": "task_mIGtMVmPPE_JzS7m",
+    "directiveId": "vdir_2f065c38-131e-422d-950d-00bae920bb42"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_web-scraping&teamId=company-scope",
+    "observedAt": "2026-07-30T04:39:12.762Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "company-documentation",
+      "path": "/Users/nova-ai/project/nco/docs/web-scraping-company.md",
+      "evidenceTier": "T1",
+      "finding": "7-team pipeline architecture, Scrapling integration, REST API and authorization model documented"
+    },
+    {
+      "type": "company-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-28-NCO-Web-Scraping-Company-오후.md",
+      "evidenceTier": "T1",
+      "finding": "310 tasks/7d, 104 completed, 203 failed (65.5%); team 05 failure concentration 152/169"
+    },
+    {
+      "type": "daily-team-report",
+      "teamId": "team_web-scrape-01-intake-strategy",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-01-intake-strategy-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "7d completion 60.7%; compliance fields unverified; collection approval blocked"
+    },
+    {
+      "type": "daily-team-report",
+      "teamId": "team_web-scrape-02-source-discovery",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-02-source-discovery-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "source URL/API/sitemap mapping unverified per daily report"
+    },
+    {
+      "type": "daily-team-report",
+      "teamId": "team_web-scrape-05-data-analysis",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-05-data-analysis-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "7d completion 11.6%; 152 failure tasks; raw record metadata missing"
+    },
+    {
+      "type": "daily-team-report",
+      "teamId": "team_web-scrape-06-verification-quality",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-06-verification-quality-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "7d completion 72.0%; agent state cross-source conflict unverified"
+    },
+    {
+      "type": "implementation",
+      "path": "/Users/nova-ai/project/nco/src/services/webScrapingService.ts",
+      "evidenceTier": "T1",
+      "finding": "Scrapling-backed extraction service with authorization gate"
+    },
+    {
+      "type": "test-suite",
+      "path": "/Users/nova-ai/project/nco/src/services/webScrapingService.test.ts",
+      "evidenceTier": "T1",
+      "finding": "unit tests for web scraping service"
+    }
+  ],
+  "crossValidationFindings": {
+    "companyFailureRate": {
+      "observed": true,
+      "totalTasks7d": 310,
+      "failedTasks7d": 203,
+      "failureRate": 65.5,
+      "primaryContributor": "team_web-scrape-05-data-analysis",
+      "contributorFailures": 152,
+      "source": "2026-07-28-NCO-Web-Scraping-Company-오후.md"
+    },
+    "team05DataGap": {
+      "observed": true,
+      "completionRate7d": 11.6,
+      "missingFields": ["requestedUrl", "finalUrl", "httpStatus", "collectedAt", "engine"],
+      "source": "team_web-scrape-05-data-analysis-2026-07-30.md"
+    },
+    "complianceGateStatus": {
+      "observed": true,
+      "collectionApproved": false,
+      "reason": "permit, robots.txt, terms, privacy fields unverified",
+      "source": "team_web-scrape-01-intake-strategy-2026-07-30.md"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Company-scope had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, deliverable file paths, and artifact hashes collected independently"
+    }
+  ]
+}

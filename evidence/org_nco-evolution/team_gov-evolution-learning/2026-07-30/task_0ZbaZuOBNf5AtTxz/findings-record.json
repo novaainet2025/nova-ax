@@ -1,0 +1,85 @@
+{
+  "producer": "nova-ax-audit-finding-recorder",
+  "observedAt": "2026-07-30T21:37:13.061Z",
+  "findingCount": 3,
+  "findings": [
+    {
+      "id": "F-01",
+      "title": "The report quarantined a verified outcome that the ledger records in full",
+      "boundAssertions": [
+        "C17",
+        "C18",
+        "C19"
+      ],
+      "evidence": {
+        "run": {
+          "id": "vrun_b8513ba6-d86c-4d06-be97-cc425946fb64",
+          "task_id": "task__IhkK9T9s085QlyT",
+          "actor_id": "cursor-agent",
+          "status": "approved",
+          "passed_institutions": 6,
+          "created_at": "2026-07-30T10:51:36.198Z"
+        },
+        "receipt": {
+          "id": "vrcpt_dd571d8c-9535-4b72-bbab-dd31e964f53c",
+          "task_id": "task__IhkK9T9s085QlyT",
+          "run_id": "vrun_b8513ba6-d86c-4d06-be97-cc425946fb64",
+          "actor_id": "cursor-agent",
+          "issued_at": "2026-07-30T10:51:36.198Z"
+        },
+        "consumption": [
+          {
+            "id": "vuse_390b22e5-9782-4c3d-8695-b8d892d52fc1",
+            "receipt_id": "vrcpt_dd571d8c-9535-4b72-bbab-dd31e964f53c",
+            "event_id": "c0542a0d-6dde-48ce-bbc0-807da0170508",
+            "consumed_at": "2026-07-30T10:51:36.209Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F-02",
+      "title": "The team aggregates the report was handed match the ledger at neither bound of its execution window",
+      "boundAssertions": [
+        "C20",
+        "C21"
+      ],
+      "evidence": {
+        "boundedTo": {
+          "open": "2026-07-30T18:01:04.000Z",
+          "close": "2026-07-30T21:36:14.000Z"
+        },
+        "total": {
+          "atOpen": 26,
+          "atClose": 39
+        },
+        "completed": {
+          "atOpen": 19,
+          "atClose": 23
+        },
+        "failed": {
+          "atOpen": 3,
+          "atClose": 5
+        }
+      }
+    },
+    {
+      "id": "F-03",
+      "title": "The previous cycle's open item is still open: an approved run whose receipt no completion event has spent",
+      "boundAssertions": [],
+      "evidence": {
+        "task": "task_5qJo8TXshKPOFxo_",
+        "unconsumedReceipts": [
+          {
+            "id": "vrcpt_30158391-b973-4cb6-993d-5ade7a6f8336",
+            "task_id": "task_5qJo8TXshKPOFxo_",
+            "actor_id": "ollama",
+            "issued_at": "2026-07-30T19:02:04.789Z"
+          }
+        ],
+        "ncoStatus": "reviewing",
+        "verificationStatus": "pending"
+      }
+    }
+  ]
+}

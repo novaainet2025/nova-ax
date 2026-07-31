@@ -1,0 +1,39 @@
+{
+  "check": "blogger-api-permalink-writability",
+  "producer": "nova-ax-remediation-auditor",
+  "machineProduced": true,
+  "source": "https://www.googleapis.com/discovery/v1/apis/blogger/v3/rest",
+  "discoveryRevision": "20260723",
+  "postUrlSchema": {
+    "type": "string",
+    "description": "The URL where this Post is displayed."
+  },
+  "methodParameters": {
+    "insert": [
+      "blogId",
+      "fetchBody",
+      "fetchImages",
+      "isDraft"
+    ],
+    "update": [
+      "blogId",
+      "fetchBody",
+      "fetchImages",
+      "maxComments",
+      "postId",
+      "publish",
+      "revert"
+    ],
+    "patch": [
+      "blogId",
+      "fetchBody",
+      "fetchImages",
+      "maxComments",
+      "postId",
+      "publish",
+      "revert"
+    ]
+  },
+  "customPermalinkParameterExposed": false,
+  "conclusion": "Blogger API v3 exposes no request field or parameter for setting a custom permalink; Post.url is display-only output. Slug change is not reachable from any API path."
+}

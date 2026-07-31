@@ -1,0 +1,84 @@
+{
+  "cases": [
+    {
+      "case": "unmodified-report",
+      "exitCode": 0,
+      "expected": "exit 0 / PASS",
+      "kind": "positive-control",
+      "ok": true,
+      "verdict": "PASS"
+    },
+    {
+      "case": "current.total",
+      "exitCode": 1,
+      "expected": "exit 1 / mismatch on current.total",
+      "flagged": [
+        "current.total: db=16 report=99.0"
+      ],
+      "kind": "mutation",
+      "ok": true,
+      "verdict": "FAIL"
+    },
+    {
+      "case": "current.completed",
+      "exitCode": 1,
+      "expected": "exit 1 / mismatch on current.completed",
+      "flagged": [
+        "current.completed: db=12 report=15.0"
+      ],
+      "kind": "mutation",
+      "ok": true,
+      "verdict": "FAIL"
+    },
+    {
+      "case": "current.failed_like",
+      "exitCode": 1,
+      "expected": "exit 1 / mismatch on current.failed_like",
+      "flagged": [
+        "current.failed_like: db=4 report=0.0"
+      ],
+      "kind": "mutation",
+      "ok": true,
+      "verdict": "FAIL"
+    },
+    {
+      "case": "current.reports_submitted",
+      "exitCode": 1,
+      "expected": "exit 1 / mismatch on current.reports_submitted",
+      "flagged": [
+        "current.reports_submitted: db=7 report=99.0"
+      ],
+      "kind": "mutation",
+      "ok": true,
+      "verdict": "FAIL"
+    },
+    {
+      "case": "baseline.completion_pct",
+      "exitCode": 1,
+      "expected": "exit 1 / mismatch on baseline.completion_pct",
+      "flagged": [
+        "baseline.completion_pct: db=69.2 report=42.0"
+      ],
+      "kind": "mutation",
+      "ok": true,
+      "verdict": "FAIL"
+    },
+    {
+      "case": "baseline.total",
+      "exitCode": 1,
+      "expected": "exit 1 / mismatch on baseline.total",
+      "flagged": [
+        "baseline.total: db=13 report=88.0"
+      ],
+      "kind": "mutation",
+      "ok": true,
+      "verdict": "FAIL"
+    }
+  ],
+  "casesPassed": 7,
+  "casesTotal": 7,
+  "report": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+  "reportUnmodifiedAfterRun": true,
+  "verdict": "PASS",
+  "verifier": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/claim-verifier.py"
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "producer": "company-scope-goal-verifier",
+  "evidenceKind": "independent_verifier",
+  "machineProduced": true,
+  "independence": "re-reads and re-hashes every evidence file from disk before binding",
+  "companyId": "org_sns-blog",
+  "teamId": "company-scope",
+  "taskId": "task_jFQCfn9jJluzvOBl",
+  "artifactSha256": "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e",
+  "bindings": [
+    {
+      "id": "company-scope-live-publication-surface",
+      "statement": "all 11 probed company artifacts answer HTTP 2xx without noindex",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+      ],
+      "evidenceResolvedOnDisk": true,
+      "evidenceFiles": [
+        "live-surface-observation.json"
+      ]
+    },
+    {
+      "id": "company-scope-verification-kpi-improvement",
+      "statement": "every declared KPI meets target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+      ],
+      "evidenceResolvedOnDisk": true,
+      "evidenceFiles": [
+        "company-kpi-measurement.json"
+      ]
+    },
+    {
+      "id": "company-scope-executed-test-evidence",
+      "statement": "the Nova-AX verification gate suite ran to completion with exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8"
+      ],
+      "evidenceResolvedOnDisk": true,
+      "evidenceFiles": [
+        "performance-test-run.json"
+      ]
+    },
+    {
+      "id": "company-scope-regression-free",
+      "statement": "no previously approved company task regressed and no metric went backwards",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+      ],
+      "evidenceResolvedOnDisk": true,
+      "evidenceFiles": [
+        "optimization-regression-guard.json"
+      ]
+    }
+  ],
+  "allRequirementsBoundToVerifiedEvidence": true,
+  "observedAt": "2026-07-30T04:54:55.079Z"
+}

@@ -1,0 +1,220 @@
+{
+    "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+    "originalRunId": "vrun_0dae6040-83cc-49a6-8591-fa1adb8d5e32",
+    "taskId": "pub_358633405030996903",
+    "ownerCompanyId": "org_sns-blog",
+    "ownerTeamId": "team_content-quality",
+    "actorId": "sys_auto",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "createdAt": "2026-07-30T03:27:13.702Z",
+    "updatedAt": "2026-07-30T03:27:13.702Z",
+    "actions": [
+        {
+            "id": "vaction_45b0e3c45a96e6a73c1642580f00f01b",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "goal",
+            "failure": "provenance is required",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: provenance is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "requirement evidence SHA-256",
+                "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_51156a8eff9a5a68c6b3149e0e021808",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "measurement",
+            "failure": "content_quality_score: evidence is not independently produced",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_35f8957394e71c7037cd81f8aa0797fc",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "measurement",
+            "failure": "content_quality_score: evidence is not machine-produced",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: evidence is not machine-produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_d19d07af643d0330eeec597f6d01d506",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "measurement",
+            "failure": "content_quality_score: invalid observedAt",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content_quality_score: invalid observedAt",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_0588fc45cb090c507390260f43bdf672",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "optimization",
+            "failure": "invalid optimization evidence hash",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_f511041d356944d213bfbffdc4d44670",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "optimization",
+            "failure": "provenance is required",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: provenance is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_c605ec68aaa0793892786340eb125ee0",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_26de5af462ac9f1c55eed29bcef6a523",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "performance",
+            "failure": "at least one executed test is required",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "test output SHA-256",
+                "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_d36715cf9bef2cffcb6cfc108d57f905",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "evidence is not independently produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_bad2ddad1fc5693859f8b109525fd098",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "evidence is not machine-produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not machine-produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_2eb6cb04387a45457ff923701330d302",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "invalid evidence hash",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+        },
+        {
+            "id": "vaction_3e6324073e9207ee05fa46a5c79ff8b3",
+            "loopId": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "ownerCompanyId": "org_sns-blog",
+            "ownerTeamId": "team_content-quality",
+            "institution": "validation",
+            "failure": "invalid observedAt",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid observedAt",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+        }
+    ],
+    "attempts": []
+}

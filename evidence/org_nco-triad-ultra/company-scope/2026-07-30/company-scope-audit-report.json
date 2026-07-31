@@ -1,0 +1,288 @@
+{
+  "schemaVersion": 1,
+  "auditType": "nova-ax-company-scope-six-institution-audit",
+  "status": "final",
+  "commander": "Supreme Verification Commander",
+  "scope": {
+    "companyId": "org_nco-triad-ultra",
+    "teamId": "company-scope",
+    "scopeType": "company",
+    "teams": [
+      "team_triad-command-judge",
+      "team_triad-build-verify",
+      "team_triad-experience-challenge"
+    ]
+  },
+  "directive": {
+    "taskId": "task_wizYO7_5W_d8W6Gs",
+    "directiveId": "vdir_d566aa31-3330-4560-9c40-5f8a057c6848"
+  },
+  "startedAt": "2026-07-30T12:15:12.006Z",
+  "completedAt": "2026-07-30T12:15:14.352Z",
+  "evidencePolicy": "machine evidence only; work reports, self-reported scores, and natural-language claims are excluded from the evidence set",
+  "workProductSurface": {
+    "declaredCount": 7,
+    "presentAndNonEmptyCount": 7,
+    "draftFlaggedCount": 0,
+    "byTeam": [
+      {
+        "teamId": "team_triad-command-judge",
+        "count": 1,
+        "bytes": 993
+      },
+      {
+        "teamId": "team_triad-build-verify",
+        "count": 2,
+        "bytes": 12136
+      },
+      {
+        "teamId": "team_triad-experience-challenge",
+        "count": 1,
+        "bytes": 2311
+      },
+      {
+        "teamId": "company-scope",
+        "count": 3,
+        "bytes": 13809
+      }
+    ],
+    "evidenceSha256": "f012e274a0e9ab3eabb6301d92f945e0bfa0acbb822d64c59c18850c78af1ab7"
+  },
+  "companyKpis": {
+    "metrics": [
+      {
+        "name": "triad_company_work_products_reobserved",
+        "unit": "artifacts",
+        "baseline": 0,
+        "current": 7,
+        "target": 7,
+        "direction": "higher_is_better",
+        "sampleSize": 7,
+        "source": "filesystem re-observation (sha256 recomputed per file)",
+        "delta": 7,
+        "targetMet": true
+      },
+      {
+        "name": "triad_company_completed_tasks",
+        "unit": "tasks",
+        "baseline": 61,
+        "current": 67,
+        "target": 61,
+        "direction": "higher_is_better",
+        "sampleSize": 67,
+        "source": "nco.db tasks (teams team_triad-command-judge, team_triad-build-verify, team_triad-experience-challenge)",
+        "delta": 6,
+        "targetMet": true
+      },
+      {
+        "name": "triad_company_task_failures_24h",
+        "unit": "tasks",
+        "baseline": 0,
+        "current": 0,
+        "target": 0,
+        "direction": "lower_is_better",
+        "sampleSize": 45,
+        "source": "nco.db tasks, rolling 24h vs prior 24h window",
+        "delta": 0,
+        "targetMet": true
+      },
+      {
+        "name": "triad_company_submitted_work_reports",
+        "unit": "reports",
+        "baseline": 33,
+        "current": 41,
+        "target": 33,
+        "direction": "higher_is_better",
+        "sampleSize": 41,
+        "source": "nco.db work_reports (submission state only, bodies not used as evidence)",
+        "delta": 8,
+        "targetMet": true
+      },
+      {
+        "name": "triad_company_approved_team_audits",
+        "unit": "runs",
+        "baseline": 0,
+        "current": 2,
+        "target": 2,
+        "direction": "higher_is_better",
+        "sampleSize": 2,
+        "source": "nova-ax.db verification_runs (team scope, approved 6/6)",
+        "delta": 2,
+        "targetMet": true
+      }
+    ],
+    "approvedTeamRunCount": 2,
+    "evidenceSha256": "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+  },
+  "executedTests": {
+    "runs": [
+      {
+        "name": "triad-verification-suite",
+        "exitCode": 0,
+        "durationMs": 2179
+      },
+      {
+        "name": "triad-json-work-product-integrity",
+        "exitCode": 0,
+        "durationMs": 63
+      }
+    ],
+    "evidenceSha256": "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1"
+  },
+  "verificationPosture": {
+    "activeScopes": [
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "company-scope",
+        "team_name": "NCO Triad Ultra Performance Company",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      },
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "team_triad-build-verify",
+        "team_name": "Triad Build & Verify",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      },
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "team_triad-command-judge",
+        "team_name": "Triad Command & Judge",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      },
+      {
+        "company_id": "org_nco-triad-ultra",
+        "team_id": "team_triad-experience-challenge",
+        "team_name": "Triad Experience Challenge",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T12:11:16.902Z"
+      }
+    ],
+    "priorVerificationRuns": [
+      {
+        "id": "vrun_3e5b8d52-3782-4aea-9438-9d96facacd39",
+        "task_id": "task_wizYO7_5W_d8W6Gs",
+        "team_id": "company-scope",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T12:15:07.746Z"
+      },
+      {
+        "id": "vrun_2e1ab858-ec83-44bd-9be9-dad0607ed330",
+        "task_id": "task_wizYO7_5W_d8W6Gs",
+        "team_id": "company-scope",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T12:14:53.831Z"
+      },
+      {
+        "id": "vrun_ab453f1b-47a8-4a01-b398-a95d14a7b552",
+        "task_id": "task_wizYO7_5W_d8W6Gs",
+        "team_id": "company-scope",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T12:13:57.625Z"
+      },
+      {
+        "id": "vrun_7b8f8f9c-55c2-4324-984c-a2cd30be5145",
+        "task_id": "task_wizYO7_5W_d8W6Gs",
+        "team_id": "company-scope",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-07-30T12:05:08.162Z"
+      },
+      {
+        "id": "vrun_23ce75e1-461e-49c7-8d37-b6b6c90f36bd",
+        "task_id": "task_wDTvWo6OrBVEIiZP",
+        "team_id": "team_triad-build-verify",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T06:36:03.021Z"
+      },
+      {
+        "id": "vrun_f003a582-3940-4c52-abcc-68b5756cc44d",
+        "task_id": "task_iHg_Nl9p62dNCZJj",
+        "team_id": "team_triad-experience-challenge",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T05:04:32.512Z"
+      }
+    ],
+    "openRemediationLoops": [],
+    "consumedCompletionReceipts": 4,
+    "approvedTeamRuns": [
+      {
+        "id": "vrun_23ce75e1-461e-49c7-8d37-b6b6c90f36bd",
+        "task_id": "task_wDTvWo6OrBVEIiZP",
+        "team_id": "team_triad-build-verify",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T06:36:03.021Z",
+        "receipt_id": "vrcpt_66053d76-ec1c-4b61-bbed-3a7b6adc8e67"
+      },
+      {
+        "id": "vrun_f003a582-3940-4c52-abcc-68b5756cc44d",
+        "task_id": "task_iHg_Nl9p62dNCZJj",
+        "team_id": "team_triad-experience-challenge",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T05:04:32.512Z",
+        "receipt_id": "vrcpt_2163146b-a4fe-4d04-9092-76728720095f"
+      }
+    ]
+  },
+  "regressionGuard": {
+    "passed": true,
+    "regressedTasks": [],
+    "evidenceSha256": "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5"
+  },
+  "requirements": [
+    {
+      "id": "triad-company-scope-work-products-observed",
+      "statement": "all 7 declared company work products are present, non-empty, and free of draft markers on direct re-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f012e274a0e9ab3eabb6301d92f945e0bfa0acbb822d64c59c18850c78af1ab7"
+      ]
+    },
+    {
+      "id": "triad-company-scope-kpi-targets-met",
+      "statement": "every declared company KPI meets its target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      ]
+    },
+    {
+      "id": "triad-company-scope-executed-test-evidence",
+      "statement": "both executed company-scope tests returned exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "9c5c00aa39106c7f9c2f072f1667ae0cce6588d806518eef4c1a4ca0549b97a1"
+      ]
+    },
+    {
+      "id": "triad-company-scope-regression-free",
+      "statement": "no approval regression, no negative KPI delta, no 24h failure increase",
+      "satisfied": true,
+      "evidenceHashes": [
+        "40cbfe621f479f8331417c5c44ef32917ede846682c2a904979f73a86299e6c5"
+      ]
+    },
+    {
+      "id": "triad-company-scope-team-audits-present",
+      "statement": "at least 2 team-level 6/6 approved verification runs exist for this company in AX_DB",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5858317ef6e56fc64691126b6ebbbfb5f74e12ad47a8503b293b7838ff5bc63a"
+      ]
+    }
+  ],
+  "overallMachineVerdict": "all-requirements-met"
+}

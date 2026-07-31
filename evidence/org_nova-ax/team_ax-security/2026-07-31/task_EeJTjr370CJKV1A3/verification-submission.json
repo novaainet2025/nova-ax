@@ -1,0 +1,177 @@
+{
+  "taskId": "task_EeJTjr370CJKV1A3",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-security",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-security/2026-07-31/task_EeJTjr370CJKV1A3/audit-artifact.json",
+    "expectedSha256": "df464cad94ea9c60f41cf23410e493cbdb591a87695597cdfa856128700a6254",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "df464cad94ea9c60f41cf23410e493cbdb591a87695597cdfa856128700a6254",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ax-security-independent-attester-20260731",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:46:11.846Z",
+      "evidenceHash": "6216c6f0ff9c03a08211640f4527e0fc6fd13265d1d4838d07e7db5b437af07f"
+    }
+  },
+  "measurements": [
+    {
+      "name": "security-deliverables-cataloged",
+      "unit": "files",
+      "baseline": 0,
+      "current": 15,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 15,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "ax-security-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:46:35.324Z",
+        "evidenceHash": "bf7424ecda3f8d313e482cd1de17ad00ecd2e6fe5c371e6e39a552e442c56eeb"
+      }
+    },
+    {
+      "name": "security-reports-cataloged",
+      "unit": "reports",
+      "baseline": 0,
+      "current": 7,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "ax-security-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:46:35.324Z",
+        "evidenceHash": "bf7424ecda3f8d313e482cd1de17ad00ecd2e6fe5c371e6e39a552e442c56eeb"
+      }
+    },
+    {
+      "name": "security-runner-reports-cataloged",
+      "unit": "reports",
+      "baseline": 0,
+      "current": 7,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "ax-security-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:46:35.324Z",
+        "evidenceHash": "bf7424ecda3f8d313e482cd1de17ad00ecd2e6fe5c371e6e39a552e442c56eeb"
+      }
+    },
+    {
+      "name": "open-remediation-loops",
+      "unit": "loops",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "ax-security-state-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:46:35.324Z",
+        "evidenceHash": "bf7424ecda3f8d313e482cd1de17ad00ecd2e6fe5c371e6e39a552e442c56eeb"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 23478,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "934467b509ed4715b5f42e240eff974808b524e8b7e920b65e7a39273685a563",
+      "provenance": {
+        "kind": "ci",
+        "producer": "ax-security-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:46:35.324Z",
+        "evidenceHash": "afc76cd6f69acb32e4664ac325e245cbbcbf4f52fb9d5e139689647717976fe6"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "967e1a4e9405b03d2763f6af8a107bd165ede46d5e2dcf0eaa53e4aeb8834e58",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "ax-security-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:46:35.324Z",
+      "evidenceHash": "967e1a4e9405b03d2763f6af8a107bd165ede46d5e2dcf0eaa53e4aeb8834e58"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-direct-observation",
+      "satisfied": true,
+      "evidenceHashes": [
+        "df464cad94ea9c60f41cf23410e493cbdb591a87695597cdfa856128700a6254",
+        "6216c6f0ff9c03a08211640f4527e0fc6fd13265d1d4838d07e7db5b437af07f"
+      ]
+    },
+    {
+      "id": "independent-integrity-match",
+      "satisfied": true,
+      "evidenceHashes": [
+        "df464cad94ea9c60f41cf23410e493cbdb591a87695597cdfa856128700a6254",
+        "6216c6f0ff9c03a08211640f4527e0fc6fd13265d1d4838d07e7db5b437af07f"
+      ]
+    },
+    {
+      "id": "security-deliverables-cataloged",
+      "satisfied": true,
+      "evidenceHashes": [
+        "df464cad94ea9c60f41cf23410e493cbdb591a87695597cdfa856128700a6254",
+        "bf7424ecda3f8d313e482cd1de17ad00ecd2e6fe5c371e6e39a552e442c56eeb"
+      ]
+    },
+    {
+      "id": "verification-suite-executed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "934467b509ed4715b5f42e240eff974808b524e8b7e920b65e7a39273685a563",
+        "afc76cd6f69acb32e4664ac325e245cbbcbf4f52fb9d5e139689647717976fe6"
+      ]
+    },
+    {
+      "id": "no-open-remediation-loops",
+      "satisfied": true,
+      "evidenceHashes": [
+        "df464cad94ea9c60f41cf23410e493cbdb591a87695597cdfa856128700a6254",
+        "bf7424ecda3f8d313e482cd1de17ad00ecd2e6fe5c371e6e39a552e442c56eeb"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ax-security-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:46:35.324Z",
+      "evidenceHash": "03915199a009386b79513ad4a79442cdd4558473d56c42f32daec4dbc521b38b"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: final JSON audit artifact for security team; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "ax-security-artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:46:35.324Z",
+      "evidenceHash": "e92509bfada3ac9b29598e0420639435594df663da55620503e0191c7698d924"
+    }
+  }
+}

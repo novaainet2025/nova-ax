@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "monitor",
+  "producer": "codex-work-report-compliance-meter",
+  "machineProduced": true,
+  "metric": {
+    "name": "daily_work_report_compliance_percent",
+    "unit": "percent",
+    "baseline": 83.33333333333334,
+    "current": 100,
+    "target": 100,
+    "direction": "higher_is_better",
+    "sampleSize": 2,
+    "baselineWindow": {
+      "startDate": "2026-07-24",
+      "endDateExclusive": "2026-07-30",
+      "totalReports": 12,
+      "submittedReports": 10,
+      "missedReports": 2
+    },
+    "currentWindow": {
+      "date": "2026-07-30",
+      "totalReports": 2,
+      "submittedReports": 2,
+      "missedReports": 0,
+      "lateReports": 0,
+      "pendingReports": 0
+    },
+    "improvementPercentagePoints": 16.666666666666657,
+    "targetMet": true
+  },
+  "observedAt": "2026-07-30T14:17:41.753Z"
+}

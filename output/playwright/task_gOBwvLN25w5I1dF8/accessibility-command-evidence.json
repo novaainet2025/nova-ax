@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "producer": "node-command-evidence-capture",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T18:02:37.676Z",
+  "completedAt": "2026-07-30T18:02:37.868Z",
+  "cwd": "/Users/nova-ai/project/nova-ax",
+  "command": "node",
+  "args": [
+    "scripts/audit-ui-accessibility.mjs",
+    "dist/dashboard/public/index.html",
+    "output/playwright/task_gOBwvLN25w5I1dF8/accessibility-dist-final.json"
+  ],
+  "commandText": "node scripts/audit-ui-accessibility.mjs dist/dashboard/public/index.html output/playwright/task_gOBwvLN25w5I1dF8/accessibility-dist-final.json",
+  "commandHash": "32f76a5572aabccb2845e70854d5827829450a319e5c217577c89a4cd9bf5a5e",
+  "exitCode": 0,
+  "signal": null,
+  "durationMs": 191,
+  "outputHash": "c7cb404cf34634e9ba61be93a88ff2464ea1c9b9f2c81e7cea96b60e7383df61",
+  "stdout": "{\n  \"schemaVersion\": 1,\n  \"tool\": \"nova-ax-static-accessibility-audit\",\n  \"producer\": \"node-static-a11y-audit\",\n  \"artifactPath\": \"/Users/nova-ai/project/nova-ax/dist/dashboard/public/index.html\",\n  \"artifactSha256\": \"ad8fe61d14641c7bfb79e467738b0c9e0e08f43f73c8e93c8d074463dd46115f\",\n  \"observedAt\": \"2026-07-30T18:02:37.845Z\",\n  \"durationMs\": 6,\n  \"sampleSize\": 12,\n  \"passed\": 12,\n  \"failed\": 0,\n  \"score\": 100,\n  \"target\": 100,\n  \"checks\": [\n    {\n      \"id\": \"document-language\",\n      \"passed\": true,\n      \"evidence\": \"html[lang]\"\n    },\n    {\n      \"id\": \"document-title\",\n      \"passed\": true,\n      \"evidence\": \"non-empty <title>\"\n    },\n    {\n      \"id\": \"responsive-viewport\",\n      \"passed\": true,\n      \"evidence\": \"meta[name=viewport]\"\n    },\n    {\n      \"id\": \"primary-landmarks\",\n      \"passed\": true,\n      \"evidence\": \"headers=1; mains=1\"\n    },\n    {\n      \"id\": \"named-complementary-landmarks\",\n      \"passed\": true,\n      \"evidence\": \"asides=2; unnamed=0\"\n    },\n    {\n      \"id\": \"skip-navigation\",\n      \"passed\": true,\n      \"evidence\": \"skip link bound to #main-content\"\n    },\n    {\n      \"id\": \"form-control-labels\",\n      \"passed\": true,\n      \"evidence\": \"controls=2; unlabeled=0\"\n    },\n    {\n      \"id\": \"button-accessible-names\",\n      \"passed\": true,\n      \"evidence\": \"buttons=10; unnamed=0\"\n    },\n    {\n      \"id\": \"custom-control-keyboard-support\",\n      \"passed\": true,\n      \"evidence\": \"clickHandlers=12; inaccessible=0\"\n    },\n    {\n      \"id\": \"visible-keyboard-focus\",\n      \"passed\": true,\n      \"evidence\": \"focus-visible style present and outline-none absent\"\n    },\n    {\n      \"id\": \"tab-semantics\",\n      \"passed\": true,\n      \"evidence\": \"mainTabButtons=3\"\n    },\n    {\n      \"id\": \"single-page-heading\",\n      \"passed\": true,\n      \"evidence\": \"h1=1\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

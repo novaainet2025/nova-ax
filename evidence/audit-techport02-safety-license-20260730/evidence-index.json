@@ -1,0 +1,83 @@
+{
+  "producer": "techport02-safety-license-evidence-collector",
+  "observedAt": "2026-07-30T09:43:19.042Z",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-02-safety-license",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/audit-techport02-safety-license-20260730/team-scope-evidence.json",
+    "sha256": "5382ef3f787e1985ce291c77f8c421cdce2e3c70982870f35428640566dc5d7c",
+    "byteSize": 10617
+  },
+  "metrics": {
+    "charterTaskSuccessRatePct": {
+      "baseline": 15.22,
+      "current": 90.91,
+      "target": 80,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "basis": "completed/(completed+terminal-failed) over 72h, verification-directive tasks excluded and individually disclosed"
+    },
+    "controlPlaneFailureCount": {
+      "baseline": 39,
+      "current": 1,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 13,
+      "basis": "explicit auditable error-string predicate; every matched string is listed in the breakdown"
+    },
+    "charterWorkProductFailureCount": {
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "charter failures that do NOT match the control-plane predicate — genuine work-product defects"
+    },
+    "workReportSubmissionRatePct": {
+      "baseline": 100,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "basis": "(submitted+late)/(submitted+late+missed+pending) over 4d"
+    },
+    "reportProvenanceConformancePct": {
+      "baseline": 85.71,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "basis": "share of 7d reports whose body is byte-traceable to a real completed NCO task"
+    }
+  },
+  "regressionGuard": {
+    "passed": true,
+    "sha256": "ea44595799b835a7fbfabb3fc4dbf31e06eb205674c390aab7560956617c145f"
+  },
+  "testRuns": [
+    {
+      "name": "techport02-report-provenance",
+      "exitCode": 0,
+      "durationMs": 971,
+      "commandHash": "27782f31a095fe62156bdf835153c2007dbfb01aab7fb5915cf1b5a17e3edff8",
+      "outputHash": "9d1021e7e6bba9dcfb1b8a49f93a43b31e95f5c0e459d3508c867d223f2f8f92",
+      "stdoutBytes": 8393
+    },
+    {
+      "name": "techport02-negative-control",
+      "exitCode": 0,
+      "durationMs": 259,
+      "commandHash": "27782f31a095fe62156bdf835153c2007dbfb01aab7fb5915cf1b5a17e3edff8",
+      "outputHash": "3407d7150af0c8c82aea2d388db8faa55202b690a5c50c11135ecf0448b71ae0",
+      "stdoutBytes": 9664
+    }
+  ],
+  "claimSummary": {
+    "totalReports": 14,
+    "traced": 14,
+    "untraceable": 0,
+    "controlDetected": 2
+  },
+  "declaredGoalsMet": true,
+  "openFindingCount": 5
+}

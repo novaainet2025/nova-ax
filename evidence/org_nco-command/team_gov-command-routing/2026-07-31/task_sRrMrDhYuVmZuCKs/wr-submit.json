@@ -1,0 +1,64 @@
+{
+  "httpStatus": 200,
+  "response": {
+    "report": {
+      "id": "wr_zoHgds4njFqTRNn2",
+      "reportDate": "2026-07-31",
+      "reportSlot": "am",
+      "subjectKind": "team",
+      "subjectId": "team_gov-command-routing",
+      "subjectName": "Orchestrator and Adaptive Routing",
+      "organizationId": "org_nco-command",
+      "organizationName": "NCO Executive Command and Orchestration Company",
+      "teamId": "team_gov-command-routing",
+      "teamName": "Orchestrator and Adaptive Routing",
+      "orgRootId": "org_nova-ax",
+      "orgParentId": "org_nco-command",
+      "orgPath": "nova-ax/nco-command/gov-command-routing",
+      "orgDepth": 2,
+      "unitLevel": "team",
+      "sourceTaskId": "task_sRrMrDhYuVmZuCKs",
+      "status": "submitted",
+      "dueAt": "2026-07-31T02:30:00.000Z",
+      "submittedAt": "2026-07-31T03:45:09.434Z",
+      "latenessMinutes": 76,
+      "title": "2026년 7월 31일 오전 업무보고",
+      "bodyMd": "# 2026년 7월 31일 오전 업무보고\n\n## 핵심 업무 현황\n\n당일 수행 내역을 직접 식별할 수 있는 자료는 제공되지 않았습니다. 따라서 최근 7일 재조회 기준으로 현황을 보고합니다.\n\n- 전체 31건 중 완료 21건, 실패성 9건, 진행 1건이며 완료율은 67.7%입니다.\n- 업무보고 제출은 9건으로 확인되었습니다.\n- 제공 수치는 SQLite 재조회 시점의 최신 값이며, 이전 재시도 및 대체 경로의 실패도 반영되어 있습니다.\n\n## 배차 성과 현황\n\n- `opencode/code`: 실행 26건, 성공률 80.8%, 평균 품질 68.47, 평균 소요 시간 33,154.73밀리초입니다.\n- `codex/code`: 실행 15건, 성공률 46.7%, 평균 품질 46.27, 평균 소요 시간 46,602.67밀리초입니다.\n- `opencode/design`: 실행 1건, 성공률 100.0%, 평균 품질 82.57, 평균 소요 시간 50,112밀리초입니다.\n- `hermes`의 코드·설계·조사·검토·검증·화면 역할은 총 20건 실행되었으며, 제공된 역할별 성공률과 평균 품질은 모두 0으로 집계되었습니다.\n\n## 진행 이슈\n\n- 실패성 작업 9건의 개별 원인, 대상 역할, 재시도 여부는 제공 자료만으로 확인할 수 없습니다.\n- `codex/code`는 `opencode/code`보다 성공률과 평균 품질이 낮고 평균 소요 시간이 더 길게 집계되어, 배차 조건의 재확인이 필요합니다.\n- `hermes`의 제공 역할별 성과가 모두 0으로 집계되어 있어, 해당 역할의 실행 결과와 측정 기준을 우선 확인해야 합니다.\n- 비용, 위험도, 가용성, 회로차단 상태, 시간 제한, 대체 경로 및 중단 조건의 실제 값은 제공되지 않아 현재 상태를 확인할 수 없습니다.\n\n## 다음 액션\n\n- 실패성 9건의 역할·프로바이더·실패 원인·재시도 결과를 수집해 배차 기준에 반영합니다.\n- `hermes` 역할별 0 집계의 원인과 측정 데이터 누락 여부를 확인합니다.\n- 역할·역량·최근 성과·비용·위험·가용성 자료를 최신화하고, 지휘·구현·최종 검증 주체의 분리 여부를 점검합니다.\n- 배차별 회로차단, 시간 제한, 대체 경로 및 중단 조건의 설정값과 실제 작동 결과를 추가 수집합니다.",
+      "summaryJson": {
+        "sourceTaskId": "task_sRrMrDhYuVmZuCKs",
+        "sourceStatus": "reviewing",
+        "responseBytes": 2294,
+        "was_missed": true,
+        "resubmittedFromProbe": true,
+        "evidenceTier": 1,
+        "actorId": "cursor-agent",
+        "note": "bodyMd taken from NCO tasks.response of sourceTaskId (T1)"
+      },
+      "createdAt": "2026-07-30 23:28:36",
+      "updatedAt": "2026-07-31 03:45:09"
+    }
+  },
+  "summary": {
+    "httpStatus": 200,
+    "report": {
+      "id": "wr_zoHgds4njFqTRNn2",
+      "status": "submitted",
+      "bodyLen": 1109,
+      "submittedAt": "2026-07-31T03:45:09.434Z",
+      "latenessMinutes": 76,
+      "summaryJson": {
+        "sourceTaskId": "task_sRrMrDhYuVmZuCKs",
+        "sourceStatus": "reviewing",
+        "responseBytes": 2294,
+        "was_missed": true,
+        "resubmittedFromProbe": true,
+        "evidenceTier": 1,
+        "actorId": "cursor-agent",
+        "note": "bodyMd taken from NCO tasks.response of sourceTaskId (T1)"
+      },
+      "rawKeys": [
+        "report"
+      ]
+    }
+  }
+}

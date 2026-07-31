@@ -1,0 +1,33 @@
+{
+  "producedBy": "techport07-regression-guard",
+  "observedAt": "2026-07-31T01:35:00.898Z",
+  "method": "per-KPI delta against the baseline window plus exit-code check on both probes",
+  "deltas": [
+    {
+      "name": "charter-port-decision-compliance-rate",
+      "delta": 90,
+      "direction": "higher_is_better"
+    },
+    {
+      "name": "work-report-reception-rate-current-window",
+      "delta": 20,
+      "direction": "higher_is_better"
+    },
+    {
+      "name": "agent-protocol-residue-rate",
+      "delta": 20,
+      "direction": "lower_is_better"
+    }
+  ],
+  "probeExitCodes": [
+    {
+      "name": "charter-gate-probe",
+      "exitCode": 0
+    },
+    {
+      "name": "ledger-invariant-probe",
+      "exitCode": 0
+    }
+  ],
+  "regressionGuardPassed": true
+}

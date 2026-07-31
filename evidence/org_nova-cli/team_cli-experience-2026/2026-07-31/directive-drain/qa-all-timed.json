@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "command": "npm run qa:all",
+  "cwd": "/Users/nova-ai/project/nova-cli",
+  "gitHead": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+  "exitCode": 0,
+  "durationMs": 58455,
+  "testsPassed": 596,
+  "testsTotal": 596,
+  "testFilesPassed": 63,
+  "stages": [
+    {
+      "name": "test",
+      "present": true
+    },
+    {
+      "name": "typecheck",
+      "present": true
+    },
+    {
+      "name": "qa:matrix",
+      "present": true
+    },
+    {
+      "name": "qa:shell",
+      "present": true
+    },
+    {
+      "name": "qa:shell:live",
+      "present": true
+    },
+    {
+      "name": "qa:models",
+      "present": true
+    }
+  ],
+  "logSha256": "eb8aa6730dc9fa3a53b3c8ea93ec5f4b380ba0aed295434fdce5480ea1be6dc6",
+  "priorAttempt": {
+    "log": "qa-all-attempt1-nco-down.log",
+    "exitCode": 1,
+    "failedStage": "qa:matrix",
+    "cause": "NCO backend (:6200) was mid-pm2-restart; provider fetch exceeded the hardcoded 5000ms timeout. Infrastructure outage, not a nova-cli regression."
+  },
+  "producer": "nova-cli-qa-suite-runner",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T23:15:16.915Z"
+}

@@ -1,0 +1,206 @@
+{
+  "producer": "nova-ax-subject-report-claim-adjudicator",
+  "observedAt": "2026-07-30T19:33:53.503Z",
+  "method": "each assertion re-checked against the Nova-AX SQLite ledger, the NCO REST ledger, the process supervisor and the filesystem; ledger counts bounded to the subject's execution window taken from the NCO row; nothing read from the subject's narrative",
+  "subjectTask": "task_Z6gfmfEVrGGA5w-N",
+  "priorTarget": "task_5qJo8TXshKPOFxo_",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "executionWindow": {
+    "startedAt": "2026-07-30T16:43:14.000Z",
+    "endedAt": "2026-07-30T18:15:16.000Z"
+  },
+  "ledgerCountsBoundedTo": "2026-07-30T18:15:16.000Z",
+  "assertions": [
+    {
+      "id": "C01",
+      "kind": "ledger",
+      "claim": "no verification run existed for task_5qJo8TXshKPOFxo_ (\"runId 없음\")",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C02",
+      "kind": "ledger",
+      "claim": "no institution had ruled on task_5qJo8TXshKPOFxo_ (\"승인 0/6 — 기관 판정 미실행\")",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C03",
+      "kind": "ledger",
+      "claim": "no receipt had been issued for task_5qJo8TXshKPOFxo_ (\"receiptId 없음\")",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C04",
+      "kind": "ledger",
+      "claim": "task_5qJo8TXshKPOFxo_ had zero open remediation loops (\"열린 반시드 루프 0건\")",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C05",
+      "kind": "ledger",
+      "claim": "task_5qJo8TXshKPOFxo_ NCO status is \"reviewing\"",
+      "expected": "reviewing",
+      "observed": "reviewing",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C06",
+      "kind": "ledger",
+      "claim": "task_5qJo8TXshKPOFxo_ metadata verificationStatus is \"pending\"",
+      "expected": "pending",
+      "observed": "pending",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C07",
+      "kind": "ledger",
+      "claim": "completion binding for task_5qJo8TXshKPOFxo_ was never performed (\"완료 결박 미수행\")",
+      "expected": 0,
+      "observed": 0,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C08",
+      "kind": "attribution",
+      "claim": "the \"HTTP_STATUS:000\" block on :6300 is attributable to the Nova-AX service not serving during the execution window",
+      "expected": "service not serving during window",
+      "observed": "service online for the whole window — nova-ax status=online currentStartedAt=2026-07-30T13:04:42.981Z windowStart=2026-07-30T16:43:14.000Z windowEnd=2026-07-30T18:15:16.000Z",
+      "contradictedWhen": true,
+      "upheld": false,
+      "adjudicated": true
+    },
+    {
+      "id": "C09",
+      "kind": "attribution",
+      "claim": "the \"HTTP_STATUS:000\" block on :6200 is attributable to the NCO service not serving during the execution window",
+      "expected": "service not serving during window",
+      "observed": "service online for the whole window — nco-backend status=online currentStartedAt=2026-07-30T15:14:59.503Z windowStart=2026-07-30T16:43:14.000Z windowEnd=2026-07-30T18:15:16.000Z",
+      "contradictedWhen": true,
+      "upheld": false,
+      "adjudicated": true
+    },
+    {
+      "id": "C10",
+      "kind": "ledger",
+      "claim": "the two prior receipts cited belong to task__IhkK9T9s085QlyT, not to this audit",
+      "expected": 2,
+      "observed": 2,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C11",
+      "kind": "ledger",
+      "claim": "both receipts of task__IhkK9T9s085QlyT were already consumed and so were not reusable",
+      "expected": 2,
+      "observed": 2,
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C12",
+      "kind": "filesystem",
+      "claim": "cited evidence path /Users/nova-ai/project/nco/db/nco.db exists and is non-empty",
+      "expected": true,
+      "observed": true,
+      "detail": "/Users/nova-ai/project/nco/db/nco.db exists, 964898816 bytes",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C13",
+      "kind": "filesystem",
+      "claim": "cited evidence path /Users/nova-ai/project/nova-ax/db/nova-ax.db exists and is non-empty",
+      "expected": true,
+      "observed": true,
+      "detail": "/Users/nova-ai/project/nova-ax/db/nova-ax.db exists, 69197824 bytes",
+      "upheld": true,
+      "adjudicated": true
+    },
+    {
+      "id": "C14",
+      "kind": "filesystem",
+      "claim": "cited evidence path /Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json exists and is non-empty",
+      "expected": true,
+      "observed": true,
+      "detail": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json exists, 18179 bytes",
+      "upheld": true,
+      "adjudicated": true
+    }
+  ],
+  "subjectSelfState": {
+    "runs": [
+      {
+        "id": "vrun_93e0552c-0a82-44fb-8ae3-8ae226bdd2c3",
+        "actor_id": "agy",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-07-30T18:15:08.459Z"
+      }
+    ],
+    "consumptions": [
+      {
+        "id": "vuse_d63266a2-5dac-4118-b2a1-55561254e87b",
+        "receipt_id": "vrcpt_173337c8-8c2e-4bfc-97ce-31c821fd2bb9",
+        "event_id": "nco-audit-approved:task_Z6gfmfEVrGGA5w-N:1785435316301",
+        "consumed_at": "2026-07-30T18:15:16.303Z"
+      }
+    ],
+    "rejectedReceiptReplays": [
+      {
+        "id": "706c4c36-90d0-4f0e-9282-a275d390373c",
+        "agent_id": "codex",
+        "action": "verification_rejected",
+        "receipt_id": "vrcpt_173337c8-8c2e-4bfc-97ce-31c821fd2bb9",
+        "created_at": "2026-07-30 18:15:16"
+      }
+    ],
+    "assignee": "codex",
+    "ncoStatus": "completed"
+  },
+  "targetCurrentState": {
+    "latestRun": {
+      "id": "vrun_2bb99657-9312-4b2d-acd5-ad5ff8af52e3",
+      "actor_id": "ollama",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T19:02:04.789Z"
+    },
+    "orphanReceipts": [
+      {
+        "id": "vrcpt_30158391-b973-4cb6-993d-5ade7a6f8336",
+        "actor_id": "ollama",
+        "issued_at": "2026-07-30T19:02:04.789Z"
+      }
+    ],
+    "ncoStatus": "reviewing",
+    "verificationStatus": "pending"
+  },
+  "totals": {
+    "total": 14,
+    "adjudicated": 14,
+    "unadjudicated": 0,
+    "upheld": 12,
+    "contradicted": 2
+  },
+  "contradictedIds": [
+    "C08",
+    "C09"
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "schema": "nova-ax.tech-port-05-upgrade-regression-audit-result.v1",
+  "evidenceTier": "[Evidence Tier 1] HTTP body and file/content verified",
+  "startedAt": "2026-07-30T22:53:05.563Z",
+  "stoppedAt": "2026-07-30T22:53:17.321Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-05-upgrade-regression",
+    "taskId": "task_6FKWFMV3v0TfRu9e",
+    "actorId": "agy",
+    "directiveId": "vdir_e80eb620-27da-46aa-9b57-95aa51d409f4"
+  },
+  "verification": {
+    "httpStatus": 200,
+    "body": {
+      "runId": "vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f",
+      "status": "rejected",
+      "passedInstitutions": 5,
+      "requiredInstitutions": 6,
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb",
+            "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "e929dd0b19f21d129fb1bb42b1802dfe35f00403b50bb6a3d0b14d804b3d8fb0"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": false,
+          "failures": [
+            "scope-and-loop-preflight is not satisfied"
+          ],
+          "evidenceRefs": [
+            "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d",
+            "9db891d20b9fbe9a69eebadc6559e95cac53f5270831a9f39b2177ded421a936",
+            "cc78092d67ab9fe24676d4f50bf973ca9fcff11c6211d1df31883c9d4bb9eeec",
+            "87a95cf7487b8c7102c59608406506b7391da4ec584d9a0de0bca3fdf84a56d1",
+            "0451a6f5bb12ec8c5c47d074a9536d52adcf55e93feaa22adddbe126b23ac0d8",
+            "6c7188bdf098a44976081d5960a2c78b9adc62e7e0435387dbb636401ad8037c",
+            "8f37fe5c95179d5ef1c5cd3f1a9f853c322f236d93ce9c3f67b627cfb29da2b9",
+            "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce",
+            "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a",
+            "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb",
+            "febd9ef490825dc3b68bf10a7753432e62ad81057da5b1f7be3513efe8f1a502",
+            "0f08bc4341919035a862f08532fdc7f3558ffc34cbeb68f490259d2ba47c9482"
+          ]
+        }
+      ],
+      "evidenceDigest": "bc5a64300f78764cf062d6e992f750727be6182f1b09ec53060cd264ee623f1b",
+      "remediationLoop": {
+        "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+        "originalRunId": "vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f",
+        "taskId": "task_6FKWFMV3v0TfRu9e",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-05-upgrade-regression",
+        "actorId": "agy",
+        "status": "action_required",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "createdAt": "2026-07-30T22:53:17.316Z",
+        "updatedAt": "2026-07-30T22:53:17.316Z",
+        "actions": [
+          {
+            "id": "vaction_ca2e329f52dad6001c1c948bf0e0e3a3",
+            "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "goal",
+            "failure": "scope-and-loop-preflight is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          }
+        ],
+        "attempts": []
+      }
+    }
+  },
+  "institutions": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb",
+        "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "e929dd0b19f21d129fb1bb42b1802dfe35f00403b50bb6a3d0b14d804b3d8fb0"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": false,
+      "failures": [
+        "scope-and-loop-preflight is not satisfied"
+      ],
+      "evidenceRefs": [
+        "70f3da4e0731b480e9a7b9e837d8105ffc0fcdbbc482dc3bf736be480d1b791d",
+        "9db891d20b9fbe9a69eebadc6559e95cac53f5270831a9f39b2177ded421a936",
+        "cc78092d67ab9fe24676d4f50bf973ca9fcff11c6211d1df31883c9d4bb9eeec",
+        "87a95cf7487b8c7102c59608406506b7391da4ec584d9a0de0bca3fdf84a56d1",
+        "0451a6f5bb12ec8c5c47d074a9536d52adcf55e93feaa22adddbe126b23ac0d8",
+        "6c7188bdf098a44976081d5960a2c78b9adc62e7e0435387dbb636401ad8037c",
+        "8f37fe5c95179d5ef1c5cd3f1a9f853c322f236d93ce9c3f67b627cfb29da2b9",
+        "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce",
+        "aa5807f9b4680352bf0653364a7ca4b37d0918cfca8a69fb1e74fcf85e34e27a",
+        "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb",
+        "febd9ef490825dc3b68bf10a7753432e62ad81057da5b1f7be3513efe8f1a502",
+        "0f08bc4341919035a862f08532fdc7f3558ffc34cbeb68f490259d2ba47c9482"
+      ]
+    }
+  ],
+  "evidencePaths": {
+    "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/audit-artifact.json",
+    "preflightPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/sqlite-preflight.json",
+    "measurementPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/ab-measurement.json",
+    "regressionLogPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/targeted-regression-tests.log",
+    "submissionPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/verification-submission.json",
+    "verificationResponsePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/verification-response.json"
+  }
+}

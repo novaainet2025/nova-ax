@@ -1,0 +1,44 @@
+{
+  "producer": "kd-qh-audit3-closeout-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T10:56:56.570Z",
+  "testRuns": [
+    {
+      "name": "kd-qh-receipt-signature-recompute",
+      "exitCode": 0,
+      "durationMs": 116,
+      "command": "recompute the receipt HMAC from the signing secret and compare with the stored signature",
+      "commandHash": "9d8b8de6f11771a72240152131299dda2cec28d0bceadd8d8233d998d330630e",
+      "outputHash": "4edef320d4ec83230f7c4ad6bfd6609b8608d38c031d2873c4fba063e52a4715",
+      "logFile": "kd-qh-receipt-signature-recompute.log"
+    },
+    {
+      "name": "kd-qh-receipt-single-use",
+      "exitCode": 0,
+      "durationMs": 93,
+      "command": "assert the replay of the consumed receipt was rejected and left exactly one consumption row",
+      "commandHash": "9a6d05ed44c3327eed52c37c022331ed38354707772326dd6b538dc4cfce2ad6",
+      "outputHash": "e269c4093ae1246cb282011515ed332941e4ca3eee8b240c65d68ccffea386b7",
+      "logFile": "kd-qh-receipt-single-use.log"
+    },
+    {
+      "name": "kd-qh-completion-event-bound",
+      "exitCode": 0,
+      "durationMs": 123,
+      "command": "assert the completion event is recorded with the receipt and linked by a consumption row",
+      "commandHash": "1f07e9b1d65dfa9bbab7eaf82f2828ad853741fa2b62c9fb128783c72b9c8ca3",
+      "outputHash": "162656fe16bd6f930fdafe7253f9f8f5f3510dc4693f670aa8e08f4b3259b614",
+      "logFile": "kd-qh-completion-event-bound.log"
+    },
+    {
+      "name": "kd-qh-run-six-of-six-in-db",
+      "exitCode": 0,
+      "durationMs": 199,
+      "command": "assert the stored run row itself records six passing institutions with no failures",
+      "commandHash": "226a6de3ba30077380f8cb62d4259d7c4617cb181a5be7987ac4ffece6a654a6",
+      "outputHash": "a0ff066ffb0f84bb49f38e8a910b61730bfe4b842fcf8652b2caa4cc1ce32325",
+      "logFile": "kd-qh-run-six-of-six-in-db.log"
+    }
+  ]
+}

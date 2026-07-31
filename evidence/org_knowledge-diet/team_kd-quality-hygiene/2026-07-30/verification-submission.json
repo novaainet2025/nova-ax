@@ -1,0 +1,257 @@
+{
+  "taskId": "task_kd-qh-audit-2026-07-30",
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_knowledge-diet/team_kd-quality-hygiene/2026-07-30/team-scope-audit-report.json",
+    "expectedSha256": "9a3a89018e574d59569518f6ffcd6573549979c9f44f04465978899162e7e9bd",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "9a3a89018e574d59569518f6ffcd6573549979c9f44f04465978899162e7e9bd",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-qh-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:12:09.670Z",
+      "evidenceHash": "3c994f2c36523b4f2647836d0ca5b37ce79e2eedf555a4ad5d61a2b7d8ea5129"
+    }
+  },
+  "measurements": [
+    {
+      "name": "kd_qh_work_products_reobserved",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    },
+    {
+      "name": "kd_qh_completed_tasks",
+      "unit": "tasks",
+      "baseline": 12,
+      "current": 13,
+      "target": 12,
+      "direction": "higher_is_better",
+      "sampleSize": 13,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    },
+    {
+      "name": "kd_qh_submitted_work_reports",
+      "unit": "reports",
+      "baseline": 6,
+      "current": 8,
+      "target": 6,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    },
+    {
+      "name": "kd_qh_approved_verification_runs",
+      "unit": "runs",
+      "baseline": 0,
+      "current": 4,
+      "target": 0,
+      "direction": "higher_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    },
+    {
+      "name": "kd_qh_missing_report_slots",
+      "unit": "slots",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    },
+    {
+      "name": "kd_qh_unsuperseded_task_failures",
+      "unit": "tasks",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    },
+    {
+      "name": "kd_qh_deliverable_stub_markers",
+      "unit": "files",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-kpi-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.099Z",
+        "evidenceHash": "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "kd-qh-deliverable-structure",
+      "exitCode": 0,
+      "durationMs": 45,
+      "commandHash": "923bd2c88c27459b39d81dbf02b2aac80ab3a024ecefed82e70bbb45d4787d0a",
+      "outputHash": "879b853e0bae0ba51fd9c0686d5992e4cb92150dc48462b75fc3fd17d2d7aca2",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.284Z",
+        "evidenceHash": "8cbe70880e97806cd646838c26af05f2394e5168261c91db3a457438d6a87d8a"
+      }
+    },
+    {
+      "name": "kd-qh-report-task-linkage",
+      "exitCode": 0,
+      "durationMs": 60,
+      "commandHash": "c1a98e7ea03c7a320307e8abcd10d73bbee197454ec703971b5aec9801c8c070",
+      "outputHash": "89fffc80a3618abeb8b6970772d36544d37d8ad7a2fff60728905efe6940a149",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.284Z",
+        "evidenceHash": "8cbe70880e97806cd646838c26af05f2394e5168261c91db3a457438d6a87d8a"
+      }
+    },
+    {
+      "name": "kd-qh-duplicate-hygiene",
+      "exitCode": 0,
+      "durationMs": 77,
+      "commandHash": "bf1244edd168141d7282adcec2b0f0f168075c7da03daa6188ad64e6eae5c09c",
+      "outputHash": "8ad384f2d8005c6b073f1a930910f126863e86b65a0175fa1afffd8ec549d3d5",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-qh-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:11:35.284Z",
+        "evidenceHash": "8cbe70880e97806cd646838c26af05f2394e5168261c91db3a457438d6a87d8a"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "7b25efb71525452b1c99dae9b990c8a833e24ea96bd782129346f29e821b220a",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "kd-qh-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:11:35.289Z",
+      "evidenceHash": "7b25efb71525452b1c99dae9b990c8a833e24ea96bd782129346f29e821b220a"
+    }
+  },
+  "requirements": [
+    {
+      "id": "kd-qh-work-products-observed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "fda3b16899e7d27c7ad2a88afd7d8b6fc76277d32bf275e777a687d969258e27"
+      ]
+    },
+    {
+      "id": "kd-qh-kpi-targets-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      ]
+    },
+    {
+      "id": "kd-qh-executed-test-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8cbe70880e97806cd646838c26af05f2394e5168261c91db3a457438d6a87d8a"
+      ]
+    },
+    {
+      "id": "kd-qh-failures-superseded",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7b25efb71525452b1c99dae9b990c8a833e24ea96bd782129346f29e821b220a",
+        "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f"
+      ]
+    },
+    {
+      "id": "kd-qh-regression-free",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7b25efb71525452b1c99dae9b990c8a833e24ea96bd782129346f29e821b220a"
+      ]
+    },
+    {
+      "id": "kd-qh-no-open-remediation-loop",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5bc68dcf8c4949ccf1585ed4e0f0308013b8d545894fabdb05e86f88afe3f65f",
+        "7b25efb71525452b1c99dae9b990c8a833e24ea96bd782129346f29e821b220a"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-qh-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:12:09.695Z",
+      "evidenceHash": "e067c672fed85095de38f27628a3729f5f8f01270199abe783b779006a09663d"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The team-scope audit artifact is a non-interactive JSON evidence report with no rendered user interface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-qh-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:12:09.670Z",
+      "evidenceHash": "fda3b16899e7d27c7ad2a88afd7d8b6fc76277d32bf275e777a687d969258e27"
+    }
+  }
+}

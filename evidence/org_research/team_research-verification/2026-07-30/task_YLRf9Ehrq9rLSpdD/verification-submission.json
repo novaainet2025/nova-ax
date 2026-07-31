@@ -1,0 +1,191 @@
+{
+  "taskId": "task_YLRf9Ehrq9rLSpdD",
+  "companyId": "org_research",
+  "teamId": "team_research-verification",
+  "actorId": "claude-code",
+  "taskType": "audit",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-verification/2026-07-30/task_YLRf9Ehrq9rLSpdD/audit-artifact.json",
+    "expectedSha256": "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "openssl-dgst-sha256-independent-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:22:27.054Z",
+      "evidenceHash": "d57dea1261d426699a6bce4381b2354957a9d740a42705a016e0069d171f03b5"
+    }
+  },
+  "measurements": [
+    {
+      "name": "audited_report_claims_machine_adjudicated_pct",
+      "unit": "percent",
+      "baseline": 0,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-research-verification-claim-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:21:13.866Z",
+        "evidenceHash": "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0"
+      }
+    },
+    {
+      "name": "evidence_bundle_binding_defect_classes",
+      "unit": "count",
+      "baseline": 20,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-research-verification-claim-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:21:13.866Z",
+        "evidenceHash": "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0"
+      }
+    },
+    {
+      "name": "open_remediation_loops_in_scope",
+      "unit": "count",
+      "baseline": 5,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-research-verification-claim-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:21:13.866Z",
+        "evidenceHash": "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "independent-claim-reverification-harness",
+      "exitCode": 0,
+      "durationMs": 500,
+      "commandHash": "b1016d358182fef80926b7430117b1758e217f06cc269d9c605a3c092790812d",
+      "outputHash": "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-claim-reverification-harness",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:22:27.054Z",
+        "evidenceHash": "5ca17272f814b2d7e4089710b24236e3ca0f8b3771c9e8601eec142112fcea38"
+      }
+    },
+    {
+      "name": "typescript-noemit-regression-guard",
+      "exitCode": 0,
+      "durationMs": 4170,
+      "commandHash": "81940cc0844279f0d90d852e821a172d335ba1f607826deed7dfcc0ce2bbd8d3",
+      "outputHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": {
+        "kind": "ci",
+        "producer": "npx-tsc-noemit-regression-guard",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T20:22:27.054Z",
+        "evidenceHash": "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f",
+    "provenance": {
+      "kind": "ci",
+      "producer": "npx-tsc-noemit-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:22:27.054Z",
+      "evidenceHash": "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-audited-report-claims-machine-adjudicated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5f85ec6a7657d0fb2053b58deb3af3c9760c5f70eb2eb580f660d2b5650e685d",
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0"
+      ]
+    },
+    {
+      "id": "req-unsubstantiated-claims-enumerated-with-counter-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5f85ec6a7657d0fb2053b58deb3af3c9760c5f70eb2eb580f660d2b5650e685d",
+        "f12b40ee92de0a6f27b2be76d4e46613f24a84b6532f16b0a983890160050c46"
+      ]
+    },
+    {
+      "id": "req-audited-task-completion-binding-confirmed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1c187b78bb2d11a8233c41b3c658c328564e502bda31845c599694c5e430ed55",
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691"
+      ]
+    },
+    {
+      "id": "req-no-open-remediation-loop-in-scope",
+      "satisfied": true,
+      "evidenceHashes": [
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691"
+      ]
+    },
+    {
+      "id": "req-evidence-bundle-defect-classes-eliminated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "65ad04729e6e33f667145030af67a1394d0fc57bcce4ba57f578cf846644e6e0",
+        "1c187b78bb2d11a8233c41b3c658c328564e502bda31845c599694c5e430ed55"
+      ]
+    },
+    {
+      "id": "req-independent-reverification-harness-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7040ef2f4e71a1b5710e19a4be5608be38ce5be1358155020373ee6839e87691",
+        "5ca17272f814b2d7e4089710b24236e3ca0f8b3771c9e8601eec142112fcea38"
+      ]
+    },
+    {
+      "id": "req-no-type-regression",
+      "satisfied": true,
+      "evidenceHashes": [
+        "791c81e9c0977c30e9796e918546d8cfd2e0c6e1d35625ad7bc6ca803d014a8f",
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-research-verification-goal-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:21:13.866Z",
+      "evidenceHash": "a3dc330f9392b93fd1cbba94dee774165f6fc74e03f5d828e9191392d68a97b0"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited deliverable is a non-interactive JSON audit record read from disk; it exposes no rendered user interface surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "independent-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T20:22:27.054Z",
+      "evidenceHash": "a61b5a68e90ffa94204648e0574594b7403302db994d4a5caed1754c20789e7e"
+    }
+  }
+}

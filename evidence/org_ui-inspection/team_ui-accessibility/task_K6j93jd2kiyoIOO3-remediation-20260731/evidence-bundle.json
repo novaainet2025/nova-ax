@@ -1,0 +1,141 @@
+{
+  "schema": "nova-ax.independent-evidence-bundle/v1",
+  "purpose": "remediation-for-open-loop",
+  "generatedAt": "2026-07-31T04:23:59.911Z",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-accessibility",
+  "subjectTaskId": "task_K6j93jd2kiyoIOO3",
+  "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+  "collectorProducers": [
+    "sqlite3-cli",
+    "node-crypto",
+    "shasum-256"
+  ],
+  "subjectTask": {
+    "id": "task_K6j93jd2kiyoIOO3",
+    "status": "reviewing",
+    "assigned_to": "hermes",
+    "team_id": "team_ui-accessibility",
+    "response_bytes": 1010,
+    "created_at": "2026-07-31 02:18:06",
+    "updated_at": "2026-07-31 04:17:01",
+    "completed_at": null
+  },
+  "actualTaskResponse": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-accessibility/task_K6j93jd2kiyoIOO3-remediation-20260731/actual-task-response.md",
+    "bytes": 1739,
+    "sha256": "9a2c3db687b2dfc74fdba7085614021b9e072203aec5236f7305ce3880d32227"
+  },
+  "workReportObligation": {
+    "report": {
+      "id": "wr_2iYppPPAH5DnmN2W",
+      "organization_id": "org_ui-inspection",
+      "team_id": "team_ui-accessibility",
+      "status": "late",
+      "due_at": "2026-07-31T02:30:00.000Z",
+      "submitted_at": "2026-07-31T04:22:37.569Z",
+      "title": "접근성·사용성 검사팀 업무보고 — 2026-07-31 AM",
+      "body_bytes": 583,
+      "updated_at": "2026-07-31 04:22:37"
+    },
+    "received": true
+  },
+  "openLoop": {
+    "id": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+    "original_run_id": "vrun_bec6a121-ad9b-4ced-9cb9-cf188a660f13",
+    "task_id": "task_K6j93jd2kiyoIOO3",
+    "source_actor_id": "codex",
+    "status": "action_required",
+    "current_iteration": 1,
+    "max_iterations": 5,
+    "latest_run_id": null,
+    "created_at": "2026-07-31T03:14:21.554Z",
+    "updated_at": "2026-07-31T03:14:21.554Z"
+  },
+  "priorRuns": [
+    {
+      "id": "vrun_bec6a121-ad9b-4ced-9cb9-cf188a660f13",
+      "actor_id": "codex",
+      "status": "rejected",
+      "passed_institutions": 4,
+      "created_at": "2026-07-31T03:14:21.507Z"
+    }
+  ],
+  "scope": {
+    "company_id": "org_ui-inspection",
+    "team_id": "team_ui-accessibility",
+    "team_name": "접근성·사용성 검사팀",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-31T04:22:50.982Z"
+  },
+  "factualChecks": {
+    "subjectExists": true,
+    "actualResponsePresent": true,
+    "workReportReceived": true,
+    "openLoopIsActionRequired": true,
+    "openLoopActorIsCodex": true
+  },
+  "executions": [
+    {
+      "name": "nco subject task row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nco/db/nco.db -json SELECT id, status, assigned_to, team_id, length(coalesce(response,'')) AS response_bytes,\n      created_at, updated_at, completed_at\n   FROM tasks WHERE id='task_K6j93jd2kiyoIOO3'",
+      "exitCode": 0,
+      "durationMs": 40,
+      "commandHash": "820e28db03c3463ca708dd02d26a2365b5186c4fb1eacaf19f4c0dc834b22bec",
+      "outputHash": "2f2008b89a5f4497381d3b1be262c84860ed0dce200be3c0db06d372a7233b05",
+      "outputBytes": 223,
+      "observedAt": "2026-07-31T04:23:59.841Z"
+    },
+    {
+      "name": "nco work report obligation row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nco/db/nco.db -json SELECT id, organization_id, team_id, status, due_at, submitted_at, title,\n      length(coalesce(body_md,'')) AS body_bytes, updated_at\n   FROM work_reports WHERE id='wr_2iYppPPAH5DnmN2W'",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "c9c4a8a340cbe9c85197d95b8b4fa56154af37609f90deaddc4bb5b22c4d1a84",
+      "outputHash": "016eca9ec4824ac429c71123d87558560a1fbcf329b4bb1469e9bf2c77184cd6",
+      "outputBytes": 321,
+      "observedAt": "2026-07-31T04:23:59.869Z"
+    },
+    {
+      "name": "nova ax open remediation loop row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT id, original_run_id, task_id, source_actor_id, status,\n      current_iteration, max_iterations, latest_run_id, created_at, updated_at\n   FROM verification_loops WHERE id='vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6'",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "da5d342af1bc05dc1c1d3a0d2019ba5a4496e45b03e574ddc22bdeef3623c71b",
+      "outputHash": "89d1b5d0208e28d87dbf8825973c685ef3acef2a350da8ea54dcae5de6bea67c",
+      "outputBytes": 345,
+      "observedAt": "2026-07-31T04:23:59.874Z"
+    },
+    {
+      "name": "nova ax prior verification runs for subject",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT id, actor_id, status, passed_institutions, created_at\n   FROM verification_runs WHERE task_id='task_K6j93jd2kiyoIOO3' ORDER BY created_at",
+      "exitCode": 0,
+      "durationMs": 23,
+      "commandHash": "9b404da9a6bce90c2729f78d41bc9e060e3cb969ddc4cdcff959280106c74a42",
+      "outputHash": "61c8034280485960d9b49446d2db8d4e58f84260eee08b6bc09635b5aad0887e",
+      "outputBytes": 156,
+      "observedAt": "2026-07-31T04:23:59.897Z"
+    },
+    {
+      "name": "nova ax verification scope row",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db -json SELECT company_id, team_id, team_name, active, source, last_seen_at\n   FROM verification_scopes\n   WHERE company_id='org_ui-inspection' AND team_id='team_ui-accessibility'",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "c08a624ff83dcc2b6f462ba8553581d246f2babc125b5b9196a6fef87943fdb8",
+      "outputHash": "d33debe97e1e542bf6436cabfe4940e6eabddc384f9bb9bb26a84f1e07b415bf",
+      "outputBytes": 184,
+      "observedAt": "2026-07-31T04:23:59.903Z"
+    },
+    {
+      "name": "nco subject task response",
+      "commandLine": "/usr/bin/sqlite3 /Users/nova-ai/project/nco/db/nco.db -json SELECT response FROM tasks WHERE id='task_K6j93jd2kiyoIOO3'",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "eb1d8dffe598dfb61bdfe72d50129378e84be438ea5a5247e0a4cb1d62aee6e4",
+      "outputHash": "3adadc31e426f8ccc7f0053574c84819c654d94be21bb2be99b0526bc367a39c",
+      "outputBytes": 1780,
+      "observedAt": "2026-07-31T04:23:59.910Z"
+    }
+  ]
+}

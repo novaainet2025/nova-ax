@@ -1,0 +1,72 @@
+{
+  "producer": "techport02-regression-guard",
+  "observedAt": "2026-07-30T09:43:19.042Z",
+  "checks": [
+    {
+      "name": "charterTaskSuccessRatePct",
+      "baseline": 15.22,
+      "current": 90.91,
+      "target": 80,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "basis": "completed/(completed+terminal-failed) over 72h, verification-directive tasks excluded and individually disclosed",
+      "delta": 75.69,
+      "improved": true,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "controlPlaneFailureCount",
+      "baseline": 39,
+      "current": 1,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 13,
+      "basis": "explicit auditable error-string predicate; every matched string is listed in the breakdown",
+      "delta": 38,
+      "improved": true,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "charterWorkProductFailureCount",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "charter failures that do NOT match the control-plane predicate — genuine work-product defects",
+      "delta": 0,
+      "improved": false,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "workReportSubmissionRatePct",
+      "baseline": 100,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "basis": "(submitted+late)/(submitted+late+missed+pending) over 4d",
+      "delta": 0,
+      "improved": false,
+      "regressed": false,
+      "targetMet": true
+    },
+    {
+      "name": "reportProvenanceConformancePct",
+      "baseline": 85.71,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "basis": "share of 7d reports whose body is byte-traceable to a real completed NCO task",
+      "delta": 14.29,
+      "improved": true,
+      "regressed": false,
+      "targetMet": true
+    }
+  ],
+  "passed": true
+}

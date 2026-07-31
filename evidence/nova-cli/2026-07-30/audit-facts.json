@@ -1,0 +1,211 @@
+{
+  "schema": "nova-ax.product-audit.v1",
+  "generatedAt": "2026-07-30T01:20:00.000Z",
+  "subject": {
+    "companyId": "org_nova-cli",
+    "companyName": "Nova CLI",
+    "repository": "/Users/nova-ai/project/nova-cli",
+    "installedBinary": "/Users/nova-ai/.local/bin/nova",
+    "version": "1.0.0",
+    "head": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+    "headAuthoredAt": "2026-07-13T14:57:09+09:00"
+  },
+  "verdict": {
+    "status": "not_release_ready",
+    "allSixInstitutionsCanApprove": false,
+    "reason": "The complete test suite fails, the advertised execution surface is only partially live-tested, no model has a live inference receipt, and the installed binary resolves to a dirty development worktree."
+  },
+  "beforeAudit": {
+    "historicalClaim": {
+      "source": "/Users/nova-ai/obsidian/mac-obsidian/08-IMPROVEMENTS/nova-cli-2026-07-09-1514-4029.md",
+      "claimedAchievementPercent": 100,
+      "claimedPipelineStagesPassed": "6/6",
+      "claimedIncompleteItems": 0,
+      "ncoDelegations": 137,
+      "limitation": "The score counted pipeline stages and commits; it did not contain executable evidence for the Nova CLI command surface."
+    },
+    "novaAxOversight": {
+      "verificationRuns": 0,
+      "teams": [
+        {
+          "teamId": "team_cli-core",
+          "latestStatus": null,
+          "queue": "unverifiedScopeQueue"
+        },
+        {
+          "teamId": "team_cli-experience-2026",
+          "latestStatus": null,
+          "queue": "unverifiedScopeQueue"
+        },
+        {
+          "teamId": "team_cli-assurance-2026",
+          "latestStatus": null,
+          "queue": "unverifiedScopeQueue"
+        }
+      ]
+    }
+  },
+  "directObservations": {
+    "repositoryState": {
+      "trackedModifiedFiles": 97,
+      "untrackedTopLevelStatusEntries": 120,
+      "diffStat": "97 files changed, 10588 insertions(+), 2310 deletions(-)",
+      "sourceChangesMadeByThisAudit": 0
+    },
+    "installationTopology": {
+      "binarySymlink": "/Users/nova-ai/.local/bin/nova -> ../lib/node_modules/nova-cli/dist/index.js",
+      "packageSymlink": "/Users/nova-ai/.local/lib/node_modules/nova-cli -> /Users/nova-ai/project/nova-cli",
+      "distSha256": "16d1d8d3e0ce49ffd375eb790e9e09d4ccc01a52c43a9d1bc1c4be1a365753e3",
+      "risk": "The operational CLI is the current development worktree build, not an immutable released package."
+    },
+    "releaseGovernance": {
+      "gitRemotes": 0,
+      "ciWorkflowTrackedByGit": false,
+      "ciWorkflowPath": "/Users/nova-ai/project/nova-cli/.github/workflows/ci.yml",
+      "prepackHook": "npm run build",
+      "prepublishTestGate": false,
+      "risk": "The local CI file is untracked and cannot protect a remote branch or published package; package creation runs build without tests."
+    },
+    "commandSurfaces": {
+      "scriptModeSubcommands": 10,
+      "tuiSlashCommandsRegistered": 134,
+      "unsupportedScriptInvocations": [
+        {
+          "command": "nova models",
+          "exitCode": 1,
+          "result": "unknown command 'models'"
+        },
+        {
+          "command": "nova mcp",
+          "exitCode": 1,
+          "result": "unknown command 'mcp'"
+        },
+        {
+          "command": "nova ax",
+          "exitCode": 1,
+          "result": "unknown command 'ax'"
+        },
+        {
+          "command": "nova commands",
+          "exitCode": 1,
+          "result": "unknown command 'commands'"
+        }
+      ],
+      "interfaceMismatch": "Model, MCP, AX, and command-discovery functionality is exposed as TUI slash commands but not as script-mode subcommands."
+    },
+    "selfDiagnosticLimitation": {
+      "doctorReportedHandlers": "134/134",
+      "doctorImplementation": "Checks only whether handler is a function and whether registry metadata is present.",
+      "sideEffectsExecuted": false,
+      "warningsAffectExitCode": false,
+      "conclusion": "134/134 is structural wiring evidence, not proof that 134 commands achieve their intended result."
+    }
+  },
+  "executedTests": {
+    "completeSuite": {
+      "command": "npm run qa:all",
+      "exitCode": 1,
+      "testFilesPassed": 62,
+      "testFilesFailed": 1,
+      "testsPassed": 595,
+      "testsFailed": 1,
+      "totalTests": 596,
+      "failure": {
+        "file": "src/commands/loader.test.ts",
+        "line": 94,
+        "case": "로컬 Markdown 파일이 없어도 모든 NCO 위임 별칭을 네이티브 폴백으로 등록한다",
+        "expected": "native",
+        "received": "claude"
+      },
+      "remainingQaAllStagesExecutedByQaAll": false
+    },
+    "separatelyExecutedGates": [
+      {
+        "name": "typecheck",
+        "exitCode": 0
+      },
+      {
+        "name": "build",
+        "exitCode": 0
+      },
+      {
+        "name": "command-model-matrix",
+        "exitCode": 0,
+        "registeredCommands": 134,
+        "models": 563,
+        "theoreticalCells": 75442,
+        "builtinHandlerContracts": 70,
+        "limitation": "Built-in clients are mocked and external side effects are denied; passing cells are contract checks rather than live outcomes."
+      },
+      {
+        "name": "deterministic-shell-smoke",
+        "exitCode": 0,
+        "executed": 35,
+        "passed": 35,
+        "limitation": "Fixture responses and broad regular expressions can accept an output that contains an operation failure."
+      },
+      {
+        "name": "live-read-only-shell-smoke",
+        "exitCode": 0,
+        "discovered": 35,
+        "executed": 21,
+        "passed": 21,
+        "limitation": "Fourteen shell commands were not executed live because they can mutate state."
+      },
+      {
+        "name": "tui-e2e-gates",
+        "exitCode": 0,
+        "passed": 7,
+        "total": 7
+      },
+      {
+        "name": "history-scroll",
+        "exitCode": 0,
+        "result": "PASS"
+      },
+      {
+        "name": "model-evidence",
+        "exitCode": 0,
+        "catalogEntries": 563,
+        "liveInferenceReceipts": 0,
+        "catalogOnly": 563,
+        "limitation": "This gate proves catalog exposure and route contracts, not that any listed model can complete an inference."
+      }
+    ]
+  },
+  "rootCauses": [
+    {
+      "id": "metric-substitution",
+      "finding": "A 6/6 workflow-stage score was treated as product completion even though command outcomes were not tested."
+    },
+    {
+      "id": "structural-doctor",
+      "finding": "The doctor command checks registration and metadata, while warnings and unexecuted side effects do not fail the gate."
+    },
+    {
+      "id": "mock-heavy-qa",
+      "finding": "The largest matrix is theoretical and mock-backed; live read-only coverage is 21 of 35 shell commands and mutating behavior remains unproved."
+    },
+    {
+      "id": "non-enforced-release-gate",
+      "finding": "The CI workflow is untracked, there is no Git remote, and the prepack hook does not run the tests."
+    },
+    {
+      "id": "mutable-production-install",
+      "finding": "The installed global command points directly at the dirty development repository."
+    },
+    {
+      "id": "missing-independent-oversight",
+      "finding": "All three Nova CLI teams had zero Nova-AX verification runs before this audit."
+    }
+  ],
+  "requiredRemediation": [
+    "Make all 596 tests pass and require the full suite before build, pack, install, or release.",
+    "Generate script-mode help and TUI command discovery from one command registry, or explicitly document and test both surfaces.",
+    "Replace handler-presence scores with per-command outcome assertions and negative tests.",
+    "Require live receipts for every provider/model advertised as available; label catalog-only entries separately.",
+    "Install Nova CLI from a versioned immutable artifact whose hash is independent of the development worktree.",
+    "Track and enforce CI on a remote branch, and block packaging when any mandatory test fails.",
+    "Submit every Nova CLI team release to the Nova-AX six-institution gate and consume a 6/6 receipt before reporting completion."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "nova-ax.machine-measurement.v1",
+  "producer": "node-remediation-action-coverage-collector",
+  "observedAt": "2026-07-30T07:39:19.400Z",
+  "metric": {
+    "name": "coverage",
+    "unit": "percent",
+    "baseline": 0,
+    "current": 100,
+    "target": 100,
+    "direction": "higher_is_better",
+    "sampleSize": 8
+  },
+  "baselineSource": {
+    "runId": "vrun_903fbd1e-37c9-492f-a537-e2c47abd2cff",
+    "unresolvedActionsAtLoopStart": 8,
+    "resolvedActionsAtLoopStart": 0
+  },
+  "samples": [
+    {
+      "actionId": "vaction_085a11655d3a62baf17146e0b42dcc0e",
+      "institution": "validation",
+      "failure": "evidence is not machine-produced",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/integrity-attestation-authentic.json",
+      "evidenceSha256": "09744ca850b6b1d46cd81f401c3beae9eefc603013a8f6a0895ce8009a25caac"
+    },
+    {
+      "actionId": "vaction_227302d8b78f94400524614210963168",
+      "institution": "measurement",
+      "failure": "coverage: evidence is not machine-produced",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/verification-suite-authentic.log",
+      "evidenceSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+    },
+    {
+      "actionId": "vaction_47a81b403af98fafeff93fe52f6ee4a8",
+      "institution": "goal",
+      "failure": "evidence is not machine-produced",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/audit-artifact-authentic.json",
+      "evidenceSha256": "1f6a288cd09e3863e4dd94f82ba35815188f0ce3aa8c78f8143cb005556232bb"
+    },
+    {
+      "actionId": "vaction_531b624e167623d74cd56348f2ececa4",
+      "institution": "optimization",
+      "failure": "no measured improvement over baseline",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/verification-suite-authentic.log",
+      "evidenceSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+    },
+    {
+      "actionId": "vaction_5c83f0ade1f17e41a6afc17adae24a6a",
+      "institution": "performance",
+      "failure": "suite: evidence is not machine-produced",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/verification-suite-authentic.log",
+      "evidenceSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+    },
+    {
+      "actionId": "vaction_7d499874f0f110060fddd34ff4ddfe23",
+      "institution": "measurement",
+      "failure": "coverage: target not met",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/verification-suite-authentic.log",
+      "evidenceSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+    },
+    {
+      "actionId": "vaction_c8c782a8c4d3b1ec4604a222b1a186b1",
+      "institution": "measurement",
+      "failure": "coverage: non-finite measurement",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/verification-suite-authentic.log",
+      "evidenceSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+    },
+    {
+      "actionId": "vaction_fc2ef89aec97774b1679bd070dbfc19b",
+      "institution": "optimization",
+      "failure": "evidence is not machine-produced",
+      "passed": true,
+      "evidencePath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-01-source-discovery/2026-07-30/verification-suite-authentic.log",
+      "evidenceSha256": "4ab0d417492698df30767f67e47b1f16a99da7bcd44caa43b4575b9116326a6c"
+    }
+  ]
+}

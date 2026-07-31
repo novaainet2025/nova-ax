@@ -1,0 +1,87 @@
+{
+  "taskId": "task_Ll7BGAw-TGXWD2gv",
+  "companyId": "org_nco-self",
+  "teamId": "team_self-learning",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/nco-self-self-learning/2026-07-30/audit-artifact.json",
+    "expectedSha256": "877dc5d15f420657be12bdd668ac29e5ad2014460609710c4e3b5eb7df93a382",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "877dc5d15f420657be12bdd668ac29e5ad2014460609710c4e3b5eb7df93a382",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "self-learning-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:54:17.118Z",
+      "evidenceHash": "ca82d535d69773fc792767177706545dc600bfb0dcdaf85c58265743b8ad185d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "self-learning-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:54:17.118Z",
+        "evidenceHash": "58734a00c8379b4315e372043320f0eb942ef21a55361b5d5303ef070fe424d1"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 9507,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "33baf419343a1f032b4b771f76c03ea05f6057c68dbfb99b04d96ba0a2b66f25",
+      "provenance": {
+        "kind": "ci",
+        "producer": "self-learning-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T04:54:17.118Z",
+        "evidenceHash": "7a53db44256a499792de5471d4978395e16f8426506ca8c8c51f9d6c084bf481"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "3694ea0bcdfa0c665feaf35900575d53bd861e1e70824647aa36bac2d49463d5",
+    "provenance": {
+      "kind": "ci",
+      "producer": "self-learning-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:54:17.118Z",
+      "evidenceHash": "958e5417493d7df0fe7313409b327e055d60322c275a0b800f429eec66f7e388"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "877dc5d15f420657be12bdd668ac29e5ad2014460609710c4e3b5eb7df93a382",
+        "58734a00c8379b4315e372043320f0eb942ef21a55361b5d5303ef070fe424d1",
+        "7a53db44256a499792de5471d4978395e16f8426506ca8c8c51f9d6c084bf481"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "self-learning-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T04:54:17.118Z",
+      "evidenceHash": "1fe797f5bd04a777fe40dde5e2fd30a45f08f2071ef67f74eb84d78807e778d1"
+    }
+  }
+}

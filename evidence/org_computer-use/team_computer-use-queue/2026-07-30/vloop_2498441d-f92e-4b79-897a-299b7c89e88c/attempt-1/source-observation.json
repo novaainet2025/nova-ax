@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "direct_observation",
+  "producer": "codex-readonly-nco-db-observer",
+  "machineProduced": true,
+  "taskId": "task_computer-use-queue-audit",
+  "companyId": "org_computer-use",
+  "teamId": "team_computer-use-queue",
+  "loopId": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+  "team": {
+    "id": "team_computer-use-queue",
+    "organization_id": "org_computer-use",
+    "name": "Computer Use 요청·대기·보고팀",
+    "slug": "computer-use-queue",
+    "description": "다른 프로바이더의 요청을 직렬화하고 사용자에게 상태를 보고하는 비제어 팀",
+    "lead": "opencode",
+    "charter": "화면·마우스·키보드를 직접 제어하거나 open-computer-use를 실행하지 않는다. 모든 프로바이더의 Computer Use 요청을 접수해 하나씩 제어 코디네이터에게 전달한다. 제어권이 점유 중이면 중복 실행하지 않고 대기열에 두며 현재 점유·대기 사유·재시도 결과를 사용자에게 보고한다. 작업 완료·취소·연결 끊김을 확인하면 코디네이터에게 즉시 회수를 요청한다.",
+    "is_active": 1
+  },
+  "currentReports": [
+    {
+      "id": "wr_pDOuGWv-rzfeUS8o",
+      "reportDate": "2026-07-30",
+      "reportSlot": "am",
+      "status": "submitted",
+      "dueAt": "2026-07-30T02:30:00.000Z",
+      "submittedAt": "2026-07-30T00:03:23.000Z",
+      "latenessMinutes": 0,
+      "sourceTaskId": "task_oi244nCCrTPFTl_U",
+      "sourceTaskActor": "opencode",
+      "sourceTaskStatus": "completed",
+      "sourceTaskCompletedAt": "2026-07-30 00:03:23",
+      "bodyLength": 1846,
+      "bodySha256": "42fcbe184b51f440f28db6326ce69b6d6c8135e4b02fb6d41870e0f17b1b5607",
+      "responseLength": 1846
+    },
+    {
+      "id": "wr_xuaoWc9grZxFhldF",
+      "reportDate": "2026-07-30",
+      "reportSlot": "pm",
+      "status": "submitted",
+      "dueAt": "2026-07-30T09:00:00.000Z",
+      "submittedAt": "2026-07-30T07:22:57.000Z",
+      "latenessMinutes": 0,
+      "sourceTaskId": "task_lmW3GdnforT2oAga",
+      "sourceTaskActor": "agy",
+      "sourceTaskStatus": "completed",
+      "sourceTaskCompletedAt": "2026-07-30 07:22:57",
+      "bodyLength": 1409,
+      "bodySha256": "49030bbd86be19ebab51f7774af92c2ea2003c8027551694f77f6b2cd6eff96c",
+      "responseLength": 1409
+    }
+  ],
+  "directiveTask": {
+    "id": "task_1oHFhlyYuqO7X8Pr",
+    "assigned_to": "codex",
+    "status": "running",
+    "priority": 10,
+    "team_id": "team_computer-use-queue",
+    "created_at": "2026-07-30 14:09:52",
+    "updated_at": "2026-07-30 14:17:35",
+    "completed_at": null,
+    "error": null
+  },
+  "verificationScope": {
+    "company_id": "org_computer-use",
+    "team_id": "team_computer-use-queue",
+    "team_name": "Computer Use 요청·대기·보고팀",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-30T14:09:50.764Z"
+  },
+  "remediationLoop": {
+    "id": "vloop_2498441d-f92e-4b79-897a-299b7c89e88c",
+    "original_run_id": "vrun_72e45ff3-f6c7-4e4f-9b54-20efaf1d69b6",
+    "task_id": "task_computer-use-queue-audit",
+    "company_id": "org_computer-use",
+    "team_id": "team_computer-use-queue",
+    "source_actor_id": "nco-designer",
+    "status": "action_required",
+    "current_iteration": 1,
+    "max_iterations": 5,
+    "latest_run_id": null,
+    "created_at": "2026-07-30T14:01:45.983Z",
+    "updated_at": "2026-07-30T14:01:45.983Z"
+  },
+  "pendingActions": [
+    {
+      "id": "vaction_bfd9cde24c9e1b39043efe4b30cdb734",
+      "institution": "goal",
+      "failure": "evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_9655de7c0b25e940ac54a7bc39b6ca69",
+      "institution": "inspection",
+      "failure": "artifact observation failed: artifact path is outside approved verification roots",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_17cf6507cd88ffcbe6760315efe7a6f7",
+      "institution": "measurement",
+      "failure": "coverage: evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_d862a9b80f8a967731f1feb6059652f4",
+      "institution": "optimization",
+      "failure": "evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_3f801b23dd9ddb150004f77f158cccd7",
+      "institution": "performance",
+      "failure": "unit-tests: evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_20bf03d6f21762c996369fd47b32392b",
+      "institution": "validation",
+      "failure": "UI inspection classification: evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_438153eab6d24bda38e3c6a7f6d718a4",
+      "institution": "validation",
+      "failure": "evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_1e31b2b9917122716064eef1c19ef60f",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "status": "pending"
+    }
+  ],
+  "excludedDecisionInputs": [
+    "work report prose",
+    "work journals",
+    "self-reported scores",
+    "LLM natural-language success claims"
+  ],
+  "observedAt": "2026-07-30T14:17:35.152Z"
+}

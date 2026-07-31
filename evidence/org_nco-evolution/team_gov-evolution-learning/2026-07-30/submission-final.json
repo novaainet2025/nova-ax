@@ -1,0 +1,98 @@
+{
+  "taskId": "task__IhkK9T9s085QlyT",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-artifact.json",
+    "expectedSha256": "cfc26ce3953b27f1ccc794a804e0f62a35fba76f610f54f9d3a9db8cd79940a5",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "cfc26ce3953b27f1ccc794a804e0f62a35fba76f610f54f9d3a9db8cd79940a5",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-learning-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:31:13.906Z",
+      "evidenceHash": "f094c51acbeb0725bb700fc4fc7294006ce774389c200d65e9d5aca930d6e6db"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 5,
+      "target": 5,
+      "direction": "higher_is_better",
+      "sampleSize": 5,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-learning-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:31:13.906Z",
+        "evidenceHash": "d5fad03b30953d876b8cc7256de5a75649f34a59679212508794426580df7608"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 49177,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "f86cec79bbb729937e7edf27ec0417c7bb1b115d5845861182f9fdbabf2a3b25",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-learning-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:31:13.906Z",
+        "evidenceHash": "d1afa9a804d381aab4e4602cc250692896ccb0ad0ad5c3cebb751b18a1aa3a04"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "76d25b9fa7aa8ea3bda3963b4fb73926c81ea47a1c07d3cbb5e86e8d1d3b770d",
+    "provenance": {
+      "kind": "ci",
+      "producer": "gov-learning-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:31:13.906Z",
+      "evidenceHash": "ecd852da349c531f5fe34d3fc399d99253d2ed25141263d556818805320e24f5"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "cfc26ce3953b27f1ccc794a804e0f62a35fba76f610f54f9d3a9db8cd79940a5",
+        "d5fad03b30953d876b8cc7256de5a75649f34a59679212508794426580df7608",
+        "d1afa9a804d381aab4e4602cc250692896ccb0ad0ad5c3cebb751b18a1aa3a04"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-learning-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:31:13.906Z",
+      "evidenceHash": "5841e4cb123027990068e7df0ab9148cced3a6a3b8a4428182d8ed4e7fd62260"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Machine classification: JSON operations audit artifact; no HTML or interactive UI surface.",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "gov-learning-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:31:13.906Z",
+      "evidenceHash": "85b112872df55298581b251180690739cefe36d4aff4b4f421252419eec512a0"
+    }
+  }
+}

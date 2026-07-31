@@ -1,0 +1,33 @@
+{
+  "state": "final",
+  "source": "kd-hygiene-report.json + scope-baseline.json + filesystem stat",
+  "metrics": [
+    {
+      "name": "memory_corpus_files_machine_scanned",
+      "unit": "files",
+      "baseline": 0,
+      "current": 342,
+      "target": 300,
+      "direction": "higher_is_better",
+      "sampleSize": 342
+    },
+    {
+      "name": "hygiene_defects_detected",
+      "unit": "defects",
+      "baseline": 0,
+      "current": 21,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 342
+    },
+    {
+      "name": "observable_artifact_bytes",
+      "unit": "bytes",
+      "baseline": 0,
+      "current": 2833,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 3
+    }
+  ]
+}

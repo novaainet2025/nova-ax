@@ -1,0 +1,19 @@
+{
+  "baseline": 4,
+  "current": 0,
+  "detail": {
+    "baselineWindow": "120s ending at last EADDRINUSE occurrence (pre-remediation)",
+    "cumulativeEaddrinuse": 311,
+    "currentWindow": "trailing 120s (post-remediation)",
+    "remediation": "pm2 stop 9 — duplicate nco instance could never bind 6200",
+    "secondsSinceLastOccurrence": 397,
+    "windowSeconds": 120
+  },
+  "direction": "lower_is_better",
+  "metric": "nco_duplicate_boot_failures",
+  "observedAt": "2026-07-31T01:34:12.834728Z",
+  "producer": "pm2-log-scanner",
+  "sampleSize": 311,
+  "target": 0,
+  "unit": "failures"
+}

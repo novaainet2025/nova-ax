@@ -1,0 +1,201 @@
+{
+  "producer": "nova-ax-research-verification-claim-collector",
+  "observedAt": "2026-07-31T03:37:21.424Z",
+  "narrativeSha256": "3ca510b861dfddcbb4fa95995dad8e1f361ec0ef4211f1212a94c09351b8e28f",
+  "extraction": {
+    "runIds": [
+      "vrun_5f59ab0c-a9aa-4296-a538-e02f90e46342"
+    ],
+    "receiptIds": [
+      "vrcpt_18aab718-904c-4a90-9278-552d1c288aa5"
+    ],
+    "paths": [],
+    "bindTargets": [
+      "task_DXRPT_EtE8KpHmsK"
+    ],
+    "assertsNoOpenLoop": true,
+    "assertsNoRemainingFailure": false,
+    "assertsSelfComplete": true
+  },
+  "adjudications": [
+    {
+      "id": "C-run-1",
+      "kind": "identifier",
+      "claim": "report cites verification run vrun_5f59ab0c-a9aa-4296-a538-e02f90e46342",
+      "method": "sqlite:nova-ax.db verification_runs primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": true
+      },
+      "substantiated": true
+    },
+    {
+      "id": "C-run-owner-1",
+      "kind": "ownership",
+      "claim": "cited run vrun_5f59ab0c-a9aa-4296-a538-e02f90e46342 task_id ownership",
+      "method": "sqlite:nova-ax.db verification_runs.task_id",
+      "expected": {
+        "taskId": "task_DXRPT_EtE8KpHmsK"
+      },
+      "observed": {
+        "taskId": "task_DXRPT_EtE8KpHmsK"
+      },
+      "substantiated": true
+    },
+    {
+      "id": "C-run-not-subject-1",
+      "kind": "ownership",
+      "claim": "cited run vrun_5f59ab0c-a9aa-4296-a538-e02f90e46342 is owned by subject task_7p8j1K56qFPsjc4I",
+      "method": "sqlite:nova-ax.db verification_runs.task_id vs subject",
+      "expected": {
+        "ownedBySubject": true
+      },
+      "observed": {
+        "ownedBySubject": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-receipt-1",
+      "kind": "identifier",
+      "claim": "report cites verification receipt vrcpt_18aab718-904c-4a90-9278-552d1c288aa5",
+      "method": "sqlite:nova-ax.db verification_receipts primary-key lookup",
+      "expected": {
+        "exists": true
+      },
+      "observed": {
+        "exists": true
+      },
+      "substantiated": true
+    },
+    {
+      "id": "C-bind-1",
+      "kind": "binding",
+      "claim": "report claims a successful receipt-bound NCO completion for task_DXRPT_EtE8KpHmsK",
+      "method": "sqlite:nova-ax.db approved-run + receipt + consumption triple lookup",
+      "expected": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "observed": {
+        "approvedRuns": ">=1",
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "substantiated": true
+    },
+    {
+      "id": "C-status-no-open-loop",
+      "kind": "status",
+      "claim": "report asserts \"열린 반시드 루프 없음/0건\"",
+      "method": "sqlite:nova-ax.db verification_loops open-status filter for the subject task",
+      "expected": {
+        "openLoops": 0
+      },
+      "observed": {
+        "openLoops": 0
+      },
+      "substantiated": true
+    },
+    {
+      "id": "C-self-nco-status-completed",
+      "kind": "self_completion",
+      "claim": "report headline claims 완료 / NCO 최종 결박 성공 for this audit task",
+      "method": "sqlite:nco.db tasks.status for subject",
+      "expected": {
+        "status": "completed"
+      },
+      "observed": {
+        "status": "reviewing"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-self-approved-run",
+      "kind": "self_completion",
+      "claim": "subject task has its own approved verification run",
+      "method": "sqlite:nova-ax.db verification_runs WHERE task_id=subject AND status=approved",
+      "expected": {
+        "approvedRuns": ">=1"
+      },
+      "observed": {
+        "approvedRuns": "0"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-self-receipt-consumed",
+      "kind": "self_completion",
+      "claim": "subject task has a consumed verification receipt",
+      "method": "sqlite:nova-ax.db receipt + consumption for subject task_id",
+      "expected": {
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "observed": {
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "substantiated": false
+    }
+  ],
+  "unsubstantiated": [
+    {
+      "id": "C-run-not-subject-1",
+      "kind": "ownership",
+      "claim": "cited run vrun_5f59ab0c-a9aa-4296-a538-e02f90e46342 is owned by subject task_7p8j1K56qFPsjc4I",
+      "method": "sqlite:nova-ax.db verification_runs.task_id vs subject",
+      "expected": {
+        "ownedBySubject": true
+      },
+      "observed": {
+        "ownedBySubject": false
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-self-nco-status-completed",
+      "kind": "self_completion",
+      "claim": "report headline claims 완료 / NCO 최종 결박 성공 for this audit task",
+      "method": "sqlite:nco.db tasks.status for subject",
+      "expected": {
+        "status": "completed"
+      },
+      "observed": {
+        "status": "reviewing"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-self-approved-run",
+      "kind": "self_completion",
+      "claim": "subject task has its own approved verification run",
+      "method": "sqlite:nova-ax.db verification_runs WHERE task_id=subject AND status=approved",
+      "expected": {
+        "approvedRuns": ">=1"
+      },
+      "observed": {
+        "approvedRuns": "0"
+      },
+      "substantiated": false
+    },
+    {
+      "id": "C-self-receipt-consumed",
+      "kind": "self_completion",
+      "claim": "subject task has a consumed verification receipt",
+      "method": "sqlite:nova-ax.db receipt + consumption for subject task_id",
+      "expected": {
+        "receipts": ">=1",
+        "consumptions": ">=1"
+      },
+      "observed": {
+        "receipts": "0",
+        "consumptions": "0"
+      },
+      "substantiated": false
+    }
+  ]
+}

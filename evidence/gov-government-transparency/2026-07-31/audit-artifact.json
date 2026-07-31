@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0",
+  "producer": "transparency-scope-state-collector",
+  "machineProduced": true,
+  "documentStatus": "final",
+  "observedAt": "2026-07-31T03:34:08.677Z",
+  "subject": {
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-transparency",
+    "auditTaskId": "task_pn2XtLQR-ILOvf0T",
+    "workReportId": "wr_OCZ5YaVDmW6tD8jN",
+    "sourceOfTruth": "/Users/nova-ai/project/nova-ax/db/nova-ax.db"
+  },
+  "scopeRegistration": {
+    "company_id": "org_nco-government",
+    "team_id": "team_gov-government-transparency",
+    "team_name": "Transparency Appeals and Public Record",
+    "active": 1,
+    "source": "nco",
+    "last_seen_at": "2026-07-31T03:33:49.009Z"
+  },
+  "totals": {
+    "verificationRuns": 5,
+    "approvedRuns": 3,
+    "rejectedRuns": 2,
+    "remediationLoops": 1,
+    "completedRemediationLoops": 1,
+    "openRemediationLoops": 0,
+    "remediationActions": 1,
+    "resolvedRemediationActions": 1,
+    "unresolvedRemediationActions": 0,
+    "loopAttempts": 1,
+    "approvedLoopAttempts": 1,
+    "issuedReceipts": 3,
+    "consumedReceipts": 3,
+    "priorVerificationRunsForAuditTask": 0,
+    "queuedDirectivesForAuditTask": 1
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_9ef02bde-ed6f-4f56-aab3-04706a443d22",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "6658103a44874c943d4dc34094f3a84a11dd0edc5b5b273af5241e18d480fa0c",
+      "created_at": "2026-07-30T05:35:06.700Z"
+    },
+    {
+      "id": "vrun_ad0e4a1f-9620-4ea2-9552-b23024fc6747",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "status": "rejected",
+      "passed_institutions": 5,
+      "evidence_digest": "6658103a44874c943d4dc34094f3a84a11dd0edc5b5b273af5241e18d480fa0c",
+      "created_at": "2026-07-30T08:28:02.962Z"
+    },
+    {
+      "id": "vrun_d0302554-91d3-4bce-91d0-aed87c454b5f",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "status": "rejected",
+      "passed_institutions": 5,
+      "evidence_digest": "2741b27f294e11314ca5e3f4edf9489f01c262285f0c99fd870eb3f97dcefd00",
+      "created_at": "2026-07-30T08:29:16.898Z"
+    },
+    {
+      "id": "vrun_fe9cf39c-88dc-4047-9676-1ae86a59d1f7",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "bced8862eba477f0ff78ede856053df7b908f95509e054cd1b3ec99ed60f128c",
+      "created_at": "2026-07-30T08:36:37.046Z"
+    },
+    {
+      "id": "vrun_3576d331-f969-4d0c-bc02-82c5749bf2ac",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "27cf9e0523e99d9935afbf42ea4643a26c90d409af5d856828b74acf237fa122",
+      "created_at": "2026-07-30T08:40:20.628Z"
+    }
+  ],
+  "remediationLoops": [
+    {
+      "id": "vloop_0fc908d2-fc79-49f2-aba8-8ca5d53afefa",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "source_actor_id": "cursor-agent",
+      "status": "completed",
+      "current_iteration": 1,
+      "max_iterations": 5,
+      "original_run_id": "vrun_ad0e4a1f-9620-4ea2-9552-b23024fc6747",
+      "latest_run_id": "vrun_fe9cf39c-88dc-4047-9676-1ae86a59d1f7",
+      "created_at": "2026-07-30T08:28:02.963Z",
+      "updated_at": "2026-07-30T08:36:37.074Z"
+    }
+  ],
+  "remediationActions": [
+    {
+      "id": "vaction_6f63a4affad53fa7e883b1fb0d787d5a",
+      "loop_id": "vloop_0fc908d2-fc79-49f2-aba8-8ca5d53afefa",
+      "iteration": 1,
+      "institution": "validation",
+      "status": "resolved",
+      "priority": "high"
+    }
+  ],
+  "loopAttempts": [
+    {
+      "id": "vattempt_4a866d5c-9022-4aad-bc15-906c8a2c5452",
+      "loop_id": "vloop_0fc908d2-fc79-49f2-aba8-8ca5d53afefa",
+      "iteration": 1,
+      "actor_id": "cursor-agent",
+      "run_id": "vrun_fe9cf39c-88dc-4047-9676-1ae86a59d1f7",
+      "decision": "approved",
+      "created_at": "2026-07-30T08:36:37.074Z"
+    }
+  ],
+  "receipts": [
+    {
+      "id": "vrcpt_d818c911-53b3-48ff-b9eb-1a5a516cc023",
+      "run_id": "vrun_9ef02bde-ed6f-4f56-aab3-04706a443d22",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-30T05:35:06.700Z",
+      "consumptions": 1
+    },
+    {
+      "id": "vrcpt_6a8d17b3-3fea-4390-917e-6f7411d31ebc",
+      "run_id": "vrun_fe9cf39c-88dc-4047-9676-1ae86a59d1f7",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-30T08:36:37.046Z",
+      "consumptions": 1
+    },
+    {
+      "id": "vrcpt_f70e1f98-112c-4f7a-8444-d8e354ece075",
+      "run_id": "vrun_3576d331-f969-4d0c-bc02-82c5749bf2ac",
+      "task_id": "task_3U6dw43IfxL6sKiR",
+      "actor_id": "cursor-agent",
+      "issued_at": "2026-07-30T08:40:20.628Z",
+      "consumptions": 1
+    }
+  ],
+  "directives": [
+    {
+      "id": "vdir_3cf1fbc2-c6a7-44a4-af70-5dd68321eae3",
+      "subject_task_id": null,
+      "type": "remediation",
+      "status": "completed",
+      "attempt_count": 1,
+      "last_error": null
+    },
+    {
+      "id": "vdir_44856fe8-7ff2-4cf6-8726-8039e798b377",
+      "subject_task_id": "task_pn2XtLQR-ILOvf0T",
+      "type": "audit_required",
+      "status": "queued",
+      "attempt_count": 7,
+      "last_error": "NCO audit task status unavailable: fetch failed"
+    },
+    {
+      "id": "vdir_51c00213-223f-4dc3-b0cc-d7963bd42b1f",
+      "subject_task_id": null,
+      "type": "audit_required",
+      "status": "completed",
+      "attempt_count": 1,
+      "last_error": null
+    }
+  ],
+  "ncoAuditTask": {
+    "id": "task_pn2XtLQR-ILOvf0T",
+    "status": "reviewing",
+    "assignedTo": "ollama",
+    "teamId": "team_gov-government-transparency",
+    "httpStatus": 200,
+    "updatedAt": "2026-07-31 03:31:41",
+    "completedAt": null,
+    "responseByteLength": 475,
+    "workReportId": "wr_OCZ5YaVDmW6tD8jN",
+    "verificationStatus": "pending"
+  },
+  "ncoWorkReport": {
+    "id": "wr_OCZ5YaVDmW6tD8jN",
+    "status": "missed",
+    "team_id": "team_gov-government-transparency",
+    "subject_id": "team_gov-government-transparency",
+    "source_task_id": "task_pn2XtLQR-ILOvf0T",
+    "body_len": null,
+    "submitted_at": null,
+    "created_at": "2026-07-30 23:28:36",
+    "updated_at": "2026-07-31 03:00:18"
+  },
+  "findings": {
+    "scopeActive": true,
+    "allRemediationLoopsClosed": true,
+    "allRemediationActionsResolved": true,
+    "everyLoopAttemptApproved": true,
+    "auditTaskLacksVerificationRun": true,
+    "auditDirectiveQueued": true
+  }
+}

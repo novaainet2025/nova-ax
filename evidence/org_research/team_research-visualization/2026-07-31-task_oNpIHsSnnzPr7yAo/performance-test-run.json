@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "evidenceKind": "ci",
+  "producer": "claude-independent-artifact-test-runner",
+  "machineProduced": true,
+  "name": "visualization-workreport-fact-and-integrity-suite",
+  "command": "node -e <artifact-assertions> /Users/nova-ai/project/nova-ax/evidence/org_research/team_research-visualization/2026-07-31-task_oNpIHsSnnzPr7yAo/source-task-response.md /Users/nova-ai/project/nova-ax/evidence/org_research/team_research-visualization/2026-07-31-task_oNpIHsSnnzPr7yAo/baseline-task-response.md /Users/nova-ai/project/nco/db/nco.db /Users/nova-ai/project/nova-ax/db/nova-ax.db task_5lrS6-LkLTpP97uW task_FIeI336uBZOo2b42 task_oNpIHsSnnzPr7yAo vloop_1d4b698b-cecf-43fc-b174-93fca11d207a",
+  "commandHash": "3f58cd2f02c98d7a3845721736e1c4fbb3e4a442f18d562aeeb9e0492945abd8",
+  "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-visualization/2026-07-31-task_oNpIHsSnnzPr7yAo/artifact-verification-test.log",
+  "outputHash": "7148afc09a6c083a508743c56291ad939f29041d3077b096bbfd7303a891826b",
+  "exitCode": 0,
+  "durationMs": 884,
+  "startedAt": "2026-07-31T00:55:03.457Z",
+  "endedAt": "2026-07-31T00:55:04.341Z",
+  "details": {
+    "source": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-visualization/2026-07-31-task_oNpIHsSnnzPr7yAo/source-task-response.md",
+    "sourceTaskId": "task_5lrS6-LkLTpP97uW",
+    "baselineTaskId": "task_FIeI336uBZOo2b42",
+    "verificationTaskId": "task_oNpIHsSnnzPr7yAo",
+    "selfLoopId": "vloop_1d4b698b-cecf-43fc-b174-93fca11d207a",
+    "totalChecks": 27,
+    "passedChecks": 27,
+    "failedChecks": 0,
+    "checks": [
+      {
+        "name": "source-is-regular-file",
+        "passed": true
+      },
+      {
+        "name": "baseline-is-regular-file",
+        "passed": true
+      },
+      {
+        "name": "source-artifact-inside-approved-root",
+        "passed": true
+      },
+      {
+        "name": "baseline-artifact-inside-approved-root",
+        "passed": true
+      },
+      {
+        "name": "source-task-row-exists",
+        "passed": true
+      },
+      {
+        "name": "baseline-task-row-exists",
+        "passed": true
+      },
+      {
+        "name": "verification-task-row-exists",
+        "passed": true
+      },
+      {
+        "name": "source-task-completed",
+        "passed": true
+      },
+      {
+        "name": "baseline-task-completed",
+        "passed": true
+      },
+      {
+        "name": "source-task-actor",
+        "passed": true
+      },
+      {
+        "name": "baseline-task-actor",
+        "passed": true
+      },
+      {
+        "name": "source-task-team",
+        "passed": true
+      },
+      {
+        "name": "baseline-task-team",
+        "passed": true
+      },
+      {
+        "name": "verification-task-team",
+        "passed": true
+      },
+      {
+        "name": "verification-task-awaiting-audit",
+        "passed": true
+      },
+      {
+        "name": "source-task-generated-by-scheduler",
+        "passed": true
+      },
+      {
+        "name": "baseline-task-generated-by-team-runner",
+        "passed": true
+      },
+      {
+        "name": "source-response-byte-exact",
+        "passed": true
+      },
+      {
+        "name": "baseline-response-byte-exact",
+        "passed": true
+      },
+      {
+        "name": "injected-ground-truth-present-in-prompt",
+        "passed": true
+      },
+      {
+        "name": "report-reproduces-injected-ground-truth",
+        "passed": true
+      },
+      {
+        "name": "no-foreign-open-remediation-loop",
+        "passed": true
+      },
+      {
+        "name": "self-remediation-loop-open-for-subject-task",
+        "passed": true
+      },
+      {
+        "name": "remediation-pending-actions-are-inspection-and-validation",
+        "passed": true
+      },
+      {
+        "name": "content-floor",
+        "passed": true
+      },
+      {
+        "name": "content-improved-over-baseline",
+        "passed": true
+      },
+      {
+        "name": "no-draft-marker",
+        "passed": true
+      }
+    ]
+  },
+  "observedAt": "2026-07-31T00:55:04.341Z"
+}

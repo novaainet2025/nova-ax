@@ -1,0 +1,52 @@
+{
+  "artifactSha256": "77d465363bf670b2adaada08a1be5861bb26f75819a12ffe25eb8160b2ade929",
+  "workProducts": "20/20",
+  "metrics": [
+    "nco_self_company_work_products_reobserved: 0->20 (target 20, met=true, delta=20)",
+    "nco_self_company_completed_tasks: 649->660 (target 649, met=true, delta=11)",
+    "nco_self_company_completed_remediation_loops: 0->1 (target 0, met=true, delta=1)",
+    "nco_self_team_scopes_six_of_six: 0->3 (target 3, met=true, delta=3)"
+  ],
+  "tests": [
+    "nova-ax-verification-gate-suite: exit 0",
+    "nco-self-json-work-product-integrity: exit 0"
+  ],
+  "regressionGuardPassed": true,
+  "openLoopCount": 1,
+  "verdict": "all-requirements-met"
+}
+{
+  "artifactSha256": "77d465363bf670b2adaada08a1be5861bb26f75819a12ffe25eb8160b2ade929",
+  "digestMatchesCollector": true,
+  "workProductHashMismatches": 0,
+  "derived": {
+    "nco-self-company-scope-work-products-observed": true,
+    "nco-self-company-scope-kpi-targets-met": true,
+    "nco-self-company-scope-executed-test-evidence": true,
+    "nco-self-company-scope-regression-free": true
+  },
+  "disagreements": [],
+  "integrityEvidenceHash": "88052987b379ff729965ec69751482b58ea18f41a2626aac26fcbad2bcd70991",
+  "goalEvidenceHash": "0e19329b322cef9e464089fbc384b144dbdcb26af84b2ee2ea474c3444b0454b"
+}
+{
+  "httpStatus": 200,
+  "runId": "vrun_593d72b1-cdb0-428f-b165-936453d4cd2e",
+  "status": "approved",
+  "passedInstitutions": 6,
+  "receiptId": "vrcpt_7f63f191-f84a-481a-8cf5-7302159b9a2a",
+  "institutions": [
+    "inspection: PASS",
+    "validation: PASS",
+    "measurement: PASS",
+    "performance: PASS",
+    "optimization: PASS",
+    "goal: PASS"
+  ],
+  "remediationLoop": null
+}
+{
+  "loopId": "vloop_81e34f85-1493-4365-a9c9-eab2c99e5fc8",
+  "loopStatus": "completed",
+  "runId": "vrun_593d72b1-cdb0-428f-b165-936453d4cd2e"
+}

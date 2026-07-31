@@ -1,0 +1,89 @@
+{
+  "target": "http://127.0.0.1:5173/",
+  "httpStatus": 200,
+  "observedAt": "2026-07-30T15:25:26.273Z",
+  "durationMs": 48121,
+  "stepCount": 5,
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Access to fetch at 'http://localhost:6200/api/work-reports/range?from=2026-07-25&to=2026-07-31' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'http://localhost:6200/api/work-reports/range?from=2026-07-25&to=2026-07-31' from origin 'http://127.0.0.1:5173' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "dimensions": {
+    "promptInputAffordances": [
+      "팀 생성"
+    ],
+    "humanApprovalAffordances": [
+      "취소"
+    ],
+    "safetyBoundaryAffordances": [
+      "reset",
+      "취소"
+    ],
+    "uncertaintyVocabulary": [
+      "running",
+      "queued",
+      "대기",
+      "failed",
+      "실패",
+      "error",
+      "오류",
+      "진행",
+      "cancelled",
+      "완료",
+      "취소"
+    ],
+    "groundingEvidenceVocabulary": [
+      "로그",
+      "log",
+      "검증",
+      "verif",
+      "감사",
+      "audit",
+      "task_",
+      "근거",
+      "evidence",
+      "source",
+      "report"
+    ],
+    "disclosedAgentIdentities": [
+      "codex",
+      "claude",
+      "ollama",
+      "opencode",
+      "cursor",
+      "agy",
+      "hermes",
+      "gpt",
+      "nova",
+      "agent",
+      "에이전트"
+    ]
+  },
+  "maxControls": 47,
+  "maxAriaLive": 0,
+  "minVisibleChars": 3356,
+  "labelCoverage": {
+    "ratio": 0.40425531914893614,
+    "step": "03-overlays-opened"
+  },
+  "screenshots": [
+    "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/01-desktop-default.png",
+    "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/02-after-tab-focus.png",
+    "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/03-overlays-opened.png",
+    "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/04-tablet-1024.png",
+    "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-shots/05-mobile-390.png"
+  ],
+  "counts": {
+    "promptInputAffordances": 1,
+    "humanApprovalAffordances": 1,
+    "safetyBoundaryAffordances": 2,
+    "uncertaintyVocabulary": 11,
+    "groundingEvidenceVocabulary": 11,
+    "disclosedAgentIdentities": 11
+  },
+  "reportPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/browser-probe-report.json",
+  "reportSha256": "f657cd6d47c55ffe2a8f5b6603e85255e892b580f360223d8d4e8823353f8afe"
+}

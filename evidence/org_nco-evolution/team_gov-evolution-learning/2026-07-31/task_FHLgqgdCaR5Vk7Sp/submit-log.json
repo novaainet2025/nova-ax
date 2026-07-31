@@ -1,0 +1,191 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T04:34:28.588Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "subject-report-assertions-unadjudicated: target not met",
+            "audit-findings-unrecorded-in-artifact: target not met",
+            "evidence-bundle-binding-defects: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "cbc47c950fb2f3aa98f5806e3b4b90565f38c9c5de8876200d50743d5db7d900",
+    "exitCode": 0,
+    "durationMs": 385,
+    "adjTotals": {
+      "assertions": 11,
+      "upheld": 10,
+      "contradicted": 1,
+      "unadjudicated": 0,
+      "findings": 4,
+      "findingsUnrecorded": 0
+    }
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": []
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_2329a4f5-4192-4553-b9dd-7dff0db6a647",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_c4ec5683-a91b-4f33-89bc-0ae82c77c1a4",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_FHLgqgdCaR5Vk7Sp",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_c4ec5683-a91b-4f33-89bc-0ae82c77c1a4"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": []
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 10,
+      "approved": 10,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 8,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 10,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_FHLgqgdCaR5Vk7Sp",
+    "status": "completed",
+    "completed_at": "2026-07-31 04:34:41",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": false,
+      "workReportId": "wr_5WtIdFWRnPBW-pQ3",
+      "subjectKind": "team",
+      "subjectId": "team_gov-evolution-learning",
+      "organizationId": "org_nco-evolution",
+      "teamId": "team_gov-evolution-learning",
+      "workflowRunId": "wfr_sxYOkxs6oR8eN_Cl",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nco-evolution",
+      "auditPriority": 10,
+      "requestedProvider": "ollama",
+      "promptGate": {
+        "score": 40,
+        "missing": [
+          "제약",
+          "출력형식",
+          "검증기준"
+        ],
+        "enriched": true
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T04:27:01.647Z",
+      "verificationReceiptId": "vrcpt_c4ec5683-a91b-4f33-89bc-0ae82c77c1a4",
+      "verificationApprovedAt": "2026-07-31T04:34:41.359Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_FHLgqgdCaR5Vk7Sp",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-learning",
+    "actorId": "nova-ax-gov-evolution-learning-auditor"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-31/task_FHLgqgdCaR5Vk7Sp"
+}

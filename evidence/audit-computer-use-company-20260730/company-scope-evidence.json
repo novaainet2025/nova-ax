@@ -1,0 +1,178 @@
+{
+  "schema": "nova-ax.company-scope-evidence/v1",
+  "companyId": "org_computer-use",
+  "teamId": "company-scope",
+  "status": "final",
+  "producer": "nova-ax-company-evidence-collector",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T08:06:42.003Z",
+  "ncoGitHead": "1cbe199c362c7f81ceda71e2c0469400fe620200",
+  "scope": {
+    "teams": [
+      {
+        "id": "team_computer-use-assurance-2026",
+        "name": "Computer Use 독립 안전·감사팀",
+        "is_active": 1,
+        "lead": "cursor-agent"
+      },
+      {
+        "id": "team_computer-use-control",
+        "name": "Computer Use 제어 코디네이터팀",
+        "is_active": 1,
+        "lead": "codex"
+      },
+      {
+        "id": "team_computer-use-queue",
+        "name": "Computer Use 요청·대기·보고팀",
+        "is_active": 1,
+        "lead": "opencode"
+      }
+    ]
+  },
+  "taskOutcomes": {
+    "current": {
+      "window": "current_72h",
+      "completed": 27,
+      "failed": 3,
+      "infraFailed": 1,
+      "productFailed": 2,
+      "total": 30,
+      "successRatePct": 90
+    },
+    "prior": {
+      "window": "prior_72h",
+      "completed": 16,
+      "failed": 142,
+      "infraFailed": 141,
+      "productFailed": 1,
+      "total": 158,
+      "successRatePct": 10.13
+    },
+    "failureBreakdown": [
+      {
+        "error_head": "Circuit breaker open for agent opencode (generic)",
+        "n": 67
+      },
+      {
+        "error_head": "Circuit breaker open for agent claude-code (generic)",
+        "n": 66
+      },
+      {
+        "error_head": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+        "n": 7
+      },
+      {
+        "error_head": "orphaned: server restart (poison — requeued 2x)",
+        "n": 2
+      },
+      {
+        "error_head": "subprocess exited with code 1: You've hit your weekly limit · resets 4am (Asia/S",
+        "n": 1
+      },
+      {
+        "error_head": "subprocess exited with code 1: API Error: Connection closed mid-response. The re",
+        "n": 1
+      },
+      {
+        "error_head": "failure-pattern: agent reported error",
+        "n": 1
+      }
+    ]
+  },
+  "workReportCompliance": {
+    "current": {
+      "window": "current_4d",
+      "submitted": 26,
+      "missed": 2,
+      "pending": 0,
+      "waived": 4,
+      "due": 28,
+      "submissionRatePct": 92.86
+    },
+    "prior": {
+      "window": "prior_4d",
+      "submitted": 13,
+      "missed": 10,
+      "pending": 1,
+      "waived": 0,
+      "due": 24,
+      "submissionRatePct": 54.17
+    }
+  },
+  "deliverables": [
+    {
+      "path": "src/core/computer-use-company.ts",
+      "bytes": 6428,
+      "sha256": "b399d1eb87539ec3f56703d5645e388668b0b6886b4607efc5bfa28e801c2bc0",
+      "gitBlob": "42a32010c00cd40b251c4af774e415d704a1fb84"
+    },
+    {
+      "path": "src/core/computer-use-company.test.ts",
+      "bytes": 2527,
+      "sha256": "4001de1d17000393b71482da28c85aa9df5f93fdd2abf954a892ced76fd39bb4",
+      "gitBlob": "c754e8c679c59fdaba5d6e7c41a8fca6877b77bc"
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "company-deliverable-vitest",
+      "command": "npx vitest run src/core/computer-use-company.test.ts",
+      "cwd": "/Users/nova-ai/project/nco",
+      "exitCode": 0,
+      "durationMs": 1866,
+      "commandHash": "93393ae4546d1ccce7f6b538fc29e48e4d1eb4fd77b39824d52fc87956cf4781",
+      "outputHash": "9c786fbe78f9102b73ccce9eb2aa1490a3838be2d4770d1f9d08409c7b165ded",
+      "stdoutTail": "RUN  v4.1.10 /Users/nova-ai/project/nco\n\n\n Test Files  1 passed (1)\n      Tests  3 passed (3)\n   Start at  17:06:41\n   Duration  420ms (transform 71ms, setup 138ms, import 16ms, tests 7ms, environment 0ms)"
+    },
+    {
+      "name": "metric-negative-control",
+      "command": "node /Users/nova-ai/project/nova-ax/evidence/audit-computer-use-company-20260730/negative-control.mjs",
+      "cwd": "/Users/nova-ai/project/nova-ax/evidence/audit-computer-use-company-20260730",
+      "exitCode": 0,
+      "durationMs": 238,
+      "commandHash": "d7525ac153292e48b3e2c5158f3099e506124365af33deaabcb75ec14176aba8",
+      "outputHash": "5240efcd488f44c142c39ec2cf2fcde53ff9ee46268cf1cedf21f531e7a88e35",
+      "stdoutTail": "      \"id\": \"counter-is-not-constant\",\n      \"claim\": \"current and prior control-plane failure counts are distinguishable\",\n      \"expected\": true,\n      \"actual\": true\n    }\n  ],\n  \"controlEffective\": true\n}"
+    }
+  ],
+  "regressionGuard": {
+    "regressionGuardPassed": true,
+    "checks": [
+      {
+        "id": "task-success-rate-no-regression",
+        "passed": true,
+        "baseline": 10.13,
+        "current": 90
+      },
+      {
+        "id": "infra-failure-count-no-regression",
+        "passed": true,
+        "baseline": 141,
+        "current": 1
+      },
+      {
+        "id": "work-report-rate-no-regression",
+        "passed": true,
+        "baseline": 54.17,
+        "current": 92.86
+      },
+      {
+        "id": "deliverable-test-green",
+        "passed": true,
+        "baseline": 0,
+        "current": 0
+      },
+      {
+        "id": "negative-control-effective",
+        "passed": true,
+        "baseline": 0,
+        "current": 0
+      }
+    ]
+  },
+  "excludedFromEvidence": [
+    "team work journals (self_report)",
+    "agent natural-language completion claims (llm_claim)",
+    "self-assigned scores"
+  ]
+}

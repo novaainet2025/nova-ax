@@ -1,0 +1,82 @@
+{
+  "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+  "originalRunId": "vrun_bec6a121-ad9b-4ced-9cb9-cf188a660f13",
+  "taskId": "task_K6j93jd2kiyoIOO3",
+  "ownerCompanyId": "org_ui-inspection",
+  "ownerTeamId": "team_ui-accessibility",
+  "actorId": "codex",
+  "status": "completed",
+  "currentIteration": 1,
+  "maxIterations": 5,
+  "latestRunId": "vrun_0eb80f34-1fd0-417c-bfb0-4933546e6fc9",
+  "createdAt": "2026-07-31T03:14:21.554Z",
+  "updatedAt": "2026-07-31T04:24:00.740Z",
+  "actions": [
+    {
+      "id": "vaction_4d16c70b49a3aedb1245c18822357f25",
+      "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+      "iteration": 1,
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "institution": "goal",
+      "failure": "mandatory-work-report-received is not satisfied",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: mandatory-work-report-received is not satisfied",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "resolved"
+    },
+    {
+      "id": "vaction_6d4deb12042cb1685844afa38246aecb",
+      "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+      "iteration": 1,
+      "ownerCompanyId": "org_ui-inspection",
+      "ownerTeamId": "team_ui-accessibility",
+      "institution": "measurement",
+      "failure": "mandatory-work-report-received: target not met",
+      "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: mandatory-work-report-received: target not met",
+      "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "resolved"
+    }
+  ],
+  "attempts": [
+    {
+      "id": "vattempt_325bed09-42f5-468e-b786-14fc97859a1c",
+      "loopId": "vloop_773bcbc8-7f7d-49ac-b78e-1121b1ef1ac6",
+      "iteration": 1,
+      "actorId": "codex",
+      "runId": "vrun_0eb80f34-1fd0-417c-bfb0-4933546e6fc9",
+      "criteria": [
+        {
+          "actionId": "vaction_4d16c70b49a3aedb1245c18822357f25",
+          "evidenceHashes": [
+            "416773d2f6f283a250629ec4c59d43e06a7a079648274248dbea69eba97db51d",
+            "9a2c3db687b2dfc74fdba7085614021b9e072203aec5236f7305ce3880d32227",
+            "3adadc31e426f8ccc7f0053574c84819c654d94be21bb2be99b0526bc367a39c",
+            "016eca9ec4824ac429c71123d87558560a1fbcf329b4bb1469e9bf2c77184cd6",
+            "89d1b5d0208e28d87dbf8825973c685ef3acef2a350da8ea54dcae5de6bea67c",
+            "d33debe97e1e542bf6436cabfe4940e6eabddc384f9bb9bb26a84f1e07b415bf"
+          ]
+        },
+        {
+          "actionId": "vaction_6d4deb12042cb1685844afa38246aecb",
+          "evidenceHashes": [
+            "3adadc31e426f8ccc7f0053574c84819c654d94be21bb2be99b0526bc367a39c",
+            "016eca9ec4824ac429c71123d87558560a1fbcf329b4bb1469e9bf2c77184cd6",
+            "89d1b5d0208e28d87dbf8825973c685ef3acef2a350da8ea54dcae5de6bea67c"
+          ]
+        }
+      ],
+      "decision": "approved",
+      "createdAt": "2026-07-31T04:24:00.740Z"
+    }
+  ]
+}

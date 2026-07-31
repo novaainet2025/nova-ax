@@ -1,0 +1,180 @@
+{
+  "statusCode": 200,
+  "headers": {
+    "access-control-allow-origin": "http://localhost:6300",
+    "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+    "access-control-allow-headers": "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce",
+    "x-correlation-id": "cor_ms7up3nh_96c8e18c",
+    "content-type": "application/json; charset=utf-8",
+    "content-length": "6057",
+    "date": "Thu, 30 Jul 2026 18:32:18 GMT",
+    "connection": "keep-alive"
+  },
+  "body": {
+    "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+    "originalRunId": "vrun_014cc74b-027e-4c0d-ab57-d79c86d30179",
+    "taskId": "task_audit_2026",
+    "ownerCompanyId": "org_nco-assurance",
+    "ownerTeamId": "company-scope",
+    "actorId": "gemini",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_b7ed360d-6d7a-4dd2-9ce7-093db9befb77",
+    "createdAt": "2026-07-30T17:58:51.481Z",
+    "updatedAt": "2026-07-30T18:00:11.760Z",
+    "actions": [
+      {
+        "id": "vaction_84dd537fc0ba72cc6a9c68b857f78fb8",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "company-scope",
+        "institution": "goal",
+        "failure": "evidence is not independently produced",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not independently produced",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_7b91917109dcd79013b7f104a50f794c",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "company-scope",
+        "institution": "measurement",
+        "failure": "audit_pass_rate: evidence is not independently produced",
+        "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: audit_pass_rate: evidence is not independently produced",
+        "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "machine-produced measurement SHA-256",
+          "new measurement result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_42ca07ce9dbd1d6ae4ffd0d305bbf0a1",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "company-scope",
+        "institution": "optimization",
+        "failure": "evidence is not independently produced",
+        "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not independently produced",
+        "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "optimization or regression-guard SHA-256",
+          "new optimization result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_d26b864390e39eb03e1a8f551c60bd90",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "company-scope",
+        "institution": "performance",
+        "failure": "audit_test: evidence is not independently produced",
+        "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: audit_test: evidence is not independently produced",
+        "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "test output SHA-256",
+          "new performance result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_45227313d3e6ba81e48c3e52a6f05694",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "company-scope",
+        "institution": "validation",
+        "failure": "UI inspection classification: evidence is not independently produced",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence is not independently produced",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_094467eff1f1fd0ba31ef6b98345b875",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "ownerCompanyId": "org_nco-assurance",
+        "ownerTeamId": "company-scope",
+        "institution": "validation",
+        "failure": "evidence is not independently produced",
+        "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+        "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "independent integrity attestation SHA-256",
+          "new validation result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_570514c1-6ae9-4975-a98a-19763d306370",
+        "loopId": "vloop_245d8719-dc16-467e-a817-b66ec52e906a",
+        "iteration": 1,
+        "actorId": "gemini",
+        "runId": "vrun_b7ed360d-6d7a-4dd2-9ce7-093db9befb77",
+        "criteria": [
+          {
+            "actionId": "vaction_84dd537fc0ba72cc6a9c68b857f78fb8",
+            "evidenceHashes": [
+              "1c34ceb346b2e7b1f6fb6a69e45e0601c54b071b5909f75f7b43f1d313536c79"
+            ]
+          },
+          {
+            "actionId": "vaction_7b91917109dcd79013b7f104a50f794c",
+            "evidenceHashes": [
+              "1c34ceb346b2e7b1f6fb6a69e45e0601c54b071b5909f75f7b43f1d313536c79"
+            ]
+          },
+          {
+            "actionId": "vaction_42ca07ce9dbd1d6ae4ffd0d305bbf0a1",
+            "evidenceHashes": [
+              "1c34ceb346b2e7b1f6fb6a69e45e0601c54b071b5909f75f7b43f1d313536c79"
+            ]
+          },
+          {
+            "actionId": "vaction_d26b864390e39eb03e1a8f551c60bd90",
+            "evidenceHashes": [
+              "1c34ceb346b2e7b1f6fb6a69e45e0601c54b071b5909f75f7b43f1d313536c79"
+            ]
+          },
+          {
+            "actionId": "vaction_45227313d3e6ba81e48c3e52a6f05694",
+            "evidenceHashes": [
+              "1c34ceb346b2e7b1f6fb6a69e45e0601c54b071b5909f75f7b43f1d313536c79"
+            ]
+          },
+          {
+            "actionId": "vaction_094467eff1f1fd0ba31ef6b98345b875",
+            "evidenceHashes": [
+              "1c34ceb346b2e7b1f6fb6a69e45e0601c54b071b5909f75f7b43f1d313536c79"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T18:00:11.760Z"
+      }
+    ]
+  }
+}

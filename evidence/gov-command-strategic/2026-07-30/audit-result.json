@@ -1,0 +1,194 @@
+{
+  "auditCompletedAt": "2026-07-30T04:53:48.223Z",
+  "scope": {
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-strategic",
+    "taskId": "task_g5WKmJbBssZxTGyN",
+    "directiveId": "vdir_274c0083-4ea7-4eb4-b5d5-ad2c371ded78"
+  },
+  "commandOutputs": {
+    "health": "{\"healthy\":true,\"version\":\"1.1.0\",\"agents\":35,\"db\":\"sqlite\",\"uptime\":2359273,\"ncoSync\":{\"lastEventSeq\":0,\"lastSyncAt\":1785384852150,\"ncoConnected\":true,\"syncErrors\":0,\"totalSynced\":503},\"engines\":{\"cu",
+    "oversight": "{\"commander\":\"Supreme Verification Commander\",\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":1,\"approved\":1,\"rejected\":0,\"pending\":0,\"consumedReceipts\":1,\"activeScopes\":1,\"compliantScopes\":1,\"unverifiedScopes\":0,\"failedScopes\":0,\"activeRemediationLoops\":0,\"completedRemediationLoops\":0,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":0,\"dispatchedDirectives\":0,\"completedDirectives\":1,\"cancelledDirectives\":0},\"scopes\":[{\"companyId\":\"org_nco-command\",\"teamId\":\"team_gov-command-strategic\",\"total\":1,\"approved\":1,\"rejected\":0}],\"historicalRejectedRuns\":[],\"failureQueue\":[],\"unverifiedScopeQueue\":[],\"remediationLoops\":[],\"nextActions\":[],\"directives\":[{\"id\":\"vdir_274c0083-4ea7-4eb4-b5d5-ad2c371ded78\",\"companyId\":\"org_nco-command\",\"teamId\":\"team_gov-command-strategic\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"completed\",\"workReportId\":\"audit_req_org_nco-command_team_gov-command-strategic\",\"taskId\":\"task_g5WKmJbBssZxTGyN\",\"dispatchedAt\":\"2026-07-30T04:18:12.298Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-30T04:49:16.096Z\"}}",
+    "runsQuery": "\nError: in prepare, no such column: run_id\n  SELECT run_id, task_id, status, passed_institutions, receipt_id, created_at FR\n         ^--- error here\n\nCommand failed: sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db \"SELECT run_id, task_id, status, passed_institutions, receipt_id, created_at FROM verification_runs WHERE company_id='org_nco-command' AND team_id='team_gov-command-strategic' ORDER BY created_at DESC LIMIT 10;\"\nError: in prepare, no such column: run_id\n  SELECT run_id, task_id, status, passed_institutions, receipt_id, created_at FR\n         ^--- error here\n",
+    "loopsQuery": "\nError: in prepare, no such column: loop_id\n  SELECT loop_id, status, current_iteration, source_run_id FROM verification_loo\n         ^--- error here\n\nCommand failed: sqlite3 /Users/nova-ai/project/nova-ax/db/nova-ax.db \"SELECT loop_id, status, current_iteration, source_run_id FROM verification_loops WHERE company_id='org_nco-command' AND team_id='team_gov-command-strategic';\"\nError: in prepare, no such column: loop_id\n  SELECT loop_id, status, current_iteration, source_run_id FROM verification_loo\n         ^--- error here\n",
+    "testVerification": "\n> nova-ax@0.1.0 test:verification\n> npm run test:verification:unit && npm run test:verification:http\n\n\n> nova-ax@0.1.0 test:verification:unit\n> node --import tsx --test src/core/verification-authority.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts\n\n▶ SupremeVerificationAuthority\n  ✔ 1. 자기보고 95점만 있는 경우 거부 (206.868583ms)\n  ✔ 2. 며칠 된 draft 거부 (22.80925ms)\n  ✔ 3. 저품질 content 거부 (26.701625ms)\n  ✔ 4. 테스트 미실행/exitCode!=0 거부 (19.26ms)\n  ✔ 5. 5/6 통과 거부 (21.239292ms)\n  ✔ 6. 6/6 실제 증거만 승인 (4.310333ms)\n  ✔ 7. receipt task/subject 재사용 거부 (1.484833ms)\n  ✔ 8. 변조 receipt 거부 (2.333583ms)\n  ✔ 9. (a) & (b) 회사+팀 scope sync 및 누락 audit_required 지시 생성 (7.629417ms)\n  ✔ 10. 감사 지시는 실제 NCO task 응답만 dispatched 처리하고 실패는 백오프한다 (2.412709ms)\n  ✔ 11. (d) 반려→자동 루프→새 6/6 승인→영수증 소비 완료 흐름 (2.58275ms)\n  ✔ 12. 기존 directive DB를 재시작하면 retry/backoff schema가 자동 이관된다 (3.974333ms)\n  ✔ 13. 미래 회사·팀은 registry 동기화 전 영수증 소비가 차단된다 (3.054542ms)\n  ✔ 14. 재시작은 기존 활성 loop의 누락 directive를 역보정하고 발행 상태를 보존한다 (7.076958ms)\n✔ SupremeVerificationAuthority (333.251959ms)\nℹ tests 14\nℹ suites 1\nℹ pass 14\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 1768.823834\nverification-authority: 28 assertions passed\nverified scenarios: claim-only, stale draft, thin content, 5/6, 6/6, subject binding, single-use, tamper detection, direct file hash, active-scope denominator\nverification-loop: remediation start/attempt/continue/complete/exhausted/reject assertions passed\nverified scenarios: automatic reject-to-loop/restart reconciliation, 2/6 deterministic actions, bindings, chronology, SHA-256 evidence links, global run uniqueness, receipt boundary, oversight, legacy migration\n\n> nova-ax@0.1.0 test:verification:http\n> node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts\n\nverification-http: unverified=409, six-of-six=approved, completion=200, replay=409\nverification-loop-http: auto-start=200, duplicate-start=409, get=200, wrong-actor=409, attempt=200/completed, reuse=409\n{\"runId\":\"vrun_3997e688-5aea-4efc-a3d5-3df7453c6c4b\",\"receiptId\":\"vrcpt_45aaf9d3-b3bf-4d49-835d-56979e246bbe\",\"remediationLoopId\":\"vloop_14220d45-1448-4ed3-b786-9f365eef7789\",\"completedDelta\":1,\"consumedReceipts\":1,\"completedRemediationLoops\":1}\nverification-loop-http(auto-start off): start=200, overflow=400, unknown-run=404, approved-source=409, duplicate-start=409, get=200/404, attempt=200/iteration-2, replay=409, exhausted=200, terminal-reuse=409\n{\"loopId\":\"vloop_36444e75-a70d-43e0-adb7-9e5420202546\",\"startedActions\":5,\"iterationAfterFirstAttempt\":2,\"finalStatus\":\"exhausted\",\"exhaustedRemediationLoops\":1}\nverification-readiness-http: scopeRegistryReady=false, completion=409\n",
+    "oversightAfter": "{\"commander\":\"Supreme Verification Commander\",\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":2,\"approved\":2,\"rejected\":0,\"pending\":0,\"consumedReceipts\":2,\"activeScopes\":1,\"compliantScopes\":1,\"unverifiedScopes\":0,\"failedScopes\":0,\"activeRemediationLoops\":0,\"completedRemediationLoops\":0,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":0,\"dispatchedDirectives\":0,\"completedDirectives\":1,\"cancelledDirectives\":0},\"scopes\":[{\"companyId\":\"org_nco-command\",\"teamId\":\"team_gov-command-strategic\",\"total\":2,\"approved\":2,\"rejected\":0}],\"historicalRejectedRuns\":[],\"failureQueue\":[],\"unverifiedScopeQueue\":[],\"remediationLoops\":[],\"nextActions\":[],\"directives\":[{\"id\":\"vdir_274c0083-4ea7-4eb4-b5d5-ad2c371ded78\",\"companyId\":\"org_nco-command\",\"teamId\":\"team_gov-command-strategic\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"completed\",\"workReportId\":\"audit_req_org_nco-command_team_gov-command-strategic\",\"taskId\":\"task_g5WKmJbBssZxTGyN\",\"dispatchedAt\":\"2026-07-30T04:18:12.298Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-30T04:49:16.096Z\"}}"
+  },
+  "verificationRun": {
+    "httpStatus": 200,
+    "runId": "vrun_0453efd2-035b-4911-a8b5-4c69cb3496a5",
+    "decision": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_fc8570bb-bad6-487e-b7de-50b5bbdf06ed",
+    "issuedAt": "2026-07-30T04:53:48.140Z",
+    "institutions": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "44706e43ca013880f98a417d2427e2ce2a401fd8934131531d3bec7bcbc16163"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "44706e43ca013880f98a417d2427e2ce2a401fd8934131531d3bec7bcbc16163"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "49a1fab9e3e3832e1ec68a4ec82868369dca0ccaca72894019ba290001016c83"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "5d85feb52ba08381d47e3d45ea31bc43a19ecd8f8fbeca2022b0588c6aba9bbc"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "3694ea0bcdfa0c665feaf35900575d53bd861e1e70824647aa36bac2d49463d5"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "44706e43ca013880f98a417d2427e2ce2a401fd8934131531d3bec7bcbc16163",
+          "49a1fab9e3e3832e1ec68a4ec82868369dca0ccaca72894019ba290001016c83",
+          "c0bf53a1522807344ab6cd694c6a8f4ed8d6132a330f0a64ffe3f21fdcd9ca23"
+        ]
+      }
+    ],
+    "failures": []
+  },
+  "remediationLoop": null,
+  "completionEvent": {
+    "httpStatus": 200,
+    "activityId": "a2b0061f-f459-4c5f-b3b5-f4138b9db98a",
+    "receiptConsumed": true,
+    "body": {
+      "ok": true,
+      "id": "a2b0061f-f459-4c5f-b3b5-f4138b9db98a",
+      "status": "task_complete"
+    }
+  },
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/gov-command-strategic/2026-07-30/audit-artifact.json",
+  "artifactSha256": "44706e43ca013880f98a417d2427e2ce2a401fd8934131531d3bec7bcbc16163",
+  "testExitCode": 0,
+  "testDurationMs": 16429,
+  "evidencePaths": {
+    "artifact": "/Users/nova-ai/project/nova-ax/evidence/gov-command-strategic/2026-07-30/audit-artifact.json",
+    "submission": "/Users/nova-ai/project/nova-ax/evidence/gov-command-strategic/2026-07-30/submission-final.json",
+    "auditResult": "/Users/nova-ai/project/nova-ax/evidence/gov-command-strategic/2026-07-30/audit-result.json",
+    "verificationLog": "/Users/nova-ai/project/nova-ax/evidence/gov-command-strategic/2026-07-30/verification-suite.log"
+  },
+  "oversightAfter": {
+    "commander": "Supreme Verification Commander",
+    "institutions": [
+      {
+        "id": "inspection",
+        "name": "검사기관",
+        "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+      },
+      {
+        "id": "validation",
+        "name": "검증기관",
+        "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+      },
+      {
+        "id": "measurement",
+        "name": "실측기관",
+        "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+      },
+      {
+        "id": "performance",
+        "name": "성능테스트기관",
+        "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+      },
+      {
+        "id": "optimization",
+        "name": "최적화기관",
+        "mandate": "기준선 대비 개선과 무회귀를 검증"
+      },
+      {
+        "id": "goal",
+        "name": "목표달성 체크기관",
+        "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+      }
+    ],
+    "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+    "totals": {
+      "total": 2,
+      "approved": 2,
+      "rejected": 0,
+      "pending": 0,
+      "consumedReceipts": 2,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 0,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 1,
+      "cancelledDirectives": 0
+    },
+    "scopes": [
+      {
+        "companyId": "org_nco-command",
+        "teamId": "team_gov-command-strategic",
+        "total": 2,
+        "approved": 2,
+        "rejected": 0
+      }
+    ],
+    "historicalRejectedRuns": [],
+    "failureQueue": [],
+    "unverifiedScopeQueue": [],
+    "remediationLoops": [],
+    "nextActions": [],
+    "directives": [
+      {
+        "id": "vdir_274c0083-4ea7-4eb4-b5d5-ad2c371ded78",
+        "companyId": "org_nco-command",
+        "teamId": "team_gov-command-strategic",
+        "loopId": "",
+        "type": "audit_required",
+        "status": "completed",
+        "workReportId": "audit_req_org_nco-command_team_gov-command-strategic",
+        "taskId": "task_g5WKmJbBssZxTGyN",
+        "dispatchedAt": "2026-07-30T04:18:12.298Z",
+        "lastError": null,
+        "attemptCount": 1,
+        "nextAttemptAt": null,
+        "scopeType": "team"
+      }
+    ],
+    "runtime": {
+      "scopeRegistryReady": true,
+      "scopeRegistryLastSyncedAt": "2026-07-30T04:49:16.096Z"
+    }
+  }
+}

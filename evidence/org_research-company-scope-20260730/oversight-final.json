@@ -1,0 +1,2137 @@
+{
+  "commander": "Supreme Verification Commander",
+  "topPriority": {
+    "rank": 1,
+    "absolute": true,
+    "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+    "ncoPriority": 10
+  },
+  "institutions": [
+    {
+      "id": "inspection",
+      "name": "검사기관",
+      "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+    },
+    {
+      "id": "validation",
+      "name": "검증기관",
+      "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+    },
+    {
+      "id": "measurement",
+      "name": "실측기관",
+      "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+    },
+    {
+      "id": "performance",
+      "name": "성능테스트기관",
+      "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+    },
+    {
+      "id": "optimization",
+      "name": "최적화기관",
+      "mandate": "기준선 대비 개선과 무회귀를 검증"
+    },
+    {
+      "id": "goal",
+      "name": "목표달성 체크기관",
+      "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+    }
+  ],
+  "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+  "totals": {
+    "total": 24,
+    "approved": 14,
+    "rejected": 10,
+    "pending": 0,
+    "consumedReceipts": 8,
+    "activeScopes": 7,
+    "compliantScopes": 6,
+    "unverifiedScopes": 1,
+    "failedScopes": 1,
+    "activeRemediationLoops": 1,
+    "completedRemediationLoops": 6,
+    "exhaustedRemediationLoops": 0,
+    "queuedDirectives": 3,
+    "dispatchedDirectives": 4,
+    "completedDirectives": 15,
+    "cancelledDirectives": 0
+  },
+  "scopes": [
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "total": 13,
+      "approved": 8,
+      "rejected": 5
+    },
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "total": 3,
+      "approved": 0,
+      "rejected": 3
+    },
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-analysis",
+      "total": 2,
+      "approved": 1,
+      "rejected": 1
+    },
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-discovery",
+      "total": 2,
+      "approved": 1,
+      "rejected": 1
+    },
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-writing",
+      "total": 2,
+      "approved": 2,
+      "rejected": 0
+    },
+    {
+      "companyId": "org_research",
+      "teamId": "company-scope",
+      "total": 1,
+      "approved": 1,
+      "rejected": 0
+    },
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-strategy-2026",
+      "total": 1,
+      "approved": 1,
+      "rejected": 0
+    }
+  ],
+  "historicalRejectedRuns": [
+    {
+      "runId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+      "taskId": "task_F9mqqIHEz73t0gjO",
+      "companyId": "org_research",
+      "teamId": "team_research-discovery",
+      "actorId": "cursor-agent",
+      "passedInstitutions": 5,
+      "createdAt": "2026-07-30T10:53:55.395Z"
+    },
+    {
+      "runId": "vrun_702f4f23-bf48-44d8-96f4-74d26cef35db",
+      "taskId": "task_DO0KEacTR_aKXREZ",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "actorId": "designer",
+      "passedInstitutions": 5,
+      "createdAt": "2026-07-30T09:54:25.118Z"
+    },
+    {
+      "runId": "vrun_0aebdc41-a815-471c-93cc-7b4a28c24992",
+      "taskId": "task_DO0KEacTR_aKXREZ",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "actorId": "cursor-agent",
+      "passedInstitutions": 5,
+      "createdAt": "2026-07-30T09:47:19.305Z"
+    },
+    {
+      "runId": "vrun_7259809e-0f25-4d80-a317-598a68baec67",
+      "taskId": "task_audit_20260730",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "actorId": "gemini",
+      "passedInstitutions": 5,
+      "createdAt": "2026-07-30T09:37:16.749Z"
+    },
+    {
+      "runId": "vrun_dfbb6ead-c7bb-4be8-81a6-9f069ce19625",
+      "taskId": "task_audit_20260730",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "actorId": "gemini",
+      "passedInstitutions": 0,
+      "createdAt": "2026-07-30T09:36:13.625Z"
+    },
+    {
+      "runId": "vrun_8d64fd44-7ea6-4ee8-90cd-c64a96faab82",
+      "taskId": "task_DO0KEacTR_aKXREZ",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "actorId": "designer",
+      "passedInstitutions": 1,
+      "createdAt": "2026-07-30T05:33:10.822Z"
+    },
+    {
+      "runId": "vrun_c533c080-13f8-4d5d-9963-f0fbc989b826",
+      "taskId": "task_TkOmDNDIjqzBv4zC",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "actorId": "agy",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T04:59:01.992Z"
+    },
+    {
+      "runId": "vrun_a4fde6b4-55e6-41a2-b466-7dd756dd7a46",
+      "taskId": "task_TkOmDNDIjqzBv4zC",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "actorId": "agy",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T04:58:43.040Z"
+    },
+    {
+      "runId": "vrun_2ec46b31-5a66-4e7d-bba9-6407e9d5a7a0",
+      "taskId": "task_TkOmDNDIjqzBv4zC",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "actorId": "agy",
+      "passedInstitutions": 0,
+      "createdAt": "2026-07-30T04:58:20.831Z"
+    },
+    {
+      "runId": "vrun_92a41424-2f20-47c4-837c-f4c7d14f2870",
+      "taskId": "task_VJhDU_SSEpuCn0rn",
+      "companyId": "org_research",
+      "teamId": "team_research-analysis",
+      "actorId": "cursor-agent",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T04:21:00.150Z"
+    }
+  ],
+  "failureQueue": [
+    {
+      "runId": "vrun_c533c080-13f8-4d5d-9963-f0fbc989b826",
+      "taskId": "task_TkOmDNDIjqzBv4zC",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "actorId": "agy",
+      "passedInstitutions": 4,
+      "createdAt": "2026-07-30T04:59:01.992Z"
+    }
+  ],
+  "unverifiedScopeQueue": [
+    {
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "teamName": "시각화·미디어팀 (Viz)",
+      "scopeType": "team",
+      "latestStatus": "rejected",
+      "unresolvedFailures": 1,
+      "lastSeenAt": "2026-07-30T17:27:35.315Z"
+    }
+  ],
+  "remediationLoops": [
+    {
+      "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+      "originalRunId": "vrun_c42f5ac6-ef4e-4854-ad89-e779e4e63882",
+      "taskId": "task_F9mqqIHEz73t0gjO",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-discovery",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c",
+      "createdAt": "2026-07-30T10:53:55.404Z",
+      "updatedAt": "2026-07-30T10:55:12.657Z",
+      "actions": [
+        {
+          "id": "vaction_b91a3daaf216cccc097f8596fa7810e6",
+          "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-discovery",
+          "institution": "validation",
+          "failure": "mandatory UI inspection classification is missing",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_da9a75ac-4325-4d62-9fb5-72869771b43d",
+          "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_e61b3649-3ddb-421b-9c5d-fad9aba4ad8c",
+          "criteria": [
+            {
+              "actionId": "vaction_b91a3daaf216cccc097f8596fa7810e6",
+              "evidenceHashes": [
+                "1477a7f59e4aecfc3b9178c8d053508a2d0ccaa2f2f41f465732ae6d4abec5c3"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T10:55:12.657Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+      "originalRunId": "vrun_dfbb6ead-c7bb-4be8-81a6-9f069ce19625",
+      "taskId": "task_audit_20260730",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-verification",
+      "actorId": "gemini",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_0fa39476-512a-45c2-bf4e-ec21b977beb1",
+      "createdAt": "2026-07-30T09:36:13.626Z",
+      "updatedAt": "2026-07-30T10:31:13.969Z",
+      "actions": [
+        {
+          "id": "vaction_ed77e7257172cb784b7e0d73fba574b1",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "goal",
+          "failure": "invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_bc9c6e7384a47cbde2ae956d6c46cc58",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "goal",
+          "failure": "req_audit has an invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req_audit has an invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_4ee0a35a71b536cc894901c95ce8958b",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "inspection",
+          "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8685fc51935d33cff882b9a19f55c45e",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "measurement",
+          "failure": "audit_coverage: invalid evidence hash",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: audit_coverage: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_c909b1b17528d50ee9cf615661d86ddc",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "optimization",
+          "failure": "invalid evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_df357eaa05bc9218de11d111a08d65d6",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "optimization",
+          "failure": "invalid optimization evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_becc607496f4592aa4a721af6d90ee0d",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "performance",
+          "failure": "evidence_collection: invalid command hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: evidence_collection: invalid command hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_b39d27a88e900e362921574e57329233",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "performance",
+          "failure": "evidence_collection: invalid evidence hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: evidence_collection: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_86aa7515cfada881c979026950917ac3",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "performance",
+          "failure": "evidence_collection: invalid output hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: evidence_collection: invalid output hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_df854e4ad13ddc51ec1ea88574351136",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "UI inspection classification: invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_c13a386ec1bad52c1c4f77315e9b8cee",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_483cc1a80c98bbff074bbb73003a931a",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_76bcb358-c845-438a-9813-9e7436c1cc01",
+          "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+          "iteration": 1,
+          "actorId": "gemini",
+          "runId": "vrun_0fa39476-512a-45c2-bf4e-ec21b977beb1",
+          "criteria": [
+            {
+              "actionId": "vaction_ed77e7257172cb784b7e0d73fba574b1",
+              "evidenceHashes": [
+                "e519a5e5c904a5101654538c24b67a866e86caf1ebe32211827230694d191c3c",
+                "e64bc0d6536388cb41961e58dc20fcd760baff4420e6d971768b8adadad642cd",
+                "7ce721a1ce5195a62294b6546983f783c328c7848ef1073d18905c91068a5071",
+                "bce231d87e47f066caf11ae33ff939636d380f2c6a08245a7556b131ed7f7e0c",
+                "f466410915d6be350b0eb1583a86e21fcad2610a9eeaadfd42fe83a459a3c494",
+                "e8c03e4e04210c65d6feb6516ee91d9ae4db281aff6ef282e847220a0b21abfc"
+              ]
+            },
+            {
+              "actionId": "vaction_bc9c6e7384a47cbde2ae956d6c46cc58",
+              "evidenceHashes": [
+                "e519a5e5c904a5101654538c24b67a866e86caf1ebe32211827230694d191c3c",
+                "e64bc0d6536388cb41961e58dc20fcd760baff4420e6d971768b8adadad642cd",
+                "7ce721a1ce5195a62294b6546983f783c328c7848ef1073d18905c91068a5071",
+                "bce231d87e47f066caf11ae33ff939636d380f2c6a08245a7556b131ed7f7e0c",
+                "f466410915d6be350b0eb1583a86e21fcad2610a9eeaadfd42fe83a459a3c494",
+                "e8c03e4e04210c65d6feb6516ee91d9ae4db281aff6ef282e847220a0b21abfc"
+              ]
+            },
+            {
+              "actionId": "vaction_4ee0a35a71b536cc894901c95ce8958b",
+              "evidenceHashes": [
+                "e519a5e5c904a5101654538c24b67a866e86caf1ebe32211827230694d191c3c"
+              ]
+            },
+            {
+              "actionId": "vaction_8685fc51935d33cff882b9a19f55c45e",
+              "evidenceHashes": [
+                "f466410915d6be350b0eb1583a86e21fcad2610a9eeaadfd42fe83a459a3c494",
+                "e8c03e4e04210c65d6feb6516ee91d9ae4db281aff6ef282e847220a0b21abfc",
+                "bce231d87e47f066caf11ae33ff939636d380f2c6a08245a7556b131ed7f7e0c"
+              ]
+            },
+            {
+              "actionId": "vaction_c909b1b17528d50ee9cf615661d86ddc",
+              "evidenceHashes": [
+                "9fe232b63028f0bd4ca0a340208b57e7bd5400fa56a339a9dc91309331e29a0f"
+              ]
+            },
+            {
+              "actionId": "vaction_df357eaa05bc9218de11d111a08d65d6",
+              "evidenceHashes": [
+                "9fe232b63028f0bd4ca0a340208b57e7bd5400fa56a339a9dc91309331e29a0f"
+              ]
+            },
+            {
+              "actionId": "vaction_becc607496f4592aa4a721af6d90ee0d",
+              "evidenceHashes": [
+                "7ce721a1ce5195a62294b6546983f783c328c7848ef1073d18905c91068a5071"
+              ]
+            },
+            {
+              "actionId": "vaction_b39d27a88e900e362921574e57329233",
+              "evidenceHashes": [
+                "7ce721a1ce5195a62294b6546983f783c328c7848ef1073d18905c91068a5071"
+              ]
+            },
+            {
+              "actionId": "vaction_86aa7515cfada881c979026950917ac3",
+              "evidenceHashes": [
+                "7ce721a1ce5195a62294b6546983f783c328c7848ef1073d18905c91068a5071"
+              ]
+            },
+            {
+              "actionId": "vaction_df854e4ad13ddc51ec1ea88574351136",
+              "evidenceHashes": [
+                "e519a5e5c904a5101654538c24b67a866e86caf1ebe32211827230694d191c3c"
+              ]
+            },
+            {
+              "actionId": "vaction_c13a386ec1bad52c1c4f77315e9b8cee",
+              "evidenceHashes": [
+                "e519a5e5c904a5101654538c24b67a866e86caf1ebe32211827230694d191c3c"
+              ]
+            },
+            {
+              "actionId": "vaction_483cc1a80c98bbff074bbb73003a931a",
+              "evidenceHashes": [
+                "e519a5e5c904a5101654538c24b67a866e86caf1ebe32211827230694d191c3c"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T10:31:13.969Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_45f69a33-a216-44af-a58b-bd2c316c4b79",
+      "originalRunId": "vrun_702f4f23-bf48-44d8-96f4-74d26cef35db",
+      "taskId": "task_DO0KEacTR_aKXREZ",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-verification",
+      "actorId": "designer",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_722cd4f3-2ed3-4d83-8884-193c3f0f2c67",
+      "createdAt": "2026-07-30T09:54:25.127Z",
+      "updatedAt": "2026-07-30T09:56:45.612Z",
+      "actions": [
+        {
+          "id": "vaction_634dce506c732fc66d97d3025d4b795a",
+          "loopId": "vloop_45f69a33-a216-44af-a58b-bd2c316c4b79",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "mandatory UI inspection classification is missing",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_bf29469f748067c06294f8e6d68f1e87",
+          "loopId": "vloop_45f69a33-a216-44af-a58b-bd2c316c4b79",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "observed UI artifact cannot be classified as non-UI",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: observed UI artifact cannot be classified as non-UI",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_f524bd1c-11cb-40cd-842f-630970c3279e",
+          "loopId": "vloop_45f69a33-a216-44af-a58b-bd2c316c4b79",
+          "iteration": 1,
+          "actorId": "designer",
+          "runId": "vrun_722cd4f3-2ed3-4d83-8884-193c3f0f2c67",
+          "criteria": [
+            {
+              "actionId": "vaction_634dce506c732fc66d97d3025d4b795a",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313"
+              ]
+            },
+            {
+              "actionId": "vaction_bf29469f748067c06294f8e6d68f1e87",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T09:56:45.612Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_01f1243a-3193-4b49-bc8c-41de80659114",
+      "originalRunId": "vrun_0aebdc41-a815-471c-93cc-7b4a28c24992",
+      "taskId": "task_DO0KEacTR_aKXREZ",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-verification",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_8d9c403c-f6b1-4db5-855f-e41190411796",
+      "createdAt": "2026-07-30T09:47:19.307Z",
+      "updatedAt": "2026-07-30T09:48:21.713Z",
+      "actions": [
+        {
+          "id": "vaction_940c10e9dab02b90a3832a7a5790d275",
+          "loopId": "vloop_01f1243a-3193-4b49-bc8c-41de80659114",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "mandatory UI inspection classification is missing",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_e1597d4d3bf00570d4b1e184e45129ad",
+          "loopId": "vloop_01f1243a-3193-4b49-bc8c-41de80659114",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "observed UI artifact cannot be classified as non-UI",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: observed UI artifact cannot be classified as non-UI",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_27cc5572-2c0d-446d-8d5e-26b65238835f",
+          "loopId": "vloop_01f1243a-3193-4b49-bc8c-41de80659114",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_8d9c403c-f6b1-4db5-855f-e41190411796",
+          "criteria": [
+            {
+              "actionId": "vaction_940c10e9dab02b90a3832a7a5790d275",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313"
+              ]
+            },
+            {
+              "actionId": "vaction_e1597d4d3bf00570d4b1e184e45129ad",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T09:48:21.713Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+      "originalRunId": "vrun_8d64fd44-7ea6-4ee8-90cd-c64a96faab82",
+      "taskId": "task_DO0KEacTR_aKXREZ",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-verification",
+      "actorId": "designer",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_151fe831-a193-458c-aa08-f8d43a6fb6ad",
+      "createdAt": "2026-07-30T05:33:10.824Z",
+      "updatedAt": "2026-07-30T05:35:13.069Z",
+      "actions": [
+        {
+          "id": "vaction_34fed534c62a808ffc3abd0998ffdeda",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "goal",
+          "failure": "invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_90d5443fc1427be005bbb1d699af52a1",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "goal",
+          "failure": "publish-high-quality-post has an invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: publish-high-quality-post has an invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_b38411a020a361cc30977e6ab34152c5",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "measurement",
+          "failure": "content-quality-checks: invalid evidence hash",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: content-quality-checks: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_a16dc41b6370ec30353f1c8d1fceee1b",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "optimization",
+          "failure": "invalid evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_8c901ee2a881d4ac0867197db29e8ca8",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "optimization",
+          "failure": "invalid optimization evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_e403773720d35c1f227cc8c6f48fda15",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "performance",
+          "failure": "published-url-and-content-suite: invalid command hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: published-url-and-content-suite: invalid command hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_450111f148a53d0c80a72de36239cf42",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "performance",
+          "failure": "published-url-and-content-suite: invalid evidence hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: published-url-and-content-suite: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_4b346da7beb97a5b66b26771303b5fde",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "performance",
+          "failure": "published-url-and-content-suite: invalid output hash",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: published-url-and-content-suite: invalid output hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_f4cae77f36bdce21472d93dd9a58934d",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-verification",
+          "institution": "validation",
+          "failure": "invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_506221ce-4a35-44ec-be42-c94d909cc35a",
+          "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+          "iteration": 1,
+          "actorId": "designer",
+          "runId": "vrun_151fe831-a193-458c-aa08-f8d43a6fb6ad",
+          "criteria": [
+            {
+              "actionId": "vaction_34fed534c62a808ffc3abd0998ffdeda",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313",
+                "b3342d34bfec2324d5053ef3c60c46425e6cd148c48a550c39e47e0e70c2a4f8",
+                "8240a88b310160c08ecf9c8d017eca5aa734aaee8edff43e435d045889be42fd",
+                "efc73d34504044f4497f9c331b28e17051ffd909a3b5b71fe3f3babcae87b056"
+              ]
+            },
+            {
+              "actionId": "vaction_90d5443fc1427be005bbb1d699af52a1",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313",
+                "b3342d34bfec2324d5053ef3c60c46425e6cd148c48a550c39e47e0e70c2a4f8",
+                "8240a88b310160c08ecf9c8d017eca5aa734aaee8edff43e435d045889be42fd",
+                "efc73d34504044f4497f9c331b28e17051ffd909a3b5b71fe3f3babcae87b056"
+              ]
+            },
+            {
+              "actionId": "vaction_b38411a020a361cc30977e6ab34152c5",
+              "evidenceHashes": [
+                "b3342d34bfec2324d5053ef3c60c46425e6cd148c48a550c39e47e0e70c2a4f8"
+              ]
+            },
+            {
+              "actionId": "vaction_a16dc41b6370ec30353f1c8d1fceee1b",
+              "evidenceHashes": [
+                "87b9b856f4b496bf6bc0ece370f02b4f9d24405cd78e68665133a4a8182e3c38"
+              ]
+            },
+            {
+              "actionId": "vaction_8c901ee2a881d4ac0867197db29e8ca8",
+              "evidenceHashes": [
+                "87b9b856f4b496bf6bc0ece370f02b4f9d24405cd78e68665133a4a8182e3c38"
+              ]
+            },
+            {
+              "actionId": "vaction_e403773720d35c1f227cc8c6f48fda15",
+              "evidenceHashes": [
+                "19c1990bd7d391762c3e70e8cf524c617f3c690a499ff4e22f0fb1386c54a818"
+              ]
+            },
+            {
+              "actionId": "vaction_450111f148a53d0c80a72de36239cf42",
+              "evidenceHashes": [
+                "19c1990bd7d391762c3e70e8cf524c617f3c690a499ff4e22f0fb1386c54a818"
+              ]
+            },
+            {
+              "actionId": "vaction_4b346da7beb97a5b66b26771303b5fde",
+              "evidenceHashes": [
+                "19c1990bd7d391762c3e70e8cf524c617f3c690a499ff4e22f0fb1386c54a818"
+              ]
+            },
+            {
+              "actionId": "vaction_f4cae77f36bdce21472d93dd9a58934d",
+              "evidenceHashes": [
+                "0987581d46f02b055dd71648d5796a2fd3d0560395bd9565be9c76b6be6b4313"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T05:35:13.069Z"
+        }
+      ]
+    },
+    {
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "originalRunId": "vrun_2ec46b31-5a66-4e7d-bba9-6407e9d5a7a0",
+      "taskId": "task_TkOmDNDIjqzBv4zC",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "actorId": "agy",
+      "status": "action_required",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "createdAt": "2026-07-30T04:58:20.832Z",
+      "updatedAt": "2026-07-30T04:58:20.832Z",
+      "actions": [
+        {
+          "id": "vaction_2c58920fe99a6d1386669714bcc7980b",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "goal",
+          "failure": "at least one requirement is required",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: at least one requirement is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_9bb46923631bcd8fa096db60b21031fe",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "goal",
+          "failure": "evidence is not independently produced",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_8b31764ba800cca8bc0a43dcf9f6dd7b",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "goal",
+          "failure": "evidence is not machine-produced",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not machine-produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_82d772601143b69ec145dc4d38ffe4c6",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "goal",
+          "failure": "invalid evidence hash",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_267aad6de954d644224333be3004776d",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "goal",
+          "failure": "invalid observedAt",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid observedAt",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_2cdc2a5814971f0d3665a20192ba3c5b",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "inspection",
+          "failure": "artifact is not in a final state",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_e6b4cb339dbfc958012a2604fd41bd59",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "inspection",
+          "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_93b93296fc39a1c7cc49272c9fbd7aeb",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "measurement",
+          "failure": "at least one measured KPI is required",
+          "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: at least one measured KPI is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "machine-produced measurement SHA-256",
+            "new measurement result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_5637b9bdfed33ef7f1cfb9b923391b7b",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "optimization",
+          "failure": "evidence is not independently produced",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_76da3b367a05a03cb740db0748d1d658",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "optimization",
+          "failure": "evidence is not machine-produced",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not machine-produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_8b034cf88df5f95df4ae358491b89d7f",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "optimization",
+          "failure": "invalid evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_2f12be353e66fc5a8c70dafa748c9106",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "optimization",
+          "failure": "invalid observedAt",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid observedAt",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_a6bdc54414577d6102e6479d15f34dad",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "optimization",
+          "failure": "invalid optimization evidence hash",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_b2903f62d9cd29f29ab4426decc26586",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "optimization",
+          "failure": "optimization requires baseline measurements",
+          "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: optimization requires baseline measurements",
+          "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "optimization or regression-guard SHA-256",
+            "new optimization result evidence reference"
+          ],
+          "priority": "medium",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_2dd4edd43027cfb0c8c43ac4ad7085b5",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "performance",
+          "failure": "at least one executed test is required",
+          "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+          "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "test output SHA-256",
+            "new performance result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_4537d29338a97cec49634a81fbfe50dd",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "validation",
+          "failure": "evidence is not independently produced",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_71bdee0f223117dea265e775260d28a3",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "validation",
+          "failure": "evidence is not machine-produced",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not machine-produced",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_b5dc2344fe3b46efe43ffd7a80e84290",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_ca486b7fb37d915df162cfa83ef1979d",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "validation",
+          "failure": "invalid evidence hash",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_d2ded69b72d1b407021dc5d4b026ce81",
+          "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-visualization",
+          "institution": "validation",
+          "failure": "invalid observedAt",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid observedAt",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "attempts": []
+    },
+    {
+      "loopId": "vloop_0377992c-677e-4203-b25c-0605d2eeeb9a",
+      "originalRunId": "vrun_92a41424-2f20-47c4-837c-f4c7d14f2870",
+      "taskId": "task_VJhDU_SSEpuCn0rn",
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-analysis",
+      "actorId": "cursor-agent",
+      "status": "completed",
+      "currentIteration": 1,
+      "maxIterations": 5,
+      "latestRunId": "vrun_806387f2-c400-4a4d-801e-94a543b1ee54",
+      "createdAt": "2026-07-30T04:21:00.155Z",
+      "updatedAt": "2026-07-30T04:31:48.301Z",
+      "actions": [
+        {
+          "id": "vaction_377d81461fcf938fce3a02da7364a4e4",
+          "loopId": "vloop_0377992c-677e-4203-b25c-0605d2eeeb9a",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-analysis",
+          "institution": "inspection",
+          "failure": "artifact hash mismatch",
+          "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact hash mismatch",
+          "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "directly observed artifact SHA-256",
+            "new inspection result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        },
+        {
+          "id": "vaction_df84e3c80288f943aef6f3f2073d5a4d",
+          "loopId": "vloop_0377992c-677e-4203-b25c-0605d2eeeb9a",
+          "iteration": 1,
+          "ownerCompanyId": "org_research",
+          "ownerTeamId": "team_research-analysis",
+          "institution": "validation",
+          "failure": "independent attestation does not match the observed artifact",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "resolved"
+        }
+      ],
+      "attempts": [
+        {
+          "id": "vattempt_021509d1-1e21-41b2-85ac-16da5608e903",
+          "loopId": "vloop_0377992c-677e-4203-b25c-0605d2eeeb9a",
+          "iteration": 1,
+          "actorId": "cursor-agent",
+          "runId": "vrun_806387f2-c400-4a4d-801e-94a543b1ee54",
+          "criteria": [
+            {
+              "actionId": "vaction_377d81461fcf938fce3a02da7364a4e4",
+              "evidenceHashes": [
+                "3a0f3f4253e55c7485722ed90916e42d00a0ce8267d3cafd97dace40d43d5574"
+              ]
+            },
+            {
+              "actionId": "vaction_df84e3c80288f943aef6f3f2073d5a4d",
+              "evidenceHashes": [
+                "3a0f3f4253e55c7485722ed90916e42d00a0ce8267d3cafd97dace40d43d5574"
+              ]
+            }
+          ],
+          "decision": "approved",
+          "createdAt": "2026-07-30T04:31:48.301Z"
+        }
+      ]
+    }
+  ],
+  "nextActions": [
+    {
+      "id": "vaction_2c58920fe99a6d1386669714bcc7980b",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "goal",
+      "failure": "at least one requirement is required",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: at least one requirement is required",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_9bb46923631bcd8fa096db60b21031fe",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "goal",
+      "failure": "evidence is not independently produced",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not independently produced",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_8b31764ba800cca8bc0a43dcf9f6dd7b",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "goal",
+      "failure": "evidence is not machine-produced",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not machine-produced",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_82d772601143b69ec145dc4d38ffe4c6",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "goal",
+      "failure": "invalid evidence hash",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid evidence hash",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_267aad6de954d644224333be3004776d",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "goal",
+      "failure": "invalid observedAt",
+      "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: invalid observedAt",
+      "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "requirement evidence SHA-256",
+        "new goal result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_2cdc2a5814971f0d3665a20192ba3c5b",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "inspection",
+      "failure": "artifact is not in a final state",
+      "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+      "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "directly observed artifact SHA-256",
+        "new inspection result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_e6b4cb339dbfc958012a2604fd41bd59",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "inspection",
+      "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+      "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read",
+      "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "directly observed artifact SHA-256",
+        "new inspection result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_93b93296fc39a1c7cc49272c9fbd7aeb",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "measurement",
+      "failure": "at least one measured KPI is required",
+      "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: at least one measured KPI is required",
+      "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "machine-produced measurement SHA-256",
+        "new measurement result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_5637b9bdfed33ef7f1cfb9b923391b7b",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "optimization",
+      "failure": "evidence is not independently produced",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not independently produced",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_76da3b367a05a03cb740db0748d1d658",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "optimization",
+      "failure": "evidence is not machine-produced",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not machine-produced",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_8b034cf88df5f95df4ae358491b89d7f",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "optimization",
+      "failure": "invalid evidence hash",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid evidence hash",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_2f12be353e66fc5a8c70dafa748c9106",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "optimization",
+      "failure": "invalid observedAt",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid observedAt",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_a6bdc54414577d6102e6479d15f34dad",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "optimization",
+      "failure": "invalid optimization evidence hash",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_b2903f62d9cd29f29ab4426decc26586",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "optimization",
+      "failure": "optimization requires baseline measurements",
+      "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: optimization requires baseline measurements",
+      "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "optimization or regression-guard SHA-256",
+        "new optimization result evidence reference"
+      ],
+      "priority": "medium",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_2dd4edd43027cfb0c8c43ac4ad7085b5",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "performance",
+      "failure": "at least one executed test is required",
+      "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: at least one executed test is required",
+      "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "test output SHA-256",
+        "new performance result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_4537d29338a97cec49634a81fbfe50dd",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "validation",
+      "failure": "evidence is not independently produced",
+      "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+      "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_71bdee0f223117dea265e775260d28a3",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "validation",
+      "failure": "evidence is not machine-produced",
+      "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not machine-produced",
+      "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_b5dc2344fe3b46efe43ffd7a80e84290",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+      "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_ca486b7fb37d915df162cfa83ef1979d",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "validation",
+      "failure": "invalid evidence hash",
+      "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid evidence hash",
+      "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_d2ded69b72d1b407021dc5d4b026ce81",
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "iteration": 1,
+      "ownerCompanyId": "org_research",
+      "ownerTeamId": "team_research-visualization",
+      "institution": "validation",
+      "failure": "invalid observedAt",
+      "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: invalid observedAt",
+      "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+      "evidenceRequired": [
+        "independent integrity attestation SHA-256",
+        "new validation result evidence reference"
+      ],
+      "priority": "high",
+      "status": "pending"
+    }
+  ],
+  "directives": [
+    {
+      "id": "vdir_bcf34eb0-9243-4861-821c-b123a79617c5",
+      "companyId": "org_research",
+      "teamId": "company-scope",
+      "subjectTaskId": "task_Op7-5QgFJScqMWmr",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "queued",
+      "workReportId": "completion_audit_task_Op7-5QgFJScqMWmr",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "verification receipt has already been consumed",
+      "attemptCount": 0,
+      "nextAttemptAt": null,
+      "scopeType": "company"
+    },
+    {
+      "id": "vdir_01bd5247-9020-413b-92c8-f60872abd923",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": "task_7p8j1K56qFPsjc4I",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "workReportId": "completion_audit_task_7p8j1K56qFPsjc4I",
+      "taskId": "task_4Rr_IVXdYraF3VlA",
+      "dispatchedAt": "2026-07-30T17:17:27.674Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_1211575d-1158-4b51-b67c-62b0825cb7c2",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "subjectTaskId": "task_LpxitMAJ2WDfhBcx",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "workReportId": "completion_audit_task_LpxitMAJ2WDfhBcx",
+      "taskId": "task_xPv_BuvzSGWs7VPB",
+      "dispatchedAt": "2026-07-30T16:49:27.645Z",
+      "lastError": null,
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_bf436295-a4be-4c77-9efb-969b9e29b31e",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": "task_DXRPT_EtE8KpHmsK",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "workReportId": "completion_audit_task_DXRPT_EtE8KpHmsK",
+      "taskId": "task_7p8j1K56qFPsjc4I",
+      "dispatchedAt": "2026-07-30T17:15:27.656Z",
+      "lastError": null,
+      "attemptCount": 6,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_713077ee-116a-428d-b622-baf7d7a7a7d1",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "subjectTaskId": "task_oNpIHsSnnzPr7yAo",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "queued",
+      "workReportId": "completion_audit_task_oNpIHsSnnzPr7yAo",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+      "attemptCount": 7,
+      "nextAttemptAt": "2026-07-30T18:09:27.531Z",
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_18018415-3bf3-4eed-ae02-7750120c4418",
+      "companyId": "org_research",
+      "teamId": "team_research-writing",
+      "subjectTaskId": "task_a6in_PLXRJthRaBN",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_a6in_PLXRJthRaBN",
+      "taskId": "task_nEwXwVeEcegFSkr3",
+      "dispatchedAt": "2026-07-30T12:32:17.805Z",
+      "lastError": null,
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_5eacbf29-935f-467f-906d-72cc9c1cae37",
+      "companyId": "org_research",
+      "teamId": "team_research-discovery",
+      "subjectTaskId": "task_F9mqqIHEz73t0gjO",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_F9mqqIHEz73t0gjO",
+      "taskId": "task_05C56ZFDaJiHVXwW",
+      "dispatchedAt": "2026-07-30T10:54:59.390Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_a2f81095-6182-4d02-97d3-b6128ed4c658",
+      "companyId": "org_research",
+      "teamId": "team_research-discovery",
+      "subjectTaskId": null,
+      "loopId": "vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_ec6d0b82-be61-4b40-84ff-4e0484fb335f_1",
+      "taskId": "task_vTjDFPbCGtc4g6JL",
+      "dispatchedAt": "2026-07-30T10:54:07.943Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_bb07f9a5-dc53-4b99-9f84-f332003a46ef",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": "task_audit_20260730_cycle2",
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "completion_audit_task_audit_20260730_cycle2",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+      "attemptCount": 9,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_70a4af19-4b2a-4403-9647-79106a1b31b9",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": null,
+      "loopId": "vloop_45f69a33-a216-44af-a58b-bd2c316c4b79",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_45f69a33-a216-44af-a58b-bd2c316c4b79_1",
+      "taskId": "task_zPQNRgs3c4Wjb9Qw",
+      "dispatchedAt": "2026-07-30T09:55:09.731Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_44676767-cfb1-4081-8e9d-94138a30557f",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": null,
+      "loopId": "vloop_01f1243a-3193-4b49-bc8c-41de80659114",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_01f1243a-3193-4b49-bc8c-41de80659114_1",
+      "taskId": "task_eCUorcUXLwxZGPka",
+      "dispatchedAt": "2026-07-30T09:48:09.704Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_67bdbb10-287e-43c4-8dc3-404ffa15cc04",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": null,
+      "loopId": "vloop_f6f32d90-d39f-4324-a38f-b60090236f51",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_f6f32d90-d39f-4324-a38f-b60090236f51_1",
+      "taskId": "task_moAnRp1QAU90K4op",
+      "dispatchedAt": "2026-07-30T09:37:09.699Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_56d101ed-f513-44df-8ef1-c22642fdb10d",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": null,
+      "loopId": "vloop_62ea6261-0697-4034-a64a-2303344a0b8d",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_62ea6261-0697-4034-a64a-2303344a0b8d_1",
+      "taskId": "task_JRciIMtXr52Mb8WB",
+      "dispatchedAt": "2026-07-30T05:33:21.951Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_8fa55ba0-783c-4108-b7bb-b77efe10037b",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "subjectTaskId": null,
+      "loopId": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+      "type": "remediation",
+      "status": "dispatched",
+      "workReportId": "remediation_vloop_91a99931-aaff-49dd-a1e2-1174567f65fc_1",
+      "taskId": "task_Qq9hfokdfrzQLKXz",
+      "dispatchedAt": "2026-07-30T17:27:35.459Z",
+      "lastError": null,
+      "attemptCount": 10,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_50d087b5-335b-498b-81e4-d3e166fffaf1",
+      "companyId": "org_research",
+      "teamId": "team_research-analysis",
+      "subjectTaskId": null,
+      "loopId": "vloop_0377992c-677e-4203-b25c-0605d2eeeb9a",
+      "type": "remediation",
+      "status": "completed",
+      "workReportId": "remediation_vloop_0377992c-677e-4203-b25c-0605d2eeeb9a_1",
+      "taskId": "task_PrAy7gzDbGhZscJL",
+      "dispatchedAt": "2026-07-30T04:21:13.615Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_511882cf-723a-43c0-bb09-86bb8f326354",
+      "companyId": "org_research",
+      "teamId": "team_research-discovery",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_research_team_research-discovery",
+      "taskId": "task_F9mqqIHEz73t0gjO",
+      "dispatchedAt": "2026-07-30T10:44:38.560Z",
+      "lastError": null,
+      "attemptCount": 2,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_0b5543ff-2f19-4807-b3eb-0b590a63feee",
+      "companyId": "org_research",
+      "teamId": "team_research-analysis",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_research_team_research-analysis",
+      "taskId": "task_VJhDU_SSEpuCn0rn",
+      "dispatchedAt": "2026-07-30T04:16:12.481Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_77fccf0f-1ca8-4581-aee6-bc7d032f6fd7",
+      "companyId": "org_research",
+      "teamId": "team_research-verification",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_research_team_research-verification",
+      "taskId": "task__5aeHipUYi3nAHSe",
+      "dispatchedAt": "2026-07-30T04:25:15.808Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_3a1c14b4-887d-4c03-aa05-1be90aa6638e",
+      "companyId": "org_research",
+      "teamId": "team_research-writing",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_research_team_research-writing",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task remained running beyond 45 minutes",
+      "attemptCount": 3,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_4063ef10-ac53-4776-9e51-f0816ac06c4e",
+      "companyId": "org_research",
+      "teamId": "team_research-visualization",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "queued",
+      "workReportId": "audit_req_org_research_team_research-visualization",
+      "taskId": null,
+      "dispatchedAt": null,
+      "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+      "attemptCount": 9,
+      "nextAttemptAt": "2026-07-30T18:02:27.522Z",
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_f5c2fabd-cf56-492a-876d-399cd5bdf84e",
+      "companyId": "org_research",
+      "teamId": "team_research-strategy-2026",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_research_team_research-strategy-2026",
+      "taskId": "task_jpE3t161jQL9bTIT",
+      "dispatchedAt": "2026-07-30T04:35:13.102Z",
+      "lastError": null,
+      "attemptCount": 1,
+      "nextAttemptAt": null,
+      "scopeType": "team"
+    },
+    {
+      "id": "vdir_9b303d2d-0d64-486a-ba0d-4bdf57fa3dde",
+      "companyId": "org_research",
+      "teamId": "company-scope",
+      "subjectTaskId": null,
+      "loopId": "",
+      "type": "audit_required",
+      "status": "completed",
+      "workReportId": "audit_req_org_research_company-scope",
+      "taskId": "task_Op7-5QgFJScqMWmr",
+      "dispatchedAt": "2026-07-30T17:19:31.774Z",
+      "lastError": null,
+      "attemptCount": 10,
+      "nextAttemptAt": null,
+      "scopeType": "company"
+    }
+  ],
+  "enforcement": {
+    "mandatory": true,
+    "failClosed": true,
+    "priority": 10,
+    "unverifiedScopes": 1,
+    "coveredByDirectiveOrLoop": 1,
+    "uncoveredScopes": 0,
+    "coverageComplete": true
+  },
+  "runtime": {
+    "scopeRegistryReady": true,
+    "scopeRegistryLastSyncedAt": "2026-07-30T17:27:35.319Z",
+    "scopeRegistryCoverage": {
+      "complete": true,
+      "expectedActiveScopes": 101,
+      "registeredActiveScopes": 101,
+      "missingScopes": [],
+      "unexpectedScopes": [],
+      "error": null
+    },
+    "enforcementActive": true
+  }
+}

@@ -46,7 +46,9 @@ export class MemorySystem {
         access_count INTEGER NOT NULL DEFAULT 0,
         created_at TEXT NOT NULL DEFAULT (datetime('now')),
         last_accessed_at TEXT NOT NULL DEFAULT (datetime('now')),
-        expires_at TEXT
+        expires_at TEXT,
+        embedding BLOB,
+        embedding_model TEXT
       );
       CREATE INDEX IF NOT EXISTS idx_memory_type ON memories(type);
       CREATE INDEX IF NOT EXISTS idx_memory_importance ON memories(importance DESC);
@@ -55,6 +57,19 @@ export class MemorySystem {
         content, tags, source, id UNINDEXED
       );
     `);
+
+    // CREATE TABLE IF NOT EXISTS does not evolve databases created by older
+    // versions. Add embedding storage in place while preserving every row.
+    const columns = new Set(
+      (this.db.prepare("PRAGMA table_info(memories)").all() as Array<{ name: string }>)
+        .map(column => column.name)
+    );
+    if (!columns.has("embedding")) {
+      this.db.exec("ALTER TABLE memories ADD COLUMN embedding BLOB");
+    }
+    if (!columns.has("embedding_model")) {
+      this.db.exec("ALTER TABLE memories ADD COLUMN embedding_model TEXT");
+    }
   }
 
   /** 메모리 저장 */
@@ -167,6 +182,28 @@ export class MemorySystem {
     return magA && magB ? dot / (Math.sqrt(magA) * Math.sqrt(magB)) : 0;
   }
 
+  private parseStoredTermFreq(raw: Buffer | string, content: string): Record<string, number> {
+    try {
+      const parsed = JSON.parse(raw.toString());
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+
+      const source =
+        parsed.tf && typeof parsed.tf === "object" && !Array.isArray(parsed.tf)
+          ? parsed.tf
+          : Array.isArray(parsed.vector)
+            ? this.termFreq(this.tokenize(content))
+            : parsed;
+
+      return Object.fromEntries(
+        Object.entries(source).filter((entry): entry is [string, number] =>
+          typeof entry[1] === "number" && Number.isFinite(entry[1])
+        )
+      );
+    } catch {
+      return {};
+    }
+  }
+
   /** OpenAI text-embedding-3-small (1536 dim) — env OPENAI_API_KEY 필요 */
   private async fetchOpenAIEmbedding(text: string): Promise<number[] | null> {
     const key = process.env.OPENAI_API_KEY;
@@ -187,7 +224,8 @@ export class MemorySystem {
   async computeAndStoreEmbeddingAsync(id: string, content: string): Promise<{ model: string; dim: number }> {
     const openai = await this.fetchOpenAIEmbedding(content);
     if (openai) {
-      const blob = Buffer.from(JSON.stringify({ vector: openai }));
+      const tf = this.termFreq(this.tokenize(content));
+      const blob = Buffer.from(JSON.stringify({ vector: openai, tf }));
       try {
         this.db.prepare("UPDATE memories SET embedding = ?, embedding_model = ? WHERE id = ?")
           .run(blob, "openai-text-embedding-3-small", id);
@@ -226,8 +264,7 @@ export class MemorySystem {
     }
 
     const scored = rows.map(r => {
-      let memTf: Record<string, number> = {};
-      try { memTf = JSON.parse(r.embedding.toString()); } catch { /* skip */ }
+      const memTf = this.parseStoredTermFreq(r.embedding, r.content);
       return { row: r, similarity: this.cosine(qTf, memTf) };
     }).filter(s => s.similarity > 0)
       .sort((a, b) => b.similarity - a.similarity)

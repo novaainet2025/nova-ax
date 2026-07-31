@@ -1,0 +1,185 @@
+{
+  "artifact": {
+    "name": "company-scope-audit-report.json",
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog-company-scope/2026-07-30/company-scope-audit-report.json",
+    "sha256": "2967908aea2dcedcaced5a3dc1975498e457e26550d51dfe89611f502919099e",
+    "byteSize": 5137
+  },
+  "evidence": {
+    "liveSurface": {
+      "name": "live-surface-observation.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog-company-scope/2026-07-30/live-surface-observation.json",
+      "sha256": "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c",
+      "byteSize": 6081
+    },
+    "kpi": {
+      "name": "company-kpi-measurement.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog-company-scope/2026-07-30/company-kpi-measurement.json",
+      "sha256": "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36",
+      "byteSize": 1359
+    },
+    "guard": {
+      "name": "optimization-regression-guard.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog-company-scope/2026-07-30/optimization-regression-guard.json",
+      "sha256": "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266",
+      "byteSize": 742
+    },
+    "testRun": {
+      "name": "performance-test-run.json",
+      "path": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog-company-scope/2026-07-30/performance-test-run.json",
+      "sha256": "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8",
+      "byteSize": 608
+    }
+  },
+  "metrics": [
+    {
+      "name": "company_approved_verification_runs",
+      "unit": "runs",
+      "baseline": 7,
+      "current": 10,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "source": "verification_runs",
+      "delta": 3,
+      "targetMet": true
+    },
+    {
+      "name": "company_completed_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 3,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "source": "verification_loops",
+      "delta": 3,
+      "targetMet": true
+    },
+    {
+      "name": "company_live_publication_surface_reachable",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 11,
+      "target": 11,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "source": "live HTTP re-observation",
+      "delta": 11,
+      "targetMet": true
+    }
+  ],
+  "requirements": [
+    {
+      "id": "company-scope-live-publication-surface",
+      "statement": "all 11 probed company artifacts answer HTTP 2xx without noindex",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c5cac160434d04335cdc57b7af5eb66b79d8ffee8f5046cfad919aaaf8b6eb9c"
+      ]
+    },
+    {
+      "id": "company-scope-verification-kpi-improvement",
+      "statement": "every declared KPI meets target with a non-negative delta",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3b2c7a1478f04795fa1ae4915361b5c029cd191ce8b466a6774686ef48be9e36"
+      ]
+    },
+    {
+      "id": "company-scope-executed-test-evidence",
+      "statement": "the Nova-AX verification gate suite ran to completion with exit code 0",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c2b0bdb6ca3f85efe97d8515f71d58ea8255633981c0d034138f0f64211982d8"
+      ]
+    },
+    {
+      "id": "company-scope-regression-free",
+      "statement": "no previously approved company task regressed and no metric went backwards",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f69a1d14b8119d4b9fc789529d9ada33c526a92c8e686dfda1ffd6a383c3f266"
+      ]
+    }
+  ],
+  "regressionGuardPassed": true,
+  "openLoops": [
+    {
+      "id": "vloop_6778f824-a59a-4ac4-b737-17e2f79611ae",
+      "task_id": "pub_2105630616789044400",
+      "team_id": "team_content-quality",
+      "source_actor_id": "sys_auto",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+      "task_id": "pub_358633405030996903",
+      "team_id": "team_content-quality",
+      "source_actor_id": "sys_auto",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_5f36f705-5b7b-4769-8024-980f59bf4109",
+      "task_id": "pub_3394211178661849875",
+      "team_id": "team_content-quality",
+      "source_actor_id": "sys_auto",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_b2c4196d-2acb-4372-b681-8fe381e538d4",
+      "task_id": "pub_224134937926692968",
+      "team_id": "team_content-quality",
+      "source_actor_id": "sys_auto",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+      "task_id": "sns-blog-publish-358633405030996903-20260730",
+      "team_id": "team_sns",
+      "source_actor_id": "sns-blog-publisher",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_c6a30300-d78a-462c-825b-e5afd4fad9e5",
+      "task_id": "probe",
+      "team_id": "team_content-strategy-2026",
+      "source_actor_id": "cursor-agent",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_6078fe87-8d96-4cac-8a1b-4f37775dfda0",
+      "task_id": "hash-probe",
+      "team_id": "team_content-strategy-2026",
+      "source_actor_id": "cursor-agent",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    },
+    {
+      "id": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+      "task_id": "task_trend_collector",
+      "team_id": "team_content-strategy-2026",
+      "source_actor_id": "cursor-agent",
+      "status": "action_required",
+      "current_iteration": 1,
+      "max_iterations": 5
+    }
+  ],
+  "scope": {
+    "companyId": "org_sns-blog",
+    "teamId": "company-scope"
+  }
+}

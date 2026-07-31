@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-07-30T21:03:15.170Z",
+  "httpStatus": 200,
+  "request": {
+    "actorId": "antigravity",
+    "runId": "vrun_c47bca9f-6246-4edd-9279-9c33c98d35c3",
+    "criteria": [
+      {
+        "actionId": "vaction_8d45c886c71f462831c17db3dfb303da",
+        "evidenceHashes": [
+          "8e5efbdec8bc2d58c09ab3484697d03fd3a56ed0ea85cf3e3f2c48a64050c3d0"
+        ]
+      }
+    ]
+  },
+  "response": {
+    "loopId": "vloop_99e5adb6-5d6f-42d6-b4ee-1f8ee4a3a7fb",
+    "originalRunId": "vrun_84b981fd-266f-45d4-8b26-9103c1d8a72e",
+    "taskId": "task_6uILhkP8bM6xsoqK",
+    "ownerCompanyId": "org_sns-blog",
+    "ownerTeamId": "team_sns",
+    "actorId": "antigravity",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_c47bca9f-6246-4edd-9279-9c33c98d35c3",
+    "createdAt": "2026-07-30T20:15:09.761Z",
+    "updatedAt": "2026-07-30T21:03:15.106Z",
+    "actions": [
+      {
+        "id": "vaction_8d45c886c71f462831c17db3dfb303da",
+        "loopId": "vloop_99e5adb6-5d6f-42d6-b4ee-1f8ee4a3a7fb",
+        "iteration": 1,
+        "ownerCompanyId": "org_sns-blog",
+        "ownerTeamId": "team_sns",
+        "institution": "inspection",
+        "failure": "published content requires a live HTTP artifact",
+        "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: published content requires a live HTTP artifact",
+        "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "directly observed artifact SHA-256",
+          "new inspection result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_b4592c66-4197-48b6-a951-22e0460ea770",
+        "loopId": "vloop_99e5adb6-5d6f-42d6-b4ee-1f8ee4a3a7fb",
+        "iteration": 1,
+        "actorId": "antigravity",
+        "runId": "vrun_c47bca9f-6246-4edd-9279-9c33c98d35c3",
+        "criteria": [
+          {
+            "actionId": "vaction_8d45c886c71f462831c17db3dfb303da",
+            "evidenceHashes": [
+              "8e5efbdec8bc2d58c09ab3484697d03fd3a56ed0ea85cf3e3f2c48a64050c3d0"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-07-30T21:03:15.106Z"
+      }
+    ]
+  }
+}

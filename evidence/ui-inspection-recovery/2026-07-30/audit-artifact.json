@@ -1,0 +1,82 @@
+{
+  "schema": "nova-ax.ui-inspection-recovery.audit.v1",
+  "status": "final",
+  "observedAt": "2026-07-30T06:21:49.000Z",
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-audit-approval",
+    "taskId": "task_nova_ax_ui_recovery_20260730",
+    "actorId": "codex"
+  },
+  "organization": {
+    "companyName": "UI 검사 회사",
+    "teamCount": 4,
+    "teams": [
+      "UI E2E 실행팀",
+      "시각 회귀·반응형 검사팀",
+      "접근성 검사팀",
+      "UI 독립 감사 승인팀"
+    ]
+  },
+  "deliverables": [
+    {
+      "path": "src/core/subagent-recovery-engine.ts",
+      "sha256": "80125acd9e8ff66de1578b28b8bdcbba81b103c1c1671893d7afe22007b7f58a"
+    },
+    {
+      "path": "src/core/organization-directory.ts",
+      "sha256": "9268a0bb5254d0ea0f6e84c5a436e0e3899067a511b9c7bbd9edebce5dac2a93"
+    },
+    {
+      "path": "src/dashboard/public/index.html",
+      "sha256": "b8f3db0701d75c604221b4f20b777ab161c5438cbb1d3b4923b3c1288aa05d54"
+    }
+  ],
+  "automatedChecks": [
+    {
+      "name": "recovery-and-organization-tests",
+      "command": "npm run test:recovery",
+      "exitCode": 0,
+      "durationMs": 429,
+      "passed": 13,
+      "failed": 0,
+      "outputSha256": "c1fb61b2e30978c9afd604aff9c89a25e041f2faa9d2a5643dc129d8f12da796"
+    },
+    {
+      "name": "typescript-typecheck",
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "durationMs": 1439,
+      "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "production-build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "durationMs": 1305,
+      "outputSha256": "bfc5a3d09d9dc47dee8e07b0655d53dd03a28c28a6beb77f22c550e953320bae"
+    }
+  ],
+  "browserChecks": {
+    "desktop": {
+      "viewport": "1440x1000",
+      "screenshot": "output/playwright/nova-ax-ui-desktop-final.png",
+      "sha256": "0bf928ce8d8d657ab480972c44642047f350e4c21bbaf6fac49ca51745199ae3"
+    },
+    "mobile": {
+      "viewport": "390x844",
+      "screenshot": "output/playwright/nova-ax-ui-mobile-inspection-company.png",
+      "sha256": "b57d555b6ebf6c4b42e173c9ba4aa9e8188c460ca968b8d1f252c67a61bc2710"
+    },
+    "consoleErrors": 0,
+    "horizontalOverflowPixels": 0,
+    "koreanTeamCardsVisible": 4
+  },
+  "recoveryChecks": {
+    "persistentCasesObserved": 71,
+    "activeCasesObserved": 60,
+    "successfulSuccessorDispatchesObserved": true,
+    "sourceFailureRetainedForRetry": "task_q8DQ8lPJ_UIjwtG7",
+    "abandonmentAllowed": false
+  }
+}

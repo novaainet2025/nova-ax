@@ -1,0 +1,46 @@
+{
+  "checkedAt": "2026-07-31T01:33:14.472Z",
+  "task": {
+    "id": "task_1yDQ0bBQFpHJ4yLt",
+    "status": "completed",
+    "completed_at": "2026-07-31 01:32:24",
+    "vstatus": "approved",
+    "vreceipt": "vrcpt_e93009ec-800f-40e2-9126-9dd85e0fa76e"
+  },
+  "run": {
+    "id": "vrun_f651b36a-8415-4b36-b677-9de9e75508e4",
+    "status": "approved",
+    "passed": 6,
+    "actor": "claude-code"
+  },
+  "receipt": {
+    "id": "vrcpt_e93009ec-800f-40e2-9126-9dd85e0fa76e",
+    "run_id": "vrun_f651b36a-8415-4b36-b677-9de9e75508e4",
+    "task_id": "task_1yDQ0bBQFpHJ4yLt"
+  },
+  "consumption": {
+    "id": "vuse_2fd27794-ec96-4f04-a036-b7730691e5fa",
+    "receipt_id": "vrcpt_e93009ec-800f-40e2-9126-9dd85e0fa76e",
+    "event_id": "nco-audit-approved:task_1yDQ0bBQFpHJ4yLt:1785461544133",
+    "consumed_at": "2026-07-31T01:32:24.136Z"
+  },
+  "openLoops": [],
+  "directive": {
+    "id": "vdir_829e28cf-7b75-440f-b04a-cb136664d585",
+    "status": "queued",
+    "attempt_count": 7,
+    "updated_at": "2026-07-31T01:32:25.199Z"
+  },
+  "assertions": {
+    "run-approved-6-of-6": true,
+    "run-bound-to-subject-task": true,
+    "receipt-issued-for-run": true,
+    "receipt-consumed": true,
+    "consumption-names-subject-task": true,
+    "nco-task-completed": true,
+    "nco-verification-approved": true,
+    "nco-receipt-matches": true,
+    "no-open-remediation-loops": true
+  },
+  "failed": []
+}

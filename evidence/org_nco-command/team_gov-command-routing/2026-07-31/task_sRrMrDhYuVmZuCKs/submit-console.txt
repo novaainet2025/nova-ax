@@ -1,0 +1,865 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-07-31T04:22:41.140Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "work-report-received-with-body: target not met",
+            "subject-response-bound-to-work-report: target not met",
+            "open-remediation-loops: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "3717e6fb33e005a114a5c5546d2878c6d66ac35e514677d941c81b7a40c22022",
+    "exitCode": 0,
+    "durationMs": 770,
+    "adjTotals": {
+      "upheld": 9,
+      "contradicted": 2,
+      "unadjudicated": 0,
+      "findings": 1
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+        "originalRunId": "vrun_7c9c0ff4-eb27-4755-9a18-875157ec3c8e",
+        "taskId": "task_audit_6",
+        "ownerCompanyId": "org_nco-command",
+        "ownerTeamId": "team_gov-command-routing",
+        "actorId": "smarty",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+        "createdAt": "2026-07-30T14:33:00.694Z",
+        "updatedAt": "2026-07-30T15:07:12.768Z",
+        "actions": [
+          {
+            "id": "vaction_03a3e7daa919287833badf790e5ee0a4",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "goal",
+            "failure": "evidence is not independently produced",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_39f48f40dff23822d74b2c06432eefa5",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "goal",
+            "failure": "evidence timestamp is in the future",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_3834d2613a278942855e036ad614e16c",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "inspection",
+            "failure": "artifact is not in a final state",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_057541fbba0aa0f01673ec61a8296176",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "measurement",
+            "failure": "performance: evidence is not independently produced",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: performance: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_79d2229799cf9c2241138fbe6101c30d",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "measurement",
+            "failure": "performance: evidence timestamp is in the future",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: performance: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9e53f61a90fccf45f3e8834d7c566aac",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "optimization",
+            "failure": "evidence is not independently produced",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_38b605347fa07e6ef5fe8dc52baf5687",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "optimization",
+            "failure": "evidence timestamp is in the future",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_8d57b44aafe79ff2cef2e63dd1714ead",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "performance",
+            "failure": "browser test: evidence is not independently produced",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: browser test: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_3a83a584b599acc58f97a94bbd252340",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "performance",
+            "failure": "browser test: evidence timestamp is in the future",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: browser test: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_552604d3f10eda4f436ade5673387db9",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "UI inspection classification: evidence is not independently produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0564d6617ed27dbd395fdfc06800021a",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "UI inspection classification: evidence timestamp is in the future",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_36ebcf487f925ae25a049caf2b016b48",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "evidence is not independently produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9e5c60c3313be30f11e6c4d512f7d384",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "evidence timestamp is in the future",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_52066c67-0d12-4e3f-9237-f447d07d31d4",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "actorId": "smarty",
+            "runId": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+            "criteria": [
+              {
+                "actionId": "vaction_03a3e7daa919287833badf790e5ee0a4",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+                ]
+              },
+              {
+                "actionId": "vaction_39f48f40dff23822d74b2c06432eefa5",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+                ]
+              },
+              {
+                "actionId": "vaction_3834d2613a278942855e036ad614e16c",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_057541fbba0aa0f01673ec61a8296176",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b"
+                ]
+              },
+              {
+                "actionId": "vaction_79d2229799cf9c2241138fbe6101c30d",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b"
+                ]
+              },
+              {
+                "actionId": "vaction_9e53f61a90fccf45f3e8834d7c566aac",
+                "evidenceHashes": [
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_38b605347fa07e6ef5fe8dc52baf5687",
+                "evidenceHashes": [
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_8d57b44aafe79ff2cef2e63dd1714ead",
+                "evidenceHashes": [
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_3a83a584b599acc58f97a94bbd252340",
+                "evidenceHashes": [
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_552604d3f10eda4f436ade5673387db9",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_0564d6617ed27dbd395fdfc06800021a",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_36ebcf487f925ae25a049caf2b016b48",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_9e5c60c3313be30f11e6c4d512f7d384",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T15:07:12.768Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_e7ae00b3-84fd-4439-9f90-94a87e7e389e",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_296bc404-f803-4c4e-acd7-16486dfb1f4a",
+    "evidenceDigest": "d7b1fa4cd12e57d3cbe667acbc0f62a48583cbadc3f247eefb515d04d259b378",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 409,
+    "body": {
+      "error": "task_not_waiting_for_verification",
+      "status": "completed"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+        "originalRunId": "vrun_7c9c0ff4-eb27-4755-9a18-875157ec3c8e",
+        "taskId": "task_audit_6",
+        "ownerCompanyId": "org_nco-command",
+        "ownerTeamId": "team_gov-command-routing",
+        "actorId": "smarty",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+        "createdAt": "2026-07-30T14:33:00.694Z",
+        "updatedAt": "2026-07-30T15:07:12.768Z",
+        "actions": [
+          {
+            "id": "vaction_03a3e7daa919287833badf790e5ee0a4",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "goal",
+            "failure": "evidence is not independently produced",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_39f48f40dff23822d74b2c06432eefa5",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "goal",
+            "failure": "evidence timestamp is in the future",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_3834d2613a278942855e036ad614e16c",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "inspection",
+            "failure": "artifact is not in a final state",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_057541fbba0aa0f01673ec61a8296176",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "measurement",
+            "failure": "performance: evidence is not independently produced",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: performance: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_79d2229799cf9c2241138fbe6101c30d",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "measurement",
+            "failure": "performance: evidence timestamp is in the future",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: performance: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9e53f61a90fccf45f3e8834d7c566aac",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "optimization",
+            "failure": "evidence is not independently produced",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_38b605347fa07e6ef5fe8dc52baf5687",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "optimization",
+            "failure": "evidence timestamp is in the future",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_8d57b44aafe79ff2cef2e63dd1714ead",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "performance",
+            "failure": "browser test: evidence is not independently produced",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: browser test: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_3a83a584b599acc58f97a94bbd252340",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "performance",
+            "failure": "browser test: evidence timestamp is in the future",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: browser test: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_552604d3f10eda4f436ade5673387db9",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "UI inspection classification: evidence is not independently produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0564d6617ed27dbd395fdfc06800021a",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "UI inspection classification: evidence timestamp is in the future",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_36ebcf487f925ae25a049caf2b016b48",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "evidence is not independently produced",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence is not independently produced",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_9e5c60c3313be30f11e6c4d512f7d384",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-command",
+            "ownerTeamId": "team_gov-command-routing",
+            "institution": "validation",
+            "failure": "evidence timestamp is in the future",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: evidence timestamp is in the future",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_52066c67-0d12-4e3f-9237-f447d07d31d4",
+            "loopId": "vloop_609edb32-eec5-4e5e-86ba-e9ece1d5b7ad",
+            "iteration": 1,
+            "actorId": "smarty",
+            "runId": "vrun_d3c624e7-3c71-413f-ab3f-07d7d4ea21c0",
+            "criteria": [
+              {
+                "actionId": "vaction_03a3e7daa919287833badf790e5ee0a4",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+                ]
+              },
+              {
+                "actionId": "vaction_39f48f40dff23822d74b2c06432eefa5",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+                ]
+              },
+              {
+                "actionId": "vaction_3834d2613a278942855e036ad614e16c",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_057541fbba0aa0f01673ec61a8296176",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b"
+                ]
+              },
+              {
+                "actionId": "vaction_79d2229799cf9c2241138fbe6101c30d",
+                "evidenceHashes": [
+                  "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b"
+                ]
+              },
+              {
+                "actionId": "vaction_9e53f61a90fccf45f3e8834d7c566aac",
+                "evidenceHashes": [
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_38b605347fa07e6ef5fe8dc52baf5687",
+                "evidenceHashes": [
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_8d57b44aafe79ff2cef2e63dd1714ead",
+                "evidenceHashes": [
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_3a83a584b599acc58f97a94bbd252340",
+                "evidenceHashes": [
+                  "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+                  "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+                ]
+              },
+              {
+                "actionId": "vaction_552604d3f10eda4f436ade5673387db9",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_0564d6617ed27dbd395fdfc06800021a",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_36ebcf487f925ae25a049caf2b016b48",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              },
+              {
+                "actionId": "vaction_9e5c60c3313be30f11e6c4d512f7d384",
+                "evidenceHashes": [
+                  "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T15:07:12.768Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 8,
+      "approved": 7,
+      "rejected": 1,
+      "pending": 0,
+      "consumedReceipts": 3,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 6,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_nco-command",
+        "teamId": "team_gov-command-routing",
+        "total": 8,
+        "approved": 7,
+        "rejected": 1
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_sRrMrDhYuVmZuCKs",
+    "status": "completed",
+    "completed_at": "2026-07-31 03:48:23",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": false,
+      "organizationId": "org_nco-command",
+      "teamId": "team_gov-command-routing",
+      "workReportId": "wr_zoHgds4njFqTRNn2",
+      "workflowRunId": "wfr_uzvbjGvm8eFWjI5H",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_nco-command",
+      "auditPriority": 10,
+      "requestedProvider": "hermes",
+      "promptGate": {
+        "score": 100
+      },
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-07-31T03:42:48.652Z",
+      "verificationReceiptId": "vrcpt_c5186266-0968-4abd-a4fa-284ee5a6cd27",
+      "verificationApprovedAt": "2026-07-31T03:48:23.933Z"
+    }
+  },
+  "scope": {
+    "taskId": "task_sRrMrDhYuVmZuCKs",
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-routing",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-command/team_gov-command-routing/2026-07-31/task_sRrMrDhYuVmZuCKs"
+}

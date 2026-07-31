@@ -1,0 +1,36 @@
+{
+  "guard": "sns-report-regression-guard",
+  "producer": "nco-regression-guard",
+  "observedAt": "2026-07-31T04:38:27.611Z",
+  "baseline": {
+    "machineVerifiedClaims": 0,
+    "fabricatedIdentifiers": 0
+  },
+  "current": {
+    "machineVerifiedClaims": 16,
+    "fabricatedIdentifiers": 0
+  },
+  "gates": [
+    {
+      "id": "no-verification-coverage-regression",
+      "passed": true,
+      "detail": "machineVerifiedClaims 0 -> 16"
+    },
+    {
+      "id": "no-fabrication-regression",
+      "passed": true,
+      "detail": "fabricatedIdentifiers 0 -> 0"
+    },
+    {
+      "id": "artifact-byte-stability",
+      "passed": true,
+      "detail": "report-snapshot.md hash is reproducible across reads"
+    },
+    {
+      "id": "unverified-items-disclosed",
+      "passed": true,
+      "detail": "report retains explicit [미검증항목] and 확인 불가 항목 disclosure"
+    }
+  ],
+  "regressionGuardPassed": true
+}

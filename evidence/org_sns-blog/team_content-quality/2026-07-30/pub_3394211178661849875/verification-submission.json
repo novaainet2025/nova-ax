@@ -1,0 +1,133 @@
+{
+  "taskId": "pub_3394211178661849875",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "actorId": "sys_auto",
+  "taskType": "blog",
+  "artifact": {
+    "uri": "https://nova-money-hub.blogspot.com/2026/07/the-2026-bitcoin-investment-strategy.html",
+    "expectedSha256": "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc",
+    "status": "published",
+    "publishedAt": "2026-07-29T17:40:19-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-live-integrity-verifier-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T00:59:11.322865+00:00",
+      "evidenceHash": "508b6367bee9312ee6a5eb5cc5f42c1fe0c1ddba6bdd6dcb6e9319394b7c4687"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content_quality_score",
+      "unit": "points",
+      "baseline": 85,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-quality-measurer-v1",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:06:35.961Z",
+        "evidenceHash": "971a99df7118720da55e32ba6ab6d8c3dd9d3b9c2e83dd7acb72991795d3da7d"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "content-quality-evidence-suite",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "b2506664da42af66de1a7dc73cd378721f8540f9ef63703019af6c13025aa80a",
+      "outputHash": "76be8934733be377bfd88f693eafdc2a89ba11e4a64fc54d16c4d5e71b93b300",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-evidence-test-runner-v1",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T13:06:36.120Z",
+        "evidenceHash": "76be8934733be377bfd88f693eafdc2a89ba11e4a64fc54d16c4d5e71b93b300"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ff50cb3256c4b2da463d474e517773ae286f741afd737a4039fbb142b807d196",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-content-regression-monitor-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:06:35.961Z",
+      "evidenceHash": "ff50cb3256c4b2da463d474e517773ae286f741afd737a4039fbb142b807d196"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-live-published",
+      "satisfied": true,
+      "evidenceHashes": [
+        "508b6367bee9312ee6a5eb5cc5f42c1fe0c1ddba6bdd6dcb6e9319394b7c4687",
+        "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc"
+      ]
+    },
+    {
+      "id": "content-quality-target",
+      "satisfied": true,
+      "evidenceHashes": [
+        "971a99df7118720da55e32ba6ab6d8c3dd9d3b9c2e83dd7acb72991795d3da7d"
+      ]
+    },
+    {
+      "id": "regression-guard",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ff50cb3256c4b2da463d474e517773ae286f741afd737a4039fbb142b807d196"
+      ]
+    },
+    {
+      "id": "source-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "86a95efae3cd7a05f4e30e6e65b2cf540b65198b1b64307b4adab9e3c63d980d"
+      ]
+    },
+    {
+      "id": "ui-inspection-classification",
+      "satisfied": true,
+      "evidenceHashes": [
+        "c18c88ba8c73ea209800d778f45e858964d7ad59969a11e7031251e079d4214f"
+      ]
+    },
+    {
+      "id": "evidence-test-suite",
+      "satisfied": true,
+      "evidenceHashes": [
+        "76be8934733be377bfd88f693eafdc2a89ba11e4a64fc54d16c4d5e71b93b300"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-goal-verifier-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:06:36.122Z",
+      "evidenceHash": "2281c7748abb883852e3c9d76b13e16c328e2dbdbcfb53c44efe33a72c2227bf"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Published blog HTML is a directly observed user-interface artifact.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-ui-classifier-v1",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T13:06:35.961Z",
+      "evidenceHash": "c18c88ba8c73ea209800d778f45e858964d7ad59969a11e7031251e079d4214f"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "taskId": "task_a6in_PLXRJthRaBN",
+  "companyId": "org_research",
+  "teamId": "team_research-writing",
+  "actorId": "claude-code",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_research/team_research-writing/2026-07-30/work-report.md",
+    "expectedSha256": "6ec5b2cc00b4aca440b0febb813c0eac1882e97e7628ce18ce4b27e002b3ff75",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "6ec5b2cc00b4aca440b0febb813c0eac1882e97e7628ce18ce4b27e002b3ff75",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-writing-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:08.613Z",
+      "evidenceHash": "1caabdb3ed812e6aeaa569008165ba9047a7974c844668cbbdc993b71d4e9e55"
+    }
+  },
+  "measurements": [
+    {
+      "name": "writing-deliverable-claims-machine-verified",
+      "unit": "checks",
+      "baseline": 0,
+      "current": 37,
+      "target": 37,
+      "direction": "higher_is_better",
+      "sampleSize": 37,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "nova-ax-writing-claim-verifier",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:08.613Z",
+        "evidenceHash": "fb300f16103a12d5502c73d3384ae869a2446ac374509898e365469ea0ea9c8c"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "writing-claim-verification-suite",
+      "exitCode": 0,
+      "durationMs": 88,
+      "commandHash": "5daa4c4768bac89c9f0f1f92fe2f99cc432673740788f18cefc982d8f272748c",
+      "outputHash": "efafe794b9cf5bd1e434d405c00a59a74f91b0447d62d9b794515e439219dbe3",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-writing-check-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:13:08.426Z",
+        "evidenceHash": "beb4b4e910f1b34391d4202af7fc1c853729b1f83b3e0b69ce8484581b674e1b"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "0646723a9cc97c348ba8c91dbf2a5bbabcaa853beebf142b9fa242659063d660",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-writing-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:08.613Z",
+      "evidenceHash": "0646723a9cc97c348ba8c91dbf2a5bbabcaa853beebf142b9fa242659063d660"
+    }
+  },
+  "requirements": [
+    {
+      "id": "write-deliverable-is-real-completed-work",
+      "satisfied": true,
+      "evidenceHashes": [
+        "50b030653de25dc4b9e7f96240a5734d25b0839f0f2709454deb0ad1a1a4353c",
+        "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0"
+      ]
+    },
+    {
+      "id": "write-artifact-byte-identical-to-source-row",
+      "satisfied": true,
+      "evidenceHashes": [
+        "50b030653de25dc4b9e7f96240a5734d25b0839f0f2709454deb0ad1a1a4353c",
+        "1caabdb3ed812e6aeaa569008165ba9047a7974c844668cbbdc993b71d4e9e55",
+        "6ec5b2cc00b4aca440b0febb813c0eac1882e97e7628ce18ce4b27e002b3ff75"
+      ]
+    },
+    {
+      "id": "write-ground-truth-values-reproduced",
+      "satisfied": true,
+      "evidenceHashes": [
+        "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0",
+        "efafe794b9cf5bd1e434d405c00a59a74f91b0447d62d9b794515e439219dbe3"
+      ]
+    },
+    {
+      "id": "write-internal-arithmetic-consistent",
+      "satisfied": true,
+      "evidenceHashes": [
+        "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0"
+      ]
+    },
+    {
+      "id": "write-citations-traceable-to-cited-source",
+      "satisfied": true,
+      "evidenceHashes": [
+        "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0",
+        "efafe794b9cf5bd1e434d405c00a59a74f91b0447d62d9b794515e439219dbe3"
+      ]
+    },
+    {
+      "id": "write-mandated-structure-and-requirements-met",
+      "satisfied": true,
+      "evidenceHashes": [
+        "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0"
+      ]
+    },
+    {
+      "id": "write-no-fabricated-figures",
+      "satisfied": true,
+      "evidenceHashes": [
+        "135639a7658fa506795c370135880b258324a0ec622818d944bd7d66fbb9e6c0"
+      ]
+    },
+    {
+      "id": "write-executed-suite-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "efafe794b9cf5bd1e434d405c00a59a74f91b0447d62d9b794515e439219dbe3",
+        "beb4b4e910f1b34391d4202af7fc1c853729b1f83b3e0b69ce8484581b674e1b"
+      ]
+    },
+    {
+      "id": "write-regression-guard-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0646723a9cc97c348ba8c91dbf2a5bbabcaa853beebf142b9fa242659063d660"
+      ]
+    },
+    {
+      "id": "write-goal-machine-attested",
+      "satisfied": true,
+      "evidenceHashes": [
+        "956fb9947f3f0eac9e6e01649b32d6067a3166c53ea2516bcb32f4176b39b0a3"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-writing-goal-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:08.613Z",
+      "evidenceHash": "956fb9947f3f0eac9e6e01649b32d6067a3166c53ea2516bcb32f4176b39b0a3"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited deliverable is a non-interactive Korean markdown work report with no rendered browser surface; it is stored as an nco.db task response and inspected as a text artifact.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-writing-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:13:08.613Z",
+      "evidenceHash": "e1e7a74a06d02c1fa1844d761d85dd9850c94d8cc2ec68b8a6a1f2d0dbcb0b85"
+    }
+  }
+}

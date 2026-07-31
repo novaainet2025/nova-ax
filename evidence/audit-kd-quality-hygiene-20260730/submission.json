@@ -1,0 +1,184 @@
+{
+  "taskId": "task_audit_kd",
+  "companyId": "org_knowledge-diet",
+  "teamId": "team_kd-quality-hygiene",
+  "actorId": "nova-ax-audit",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/audit-kd-quality-hygiene-20260730/kd-hygiene-report.json",
+    "expectedSha256": "6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "shasum-cross-tool-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:46.242Z",
+      "evidenceHash": "dd92441f4fbeab410ec05ba8e3b84ee835a524fbf930bbeaa939a634083a5327"
+    }
+  },
+  "measurements": [
+    {
+      "name": "memory_corpus_files_machine_scanned",
+      "unit": "files",
+      "baseline": 0,
+      "current": 342,
+      "target": 300,
+      "direction": "higher_is_better",
+      "sampleSize": 342,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "kd-hygiene-scanner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:46.242Z",
+        "evidenceHash": "846092b555dc513cb2f8c4e35db9e81df12a661fc4ce1d7f27c271bca5a65d30"
+      }
+    },
+    {
+      "name": "hygiene_defects_detected",
+      "unit": "defects",
+      "baseline": 0,
+      "current": 21,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 342,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "kd-hygiene-scanner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:46.242Z",
+        "evidenceHash": "846092b555dc513cb2f8c4e35db9e81df12a661fc4ce1d7f27c271bca5a65d30"
+      }
+    },
+    {
+      "name": "observable_artifact_bytes",
+      "unit": "bytes",
+      "baseline": 0,
+      "current": 2833,
+      "target": 1,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "kd-hygiene-scanner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:46.242Z",
+        "evidenceHash": "846092b555dc513cb2f8c4e35db9e81df12a661fc4ce1d7f27c271bca5a65d30"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "kd-corpus-hygiene-scan",
+      "exitCode": 0,
+      "durationMs": 530,
+      "commandHash": "5b57c04d6e878812213dd3a0bebc6ccc4d01c0c5f6d4354eeddc2423317c99e8",
+      "outputHash": "6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-evidence-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:46.242Z",
+        "evidenceHash": "6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0"
+      }
+    },
+    {
+      "name": "kd-hygiene-scanner-non-vacuity-control",
+      "exitCode": 0,
+      "durationMs": 197,
+      "commandHash": "fcdc2b1d1c2ca0cf72bfb27e95af187ff0840c581a4f9df131bcc4b241684efd",
+      "outputHash": "323ab043e68fd68d99efbf1886d69299fc05f712ed43e685640ee4c74cf44673",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-evidence-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:46.242Z",
+        "evidenceHash": "323ab043e68fd68d99efbf1886d69299fc05f712ed43e685640ee4c74cf44673"
+      }
+    },
+    {
+      "name": "kd-determinism-and-regression-guard",
+      "exitCode": 0,
+      "durationMs": 1248,
+      "commandHash": "f479dbec4a5758f5d34d21815950c20f3147dd853d88fcea07e9e8a8253c9967",
+      "outputHash": "e0d14b5357c7b643bcc7267e4058a922836bd3deee4701bb2ef2c207546ab128",
+      "provenance": {
+        "kind": "ci",
+        "producer": "kd-evidence-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T08:45:46.242Z",
+        "evidenceHash": "e0d14b5357c7b643bcc7267e4058a922836bd3deee4701bb2ef2c207546ab128"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "5be278ed6ea4ebb22106fc969c5b1d7c61055b6473ac6d0d2152778fa2410b34",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "kd-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:46.242Z",
+      "evidenceHash": "e0d14b5357c7b643bcc7267e4058a922836bd3deee4701bb2ef2c207546ab128"
+    }
+  },
+  "requirements": [
+    {
+      "id": "kd-corpus-hygiene-index-published",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6f7b50d26fba4168738311b1d64007e7bf9aa6f90ad4605378cb4ba3f3888aa0"
+      ]
+    },
+    {
+      "id": "kd-hygiene-scan-non-vacuous",
+      "satisfied": true,
+      "evidenceHashes": [
+        "323ab043e68fd68d99efbf1886d69299fc05f712ed43e685640ee4c74cf44673"
+      ]
+    },
+    {
+      "id": "kd-artifact-integrity-cross-tool",
+      "satisfied": true,
+      "evidenceHashes": [
+        "dd92441f4fbeab410ec05ba8e3b84ee835a524fbf930bbeaa939a634083a5327"
+      ]
+    },
+    {
+      "id": "kd-no-regression-determinism",
+      "satisfied": true,
+      "evidenceHashes": [
+        "5be278ed6ea4ebb22106fc969c5b1d7c61055b6473ac6d0d2152778fa2410b34"
+      ]
+    },
+    {
+      "id": "kd-baseline-bound-to-machine-record",
+      "satisfied": true,
+      "evidenceHashes": [
+        "744a2a7a86397b9d4dfba53318d6d162ab08ba8088afa94c4118d8ae50246533"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-goal-attestor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:46.242Z",
+      "evidenceHash": "858a8b0fd80bafc4589ff7fa96b603b823b6fcc0b7462d4493cbe8dc54f0bac2"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The deliverable is a machine-generated JSON hygiene index with no markup and no renderable user interface, confirmed by a byte-level probe.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "kd-ui-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T08:45:46.242Z",
+      "evidenceHash": "c519848e9840c573b675274e34a2e07196319a48278c3b9115ec229a5b2f23f8"
+    }
+  }
+}

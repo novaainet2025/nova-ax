@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "producer": "nco-self-company-scope-regression-monitor",
+  "evidenceKind": "monitor",
+  "machineProduced": true,
+  "companyId": "org_nco-self",
+  "teamId": "company-scope",
+  "rule": "no previously approved company task may lose approval and no KPI delta may be negative",
+  "regressedTasks": [],
+  "negativeDeltas": [],
+  "remediationLoops": {
+    "baseline": 0,
+    "current": 1
+  },
+  "metricDeltas": [
+    {
+      "name": "nco_self_company_work_products_reobserved",
+      "delta": 20
+    },
+    {
+      "name": "nco_self_company_completed_tasks",
+      "delta": 11
+    },
+    {
+      "name": "nco_self_company_completed_remediation_loops",
+      "delta": 1
+    },
+    {
+      "name": "nco_self_team_scopes_six_of_six",
+      "delta": 3
+    }
+  ],
+  "regressionGuardPassed": true,
+  "observedAt": "2026-07-30T11:56:10.225Z"
+}

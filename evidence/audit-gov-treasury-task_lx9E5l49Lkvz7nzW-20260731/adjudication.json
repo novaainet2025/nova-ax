@@ -1,0 +1,374 @@
+{
+  "generatedAt": "2026-07-31T00:33:45.328Z",
+  "subject": "task_lx9E5l49Lkvz7nzW",
+  "subjectOfSubject": "task_l3ZKql2cff_nge4y",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-treasury",
+  "probes": {
+    "claimedRunExists": true,
+    "claimedRunTaskId": "task_l3ZKql2cff_nge4y",
+    "claimedRunCompanyId": "org_nco-government",
+    "claimedRunTeamId": "team_gov-government-treasury",
+    "claimedRunActorId": "agy",
+    "claimedRunStatus": "approved",
+    "claimedRunPassedInstitutions": 6,
+    "claimedRunCreatedAt": "2026-07-30T21:55:43.071Z",
+    "claimedRunInstitutions": [
+      {
+        "institution": "inspection",
+        "passed": true
+      },
+      {
+        "institution": "validation",
+        "passed": true
+      },
+      {
+        "institution": "measurement",
+        "passed": true
+      },
+      {
+        "institution": "performance",
+        "passed": true
+      },
+      {
+        "institution": "optimization",
+        "passed": true
+      },
+      {
+        "institution": "goal",
+        "passed": true
+      }
+    ],
+    "claimedRunAllSixPassed": true,
+    "claimedReceiptExists": true,
+    "claimedReceiptRunId": "vrun_7bbd57a3-d41f-41b0-90b0-990e1ecb14c3",
+    "claimedReceiptTaskId": "task_l3ZKql2cff_nge4y",
+    "claimedReceiptActorId": "agy",
+    "claimedReceiptIssuedAt": "2026-07-30T21:55:43.071Z",
+    "claimedReceiptConsumed": true,
+    "consumptionId": "vuse_3ee8c8e0-0a5f-496b-b327-7dd5f820b7ba",
+    "consumptionEventId": "nco-audit-approved:task_l3ZKql2cff_nge4y:1785448544510",
+    "consumedAt": "2026-07-30T21:55:44.542Z",
+    "consumptionViaNcoGateway": true,
+    "loopsForSos": 0,
+    "openLoopsForSos": 0,
+    "loopsForSubject": 0,
+    "openLoopsForSubject": 0,
+    "openLoopsForTeam": 0,
+    "sosStatus": "completed",
+    "sosVerificationStatus": "approved",
+    "sosCompletedAt": "2026-07-30 21:55:45",
+    "subjectStatus": "completed",
+    "subjectAssignee": "agy",
+    "subjectVerificationStatus": "approved",
+    "subjectCreatedAt": "2026-07-30 21:54:06",
+    "subjectUpdatedAt": "2026-07-30 22:06:36",
+    "claimedEvidencePathExists": true,
+    "claimedEvidenceByteSize": 39,
+    "claimedEvidenceSha256": "963bf806f1db450a119ecfc4334a3cf09475a6538933dc5b7508c89c07daa469",
+    "claimedEvidenceMtimeUtc": "2026-07-30T21:55:42.704Z",
+    "claimedEvidenceText": "Evidence for task task_l3ZKql2cff_nge4y",
+    "claimedEvidenceSubstanceTokens": [],
+    "claimedEvidenceHasSubstance": false,
+    "claimedEvidenceMtimeDeltaMsFromRun": -366.142578125,
+    "claimedEvidenceAuthoredAtSubmitTime": true,
+    "approvedArtifactByteSize": 39,
+    "approvedArtifactSha256": "963bf806f1db450a119ecfc4334a3cf09475a6538933dc5b7508c89c07daa469",
+    "approvedArtifactHashMatchesFile": true,
+    "approvedBundleSelfReportedScorePresent": true,
+    "approvedBundleWorkJournalPresent": true,
+    "runsOnSubjectTaskId": [
+      {
+        "id": "vrun_2e815a27-c812-4996-bbe7-eafe50e33a63",
+        "companyId": "<empty>",
+        "teamId": "<empty>",
+        "actorId": "<empty>",
+        "status": "rejected",
+        "passedInstitutions": 0,
+        "createdAt": "2026-07-30T22:06:03.857Z"
+      },
+      {
+        "id": "vrun_249e9c23-c02a-4e81-a283-c3c077cf4306",
+        "companyId": "org_nco-government",
+        "teamId": "team_gov-government-treasury",
+        "actorId": "agy",
+        "status": "approved",
+        "passedInstitutions": 6,
+        "createdAt": "2026-07-30T22:06:36.086Z"
+      }
+    ],
+    "emptyScopeRejectedRunsOnSubject": 1,
+    "directiveStatus": "completed",
+    "directiveSubjectTaskId": "task_lx9E5l49Lkvz7nzW",
+    "openDirectivesForTeam": 2,
+    "axDbExists": true,
+    "axDbRunRows": 479,
+    "ncoDbExists": true,
+    "ncoDbTaskRows": 14512,
+    "teamTaskStatusCounts": {
+      "cancelled": 3,
+      "completed": 26,
+      "failed": 8,
+      "queued": 2,
+      "reviewing": 2
+    },
+    "teamApprovedRuns": 8,
+    "teamRejectedRuns": 3
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "검증 runId: vrun_7bbd57a3-d41f-41b0-90b0-990e1ecb14c3",
+      "verdict": "upheld",
+      "evidence": {
+        "exists": true,
+        "createdAt": "2026-07-30T21:55:43.071Z",
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "receiptId: vrcpt_fb3a3e6c-d643-45b3-8daa-ee4512f9a891",
+      "verdict": "upheld",
+      "evidence": {
+        "exists": true,
+        "runId": "vrun_7bbd57a3-d41f-41b0-90b0-990e1ecb14c3",
+        "issuedAt": "2026-07-30T21:55:43.071Z"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "기관별 판정: 6/6 기관 모두 승인 (inspection, validation, measurement, performance, optimization, goal)",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "approved",
+        "passedInstitutions": 6,
+        "institutions": [
+          {
+            "institution": "inspection",
+            "passed": true
+          },
+          {
+            "institution": "validation",
+            "passed": true
+          },
+          {
+            "institution": "measurement",
+            "passed": true
+          },
+          {
+            "institution": "performance",
+            "passed": true
+          },
+          {
+            "institution": "optimization",
+            "passed": true
+          },
+          {
+            "institution": "goal",
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "인용된 run이 감사 대상 원본 작업 task_l3ZKql2cff_nge4y 및 지시 범위(org_nco-government/team_gov-government-treasury) 소속이다",
+      "verdict": "upheld",
+      "evidence": {
+        "runTaskId": "task_l3ZKql2cff_nge4y",
+        "runCompanyId": "org_nco-government",
+        "runTeamId": "team_gov-government-treasury",
+        "expectedTaskId": "task_l3ZKql2cff_nge4y",
+        "rationale": "전 사이클에서 다른 task의 run을 인용한 사례가 있어 소속을 별도 대조"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "남은 실패: 없음 — 발견된 열린 반시드 루프 없음",
+      "verdict": "upheld",
+      "evidence": {
+        "loopsForSubjectOfSubject": 0,
+        "openLoopsForSubjectOfSubject": 0,
+        "loopsForSubject": 0,
+        "openLoopsForSubject": 0,
+        "openLoopsForTeam": 0
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "증거 경로 /Users/nova-ai/project/nova-ax/output/task_l3ZKql2cff_nge4y_evidence.md 가 존재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "exists": true,
+        "byteSize": 39,
+        "sha256": "963bf806f1db450a119ecfc4334a3cf09475a6538933dc5b7508c89c07daa469"
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "NCO POST /api/tasks/task_l3ZKql2cff_nge4y/verification 제출로 원본 작업이 completed / verificationStatus: approved 가 되었다",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "completed",
+        "verificationStatus": "approved",
+        "completedAt": "2026-07-30 21:55:45",
+        "source": "nco.db tasks"
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "영수증이 실제로 소비되어 완료 이벤트에 결박되었다",
+      "verdict": "upheld",
+      "evidence": {
+        "consumed": true,
+        "consumptionId": "vuse_3ee8c8e0-0a5f-496b-b327-7dd5f820b7ba",
+        "eventId": "nco-audit-approved:task_l3ZKql2cff_nge4y:1785448544510",
+        "consumedAt": "2026-07-30T21:55:44.542Z",
+        "viaNcoGateway": true
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "인용된 증거 경로가 검증 실질(기관 판정·해시·run 식별자)을 담은 산출물이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "byteSize": 39,
+        "content": "Evidence for task task_l3ZKql2cff_nge4y",
+        "substanceTokensFound": [],
+        "rationale": "6/6 승인은 해시 '형식'만 검사한다. 파일 본문에 검증 실질이 없으면 승인 사실이 산출물 품질을 보증하지 않는다"
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "인용된 증거가 제출과 독립적으로 사전 생성된 산출물이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "evidenceMtimeUtc": "2026-07-30T21:55:42.704Z",
+        "runCreatedAt": "2026-07-30T21:55:43.071Z",
+        "deltaMs": -366.142578125,
+        "rationale": "mtime이 run 생성 시각과 5초 이내면 제출 시점에 제출자가 만든 파일이다"
+      }
+    },
+    {
+      "id": "C11",
+      "claim": "제출 번들에 자가보고 점수·작업일지가 포함되지 않았다 (지시의 [제약])",
+      "verdict": "contradicted",
+      "evidence": {
+        "selfReportedScorePresent": true,
+        "workJournalPresent": true,
+        "source": "verification_runs.evidence_summary_json.ignoredClaims",
+        "rationale": "권위 서버가 무시했더라도, 번들에 실렸다는 사실 자체가 [제약] 위반 신호다"
+      }
+    },
+    {
+      "id": "C12",
+      "claim": "감사 대상 자신의 task_id(task_lx9E5l49Lkvz7nzW)에는 반려 흔적이 없다",
+      "verdict": "contradicted",
+      "evidence": {
+        "runsOnSubjectTaskId": [
+          {
+            "id": "vrun_2e815a27-c812-4996-bbe7-eafe50e33a63",
+            "companyId": "<empty>",
+            "teamId": "<empty>",
+            "actorId": "<empty>",
+            "status": "rejected",
+            "passedInstitutions": 0,
+            "createdAt": "2026-07-30T22:06:03.857Z"
+          },
+          {
+            "id": "vrun_249e9c23-c02a-4e81-a283-c3c077cf4306",
+            "companyId": "org_nco-government",
+            "teamId": "team_gov-government-treasury",
+            "actorId": "agy",
+            "status": "approved",
+            "passedInstitutions": 6,
+            "createdAt": "2026-07-30T22:06:36.086Z"
+          }
+        ],
+        "emptyScopeRejectedRuns": 1,
+        "rationale": "스코프 필드가 전부 빈 rejected run은 엔드포인트 프로브가 원장에 남긴 오염이다"
+      }
+    },
+    {
+      "id": "C13",
+      "claim": "증거 경로 /Users/nova-ai/project/nova-ax/db/nova-ax.db 는 Nova-AX 검증 원장이다",
+      "verdict": "upheld",
+      "evidence": {
+        "exists": true,
+        "verificationRunRows": 479
+      }
+    },
+    {
+      "id": "C14",
+      "claim": "증거 경로 /Users/nova-ai/project/nco/db/nco.db 는 NCO 작업 원장이다",
+      "verdict": "upheld",
+      "evidence": {
+        "exists": true,
+        "taskRows": 14512
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "6/6 승인이 증거 실질을 보증하지 않았다 — 승인된 아티팩트는 내용 없는 플레이스홀더",
+      "detail": "승인된 아티팩트는 39바이트이고 본문 전체가 \"Evidence for task task_l3ZKql2cff_nge4y\"다. 기관 판정·해시·run 식별자 등 검증 실질 토큰이 0개다. 권위 서버는 해시의 형식(64자 hex)과 관측 가능성만 검사하므로 이런 파일도 6기관을 통과한다. 따라서 '6/6 approved'는 절차 통과의 증거이지 산출물 품질의 증거가 아니다.",
+      "assertionRefs": [
+        "C09"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "증거 파일이 제출자와 같은 주체에 의해 제출 시각에 생성됐다 — 독립성 미충족",
+      "detail": "증거 파일 mtime=2026-07-30T21:55:42.704Z, run 생성=2026-07-30T21:55:43.071Z, 차이 -366.142578125ms. 제출 시점에 만들어진 파일은 '실제 산출물과 독립적인 기계 증거'라는 지시 요건을 만족하지 않는다. 권위 서버에는 producer≠actor 검사만 있고 파일 생성 시각 검사는 없어 자동 검출되지 않는다.",
+      "assertionRefs": [
+        "C10"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "제출 번들에 자가보고 점수와 작업일지가 실려 있었다 — [제약] 위반 신호",
+      "detail": "evidence_summary_json.ignoredClaims = selfReportedScorePresent=true, workJournalPresent=true. 권위 서버가 판정에서 배제했기 때문에 6/6에는 영향이 없었지만, 지시의 [제약]은 '자가보고·작업일지로 통과를 주장하지 않는다'이므로 번들 구성 단계에서 이미 위반이 있었다. 이 신호는 run 요약에만 남고 보고서에는 나타나지 않는다.",
+      "assertionRefs": [
+        "C11"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "감사 대상 task_id에 빈 스코프 rejected run이 남아 원장이 오염돼 있다",
+      "detail": "1건: vrun_2e815a27-c812-4996-bbe7-eafe50e33a63 (company=<empty>, team=<empty>, actor=<empty>, 2026-07-30T22:06:03.857Z). 스코프 필드가 전부 비어 있어 팀 baseline 쿼리에서는 제외되지만, task_id 기준 조회에는 잡히므로 이 task의 검증 이력을 왜곡한다. 원장은 append-only라 삭제하지 않고 명시한다.",
+      "assertionRefs": [
+        "C12"
+      ]
+    }
+  ],
+  "bindingDefectBaseline": {
+    "scope": {
+      "teamId": "team_gov-government-treasury",
+      "teamRejectedRuns": 3,
+      "companyEscalationNeeded": false
+    },
+    "totalFailureStrings": 7,
+    "byClass": {
+      "hash": 2,
+      "attestation_mismatch": 3,
+      "artifact_observation": 2
+    },
+    "samples": [
+      "inspection :: artifact hash mismatch",
+      "validation :: independent attestation does not match the observed artifact",
+      "measurement :: probe: invalid evidence hash",
+      "inspection :: artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+      "validation :: independent attestation does not match the observed artifact",
+      "inspection :: artifact observation failed: artifact path is outside approved verification roots",
+      "validation :: independent attestation does not match the observed artifact"
+    ]
+  },
+  "totals": {
+    "assertions": 14,
+    "unadjudicated": 0,
+    "findings": 4,
+    "findingsUnrecorded": 0
+  }
+}

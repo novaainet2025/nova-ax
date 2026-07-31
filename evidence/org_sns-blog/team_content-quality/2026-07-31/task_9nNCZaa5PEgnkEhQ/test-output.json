@@ -1,0 +1,669 @@
+{
+  "schema": "nova-ax.scope-completion-audit-test.v1",
+  "observedAt": "2026-07-30T18:57:32.725Z",
+  "producer": "readonly-dual-sqlite-audit-test-runner",
+  "machineProduced": true,
+  "command": "readonly SQLite assertions: reports + artifacts + six-institution receipts + loops",
+  "exitCode": 0,
+  "durationMs": 1,
+  "assertions": [
+    {
+      "id": "target-task-is-waiting-for-verification",
+      "passed": true,
+      "observed": {
+        "status": "reviewing",
+        "verificationStatus": "pending",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "target-task-scope-matches-directive",
+      "passed": true,
+      "observed": {
+        "taskTeamId": "team_content-quality",
+        "metadataOrganizationId": "org_sns-blog",
+        "directives": [
+          {
+            "id": "vdir_b5e46c54-6c38-499e-8e79-7077282dd138",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "subject_task_id": "task_9nNCZaa5PEgnkEhQ",
+            "loop_id": "",
+            "type": "audit_required",
+            "status": "dispatched",
+            "work_report_id": "completion_audit_task_9nNCZaa5PEgnkEhQ",
+            "task_id": "task_xK9Vht1C9h8y50En",
+            "dispatched_at": "2026-07-30T18:39:28.259Z",
+            "last_error": null,
+            "attempt_count": 7,
+            "next_attempt_at": null,
+            "created_at": "2026-07-30T15:25:14.085Z",
+            "updated_at": "2026-07-30T18:39:28.259Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "verification-scope-is-active",
+      "passed": true,
+      "observed": {
+        "company_id": "org_sns-blog",
+        "team_id": "team_content-quality",
+        "team_name": "고품질 검수팀",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-07-30T18:52:34.534Z"
+      }
+    },
+    {
+      "id": "latest-am-pm-work-report-obligations-are-received",
+      "passed": true,
+      "observed": {
+        "reportDate": "2026-07-30",
+        "reports": [
+          {
+            "id": "wr_ub5xfoIx2gDVj__f",
+            "report_date": "2026-07-30",
+            "report_slot": "am",
+            "subject_kind": "team",
+            "subject_id": "team_content-quality",
+            "organization_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "report_kind": "work",
+            "status": "submitted",
+            "due_at": "2026-07-30T02:30:00.000Z",
+            "submitted_at": "2026-07-30T00:35:04.000Z",
+            "lateness_minutes": 0,
+            "source_task_id": "task_6MaANC6KWdKfF82Y",
+            "created_at": "2026-07-30 00:00:48",
+            "updated_at": "2026-07-30 00:35:21"
+          },
+          {
+            "id": "wr_6GYj8BatMJm4H30B",
+            "report_date": "2026-07-30",
+            "report_slot": "pm",
+            "subject_kind": "team",
+            "subject_id": "team_content-quality",
+            "organization_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "report_kind": "work",
+            "status": "submitted",
+            "due_at": "2026-07-30T09:00:00.000Z",
+            "submitted_at": "2026-07-30T05:15:56.000Z",
+            "lateness_minutes": 0,
+            "source_task_id": "task_k-Ppsi3uG-HsI5WK",
+            "created_at": "2026-07-30 05:01:10",
+            "updated_at": "2026-07-30 05:16:45"
+          }
+        ]
+      }
+    },
+    {
+      "id": "latest-scope-work-results-have-six-of-six-receipts",
+      "passed": true,
+      "observed": [
+        {
+          "taskId": "pub_2105630616789044400",
+          "runId": "vrun_f8938a82-66b3-47db-bc8e-4bbb02d31860",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_0bb7c500-874d-4845-b08b-8073e8890a74",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "taskId": "pub_224134937926692968",
+          "runId": "vrun_924bb737-8798-4aa0-b06c-3630643fd762",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_365f4cc0-4646-4b55-85d8-dc379c7344d7",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "taskId": "pub_3394211178661849875",
+          "runId": "vrun_3ec6b20e-6394-476b-af2b-441698d821ff",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_e5c5322c-7f75-428e-93fc-730d820655af",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "taskId": "pub_358633405030996903",
+          "runId": "vrun_eba2700b-0ea5-430b-8b69-d985ac06145c",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_2e5e76da-bd08-4a06-bc45-009b56b2343d",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "taskId": "pub_6047368069300453881",
+          "runId": "vrun_896ffd4e-db0f-4556-8247-c53a40e379e4",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_10672382-82f3-4457-a8a5-7f5671b989d9",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "taskId": "pub_6772014054014784875",
+          "runId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_62dd74c6-d88d-448b-9060-463885e921da",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        },
+        {
+          "taskId": "pub_8175326543191535666",
+          "runId": "vrun_737ef785-3318-4133-853e-259d7ba16565",
+          "status": "approved",
+          "passedInstitutions": 6,
+          "receiptId": "vrcpt_bca6f830-02ed-497d-a3c6-bc27b15a1205",
+          "institutions": [
+            {
+              "institution": "inspection",
+              "passed": true
+            },
+            {
+              "institution": "validation",
+              "passed": true
+            },
+            {
+              "institution": "measurement",
+              "passed": true
+            },
+            {
+              "institution": "performance",
+              "passed": true
+            },
+            {
+              "institution": "optimization",
+              "passed": true
+            },
+            {
+              "institution": "goal",
+              "passed": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "latest-scope-work-results-have-observed-artifacts",
+      "passed": true,
+      "observed": [
+        {
+          "taskId": "pub_2105630616789044400",
+          "runId": "vrun_f8938a82-66b3-47db-bc8e-4bbb02d31860",
+          "receiptId": "vrcpt_0bb7c500-874d-4845-b08b-8073e8890a74",
+          "artifact": {
+            "sha256": "ef80b635bc41de1fa4c85921b35d42e63df5335319ab7804da8eaf5cebdd0303",
+            "byteSize": 48,
+            "visibleCharacters": 47,
+            "contentType": "application/octet-stream",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T13:37:47.354Z",
+            "draftSignals": []
+          }
+        },
+        {
+          "taskId": "pub_224134937926692968",
+          "runId": "vrun_924bb737-8798-4aa0-b06c-3630643fd762",
+          "receiptId": "vrcpt_365f4cc0-4646-4b55-85d8-dc379c7344d7",
+          "artifact": {
+            "sha256": "e4c9273adadb02f6df7e541da6da83d5d81c29ab0be8a4003385a3a8a0669bc0",
+            "byteSize": 16046,
+            "visibleCharacters": 14760,
+            "contentType": "application/octet-stream",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T13:41:16.113Z",
+            "draftSignals": []
+          }
+        },
+        {
+          "taskId": "pub_3394211178661849875",
+          "runId": "vrun_3ec6b20e-6394-476b-af2b-441698d821ff",
+          "receiptId": "vrcpt_e5c5322c-7f75-428e-93fc-730d820655af",
+          "artifact": {
+            "sha256": "a259f50c4b00be92c7b46a4462fabb1de90a7e631f146f840eef4ef8b574ecbc",
+            "byteSize": 135731,
+            "visibleCharacters": 16864,
+            "contentType": "text/html; charset=UTF-8",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T00:59:11.322865+00:00",
+            "draftSignals": []
+          }
+        },
+        {
+          "taskId": "pub_358633405030996903",
+          "runId": "vrun_eba2700b-0ea5-430b-8b69-d985ac06145c",
+          "receiptId": "vrcpt_2e5e76da-bd08-4a06-bc45-009b56b2343d",
+          "artifact": {
+            "sha256": "1c8b0e2c7d653a464830355eb8821e9a4ca7f184978841079e2110416d8b0e92",
+            "byteSize": 17020,
+            "visibleCharacters": 15815,
+            "contentType": "application/octet-stream",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T13:18:21.660Z",
+            "draftSignals": []
+          }
+        },
+        {
+          "taskId": "pub_6047368069300453881",
+          "runId": "vrun_896ffd4e-db0f-4556-8247-c53a40e379e4",
+          "receiptId": "vrcpt_10672382-82f3-4457-a8a5-7f5671b989d9",
+          "artifact": {
+            "sha256": "880b661ff44f892a69d236021b856b0803d70223d82da41ed38dc46f298a707f",
+            "byteSize": 14645,
+            "visibleCharacters": 13024,
+            "contentType": "application/octet-stream",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T04:45:56.686Z",
+            "draftSignals": []
+          }
+        },
+        {
+          "taskId": "pub_6772014054014784875",
+          "runId": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+          "receiptId": "vrcpt_62dd74c6-d88d-448b-9060-463885e921da",
+          "artifact": {
+            "sha256": "326370f31c88b0eaf8b8cb040eb9b035ca445097bafc93a23cc8d33da6850398",
+            "byteSize": 16127,
+            "visibleCharacters": 14908,
+            "contentType": "application/octet-stream",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T04:29:43.276Z",
+            "draftSignals": []
+          }
+        },
+        {
+          "taskId": "pub_8175326543191535666",
+          "runId": "vrun_737ef785-3318-4133-853e-259d7ba16565",
+          "receiptId": "vrcpt_bca6f830-02ed-497d-a3c6-bc27b15a1205",
+          "artifact": {
+            "sha256": "d8cf8b62e12cf59f0f996a347227767a3707ad397f04413a2d10450a29fdfacf",
+            "byteSize": 132143,
+            "visibleCharacters": 19558,
+            "contentType": "text/html; charset=UTF-8",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T00:59:11.322865+00:00",
+            "draftSignals": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "scope-has-no-open-remediation-loop",
+      "passed": true,
+      "observed": {
+        "openCount": 0,
+        "loops": [
+          {
+            "id": "vloop_24d4e725-2345-45c2-b97d-550779864e65",
+            "original_run_id": "vrun_e50b21e1-53e6-457c-a794-3ed9ba668156",
+            "task_id": "pub_6047368069300453881",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_896ffd4e-db0f-4556-8247-c53a40e379e4",
+            "created_at": "2026-07-30T03:27:13.699Z",
+            "updated_at": "2026-07-30T04:45:56.692Z"
+          },
+          {
+            "id": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "original_run_id": "vrun_fa364f4a-4621-410d-861b-af215d881a5a",
+            "task_id": "pub_6772014054014784875",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+            "created_at": "2026-07-30T03:27:13.701Z",
+            "updated_at": "2026-07-30T04:29:43.289Z"
+          },
+          {
+            "id": "vloop_6778f824-a59a-4ac4-b737-17e2f79611ae",
+            "original_run_id": "vrun_1d82df04-bbcb-45ac-a4bf-0c52767ed1b3",
+            "task_id": "pub_2105630616789044400",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_f8938a82-66b3-47db-bc8e-4bbb02d31860",
+            "created_at": "2026-07-30T03:27:13.702Z",
+            "updated_at": "2026-07-30T13:37:47.362Z"
+          },
+          {
+            "id": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "original_run_id": "vrun_0dae6040-83cc-49a6-8591-fa1adb8d5e32",
+            "task_id": "pub_358633405030996903",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_eba2700b-0ea5-430b-8b69-d985ac06145c",
+            "created_at": "2026-07-30T03:27:13.702Z",
+            "updated_at": "2026-07-30T13:18:21.667Z"
+          },
+          {
+            "id": "vloop_5f36f705-5b7b-4769-8024-980f59bf4109",
+            "original_run_id": "vrun_4a5b1805-52b0-43ed-9321-dca45d5231c0",
+            "task_id": "pub_3394211178661849875",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_3ec6b20e-6394-476b-af2b-441698d821ff",
+            "created_at": "2026-07-30T03:27:13.703Z",
+            "updated_at": "2026-07-30T13:09:17.563Z"
+          },
+          {
+            "id": "vloop_9ce718bd-13d3-4b22-913e-740dd8b8714f",
+            "original_run_id": "vrun_f610dd67-ee55-429f-9299-d06cfaf55c4e",
+            "task_id": "pub_8175326543191535666",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_737ef785-3318-4133-853e-259d7ba16565",
+            "created_at": "2026-07-30T03:27:13.704Z",
+            "updated_at": "2026-07-30T04:25:31.947Z"
+          },
+          {
+            "id": "vloop_b2c4196d-2acb-4372-b681-8fe381e538d4",
+            "original_run_id": "vrun_1902696d-29d3-4d87-a7ce-b03b9c36e192",
+            "task_id": "pub_224134937926692968",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_2e603c4f-5061-4de5-818f-362f0e26753a",
+            "created_at": "2026-07-30T03:27:13.705Z",
+            "updated_at": "2026-07-30T13:37:47.336Z"
+          },
+          {
+            "id": "vloop_ec97ee4b-2ff5-465c-bcf1-3bd7240b9b48",
+            "original_run_id": "vrun_a9de1798-5f85-4afb-83c4-2c269f4a13f4",
+            "task_id": "pub_224134937926692968",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "sys_auto",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_924bb737-8798-4aa0-b06c-3630643fd762",
+            "created_at": "2026-07-30T13:41:16.205Z",
+            "updated_at": "2026-07-30T13:41:16.211Z"
+          },
+          {
+            "id": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+            "original_run_id": "vrun_e812d2ab-2495-422e-8504-d9ae064d5809",
+            "task_id": "task_5l5MQ3MW2SL9tvk4",
+            "company_id": "org_sns-blog",
+            "team_id": "team_content-quality",
+            "source_actor_id": "cursor-agent",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+            "created_at": "2026-07-30T17:08:39.876Z",
+            "updated_at": "2026-07-30T17:09:28.029Z"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_7e2d86dc-da49-43bb-bd45-c6ceca4e0c4f",
+            "loop_id": "vloop_9ce718bd-13d3-4b22-913e-740dd8b8714f",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_737ef785-3318-4133-853e-259d7ba16565",
+            "decision": "approved",
+            "created_at": "2026-07-30T04:25:31.947Z"
+          },
+          {
+            "id": "vattempt_ae46dc85-990e-4660-85ba-aaec698d5af8",
+            "loop_id": "vloop_27139951-1831-4484-9e8f-be4a9c502064",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_57f96236-1a37-4544-89cd-31439275f5af",
+            "decision": "approved",
+            "created_at": "2026-07-30T04:29:43.289Z"
+          },
+          {
+            "id": "vattempt_dcd4848c-ea61-4e1c-8b1a-d1bad737fb17",
+            "loop_id": "vloop_24d4e725-2345-45c2-b97d-550779864e65",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_896ffd4e-db0f-4556-8247-c53a40e379e4",
+            "decision": "approved",
+            "created_at": "2026-07-30T04:45:56.692Z"
+          },
+          {
+            "id": "vattempt_d315d960-ec82-42f2-b7ce-ad191dd97bf9",
+            "loop_id": "vloop_5f36f705-5b7b-4769-8024-980f59bf4109",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_3ec6b20e-6394-476b-af2b-441698d821ff",
+            "decision": "approved",
+            "created_at": "2026-07-30T13:09:17.563Z"
+          },
+          {
+            "id": "vattempt_377fa1fb-0db9-456a-a8a7-51b408cab5a1",
+            "loop_id": "vloop_a246b6cc-6409-4b60-84a7-39205bb71b11",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_eba2700b-0ea5-430b-8b69-d985ac06145c",
+            "decision": "approved",
+            "created_at": "2026-07-30T13:18:21.667Z"
+          },
+          {
+            "id": "vattempt_05873af6-649b-4b98-af80-e7860ecefef7",
+            "loop_id": "vloop_b2c4196d-2acb-4372-b681-8fe381e538d4",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_2e603c4f-5061-4de5-818f-362f0e26753a",
+            "decision": "approved",
+            "created_at": "2026-07-30T13:37:47.336Z"
+          },
+          {
+            "id": "vattempt_351b61bd-90bb-4cc6-97f2-11829c0e98a8",
+            "loop_id": "vloop_6778f824-a59a-4ac4-b737-17e2f79611ae",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_f8938a82-66b3-47db-bc8e-4bbb02d31860",
+            "decision": "approved",
+            "created_at": "2026-07-30T13:37:47.362Z"
+          },
+          {
+            "id": "vattempt_1127eb0e-bd6d-4f2b-a069-736876bff61c",
+            "loop_id": "vloop_ec97ee4b-2ff5-465c-bcf1-3bd7240b9b48",
+            "iteration": 1,
+            "actor_id": "sys_auto",
+            "run_id": "vrun_924bb737-8798-4aa0-b06c-3630643fd762",
+            "decision": "approved",
+            "created_at": "2026-07-30T13:41:16.211Z"
+          },
+          {
+            "id": "vattempt_dbcdd7e4-b8fc-44c0-8563-9f53fb842e67",
+            "loop_id": "vloop_bbbc2efb-db48-4ff8-bfc6-d3a659f36be9",
+            "iteration": 1,
+            "actor_id": "cursor-agent",
+            "run_id": "vrun_f49dae94-73cd-4034-a462-f6422733ef83",
+            "decision": "approved",
+            "created_at": "2026-07-30T17:09:28.029Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "target-has-no-prior-run-or-receipt",
+      "passed": true,
+      "observed": {
+        "runs": [],
+        "receipts": []
+      }
+    }
+  ]
+}

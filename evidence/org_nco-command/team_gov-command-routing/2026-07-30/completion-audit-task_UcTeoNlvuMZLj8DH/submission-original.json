@@ -1,0 +1,135 @@
+{
+  "taskId": "task_UcTeoNlvuMZLj8DH",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-routing",
+  "actorId": "codex",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-command/team_gov-command-routing/2026-07-30/completion-audit-task_UcTeoNlvuMZLj8DH/audit-artifact.md",
+    "expectedSha256": "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-artifact-hash-observer",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:04:39.304Z",
+      "evidenceHash": "06745cfb1a451fd40018161ad67a8fd33a4a38d463acdc962dd30ba996cca98f"
+    }
+  },
+  "measurements": [
+    {
+      "name": "noncompliant-work-report-obligations",
+      "unit": "obligations",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 366,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nco-readonly-sqlite-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:04:39.304Z",
+        "evidenceHash": "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-suite",
+      "exitCode": 0,
+      "durationMs": 12296,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-verification-ci-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:04:39.304Z",
+        "evidenceHash": "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5"
+      }
+    },
+    {
+      "name": "work-report-regression-guard",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "526e96c6ed950bf46554834d8c7931d539903a900ecbf525320db6ad87cdffaa",
+      "outputHash": "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nco-work-report-regression-guard",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T15:04:39.304Z",
+        "evidenceHash": "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nco-work-report-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:04:39.304Z",
+      "evidenceHash": "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+    }
+  },
+  "requirements": [
+    {
+      "id": "global-work-reports-terminal",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+        "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+      ]
+    },
+    {
+      "id": "target-team-am-pm-submitted",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+        "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+      ]
+    },
+    {
+      "id": "target-verification-scope-active",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f5fde9f4583a690837995bd2af81193ade43f4d9fee0a06b50160959dce1568b",
+        "b608e25091c4f0b1c118b39c32d9bd7972b4203be6bdf6852295213d14aa1c3f"
+      ]
+    },
+    {
+      "id": "verification-authority-suite-passed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "dbabbda53a49b446df66c0ea39f7500d1978b77892756cb45af4539b243761f5",
+        "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-requirement-evidence-linker",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:04:39.304Z",
+      "evidenceHash": "d967693ba6b1efb4f3bb129f9fbc119ffde169f73dfcb9be30f2505490fa3e6c"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The final Markdown audit artifact has no interactive user interface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "artifact-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T15:04:39.304Z",
+      "evidenceHash": "c71c9ad7a8a7231ca7f2413087ce742fb34b18971606cddd70a5b5d28778daa0"
+    }
+  }
+}

@@ -1,0 +1,1943 @@
+
+> nova-cli@1.0.0 qa:matrix
+> npm run build && node tools/qa-command-model-matrix.mjs
+
+
+> nova-cli@1.0.0 build
+> tsc
+
+{
+  "generatedAt": "2026-07-30T15:04:39.124Z",
+  "commands": 133,
+  "models": 649,
+  "providers": 7,
+  "selectableProviderIds": [
+    "claude-code",
+    "opencode",
+    "codex",
+    "cursor-agent",
+    "ollama",
+    "agy",
+    "hermes"
+  ],
+  "theoreticalCommandModelCells": 86317,
+  "registryMetadataChecks": 133,
+  "builtinHandlerChecks": 70,
+  "builtinContractChecks": 70,
+  "builtinHandlerEvidence": [
+    {
+      "command": "/task",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:resolveUnhealthyProviderIds",
+        "client:delegateTask",
+        "log:success",
+        "task:qa-task"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "resolveUnhealthyProviderIds",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "delegateTask",
+          "args": [
+            "codex",
+            "qa task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Delegated to codex. taskId=qa-task"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-task"
+        }
+      ]
+    },
+    {
+      "command": "/parallel",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:resolveUnhealthyProviderIds",
+        "client:delegateTask",
+        "log:success",
+        "task:qa-task"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "resolveUnhealthyProviderIds",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "delegateTask",
+          "args": [
+            "codex",
+            "qa parallel"
+          ]
+        },
+        {
+          "kind": "client",
+          "detail": "delegateTask",
+          "args": [
+            "agy",
+            "qa parallel"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "codex: qa parallel taskId=qa-task"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-task"
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "agy: qa parallel taskId=qa-task"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-task"
+        }
+      ]
+    },
+    {
+      "command": "/conductor",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:runConductor",
+        "log:success",
+        "task:qa-conductor"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "runConductor",
+          "args": [
+            "qa conductor"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Delegated to conductor. taskId=qa-conductor"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-conductor"
+        }
+      ]
+    },
+    {
+      "command": "/commander",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:runCommander",
+        "log:success",
+        "task:qa-commander"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "runCommander",
+          "args": [
+            "qa commander"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Delegated to commander. taskId=qa-commander"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-commander"
+        }
+      ]
+    },
+    {
+      "command": "/hive",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:runHive",
+        "log:success",
+        "task:qa-hive"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "runHive",
+          "args": [
+            "qa hive"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Delegated to hive. taskId=qa-hive"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-hive"
+        }
+      ]
+    },
+    {
+      "command": "/discussion",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:startDiscussion",
+        "log:success",
+        "task:qa-discussion"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "startDiscussion",
+          "args": [
+            "qa discussion",
+            "claude-code"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Discussion started. taskId=qa-discussion"
+        },
+        {
+          "kind": "task",
+          "detail": "qa-discussion"
+        }
+      ]
+    },
+    {
+      "command": "/teams",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchTeams",
+        "state:teams",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchTeams",
+          "args": []
+        },
+        {
+          "kind": "state",
+          "detail": "teams",
+          "changedKeys": [
+            "teams"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "QA Team"
+        }
+      ]
+    },
+    {
+      "command": "/tasks",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchTasks",
+        "state:tasks",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchTasks",
+          "args": []
+        },
+        {
+          "kind": "state",
+          "detail": "tasks",
+          "changedKeys": [
+            "tasks"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "qa-task:completed"
+        }
+      ]
+    },
+    {
+      "command": "/providers",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchProviders",
+        "client:fetchProviderStatus",
+        "client:fetchAgents",
+        "state:identity",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchProviders",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "fetchProviderStatus",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "fetchAgents",
+          "args": []
+        },
+        {
+          "kind": "state",
+          "detail": "identity",
+          "changedKeys": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "(no providers)"
+        }
+      ]
+    },
+    {
+      "command": "/agents",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchProviders",
+        "client:fetchProviderStatus",
+        "client:fetchAgents",
+        "state:identity",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchProviders",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "fetchProviderStatus",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "fetchAgents",
+          "args": []
+        },
+        {
+          "kind": "state",
+          "detail": "identity",
+          "changedKeys": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "(no providers)"
+        }
+      ]
+    },
+    {
+      "command": "/model",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchEnabledProviders",
+        "log:info",
+        "state:overlay,modelOptions"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchEnabledProviders",
+          "args": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "model: 0개 프로바이더의 CLI 카탈로그를 조회 중… (NVIDIA는 채팅 실측)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "model: 선택 가능 후보 2개 로드 완료 (목록 발견과 실제 추론 성공은 구분)"
+        },
+        {
+          "kind": "state",
+          "detail": "overlay,modelOptions",
+          "changedKeys": [
+            "overlay",
+            "modelOptions"
+          ]
+        }
+      ]
+    },
+    {
+      "command": "/cancel",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:cancelTask",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "cancelTask",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "{\n  \"ok\": true\n}"
+        }
+      ]
+    },
+    {
+      "command": "/status",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchTaskStatus",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchTaskStatus",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "{\n  \"status\": \"completed\",\n  \"progress\": 100,\n  \"response\": \"diff --git a/.nova-qa-contract b/.nova-qa-contract\\nnew file mode 100644\\n--- /dev/null\\n+++ b/.nova-qa-contract\\n@@ -0,0 +1 @@\\n+qa\\n\"\n}"
+        }
+      ]
+    },
+    {
+      "command": "/invocations",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchInvocations",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchInvocations",
+          "args": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "[]"
+        }
+      ]
+    },
+    {
+      "command": "/kanban",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchKanban",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchKanban",
+          "args": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "[]"
+        }
+      ]
+    },
+    {
+      "command": "/direct",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:directMode",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "directMode",
+          "changedKeys": [
+            "directMode"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Direct mode: on"
+        }
+      ]
+    },
+    {
+      "command": "/statusbar",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:statusBarMode",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "statusBarMode",
+          "changedKeys": [
+            "statusBarMode"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Status bar: off"
+        }
+      ]
+    },
+    {
+      "command": "/plan",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:planMode",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "planMode",
+          "changedKeys": [
+            "planMode"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Plan mode: on"
+        }
+      ]
+    },
+    {
+      "command": "/permissions",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:permissionMode",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "permissionMode",
+          "changedKeys": [
+            "permissionMode"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Permission mode: default"
+        }
+      ]
+    },
+    {
+      "command": "/approval",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:permissionMode",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "permissionMode",
+          "changedKeys": [
+            "permissionMode"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Approval mode: default → permission=default"
+        }
+      ]
+    },
+    {
+      "command": "/help",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:success",
+        "log:system",
+        "log:warn"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "/task"
+        },
+        {
+          "kind": "log",
+          "detail": "system",
+          "text": "  사용법: /task [ai] <prompt>"
+        },
+        {
+          "kind": "log",
+          "detail": "system",
+          "text": "  설명: ai 생략 시 현재 선택 프로바이더"
+        },
+        {
+          "kind": "log",
+          "detail": "warn",
+          "text": "  플래그: 위임(plan 모드에서 차단)"
+        }
+      ]
+    },
+    {
+      "command": "/exit",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "result:exit"
+      ],
+      "trace": [
+        {
+          "kind": "result",
+          "detail": "exit"
+        }
+      ]
+    },
+    {
+      "command": "/kb",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "KB auto: on"
+        }
+      ]
+    },
+    {
+      "command": "/hooks",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "settings: /Users/nova-ai/.claude/settings.json"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "PermissionRequest: 1 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "PostToolUse: 7 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "PostToolUseFailure: 3 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "PreToolUse: 8 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "SessionStart: 13 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "Stop: 15 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "StopFailure: 1 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "SubagentStart: 1 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "SubagentStop: 1 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "TeammateIdle: 1 command(s)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "UserPromptSubmit: 10 command(s)"
+        }
+      ]
+    },
+    {
+      "command": "/settings",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "settings: /Users/nova-ai/.claude/settings.json"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "model: opus[1m]"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "statusLine.command: bash /Users/nova-ai/.claude/hooks/nco-statusline.sh"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "hooks: PermissionRequest, PostToolUse, PostToolUseFailure, PreToolUse, SessionStart, Stop, StopFailure, SubagentStart, SubagentStop, TeammateIdle, UserPromptSubmit"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "enabledPlugins: 3"
+        }
+      ]
+    },
+    {
+      "command": "/expand",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "expand-all:true",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "expand-all",
+          "detail": "true"
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "전체 출력 켜짐 — 이제 모든 결과가 접힘 없이 전부 표시됩니다."
+        }
+      ]
+    },
+    {
+      "command": "/report",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "report:run"
+      ],
+      "trace": [
+        {
+          "kind": "report",
+          "detail": "run"
+        }
+      ]
+    },
+    {
+      "command": "/mcp",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "No MCP servers configured."
+        }
+      ]
+    },
+    {
+      "command": "/route",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "Route mode: auto"
+        }
+      ]
+    },
+    {
+      "command": "/clear",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "대화 맥락 초기화 — 다음 질문은 새 대화로 시작합니다. (/resume last 로 복구 가능)"
+        }
+      ]
+    },
+    {
+      "command": "/continue",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "저장된 Claude 세션으로 다음 턴 재개 준비 완료."
+        }
+      ]
+    },
+    {
+      "command": "/resume",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/checkpoint",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/checkpoints",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/rewind",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/branch",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/branches",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/fork",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/archive",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/archives",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/unarchive",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/switch",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/compact",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Active model is not claude-code."
+        }
+      ]
+    },
+    {
+      "command": "/retry",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:retryTask",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "retryTask",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "{\n  \"taskId\": \"qa-retry\"\n}"
+        }
+      ]
+    },
+    {
+      "command": "/reroute",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "log:info",
+        "client:fetchTasks",
+        "client:fetchTaskStatus",
+        "client:resolveUnhealthyProviderIds",
+        "client:delegateTask",
+        "log:success",
+        "client:cancelTask"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "reroute: lookup qa-task"
+        },
+        {
+          "kind": "client",
+          "detail": "fetchTasks",
+          "args": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "reroute: fetch status qa-task"
+        },
+        {
+          "kind": "client",
+          "detail": "fetchTaskStatus",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "reroute: delegate codex"
+        },
+        {
+          "kind": "client",
+          "detail": "resolveUnhealthyProviderIds",
+          "args": []
+        },
+        {
+          "kind": "client",
+          "detail": "delegateTask",
+          "args": [
+            "codex",
+            "qa reroute prompt"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "reroute: delegate result {\n  \"taskId\": \"qa-task\"\n}"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "reroute: cancel qa-task"
+        },
+        {
+          "kind": "client",
+          "detail": "cancelTask",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "reroute: cancel result {\n  \"ok\": true\n}"
+        }
+      ]
+    },
+    {
+      "command": "/daemon",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:daemonAction",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "daemonAction",
+          "args": [
+            "qa-daemon",
+            "start"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "{\n  \"ok\": true\n}"
+        }
+      ]
+    },
+    {
+      "command": "/emergency-stop",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:emergencyStop",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "emergencyStop",
+          "args": [
+            "qa reason"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "{\n  \"ok\": true\n}"
+        }
+      ]
+    },
+    {
+      "command": "/circuit",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:listCircuit",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "listCircuit",
+          "args": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "(empty circuit)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "[]"
+        }
+      ]
+    },
+    {
+      "command": "/circuit-reset",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:resetCircuit",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "resetCircuit",
+          "args": [
+            "codex"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "{\n  \"ok\": true\n}"
+        }
+      ]
+    },
+    {
+      "command": "/watch",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "log:info",
+        "client:fetchTaskStatus",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "watch: started qa-task"
+        },
+        {
+          "kind": "client",
+          "detail": "fetchTaskStatus",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "watch qa-task: status=completed progress=100"
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "watch: terminal qa-task"
+        }
+      ]
+    },
+    {
+      "command": "/voice",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:voiceMode",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "voiceMode",
+          "changedKeys": [
+            "voiceMode"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "Voice mode: on"
+        }
+      ]
+    },
+    {
+      "command": "/skills",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "skills=[\n  {\n    \"id\": \"coding-agent\",\n    \"name\": \"Coding Agent\",\n    \"category\": \"development\",\n    \"description\": \"코드 생성, 분석, 리팩토링\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"intent\",\n      \"value\": \"code\"\n    }\n  },\n  {\n    \"id\": \"canvas\",\n    \"name\": \"Canvas\",\n    \"category\": \"creative\",\n    \"description\": \"실시간 협업 캔버스\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/canvas\"\n    }\n  },\n  {\n    \"id\": \"weather\",\n    \"name\": \"Weather\",\n    \"category\": \"utility\",\n    \"description\": \"날씨 조회\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/weather\"\n    }\n  },\n  {\n    \"id\": \"taskflow\",\n    \"name\": \"TaskFlow\",\n    \"category\": \"productivity\",\n    \"description\": \"태스크 ��동화 워크플로우\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"intent\",\n      \"value\": \"task\"\n    }\n  },\n  {\n    \"id\": \"summarize\",\n    \"name\": \"Summarize\",\n    \"category\": \"utility\",\n    \"description\": \"텍스트/URL 요약\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/summarize\"\n    }\n  },\n  {\n    \"id\": \"web-search\",\n    \"name\": \"Web Search\",\n    \"category\": \"research\",\n    \"description\": \"웹 검색\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"intent\",\n      \"value\": \"search\"\n    }\n  },\n  {\n    \"id\": \"image-gen\",\n    \"name\": \"Image Generation\",\n    \"category\": \"creative\",\n    \"description\": \"이미지 생성\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"intent\",\n      \"value\": \"image\"\n    }\n  },\n  {\n    \"id\": \"voice-call\",\n    \"name\": \"Voice Call\",\n    \"category\": \"communication\",\n    \"description\": \"음성 통화\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/call\"\n    }\n  },\n  {\n    \"id\": \"github\",\n    \"name\": \"GitHub\",\n    \"category\": \"development\",\n    \"description\": \"GitHub 이슈/PR ��리\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"pattern\",\n      \"value\": \"github|pr|issue\"\n    }\n  },\n  {\n    \"id\": \"slack-bot\",\n    \"name\": \"Slack Bot\",\n    \"category\": \"communication\",\n    \"description\": \"Slack 메시지/채널 관리\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"event\",\n      \"value\": \"channel:slack\"\n    }\n  },\n  {\n    \"id\": \"notion\",\n    \"name\": \"Notion\",\n    \"category\": \"productivity\",\n    \"description\": \"Notion 문서 관리\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/notion\"\n    }\n  },\n  {\n    \"id\": \"spotify\",\n    \"name\": \"Spotify\",\n    \"category\": \"entertainment\",\n    \"description\": \"음악 재생 제어\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/play\"\n    }\n  },\n  {\n    \"id\": \"healthcheck\",\n    \"name\": \"Health Check\",\n    \"category\": \"ops\",\n    \"description\": \"서비스 상태 모니터링\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"schedule\",\n      \"value\": \"*/5 * * * *\"\n    }\n  },\n  {\n    \"id\": \"trello\",\n    \"name\": \"Trello\",\n    \"category\": \"productivity\",\n    \"description\": \"Trello 보드 관리\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/trello\"\n    }\n  },\n  {\n    \"id\": \"session-logs\",\n    \"name\": \"Session Logs\",\n    \"category\": \"ops\",\n    \"description\": \"세션 로그 조회\",\n    \"version\": \"1.0.0\",\n    \"enabled\": true,\n    \"trigger\": {\n      \"type\": \"command\",\n      \"value\": \"/logs\"\n    }\n  }\n]"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "agents=[\n  {\n    \"id\": \"claude-code\",\n    \"name\": \"Claude Code\",\n    \"role\": \"ceo\",\n    \"type\": \"native\",\n    \"model\": \"claude-opus-4-6\",\n    \"score\": 64,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"strategy\",\n      \"decision\",\n      \"delegation\",\n      \"synthesis\",\n      \"security\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0.64,\n    \"totalTasks\": 16,\n    \"capabilityScore\": 95,\n    \"verifiedScore\": 64\n  },\n  {\n    \"id\": \"opencode\",\n    \"name\": \"OpenCode\",\n    \"role\": \"architect\",\n    \"type\": \"orchestrated\",\n    \"model\": \"gpt-oss-120b:free\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"architecture\",\n      \"design\",\n      \"planning\",\n      \"analysis\"\n    ],\n    \"status\": \"working\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 90,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"ax-security\",\n    \"name\": \"Security Agent\",\n    \"role\": \"reviewer\",\n    \"type\": \"virtual\",\n    \"model\": \"claude-code\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"vulnerability-scan\",\n      \"dependency-audit\",\n      \"code-analysis\",\n      \"compliance\",\n      \"penetration-testing\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 90,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"autonomy-controller\",\n    \"name\": \"Autonomy Controller\",\n    \"role\": \"autonomy-controller\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"ai-coordination\",\n      \"resource-allocation\",\n      \"autonomy-policy\",\n      \"agent-oversight\",\n      \"decision-arbitration\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 90,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"openai\",\n    \"name\": \"OpenAI\",\n    \"role\": \"generalist\",\n    \"type\": \"api\",\n    \"model\": \"gpt-5.6\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"reasoning\",\n      \"general\",\n      \"logic\",\n      \"coding\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 90,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"nvidia\",\n    \"name\": \"NVIDIA NIM\",\n    \"role\": \"analyst\",\n    \"type\": \"api\",\n    \"model\": \"llama-3.3-nemotron\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"reasoning\",\n      \"debugging\",\n      \"logic\",\n      \"optimization\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 88,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"ax-discuss\",\n    \"name\": \"Discussion Lead\",\n    \"role\": \"discussion-lead\",\n    \"type\": \"virtual\",\n    \"model\": \"claude-code+nvidia\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"facilitation\",\n      \"consensus\",\n      \"minutes\",\n      \"decision-making\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 88,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"cfo\",\n    \"name\": \"Chief Financial Officer\",\n    \"role\": \"cfo\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"financial-planning\",\n      \"budgeting\",\n      \"forecasting\",\n      \"cost-optimization\",\n      \"reporting\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 88,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"governance-officer\",\n    \"name\": \"Governance Officer\",\n    \"role\": \"governance-officer\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"policy-enforcement\",\n      \"audit\",\n      \"risk-management\",\n      \"ethics\",\n      \"compliance\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 86,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"gemini\",\n    \"name\": \"Gemini\",\n    \"role\": \"designer\",\n    \"type\": \"orchestrated\",\n    \"model\": \"gemini-2.5-pro\",\n    \"score\": 20,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"ui-ux\",\n      \"multimodal\",\n      \"frontend\",\n      \"visualization\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0.2,\n    \"totalTasks\": 1,\n    \"capabilityScore\": 85,\n    \"verifiedScore\": 20\n  },\n  {\n    \"id\": \"ax-collab\",\n    \"name\": \"Collaboration Agent\",\n    \"role\": \"collaborator\",\n    \"type\": \"virtual\",\n    \"model\": \"claude-code\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"dependency-resolution\",\n      \"workload-balance\",\n      \"conflict-prevention\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 85,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"hr-director\",\n    \"name\": \"HR Director\",\n    \"role\": \"hr-director\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"recruitment\",\n      \"performance-management\",\n      \"culture\",\n      \"hr-policy\",\n      \"team-building\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 85,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"legal-counsel\",\n    \"name\": \"Legal Counsel\",\n    \"role\": \"legal-counsel\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"compliance\",\n      \"contract-review\",\n      \"ip-protection\",\n      \"risk-assessment\",\n      \"regulatory\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 85,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"analytics-lead\",\n    \"name\": \"Analytics Lead\",\n    \"role\": \"analytics-lead\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"data-analysis\",\n      \"bi-reporting\",\n      \"kpi-tracking\",\n      \"insights\",\n      \"visualization\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 84,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"codex\",\n    \"name\": \"Codex\",\n    \"role\": \"developer\",\n    \"type\": \"orchestrated\",\n    \"model\": \"codex\",\n    \"score\": 74,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"code-generation\",\n      \"algorithms\",\n      \"testing\",\n      \"automation\"\n    ],\n    \"status\": \"review\",\n    \"currentTask\": \"[검증 반려] [컨텍스트]\\nNova-AX 최고 검증 지휘관의 반시드 교정 지시다.\\n회사=org_ui-inspection, 범위=team_ui-visual-design\\n검증 작업=task_gpLhwvfaPdvEEYjR, 루프=vloop_75c54b54-1af2-4d37-8293-952a894b6f03, 반복=1\\n[목표]\\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\\n[제약]\\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\\n[조치]\\n- goal: Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: visual-design-system-surface is not s\",\n    \"successRate\": 0.74,\n    \"totalTasks\": 17,\n    \"capabilityScore\": 83,\n    \"verifiedScore\": 74\n  },\n  {\n    \"id\": \"sales-director\",\n    \"name\": \"Sales Director\",\n    \"role\": \"sales-director\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"pipeline-management\",\n      \"client-relations\",\n      \"revenue-growth\",\n      \"negotiation\",\n      \"crm\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 83,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"mlx\",\n    \"name\": \"MLX Local\",\n    \"role\": \"developer\",\n    \"type\": \"api\",\n    \"model\": \"gemma-4-26b-a4b-it\",\n    \"score\": 0,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"local-inference\",\n      \"korean\",\n      \"fast-iteration\",\n      \"embedding\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 82,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"marketing-lead\",\n    \"name\": \"Marketing Lead\",\n    \"role\": \"marketing-lead\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"campaigns\",\n      \"brand-strategy\",\n      \"content-marketing\",\n      \"analytics\",\n      \"growth\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 82,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"infra-engineer\",\n    \"name\": \"Infrastructure Engineer\",\n    \"role\": \"infra-engineer\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"cloud-infrastructure\",\n      \"devops\",\n      \"monitoring\",\n      \"security-ops\",\n      \"scaling\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 82,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"ax-research\",\n    \"name\": \"Research Agent\",\n    \"role\": \"researcher\",\n    \"type\": \"virtual\",\n    \"model\": \"copilot+openrouter\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"web-search\",\n      \"trend-tracking\",\n      \"spec-monitoring\",\n      \"paper-analysis\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 80,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"ax-expert-보안-전문가\",\n    \"name\": \"보안 전문가 Expert\",\n    \"role\": \"domain-expert\",\n    \"type\": \"dynamic\",\n    \"model\": \"mlx\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"security\",\n      \"audit\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 80,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"support-lead\",\n    \"name\": \"Support Lead\",\n    \"role\": \"support-lead\",\n    \"type\": \"virtual\",\n    \"model\": \"internal\",\n    \"score\": 0,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"customer-support\",\n      \"escalation\",\n      \"knowledge-base\",\n      \"satisfaction\",\n      \"ticketing\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 80,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"cursor-agent\",\n    \"name\": \"Cursor Agent\",\n    \"role\": \"reviewer\",\n    \"type\": \"orchestrated\",\n    \"model\": \"cursor\",\n    \"score\": 61,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"code-review\",\n      \"bug-detection\",\n      \"lsp\",\n      \"refactoring\"\n    ],\n    \"status\": \"review\",\n    \"currentTask\": \"[검증 반려] [컨텍스트]\\nNova-AX 최고 검증 지휘관의 반시드 교정 지시다.\\n회사=org_nco-government, 범위=team_gov-government-treasury\\n검증 작업=task_xvV9Pw13uv63Tn0v, 루프=vloop_a7c041f6-aa65-434f-9395-5d614df784fe, 반복=1\\n[목표]\\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\\n[제약]\\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\\n[조치]\\n- inspection: Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact o\",\n    \"successRate\": 0.61,\n    \"totalTasks\": 66,\n    \"capabilityScore\": 78,\n    \"verifiedScore\": 61\n  },\n  {\n    \"id\": \"ax-git\",\n    \"name\": \"Git Manager\",\n    \"role\": \"git-manager\",\n    \"type\": \"virtual\",\n    \"model\": \"codex\",\n    \"score\": 0,\n    \"layer\": \"execution\",\n    \"capabilities\": [\n      \"branch-strategy\",\n      \"pr-management\",\n      \"conflict-resolution\",\n      \"release\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 78,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"ax-docs\",\n    \"name\": \"Docs & Spec Agent\",\n    \"role\": \"docs-manager\",\n    \"type\": \"virtual\",\n    \"model\": \"copilot+mlx\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"spec-tracking\",\n      \"changelog-monitoring\",\n      \"api-review\",\n      \"migration-guide\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 77,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"copilot\",\n    \"name\": \"GitHub Copilot\",\n    \"role\": \"researcher\",\n    \"type\": \"orchestrated\",\n    \"model\": \"claude-haiku-4.5\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"research\",\n      \"documentation\",\n      \"completion\",\n      \"discovery\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 75,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"openrouter\",\n    \"name\": \"OpenRouter\",\n    \"role\": \"generalist\",\n    \"type\": \"api\",\n    \"model\": \"nemotron-3-super\",\n    \"score\": 0,\n    \"layer\": \"information\",\n    \"capabilities\": [\n      \"general\",\n      \"routing\",\n      \"cost-efficient\",\n      \"fallback\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 75,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"supreme-verification-commander\",\n    \"name\": \"Supreme Verification Commander\",\n    \"role\": \"supreme-verification-commander\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"management\",\n    \"capabilities\": [\n      \"final-approval\",\n      \"receipt-signing\",\n      \"false-report-blocking\",\n      \"cross-institution-command\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"inspection-authority\",\n    \"name\": \"검사기관\",\n    \"role\": \"inspection-authority\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"artifact-inspection\",\n      \"draft-detection\",\n      \"direct-observation\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"validation-authority\",\n    \"name\": \"검증기관\",\n    \"role\": \"validation-authority\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"integrity-validation\",\n      \"independent-attestation\",\n      \"hash-verification\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"measurement-authority\",\n    \"name\": \"실측기관\",\n    \"role\": \"measurement-authority\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"machine-measurement\",\n      \"freshness-check\",\n      \"sample-validation\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"performance-test-authority\",\n    \"name\": \"성능테스트기관\",\n    \"role\": \"performance-test-authority\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"test-execution-proof\",\n      \"exit-code-check\",\n      \"performance-validation\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"optimization-authority\",\n    \"name\": \"최적화기관\",\n    \"role\": \"optimization-authority\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"baseline-comparison\",\n      \"regression-gate\",\n      \"optimization-proof\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  },\n  {\n    \"id\": \"goal-achievement-authority\",\n    \"name\": \"목표달성 체크기관\",\n    \"role\": \"goal-achievement-authority\",\n    \"type\": \"virtual\",\n    \"model\": \"deterministic\",\n    \"score\": 0,\n    \"layer\": \"quality\",\n    \"capabilities\": [\n      \"requirement-coverage\",\n      \"goal-evidence-linking\",\n      \"acceptance-gate\"\n    ],\n    \"status\": \"idle\",\n    \"currentTask\": null,\n    \"successRate\": 0,\n    \"totalTasks\": 0,\n    \"capabilityScore\": 0,\n    \"verifiedScore\": 0\n  }\n]"
+        }
+      ]
+    },
+    {
+      "command": "/api",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Target must start with nco: or ax:"
+        }
+      ]
+    },
+    {
+      "command": "/cost",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "Cost: $0.0000 | Inputs: 0 | Outputs: 0 | NCO Delegations: 7"
+        }
+      ]
+    },
+    {
+      "command": "/diff",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchTaskStatus",
+        "log:command"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchTaskStatus",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "diff --git a/.nova-qa-contract b/.nova-qa-contract\nnew file mode 100644\n--- /dev/null\n+++ b/.nova-qa-contract\n@@ -0,0 +1 @@\n+qa"
+        }
+      ]
+    },
+    {
+      "command": "/doctor",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info",
+        "log:command",
+        "log:warn"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "doctor: 진단 중…"
+        },
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "✔ command registry 133개 등록 · 중복 0 · 잘못된 이름 0\n✔ command handlers 133/133 실행 핸들러 연결\n✔ command metadata usage/help 누락 0\n✔ command schemas  133/133 명령 usage 연결\n✔ agent tools      16개: bash, read_file, write_file, list_dir, nco_delegate, nco_status, nova_search_tools, nova_command, search_code, repo_map, knowledge_search, web_search, mcp_tools, mcp_call, project_verify, final\n⚠ side effects     위험·외부 변경 명령은 진단 중 실제 실행하지 않음"
+        },
+        {
+          "kind": "log",
+          "detail": "warn",
+          "text": "doctor: 필수 항목 정상 · 경고 있음"
+        }
+      ]
+    },
+    {
+      "command": "/stats",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:command"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "MODEL              IN        OUT    REQ      COST$\n──────────────────────────────────────────────────\n(집계된 사용량 없음)\n──────────────────────────────────────────────────\nTOTAL               0          0            0.0000\nNCO delegations: 7"
+        }
+      ]
+    },
+    {
+      "command": "/apply",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:fetchTaskStatus",
+        "confirm:denied",
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "fetchTaskStatus",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "confirm",
+          "detail": "denied"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/apply: 취소됨"
+        }
+      ]
+    },
+    {
+      "command": "/worktree",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:command"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "  /Users/nova-ai/project/nova-cli [feat/local-model-custom-commands]\n활성 worktree: 없음 (기본 cwd)"
+        }
+      ]
+    },
+    {
+      "command": "/repomap",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info",
+        "log:command"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "repo-map: 스캔 중… (1 dir)"
+        },
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "repo-map — 109 files, top-level symbols (심볼 밀도순)\n\ntools/qa-e2e-gates.py\n  ⨀ now\n  ⨀ Snapshot\n  ⨀ PtySession\n  ⨀ contains\n  ⨀ visible_contains\n  ⨀ any_match\n  ⨀ dump_snapshot\n  ⨀ run_command\n  ⨀ press_key_until\n  ⨀ wait_text\n  ⨀ wait_visible_text\n  ⨀ run_command_until_text\n  ⨀ wait_for_with_enter_retry\n  ⨀ scenario_permissions\n  ⨀ scenario_plan_mode\n  ⨀ scenario_mcp\n  ⨀ scenario_history_overlay\n  ⨀ scenario_agents_list\n  ⨀ scenario_tasks_tab_overlay\n  ⨀ scenario_ctrl_r\n  ⨀ boot\n  ⨀ run_isolated\n  ⨀ main\nsrc/direct/sessionStore.ts\n  ⨀ SessionCheckpoint\n  ⨀ SessionBranch\n  ⨀ SessionArchive\n  ⨀ ArchivedSessionResult\n  ⨀ buildKey\n  ⨀ resolveSession\n  ⨀ reconcileSession\n  ⨀ recordTurn\n  ⨀ clearSession\n  ⨀ forceSession\n  ⨀ getPreviousSession\n  ⨀ createCheckpoint\n  ⨀ listCheckpoints\n  ⨀ rewindToCheckpoint\n  ⨀ branchSession\n  ⨀ forkSession\n  ⨀ listBranches\n  ⨀ switchBranch\n  ⨀ archiveCurrentSession\n  ⨀ listArchivedSessions\n  ⨀ restoreArchivedSession\n  ⨀ listRecent\nsrc/mcp/registry.ts\n  ⨀ McpServerView\n  ⨀ McpRegistry\n  ⨀ mcpRegistry\n… +106 files 절단 (maxChars=1000)"
+        }
+      ]
+    },
+    {
+      "command": "/sandbox",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info",
+        "log:command"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "sandbox[read-only]: printf nova-qa-sandbox"
+        },
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "nova-qa-sandbox\n[exit 0]"
+        }
+      ]
+    },
+    {
+      "command": "/workspace",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:command"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "command",
+          "text": "워크스페이스 (1):\n  • /Users/nova-ai/project/nova-cli"
+        }
+      ]
+    },
+    {
+      "command": "/architect",
+      "evidenceLevel": "client-contract",
+      "actions": [
+        "client:resolveUnhealthyProviderIds",
+        "log:info",
+        "client:delegateTask",
+        "client:fetchTaskStatus",
+        "task:qa-task",
+        "log:success"
+      ],
+      "trace": [
+        {
+          "kind": "client",
+          "detail": "resolveUnhealthyProviderIds",
+          "args": []
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "architect: opencode 설계 위임…"
+        },
+        {
+          "kind": "client",
+          "detail": "delegateTask",
+          "args": [
+            "opencode",
+            "[ARCHITECT ROLE] 코드를 작성하지 말고, 아래 요구사항의 구현 설계안만 제시하라.\n포함: 변경/신규 파일 목록, 핵심 함수 시그니처, 데이터 흐름, 주의점. 간결한 단계별 계획.\n\n[REQUIREMENT]\nqa architect"
+          ]
+        },
+        {
+          "kind": "client",
+          "detail": "fetchTaskStatus",
+          "args": [
+            "qa-task"
+          ]
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "architect: 설계 완료 → codex 구현 위임…"
+        },
+        {
+          "kind": "client",
+          "detail": "delegateTask",
+          "args": [
+            "codex",
+            "[EDITOR ROLE] 아래 설계안을 그대로 따라 실제 코드를 구현하라.\n설계에서 벗어나는 임의 변경 금지. 설계가 불완전하면 합리적으로 보완하되 명시하라.\n\n[DESIGN]\ndiff --git a/.nova-qa-contract b/.nova-qa-contract\nnew file mode 100644\n--- /dev/null\n+++ b/.nova-qa-contract\n@@ -0,0 +1 @@\n+qa\n\n\n[ORIGINAL REQUIREMENT]\nqa architect"
+          ]
+        },
+        {
+          "kind": "task",
+          "detail": "qa-task"
+        },
+        {
+          "kind": "log",
+          "detail": "success",
+          "text": "designer(opencode) task=qa-task\n설계 추출: 128자\neditor(codex) task=qa-task — /watch 로 완료 확인"
+        }
+      ]
+    },
+    {
+      "command": "/pr",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "/pr list 실패: no git remotes found"
+        }
+      ]
+    },
+    {
+      "command": "/agent",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "Usage: /agent [ollama|agy] <작업 지시>"
+        }
+      ]
+    },
+    {
+      "command": "/history",
+      "evidenceLevel": "control-contract",
+      "actions": [
+        "state:overlay"
+      ],
+      "trace": [
+        {
+          "kind": "state",
+          "detail": "overlay",
+          "changedKeys": [
+            "overlay"
+          ]
+        }
+      ]
+    },
+    {
+      "command": "/commands",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "Custom commands (63):"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/mp [claude] 메타 프롬프트 — 입력한 요청을 고품질 프롬프트로 변환하여 실행"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-agent [claude] 에이전트 세션을 관리합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-analyze [claude] 심층 분석 명령어: 최적 AI 자동 선정 → 병렬 분석 → 토론 → 수정 → 검증 → Gap 분석(100% 루프)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-broadcast [claude] 전체 AI에 메시지를 브로드캐스트합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-collab-force [claude] codex·agy 필수 협업 강제 + 의견 상충 시 discussion→consensus 합의 도출"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-collab [claude] NCO 그룹 지성 협업 세션을 관리합니다 (생성, 참여, 기여, 투표, 종료)."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-commander [claude] Commander 4-Layer 계층 실행을 시작합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-company-cancel [claude] 실행 중인 NCO 회사 오케스트레이션과 활성 하위 태스크를 취소합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-company [claude] NCO 회사 팀에 작업을 위임하고 오케스트레이션합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-conductor [claude] Smart Router가 복잡도를 분석하고 최적 모드+AI를 자동 선택하여 실행합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-consensus [claude] AI 합의 투표 — 여러 AI가 투표로 최적 답안을 결정합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-clear [claude] Ollama 프록시 에러 카운터와 이력을 초기화합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-errors [claude] Ollama 프록시 최근 에러 목록을 출력합니다 (타입별 분류 포함)."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-recover-ctx [claude] 프록시 컨텍스트 한계를 재감지합니다 — 컨텍스트 초과 에러 발생 시 재보정."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-recover-model [claude] Ollama 프록시 모델 캐시를 강제 갱신합니다 — 모델 전환 후 인식 불일치 해결."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-recover [claude] Ollama 프록시 자가 복구를 실행합니다 — 모델 캐시 갱신 + 헬스체크 + 컨텍스트 재감지."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-status [claude] Ollama 프록시 헬스 + 에러 통계를 출력합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug-test [claude] Ollama 프록시 추론 테스트 — 단순 메시지를 전송해 end-to-end 동작을 확인합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-debug [claude] Ollama 프록시 디버그 메뉴 — 전체 서브커맨드 인덱스 및 직접 실행."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-delegate [claude] CLI 세션 간 작업 위임 명령어."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-discussion [claude] 멀티 AI 토론을 시작합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-do [claude] Plan을 실행합니다. 칸반 태스크를 순차/병렬로 에이전트에게 위임합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-flow [claude] NCO Flow — 원샷 자동 풀파이프라인 (MVP Phase A)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-gap [claude] 현재 작업의 Gap 분석을 수동으로 실행합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-hive [claude] Hive 모드 — 전체 9개 AI를 하나처럼 실행합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-inter-session [claude] Nova-AX Inter-Session — CLI 세션 간 에이전트 직통 메시징"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-invocations [claude] 현재 에이전트 호출 현황을 조회합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-kanban [claude] 칸반 보드를 조회합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-leaderboard [claude] AI 에이전트 리더보드를 조회합니다. 성공률, 태스크 수, 평균 응답 시간을 표시합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-learn [claude] NCO 지식 베이스를 검색합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-mesh-ping [claude] Mesh Heartbeat 전송 — 현재 세션 상태를 NCO Mesh에 등록합니다 (다른 CLI 세션에서 내 존재가 보입니다)."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-mesh-watch [claude] Live mesh inbox watcher — 새 DM이 도착할 때마다 system notification으로 즉시 알립니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-mesh [claude] CLI Mesh — Multi-agent state & sync"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-metrics [claude] NCO 시스템 메트릭을 조회합니다. 태스크 통계, 에이전트 수, 메모리 사용량 등을 표시합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-next-parallel [claude] 다음 병렬 작업들을 동시에 실행합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-next [claude] 다음 순차 작업을 실행합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-opus [claude] Opus Commander — 전략적 지휘관 모드: 분석→설계→Plan→Mesh배분→감독→Gap검증→100%루프"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-parallel [claude] 여러 AI에 동일 작업을 병렬로 위임합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-plan [claude] 새 Plan을 생성합니다. 토론 결과를 기반으로 자동 태스크 분해 + docs/plans/ 마크다운 파일을 생성합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-progress [claude] NCO 실시간 대시보드 v2.0 — 에이전트 상태, 큐, 활성 태스크, 이벤트, 명령어 워크플로우 통합 표시"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-providers [claude] 등록된 AI 프로바이더 목록을 확인합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-safety [claude] 파일 백업 목록과 검증 게이트 결과를 조회합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-github [claude] NCO GitHub 전문 검색 — 저장소 · 코드 · 이슈 · 토픽"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-hf [claude] NCO Hugging Face 전문 검색 — 모델 · 데이터셋 · Spaces · 논문"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-mcp [claude] NCO MCP 서버/도구 전문 검색 — MCP 서버 · 도구 · 설정"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-npm [claude] NCO npm 패키지 전문 검색 — Node.js · TypeScript · JavaScript 라이브러리"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-pypi [claude] NCO PyPI 패키지 전문 검색 — Python 라이브러리 · 프레임워크 · 도구"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-wiki [claude] NCO Wikipedia/문서 전문 검색 — 개념 · 원리 · 역사 · 기술문서"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search-youtube [claude] NCO YouTube 전문 검색 — 영상 · 튜토리얼 · 강의 검색"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-search [claude] NCO 통합 검색 — 멀티소스 지능형 검색 엔진"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-security-scan [claude] AI/LLM 라이브러리 보안 취약점을 스캔하고 지식 베이스를 업데이트합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-sessions [claude] 활성 토론 세션 목록을 조회합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-solve [claude] 풀스택 원키 해결 명령어: 웹 검색 → 분석 → 라이브러리 설치 → 설계 → 토론 → 구현 → 검증 → Gap분석(100% 루프)"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-start [claude] NCO 백엔드를 시작합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-status [claude] NCO 시스템 상태를 확인합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-stop-1 [claude] NCO 백엔드를 중지합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-stop [claude] NCO 백엔드를 중지합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-task [claude] 단일 AI에 작업을 위임합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-team-session [claude] Nova-AX Inter-Session Team — 팀 세션 운영 커맨드"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-team [claude] 여러 에이전트를 병렬로 실행합니다."
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-turbo [claude] 아래 bash 스크립트를 **즉시 Bash 도구로 실행**하라. Skill() 재호출 금지. ARGUMENTS=\"$ARGUMENTS\""
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-usage [claude] NCO 사용 대시보드"
+        },
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco-verify [claude] NCO 설정 및 연결을 검증합니다."
+        }
+      ]
+    },
+    {
+      "command": "/nco",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "/nco <subcommand> forwards to /nco-<subcommand>. Available: agent, analyze, broadcast, collab, collab-force, commander, company, company-cancel, conductor, consensus, debug, debug-clear, debug-errors, debug-recover, debug-recover-ctx, debug-recover-model, debug-status, debug-test, delegate, discussion, do, flow, gap, hive, inter-session, invocations, kanban, leaderboard, learn, mesh, mesh-ping, mesh-watch, metrics, next, next-parallel, opus, parallel, plan, progress, providers, safety, search, search-github, search-hf, search-mcp, search-npm, search-pypi, search-wiki, search-youtube, security-scan, sessions, solve, start, status, stop, stop-1, task, team, team-session, turbo, usage, verify"
+        }
+      ]
+    },
+    {
+      "command": "/ax",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:error"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "error",
+          "text": "path must start with /"
+        }
+      ]
+    },
+    {
+      "command": "/inter-session",
+      "evidenceLevel": "output-contract",
+      "actions": [
+        "log:info"
+      ],
+      "trace": [
+        {
+          "kind": "log",
+          "detail": "info",
+          "text": "미연결 (/inter-session connect)"
+        }
+      ]
+    }
+  ],
+  "aliasHandlerChecks": 6,
+  "taskModelChecks": 649,
+  "taskDirectModelChecks": 2,
+  "customPromptDelegationChecks": 14234,
+  "customPromptLocalRoutes": 44,
+  "executedSideEffectFreeChecks": 15162,
+  "custom": {
+    "loadedFiles": 63,
+    "registered": 63,
+    "counts": {
+      "alias": 6,
+      "shell": 35,
+      "prompt": 22
+    },
+    "shellStaticSyntaxPassed": 35
+  },
+  "failures": []
+}

@@ -1,0 +1,106 @@
+{
+    "id": "vrun_0dae6040-83cc-49a6-8591-fa1adb8d5e32",
+    "sequence": 4,
+    "taskId": "pub_358633405030996903",
+    "companyId": "org_sns-blog",
+    "teamId": "team_content-quality",
+    "actorId": "sys_auto",
+    "taskType": "content",
+    "status": "rejected",
+    "passedInstitutions": 1,
+    "evidenceDigest": "1bab888797e46c2d1dd751e02440434d8395f02a34632d4a55c786d8cab4f43c",
+    "evidenceSummary": {
+        "artifact": {
+            "sha256": "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80",
+            "byteSize": 136398,
+            "visibleCharacters": 18154,
+            "contentType": "text/html; charset=UTF-8",
+            "statusCode": 200,
+            "observedAt": "2026-07-30T00:40:15.037Z",
+            "draftSignals": []
+        },
+        "claimedArtifactHash": "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80",
+        "measurementEvidence": [
+            "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80"
+        ],
+        "testEvidence": [],
+        "requirementEvidence": [
+            "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80"
+        ],
+        "ignoredClaims": {
+            "selfReportedScorePresent": false,
+            "workJournalPresent": false
+        }
+    },
+    "results": [
+        {
+            "institution": "inspection",
+            "name": "\uac80\uc0ac\uae30\uad00",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+                "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80"
+            ]
+        },
+        {
+            "institution": "validation",
+            "name": "\uac80\uc99d\uae30\uad00",
+            "passed": false,
+            "failures": [
+                "evidence is not machine-produced",
+                "evidence is not independently produced",
+                "invalid evidence hash",
+                "invalid observedAt"
+            ],
+            "evidenceRefs": [
+                "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80"
+            ]
+        },
+        {
+            "institution": "measurement",
+            "name": "\uc2e4\uce21\uae30\uad00",
+            "passed": false,
+            "failures": [
+                "content_quality_score: evidence is not machine-produced",
+                "content_quality_score: evidence is not independently produced",
+                "content_quality_score: invalid observedAt"
+            ],
+            "evidenceRefs": [
+                "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80"
+            ]
+        },
+        {
+            "institution": "performance",
+            "name": "\uc131\ub2a5\ud14c\uc2a4\ud2b8\uae30\uad00",
+            "passed": false,
+            "failures": [
+                "at least one executed test is required"
+            ],
+            "evidenceRefs": []
+        },
+        {
+            "institution": "optimization",
+            "name": "\ucd5c\uc801\ud654\uae30\uad00",
+            "passed": false,
+            "failures": [
+                "provenance is required",
+                "regression guard did not pass",
+                "invalid optimization evidence hash"
+            ],
+            "evidenceRefs": []
+        },
+        {
+            "institution": "goal",
+            "name": "\ubaa9\ud45c\ub2ec\uc131 \uccb4\ud06c\uae30\uad00",
+            "passed": false,
+            "failures": [
+                "provenance is required"
+            ],
+            "evidenceRefs": [
+                "2d9b94e0b86641dca5825e86499cc119bab50aa56661a9ccf04a3f62c80abd80"
+            ]
+        }
+    ],
+    "createdAt": "2026-07-30T00:40:14.368Z",
+    "requiredInstitutions": 6
+}

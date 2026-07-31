@@ -1,0 +1,151 @@
+{
+  "bundlePath": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_sns/audit-scope-task_T2U7uztJFCxgW3UC-20260730/evidence-bundle.json",
+  "bundleSha256": "48dbfa448c49edd3d8d79f759adba20f9acdd859c1affb61bf2d83cda1f0581c",
+  "hashAgreement": true,
+  "counters": {
+    "workResultRecordsCollected": 88,
+    "deliverablesHashed": 75,
+    "deliverableBytesHashed": 282652,
+    "ledgerRowsExamined": 50,
+    "ledgerIntegrityDefectsDetected": 10,
+    "openRemediationLoopsEnumerated": 3,
+    "unconsumedReceiptsEnumerated": 8,
+    "independentSourcesProbed": 5,
+    "probedSources": [
+      "nco-http-6200",
+      "nova-ax-http-6300",
+      "sqlite3-nco-db",
+      "sqlite3-nova-ax-db",
+      "shasum-binary"
+    ]
+  },
+  "ledgerIntegrity": {
+    "scanReportPath": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_sns/audit-scope-task_T2U7uztJFCxgW3UC-20260730/ledger-integrity-scan.json",
+    "scanReportSha256": "38fd92f45258584d7523c86306296715909dbca27068239a027fbd44f8dc2854",
+    "scannedRuns": 22,
+    "affectedRuns": 10,
+    "affectedApprovedRuns": 8,
+    "affectedActors": [
+      "agy",
+      "sys_auto"
+    ],
+    "finding": "approvals in this scope carry constant-digit placeholder evidence digests; the authority format-checks digests but never resolves them to observed bytes"
+  },
+  "openLoopCount": 3,
+  "openLoopCountForSubmittingActor": 0,
+  "openLoops": [
+    {
+      "id": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+      "taskId": "sns-blog-publish-358633405030996903-20260730",
+      "actor": "sns-blog-publisher",
+      "status": "action_required"
+    },
+    {
+      "id": "vloop_f6f8a150-6712-41be-af25-478de7b1d3c1",
+      "taskId": "sns-blog-publish-358633405030996903-20260730",
+      "actor": "sys_auto",
+      "status": "action_required"
+    },
+    {
+      "id": "vloop_88e62812-0128-4efd-81b5-f457bc7f3c9a",
+      "taskId": "task_6uILhkP8bM6xsoqK",
+      "actor": "sys_auto",
+      "status": "action_required"
+    }
+  ],
+  "auditTaskStatus": "running",
+  "scanReportSha256": "38fd92f45258584d7523c86306296715909dbca27068239a027fbd44f8dc2854",
+  "executions": [
+    {
+      "name": "curl nco /api/teams",
+      "exitCode": 0,
+      "durationMs": 109,
+      "commandHash": "a1a09b77a9887229336c53a98b90fa31a834954bcfb06b1af29d765c5321c6cd",
+      "outputHash": "ca8def49446e472c7ab7b96886cda28db5da8a8de53e2380b7734767d984dc38"
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 32,
+      "commandHash": "750bb6b48efb86f1f6df7efdde5655e9706a848643fa6e69477b1105b4d5eacb",
+      "outputHash": "c529d0f95903c88e1554f0aa60b892756deb1826f4ce1f4acfd851390af0038c"
+    },
+    {
+      "name": "curl nco /api/tasks/audit-task",
+      "exitCode": 0,
+      "durationMs": 16,
+      "commandHash": "bf7b24034b0a45f941c1a9646f7676646632d568cd065edc78d1a7b638057df6",
+      "outputHash": "afd3a1b36981ba5d6528af03e7025a46f33df41099629c6ec1c4c441f985cf58"
+    },
+    {
+      "name": "sqlite3 team_sns tasks",
+      "exitCode": 0,
+      "durationMs": 23,
+      "commandHash": "7b265171d462b4d6dc6c35a6497bd8e352ed31e0f1a1dd6fc68a8926ce4f69eb",
+      "outputHash": "a54b253de1d885ca06100e621a12f0e8e0fc2f22a436aab105b36490fa49a03e"
+    },
+    {
+      "name": "sqlite3 team_sns deliverables",
+      "exitCode": 0,
+      "durationMs": 124,
+      "commandHash": "17477d9ae165d8b97fca588e0ca931b46f481e3ddeec6611ae16012e0fdfb591",
+      "outputHash": "edcff07b46a516d2a0191a8ba8d09175dd7e83b84120a393c4d28551bf021a08"
+    },
+    {
+      "name": "sqlite3 audit task row",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "0ef79f7af201f7e63c39587a4b5c71f8d3d66cee403ff2996b42f675b0066676",
+      "outputHash": "78152d92b3a26c7f2cb106062e2a03fc2f72bb857e0ab8a25e2d6f8d44d16d7b"
+    },
+    {
+      "name": "sqlite3 scope verification runs",
+      "exitCode": 0,
+      "durationMs": 60,
+      "commandHash": "74a1eaae089520c7029ebdff05c1ae94b452edb83450dc693c6f057c39e05a46",
+      "outputHash": "3f7de7930dc0ed56c78c8c83658fac25d19978d2cbab2f4ffb2a66d20c49fe89"
+    },
+    {
+      "name": "sqlite3 scope remediation loops",
+      "exitCode": 0,
+      "durationMs": 7,
+      "commandHash": "43dd51912847d7f6a290f4fe41a7670079cf0d3995ec04ba9c28a95cccb5c209",
+      "outputHash": "7b6051d577fad6e7b52dea1c82db7d061e04235896831954d982c8f679c0381f"
+    },
+    {
+      "name": "sqlite3 scope loop attempts",
+      "exitCode": 0,
+      "durationMs": 9,
+      "commandHash": "7ce2081c810277d1ee8dae112e567db298ee518a3ebf1e16777e9362295a5992",
+      "outputHash": "7bc53cfd146972bcb2e5e3d41846a69d1bf2f6a400137aeaf5856dcd0636842f"
+    },
+    {
+      "name": "sqlite3 scope receipts vs consumptions",
+      "exitCode": 0,
+      "durationMs": 9,
+      "commandHash": "596aac28df5a2fe37ecf208d6f1f487481921437feab0b89c843d756cf8c334a",
+      "outputHash": "8551218e4f05f7fd031f79f4d21f3ca6bb3a290a0555642238079c43b9ac0b27"
+    },
+    {
+      "name": "sqlite3 scope directives",
+      "exitCode": 0,
+      "durationMs": 10,
+      "commandHash": "16308bf5f5a91004475f3a41e21e7e5ad25b2b828bf78bc2fbcf05d50256d505",
+      "outputHash": "7925906250062159ec3cbaa4f9edd2d9bbe59250ca19ac799333a33fe93ef8dd"
+    },
+    {
+      "name": "sqlite3 scope registry",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "7d0c7d7bc18985ca9a4361de006a93a64323c9adf3695af8199d5b57998e4b31",
+      "outputHash": "34e2a08a51b404af0aa2798e1d99dc25ae58cf20865ce6950bb39b9b6ed483ce"
+    },
+    {
+      "name": "shasum -a 256 evidence-bundle.json",
+      "exitCode": 0,
+      "durationMs": 32,
+      "commandHash": "fc6294011020239e369008001a3f62241582e0c1dbba2db7702820ea1e754a84",
+      "outputHash": "b67f01e3537b1bad38a42b99a5f715443fea8a703d26c89d5bbec7e79aed9ae4"
+    }
+  ]
+}

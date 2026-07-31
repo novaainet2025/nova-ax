@@ -1,0 +1,82 @@
+{
+  "schema": "nova-ax/ui-independent-approval/1",
+  "scope": {
+    "companyId": "org_ui-inspection",
+    "teamId": "team_ui-audit-approval",
+    "actorId": "cursor-agent",
+    "subjectTaskId": "task_wh8zk8d9NjmytbAf"
+  },
+  "status": "final",
+  "inspectedAt": "2026-07-30T15:33:15.075Z",
+  "workUnderInspection": {
+    "runId": "vrun_5613d4f8-c723-4992-a24b-c40976879ab0",
+    "workEvidenceDigest": "35b59a303814f32028647f87cf57e815f639a02e7f4d79bb24f1d7bf70e6909b",
+    "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ai-interaction-design/2026-07-31/audit-artifact.json",
+    "artifactSha256": "396a3fff66dceba85641b2f6e3ef54af0ece5031398c148b59fe6dcab9e4b75c",
+    "claimedTreeDigest": "79e71f5eabe135eab1d15b21a04545e0490f01da9d3fde15bbd803d0723be406"
+  },
+  "independentRecomputation": {
+    "fileCount": 20,
+    "treeDigest": "79e71f5eabe135eab1d15b21a04545e0490f01da9d3fde15bbd803d0723be406",
+    "treeDigestMatches": true,
+    "fileCountMatches": true,
+    "mismatchedFiles": []
+  },
+  "independentBrowserInspection": {
+    "target": "http://127.0.0.1:5173/",
+    "httpStatus": 200,
+    "method": "playwright accessibility snapshot (independent of the work probe's DOM query)",
+    "interactiveNodes": 29,
+    "unnamedInteractiveNodes": 0,
+    "labelCoverage": 1,
+    "ariaLiveCount": 1,
+    "consoleErrorCount": 0,
+    "durationMs": 8227
+  },
+  "corsIndependentCheck": {
+    "allowsDashboardOrigin": false
+  },
+  "adjudications": [
+    {
+      "findingId": "no-aria-live-for-ai-updates",
+      "reported": true,
+      "independentObservation": "aria-live/status/alert/log regions = 1",
+      "confirmed": false
+    },
+    {
+      "findingId": "low-control-label-coverage",
+      "reported": true,
+      "independentObservation": "accessibility-tree label coverage = 100.0% over 29 interactive nodes (0 unnamed)",
+      "confirmed": false
+    },
+    {
+      "findingId": "work-report-surface-cors-blocked",
+      "reported": true,
+      "independentObservation": "Access-Control-Allow-Origin present = false",
+      "confirmed": true
+    },
+    {
+      "findingId": "sparse-prompt-input-affordance",
+      "reported": true,
+      "independentObservation": "accessibility-tree textbox/combobox nodes = 0",
+      "confirmed": true
+    }
+  ],
+  "confirmedFindings": 2,
+  "refutedFindings": [
+    {
+      "findingId": "no-aria-live-for-ai-updates",
+      "reported": true,
+      "independentObservation": "aria-live/status/alert/log regions = 1",
+      "confirmed": false
+    },
+    {
+      "findingId": "low-control-label-coverage",
+      "reported": true,
+      "independentObservation": "accessibility-tree label coverage = 100.0% over 29 interactive nodes (0 unnamed)",
+      "confirmed": false
+    }
+  ],
+  "integrityHolds": true,
+  "verdict": "approved"
+}

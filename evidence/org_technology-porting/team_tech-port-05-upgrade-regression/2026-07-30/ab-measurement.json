@@ -1,0 +1,31 @@
+{
+  "schema": "nova-ax.upgrade-regression-ab-measurement.v1",
+  "observedAt": "2026-07-30T22:53:17.112Z",
+  "scope": {
+    "companyId": "org_technology-porting",
+    "teamId": "team_tech-port-05-upgrade-regression",
+    "taskId": "task_6FKWFMV3v0TfRu9e",
+    "actorId": "agy"
+  },
+  "baseline": {
+    "gitCommit": "f99052ebb7f8a4bb77eeb23e49cab527048a74bc^",
+    "passedChecks": 0,
+    "totalChecks": 8,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/baseline-probe.log",
+    "outputSha256": "8f37fe5c95179d5ef1c5cd3f1a9f853c322f236d93ce9c3f67b627cfb29da2b9"
+  },
+  "current": {
+    "gitCommit": "1cbe199c362c7f81ceda71e2c0469400fe620200",
+    "passedChecks": 8,
+    "totalChecks": 8,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/current-probe.log",
+    "outputSha256": "a9d90feaca96ab63dffe56fa696faa524e122af7d5e5ee617cf9e2095692b8ce"
+  },
+  "targetedRegressionTests": {
+    "command": "/Users/nova-ai/project/nco/node_modules/.bin/vitest run src/core/company-orchestrator.test.ts src/server/task-intake.test.ts -t team 05|requires protocol prefixes --reporter=verbose",
+    "exitCode": 0,
+    "durationMs": 3717,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_technology-porting/team_tech-port-05-upgrade-regression/2026-07-30/targeted-regression-tests.log",
+    "outputSha256": "3e9c17b0d72413890619a8b1234ca9ce484a0d6f0dd6129008e4f90fa417cadb"
+  }
+}

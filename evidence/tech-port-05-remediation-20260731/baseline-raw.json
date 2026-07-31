@@ -1,0 +1,1397 @@
+{
+  "sync": {
+    "method": "POST",
+    "url": "http://127.0.0.1:6300/api/verification/scopes/sync",
+    "statusCode": 200,
+    "rawText": "{\"synced\":102,\"active\":101}",
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "oversight": {
+    "method": "GET",
+    "url": "http://127.0.0.1:6300/api/verification/oversight?companyId=org_technology-porting&teamId=team_tech-port-05-upgrade-regression",
+    "statusCode": 200,
+    "rawText": "{\"commander\":\"Supreme Verification Commander\",\"topPriority\":{\"rank\":1,\"absolute\":true,\"rule\":\"전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지\",\"ncoPriority\":10},\"institutions\":[{\"id\":\"inspection\",\"name\":\"검사기관\",\"mandate\":\"산출물을 직접 열어 존재·상태·내용·해시를 검사\"},{\"id\":\"validation\",\"name\":\"검증기관\",\"mandate\":\"실측 해시와 독립 증명의 무결성·독립성을 검증\"},{\"id\":\"measurement\",\"name\":\"실측기관\",\"mandate\":\"신선한 기계 실측값·표본·목표 달성을 검증\"},{\"id\":\"performance\",\"name\":\"성능테스트기관\",\"mandate\":\"실행된 테스트의 종료코드·시간·출력 증거를 검증\"},{\"id\":\"optimization\",\"name\":\"최적화기관\",\"mandate\":\"기준선 대비 개선과 무회귀를 검증\"},{\"id\":\"goal\",\"name\":\"목표달성 체크기관\",\"mandate\":\"모든 요구사항과 실제 증거의 연결을 검증\"}],\"policy\":\"6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant\",\"totals\":{\"total\":13,\"approved\":7,\"rejected\":6,\"pending\":0,\"consumedReceipts\":0,\"activeScopes\":1,\"compliantScopes\":0,\"unverifiedScopes\":1,\"failedScopes\":1,\"activeRemediationLoops\":2,\"completedRemediationLoops\":2,\"exhaustedRemediationLoops\":0,\"queuedDirectives\":4,\"dispatchedDirectives\":4,\"completedDirectives\":2,\"cancelledDirectives\":0},\"scopes\":[{\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"total\":13,\"approved\":7,\"rejected\":6}],\"historicalRejectedRuns\":[{\"runId\":\"vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f\",\"taskId\":\"task_6FKWFMV3v0TfRu9e\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"passedInstitutions\":5,\"createdAt\":\"2026-07-30T22:53:17.313Z\"},{\"runId\":\"vrun_c050f729-cf75-4254-a24e-686eb68c2bb9\",\"taskId\":\"task_D6crgVsaiBoRPQIs\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"passedInstitutions\":0,\"createdAt\":\"2026-07-30T22:21:57.697Z\"},{\"runId\":\"vrun_401be8f8-18ec-4050-b135-8aa8b8dbf8ec\",\"taskId\":\"task_D6crgVsaiBoRPQIs\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"passedInstitutions\":5,\"createdAt\":\"2026-07-30T21:59:02.205Z\"},{\"runId\":\"vrun_d56bf6a9-5c94-45c5-a850-16ecdb8ff834\",\"taskId\":\"task_tech-port-05-upgrade-regression\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"nova-ax-audit-commander\",\"passedInstitutions\":3,\"createdAt\":\"2026-07-30T17:49:38.057Z\"},{\"runId\":\"vrun_4822538d-14fb-4e05-863d-601b17c71e17\",\"taskId\":\"task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"nova-ax-audit-commander\",\"passedInstitutions\":1,\"createdAt\":\"2026-07-30T17:49:10.564Z\"},{\"runId\":\"vrun_ee569c65-bdb4-4a8e-bdfa-acec9d4b82bf\",\"taskId\":\"task_test123\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"\",\"passedInstitutions\":0,\"createdAt\":\"2026-07-30T17:48:30.355Z\"}],\"failureQueue\":[{\"runId\":\"vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f\",\"taskId\":\"task_6FKWFMV3v0TfRu9e\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"passedInstitutions\":5,\"createdAt\":\"2026-07-30T22:53:17.313Z\"},{\"runId\":\"vrun_c050f729-cf75-4254-a24e-686eb68c2bb9\",\"taskId\":\"task_D6crgVsaiBoRPQIs\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"passedInstitutions\":0,\"createdAt\":\"2026-07-30T22:21:57.697Z\"},{\"runId\":\"vrun_ee569c65-bdb4-4a8e-bdfa-acec9d4b82bf\",\"taskId\":\"task_test123\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"\",\"passedInstitutions\":0,\"createdAt\":\"2026-07-30T17:48:30.355Z\"}],\"unverifiedScopeQueue\":[{\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"teamName\":\"05 Upgrade Regression\",\"scopeType\":\"team\",\"latestStatus\":\"rejected\",\"unresolvedFailures\":3,\"lastSeenAt\":\"2026-07-31T01:28:37.484Z\"}],\"remediationLoops\":[{\"loopId\":\"vloop_d4f3165a-3712-4522-adb0-160898b48371\",\"originalRunId\":\"vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f\",\"taskId\":\"task_6FKWFMV3v0TfRu9e\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"status\":\"action_required\",\"currentIteration\":1,\"maxIterations\":5,\"createdAt\":\"2026-07-30T22:53:17.316Z\",\"updatedAt\":\"2026-07-30T22:53:17.316Z\",\"actions\":[{\"id\":\"vaction_ca2e329f52dad6001c1c948bf0e0e3a3\",\"loopId\":\"vloop_d4f3165a-3712-4522-adb0-160898b48371\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"goal\",\"failure\":\"scope-and-loop-preflight is not satisfied\",\"action\":\"Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied\",\"passCriteria\":\"A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"requirement evidence SHA-256\",\"new goal result evidence reference\"],\"priority\":\"high\",\"status\":\"pending\"}],\"attempts\":[]},{\"loopId\":\"vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b\",\"originalRunId\":\"vrun_401be8f8-18ec-4050-b135-8aa8b8dbf8ec\",\"taskId\":\"task_D6crgVsaiBoRPQIs\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"status\":\"action_required\",\"currentIteration\":1,\"maxIterations\":5,\"createdAt\":\"2026-07-30T21:59:02.207Z\",\"updatedAt\":\"2026-07-30T21:59:02.207Z\",\"actions\":[{\"id\":\"vaction_fb33c82438a46fbdaa950abe428269e9\",\"loopId\":\"vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"mandatory UI inspection classification is missing\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"pending\"}],\"attempts\":[]},{\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"originalRunId\":\"vrun_4822538d-14fb-4e05-863d-601b17c71e17\",\"taskId\":\"task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"nova-ax-audit-commander\",\"status\":\"completed\",\"currentIteration\":1,\"maxIterations\":5,\"latestRunId\":\"vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54\",\"createdAt\":\"2026-07-30T17:49:10.565Z\",\"updatedAt\":\"2026-07-30T17:51:33.804Z\",\"actions\":[{\"id\":\"vaction_a4bac258d2e0abe5b4b7a202ec3f0a21\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"inspection\",\"failure\":\"artifact is not in a final state\",\"action\":\"Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state\",\"passCriteria\":\"A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_70f3a5394c6a1710e827efe3fc472f80\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"inspection\",\"failure\":\"artifact observation failed: EISDIR: illegal operation on a directory, read\",\"action\":\"Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read\",\"passCriteria\":\"A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_57a0e91445e10578fb605ee1e35f1d22\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: non-finite measurement\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_478d86096ee97e8bc99cfd22688ebc42\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: target not met\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_07a0b1ae164293ea098704349844cafa\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"invalid optimization evidence hash\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_d10a3f8f245cc946bbbe5ecf7a53a531\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"no measured improvement over baseline\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_59353062503501d360ccd7109f1599a8\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"regression guard did not pass\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_c6c910fdf23d460f3845491a6b86918d\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"performance\",\"failure\":\"regression-suite: exitCode undefined\",\"action\":\"Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: exitCode undefined\",\"passCriteria\":\"A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"test output SHA-256\",\"new performance result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_e5e9efb33b8de16729662eb330c3c345\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"performance\",\"failure\":\"regression-suite: invalid duration\",\"action\":\"Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: invalid duration\",\"passCriteria\":\"A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"test output SHA-256\",\"new performance result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_d379e8b94e7f3a8961b351470fb4780d\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"UI inspection classification: provenance is required\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: provenance is required\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_4490b83097c5d103994c9110e1ff9072\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"independent attestation does not match the observed artifact\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"}],\"attempts\":[{\"id\":\"vattempt_474ff3da-1c29-4ab5-8fb7-4d119e33660a\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"actorId\":\"nova-ax-audit-commander\",\"runId\":\"vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54\",\"criteria\":[{\"actionId\":\"vaction_a4bac258d2e0abe5b4b7a202ec3f0a21\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_70f3a5394c6a1710e827efe3fc472f80\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_57a0e91445e10578fb605ee1e35f1d22\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_478d86096ee97e8bc99cfd22688ebc42\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_07a0b1ae164293ea098704349844cafa\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_d10a3f8f245cc946bbbe5ecf7a53a531\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_59353062503501d360ccd7109f1599a8\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_c6c910fdf23d460f3845491a6b86918d\",\"evidenceHashes\":[\"e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a\"]},{\"actionId\":\"vaction_e5e9efb33b8de16729662eb330c3c345\",\"evidenceHashes\":[\"e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a\"]},{\"actionId\":\"vaction_d379e8b94e7f3a8961b351470fb4780d\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_4490b83097c5d103994c9110e1ff9072\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]}],\"decision\":\"approved\",\"createdAt\":\"2026-07-30T17:51:33.804Z\"}]},{\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"originalRunId\":\"vrun_d56bf6a9-5c94-45c5-a850-16ecdb8ff834\",\"taskId\":\"task_tech-port-05-upgrade-regression\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"nova-ax-audit-commander\",\"status\":\"completed\",\"currentIteration\":1,\"maxIterations\":5,\"latestRunId\":\"vrun_de46d3e7-eb03-48a7-afff-44ef370e5550\",\"createdAt\":\"2026-07-30T17:49:38.059Z\",\"updatedAt\":\"2026-07-30T17:51:33.792Z\",\"actions\":[{\"id\":\"vaction_345cb9708b1af193130c419560e69c61\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"inspection\",\"failure\":\"artifact is not in a final state\",\"action\":\"Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state\",\"passCriteria\":\"A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_74938c15ab0699ca65726d092ebcabff\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: non-finite measurement\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_48ffa61c76afa21020e81343cb0fd444\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: target not met\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_0393f3f8cce5e5059dd4ac01b5652064\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"invalid optimization evidence hash\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_e623adfab7f489561f4377fc7fe6789f\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"regression guard did not pass\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"}],\"attempts\":[{\"id\":\"vattempt_96014e35-af87-46e6-89f5-2772114180db\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"actorId\":\"nova-ax-audit-commander\",\"runId\":\"vrun_de46d3e7-eb03-48a7-afff-44ef370e5550\",\"criteria\":[{\"actionId\":\"vaction_345cb9708b1af193130c419560e69c61\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_74938c15ab0699ca65726d092ebcabff\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_48ffa61c76afa21020e81343cb0fd444\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_0393f3f8cce5e5059dd4ac01b5652064\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_e623adfab7f489561f4377fc7fe6789f\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]}],\"decision\":\"approved\",\"createdAt\":\"2026-07-30T17:51:33.792Z\"}]}],\"nextActions\":[{\"id\":\"vaction_ca2e329f52dad6001c1c948bf0e0e3a3\",\"loopId\":\"vloop_d4f3165a-3712-4522-adb0-160898b48371\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"goal\",\"failure\":\"scope-and-loop-preflight is not satisfied\",\"action\":\"Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied\",\"passCriteria\":\"A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"requirement evidence SHA-256\",\"new goal result evidence reference\"],\"priority\":\"high\",\"status\":\"pending\"},{\"id\":\"vaction_fb33c82438a46fbdaa950abe428269e9\",\"loopId\":\"vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"mandatory UI inspection classification is missing\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"pending\"}],\"directives\":[{\"id\":\"vdir_9d15bea5-0ab9-4b07-adad-bf4dc7b61ff3\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":null,\"loopId\":\"vloop_d4f3165a-3712-4522-adb0-160898b48371\",\"type\":\"remediation\",\"status\":\"queued\",\"workReportId\":\"remediation_vloop_d4f3165a-3712-4522-adb0-160898b48371_1\",\"taskId\":null,\"dispatchedAt\":null,\"lastError\":\"NCO audit task ended as failed\",\"attemptCount\":5,\"nextAttemptAt\":\"2026-07-31T01:30:41.686Z\",\"scopeType\":\"team\"},{\"id\":\"vdir_df7b6b4b-48ba-41e7-815f-5e3ce7f020fd\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":\"task_WR3lMPwAxQB1GmCD\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"queued\",\"workReportId\":\"completion_audit_task_WR3lMPwAxQB1GmCD\",\"taskId\":null,\"dispatchedAt\":null,\"lastError\":\"NCO audit task ended as failed\",\"attemptCount\":6,\"nextAttemptAt\":\"2026-07-31T01:47:52.997Z\",\"scopeType\":\"team\"},{\"id\":\"vdir_e80eb620-27da-46aa-9b57-95aa51d409f4\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":null,\"loopId\":\"vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b\",\"type\":\"remediation\",\"status\":\"dispatched\",\"workReportId\":\"remediation_vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b_1\",\"taskId\":\"task_LdU_A9t5hevdakwb\",\"dispatchedAt\":\"2026-07-31T01:18:23.783Z\",\"lastError\":null,\"attemptCount\":7,\"nextAttemptAt\":null,\"scopeType\":\"team\"},{\"id\":\"vdir_4afe18c9-979e-4276-bc5f-8f35d652d8f5\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":\"task_K_2J3szVf6vboyna\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"dispatched\",\"workReportId\":\"completion_audit_task_K_2J3szVf6vboyna\",\"taskId\":\"task_5zMXOByZCtMobHXq\",\"dispatchedAt\":\"2026-07-31T01:18:24.474Z\",\"lastError\":null,\"attemptCount\":7,\"nextAttemptAt\":null,\"scopeType\":\"team\"},{\"id\":\"vdir_6b23c647-8c2f-45ce-a16f-cf1dc516e949\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":\"task_cNnGg17uR7kb1Pmy\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"dispatched\",\"workReportId\":\"completion_audit_task_cNnGg17uR7kb1Pmy\",\"taskId\":\"task_K_2J3szVf6vboyna\",\"dispatchedAt\":\"2026-07-31T00:52:38.533Z\",\"lastError\":null,\"attemptCount\":7,\"nextAttemptAt\":null,\"scopeType\":\"team\"},{\"id\":\"vdir_7b678295-e077-4158-8577-31645823ac0b\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":\"task_Lc6M0v8dnAvDL5vI\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"queued\",\"workReportId\":\"completion_audit_task_Lc6M0v8dnAvDL5vI\",\"taskId\":null,\"dispatchedAt\":null,\"lastError\":\"NCO audit task ended as failed\",\"attemptCount\":7,\"nextAttemptAt\":\"2026-07-31T01:41:30.287Z\",\"scopeType\":\"team\"},{\"id\":\"vdir_631fc0b7-9c90-4cd3-80b6-13935ebf65c8\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":\"task_9dna_yn-lWolwcqi\",\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"queued\",\"workReportId\":\"completion_audit_task_9dna_yn-lWolwcqi\",\"taskId\":null,\"dispatchedAt\":null,\"lastError\":\"NCO audit task remained reviewing beyond 45 minutes\",\"attemptCount\":8,\"nextAttemptAt\":\"2026-07-31T02:01:32.469Z\",\"scopeType\":\"team\"},{\"id\":\"vdir_d6b28f31-2da1-4af4-88bb-ca18079a0c27\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":null,\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"type\":\"remediation\",\"status\":\"completed\",\"workReportId\":\"remediation_vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6_1\",\"taskId\":\"task_d5pZ_otHC7Xgepa1\",\"dispatchedAt\":\"2026-07-30T17:50:28.681Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"},{\"id\":\"vdir_5fc3e59a-5dae-41ad-92cc-92acc0d14f1b\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":null,\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"type\":\"remediation\",\"status\":\"completed\",\"workReportId\":\"remediation_vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d_1\",\"taskId\":\"task_9qr4slfW6yKX88y0\",\"dispatchedAt\":\"2026-07-30T17:49:27.802Z\",\"lastError\":null,\"attemptCount\":1,\"nextAttemptAt\":null,\"scopeType\":\"team\"},{\"id\":\"vdir_758b1dc3-3d50-41f1-9017-8b89da6c4c4e\",\"companyId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-05-upgrade-regression\",\"subjectTaskId\":null,\"loopId\":\"\",\"type\":\"audit_required\",\"status\":\"dispatched\",\"workReportId\":\"audit_req_org_technology-porting_team_tech-port-05-upgrade-regression\",\"taskId\":\"task_9dna_yn-lWolwcqi\",\"dispatchedAt\":\"2026-07-31T01:22:22.420Z\",\"lastError\":null,\"attemptCount\":16,\"nextAttemptAt\":null,\"scopeType\":\"team\"}],\"enforcement\":{\"mandatory\":true,\"failClosed\":true,\"priority\":10,\"unverifiedScopes\":1,\"coveredByDirectiveOrLoop\":1,\"uncoveredScopes\":0,\"coverageComplete\":true},\"runtime\":{\"scopeRegistryReady\":true,\"scopeRegistryLastSyncedAt\":\"2026-07-31T01:28:37.495Z\",\"scopeRegistryCoverage\":{\"complete\":true,\"expectedActiveScopes\":101,\"registeredActiveScopes\":101,\"missingScopes\":[],\"unexpectedScopes\":[],\"error\":null},\"enforcementActive\":true}}",
+    "body": {
+      "commander": "Supreme Verification Commander",
+      "topPriority": {
+        "rank": 1,
+        "absolute": true,
+        "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+        "ncoPriority": 10
+      },
+      "institutions": [
+        {
+          "id": "inspection",
+          "name": "검사기관",
+          "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+        },
+        {
+          "id": "validation",
+          "name": "검증기관",
+          "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+        },
+        {
+          "id": "measurement",
+          "name": "실측기관",
+          "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+        },
+        {
+          "id": "performance",
+          "name": "성능테스트기관",
+          "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+        },
+        {
+          "id": "optimization",
+          "name": "최적화기관",
+          "mandate": "기준선 대비 개선과 무회귀를 검증"
+        },
+        {
+          "id": "goal",
+          "name": "목표달성 체크기관",
+          "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+        }
+      ],
+      "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+      "totals": {
+        "total": 13,
+        "approved": 7,
+        "rejected": 6,
+        "pending": 0,
+        "consumedReceipts": 0,
+        "activeScopes": 1,
+        "compliantScopes": 0,
+        "unverifiedScopes": 1,
+        "failedScopes": 1,
+        "activeRemediationLoops": 2,
+        "completedRemediationLoops": 2,
+        "exhaustedRemediationLoops": 0,
+        "queuedDirectives": 4,
+        "dispatchedDirectives": 4,
+        "completedDirectives": 2,
+        "cancelledDirectives": 0
+      },
+      "scopes": [
+        {
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "total": 13,
+          "approved": 7,
+          "rejected": 6
+        }
+      ],
+      "historicalRejectedRuns": [
+        {
+          "runId": "vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f",
+          "taskId": "task_6FKWFMV3v0TfRu9e",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "passedInstitutions": 5,
+          "createdAt": "2026-07-30T22:53:17.313Z"
+        },
+        {
+          "runId": "vrun_c050f729-cf75-4254-a24e-686eb68c2bb9",
+          "taskId": "task_D6crgVsaiBoRPQIs",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "passedInstitutions": 0,
+          "createdAt": "2026-07-30T22:21:57.697Z"
+        },
+        {
+          "runId": "vrun_401be8f8-18ec-4050-b135-8aa8b8dbf8ec",
+          "taskId": "task_D6crgVsaiBoRPQIs",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "passedInstitutions": 5,
+          "createdAt": "2026-07-30T21:59:02.205Z"
+        },
+        {
+          "runId": "vrun_d56bf6a9-5c94-45c5-a850-16ecdb8ff834",
+          "taskId": "task_tech-port-05-upgrade-regression",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "nova-ax-audit-commander",
+          "passedInstitutions": 3,
+          "createdAt": "2026-07-30T17:49:38.057Z"
+        },
+        {
+          "runId": "vrun_4822538d-14fb-4e05-863d-601b17c71e17",
+          "taskId": "task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "nova-ax-audit-commander",
+          "passedInstitutions": 1,
+          "createdAt": "2026-07-30T17:49:10.564Z"
+        },
+        {
+          "runId": "vrun_ee569c65-bdb4-4a8e-bdfa-acec9d4b82bf",
+          "taskId": "task_test123",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "",
+          "passedInstitutions": 0,
+          "createdAt": "2026-07-30T17:48:30.355Z"
+        }
+      ],
+      "failureQueue": [
+        {
+          "runId": "vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f",
+          "taskId": "task_6FKWFMV3v0TfRu9e",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "passedInstitutions": 5,
+          "createdAt": "2026-07-30T22:53:17.313Z"
+        },
+        {
+          "runId": "vrun_c050f729-cf75-4254-a24e-686eb68c2bb9",
+          "taskId": "task_D6crgVsaiBoRPQIs",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "passedInstitutions": 0,
+          "createdAt": "2026-07-30T22:21:57.697Z"
+        },
+        {
+          "runId": "vrun_ee569c65-bdb4-4a8e-bdfa-acec9d4b82bf",
+          "taskId": "task_test123",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "",
+          "passedInstitutions": 0,
+          "createdAt": "2026-07-30T17:48:30.355Z"
+        }
+      ],
+      "unverifiedScopeQueue": [
+        {
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "teamName": "05 Upgrade Regression",
+          "scopeType": "team",
+          "latestStatus": "rejected",
+          "unresolvedFailures": 3,
+          "lastSeenAt": "2026-07-31T01:28:37.484Z"
+        }
+      ],
+      "remediationLoops": [
+        {
+          "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+          "originalRunId": "vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f",
+          "taskId": "task_6FKWFMV3v0TfRu9e",
+          "ownerCompanyId": "org_technology-porting",
+          "ownerTeamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "status": "action_required",
+          "currentIteration": 1,
+          "maxIterations": 5,
+          "createdAt": "2026-07-30T22:53:17.316Z",
+          "updatedAt": "2026-07-30T22:53:17.316Z",
+          "actions": [
+            {
+              "id": "vaction_ca2e329f52dad6001c1c948bf0e0e3a3",
+              "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "goal",
+              "failure": "scope-and-loop-preflight is not satisfied",
+              "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied",
+              "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "requirement evidence SHA-256",
+                "new goal result evidence reference"
+              ],
+              "priority": "high",
+              "status": "pending"
+            }
+          ],
+          "attempts": []
+        },
+        {
+          "loopId": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+          "originalRunId": "vrun_401be8f8-18ec-4050-b135-8aa8b8dbf8ec",
+          "taskId": "task_D6crgVsaiBoRPQIs",
+          "ownerCompanyId": "org_technology-porting",
+          "ownerTeamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "agy",
+          "status": "action_required",
+          "currentIteration": 1,
+          "maxIterations": 5,
+          "createdAt": "2026-07-30T21:59:02.207Z",
+          "updatedAt": "2026-07-30T21:59:02.207Z",
+          "actions": [
+            {
+              "id": "vaction_fb33c82438a46fbdaa950abe428269e9",
+              "loopId": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "validation",
+              "failure": "mandatory UI inspection classification is missing",
+              "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+              "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+              ],
+              "priority": "high",
+              "status": "pending"
+            }
+          ],
+          "attempts": []
+        },
+        {
+          "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+          "originalRunId": "vrun_4822538d-14fb-4e05-863d-601b17c71e17",
+          "taskId": "task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b",
+          "ownerCompanyId": "org_technology-porting",
+          "ownerTeamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "nova-ax-audit-commander",
+          "status": "completed",
+          "currentIteration": 1,
+          "maxIterations": 5,
+          "latestRunId": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+          "createdAt": "2026-07-30T17:49:10.565Z",
+          "updatedAt": "2026-07-30T17:51:33.804Z",
+          "actions": [
+            {
+              "id": "vaction_a4bac258d2e0abe5b4b7a202ec3f0a21",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "inspection",
+              "failure": "artifact is not in a final state",
+              "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+              "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "directly observed artifact SHA-256",
+                "new inspection result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_70f3a5394c6a1710e827efe3fc472f80",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "inspection",
+              "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+              "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read",
+              "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "directly observed artifact SHA-256",
+                "new inspection result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_57a0e91445e10578fb605ee1e35f1d22",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "measurement",
+              "failure": "upgrade-regression-tests: non-finite measurement",
+              "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement",
+              "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_478d86096ee97e8bc99cfd22688ebc42",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "measurement",
+              "failure": "upgrade-regression-tests: target not met",
+              "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met",
+              "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_07a0b1ae164293ea098704349844cafa",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "optimization",
+              "failure": "invalid optimization evidence hash",
+              "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+              "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_d10a3f8f245cc946bbbe5ecf7a53a531",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "optimization",
+              "failure": "no measured improvement over baseline",
+              "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline",
+              "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_59353062503501d360ccd7109f1599a8",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "optimization",
+              "failure": "regression guard did not pass",
+              "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+              "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_c6c910fdf23d460f3845491a6b86918d",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "performance",
+              "failure": "regression-suite: exitCode undefined",
+              "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: exitCode undefined",
+              "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "test output SHA-256",
+                "new performance result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_e5e9efb33b8de16729662eb330c3c345",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "performance",
+              "failure": "regression-suite: invalid duration",
+              "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: invalid duration",
+              "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "test output SHA-256",
+                "new performance result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_d379e8b94e7f3a8961b351470fb4780d",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "validation",
+              "failure": "UI inspection classification: provenance is required",
+              "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: provenance is required",
+              "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_4490b83097c5d103994c9110e1ff9072",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "validation",
+              "failure": "independent attestation does not match the observed artifact",
+              "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+              "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "independent integrity attestation SHA-256",
+                "new validation result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            }
+          ],
+          "attempts": [
+            {
+              "id": "vattempt_474ff3da-1c29-4ab5-8fb7-4d119e33660a",
+              "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+              "iteration": 1,
+              "actorId": "nova-ax-audit-commander",
+              "runId": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+              "criteria": [
+                {
+                  "actionId": "vaction_a4bac258d2e0abe5b4b7a202ec3f0a21",
+                  "evidenceHashes": [
+                    "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                  ]
+                },
+                {
+                  "actionId": "vaction_70f3a5394c6a1710e827efe3fc472f80",
+                  "evidenceHashes": [
+                    "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                  ]
+                },
+                {
+                  "actionId": "vaction_57a0e91445e10578fb605ee1e35f1d22",
+                  "evidenceHashes": [
+                    "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                  ]
+                },
+                {
+                  "actionId": "vaction_478d86096ee97e8bc99cfd22688ebc42",
+                  "evidenceHashes": [
+                    "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                  ]
+                },
+                {
+                  "actionId": "vaction_07a0b1ae164293ea098704349844cafa",
+                  "evidenceHashes": [
+                    "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                  ]
+                },
+                {
+                  "actionId": "vaction_d10a3f8f245cc946bbbe5ecf7a53a531",
+                  "evidenceHashes": [
+                    "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                  ]
+                },
+                {
+                  "actionId": "vaction_59353062503501d360ccd7109f1599a8",
+                  "evidenceHashes": [
+                    "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                  ]
+                },
+                {
+                  "actionId": "vaction_c6c910fdf23d460f3845491a6b86918d",
+                  "evidenceHashes": [
+                    "e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a"
+                  ]
+                },
+                {
+                  "actionId": "vaction_e5e9efb33b8de16729662eb330c3c345",
+                  "evidenceHashes": [
+                    "e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a"
+                  ]
+                },
+                {
+                  "actionId": "vaction_d379e8b94e7f3a8961b351470fb4780d",
+                  "evidenceHashes": [
+                    "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                  ]
+                },
+                {
+                  "actionId": "vaction_4490b83097c5d103994c9110e1ff9072",
+                  "evidenceHashes": [
+                    "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                  ]
+                }
+              ],
+              "decision": "approved",
+              "createdAt": "2026-07-30T17:51:33.804Z"
+            }
+          ]
+        },
+        {
+          "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+          "originalRunId": "vrun_d56bf6a9-5c94-45c5-a850-16ecdb8ff834",
+          "taskId": "task_tech-port-05-upgrade-regression",
+          "ownerCompanyId": "org_technology-porting",
+          "ownerTeamId": "team_tech-port-05-upgrade-regression",
+          "actorId": "nova-ax-audit-commander",
+          "status": "completed",
+          "currentIteration": 1,
+          "maxIterations": 5,
+          "latestRunId": "vrun_de46d3e7-eb03-48a7-afff-44ef370e5550",
+          "createdAt": "2026-07-30T17:49:38.059Z",
+          "updatedAt": "2026-07-30T17:51:33.792Z",
+          "actions": [
+            {
+              "id": "vaction_345cb9708b1af193130c419560e69c61",
+              "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "inspection",
+              "failure": "artifact is not in a final state",
+              "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+              "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "directly observed artifact SHA-256",
+                "new inspection result evidence reference"
+              ],
+              "priority": "high",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_74938c15ab0699ca65726d092ebcabff",
+              "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "measurement",
+              "failure": "upgrade-regression-tests: non-finite measurement",
+              "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement",
+              "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_48ffa61c76afa21020e81343cb0fd444",
+              "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "measurement",
+              "failure": "upgrade-regression-tests: target not met",
+              "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met",
+              "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "machine-produced measurement SHA-256",
+                "new measurement result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_0393f3f8cce5e5059dd4ac01b5652064",
+              "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "optimization",
+              "failure": "invalid optimization evidence hash",
+              "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+              "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            },
+            {
+              "id": "vaction_e623adfab7f489561f4377fc7fe6789f",
+              "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+              "iteration": 1,
+              "ownerCompanyId": "org_technology-porting",
+              "ownerTeamId": "team_tech-port-05-upgrade-regression",
+              "institution": "optimization",
+              "failure": "regression guard did not pass",
+              "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+              "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+              "evidenceRequired": [
+                "optimization or regression-guard SHA-256",
+                "new optimization result evidence reference"
+              ],
+              "priority": "medium",
+              "status": "resolved"
+            }
+          ],
+          "attempts": [
+            {
+              "id": "vattempt_96014e35-af87-46e6-89f5-2772114180db",
+              "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+              "iteration": 1,
+              "actorId": "nova-ax-audit-commander",
+              "runId": "vrun_de46d3e7-eb03-48a7-afff-44ef370e5550",
+              "criteria": [
+                {
+                  "actionId": "vaction_345cb9708b1af193130c419560e69c61",
+                  "evidenceHashes": [
+                    "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                  ]
+                },
+                {
+                  "actionId": "vaction_74938c15ab0699ca65726d092ebcabff",
+                  "evidenceHashes": [
+                    "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                  ]
+                },
+                {
+                  "actionId": "vaction_48ffa61c76afa21020e81343cb0fd444",
+                  "evidenceHashes": [
+                    "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                  ]
+                },
+                {
+                  "actionId": "vaction_0393f3f8cce5e5059dd4ac01b5652064",
+                  "evidenceHashes": [
+                    "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                  ]
+                },
+                {
+                  "actionId": "vaction_e623adfab7f489561f4377fc7fe6789f",
+                  "evidenceHashes": [
+                    "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                  ]
+                }
+              ],
+              "decision": "approved",
+              "createdAt": "2026-07-30T17:51:33.792Z"
+            }
+          ]
+        }
+      ],
+      "nextActions": [
+        {
+          "id": "vaction_ca2e329f52dad6001c1c948bf0e0e3a3",
+          "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+          "iteration": 1,
+          "ownerCompanyId": "org_technology-porting",
+          "ownerTeamId": "team_tech-port-05-upgrade-regression",
+          "institution": "goal",
+          "failure": "scope-and-loop-preflight is not satisfied",
+          "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied",
+          "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "requirement evidence SHA-256",
+            "new goal result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        },
+        {
+          "id": "vaction_fb33c82438a46fbdaa950abe428269e9",
+          "loopId": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+          "iteration": 1,
+          "ownerCompanyId": "org_technology-porting",
+          "ownerTeamId": "team_tech-port-05-upgrade-regression",
+          "institution": "validation",
+          "failure": "mandatory UI inspection classification is missing",
+          "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+          "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+          "evidenceRequired": [
+            "independent integrity attestation SHA-256",
+            "new validation result evidence reference"
+          ],
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "directives": [
+        {
+          "id": "vdir_9d15bea5-0ab9-4b07-adad-bf4dc7b61ff3",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": null,
+          "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+          "type": "remediation",
+          "status": "queued",
+          "workReportId": "remediation_vloop_d4f3165a-3712-4522-adb0-160898b48371_1",
+          "taskId": null,
+          "dispatchedAt": null,
+          "lastError": "NCO audit task ended as failed",
+          "attemptCount": 5,
+          "nextAttemptAt": "2026-07-31T01:30:41.686Z",
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_df7b6b4b-48ba-41e7-815f-5e3ce7f020fd",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": "task_WR3lMPwAxQB1GmCD",
+          "loopId": "",
+          "type": "audit_required",
+          "status": "queued",
+          "workReportId": "completion_audit_task_WR3lMPwAxQB1GmCD",
+          "taskId": null,
+          "dispatchedAt": null,
+          "lastError": "NCO audit task ended as failed",
+          "attemptCount": 6,
+          "nextAttemptAt": "2026-07-31T01:47:52.997Z",
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_e80eb620-27da-46aa-9b57-95aa51d409f4",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": null,
+          "loopId": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+          "type": "remediation",
+          "status": "dispatched",
+          "workReportId": "remediation_vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b_1",
+          "taskId": "task_LdU_A9t5hevdakwb",
+          "dispatchedAt": "2026-07-31T01:18:23.783Z",
+          "lastError": null,
+          "attemptCount": 7,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_4afe18c9-979e-4276-bc5f-8f35d652d8f5",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": "task_K_2J3szVf6vboyna",
+          "loopId": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "workReportId": "completion_audit_task_K_2J3szVf6vboyna",
+          "taskId": "task_5zMXOByZCtMobHXq",
+          "dispatchedAt": "2026-07-31T01:18:24.474Z",
+          "lastError": null,
+          "attemptCount": 7,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_6b23c647-8c2f-45ce-a16f-cf1dc516e949",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": "task_cNnGg17uR7kb1Pmy",
+          "loopId": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "workReportId": "completion_audit_task_cNnGg17uR7kb1Pmy",
+          "taskId": "task_K_2J3szVf6vboyna",
+          "dispatchedAt": "2026-07-31T00:52:38.533Z",
+          "lastError": null,
+          "attemptCount": 7,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_7b678295-e077-4158-8577-31645823ac0b",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": "task_Lc6M0v8dnAvDL5vI",
+          "loopId": "",
+          "type": "audit_required",
+          "status": "queued",
+          "workReportId": "completion_audit_task_Lc6M0v8dnAvDL5vI",
+          "taskId": null,
+          "dispatchedAt": null,
+          "lastError": "NCO audit task ended as failed",
+          "attemptCount": 7,
+          "nextAttemptAt": "2026-07-31T01:41:30.287Z",
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_631fc0b7-9c90-4cd3-80b6-13935ebf65c8",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": "task_9dna_yn-lWolwcqi",
+          "loopId": "",
+          "type": "audit_required",
+          "status": "queued",
+          "workReportId": "completion_audit_task_9dna_yn-lWolwcqi",
+          "taskId": null,
+          "dispatchedAt": null,
+          "lastError": "NCO audit task remained reviewing beyond 45 minutes",
+          "attemptCount": 8,
+          "nextAttemptAt": "2026-07-31T02:01:32.469Z",
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_d6b28f31-2da1-4af4-88bb-ca18079a0c27",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": null,
+          "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+          "type": "remediation",
+          "status": "completed",
+          "workReportId": "remediation_vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6_1",
+          "taskId": "task_d5pZ_otHC7Xgepa1",
+          "dispatchedAt": "2026-07-30T17:50:28.681Z",
+          "lastError": null,
+          "attemptCount": 1,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_5fc3e59a-5dae-41ad-92cc-92acc0d14f1b",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": null,
+          "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+          "type": "remediation",
+          "status": "completed",
+          "workReportId": "remediation_vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d_1",
+          "taskId": "task_9qr4slfW6yKX88y0",
+          "dispatchedAt": "2026-07-30T17:49:27.802Z",
+          "lastError": null,
+          "attemptCount": 1,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        },
+        {
+          "id": "vdir_758b1dc3-3d50-41f1-9017-8b89da6c4c4e",
+          "companyId": "org_technology-porting",
+          "teamId": "team_tech-port-05-upgrade-regression",
+          "subjectTaskId": null,
+          "loopId": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "workReportId": "audit_req_org_technology-porting_team_tech-port-05-upgrade-regression",
+          "taskId": "task_9dna_yn-lWolwcqi",
+          "dispatchedAt": "2026-07-31T01:22:22.420Z",
+          "lastError": null,
+          "attemptCount": 16,
+          "nextAttemptAt": null,
+          "scopeType": "team"
+        }
+      ],
+      "enforcement": {
+        "mandatory": true,
+        "failClosed": true,
+        "priority": 10,
+        "unverifiedScopes": 1,
+        "coveredByDirectiveOrLoop": 1,
+        "uncoveredScopes": 0,
+        "coverageComplete": true
+      },
+      "runtime": {
+        "scopeRegistryReady": true,
+        "scopeRegistryLastSyncedAt": "2026-07-31T01:28:37.495Z",
+        "scopeRegistryCoverage": {
+          "complete": true,
+          "expectedActiveScopes": 101,
+          "registeredActiveScopes": 101,
+          "missingScopes": [],
+          "unexpectedScopes": [],
+          "error": null
+        },
+        "enforcementActive": true
+      }
+    }
+  },
+  "loops": {
+    "method": "GET",
+    "url": "http://127.0.0.1:6300/api/verification/loops?companyId=org_technology-porting&teamId=team_tech-port-05-upgrade-regression",
+    "statusCode": 200,
+    "rawText": "[{\"loopId\":\"vloop_d4f3165a-3712-4522-adb0-160898b48371\",\"originalRunId\":\"vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f\",\"taskId\":\"task_6FKWFMV3v0TfRu9e\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"status\":\"action_required\",\"currentIteration\":1,\"maxIterations\":5,\"createdAt\":\"2026-07-30T22:53:17.316Z\",\"updatedAt\":\"2026-07-30T22:53:17.316Z\",\"actions\":[{\"id\":\"vaction_ca2e329f52dad6001c1c948bf0e0e3a3\",\"loopId\":\"vloop_d4f3165a-3712-4522-adb0-160898b48371\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"goal\",\"failure\":\"scope-and-loop-preflight is not satisfied\",\"action\":\"Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied\",\"passCriteria\":\"A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"requirement evidence SHA-256\",\"new goal result evidence reference\"],\"priority\":\"high\",\"status\":\"pending\"}],\"attempts\":[]},{\"loopId\":\"vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b\",\"originalRunId\":\"vrun_401be8f8-18ec-4050-b135-8aa8b8dbf8ec\",\"taskId\":\"task_D6crgVsaiBoRPQIs\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"agy\",\"status\":\"action_required\",\"currentIteration\":1,\"maxIterations\":5,\"createdAt\":\"2026-07-30T21:59:02.207Z\",\"updatedAt\":\"2026-07-30T21:59:02.207Z\",\"actions\":[{\"id\":\"vaction_fb33c82438a46fbdaa950abe428269e9\",\"loopId\":\"vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"mandatory UI inspection classification is missing\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"pending\"}],\"attempts\":[]},{\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"originalRunId\":\"vrun_4822538d-14fb-4e05-863d-601b17c71e17\",\"taskId\":\"task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"nova-ax-audit-commander\",\"status\":\"completed\",\"currentIteration\":1,\"maxIterations\":5,\"latestRunId\":\"vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54\",\"createdAt\":\"2026-07-30T17:49:10.565Z\",\"updatedAt\":\"2026-07-30T17:51:33.804Z\",\"actions\":[{\"id\":\"vaction_a4bac258d2e0abe5b4b7a202ec3f0a21\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"inspection\",\"failure\":\"artifact is not in a final state\",\"action\":\"Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state\",\"passCriteria\":\"A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_70f3a5394c6a1710e827efe3fc472f80\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"inspection\",\"failure\":\"artifact observation failed: EISDIR: illegal operation on a directory, read\",\"action\":\"Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read\",\"passCriteria\":\"A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_57a0e91445e10578fb605ee1e35f1d22\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: non-finite measurement\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_478d86096ee97e8bc99cfd22688ebc42\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: target not met\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_07a0b1ae164293ea098704349844cafa\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"invalid optimization evidence hash\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_d10a3f8f245cc946bbbe5ecf7a53a531\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"no measured improvement over baseline\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_59353062503501d360ccd7109f1599a8\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"regression guard did not pass\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_c6c910fdf23d460f3845491a6b86918d\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"performance\",\"failure\":\"regression-suite: exitCode undefined\",\"action\":\"Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: exitCode undefined\",\"passCriteria\":\"A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"test output SHA-256\",\"new performance result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_e5e9efb33b8de16729662eb330c3c345\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"performance\",\"failure\":\"regression-suite: invalid duration\",\"action\":\"Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: invalid duration\",\"passCriteria\":\"A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"test output SHA-256\",\"new performance result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_d379e8b94e7f3a8961b351470fb4780d\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"UI inspection classification: provenance is required\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: provenance is required\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_4490b83097c5d103994c9110e1ff9072\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"validation\",\"failure\":\"independent attestation does not match the observed artifact\",\"action\":\"Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact\",\"passCriteria\":\"A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"independent integrity attestation SHA-256\",\"new validation result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"}],\"attempts\":[{\"id\":\"vattempt_474ff3da-1c29-4ab5-8fb7-4d119e33660a\",\"loopId\":\"vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d\",\"iteration\":1,\"actorId\":\"nova-ax-audit-commander\",\"runId\":\"vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54\",\"criteria\":[{\"actionId\":\"vaction_a4bac258d2e0abe5b4b7a202ec3f0a21\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_70f3a5394c6a1710e827efe3fc472f80\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_57a0e91445e10578fb605ee1e35f1d22\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_478d86096ee97e8bc99cfd22688ebc42\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_07a0b1ae164293ea098704349844cafa\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_d10a3f8f245cc946bbbe5ecf7a53a531\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_59353062503501d360ccd7109f1599a8\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_c6c910fdf23d460f3845491a6b86918d\",\"evidenceHashes\":[\"e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a\"]},{\"actionId\":\"vaction_e5e9efb33b8de16729662eb330c3c345\",\"evidenceHashes\":[\"e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a\"]},{\"actionId\":\"vaction_d379e8b94e7f3a8961b351470fb4780d\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_4490b83097c5d103994c9110e1ff9072\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]}],\"decision\":\"approved\",\"createdAt\":\"2026-07-30T17:51:33.804Z\"}]},{\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"originalRunId\":\"vrun_d56bf6a9-5c94-45c5-a850-16ecdb8ff834\",\"taskId\":\"task_tech-port-05-upgrade-regression\",\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"actorId\":\"nova-ax-audit-commander\",\"status\":\"completed\",\"currentIteration\":1,\"maxIterations\":5,\"latestRunId\":\"vrun_de46d3e7-eb03-48a7-afff-44ef370e5550\",\"createdAt\":\"2026-07-30T17:49:38.059Z\",\"updatedAt\":\"2026-07-30T17:51:33.792Z\",\"actions\":[{\"id\":\"vaction_345cb9708b1af193130c419560e69c61\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"inspection\",\"failure\":\"artifact is not in a final state\",\"action\":\"Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state\",\"passCriteria\":\"A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"directly observed artifact SHA-256\",\"new inspection result evidence reference\"],\"priority\":\"high\",\"status\":\"resolved\"},{\"id\":\"vaction_74938c15ab0699ca65726d092ebcabff\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: non-finite measurement\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_48ffa61c76afa21020e81343cb0fd444\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"measurement\",\"failure\":\"upgrade-regression-tests: target not met\",\"action\":\"Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met\",\"passCriteria\":\"A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"machine-produced measurement SHA-256\",\"new measurement result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_0393f3f8cce5e5059dd4ac01b5652064\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"invalid optimization evidence hash\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"},{\"id\":\"vaction_e623adfab7f489561f4377fc7fe6789f\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"ownerCompanyId\":\"org_technology-porting\",\"ownerTeamId\":\"team_tech-port-05-upgrade-regression\",\"institution\":\"optimization\",\"failure\":\"regression guard did not pass\",\"action\":\"Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass\",\"passCriteria\":\"A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.\",\"evidenceRequired\":[\"optimization or regression-guard SHA-256\",\"new optimization result evidence reference\"],\"priority\":\"medium\",\"status\":\"resolved\"}],\"attempts\":[{\"id\":\"vattempt_96014e35-af87-46e6-89f5-2772114180db\",\"loopId\":\"vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6\",\"iteration\":1,\"actorId\":\"nova-ax-audit-commander\",\"runId\":\"vrun_de46d3e7-eb03-48a7-afff-44ef370e5550\",\"criteria\":[{\"actionId\":\"vaction_345cb9708b1af193130c419560e69c61\",\"evidenceHashes\":[\"97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4\"]},{\"actionId\":\"vaction_74938c15ab0699ca65726d092ebcabff\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_48ffa61c76afa21020e81343cb0fd444\",\"evidenceHashes\":[\"5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7\"]},{\"actionId\":\"vaction_0393f3f8cce5e5059dd4ac01b5652064\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]},{\"actionId\":\"vaction_e623adfab7f489561f4377fc7fe6789f\",\"evidenceHashes\":[\"8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b\"]}],\"decision\":\"approved\",\"createdAt\":\"2026-07-30T17:51:33.792Z\"}]}]",
+    "body": [
+      {
+        "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+        "originalRunId": "vrun_4bc9c940-569b-4eba-82ed-976e12c94c9f",
+        "taskId": "task_6FKWFMV3v0TfRu9e",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-05-upgrade-regression",
+        "actorId": "agy",
+        "status": "action_required",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "createdAt": "2026-07-30T22:53:17.316Z",
+        "updatedAt": "2026-07-30T22:53:17.316Z",
+        "actions": [
+          {
+            "id": "vaction_ca2e329f52dad6001c1c948bf0e0e3a3",
+            "loopId": "vloop_d4f3165a-3712-4522-adb0-160898b48371",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "goal",
+            "failure": "scope-and-loop-preflight is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: scope-and-loop-preflight is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          }
+        ],
+        "attempts": []
+      },
+      {
+        "loopId": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+        "originalRunId": "vrun_401be8f8-18ec-4050-b135-8aa8b8dbf8ec",
+        "taskId": "task_D6crgVsaiBoRPQIs",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-05-upgrade-regression",
+        "actorId": "agy",
+        "status": "action_required",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "createdAt": "2026-07-30T21:59:02.207Z",
+        "updatedAt": "2026-07-30T21:59:02.207Z",
+        "actions": [
+          {
+            "id": "vaction_fb33c82438a46fbdaa950abe428269e9",
+            "loopId": "vloop_64ef44a1-9201-4453-ace7-e8f6dd60229b",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "validation",
+            "failure": "mandatory UI inspection classification is missing",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: mandatory UI inspection classification is missing",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          }
+        ],
+        "attempts": []
+      },
+      {
+        "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+        "originalRunId": "vrun_4822538d-14fb-4e05-863d-601b17c71e17",
+        "taskId": "task_upgrade_regression_audit_6807bfdf-7eea-46ce-bbb0-8a351be4579b",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-05-upgrade-regression",
+        "actorId": "nova-ax-audit-commander",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+        "createdAt": "2026-07-30T17:49:10.565Z",
+        "updatedAt": "2026-07-30T17:51:33.804Z",
+        "actions": [
+          {
+            "id": "vaction_a4bac258d2e0abe5b4b7a202ec3f0a21",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "inspection",
+            "failure": "artifact is not in a final state",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_70f3a5394c6a1710e827efe3fc472f80",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "inspection",
+            "failure": "artifact observation failed: EISDIR: illegal operation on a directory, read",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: EISDIR: illegal operation on a directory, read",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_57a0e91445e10578fb605ee1e35f1d22",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "measurement",
+            "failure": "upgrade-regression-tests: non-finite measurement",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_478d86096ee97e8bc99cfd22688ebc42",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "measurement",
+            "failure": "upgrade-regression-tests: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_07a0b1ae164293ea098704349844cafa",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "optimization",
+            "failure": "invalid optimization evidence hash",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d10a3f8f245cc946bbbe5ecf7a53a531",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "optimization",
+            "failure": "no measured improvement over baseline",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_59353062503501d360ccd7109f1599a8",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_c6c910fdf23d460f3845491a6b86918d",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "performance",
+            "failure": "regression-suite: exitCode undefined",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: exitCode undefined",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e5e9efb33b8de16729662eb330c3c345",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "performance",
+            "failure": "regression-suite: invalid duration",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: regression-suite: invalid duration",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d379e8b94e7f3a8961b351470fb4780d",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "validation",
+            "failure": "UI inspection classification: provenance is required",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: UI inspection classification: provenance is required",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_4490b83097c5d103994c9110e1ff9072",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_474ff3da-1c29-4ab5-8fb7-4d119e33660a",
+            "loopId": "vloop_5b4c0747-e547-40f5-bef0-02847a2c7e0d",
+            "iteration": 1,
+            "actorId": "nova-ax-audit-commander",
+            "runId": "vrun_4e95dc7b-f135-4b28-ba7e-cc64a571ec54",
+            "criteria": [
+              {
+                "actionId": "vaction_a4bac258d2e0abe5b4b7a202ec3f0a21",
+                "evidenceHashes": [
+                  "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                ]
+              },
+              {
+                "actionId": "vaction_70f3a5394c6a1710e827efe3fc472f80",
+                "evidenceHashes": [
+                  "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                ]
+              },
+              {
+                "actionId": "vaction_57a0e91445e10578fb605ee1e35f1d22",
+                "evidenceHashes": [
+                  "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                ]
+              },
+              {
+                "actionId": "vaction_478d86096ee97e8bc99cfd22688ebc42",
+                "evidenceHashes": [
+                  "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                ]
+              },
+              {
+                "actionId": "vaction_07a0b1ae164293ea098704349844cafa",
+                "evidenceHashes": [
+                  "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                ]
+              },
+              {
+                "actionId": "vaction_d10a3f8f245cc946bbbe5ecf7a53a531",
+                "evidenceHashes": [
+                  "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                ]
+              },
+              {
+                "actionId": "vaction_59353062503501d360ccd7109f1599a8",
+                "evidenceHashes": [
+                  "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                ]
+              },
+              {
+                "actionId": "vaction_c6c910fdf23d460f3845491a6b86918d",
+                "evidenceHashes": [
+                  "e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a"
+                ]
+              },
+              {
+                "actionId": "vaction_e5e9efb33b8de16729662eb330c3c345",
+                "evidenceHashes": [
+                  "e0ee8bb50685e05fa0f47ed04203ae953fdfd055f5bd2892ea186504254f8c3a"
+                ]
+              },
+              {
+                "actionId": "vaction_d379e8b94e7f3a8961b351470fb4780d",
+                "evidenceHashes": [
+                  "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                ]
+              },
+              {
+                "actionId": "vaction_4490b83097c5d103994c9110e1ff9072",
+                "evidenceHashes": [
+                  "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T17:51:33.804Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+        "originalRunId": "vrun_d56bf6a9-5c94-45c5-a850-16ecdb8ff834",
+        "taskId": "task_tech-port-05-upgrade-regression",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-05-upgrade-regression",
+        "actorId": "nova-ax-audit-commander",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_de46d3e7-eb03-48a7-afff-44ef370e5550",
+        "createdAt": "2026-07-30T17:49:38.059Z",
+        "updatedAt": "2026-07-30T17:51:33.792Z",
+        "actions": [
+          {
+            "id": "vaction_345cb9708b1af193130c419560e69c61",
+            "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "inspection",
+            "failure": "artifact is not in a final state",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact is not in a final state",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_74938c15ab0699ca65726d092ebcabff",
+            "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "measurement",
+            "failure": "upgrade-regression-tests: non-finite measurement",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: non-finite measurement",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_48ffa61c76afa21020e81343cb0fd444",
+            "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "measurement",
+            "failure": "upgrade-regression-tests: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: upgrade-regression-tests: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0393f3f8cce5e5059dd4ac01b5652064",
+            "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "optimization",
+            "failure": "invalid optimization evidence hash",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: invalid optimization evidence hash",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e623adfab7f489561f4377fc7fe6789f",
+            "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-05-upgrade-regression",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_96014e35-af87-46e6-89f5-2772114180db",
+            "loopId": "vloop_f16b82f9-b662-44a6-903e-0d12c85a99b6",
+            "iteration": 1,
+            "actorId": "nova-ax-audit-commander",
+            "runId": "vrun_de46d3e7-eb03-48a7-afff-44ef370e5550",
+            "criteria": [
+              {
+                "actionId": "vaction_345cb9708b1af193130c419560e69c61",
+                "evidenceHashes": [
+                  "97f7087845c1d29e3d85a6cfae2d14d3643e8897d083ead6ab61d2416eea0ea4"
+                ]
+              },
+              {
+                "actionId": "vaction_74938c15ab0699ca65726d092ebcabff",
+                "evidenceHashes": [
+                  "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                ]
+              },
+              {
+                "actionId": "vaction_48ffa61c76afa21020e81343cb0fd444",
+                "evidenceHashes": [
+                  "5852a8e4853588edbadd4b2fd0fd1f908e3d226b64257f24b7db3a810ae7d3b7"
+                ]
+              },
+              {
+                "actionId": "vaction_0393f3f8cce5e5059dd4ac01b5652064",
+                "evidenceHashes": [
+                  "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                ]
+              },
+              {
+                "actionId": "vaction_e623adfab7f489561f4377fc7fe6789f",
+                "evidenceHashes": [
+                  "8a977a30255c74ff39d364f3b3dc159eaa699c1f12f0bd70b7ad74d5ffb0805b"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T17:51:33.792Z"
+          }
+        ]
+      }
+    ]
+  }
+}

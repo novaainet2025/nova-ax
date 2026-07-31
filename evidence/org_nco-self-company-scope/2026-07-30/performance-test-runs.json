@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "producer": "nco-self-company-scope-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "companyId": "org_nco-self",
+  "teamId": "company-scope",
+  "testRuns": [
+    {
+      "name": "nova-ax-verification-gate-suite",
+      "command": "npm run test:verification",
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-self-company-scope/2026-07-30/verification-suite-output.log",
+      "outputHash": "49967d9f428554547a9a44f264410122b8e99adb7b901cab7bcbead0b61877f0",
+      "exitCode": 0,
+      "startedAt": "2026-07-30T11:56:01.000Z",
+      "endedAt": "2026-07-30T11:56:08.000Z",
+      "durationMs": 7000
+    },
+    {
+      "name": "nco-self-json-work-product-integrity",
+      "command": "node JSON.parse integrity check on 15 nco-self json work products",
+      "commandHash": "74f7e02a26b723fa81b49c79c94379f17e09fc428d978fad00a9da2460f5866f",
+      "outputLog": "/Users/nova-ai/project/nova-ax/evidence/org_nco-self-company-scope/2026-07-30/self-json-integrity-test.log",
+      "outputHash": "51e847b855a1fbb0cb0ed3156546801db35e978413467f083d645b3723fd3d18",
+      "exitCode": 0,
+      "durationMs": 145,
+      "targets": [
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-self/team_error-prevention/2026-07-30/audit-report.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-self/team_error-prevention/2026-07-30/regression-guard.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-self/team_error-prevention/2026-07-30/measurement-snapshot.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-self/team_error-prevention/2026-07-30/requirement-evidence.json",
+        "/Users/nova-ai/project/nova-ax/evidence/org_nco-self/team_error-prevention/2026-07-30/verification-decision.json",
+        "/Users/nova-ai/project/nco/data/error-prevention/tech-port-02-safety-license-cycle5-dup-error-audit-2026-07-30.json",
+        "/Users/nova-ai/project/nova-ax/evidence/nco-self-self-learning/2026-07-30/audit-artifact.json",
+        "/Users/nova-ai/project/nova-ax/evidence/nco-self-self-learning/2026-07-30/submission-final.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-self-improvement-20260730/decision.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-self-improvement-20260730/submission.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-self-improvement-20260730/metrics.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-self-improvement-20260730/regression-guard.json",
+        "/Users/nova-ai/project/nova-ax/evidence/audit-self-improvement-20260730/integrity-attestation.json",
+        "/Users/nova-ai/project/nco/data/self-improve/checklist-2026-07-30.json",
+        "/Users/nova-ai/project/nco/data/self-improve/status-latest.json"
+      ]
+    }
+  ],
+  "allPassed": true,
+  "observedAt": "2026-07-30T11:56:10.218Z"
+}

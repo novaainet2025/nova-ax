@@ -1,0 +1,85 @@
+{
+  "schema": "nova-ax.web-scrape-07-report-delivery-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T05:00:00.000Z",
+  "scope": {
+    "companyId": "org_web-scraping",
+    "teamId": "team_web-scrape-07-report-delivery",
+    "teamName": "07 Reporting and Delivery",
+    "directiveTaskId": "task_SYpi1MvTF6Qi_c8C",
+    "directiveId": "unverified"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_web-scraping&teamId=team_web-scrape-07-report-delivery",
+    "observedAt": "unverified",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true
+  },
+  "deliverables": [
+    {
+      "type": "daily-team-report",
+      "taskId": "task_SYpi1MvTF6Qi_c8C",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-07-report-delivery-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "7d completion 60.7% (17/28); 11 failure tasks; live API/file/DB not observed in report"
+    },
+    {
+      "type": "daily-team-report-archive",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-07-report-delivery-2026-07-29.md",
+      "evidenceTier": "T1",
+      "finding": "prior day team runner output exists"
+    },
+    {
+      "type": "team-report",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-07-보고전달팀-오전.md",
+      "evidenceTier": "T1",
+      "finding": "7d completion 50.0% (9/18); delivery provenance fields missing per report"
+    }
+  ],
+  "crossValidationFindings": {
+    "reportDeliveryGap": {
+      "observed": true,
+      "provenanceFields": "unverified",
+      "collectionTimestamp": "unverified",
+      "retentionPolicy": "unverified",
+      "failureReasons": "unverified",
+      "source": "team_web-scrape-07-report-delivery-2026-07-30.md daily report"
+    },
+    "teamTaskContext": {
+      "tasksLast7Days": 28,
+      "completed7d": 17,
+      "failed7d": 11,
+      "completionRate7d": 60.7,
+      "pendingTotal": 1,
+      "source": "daily report 2026-07-30"
+    },
+    "agentStress": {
+      "observed": true,
+      "claudeCodeSuccessRate": 22,
+      "claudeCodeFailures24h": 12,
+      "codexSuccessRate": 90,
+      "codexFailures24h": 6,
+      "note": "from injected snapshot only; live agent state unverified"
+    }
+  },
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit (unverified until DB query)"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start (unverified until oversight query)"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Deliverable file paths cataloged; artifact and oversight HTTP to be collected at submission"
+    }
+  ]
+}

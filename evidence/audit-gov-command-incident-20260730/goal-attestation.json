@@ -1,0 +1,164 @@
+{
+  "taskId": "task_y2GeDmiqppbfaIMW",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-incident",
+  "actorId": "cursor-agent",
+  "producer": "acceptance-monitor",
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+    "sha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55"
+  },
+  "evidenceIndex": {
+    "artifact": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+      "sha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55"
+    },
+    "claimVerification": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/claim-verification.json",
+      "sha256": "1b3721f8ae9f133249a4243e53222c7c30330cc77881c05450d37f51b6e6e125"
+    },
+    "negativeControl": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/negative-control.json",
+      "sha256": "39c4df5301573e67234c52d28e1680c23da8193681f6baa11e6f94b32fd8ae3b"
+    },
+    "integrityAttestation": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/integrity-attestation.json",
+      "sha256": "9fa933a6c269147ce95f9a271378385ef942b40a31905c9296234874ef06e678"
+    },
+    "metrics": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/metrics.json",
+      "sha256": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+    },
+    "regressionGuard": {
+      "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/regression-guard.json",
+      "sha256": "ca6b84a811ebe1fd2a9aa3702c57b2894de3399ef76f3217e743e2ac0e78834a"
+    }
+  },
+  "requirements": [
+    {
+      "id": "report-claims-match-nco-database",
+      "statement": "Every numeric claim in the work report is re-derivable from the NCO operational database, with no unmatched assertion.",
+      "boundEvidence": [
+        "artifact",
+        "claimVerification",
+        "metrics"
+      ],
+      "satisfied": true,
+      "bindings": [
+        {
+          "key": "artifact",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+          "sha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+          "reproducible": true
+        },
+        {
+          "key": "claimVerification",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/claim-verification.json",
+          "sha256": "1b3721f8ae9f133249a4243e53222c7c30330cc77881c05450d37f51b6e6e125",
+          "reproducible": true
+        },
+        {
+          "key": "metrics",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/metrics.json",
+          "sha256": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1",
+          "reproducible": true
+        }
+      ],
+      "evidenceHashes": [
+        "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+        "1b3721f8ae9f133249a4243e53222c7c30330cc77881c05450d37f51b6e6e125",
+        "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "claim-verifier-detects-injected-mismatch",
+      "statement": "The verifier rejects a corrupted report: each of six single-claim mutations is caught and named, and the control arm still passes.",
+      "boundEvidence": [
+        "negativeControl",
+        "artifact"
+      ],
+      "satisfied": true,
+      "bindings": [
+        {
+          "key": "negativeControl",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/negative-control.json",
+          "sha256": "39c4df5301573e67234c52d28e1680c23da8193681f6baa11e6f94b32fd8ae3b",
+          "reproducible": true
+        },
+        {
+          "key": "artifact",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+          "sha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+          "reproducible": true
+        }
+      ],
+      "evidenceHashes": [
+        "39c4df5301573e67234c52d28e1680c23da8193681f6baa11e6f94b32fd8ae3b",
+        "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "artifact-integrity-independently-attested",
+      "statement": "Two unrelated system hashers agree on the artifact's bytes and match the hash submitted for inspection.",
+      "boundEvidence": [
+        "integrityAttestation",
+        "artifact"
+      ],
+      "satisfied": true,
+      "bindings": [
+        {
+          "key": "integrityAttestation",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/integrity-attestation.json",
+          "sha256": "9fa933a6c269147ce95f9a271378385ef942b40a31905c9296234874ef06e678",
+          "reproducible": true
+        },
+        {
+          "key": "artifact",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report.md",
+          "sha256": "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55",
+          "reproducible": true
+        }
+      ],
+      "evidenceHashes": [
+        "9fa933a6c269147ce95f9a271378385ef942b40a31905c9296234874ef06e678",
+        "a25c170ca81be5be753209dcd917eded2acf261f53466bd214c92aa56e444b55"
+      ],
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "team-kpis-meet-target-without-regression",
+      "statement": "All four machine KPIs met their declared target and an independent monitor confirmed no metric regressed against baseline.",
+      "boundEvidence": [
+        "metrics",
+        "regressionGuard"
+      ],
+      "satisfied": true,
+      "bindings": [
+        {
+          "key": "metrics",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/metrics.json",
+          "sha256": "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1",
+          "reproducible": true
+        },
+        {
+          "key": "regressionGuard",
+          "path": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730/regression-guard.json",
+          "sha256": "ca6b84a811ebe1fd2a9aa3702c57b2894de3399ef76f3217e743e2ac0e78834a",
+          "reproducible": true
+        }
+      ],
+      "evidenceHashes": [
+        "288de108f536e26304a2b6e64b0c7b9cd3f8d48554432485d4d9ada5d6b9c4d1",
+        "ca6b84a811ebe1fd2a9aa3702c57b2894de3399ef76f3217e743e2ac0e78834a"
+      ],
+      "allEvidenceReproducible": true
+    }
+  ],
+  "satisfiedCount": 4,
+  "requirementsTotal": 4,
+  "unsatisfied": [],
+  "observedAt": "2026-07-30T06:02:18.152Z",
+  "verdict": "PASS"
+}

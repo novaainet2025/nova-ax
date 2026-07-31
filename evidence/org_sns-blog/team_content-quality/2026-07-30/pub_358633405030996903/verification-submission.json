@@ -1,0 +1,134 @@
+{
+  "taskId": "pub_358633405030996903",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-quality",
+  "actorId": "sys_auto",
+  "taskType": "blog",
+  "artifact": {
+    "uri": "https://nova-money-hub.blogspot.com/2026/07/how-to-turn-chatgpt-into-1200month-side.html",
+    "expectedSha256": "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08",
+    "status": "published",
+    "publishedAt": "2026-07-29T17:40:10-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-live-integrity-verifier-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:41:39.400Z",
+      "evidenceHash": "2c81264ef3fff97a38c5134c3c7172291eeb962da59d9daf2c5112055722470e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "content_quality_score",
+      "unit": "points",
+      "baseline": 33,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-quality-measurer-v2",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:41:39.400Z",
+        "evidenceHash": "03b294879fa34ecabcb3b2644bc3a989f9e68e18c3b0b166e3127c6bc5bea8d2"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "content-quality-evidence-suite",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "b2506664da42af66de1a7dc73cd378721f8540f9ef63703019af6c13025aa80a",
+      "outputHash": "6a517b223d2f586e1ee75a697874a730d8314e9156b48703afe8b58824d75450",
+      "provenance": {
+        "kind": "ci",
+        "producer": "nova-ax-content-evidence-test-runner-v2",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T12:41:39.418Z",
+        "evidenceHash": "6a517b223d2f586e1ee75a697874a730d8314e9156b48703afe8b58824d75450"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "0f59e3cf012fae2206d0cc3f4e3548d6e115220a9704128e0918ac016a66c676",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "nova-ax-content-regression-monitor-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:41:39.400Z",
+      "evidenceHash": "0f59e3cf012fae2206d0cc3f4e3548d6e115220a9704128e0918ac016a66c676"
+    }
+  },
+  "requirements": [
+    {
+      "id": "artifact-live-published",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2c81264ef3fff97a38c5134c3c7172291eeb962da59d9daf2c5112055722470e",
+        "7848409daaa8677e2e8e35e738417fa03eee9ce62f8ee021edf3c3205f8a4cbe",
+        "4b1c007f8794a1845d964888335e1c070b189a3bdb7162e17755befa2b330d08"
+      ]
+    },
+    {
+      "id": "content-quality-target",
+      "satisfied": true,
+      "evidenceHashes": [
+        "03b294879fa34ecabcb3b2644bc3a989f9e68e18c3b0b166e3127c6bc5bea8d2"
+      ]
+    },
+    {
+      "id": "regression-guard",
+      "satisfied": true,
+      "evidenceHashes": [
+        "0f59e3cf012fae2206d0cc3f4e3548d6e115220a9704128e0918ac016a66c676"
+      ]
+    },
+    {
+      "id": "source-integrity",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2559bd9bb5e0c2f4382a5638446e18ee66b172f1e20b90790f997c2c01894f97"
+      ]
+    },
+    {
+      "id": "ui-inspection-classification",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ee23bc4b7f97345dd397a8e2b0bed9d5ec7974473b1f3134a981e769b316f663"
+      ]
+    },
+    {
+      "id": "evidence-test-suite",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6a517b223d2f586e1ee75a697874a730d8314e9156b48703afe8b58824d75450"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-goal-verifier-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:41:39.419Z",
+      "evidenceHash": "7c2126102cf5245990393597ac315f708007205255206a7b65ec0c2d028ac0bd"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "Published blog HTML is a directly observed user-interface artifact.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-content-ui-classifier-v2",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T12:41:39.400Z",
+      "evidenceHash": "ee23bc4b7f97345dd397a8e2b0bed9d5ec7974473b1f3134a981e769b316f663"
+    }
+  }
+}

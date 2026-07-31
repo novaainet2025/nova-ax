@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "command": "npm run qa:all",
+  "cwd": "/Users/nova-ai/project/nova-cli",
+  "gitHead": "d4695e8b71b4978ded952fc08cc5bbf31e0f359c",
+  "exitCode": 1,
+  "durationMs": 130300,
+  "testsPassed": 596,
+  "testsTotal": 596,
+  "testFilesPassed": 63,
+  "stages": [
+    {
+      "name": "test",
+      "present": true
+    },
+    {
+      "name": "typecheck",
+      "present": true
+    },
+    {
+      "name": "qa:matrix",
+      "present": true
+    },
+    {
+      "name": "qa:shell",
+      "present": false
+    },
+    {
+      "name": "qa:shell:live",
+      "present": false
+    },
+    {
+      "name": "qa:models",
+      "present": false
+    }
+  ],
+  "logSha256": "dd94ca20157c6194c015b8733c192fae81df937b6f17904e9b0ad92eb8750ee5",
+  "attemptNumber": 2,
+  "retriesUsed": 1,
+  "attempt1": {
+    "exitCode": 1,
+    "failedStage": "qa:matrix",
+    "error": "Error: timeout of 5000ms exceeded (fetchEnabledProviders)",
+    "logFile": "qa-attempt1-FAILED.log",
+    "logSha256": "3b55d2f4f491d7815c9fa3a204d0c24fca9a1f714beab846a50de376b8f063c6"
+  },
+  "knownFlake": {
+    "stage": "qa:matrix",
+    "cause": "hardcoded 5000ms timeout on the NCO /api/ai-providers/enabled fetch",
+    "status": "still open — not fixed by this cycle; it DID trip on attempt 1 of this run"
+  },
+  "producer": "nova-cli-qa-suite-runner",
+  "machineProduced": true,
+  "observedAt": "2026-07-31T01:16:41.454Z"
+}

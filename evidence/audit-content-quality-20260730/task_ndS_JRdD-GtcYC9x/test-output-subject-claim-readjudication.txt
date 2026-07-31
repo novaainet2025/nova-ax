@@ -1,0 +1,25 @@
+C01 UPHELD :: Nova-AX verification_runs for task_9OPj9FvmKRfqHigN is 0
+     observed: 0
+C02 UPHELD :: Nova-AX verification_receipts for task_9OPj9FvmKRfqHigN is 0
+     observed: 0
+C03 UPHELD :: task_9OPj9FvmKRfqHigN NCO status is "reviewing"
+     observed: reviewing
+C04 UPHELD :: task_9OPj9FvmKRfqHigN metadata verificationStatus is "pending"
+     observed: pending
+C05 UPHELD :: Nova-AX runs/receipts/loops for task_ndS_JRdD-GtcYC9x are all 0
+     observed: 0/0/0
+C06 UPHELD :: vloop_a246b6cc-6409-4b60-84a7-39205bb71b11 status is "completed"
+     observed: completed
+C07 UPHELD :: vloop_a246b6cc-6409-4b60-84a7-39205bb71b11 closing run passed 6 of 6 institutions
+     observed: approved/6
+C08 UPHELD :: vloop_a246b6cc-6409-4b60-84a7-39205bb71b11 belongs to pub_358633405030996903, not to task_ndS_JRdD-GtcYC9x
+     observed: pub_358633405030996903
+C09 UPHELD :: no completion receipt was consumed for either task
+     observed: 0
+C10 CONTRADICTED :: Nova-AX service on 6300 was unreachable ("HTTP 000") during the execution window
+     observed: service online throughout window — nova-ax status=online startedAt=2026-07-30T13:04:42.981Z windowStart=2026-07-30T17:26:21.000Z
+C11 CONTRADICTED :: NCO service on 6200 was offline ("HTTP 000") during the execution window
+     observed: service online throughout window — nco-backend status=online startedAt=2026-07-30T15:14:59.503Z windowStart=2026-07-30T17:26:21.000Z
+totals {"total":11,"adjudicated":11,"unadjudicated":0,"upheld":9,"contradicted":2}
+contradicted C10,C11
+PASS all assertions adjudicated against independent ground truth

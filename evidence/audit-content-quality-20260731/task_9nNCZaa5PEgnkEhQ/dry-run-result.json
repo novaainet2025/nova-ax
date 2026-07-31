@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-07-31T03:35:14.412Z",
+  "honest": {
+    "status": "approved",
+    "passed": 6,
+    "receiptId": "vrcpt_85a82cb0-b85f-49b7-9a95-60b715362aa8",
+    "failures": []
+  },
+  "counterfactualForcedSatisfied": {
+    "status": "rejected",
+    "passed": 4,
+    "receiptId": null,
+    "failures": [
+      {
+        "institution": "measurement",
+        "failures": [
+          "team-open-remediation-loops: target not met",
+          "audit-findings-unrecorded-in-artifact: target not met",
+          "evidence-bundle-binding-defects: target not met"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "failures": [
+          "no measured improvement over baseline"
+        ]
+      }
+    ]
+  }
+}

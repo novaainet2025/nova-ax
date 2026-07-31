@@ -1,0 +1,52 @@
+{
+  "schema": "nova-ax.independent-reverification.v1",
+  "verifier": "claude-opus-5 (commander, session 2026-07-30)",
+  "method": "filesystem shasum + sqlite ground-truth chain + live HTTP oversight",
+  "loopId": "vloop_e7a43173-affd-4e64-8aaf-151ee0df57d9",
+  "runId": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+  "artifactPath": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_content-strategy-2026/2026-07-30/audit-artifact.json",
+  "artifactSha256_recomputed": "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4",
+  "artifactBytes": 4833,
+  "run_row": [
+    {
+      "id": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+      "task_id": "task_trend_collector",
+      "company_id": "org_sns-blog",
+      "team_id": "team_content-strategy-2026",
+      "status": "approved",
+      "passed_institutions": 6,
+      "evidence_digest": "870a867cf3ec840ddf31eb737ed60a130b6100dfdf1d3a2d8777ded738b9e807",
+      "created_at": "2026-07-30T08:45:02.220Z"
+    }
+  ],
+  "receipt_row": [
+    {
+      "id": "vrcpt_6c8135d4-9bd0-490c-a711-81e255480264",
+      "run_id": "vrun_a68e1ea7-889f-4436-9a6a-8117674f3062",
+      "task_id": "task_trend_collector",
+      "evidence_digest": "870a867cf3ec840ddf31eb737ed60a130b6100dfdf1d3a2d8777ded738b9e807",
+      "issued_at": "2026-07-30T08:45:02.220Z"
+    }
+  ],
+  "consumption_row": [
+    {
+      "id": "vuse_b32817bd-fb2b-48a7-97fb-4e04394008b4",
+      "receipt_id": "vrcpt_6c8135d4-9bd0-490c-a711-81e255480264",
+      "event_id": "e931cb6f-d3e7-4992-bc5d-ad1be0448459",
+      "consumed_at": "2026-07-30T08:45:02.371Z"
+    }
+  ],
+  "completion_event_row": [
+    {
+      "id": "e931cb6f-d3e7-4992-bc5d-ad1be0448459",
+      "timestamp": "2026-07-30T08:45:02.370Z",
+      "agent_id": "cursor-agent",
+      "action": "task_complete",
+      "task_id": "task_trend_collector",
+      "company_id": "org_sns-blog",
+      "team_id": "team_content-strategy-2026",
+      "receipt_id": "vrcpt_6c8135d4-9bd0-490c-a711-81e255480264",
+      "metadata_json": "{\"verificationRunId\":\"vrun_a68e1ea7-889f-4436-9a6a-8117674f3062\",\"uiInspectionRequired\":false}"
+    }
+  ]
+}

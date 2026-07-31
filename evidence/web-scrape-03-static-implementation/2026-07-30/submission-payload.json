@@ -1,0 +1,115 @@
+{
+  "taskId": "task_z2viGvP1rgiuuTZ9",
+  "companyId": "org_web-scraping",
+  "teamId": "team_web-scrape-03-static-implementation",
+  "actorId": "cursor-agent",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nco/data/team-runner/team_web-scrape-03-static-implementation-2026-07-30.md",
+    "expectedSha256": "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "sha256-independent-auditor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:14.887Z",
+      "evidenceHash": "e67fac62c85756481950f806b2ee88d82b912dc52175d1f455d836116777da0e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "completed-team-tasks",
+      "unit": "tasks",
+      "baseline": 17,
+      "current": 22,
+      "target": 22,
+      "direction": "higher_is_better",
+      "sampleSize": 37,
+      "provenance": {
+        "kind": "ci",
+        "producer": "nco-sqlite-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:14.887Z",
+        "evidenceHash": "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "web-scraping-service-static-regression",
+      "exitCode": 0,
+      "durationMs": 1191,
+      "commandHash": "91409c85d986b4128455839bfed9e2b655eba1123b465aa57f856968aaf0f490",
+      "outputHash": "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+      "provenance": {
+        "kind": "ci",
+        "producer": "vitest-isolated-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:14.887Z",
+        "evidenceHash": "84b1a62e4cafb541e7ffc711a26c42f2d4505b2540a5c3a0bfb738c54db7aa43"
+      }
+    },
+    {
+      "name": "scrapling-static-extraction-regression",
+      "exitCode": 0,
+      "durationMs": 106,
+      "commandHash": "45c74ffa3f6ed4e627d2063c7632cf73389f6deb3d697b2296c86b6663be4c42",
+      "outputHash": "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+      "provenance": {
+        "kind": "ci",
+        "producer": "python-unittest-scrapling-static",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T11:56:14.887Z",
+        "evidenceHash": "148731492dcaa6065890614c38d6ebb5e5f6de7f0c0c93757105beea9bc98508"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "static-extraction-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:14.887Z",
+      "evidenceHash": "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3"
+    }
+  },
+  "requirements": [
+    {
+      "id": "routine-audit-evidence-bound",
+      "satisfied": true,
+      "evidenceHashes": [
+        "75013c6e19936113b70e692caa114867a1a0ab5ef89e788b2de5eb8cbf7cad52",
+        "731e8ccd2de01895a0a95b7dd0422763beed15bc23bb237db45f10197fb0b62a",
+        "b5d98f1ef8c53a1d9f7a8da16d9a2a56f1e8b31186084b73be63ca7ea7a25ebb",
+        "0036a173257c18522e3a523a35718c2f7690d56a33bb53faa87971c2892db9e8",
+        "5329ee258cae0600a75f6671611adecbddcedb866caf818bb13b204e866cb0e3",
+        "b566a76e0a5bf2871b7f1269d8fcbaabaf4138e82ab448a8db954eff996f5417"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-goal-evidence-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:14.887Z",
+      "evidenceHash": "b566a76e0a5bf2871b7f1269d8fcbaabaf4138e82ab448a8db954eff996f5417"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Static extraction audit deliverable is markdown plus backend static-engine tests; no browser UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "web-scrape-03-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T11:56:14.887Z",
+      "evidenceHash": "8c036a118224a3e13426e328f19bb95cc07f2514277576e18a7d51cf320e777b"
+    }
+  }
+}

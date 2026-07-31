@@ -1,0 +1,30 @@
+{
+  "schema": "nova-ax.verification-kpi-measurement.v1",
+  "producer": "sqlite-verification-metric-probe",
+  "source": "/Users/nova-ai/project/nova-ax/db/nova-ax.db",
+  "query": "SELECT id,status,passed_institutions,created_at FROM verification_runs WHERE id IN (?,?) ORDER BY created_at",
+  "baseline": {
+    "runId": "vrun_fc1439c4-fd80-4729-b288-642472a83170",
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "evidenceDigest": "12953212a79ca74ae9e0950c6e9f4d557f7190c9b97eadd1afde56c8a8ebfa95",
+    "createdAt": "2026-07-30T07:55:36.040Z"
+  },
+  "current": {
+    "runId": "vrun_571d80bd-9b91-4c69-8118-8de2f75321d8",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "evidenceDigest": "5afb6e3c5f42f4a1793cf887c2c91f023da1fcd294c35e1696c07c66531e121e",
+    "createdAt": "2026-07-30T07:57:09.874Z"
+  },
+  "metric": {
+    "name": "institution approvals",
+    "unit": "institutions",
+    "baseline": 4,
+    "current": 6,
+    "target": 6,
+    "sampleSize": 2,
+    "direction": "higher_is_better"
+  },
+  "observedAt": "2026-07-30T08:11:05.691Z"
+}

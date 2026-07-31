@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "observedAt": "2026-07-30T15:52:00.967Z",
+  "source": {
+    "kind": "sqlite-row-direct-observation",
+    "path": "/Users/nova-ai/project/nco/db/nco.db",
+    "sizeBytes": 955416576,
+    "modifiedAt": "2026-07-30T15:51:20.404Z",
+    "taskId": "task_MEA77j5HsspP2kw7",
+    "assignedTo": "ollama",
+    "status": "reviewing",
+    "createdAt": "2026-07-30 13:24:16",
+    "updatedAt": "2026-07-30 15:46:24",
+    "completedAt": null
+  },
+  "artifact": {
+    "kind": "local-file-direct-observation",
+    "path": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-function-design/task_MEA77j5HsspP2kw7/task-output.txt",
+    "sha256": "a98bdfb3d12a6d12e03458de500e93b854d1269a7ff8ce3353907f708360a2d8",
+    "byteSize": 3305,
+    "visibleCharacters": 1520,
+    "modifiedAt": "2026-07-30T15:51:41.137Z"
+  },
+  "contract": {
+    "totalChecks": 11,
+    "passedChecks": 11,
+    "failedChecks": 0,
+    "passed": true,
+    "checks": [
+      {
+        "id": "report_observation_section",
+        "satisfied": true,
+        "evidence": "literal section heading"
+      },
+      {
+        "id": "report_current_state_section",
+        "satisfied": true,
+        "evidence": "literal section heading"
+      },
+      {
+        "id": "report_next_actions_section",
+        "satisfied": true,
+        "evidence": "literal section heading"
+      },
+      {
+        "id": "injected_metrics_preserved",
+        "satisfied": true,
+        "evidence": "all injected task, team, and agent metric literals are bound to the source prompt"
+      },
+      {
+        "id": "normal_state_design",
+        "satisfied": true,
+        "evidence": "normal-state entry condition, provenance display, fields, and unknown handling are specified"
+      },
+      {
+        "id": "empty_state_design",
+        "satisfied": true,
+        "evidence": "empty-state condition, copy, provenance retention, and actions are specified"
+      },
+      {
+        "id": "loading_state_design",
+        "satisfied": true,
+        "evidence": "loading visuals, copy, request guard, and previous-value behavior are specified"
+      },
+      {
+        "id": "failure_recovery_design",
+        "satisfied": true,
+        "evidence": "partial and total failure behavior plus scoped recovery are specified"
+      },
+      {
+        "id": "permission_block_design",
+        "satisfied": true,
+        "evidence": "protected-value handling, user message, recovery actions, and transition are specified"
+      },
+      {
+        "id": "completion_criteria",
+        "satisfied": true,
+        "evidence": "state coverage, transitions, data fidelity, unsupported-claim guard, and validation conditions are specified"
+      },
+      {
+        "id": "no_unsupported_derived_claims",
+        "satisfied": true,
+        "evidence": "unsupported derived values are absent: 5/14, 69%, 목표 85%, 68.2%, 66.7%, 8/12"
+      }
+    ]
+  },
+  "execution": {
+    "command": "node evidence/org_ui-inspection/team_ui-function-design/task_MEA77j5HsspP2kw7/verify-task-output.mjs",
+    "commandHash": "43f56dfb0d33967a1f82adda91cf640a59d2ee57e205f9ed346a6113290e2895",
+    "exitCode": 0,
+    "durationMs": 19,
+    "outputHash": "0705e13ee5538a421ead2bee586063835cfd0de6dabce099d7812000a1beb064"
+  }
+}

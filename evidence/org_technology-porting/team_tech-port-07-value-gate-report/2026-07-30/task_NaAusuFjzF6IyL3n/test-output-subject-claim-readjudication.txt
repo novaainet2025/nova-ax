@@ -1,0 +1,61 @@
+C01 upheld :: target task task_RDSFWmojiQWyLIVZ status is "reviewing"
+     observed: reviewing
+     source:   NCO SQLite tasks.status
+C02 upheld :: target task verificationStatus is "pending"
+     observed: pending
+     source:   NCO SQLite tasks.metadata_json
+C03 upheld :: verification runs attributed to the target task: 0
+     observed: 0
+     source:   Nova-AX SQLite verification_runs
+C04 upheld :: verification receipts attributed to the target task: 0
+     observed: 0
+     source:   Nova-AX SQLite verification_receipts
+C05 upheld :: remediation loops attributed to the target task: 0
+     observed: 0
+     source:   Nova-AX SQLite verification_loops
+C06 upheld :: open remediation loops in the audited company+team scope: 0
+     observed: 0
+     source:   Nova-AX SQLite verification_loops (company_id AND team_id)
+C07 upheld :: unreceived work reports in scope: 10 (missed 9, pending 1)
+     observed: 10 (missed 9, pending 1)
+     source:   NCO SQLite work_reports, subject_kind/subject_id scoping as scripted by the subject
+C08 upheld :: the team deliverable records MERGE_RELEASE_DECISION: NO_GO
+     observed: NO_GO
+     source:   filesystem: team-runner deliverable
+C09 upheld :: prior receipt vrcpt_0933c4d8 belongs to task_pximRcfB6RefFcJF and was already consumed once, so it cannot be reused
+     observed: task_pximRcfB6RefFcJF|consumptions=1
+     source:   Nova-AX SQLite verification_receipts + verification_receipt_consumptions
+C10 upheld :: prior loop vloop_4c2e82d4 is completed and its attempt is approved
+     observed: completed|approved
+     source:   Nova-AX SQLite verification_loops + verification_loop_attempts
+C11 upheld :: Nova-AX verification_audit holds a completion rejection for the target task with reason "verified completion requires receiptId" (cited row vaud_b3b2ad2f)
+     observed: vaud_b3b2ad2f-b54f-40fb-afe1-fb55c5e11f10 completion_rejected "verified completion requires receiptId" @ 2026-07-30T21:52:14.786Z
+     source:   Nova-AX SQLite verification_audit
+C12 upheld :: no new verification run was created by the subject audit cycle
+     observed: 0
+     source:   Nova-AX SQLite verification_runs (subject task), sampled before this audit submits
+C13 upheld_environment_scoped :: the subject's process observed HTTP 000 / curl exit 7 against NCO :6200 and Nova-AX :6300
+     observed: not reproducible from a shell with loopback egress; accepted as a sandbox-local observation
+     source:   subject report (self-observation); not falsifiable after the fact
+C14 contradicted :: the blocker was that NCO :6200 and Nova-AX :6300 were unreachable — i.e. a service-availability failure
+     observed: pm2 nova-ax=online/up since 2026-07-30T13:04:42.981Z, nco-backend=online/up since 2026-07-30T20:10:33.301Z; window opened 2026-07-30T21:52:37.000Z; live probe nco=HTTP 200 (exit 0), nova-ax=HTTP 200 (exit 0)
+     source:   pm2 jlist uptime vs. execution window + live loopback probe
+C15 upheld :: the preceding audit run task_THsd224lq-j-rRXS failed on a provider queue wait timeout
+     observed: failed / queue_wait_timeout: provider claude-code busy for 1800000ms
+     source:   NCO SQLite tasks.error
+C16 upheld_time_qualified :: the target completion-audit directive reads dispatched|task_NaAusuFjzF6IyL3n|3
+     observed: queued||3
+     source:   Nova-AX SQLite verification_directives
+C17 contradicted :: running the delivered harness reproduces the audit: it prints ground_truth_assertions=16/16 and the listed key facts
+     observed: exit 1, 0 bytes on stdout
+     source:   executed the subject's verify-ground-truth.sh unmodified from the documented cwd
+C18 upheld :: the evidence paths cited by the subject exist
+     observed: ok:3522B, ok:4447B, ok:4116B, ok:73404416B, ok:984215552B
+     source:   filesystem stat
+F1 [high] from C14 :: Service-outage attribution is false; the real blocker is caller-side sandbox egress
+F2 [high] from C17 :: The delivered re-verification harness cannot pass where the work can be completed
+F3 [medium] from C06 :: Company-scope open remediation loop falls outside the subject's team-scoped query
+claims_total=18
+claims_unadjudicated=0
+tally={"upheld":14,"upheld_environment_scoped":1,"contradicted":2,"upheld_time_qualified":1}
+findings_total=3

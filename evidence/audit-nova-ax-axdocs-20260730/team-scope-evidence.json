@@ -1,0 +1,334 @@
+{
+  "documentKind": "nova-ax-team-scope-verification-evidence",
+  "status": "final",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-docs",
+  "teamName": "문서·명세 관리팀",
+  "teamLead": "agy",
+  "teamActive": true,
+  "producer": "nova-ax-axdocs-evidence-collector",
+  "observedAt": "2026-07-30T08:33:16.448Z",
+  "evidenceSources": [
+    "read-only SQL against /Users/nova-ai/project/nco/db/nco.db",
+    "SHA-256 of on-disk report deliverables under /Users/nova-ai/project/nco/REPORTS",
+    "observed exit codes of two executed test processes"
+  ],
+  "excludedSources": [
+    "self-reported score",
+    "work journal narrative",
+    "LLM completion claim"
+  ],
+  "taskOutcomes": {
+    "current": {
+      "window": "current_72h",
+      "completed": 10,
+      "failed": 2,
+      "controlPlaneFailed": 2,
+      "workProductFailed": 0,
+      "total": 12,
+      "rawSuccessRatePct": 83.33
+    },
+    "prior": {
+      "window": "prior_72h",
+      "completed": 8,
+      "failed": 78,
+      "controlPlaneFailed": 78,
+      "workProductFailed": 0,
+      "total": 86,
+      "rawSuccessRatePct": 9.3
+    },
+    "failureBreakdown144h": [
+      {
+        "errorHead": "Circuit breaker open for agent claude-code (generic)",
+        "count": 73,
+        "classifiedControlPlane": true
+      },
+      {
+        "errorHead": "orphaned: server restart (poison — requeued 2x)",
+        "count": 3,
+        "classifiedControlPlane": true
+      },
+      {
+        "errorHead": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+        "count": 2,
+        "classifiedControlPlane": true
+      },
+      {
+        "errorHead": "provider_unavailable: codex (half-open/generic)",
+        "count": 1,
+        "classifiedControlPlane": true
+      },
+      {
+        "errorHead": "Job wait task_oNOeGvCcpidm_dzF timed out before finishing, no finish notification arrived ",
+        "count": 1,
+        "classifiedControlPlane": true
+      }
+    ]
+  },
+  "workReports": {
+    "current": {
+      "window": "current_4d",
+      "submitted": 8,
+      "missed": 0,
+      "pending": 0,
+      "due": 8,
+      "submissionRatePct": 100
+    },
+    "prior": {
+      "window": "prior_4d",
+      "submitted": 6,
+      "missed": 2,
+      "pending": 0,
+      "due": 8,
+      "submissionRatePct": 75
+    },
+    "lifetime": {
+      "window": "lifetime",
+      "submitted": 35,
+      "missed": 9,
+      "pending": 0,
+      "due": 44,
+      "submissionRatePct": 79.55
+    }
+  },
+  "metrics": {
+    "taskSuccessRatePct": {
+      "baseline": 9.3,
+      "current": 83.33,
+      "target": 80,
+      "direction": "higher_is_better",
+      "sampleSize": 12,
+      "basis": "raw completed/(completed+failed), no exclusions applied"
+    },
+    "controlPlaneFailureCount": {
+      "baseline": 78,
+      "current": 2,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 12,
+      "basis": "explicit error-string predicate, every matched class listed in failureBreakdown"
+    },
+    "workReportSubmissionRatePct": {
+      "baseline": 75,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "basis": "(submitted+late)/(submitted+late+missed+pending)"
+    }
+  },
+  "conformance": {
+    "runner": "axdocs-deliverable-conformance-runner",
+    "checks": {
+      "C1_substantive_body": {
+        "scope": 35,
+        "violations": 0
+      },
+      "C2_slot_uniqueness": {
+        "scope": 44,
+        "violations": 0
+      },
+      "C3_org_placement": {
+        "scope": 44,
+        "violations": 0
+      },
+      "C4_source_task_linkage": {
+        "scope": 33,
+        "violations": 0
+      },
+      "C5_disk_mirror_integrity": {
+        "scope": 18,
+        "violations": 0
+      }
+    },
+    "totals": {
+      "reports": 44,
+      "submitted": 35,
+      "missed": 9,
+      "diskMirrors": 18
+    },
+    "findings": [],
+    "legacyExceptions": [
+      "2026-07-09/am predates source-task linkage",
+      "2026-07-09/pm predates source-task linkage"
+    ],
+    "passed": true,
+    "exitCode": 0
+  },
+  "falsifiabilityControl": {
+    "runner": "axdocs-negative-control-runner",
+    "cases": [
+      {
+        "name": "control-baseline-must-pass",
+        "expect": "pass",
+        "detected": true
+      },
+      {
+        "name": "C1_substantive_body",
+        "expect": "reject",
+        "detected": true
+      },
+      {
+        "name": "C2_slot_uniqueness",
+        "expect": "reject",
+        "detected": true
+      },
+      {
+        "name": "C3_org_placement",
+        "expect": "reject",
+        "detected": true
+      },
+      {
+        "name": "C4_source_task_linkage",
+        "expect": "reject",
+        "detected": true
+      },
+      {
+        "name": "C5_disk_mirror_integrity",
+        "expect": "reject",
+        "detected": true
+      }
+    ],
+    "nonVacuous": true,
+    "exitCode": 0
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-13-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-13-Docs-Spec-Agent-오후.md",
+      "byteSize": 3239,
+      "sha256": "12e91fbc41ac31aaf795e97d262240cb3cc06be17e331ddd9f3a018a3463cf6a",
+      "referencedBy": "2026-07-13/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-15-Docs-Spec-Agent-오전.md",
+      "relPath": "REPORTS/2026-07-15-Docs-Spec-Agent-오전.md",
+      "byteSize": 4347,
+      "sha256": "a3b6bb95bf4caa379078ad08b8a7a0981532b49e86d18650eb03d419dc01c436",
+      "referencedBy": "2026-07-15/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-16-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-16-Docs-Spec-Agent-오후.md",
+      "byteSize": 3084,
+      "sha256": "3fb71b3bbd2767020f2ec42208793ade14f60833d32581f4037581b9bad55623",
+      "referencedBy": "2026-07-16/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-17-Docs-Spec-Agent-오전.md",
+      "relPath": "REPORTS/2026-07-17-Docs-Spec-Agent-오전.md",
+      "byteSize": 3337,
+      "sha256": "612c7aa27ddf6dc88baff146580c542ef0e8add6961197d608b50f7ae5b3db6b",
+      "referencedBy": "2026-07-17/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-17-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-17-Docs-Spec-Agent-오후.md",
+      "byteSize": 3178,
+      "sha256": "7d0b68488029c5f9d36855035418f67502ad177f1b2d418cc7fa055b065f06af",
+      "referencedBy": "2026-07-17/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-18-Docs-Spec-Agent-오전.md",
+      "relPath": "REPORTS/2026-07-18-Docs-Spec-Agent-오전.md",
+      "byteSize": 2812,
+      "sha256": "2a4f26e2fae5e92fbb376688bdd7b1ec162efe62f713047589dedd2fbb3bf74d",
+      "referencedBy": "2026-07-18/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-18-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-18-Docs-Spec-Agent-오후.md",
+      "byteSize": 4757,
+      "sha256": "596e2d480c4b41bd7191bad5f498b24ba32ae4b641e43a8634fa31e65b911e46",
+      "referencedBy": "2026-07-18/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-19-Docs-Spec-Agent-오전.md",
+      "relPath": "REPORTS/2026-07-19-Docs-Spec-Agent-오전.md",
+      "byteSize": 2681,
+      "sha256": "e4fd362b1fd1cdfc56a4e70491d145d6e9b6f92274334ddddd79e3d9c0aff6de",
+      "referencedBy": "2026-07-19/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-19-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-19-Docs-Spec-Agent-오후.md",
+      "byteSize": 2997,
+      "sha256": "bad959971cda27e1b986da69227c9417b0c96931218a24b5466c3ebe06c99bfd",
+      "referencedBy": "2026-07-19/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-20-Docs-Spec-Agent-오전.md",
+      "relPath": "REPORTS/2026-07-20-Docs-Spec-Agent-오전.md",
+      "byteSize": 3540,
+      "sha256": "4e8cc17c3f37d0a4b30355f79edc07659f6eaba59e084f371d7d286ccc184d42",
+      "referencedBy": "2026-07-20/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-20-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-20-Docs-Spec-Agent-오후.md",
+      "byteSize": 3099,
+      "sha256": "2f9dc8854816c0adeddcde0e93f7c1a3d8e3745d27a5312921223d9d7701f8c6",
+      "referencedBy": "2026-07-20/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-21-Docs-Spec-Agent-오전.md",
+      "relPath": "REPORTS/2026-07-21-Docs-Spec-Agent-오전.md",
+      "byteSize": 4258,
+      "sha256": "527f9aeef54951d4d61057c323533104a5eba04d630a6412ff7a5e04eef5352c",
+      "referencedBy": "2026-07-21/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-22-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-22-Docs-Spec-Agent-오후.md",
+      "byteSize": 4146,
+      "sha256": "85014feed032991331c53169589b101f0b5677cbca66fb2011f753e3bb867557",
+      "referencedBy": "2026-07-22/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-23-Docs-Spec-Agent-오후.md",
+      "relPath": "REPORTS/2026-07-23-Docs-Spec-Agent-오후.md",
+      "byteSize": 5054,
+      "sha256": "e1e487516444289dabb2015aa7cdd4c318489ec83184f49e59e51436e18b0524",
+      "referencedBy": "2026-07-23/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-26-ax-docs-오후.md",
+      "relPath": "REPORTS/2026-07-26-ax-docs-오후.md",
+      "byteSize": 7200,
+      "sha256": "7256a80d67a4bf85430538c6e80290038fb64e6362401c77206592cc5f4223d3",
+      "referencedBy": "2026-07-26/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-ax-docs-오전.md",
+      "relPath": "REPORTS/2026-07-27-ax-docs-오전.md",
+      "byteSize": 5795,
+      "sha256": "92f3975b8e1486ff7f5a881e24dfd12dc6921a508bcabaedbfd5c586f6465bc6",
+      "referencedBy": "2026-07-27/am"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-27-ax-docs-오후.md",
+      "relPath": "REPORTS/2026-07-27-ax-docs-오후.md",
+      "byteSize": 9429,
+      "sha256": "83a709968a62ea20431782286e466f5ee202a4165386df8ef0f4d995993ad540",
+      "referencedBy": "2026-07-27/pm"
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-30-ax-docs-오전.md",
+      "relPath": "REPORTS/2026-07-30-ax-docs-오전.md",
+      "byteSize": 8419,
+      "sha256": "939f971ac300208a39126189fc407f0f4107cc09a03f3de42fd8574bc667aed9",
+      "referencedBy": "2026-07-30/am"
+    }
+  ],
+  "deliverableMirrorCoveragePct": 51.43,
+  "residualFindings": [
+    "9 lifetime work-report slots recorded as missed",
+    "on-disk mirrors exist for 18 of 35 submitted reports (51.43%)",
+    "2026-07-09/am predates source-task linkage",
+    "2026-07-09/pm predates source-task linkage"
+  ],
+  "regressionGuard": {
+    "passed": true,
+    "sha256": "99bebece310fd3f34b35d023340ceaf859bfa7134a9ab543b954b15437f101c6"
+  }
+}

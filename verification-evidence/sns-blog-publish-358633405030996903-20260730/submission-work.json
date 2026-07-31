@@ -1,0 +1,168 @@
+{
+  "taskId": "sns-blog-publish-358633405030996903-20260730",
+  "companyId": "org_sns-blog",
+  "teamId": "team_sns",
+  "actorId": "sys_auto",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/verification-evidence/sns-blog-publish-358633405030996903-20260730/publication-attestation.json",
+    "expectedSha256": "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098",
+    "status": "published",
+    "publishedAt": "2026-07-28T22:02:17-07:00"
+  },
+  "integrityAttestation": {
+    "observedSha256": "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-artifact-integrity-attester",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:44:43.066220+00:00",
+      "evidenceHash": "509feae8a3f94c4aa79db539ff6b2e1d8fb84582a756ca98641fd5cf92412308"
+    }
+  },
+  "measurements": [
+    {
+      "name": "retracted_earnings_claim_occurrences",
+      "unit": "occurrences",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-sns-live-publication-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:44:43.066220+00:00",
+        "evidenceHash": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8"
+      }
+    },
+    {
+      "name": "manuscript_visible_characters",
+      "unit": "characters",
+      "baseline": 5735,
+      "current": 17657,
+      "target": 1200,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-sns-live-publication-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:44:43.066220+00:00",
+        "evidenceHash": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "nova-sns-live-publication-probe",
+      "exitCode": 0,
+      "durationMs": 938,
+      "commandHash": "a5adcf989d851d69374810bd3deed82b08fe260a4fd2c280be401ef070e3da42",
+      "outputHash": "4aedcaa5e850ea7d80fdcc9f16da13b2b75078b0f56c49ec040d1a7dc9c483fa",
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-sns-live-publication-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:44:43.066220+00:00",
+        "evidenceHash": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8"
+      }
+    },
+    {
+      "name": "playwright-browser-visual-inspection",
+      "exitCode": 0,
+      "durationMs": 8512,
+      "commandHash": "69c680e30043e6f73a30e46226d0e406a20d4424bc98128c2d70b73bb7c79139",
+      "outputHash": "c654a4e256b860c858eeff9b68bdf986fee98c8282d6b8be8162a68f6250e57b",
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-playwright-visual-inspection",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T01:44:43.066220+00:00",
+        "evidenceHash": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "b0b50703f33b1903e25e11856f7228d13a2b910a842d4c431254662ecce152f1",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-kpi-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:44:43.066220+00:00",
+      "evidenceHash": "b0b50703f33b1903e25e11856f7228d13a2b910a842d4c431254662ecce152f1"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req-sns-publish-live-http-200",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+        "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+      ]
+    },
+    {
+      "id": "req-sns-publish-title-matches-current-manuscript",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+        "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+      ]
+    },
+    {
+      "id": "req-sns-publish-content-substantial",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+        "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+      ]
+    },
+    {
+      "id": "req-sns-publish-no-draft-marker-or-noindex",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+        "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+      ]
+    },
+    {
+      "id": "req-sns-publish-retracted-claim-absent-from-public-surface",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+        "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+      ]
+    },
+    {
+      "id": "req-sns-publish-rendered-surface-verified-in-browser",
+      "satisfied": true,
+      "evidenceHashes": [
+        "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+        "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-requirement-evidence-binder",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:44:43.066220+00:00",
+      "evidenceHash": "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6"
+    }
+  },
+  "uiInspection": {
+    "required": true,
+    "reason": "The audited deliverable is a publicly rendered HTML page, so an independent UI inspection receipt is required.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-artifact-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T01:44:43.066220+00:00",
+      "evidenceHash": "8215f49ca306e0dd0581732c9f8d645676390ad9c152a8e87f50520762cc2ff5"
+    }
+  }
+}

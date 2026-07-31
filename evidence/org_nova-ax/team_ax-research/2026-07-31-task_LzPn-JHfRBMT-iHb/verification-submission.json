@@ -1,0 +1,113 @@
+{
+  "taskId": "task_LzPn-JHfRBMT-iHb",
+  "companyId": "org_nova-ax",
+  "teamId": "team_ax-research",
+  "actorId": "agy",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_ax-research/2026-07-31-task_LzPn-JHfRBMT-iHb/work-report.md",
+    "expectedSha256": "e69d4f7e78f22b7814acd35bda3db01f84833902ae7d3e4ded4fabc74ed74e01",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "e69d4f7e78f22b7814acd35bda3db01f84833902ae7d3e4ded4fabc74ed74e01",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "cursor-sqlite-integrity-observer",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T04:31:52.527Z",
+      "evidenceHash": "d944fd2ac4b9cea052f25413a912fe2128d57ce271f5acaaae50d65254394ed3"
+    }
+  },
+  "measurements": [
+    {
+      "name": "verified-report-sections",
+      "unit": "sections",
+      "baseline": 0,
+      "current": 3,
+      "target": 3,
+      "direction": "higher_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "cursor-sqlite-metric-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T04:31:52.527Z",
+        "evidenceHash": "d944fd2ac4b9cea052f25413a912fe2128d57ce271f5acaaae50d65254394ed3"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "task-source-and-report-assertions",
+      "exitCode": 0,
+      "durationMs": 358.292,
+      "commandHash": "47eef818e670a618637268227565b3529e6d73cf1cb904baf4eb88e0d8055bf9",
+      "outputHash": "1e4c25e3f364d1e1c29042d50c92b970fcc1ba9fcc1e2e61258ff98fc7dc0b04",
+      "provenance": {
+        "kind": "ci",
+        "producer": "cursor-node-assertion-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T04:31:52.527Z",
+        "evidenceHash": "1e4c25e3f364d1e1c29042d50c92b970fcc1ba9fcc1e2e61258ff98fc7dc0b04"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "c1c936f2fa4b2c5b9f6d3fa156cd643862a9ec63fbabb9d2ae64c130b3235da0",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "cursor-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T04:31:52.527Z",
+      "evidenceHash": "c1c936f2fa4b2c5b9f6d3fa156cd643862a9ec63fbabb9d2ae64c130b3235da0"
+    }
+  },
+  "requirements": [
+    {
+      "id": "work-report-source-facts",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e69d4f7e78f22b7814acd35bda3db01f84833902ae7d3e4ded4fabc74ed74e01",
+        "d944fd2ac4b9cea052f25413a912fe2128d57ce271f5acaaae50d65254394ed3"
+      ]
+    },
+    {
+      "id": "work-report-korean-markdown",
+      "satisfied": true,
+      "evidenceHashes": [
+        "e69d4f7e78f22b7814acd35bda3db01f84833902ae7d3e4ded4fabc74ed74e01",
+        "1e4c25e3f364d1e1c29042d50c92b970fcc1ba9fcc1e2e61258ff98fc7dc0b04"
+      ]
+    },
+    {
+      "id": "verification-binding-ready",
+      "satisfied": true,
+      "evidenceHashes": [
+        "d944fd2ac4b9cea052f25413a912fe2128d57ce271f5acaaae50d65254394ed3",
+        "c1c936f2fa4b2c5b9f6d3fa156cd643862a9ec63fbabb9d2ae64c130b3235da0"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-goal-evidence-binder",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T04:31:52.527Z",
+      "evidenceHash": "d944fd2ac4b9cea052f25413a912fe2128d57ce271f5acaaae50d65254394ed3"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "Markdown work report has no rendered UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "cursor-ui-surface-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T04:31:52.527Z",
+      "evidenceHash": "d944fd2ac4b9cea052f25413a912fe2128d57ce271f5acaaae50d65254394ed3"
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "schema": "nova-ax.task-verification-binding-ground-truth.v1",
+  "observedAt": "2026-07-30T18:57:35.713Z",
+  "producer": "dual-sqlite-post-bind-verifier",
+  "machineProduced": true,
+  "verificationDecision": {
+    "runId": "vrun_48a7045b-4963-4450-8206-02b1ef00eded",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_409b6977-8ec5-42a3-b572-3b51382cc73f",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1"
+        ]
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1"
+        ]
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a822dd2bb9e21c6d041d3ef3fc475c12234dbbd0a4f50a5359ad6e807f9d6cf1"
+        ]
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "99ff99c803dcc9dcae03b5d8f3495ae6607df85ddb4238361142cf635393e915"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "a70f4199cf94f15b0820b638cdf78e629e7d802bacc645cbdc1f80369de6e4b1"
+        ]
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": [],
+        "evidenceRefs": [
+          "123b8860e19cd18865344721445cd6fd670edcda54bdd2d886f930f2efb2e5c1",
+          "14abdf68b2877f01c1c2e228b056e16c415352e19ff6f62f9917dd8dc448bb3e",
+          "a822dd2bb9e21c6d041d3ef3fc475c12234dbbd0a4f50a5359ad6e807f9d6cf1",
+          "a70f4199cf94f15b0820b638cdf78e629e7d802bacc645cbdc1f80369de6e4b1",
+          "99ff99c803dcc9dcae03b5d8f3495ae6607df85ddb4238361142cf635393e915"
+        ]
+      }
+    ]
+  },
+  "ncoVerificationResponse": {
+    "httpStatus": 500,
+    "body": {
+      "error": "Internal Server Error",
+      "statusCode": 500
+    }
+  },
+  "targetTask": {
+    "id": "task_9nNCZaa5PEgnkEhQ",
+    "status": "reviewing",
+    "assigned_to": "codex",
+    "response": "status: [부분 감사·차단] 이번 감사의 새 Nova-AX 실행은 생성되지 않아 6/6 승인 및 완료 이벤트 결박을 주장할 수 없습니다.\n\n[Evidence Tier 1] 운영 DB 행 직접 검증:\n\n- runId: 없음\n- 기관별 판정: 검사·검증·실측·성능·최적화·목표 기관 모두 미판정\n- receiptId: 없음\n- 대상 `task_k-Ppsi3uG-HsI5WK`: 검증 run 0건, 영수증 0건, 완료 이벤트 0건\n- 현 감사 시작 이후 해당 범위의 새 run: `0`\n- 열린 반시드 loop: `0`\n- 감사 지시 `vdir_4d0bd50e-46d6-4083-a56c-496aa2b4df0f`: `queued`, 시도 6회, 오류 `NCO audit task ended as cancelled`\n- 최신 보고 `wr_6GYj8BatMJm4H30B`: 제출됨. 그러나 `[미검증]` 포함, `evidence_json` 및 `verifier_result_json` 모두 공란\n\n과거 `vrun_924bb737-8798-4aa0-b06c-3630643fd762`는 6/6 승인 기록이지만 현재 감사보다 이전 실행이므로 이번 완료 근거로 사용하지 않았습니다.\n\n[Evidence Tier 2] 포트 6300·6200 리스너는 확인됐지만, 실행 환경에서 HTTP는 `curl: (7) Failed to connect`, Nova-AX/NCO MCP는 `user cancelled MCP tool call`, 브라우저는 `No browser is available`로 차단됐습니다.\n\n증거 경로:\n\n- [Nova-AX 운영 DB](/Users/nova-ai/project/nova-ax/db/nova-ax.db)\n- [NCO 운영 DB](/Users/nova-ai/project/nco/db/nco.db)\n\n[미검증] 새 6기관 판정, receiptId, receipt consumption, 완료 eventId. 활성화된 Nova-AX MCP 또는 포트 6300 접근 권한이 있어야 제출을 계속할 수 있습니다.",
+    "error": null,
+    "team_id": "team_content-quality",
+    "created_at": "2026-07-30 14:17:16",
+    "updated_at": "2026-07-30 18:48:29",
+    "completed_at": null,
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "allowProviderFailover": true,
+      "organizationId": "org_sns-blog",
+      "teamId": "team_content-quality",
+      "workReportId": "audit_req_org_sns-blog_team_content-quality",
+      "workflowRunId": "wfr_T_jMadAxmFYd7ehM",
+      "workflowStage": "implementation",
+      "organizationAuditRequired": true,
+      "companyId": "org_sns-blog",
+      "auditPriority": 10,
+      "requestedProvider": "cursor-agent",
+      "promptGate": {
+        "score": 100
+      },
+      "attemptedAgents": [
+        "agy",
+        "codex"
+      ],
+      "reassignedFrom": "agy",
+      "verificationStatus": "pending",
+      "verificationAuditQueuedAt": "2026-07-30T18:48:29.294Z"
+    }
+  },
+  "receipt": {
+    "receipt_id": "vrcpt_409b6977-8ec5-42a3-b572-3b51382cc73f",
+    "run_id": "vrun_48a7045b-4963-4450-8206-02b1ef00eded",
+    "task_id": "task_9nNCZaa5PEgnkEhQ",
+    "company_id": "org_sns-blog",
+    "team_id": "team_content-quality",
+    "actor_id": "codex",
+    "evidence_digest": "4d0b8c95ec28d9b1c0547c37bcf2dd22eda36f835169b937a88db71ca6966259",
+    "issued_at": "2026-07-30T18:57:33.385Z",
+    "consumption_id": "vuse_c52730a5-ab77-4b48-b568-0c370811fdb9",
+    "event_id": "nco-audit-approved:task_9nNCZaa5PEgnkEhQ:1785437855582",
+    "consumed_at": "2026-07-30T18:57:35.636Z"
+  },
+  "loops": [],
+  "attempts": [],
+  "directives": [
+    {
+      "id": "vdir_b5e46c54-6c38-499e-8e79-7077282dd138",
+      "company_id": "org_sns-blog",
+      "team_id": "team_content-quality",
+      "subject_task_id": "task_9nNCZaa5PEgnkEhQ",
+      "loop_id": "",
+      "type": "audit_required",
+      "status": "completed",
+      "work_report_id": "completion_audit_task_9nNCZaa5PEgnkEhQ",
+      "task_id": "task_xK9Vht1C9h8y50En",
+      "dispatched_at": "2026-07-30T18:39:28.259Z",
+      "last_error": null,
+      "attempt_count": 7,
+      "next_attempt_at": null,
+      "created_at": "2026-07-30T15:25:14.085Z",
+      "updated_at": "2026-07-30T18:57:33.385Z"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "nco-verification-post-returned-ok",
+      "passed": false,
+      "observed": {
+        "httpStatus": 500,
+        "body": {
+          "error": "Internal Server Error",
+          "statusCode": 500
+        }
+      }
+    },
+    {
+      "id": "target-task-transitioned-to-completed",
+      "passed": false,
+      "observed": {
+        "status": "reviewing",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "target-task-metadata-binds-new-receipt",
+      "passed": false,
+      "observed": {
+        "verificationStatus": "pending",
+        "verificationReceiptId": null,
+        "verificationApprovedAt": null
+      }
+    },
+    {
+      "id": "new-receipt-is-consumed-by-completion-event",
+      "passed": true,
+      "observed": {
+        "receipt_id": "vrcpt_409b6977-8ec5-42a3-b572-3b51382cc73f",
+        "run_id": "vrun_48a7045b-4963-4450-8206-02b1ef00eded",
+        "task_id": "task_9nNCZaa5PEgnkEhQ",
+        "company_id": "org_sns-blog",
+        "team_id": "team_content-quality",
+        "actor_id": "codex",
+        "evidence_digest": "4d0b8c95ec28d9b1c0547c37bcf2dd22eda36f835169b937a88db71ca6966259",
+        "issued_at": "2026-07-30T18:57:33.385Z",
+        "consumption_id": "vuse_c52730a5-ab77-4b48-b568-0c370811fdb9",
+        "event_id": "nco-audit-approved:task_9nNCZaa5PEgnkEhQ:1785437855582",
+        "consumed_at": "2026-07-30T18:57:35.636Z"
+      }
+    },
+    {
+      "id": "target-has-no-open-remediation-loop",
+      "passed": true,
+      "observed": {
+        "loops": [],
+        "attempts": []
+      }
+    }
+  ]
+}

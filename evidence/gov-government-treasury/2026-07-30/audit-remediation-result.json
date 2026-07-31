@@ -1,0 +1,111 @@
+{
+  "evidenceTier": "T1",
+  "completedAt": "2026-07-30T11:15:09.095Z",
+  "scope": {
+    "taskId": "task_xvV9Pw13uv63Tn0v",
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-treasury",
+    "actorId": "codex"
+  },
+  "runId": "vrun_98b7bbae-1c74-4bd4-aec0-0340c5050148",
+  "decision": "approved",
+  "passedInstitutions": 6,
+  "receiptId": "vrcpt_a0e4f47b-325a-460b-ae60-616372d7d300",
+  "institutionResults": [
+    {
+      "institution": "inspection",
+      "name": "검사기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+      ]
+    },
+    {
+      "institution": "validation",
+      "name": "검증기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+      ]
+    },
+    {
+      "institution": "measurement",
+      "name": "실측기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "7c06d1cb25de8db42a265f1dc0b69f21dec2c2d3c857b7c0ea7ecdb6acf3d265"
+      ]
+    },
+    {
+      "institution": "performance",
+      "name": "성능테스트기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "926fa3f9a1cdcb2c8d4cc979aca22da11b1491e1e0205c207efbd6737058d4b2"
+      ]
+    },
+    {
+      "institution": "optimization",
+      "name": "최적화기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "7ddc0a195ca9db1e4f553a0ae9c025640662326ed2cb1a0272731946ee204724"
+      ]
+    },
+    {
+      "institution": "goal",
+      "name": "목표달성 체크기관",
+      "passed": true,
+      "failures": [],
+      "evidenceRefs": [
+        "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c",
+        "7c06d1cb25de8db42a265f1dc0b69f21dec2c2d3c857b7c0ea7ecdb6acf3d265",
+        "e912b101d608d61a9720f6cec975697dde5f24e65af11bf68434af4ee434d027",
+        "926fa3f9a1cdcb2c8d4cc979aca22da11b1491e1e0205c207efbd6737058d4b2",
+        "b356556c01dd5f3614580de3b09416cdf6da3adf958e2374d212acfaab23edaf"
+      ]
+    }
+  ],
+  "remediation": {
+    "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+    "iteration": 1,
+    "status": "completed",
+    "attemptId": "vattempt_f39dcf96-b25c-48a4-acb4-e1acf9379845",
+    "attemptRunId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+    "attemptDecision": "approved"
+  },
+  "completionEvent": {
+    "eventId": "1c3428c7-62db-4664-b154-6f9b85640680",
+    "httpStatus": 200,
+    "accepted": true,
+    "status": "task_complete"
+  },
+  "hashes": {
+    "artifactSha256": "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c",
+    "independentAttestationSha256": "e912b101d608d61a9720f6cec975697dde5f24e65af11bf68434af4ee434d027",
+    "submissionSha256": "3a70e7484c8833c61a4732ca00292ba26ffca1311c75e213a6a08aae57d99c06",
+    "verificationTestOutputSha256": "926fa3f9a1cdcb2c8d4cc979aca22da11b1491e1e0205c207efbd6737058d4b2"
+  },
+  "remainingFailures": [],
+  "evidencePaths": {
+    "artifact": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json",
+    "independentAttestation": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/independent-integrity-attestation.json",
+    "machineObservation": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/machine-observation-remediation.json",
+    "verificationTestOutput": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/verification-suite-remediation.log",
+    "verificationTestMetadata": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/verification-test-remediation.json",
+    "regressionGuard": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/regression-guard-remediation.json",
+    "goalAttestation": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/goal-attestation-remediation.json",
+    "uiClassification": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/ui-classification-remediation.json",
+    "submission": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/verification-submission-remediation.json",
+    "runResponse": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/verification-run-remediation-response.json",
+    "loopState": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/loop-state-remediation.json",
+    "completionSubmission": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/completion-event-remediation-submission.json",
+    "completionResponse": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/completion-event-remediation-response.json",
+    "oversightAfter": "/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/oversight-remediation-after.json"
+  }
+}

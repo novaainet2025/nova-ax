@@ -1,0 +1,461 @@
+{
+  "startedAt": "2026-07-31T04:29:55.000Z",
+  "dryRun": {
+    "status": "approved",
+    "passed": 6,
+    "required": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ]
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+        "originalRunId": "vrun_f3c50bb8-f311-4b4f-811a-684de6f02b6f",
+        "taskId": "task_xvV9Pw13uv63Tn0v",
+        "ownerCompanyId": "org_nco-government",
+        "ownerTeamId": "team_gov-government-treasury",
+        "actorId": "codex",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+        "createdAt": "2026-07-30T10:05:54.907Z",
+        "updatedAt": "2026-07-30T10:29:39.785Z",
+        "actions": [
+          {
+            "id": "vaction_3b68b2fa33cf70a7def7fd9140b59adb",
+            "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0769ae6b1db69a4e38fc047bc3e9e53c",
+            "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_58f61dd9-331b-41b1-bd79-7c1fcc0d3826",
+            "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+            "iteration": 1,
+            "actorId": "codex",
+            "runId": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+            "criteria": [
+              {
+                "actionId": "vaction_3b68b2fa33cf70a7def7fd9140b59adb",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              },
+              {
+                "actionId": "vaction_0769ae6b1db69a4e38fc047bc3e9e53c",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:29:39.785Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+        "originalRunId": "vrun_58c4b68a-8b17-4da8-976e-cb1d0746fa47",
+        "taskId": "task_xvV9Pw13uv63Tn0v",
+        "ownerCompanyId": "org_nco-government",
+        "ownerTeamId": "team_gov-government-treasury",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+        "createdAt": "2026-07-30T10:14:03.333Z",
+        "updatedAt": "2026-07-30T10:29:07.447Z",
+        "actions": [
+          {
+            "id": "vaction_d40ae61881a22a94978001ce85a90630",
+            "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "inspection",
+            "failure": "artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+            "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_f39dcf96-b25c-48a4-acb4-e1acf9379845",
+            "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+            "criteria": [
+              {
+                "actionId": "vaction_d40ae61881a22a94978001ce85a90630",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              },
+              {
+                "actionId": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:29:07.447Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_8a4b6648-6ed0-4169-a137-1fd7b54ef6f9",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_4516e629-52bc-49b8-ad5a-a7679e50b601",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_-bi52CeNx8JXBqox",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_4516e629-52bc-49b8-ad5a-a7679e50b601"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+        "originalRunId": "vrun_f3c50bb8-f311-4b4f-811a-684de6f02b6f",
+        "taskId": "task_xvV9Pw13uv63Tn0v",
+        "ownerCompanyId": "org_nco-government",
+        "ownerTeamId": "team_gov-government-treasury",
+        "actorId": "codex",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+        "createdAt": "2026-07-30T10:05:54.907Z",
+        "updatedAt": "2026-07-30T10:29:39.785Z",
+        "actions": [
+          {
+            "id": "vaction_3b68b2fa33cf70a7def7fd9140b59adb",
+            "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_0769ae6b1db69a4e38fc047bc3e9e53c",
+            "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_58f61dd9-331b-41b1-bd79-7c1fcc0d3826",
+            "loopId": "vloop_47331be7-991e-492d-8ed5-06efa8237a0f",
+            "iteration": 1,
+            "actorId": "codex",
+            "runId": "vrun_98b9e936-43b7-4db5-83ef-ed7ca85fff48",
+            "criteria": [
+              {
+                "actionId": "vaction_3b68b2fa33cf70a7def7fd9140b59adb",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              },
+              {
+                "actionId": "vaction_0769ae6b1db69a4e38fc047bc3e9e53c",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:29:39.785Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+        "originalRunId": "vrun_58c4b68a-8b17-4da8-976e-cb1d0746fa47",
+        "taskId": "task_xvV9Pw13uv63Tn0v",
+        "ownerCompanyId": "org_nco-government",
+        "ownerTeamId": "team_gov-government-treasury",
+        "actorId": "cursor-agent",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+        "createdAt": "2026-07-30T10:14:03.333Z",
+        "updatedAt": "2026-07-30T10:29:07.447Z",
+        "actions": [
+          {
+            "id": "vaction_d40ae61881a22a94978001ce85a90630",
+            "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "inspection",
+            "failure": "artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: ENOENT: no such file or directory, realpath '/Users/nova-ai/project/nova-ax/evidence/gov-government-treasury/2026-07-30/audit-artifact.json'",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+            "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+            "iteration": 1,
+            "ownerCompanyId": "org_nco-government",
+            "ownerTeamId": "team_gov-government-treasury",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_f39dcf96-b25c-48a4-acb4-e1acf9379845",
+            "loopId": "vloop_a7c041f6-aa65-434f-9395-5d614df784fe",
+            "iteration": 1,
+            "actorId": "cursor-agent",
+            "runId": "vrun_5d5adf14-cb27-405d-81d4-89be6b53293d",
+            "criteria": [
+              {
+                "actionId": "vaction_d40ae61881a22a94978001ce85a90630",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              },
+              {
+                "actionId": "vaction_08d87768ad12fa7411b8a2ca6ba75aa6",
+                "evidenceHashes": [
+                  "ddbd32c38bd12a7e0f8fd1455426886a53fe036675b9dbcacf96e56f5de12b5c"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-07-30T10:29:07.447Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 13,
+      "approved": 10,
+      "rejected": 3,
+      "pending": 0,
+      "consumedReceipts": 7,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 2,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 9,
+      "cancelledDirectives": 0
+    },
+    "activeRemediationLoops": 0,
+    "failureQueue": [],
+    "directives": [
+      {
+        "id": "vdir_bfba73ba-4ec5-4661-89c9-d633bdd842c7",
+        "status": "completed",
+        "subjectTaskId": "task_-bi52CeNx8JXBqox"
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_-bi52CeNx8JXBqox",
+    "status": "completed",
+    "completed_at": "2026-07-31 04:30:04",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_4516e629-52bc-49b8-ad5a-a7679e50b601"
+  },
+  "scope": {
+    "taskId": "task_-bi52CeNx8JXBqox",
+    "companyId": "org_nco-government",
+    "teamId": "team_gov-government-treasury",
+    "actorId": "cursor-agent"
+  },
+  "evidenceDir": "/Users/nova-ai/project/nova-ax/evidence/org_nco-government/team_gov-government-treasury/2026-07-31-task_-bi52CeNx8JXBqox",
+  "artifactSha256": "aeeb62eb4f6744e9a5535b7c254b63929bb7f48fb93fa62041bb62ed43d35412",
+  "finishedAt": "2026-07-31T04:30:04.508Z"
+}

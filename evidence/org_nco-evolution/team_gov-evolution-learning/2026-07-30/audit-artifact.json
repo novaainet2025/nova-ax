@@ -1,0 +1,72 @@
+{
+  "schema": "nova-ax.gov-evolution-learning-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T10:50:00.000Z",
+  "scope": {
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-learning",
+    "teamName": "Continuous Learning",
+    "directiveTaskId": "task__IhkK9T9s085QlyT",
+    "directiveId": "vdir_4f2a9ca9-3364-480e-8c36-30bce6c8e36c"
+  },
+  "oversightSnapshot": {
+    "source": "GET /api/verification/oversight?companyId=org_nco-evolution&teamId=team_gov-evolution-learning",
+    "observedAt": "2026-07-30T10:45:54.586Z",
+    "verificationRunsTotal": 0,
+    "latestStatus": null,
+    "queue": "unverifiedScopeQueue",
+    "activeRemediationLoops": 0,
+    "scopeRegistryReady": true,
+    "directiveStatus": "dispatched"
+  },
+  "deliverables": [
+    {
+      "type": "daily-deliverable",
+      "taskId": "task_0Rstd2-15SYCzwuW",
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_gov-evolution-learning-2026-07-30.md",
+      "evidenceTier": "T1",
+      "finding": "7d tasks 15/12 completed (80.0%); work_reports submitted=7; T1 sample 5/5 completed but structured evidence_json 0/5"
+    },
+    {
+      "type": "duplicate-error-audit",
+      "path": "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-audit.json",
+      "evidenceTier": "T1",
+      "finding": "48h scorer 93.7/A/100% n=5; false_report clean 7/7; gate blocked 2/7 (STALE_DATA_CONTEXT, FAILURE_UNDERCOUNT, CLONED_PROMPT_SNAPSHOT)"
+    },
+    {
+      "type": "cross-validation",
+      "path": "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-cross-verification-cycle3-2026-07-28.md",
+      "evidenceTier": "T1",
+      "finding": "cycle 3/3: CB threshold unchanged; GATE-LEARN-R4 test-only; HR directive 83.4 stale vs live 94.3/A/100%"
+    },
+    {
+      "type": "runner-evidence-context",
+      "path": "/Users/nova-ai/project/nco/08-IMPROVEMENTS/gov-evolution-learning-cycle3-runner-evidence.md",
+      "evidenceTier": "T1",
+      "finding": "team-runner learning evidence branch added; prompt bytes 1926→10353 with rollback flag NCO_EVOLUTION_LEARNING_EVIDENCE_CONTEXT=off"
+    },
+    {
+      "type": "gate-update",
+      "path": "/Users/nova-ai/project/nco/08-IMPROVEMENTS/audit/gov-evolution-learning-gate-update-cycle3.json",
+      "evidenceTier": "T1",
+      "finding": "48h team tasks 10 (7 completed / 3 failed); new failures since cycle2 audit = 0; envelope blast radius measured"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "scope-unverified-acknowledged",
+      "satisfied": true,
+      "detail": "Team had zero prior Nova-AX verification runs before this audit"
+    },
+    {
+      "id": "no-open-remediation-loop",
+      "satisfied": true,
+      "detail": "activeRemediationLoops=0 at audit start"
+    },
+    {
+      "id": "independent-mechanical-evidence",
+      "satisfied": true,
+      "detail": "Oversight HTTP body, artifact hashes, and verification suite collected independently"
+    }
+  ]
+}

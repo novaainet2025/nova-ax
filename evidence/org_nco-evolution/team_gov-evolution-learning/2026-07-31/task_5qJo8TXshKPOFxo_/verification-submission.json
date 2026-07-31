@@ -1,0 +1,127 @@
+{
+  "taskId": "task_5qJo8TXshKPOFxo_",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "actorId": "ollama",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-31/task_5qJo8TXshKPOFxo_/audit-artifact.json",
+    "expectedSha256": "3556e7bc32197eb4daf677d2055cca447068da7ca2b2ac9ae9f771bc1103d19a",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "3556e7bc32197eb4daf677d2055cca447068da7ca2b2ac9ae9f771bc1103d19a",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-learning-independent-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:01:57.039Z",
+      "evidenceHash": "71710303fa9060b10bfd9fa5c35069802611db0d0d53243ed7faed17d50c66c2"
+    }
+  },
+  "measurements": [
+    {
+      "name": "ground-truth-checks-passed",
+      "unit": "checks",
+      "baseline": 0,
+      "current": 10,
+      "target": 10,
+      "direction": "higher_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-learning-machine-metrics",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:01:57.039Z",
+        "evidenceHash": "84c6b4eda7f7f9bc465c4a5bc6157855a34fdb6342d161167ff6b40c07aba2b1"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "target-task-machine-evidence-checks",
+      "exitCode": 0,
+      "durationMs": 1,
+      "commandHash": "cb6a6fc549ede45ce34d49c391b8f5d2944e77a0f9181d7430ff4cea58764bfb",
+      "outputHash": "943ef4c4c098473d7c8591f040548b2c3344966b85346e697ca559da6d7ba2de",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-learning-target-check-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:01:57.039Z",
+        "evidenceHash": "943ef4c4c098473d7c8591f040548b2c3344966b85346e697ca559da6d7ba2de"
+      }
+    },
+    {
+      "name": "nova-ax-verification-regression-suite",
+      "exitCode": 0,
+      "durationMs": 7698,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "28698ec7adb2c4c274feea98f0b26e0eaeea9272759611dc621a7f01d73839e1",
+      "provenance": {
+        "kind": "ci",
+        "producer": "gov-learning-verification-ci",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T19:01:57.039Z",
+        "evidenceHash": "28698ec7adb2c4c274feea98f0b26e0eaeea9272759611dc621a7f01d73839e1"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "f4cb6487f2ca9d55a8e7ab14ea3bca3b3e6591b364c8c43618661e5a0bf97a78",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "gov-learning-regression-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:01:57.039Z",
+      "evidenceHash": "7b29fbf39fb2f87348b8e06745d7f5dd2587a75740a1407fffd162b1a238f41b"
+    }
+  },
+  "requirements": [
+    {
+      "id": "target-task-ground-truth-collected",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3556e7bc32197eb4daf677d2055cca447068da7ca2b2ac9ae9f771bc1103d19a",
+        "1663c9828145e77d32e1a4eb4ae5548a0ecdff6159919ec2ecaa7dbd7a55089f",
+        "8662eab3c0af52463b21afb4357a51363dc26c81000917a8a233890d978a9dfe"
+      ]
+    },
+    {
+      "id": "unsupported-learning-claims-quarantined",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3556e7bc32197eb4daf677d2055cca447068da7ca2b2ac9ae9f771bc1103d19a",
+        "549c156eb0501dacd138b7a1489148096a460fa2ddbff08cc8276b2c6055a360"
+      ]
+    },
+    {
+      "id": "verification-regression-gate",
+      "satisfied": true,
+      "evidenceHashes": [
+        "28698ec7adb2c4c274feea98f0b26e0eaeea9272759611dc621a7f01d73839e1"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-learning-independent-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:01:57.039Z",
+      "evidenceHash": "36c6edf90784cd77fc7a0c3cc925f989c8e0b2f3a647bf50fdfe8d19bbf1ed8b"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited deliverable is a non-interactive JSON operations artifact.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "gov-learning-ui-presence-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T19:01:57.039Z",
+      "evidenceHash": "08aa8403ba3c10abc128795d08ef507d3de812dde6cca0ba7e55058e031fea79"
+    }
+  }
+}

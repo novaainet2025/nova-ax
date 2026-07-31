@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-07-31T03:35:14.154Z",
+  "measurements": [
+    {
+      "name": "team-open-remediation-loops",
+      "unit": "loops",
+      "baseline": 10,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 10,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-audit-ledger-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:35:14.154Z",
+        "evidenceHash": "e9a085bcf147fd6df589fe24478a1ada86ef4f1f236df03b5a1eaf623b63cdce"
+      }
+    },
+    {
+      "name": "audit-findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 4,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-audit-finding-recorder",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:35:14.154Z",
+        "evidenceHash": "25658219cca0d682679f1d95418a406f570371ca1349d97c518d7ecc3bcd802a"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defects",
+      "baseline": 124,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 124,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-bundle-selfcheck",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:35:14.154Z",
+        "evidenceHash": "6355a8423d99e07fc02706e8e82b6194b8eedca02f94aa6065a1749f5ae7cb70"
+      }
+    }
+  ]
+}

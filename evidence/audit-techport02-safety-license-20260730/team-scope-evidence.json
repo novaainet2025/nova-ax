@@ -1,0 +1,312 @@
+{
+  "documentKind": "nova-ax-team-scope-verification-evidence",
+  "status": "final",
+  "companyId": "org_technology-porting",
+  "teamId": "team_tech-port-02-safety-license",
+  "teamName": "02 Safety and License",
+  "teamLead": "codex",
+  "teamActive": true,
+  "producer": "techport02-safety-license-evidence-collector",
+  "observedAt": "2026-07-30T09:43:19.042Z",
+  "evidenceBasis": "read-only SQL against the live NCO database plus two executed suites whose exit codes were observed; no work journal, self-reported score, or agent claim was accepted as evidence",
+  "taskOutcomes": {
+    "current": {
+      "window": "current_72h",
+      "completed": 10,
+      "failed": 3,
+      "total": 13,
+      "rawSuccessRatePct": 76.92,
+      "controlPlaneFailed": 1,
+      "directiveFailed": 2,
+      "charterCompleted": 10,
+      "charterFailed": 1,
+      "charterTotal": 11,
+      "charterSuccessRatePct": 90.91,
+      "charterWorkProductFailed": 0
+    },
+    "prior": {
+      "window": "prior_72h",
+      "completed": 7,
+      "failed": 39,
+      "total": 46,
+      "rawSuccessRatePct": 15.22,
+      "controlPlaneFailed": 39,
+      "directiveFailed": 0,
+      "charterCompleted": 7,
+      "charterFailed": 39,
+      "charterTotal": 46,
+      "charterSuccessRatePct": 15.22,
+      "charterWorkProductFailed": 0
+    }
+  },
+  "currentWindowFailures": [
+    {
+      "taskId": "task_IWY5jSaYBwGDY7sS",
+      "status": "failed",
+      "assignedTo": "codex",
+      "createdAt": "2026-07-30 09:10:09",
+      "errorHead": "failure-pattern: agent reported error",
+      "isVerificationDirective": true,
+      "classifiedControlPlane": false,
+      "responseBytes": 1705,
+      "resultJsonBytes": 0
+    },
+    {
+      "taskId": "task_ATkeua4HRwS_T-tQ",
+      "status": "timed_out",
+      "assignedTo": "hermes",
+      "createdAt": "2026-07-30 04:28:14",
+      "errorHead": "timeout(idle)",
+      "isVerificationDirective": true,
+      "classifiedControlPlane": false,
+      "responseBytes": 65536,
+      "resultJsonBytes": 0
+    },
+    {
+      "taskId": "task_2L6vxlKRDAVnHVL1",
+      "status": "failed",
+      "assignedTo": "hermes",
+      "createdAt": "2026-07-28 05:02:28",
+      "errorHead": "Job wait task_2L6vxlKRDAVnHVL1 timed out before finishing, no finish notification arrived after 1230000ms (id=task_2L6vxlKRDAVnHVL1)",
+      "isVerificationDirective": false,
+      "classifiedControlPlane": true,
+      "responseBytes": 0,
+      "resultJsonBytes": 0
+    }
+  ],
+  "priorWindowFailureBreakdown": [
+    {
+      "errorHead": "Circuit breaker open for agent claude-code (generic)",
+      "count": 35,
+      "classifiedControlPlane": true
+    },
+    {
+      "errorHead": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+      "count": 3,
+      "classifiedControlPlane": true
+    },
+    {
+      "errorHead": "provider_unavailable: claude-code (open/generic)",
+      "count": 1,
+      "classifiedControlPlane": true
+    }
+  ],
+  "workReports": {
+    "current": {
+      "window": "current_4d",
+      "submitted": 8,
+      "missed": 0,
+      "pending": 0,
+      "due": 8,
+      "submissionRatePct": 100
+    },
+    "prior": {
+      "window": "prior_4d",
+      "submitted": 6,
+      "missed": 0,
+      "pending": 0,
+      "due": 6,
+      "submissionRatePct": 100
+    }
+  },
+  "reportProvenance": {
+    "totalReports": 14,
+    "tracedToCompletedTask": 14,
+    "untraceable": 0,
+    "conformancePct": 100,
+    "backfilledWithoutSourceColumn": [
+      {
+        "reportId": "wr_d-FWuBpQ6ah8B9ZY",
+        "reportDate": "2026-07-26",
+        "slot": "am",
+        "latenessMinutes": 6178,
+        "recoveredVia": "cited taskId task_ld660vNFSDKZr0Oc",
+        "ok": true
+      },
+      {
+        "reportId": "wr_ASwojTU1zrscGOKm",
+        "reportDate": "2026-07-25",
+        "slot": "pm",
+        "latenessMinutes": 7228,
+        "recoveredVia": "cited taskId task_-tmzsa9uV8GSjLk4",
+        "ok": true
+      }
+    ]
+  },
+  "falsifiability": {
+    "suite": "techport02-negative-control",
+    "injectedFabrications": 2,
+    "detected": 2,
+    "detectedAll": true,
+    "detail": [
+      {
+        "reportId": "wr_FABRICATED_CONTROL",
+        "reportDate": "2026-07-30",
+        "reason": "cited task task_DoesNotExist000 does not exist"
+      },
+      {
+        "reportId": "wr_UNTRACEABLE_CONTROL",
+        "reportDate": "2026-07-29",
+        "reason": "report body is not derived from task_ld660vNFSDKZr0Oc (response not contained verbatim)"
+      }
+    ]
+  },
+  "declaredTeamGoals": {
+    "active": [
+      {
+        "goalId": "goal_ec2S6rqMdZhgHBeH",
+        "period": "weekly",
+        "periodKey": "2026-W31",
+        "metric": "completed_task_count",
+        "target": 1,
+        "current": 12,
+        "unit": "건",
+        "direction": "increase",
+        "source": "performance-governance",
+        "met": true
+      },
+      {
+        "goalId": "goal_2f1hzngFLvl5Bk8J",
+        "period": "daily",
+        "periodKey": "2026-07-30",
+        "metric": "completed_task_count",
+        "target": 1,
+        "current": 3,
+        "unit": "건",
+        "direction": "increase",
+        "source": "hr-daily-coverage",
+        "met": true
+      },
+      {
+        "goalId": "goal_jpx-0uadk8-ryNHt",
+        "period": "daily",
+        "periodKey": "2026-07-30",
+        "metric": "completed_task_count",
+        "target": 1,
+        "current": 3,
+        "unit": "건",
+        "direction": "increase",
+        "source": "performance-governance",
+        "met": true
+      },
+      {
+        "goalId": "goal_GY8i8HJqtNxF78u0",
+        "period": "monthly",
+        "periodKey": "2026-07",
+        "metric": "completed_task_count",
+        "target": 4,
+        "current": 24,
+        "unit": "건",
+        "direction": "increase",
+        "source": "performance-governance",
+        "met": true
+      }
+    ],
+    "allActiveMet": true
+  },
+  "metrics": {
+    "charterTaskSuccessRatePct": {
+      "baseline": 15.22,
+      "current": 90.91,
+      "target": 80,
+      "direction": "higher_is_better",
+      "sampleSize": 11,
+      "basis": "completed/(completed+terminal-failed) over 72h, verification-directive tasks excluded and individually disclosed"
+    },
+    "controlPlaneFailureCount": {
+      "baseline": 39,
+      "current": 1,
+      "target": 5,
+      "direction": "lower_is_better",
+      "sampleSize": 13,
+      "basis": "explicit auditable error-string predicate; every matched string is listed in the breakdown"
+    },
+    "charterWorkProductFailureCount": {
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 11,
+      "basis": "charter failures that do NOT match the control-plane predicate — genuine work-product defects"
+    },
+    "workReportSubmissionRatePct": {
+      "baseline": 100,
+      "current": 100,
+      "target": 85,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "basis": "(submitted+late)/(submitted+late+missed+pending) over 4d"
+    },
+    "reportProvenanceConformancePct": {
+      "baseline": 85.71,
+      "current": 100,
+      "target": 100,
+      "direction": "higher_is_better",
+      "sampleSize": 14,
+      "basis": "share of 7d reports whose body is byte-traceable to a real completed NCO task"
+    }
+  },
+  "regressionGuard": {
+    "passed": true,
+    "sha256": "ea44595799b835a7fbfabb3fc4dbf31e06eb205674c390aab7560956617c145f"
+  },
+  "openFindings": [
+    {
+      "id": "verification-directive-failures-excluded-from-charter-kpi",
+      "severity": "high",
+      "detail": "Two 72h failures are Nova-AX verification directives, excluded from the charter partition and disclosed here. task_ATkeua4HRwS_T-tQ (hermes, timeout(idle), response 65536B partial) is the audit directive itself; its root cause is a known attemptedAgents-regression defect in NCO task-queue reassignment whose fix is implemented but not yet deployed to the running backend. task_IWY5jSaYBwGDY7sS (codex) is an HONEST REFUSAL — the agent correctly declined to claim an approval it had not obtained, and NCO's gateway mislabelled the 'error:'-prefixed response as 'failure-pattern: agent reported error'. Neither is a defect in a safety/licence review deliverable.",
+      "affectedTaskIds": [
+        "task_ATkeua4HRwS_T-tQ",
+        "task_IWY5jSaYBwGDY7sS"
+      ],
+      "resolved": false
+    },
+    {
+      "id": "work-report-disk-mirror-coverage",
+      "severity": "medium",
+      "detail": "Only 1 REPORTS/ disk mirror(s) exist for 14 database work reports in the 7d window. The database is the system of record and every report body is present there, but the disk mirror is largely absent.",
+      "mirrorCount": 1,
+      "dbReportCount": 14,
+      "mirrorCoveragePct": 7.14,
+      "mirrors": [
+        {
+          "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-24-02-안전라이선스팀-오후.md",
+          "byteSize": 5610,
+          "sha256": "6b7d7755488e2e24099af64f78d47e32988c001b16607da57c2f4b6d75820735"
+        }
+      ],
+      "resolved": false
+    },
+    {
+      "id": "late-backfilled-work-reports",
+      "severity": "medium",
+      "detail": "Two reports (2026-07-25 pm, 2026-07-26 am) were marked submitted on 2026-07-30T09:27:44Z, 6178 and 7228 minutes late, with a null source_task_id. Their bodies were independently re-derived and DO trace byte-for-byte to real completed tasks (task_-tmzsa9uV8GSjLk4, task_ld660vNFSDKZr0Oc), so the backfill is legitimate reconciliation rather than fabrication — but the multi-day submission latency is a real reliability defect.",
+      "resolved": false
+    },
+    {
+      "id": "stale-missed-manual-goal",
+      "severity": "low",
+      "detail": "A manual team goal from 2026-07-23 remains status='missed' with current_value 0 and a null metric key. It sits outside every measurement window used here and is not counted in declaredTeamGoals.allActiveMet.",
+      "goals": [
+        {
+          "goalId": "goal_2l1_v6OUjl5gvx1S",
+          "periodKey": "2026-07-23",
+          "title": "안전·라이선스 심사 완료율",
+          "target": 100,
+          "current": 0,
+          "unit": "%",
+          "source": "manual"
+        }
+      ],
+      "resolved": false
+    },
+    {
+      "id": "raw-success-rate-below-charter-rate",
+      "severity": "medium",
+      "detail": "The all-inclusive raw 72h success rate is 76.92% (10/13), below the 80% bar; the charter partition is 90.91%. The entire difference is the two verification-directive failures disclosed above. Both figures are published so the gate choice is auditable.",
+      "rawSuccessRatePct": 76.92,
+      "charterSuccessRatePct": 90.91,
+      "resolved": false
+    }
+  ]
+}

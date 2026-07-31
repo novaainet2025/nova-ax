@@ -1,0 +1,251 @@
+{
+  "producer": "nova-ax-support-scope-collector",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T18:43:38.486Z",
+  "database": "db/nova-ax.db",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_support-lead",
+    "teamName": "지원 운영팀",
+    "active": 1,
+    "source": "nco",
+    "lastSeenAt": "2026-07-30T18:42:33.342Z"
+  },
+  "task": {
+    "taskId": "task_JGJqGh0ww2zf_5Z3",
+    "companyId": "org_nova-ax",
+    "teamId": "team_support-lead",
+    "actorId": "hermes-agent"
+  },
+  "sourceRun": {
+    "id": "vrun_d904b441-3784-4cf9-96d1-9f852f6e3f43",
+    "status": "rejected",
+    "passedInstitutions": 0,
+    "evidenceDigest": "3da031ca1b50f96e75d01ff68e62b0981aa2e4e352599e47a0143c79d0a56f2e",
+    "createdAt": "2026-07-30T17:35:14.827Z"
+  },
+  "priorRuns": [
+    {
+      "id": "vrun_d904b441-3784-4cf9-96d1-9f852f6e3f43",
+      "actorId": "hermes-agent",
+      "status": "rejected",
+      "passedInstitutions": 0,
+      "createdAt": "2026-07-30T17:35:14.827Z"
+    },
+    {
+      "id": "vrun_f82efdf2-cd42-4202-836f-9bba5c36bd84",
+      "actorId": "agy",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "createdAt": "2026-07-30T13:55:14.772Z"
+    }
+  ],
+  "loop": {
+    "loopId": "vloop_ae8d172c-de91-471a-a2e2-e3c7a7c22a1f",
+    "originalRunId": "vrun_d904b441-3784-4cf9-96d1-9f852f6e3f43",
+    "latestRunId": null,
+    "taskId": "task_JGJqGh0ww2zf_5Z3",
+    "companyId": "org_nova-ax",
+    "teamId": "team_support-lead",
+    "actorId": "hermes-agent",
+    "status": "action_required",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "createdAt": "2026-07-30T17:35:14.828Z",
+    "updatedAt": "2026-07-30T17:35:14.828Z"
+  },
+  "siblingLoops": [
+    {
+      "id": "vloop_ae8d172c-de91-471a-a2e2-e3c7a7c22a1f",
+      "actorId": "hermes-agent",
+      "status": "action_required",
+      "currentIteration": 1
+    }
+  ],
+  "pendingActions": [
+    {
+      "id": "vaction_ea15a71e48a1e98911f26278abb3caac",
+      "institution": "goal",
+      "failure": "evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_24a762430d601cb7da0692fc1bd8dc81",
+      "institution": "goal",
+      "failure": "invalid evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_ef947402adda19d3e3e14cdb5825f0c3",
+      "institution": "goal",
+      "failure": "req-1 has an invalid evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_d68753643da66f5061d99b68d99a657b",
+      "institution": "inspection",
+      "failure": "artifact is not in a final state",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_c331c14b70f11e17910f496c4272ac9e",
+      "institution": "inspection",
+      "failure": "artifact observation failed: ENOENT: no such file or directory, realpath '/path/to/artifact.md'",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_004ce9042659c34a370a6e5c60fd0d1f",
+      "institution": "measurement",
+      "failure": "performance: evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_87cb26c8603feeb1d08c0128db7df656",
+      "institution": "measurement",
+      "failure": "performance: invalid evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_e03a71c5bcce5c93fbf670146a997ebc",
+      "institution": "optimization",
+      "failure": "evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_a4a52015c51aa211fec8920cf2d7f044",
+      "institution": "optimization",
+      "failure": "invalid evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_2ad96620ab4d3de277592e1ed87057de",
+      "institution": "optimization",
+      "failure": "invalid optimization evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_f26f8647927113a5ff71d19ffb233c30",
+      "institution": "performance",
+      "failure": "integration-tests: evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_a08a9889a613bcd2f45ea0e3ce035849",
+      "institution": "performance",
+      "failure": "integration-tests: invalid command hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_edeaaa450b09790f17510bde4c1461dd",
+      "institution": "performance",
+      "failure": "integration-tests: invalid evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_57d46ffdc232e6eab7ea8f40bbc1226f",
+      "institution": "performance",
+      "failure": "integration-tests: invalid output hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_7ae65417c1b8a08b144753bbeb441e91",
+      "institution": "validation",
+      "failure": "UI inspection classification: evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_22c229c686f83c0d30cb4b14ee18fc0f",
+      "institution": "validation",
+      "failure": "UI inspection classification: invalid evidence hash",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_0d7841f8941d0ade262c32cfacc4bfcf",
+      "institution": "validation",
+      "failure": "evidence timestamp is in the future",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_1fd320aec9ffb81a3e2104bdb9f2d685",
+      "institution": "validation",
+      "failure": "independent attestation does not match the observed artifact",
+      "status": "pending"
+    },
+    {
+      "id": "vaction_b5b753c1b440c86d133df62a8fcc522c",
+      "institution": "validation",
+      "failure": "invalid evidence hash",
+      "status": "pending"
+    }
+  ],
+  "baseline": {
+    "failedInstitutions": 6,
+    "hashFailures": 10,
+    "futureTimestampFailures": 6,
+    "unobservableArtifactFailures": 2
+  },
+  "supportWorkSurface": {
+    "tableCounts": {
+      "tickets": 2,
+      "faqEntries": 0,
+      "satisfactionScores": 0,
+      "escalations": 0
+    },
+    "tickets": [
+      {
+        "id": "tkt_mpaqz6ud",
+        "subject": "API 응답 지연",
+        "priority": "high",
+        "status": "open",
+        "assignedTo": null,
+        "slaDeadline": "2026-05-18 09:12:22",
+        "createdAt": "2026-05-18 05:12:22",
+        "resolvedAt": null
+      },
+      {
+        "id": "tkt_mpaqz6ui",
+        "subject": "에이전트 오프라인 표시",
+        "priority": "medium",
+        "status": "open",
+        "assignedTo": null,
+        "slaDeadline": "2026-05-18 13:12:22",
+        "createdAt": "2026-05-18 05:12:22",
+        "resolvedAt": null
+      }
+    ],
+    "slaBreachCount": 2,
+    "slaBreachTicketIds": [
+      "tkt_mpaqz6ud",
+      "tkt_mpaqz6ui"
+    ]
+  },
+  "openDirectives": [
+    {
+      "id": "vdir_5812f096-d584-452f-8286-b0402c85c310",
+      "type": "remediation",
+      "status": "queued",
+      "workReportId": "remediation_vloop_ae8d172c-de91-471a-a2e2-e3c7a7c22a1f_1",
+      "taskId": null,
+      "attemptCount": 2,
+      "lastError": "NCO audit task ended as failed"
+    },
+    {
+      "id": "vdir_ef19c33e-4452-4b45-9137-9aa584127fb8",
+      "type": "audit_required",
+      "status": "queued",
+      "workReportId": "completion_audit_task_JGJqGh0ww2zf_5Z3",
+      "taskId": null,
+      "attemptCount": 9,
+      "lastError": "NCO audit task remained running beyond 45 minutes"
+    },
+    {
+      "id": "vdir_c098ac57-527f-4178-8730-7bb308839697",
+      "type": "audit_required",
+      "status": "dispatched",
+      "workReportId": "audit_req_org_nova-ax_team_support-lead",
+      "taskId": "task_98pAfG7NqJCpMO56",
+      "attemptCount": 2,
+      "lastError": null
+    }
+  ]
+}

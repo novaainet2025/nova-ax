@@ -1,0 +1,145 @@
+{
+  "taskId": "task_s_t-UZqUYNbsYXto",
+  "companyId": "org_nco-government",
+  "teamId": "team_gov-government-treasury",
+  "actorId": "nova-ax-treasury-auditor",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-treasury-task_s_t-UZqUYNbsYXto-20260731/audit-report.md",
+    "expectedSha256": "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:17:43.327Z",
+      "evidenceHash": "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e"
+    }
+  },
+  "measurements": [
+    {
+      "name": "subject-report-assertions-unadjudicated",
+      "unit": "assertions",
+      "baseline": 15,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 15,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "ax-nco-ledger-adjudication-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:17:43.327Z",
+        "evidenceHash": "218a442a82a5fb02f62359cb1fc70d5b038b41af591366f51f669000c2d871b5"
+      }
+    },
+    {
+      "name": "audit-findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 4,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "artifact-substring-binding-probe",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:17:43.327Z",
+        "evidenceHash": "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defects",
+      "baseline": 7,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 7,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "bundle-selfcheck-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:17:43.327Z",
+        "evidenceHash": "ec1aecc5ee5c8c4368157cffc19560413cb8cedd38c8fb7132b6044ccedb036b"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "subject-assertion-adjudication-suite",
+      "exitCode": 0,
+      "durationMs": 8894,
+      "commandHash": "4a4ffcf23b0de00182a8cc67b55c286d72be2243e1a26425b15d7620313a90a8",
+      "outputHash": "f3c813c3c5f4e3fd4c240dbfece0fc3236b451c06bf1d76a68dc0a5c2ccf08e4",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T00:17:43.327Z",
+        "evidenceHash": "f3c813c3c5f4e3fd4c240dbfece0fc3236b451c06bf1d76a68dc0a5c2ccf08e4"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "ec1aecc5ee5c8c4368157cffc19560413cb8cedd38c8fb7132b6044ccedb036b",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "bundle-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:17:43.327Z",
+      "evidenceHash": "ec1aecc5ee5c8c4368157cffc19560413cb8cedd38c8fb7132b6044ccedb036b"
+    }
+  },
+  "requirements": [
+    {
+      "id": "every_subject_assertion_adjudicated_against_ground_truth",
+      "satisfied": true,
+      "evidenceHashes": [
+        "218a442a82a5fb02f62359cb1fc70d5b038b41af591366f51f669000c2d871b5",
+        "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e"
+      ]
+    },
+    {
+      "id": "every_finding_recorded_in_published_artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e",
+        "218a442a82a5fb02f62359cb1fc70d5b038b41af591366f51f669000c2d871b5"
+      ]
+    },
+    {
+      "id": "evidence_bundle_has_zero_binding_defects",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ec1aecc5ee5c8c4368157cffc19560413cb8cedd38c8fb7132b6044ccedb036b",
+        "f986d24f282ad8853102e86930741d298bbba6df77aacc942a055c8935367e5e"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:17:43.327Z",
+      "evidenceHash": "218a442a82a5fb02f62359cb1fc70d5b038b41af591366f51f669000c2d871b5"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited deliverable is a text audit report over SQLite ledgers and process supervisor state. No UI surface was produced, rendered, or modified by the subject task (subject response and this audit both operate on database rows and files only).",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T00:17:43.327Z",
+      "evidenceHash": "ec1aecc5ee5c8c4368157cffc19560413cb8cedd38c8fb7132b6044ccedb036b"
+    }
+  }
+}

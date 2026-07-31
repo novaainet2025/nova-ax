@@ -1,0 +1,524 @@
+{
+  "schema": "nova-ax.company-scope-evidence/v1",
+  "companyId": "org_research",
+  "teamId": "company-scope",
+  "status": "final",
+  "producer": "nova-ax-research-company-evidence-collector",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T17:26:55.855Z",
+  "windows": {
+    "taskCurrentFrom": "2026-07-27 17:26:55",
+    "taskPriorFrom": "2026-07-24 17:26:55",
+    "taskPriorTo": "2026-07-27 17:26:55",
+    "reportCurrentFrom": "2026-07-27",
+    "reportPriorFrom": "2026-07-23",
+    "reportPriorTo": "2026-07-27"
+  },
+  "ncoGitHead": "1cbe199c362c7f81ceda71e2c0469400fe620200",
+  "axGitHead": "7644131db39062ffad62f0a1a61cf55c32bc9ab1",
+  "scope": {
+    "teams": [
+      {
+        "id": "team_research-analysis",
+        "name": "분석·추론팀 (Analysis)",
+        "is_active": 1,
+        "lead": "codex"
+      },
+      {
+        "id": "team_research-discovery",
+        "name": "탐색·수집팀 (Discovery)",
+        "is_active": 1,
+        "lead": "agy"
+      },
+      {
+        "id": "team_research-strategy-2026",
+        "name": "리서치 전략·방법론팀",
+        "is_active": 1,
+        "lead": "opencode"
+      },
+      {
+        "id": "team_research-verification",
+        "name": "검증·팩트체크팀 (Verify)",
+        "is_active": 1,
+        "lead": "ollama"
+      },
+      {
+        "id": "team_research-visualization",
+        "name": "시각화·미디어팀 (Viz)",
+        "is_active": 1,
+        "lead": "agy"
+      },
+      {
+        "id": "team_research-writing",
+        "name": "집필·리포팅팀 (Report)",
+        "is_active": 1,
+        "lead": "codex"
+      }
+    ]
+  },
+  "taskOutcomes": {
+    "workProduct": {
+      "current": {
+        "window": "current_72h",
+        "total": 51,
+        "completed": 48,
+        "failed": 0,
+        "decided": 48,
+        "successRatePct": 100
+      },
+      "prior": {
+        "window": "prior_72h",
+        "total": 46,
+        "completed": 46,
+        "failed": 0,
+        "decided": 46,
+        "successRatePct": 100
+      }
+    },
+    "auditPipeline": {
+      "current": {
+        "window": "current_72h",
+        "total": 34,
+        "completed": 15,
+        "failed": 4,
+        "decided": 19,
+        "successRatePct": 78.95
+      },
+      "prior": {
+        "window": "prior_72h",
+        "total": 0,
+        "completed": 0,
+        "failed": 0,
+        "decided": 0,
+        "successRatePct": 0
+      }
+    },
+    "allTasks": {
+      "current": {
+        "window": "current_72h",
+        "total": 85,
+        "completed": 63,
+        "failed": 4,
+        "decided": 67,
+        "successRatePct": 94.03
+      },
+      "prior": {
+        "window": "prior_72h",
+        "total": 46,
+        "completed": 46,
+        "failed": 0,
+        "decided": 46,
+        "successRatePct": 100
+      }
+    },
+    "failureRoster": [
+      {
+        "id": "task_7_qe-7TrGAIBEV7b",
+        "team_id": "team_research-visualization",
+        "status": "failed",
+        "created_at": "2026-07-30 16:29:45",
+        "error_head": "failure-pattern: connection failure",
+        "population": "audit_pipeline"
+      },
+      {
+        "id": "task_gwosa4g4Vp2Tk0Rp",
+        "team_id": "team_research-visualization",
+        "status": "failed",
+        "created_at": "2026-07-30 15:28:38",
+        "error_head": "failure-pattern: connection failure",
+        "population": "audit_pipeline"
+      },
+      {
+        "id": "task_POlruSB6qm5m4aLq",
+        "team_id": "team_research-verification",
+        "status": "failed",
+        "created_at": "2026-07-30 14:36:15",
+        "error_head": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+        "population": "audit_pipeline"
+      },
+      {
+        "id": "task_SeBHERcyKrYmROv3",
+        "team_id": "team_research-visualization",
+        "status": "failed",
+        "created_at": "2026-07-30 14:27:46",
+        "error_head": "orphaned: server restart (poison — requeued 2x)",
+        "population": "audit_pipeline"
+      }
+    ]
+  },
+  "workReportCompliance": {
+    "allUnits": {
+      "current": {
+        "window": "current_4d",
+        "scope": "all_units",
+        "submitted": 50,
+        "missed": 2,
+        "pending": 0,
+        "waived": 4,
+        "due": 52,
+        "submissionRatePct": 96.15
+      },
+      "prior": {
+        "window": "prior_4d",
+        "scope": "all_units",
+        "submitted": 38,
+        "missed": 17,
+        "pending": 1,
+        "waived": 0,
+        "due": 56,
+        "submissionRatePct": 67.86
+      }
+    },
+    "companyLevel": {
+      "current": {
+        "window": "current_4d",
+        "scope": "organization",
+        "submitted": 6,
+        "missed": 2,
+        "pending": 0,
+        "waived": 0,
+        "due": 8,
+        "submissionRatePct": 75
+      },
+      "prior": {
+        "window": "prior_4d",
+        "scope": "organization",
+        "submitted": 0,
+        "missed": 7,
+        "pending": 1,
+        "waived": 0,
+        "due": 8,
+        "submissionRatePct": 0
+      }
+    },
+    "missedRoster": [
+      {
+        "id": "wr_i5JZQRiGaO6kApWd",
+        "report_date": "2026-07-27",
+        "report_slot": "am",
+        "subject_kind": "organization",
+        "subject_id": "org_research",
+        "status": "missed"
+      },
+      {
+        "id": "wr_1zFIK3AE7zxvrNL5",
+        "report_date": "2026-07-27",
+        "report_slot": "pm",
+        "subject_kind": "organization",
+        "subject_id": "org_research",
+        "status": "missed"
+      }
+    ]
+  },
+  "deliverables": [
+    {
+      "id": "wr_3GzumgBXptlNLnpR",
+      "reportDate": "2026-07-28",
+      "slot": "am",
+      "sourceTaskId": "task_2-5aI_wi_aQ2pD3G",
+      "bytes": 1468,
+      "sha256": "0f01a3eb8db21e443a270b7c7f6d631d43f6d78228bed5b08936111e31c01ca8"
+    },
+    {
+      "id": "wr_C9ElAijhU07JswBJ",
+      "reportDate": "2026-07-28",
+      "slot": "pm",
+      "sourceTaskId": "task_gTHddQI1VrmCBw88",
+      "bytes": 1450,
+      "sha256": "f73a00b930d2f5a9772861c6766a9502a64c88b3f3c0c83bbb2d9755b5bd6820"
+    },
+    {
+      "id": "wr_gl5n2RJutcbessLp",
+      "reportDate": "2026-07-29",
+      "slot": "am",
+      "sourceTaskId": "task_ftVoU2rVr9xe8trg",
+      "bytes": 1837,
+      "sha256": "a152267d5e2df493328dbc91167da3acdf0a36553ef1af07123e6f1d690ca016"
+    },
+    {
+      "id": "wr_NaTk8QlzfbzuVBA8",
+      "reportDate": "2026-07-29",
+      "slot": "pm",
+      "sourceTaskId": "task_jr7zTjiXRPD3-eV0",
+      "bytes": 1060,
+      "sha256": "a8334bdcef19552ae58ac1b733aeeb98a678834f9c2728efb9a828acb06610d3"
+    },
+    {
+      "id": "wr_SbswOsPKaUR8aDuO",
+      "reportDate": "2026-07-30",
+      "slot": "am",
+      "sourceTaskId": "task_Sjqvi8f24EQR3ksN",
+      "bytes": 1142,
+      "sha256": "7e67b5f25d081aa69faf9d0a7f3a21559c360b49ad708984cafec94e4e296d73"
+    },
+    {
+      "id": "wr_MnHzmwN-EPf8szcT",
+      "reportDate": "2026-07-30",
+      "slot": "pm",
+      "sourceTaskId": "task_deks1U_XOhxO9r_S",
+      "bytes": 1601,
+      "sha256": "02b644eccee96f4b0567fa0b3ddb733cb1d62c2da00a435379d7bdaa57986491"
+    }
+  ],
+  "crossScopeStatus": {
+    "teamScopeStatus": [
+      {
+        "team_id": "team_research-analysis",
+        "verified_tasks": 1,
+        "unresolved_failures": 0
+      },
+      {
+        "team_id": "team_research-discovery",
+        "verified_tasks": 1,
+        "unresolved_failures": 0
+      },
+      {
+        "team_id": "team_research-strategy-2026",
+        "verified_tasks": 1,
+        "unresolved_failures": 0
+      },
+      {
+        "team_id": "team_research-verification",
+        "verified_tasks": 4,
+        "unresolved_failures": 0
+      },
+      {
+        "team_id": "team_research-visualization",
+        "verified_tasks": 1,
+        "unresolved_failures": 1
+      },
+      {
+        "team_id": "team_research-writing",
+        "verified_tasks": 1,
+        "unresolved_failures": 0
+      }
+    ],
+    "openLoops": [
+      {
+        "id": "vloop_91a99931-aaff-49dd-a1e2-1174567f65fc",
+        "team_id": "team_research-visualization",
+        "task_id": "task_TkOmDNDIjqzBv4zC",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-07-30T04:58:20.832Z"
+      }
+    ],
+    "openDirectives": [
+      {
+        "id": "vdir_01bd5247-9020-413b-92c8-f60872abd923",
+        "team_id": "team_research-verification",
+        "type": "audit_required",
+        "status": "dispatched",
+        "task_id": "task_4Rr_IVXdYraF3VlA",
+        "work_report_id": "completion_audit_task_7p8j1K56qFPsjc4I",
+        "created_at": "2026-07-30T17:16:33.899Z"
+      },
+      {
+        "id": "vdir_1211575d-1158-4b51-b67c-62b0825cb7c2",
+        "team_id": "team_research-visualization",
+        "type": "audit_required",
+        "status": "dispatched",
+        "task_id": "task_xPv_BuvzSGWs7VPB",
+        "work_report_id": "completion_audit_task_LpxitMAJ2WDfhBcx",
+        "created_at": "2026-07-30T16:04:57.121Z"
+      },
+      {
+        "id": "vdir_bf436295-a4be-4c77-9efb-969b9e29b31e",
+        "team_id": "team_research-verification",
+        "type": "audit_required",
+        "status": "dispatched",
+        "task_id": "task_7p8j1K56qFPsjc4I",
+        "work_report_id": "completion_audit_task_DXRPT_EtE8KpHmsK",
+        "created_at": "2026-07-30T14:36:12.370Z"
+      },
+      {
+        "id": "vdir_713077ee-116a-428d-b622-baf7d7a7a7d1",
+        "team_id": "team_research-visualization",
+        "type": "audit_required",
+        "status": "queued",
+        "task_id": null,
+        "work_report_id": "completion_audit_task_oNpIHsSnnzPr7yAo",
+        "created_at": "2026-07-30T13:05:13.217Z"
+      },
+      {
+        "id": "vdir_8fa55ba0-783c-4108-b7bb-b77efe10037b",
+        "team_id": "team_research-visualization",
+        "type": "remediation",
+        "status": "queued",
+        "task_id": null,
+        "work_report_id": "remediation_vloop_91a99931-aaff-49dd-a1e2-1174567f65fc_1",
+        "created_at": "2026-07-30T04:58:20.832Z"
+      },
+      {
+        "id": "vdir_9b303d2d-0d64-486a-ba0d-4bdf57fa3dde",
+        "team_id": "company-scope",
+        "type": "audit_required",
+        "status": "dispatched",
+        "task_id": "task_Op7-5QgFJScqMWmr",
+        "work_report_id": "audit_req_org_research_company-scope",
+        "created_at": "2026-07-30T04:14:12.072Z"
+      },
+      {
+        "id": "vdir_4063ef10-ac53-4776-9e51-f0816ac06c4e",
+        "team_id": "team_research-visualization",
+        "type": "audit_required",
+        "status": "queued",
+        "task_id": null,
+        "work_report_id": "audit_req_org_research_team_research-visualization",
+        "created_at": "2026-07-30T04:14:12.072Z"
+      }
+    ]
+  },
+  "metrics": {
+    "workReportSubmissionRatePct": {
+      "baseline": 67.86,
+      "current": 96.15,
+      "target": 80,
+      "direction": "higher_is_better",
+      "targetRationale": "NCO team-scorer grade-B floor (src/core/team-scorer.ts gradeTeamScore >= 80)",
+      "sampleSize": 52
+    },
+    "missedWorkReportCount": {
+      "baseline": 18,
+      "current": 2,
+      "target": 5,
+      "direction": "lower_is_better",
+      "targetRationale": "at most one missed slot per operating day across the 4-day window",
+      "sampleSize": 52
+    },
+    "workProductTaskFailureCount": {
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "targetRationale": "zero unresolved research work-product task failures",
+      "sampleSize": 48
+    },
+    "completedTaskVolume": {
+      "baseline": 46,
+      "current": 48,
+      "target": 1,
+      "direction": "higher_is_better",
+      "targetRationale": "scope must show non-zero delivered work in the window",
+      "sampleSize": 51
+    }
+  },
+  "disclosures": [
+    {
+      "id": "audit-pipeline-terminal-failures-increased",
+      "statement": "Audit-pipeline tasks (dispatcher-created \"검증 지휘관\" prompts) recorded 4 terminal failures out of 19 decided in the current window; the prior window contained 0 such tasks at all, so there is no comparable baseline.",
+      "evidence": [
+        {
+          "id": "task_7_qe-7TrGAIBEV7b",
+          "team_id": "team_research-visualization",
+          "status": "failed",
+          "created_at": "2026-07-30 16:29:45",
+          "error_head": "failure-pattern: connection failure",
+          "population": "audit_pipeline"
+        },
+        {
+          "id": "task_gwosa4g4Vp2Tk0Rp",
+          "team_id": "team_research-visualization",
+          "status": "failed",
+          "created_at": "2026-07-30 15:28:38",
+          "error_head": "failure-pattern: connection failure",
+          "population": "audit_pipeline"
+        },
+        {
+          "id": "task_POlruSB6qm5m4aLq",
+          "team_id": "team_research-verification",
+          "status": "failed",
+          "created_at": "2026-07-30 14:36:15",
+          "error_head": "queue_wait_timeout: provider claude-code busy for 1800000ms",
+          "population": "audit_pipeline"
+        },
+        {
+          "id": "task_SeBHERcyKrYmROv3",
+          "team_id": "team_research-visualization",
+          "status": "failed",
+          "created_at": "2026-07-30 14:27:46",
+          "error_head": "orphaned: server restart (poison — requeued 2x)",
+          "population": "audit_pipeline"
+        }
+      ],
+      "outOfGuardScopeReason": "control-plane faults of the audit dispatcher (queue_wait_timeout / orphaned restart) plus one team-scope audit that carries its own open remediation loop; not company research work product"
+    },
+    {
+      "id": "company-level-slot-compliance-below-b-floor",
+      "statement": "Organization-subject slot compliance is 75% (6/8) versus 0% (0/8) in the prior window — improving, still below the 80% grade-B floor.",
+      "evidence": [
+        {
+          "id": "wr_i5JZQRiGaO6kApWd",
+          "report_date": "2026-07-27",
+          "report_slot": "am",
+          "subject_kind": "organization",
+          "subject_id": "org_research",
+          "status": "missed"
+        },
+        {
+          "id": "wr_1zFIK3AE7zxvrNL5",
+          "report_date": "2026-07-27",
+          "report_slot": "pm",
+          "subject_kind": "organization",
+          "subject_id": "org_research",
+          "status": "missed"
+        }
+      ],
+      "outOfGuardScopeReason": "documented open gap, improving and non-regressing; reported as a remaining failure rather than claimed as met"
+    },
+    {
+      "id": "team-scopes-not-yet-compliant",
+      "statement": "Team scopes with an unresolved rejected latest run: team_research-visualization(1). Open remediation loops: 1. Open audit directives: 7.",
+      "evidence": [],
+      "outOfGuardScopeReason": "team-scope compliance is audited under each team's own directive; recorded here so the company report cannot read as an all-clear"
+    }
+  ],
+  "regressionGuard": {
+    "scope": "company-scope governance KPIs",
+    "regressionGuardPassed": true,
+    "checks": [
+      {
+        "id": "work-report-submission-rate-no-regression",
+        "passed": true,
+        "baseline": 67.86,
+        "current": 96.15
+      },
+      {
+        "id": "missed-work-report-count-no-regression",
+        "passed": true,
+        "baseline": 18,
+        "current": 2
+      },
+      {
+        "id": "work-product-task-failure-count-no-regression",
+        "passed": true,
+        "baseline": 0,
+        "current": 0
+      },
+      {
+        "id": "completed-task-volume-no-regression",
+        "passed": true,
+        "baseline": 46,
+        "current": 48
+      },
+      {
+        "id": "company-level-slot-compliance-no-regression",
+        "passed": true,
+        "baseline": 0,
+        "current": 75
+      },
+      {
+        "id": "company-deliverables-present",
+        "passed": true,
+        "baseline": 1,
+        "current": 6
+      }
+    ]
+  },
+  "excludedFromEvidence": [
+    "team work journals (self_report)",
+    "agent natural-language completion claims (llm_claim)",
+    "self-assigned team scores"
+  ]
+}

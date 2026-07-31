@@ -1,0 +1,106 @@
+{
+  "producer": "nova-ax-post-binding-verifier",
+  "verifiedAt": "2026-07-30T20:48:43.108257Z",
+  "runId": "vrun_daec7699-5fc6-4347-b1c7-18ae0fbff5a4",
+  "receiptId": "vrcpt_e06b87ca-f054-49d0-b733-486f308d9d18",
+  "run": [
+    {
+      "id": "vrun_daec7699-5fc6-4347-b1c7-18ae0fbff5a4",
+      "task_id": "task_9OPj9FvmKRfqHigN",
+      "company_id": "org_sns-blog",
+      "team_id": "team_content-quality",
+      "actor_id": "nova-ax-content-quality-auditor",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-07-30T20:47:15.735Z"
+    }
+  ],
+  "consumption": [
+    {
+      "id": "vuse_28a97795-451c-4196-8822-446d6138feea",
+      "receipt_id": "vrcpt_e06b87ca-f054-49d0-b733-486f308d9d18",
+      "event_id": "nco-audit-approved:task_9OPj9FvmKRfqHigN:1785444454099",
+      "consumed_at": "2026-07-30T20:47:34.101Z"
+    }
+  ],
+  "activityLog": [
+    {
+      "id": "nco-audit-approved:task_9OPj9FvmKRfqHigN:1785444454099",
+      "agent_id": "nova-ax-content-quality-auditor",
+      "agent_name": "agy",
+      "action": "task_complete",
+      "created_at": "2026-07-30 20:47:34"
+    }
+  ],
+  "auditTrail": [
+    {
+      "id": "vaud_f8346d4b-be6f-4e78-8c92-c790128bd70b",
+      "event_type": "verification_approved",
+      "receipt_id": "vrcpt_e06b87ca-f054-49d0-b733-486f308d9d18",
+      "created_at": "2026-07-30T20:47:15.743Z",
+      "details_json": "{\"passedInstitutions\":6,\"requiredInstitutions\":6,\"evidenceDigest\":\"eaede69dfc5abb7cfd2191d0a704ce7b4cbef00cd9496b459666198dd794eebe\"}"
+    },
+    {
+      "id": "vaud_bd139b3d-52ee-4847-8e95-04685b308ebd",
+      "event_type": "completion_accepted",
+      "receipt_id": "vrcpt_e06b87ca-f054-49d0-b733-486f308d9d18",
+      "created_at": "2026-07-30T20:47:34.101Z",
+      "details_json": "{\"eventId\":\"nco-audit-approved:task_9OPj9FvmKRfqHigN:1785444454099\",\"uiInspectionRequired\":false,\"atomicBundle\":true}"
+    },
+    {
+      "id": "vaud_1a0dec5e-d463-43a3-ad91-8cb7a46c8f62",
+      "event_type": "completion_rejected",
+      "receipt_id": "vrcpt_e06b87ca-f054-49d0-b733-486f308d9d18",
+      "created_at": "2026-07-30T20:47:34.140Z",
+      "details_json": "{\"eventId\":\"54d18bb8-0646-4a7f-94d4-6c0a8e7e3454\",\"uiInspectionRequired\":false,\"reason\":\"verification receipt subject mismatch\",\"atomicBundle\":true}"
+    },
+    {
+      "id": "vaud_10674439-bcc0-4a42-8df5-ae848dd9adc6",
+      "event_type": "completion_rejected",
+      "receipt_id": "vrcpt_e06b87ca-f054-49d0-b733-486f308d9d18",
+      "created_at": "2026-07-30T20:47:34.141Z",
+      "details_json": "{\"eventId\":\"54d18bb8-0646-4a7f-94d4-6c0a8e7e3454\",\"reason\":\"verification receipt subject mismatch\",\"directiveQueued\":true,\"priority\":10}"
+    },
+    {
+      "id": "vaud_5465013f-3440-41f7-a3f4-4adb090294aa",
+      "event_type": "completion_audit_queued",
+      "receipt_id": null,
+      "created_at": "2026-07-30T20:47:34.141Z",
+      "details_json": "{\"priority\":10,\"reason\":\"verification receipt subject mismatch\"}"
+    }
+  ],
+  "loopsForTask": [
+    {
+      "c": 0
+    }
+  ],
+  "receiptlessRetriesAfterBind": [
+    {
+      "c": 0
+    }
+  ],
+  "openLoopsInCompany": [
+    {
+      "id": "vloop_ac915746-8541-4cf3-b73f-c180cb475c69",
+      "task_id": "sns-blog-publish-358633405030996903-20260730",
+      "team_id": "team_sns",
+      "source_actor_id": "sns-blog-publisher",
+      "status": "action_required"
+    },
+    {
+      "id": "vloop_99e5adb6-5d6f-42d6-b4ee-1f8ee4a3a7fb",
+      "task_id": "task_6uILhkP8bM6xsoqK",
+      "team_id": "team_sns",
+      "source_actor_id": "antigravity",
+      "status": "action_required"
+    }
+  ],
+  "auditInducedArtifact": {
+    "runId": "vrun_50f10e3c-0f56-4e10-9f79-215397a41292",
+    "cause": "an empty-body POST probe to /api/verification/runs during endpoint discovery",
+    "scopeFields": "task_id/company_id/team_id/actor_id are all empty strings",
+    "loopCreated": false,
+    "affectsAuditedTeamBaseline": false,
+    "note": "inert: gates no receipt consumption and is excluded from the team-scoped baseline query"
+  }
+}

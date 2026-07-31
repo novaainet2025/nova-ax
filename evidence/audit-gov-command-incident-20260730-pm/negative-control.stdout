@@ -1,0 +1,127 @@
+{
+  "cases": [
+    {
+      "case": "prose-current-total",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "current/prose.total",
+      "mismatches": [
+        "current/prose.total: truth=18 report=19.0"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "delta-table-current-total",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "current/delta_table.total",
+      "mismatches": [
+        "current/delta_table.total: truth=18 report=19.0"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "available-data-completion-pct",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "current/available_data.completion_pct",
+      "mismatches": [
+        "current/available_data.completion_pct: truth=72.2 report=73.2"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "closing-scope-reports",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "current/closing_scope.reports_submitted",
+      "mismatches": [
+        "current/closing_scope.reports_submitted: truth=8 report=9.0"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "baseline-total",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "baseline/delta_table.total",
+      "mismatches": [
+        "baseline/delta_table.total: truth=14 report=15.0"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "baseline-completion-pct",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "baseline/delta_table.completion_pct",
+      "mismatches": [
+        "baseline/delta_table.completion_pct: truth=71.4 report=70.4"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "delta-arithmetic-total",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "delta/delta_table.total",
+      "mismatches": [
+        "delta/delta_table.total: truth=4 report=5.0"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "restated-delta-completion-pct",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "delta/restated.completion_pct_to",
+      "mismatches": [
+        "delta/restated.completion_pct_to: truth=72.2 report=74.2"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "restated-failed-like-unchanged",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "delta/restated.failed_like_unchanged",
+      "mismatches": [
+        "delta/restated.failed_like_unchanged: truth=True report=False"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "performance-runs",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "performance/cursor-agent/code.runs",
+      "mismatches": [
+        "performance/cursor-agent/code.runs: truth=19.0 report=20.0"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "performance-success-rate",
+      "detected": true,
+      "exitCode": 1,
+      "expectedField": "performance/codex/code.success_pct",
+      "mismatches": [
+        "performance/codex/code.success_pct: truth=46.7 report=56.7"
+      ],
+      "namedExpectedField": true
+    },
+    {
+      "case": "unmutated-control",
+      "detected": true,
+      "exitCode": 0,
+      "expectedField": null,
+      "mismatches": []
+    }
+  ],
+  "casesBehavingCorrectly": 12,
+  "mutationCases": 11,
+  "reportPath": "/Users/nova-ai/project/nova-ax/evidence/gov-command-incident/2026-07-30/work-report-pm.md",
+  "totalCases": 12,
+  "verdict": "PASS",
+  "verifier": "/Users/nova-ai/project/nova-ax/evidence/audit-gov-command-incident-20260730-pm/claim-verifier-pm.py"
+}

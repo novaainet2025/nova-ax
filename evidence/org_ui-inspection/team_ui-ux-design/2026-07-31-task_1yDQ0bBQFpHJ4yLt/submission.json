@@ -1,0 +1,181 @@
+{
+  "taskId": "task_1yDQ0bBQFpHJ4yLt",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-ux-design",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_ui-inspection/team_ui-ux-design/2026-07-31-task_1yDQ0bBQFpHJ4yLt/evidence-bundle.md",
+    "expectedSha256": "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-ui-ux-design-contract-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:11:12.881Z",
+      "evidenceHash": "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "independent_contracts_passed",
+      "unit": "checks",
+      "baseline": 0,
+      "current": 20,
+      "target": 20,
+      "direction": "higher_is_better",
+      "sampleSize": 20,
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nova-ax-ui-ux-design-contract-verifier",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:11:12.881Z",
+        "evidenceHash": "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d"
+      }
+    },
+    {
+      "name": "verification_authority_unit_tests_passing",
+      "unit": "tests",
+      "baseline": 0,
+      "current": 23,
+      "target": 23,
+      "direction": "higher_is_better",
+      "sampleSize": 23,
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:11:12.881Z",
+        "evidenceHash": "225c6eb2ad9fbab548a0fcb4d5b92482c9b2eeb2e500509ae8dabbdad7101f75"
+      }
+    },
+    {
+      "name": "scope_open_remediation_loops",
+      "unit": "loops",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-ui-ux-design-evidence-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:11:12.881Z",
+        "evidenceHash": "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0"
+      }
+    },
+    {
+      "name": "evidence_bundle_bytes",
+      "unit": "bytes",
+      "baseline": 0,
+      "current": 3085,
+      "target": 1024,
+      "direction": "higher_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "direct_observation",
+        "producer": "nova-ax-ui-ux-design-evidence-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:11:12.881Z",
+        "evidenceHash": "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "ui-ux-design-independent-contracts",
+      "exitCode": 0,
+      "durationMs": 530,
+      "commandHash": "32196847fe8c1618ed0446270acf11a49a99a0a0be2d5844053f03f867423004",
+      "outputHash": "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d",
+      "provenance": {
+        "kind": "independent_verifier",
+        "producer": "nova-ax-ui-ux-design-contract-verifier",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:11:12.881Z",
+        "evidenceHash": "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d"
+      }
+    },
+    {
+      "name": "nova-ax-verification-authority-unit-suite",
+      "exitCode": 0,
+      "durationMs": 1050,
+      "commandHash": "83ce55f340cdcaf3a8b1e2cdc0fe2ee891815876e049c12d82d9231de003d048",
+      "outputHash": "225c6eb2ad9fbab548a0fcb4d5b92482c9b2eeb2e500509ae8dabbdad7101f75",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-31T03:11:12.881Z",
+        "evidenceHash": "225c6eb2ad9fbab548a0fcb4d5b92482c9b2eeb2e500509ae8dabbdad7101f75"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "e051daaae6e842fdba99605679ec2b21797cb5defd13f5264966087dd2f8f846",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-ui-ux-design-contract-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:11:12.881Z",
+      "evidenceHash": "e051daaae6e842fdba99605679ec2b21797cb5defd13f5264966087dd2f8f846"
+    }
+  },
+  "requirements": [
+    {
+      "id": "req_machine_evidence_bundle_collected",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0"
+      ]
+    },
+    {
+      "id": "req_independent_contracts_all_pass",
+      "satisfied": true,
+      "evidenceHashes": [
+        "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d",
+        "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0"
+      ]
+    },
+    {
+      "id": "req_no_open_remediation_loop",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0",
+        "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d"
+      ]
+    },
+    {
+      "id": "req_authority_unit_suite_green",
+      "satisfied": true,
+      "evidenceHashes": [
+        "225c6eb2ad9fbab548a0fcb4d5b92482c9b2eeb2e500509ae8dabbdad7101f75"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "nova-ax-ui-ux-design-contract-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:11:12.881Z",
+      "evidenceHash": "66d478d84eb85e148aab9fdf909656aaf4aef1110c16ac31366b4373cda40d4d"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "감사 산출물은 SQLite 원본에서 생성된 기계 판독용 마크다운 증거 번들과 검증 스크립트 출력이며, 렌더링되는 사용자 인터페이스 표면을 발행하지 않는다.",
+    "provenance": {
+      "kind": "direct_observation",
+      "producer": "nova-ax-ui-ux-design-evidence-collector",
+      "machineProduced": true,
+      "observedAt": "2026-07-31T03:11:12.881Z",
+      "evidenceHash": "1eeea356faaac7f6c1a891862546d106a7cb5b4ce9a090872f45f0e94e76dbc0"
+    }
+  }
+}

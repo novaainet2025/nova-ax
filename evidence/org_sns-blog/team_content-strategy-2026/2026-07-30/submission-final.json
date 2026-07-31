@@ -1,0 +1,114 @@
+{
+  "taskId": "task_trend_collector",
+  "companyId": "org_sns-blog",
+  "teamId": "team_content-strategy-2026",
+  "actorId": "cursor-agent",
+  "taskType": "software",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_sns-blog/team_content-strategy-2026/2026-07-30/audit-artifact.json",
+    "expectedSha256": "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "content-strategy-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:50:32.505Z",
+      "evidenceHash": "33b8efef3280728c2fbd003256e9e755e6ca1759ef66d29cb69f3af10145f2c5"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "backend orchestration task, no UI elements present",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "content-strategy-ui-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:50:32.505Z",
+      "evidenceHash": "73547368616bfe09d467b1c8ab38d581cdfba22009ec80fb965857ba78ec8568"
+    }
+  },
+  "measurements": [
+    {
+      "name": "deliverables-cataloged",
+      "unit": "artifacts",
+      "baseline": 0,
+      "current": 4,
+      "target": 4,
+      "direction": "higher_is_better",
+      "sampleSize": 4,
+      "provenance": {
+        "kind": "ci",
+        "producer": "content-strategy-metrics-collector",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:50:32.505Z",
+        "evidenceHash": "f5c1bee92b5ca016e54adfd0a644e359797c144e4b0e6a9700ff7f20c435652d"
+      }
+    },
+    {
+      "name": "team-completion-rate-7d",
+      "unit": "percent",
+      "baseline": 66.7,
+      "current": 77.8,
+      "target": 75,
+      "direction": "higher_is_better",
+      "sampleSize": 9,
+      "provenance": {
+        "kind": "ci",
+        "producer": "content-strategy-7d-completion-measurer",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:50:32.505Z",
+        "evidenceHash": "597f86bd42d79d7b6825caefa73d3307d213ab5255894e029b0ae4e32b256982"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "verification-suite",
+      "exitCode": 0,
+      "durationMs": 2677,
+      "commandHash": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+      "outputHash": "c26b5267c81e10b924add9bbab42e796b2676ebf39e410730c7e6e057e051905",
+      "provenance": {
+        "kind": "ci",
+        "producer": "content-strategy-test-runner",
+        "machineProduced": true,
+        "observedAt": "2026-07-30T09:50:32.505Z",
+        "evidenceHash": "36394112caea9ea593bfaa2bb08dca0fdf260738470d7cc4580d06684c4ded3a"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "3534588d6f6afd83c6dd9167e1f868d530d057ce3d9509a19a66c4f06b6ba005",
+    "provenance": {
+      "kind": "ci",
+      "producer": "content-strategy-optimization-monitor",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:50:32.505Z",
+      "evidenceHash": "38d177d720f548ca8bdb78d61f9f56a92936b7fd3c580b9516a8e70a8ab223eb"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidenceHashes": [
+        "8872f427880cb5d37497fab25f8d8f6ac03309176b4c7c8704f77bb8fbd59be4",
+        "f5c1bee92b5ca016e54adfd0a644e359797c144e4b0e6a9700ff7f20c435652d",
+        "36394112caea9ea593bfaa2bb08dca0fdf260738470d7cc4580d06684c4ded3a"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "content-strategy-goal-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-07-30T09:50:32.505Z",
+      "evidenceHash": "105994d8a3b577a8250819c05ca6815522d04de0d0ccf8aa462f1a5bb901e90b"
+    }
+  }
+}

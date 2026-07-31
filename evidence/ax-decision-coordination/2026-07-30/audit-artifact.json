@@ -1,0 +1,161 @@
+{
+  "schema": "nova-ax.ax-decision-coordination-audit.v1",
+  "status": "final",
+  "generatedAt": "2026-07-30T05:28:53.976Z",
+  "scope": {
+    "companyId": "org_nova-ax",
+    "teamId": "team_ax-decision-coordination-2026",
+    "teamName": "Decision & Coordination Office",
+    "orgPath": "nova-ax/ax-decision-coordination",
+    "directiveTaskId": "task_-xLr2okwKANh3BPi",
+    "directiveId": "vdir_456e7f20-d32b-4b98-91bd-63b559377811",
+    "directiveType": "audit_required"
+  },
+  "deliverables": [
+    {
+      "type": "team-work-report",
+      "slot": "2026-07-29-am",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-Decision-and-Coordination-Office-오전.md",
+      "byteSize": 9652,
+      "sha256": "a3ddb7377c3a8df09c33c4ecc7c56b61ef3fcd18940bde0e4e09a9c444c5e9e2",
+      "modifiedAt": "2026-07-29T02:07:41.750Z",
+      "koreanCharacters": 2320,
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "team-work-report",
+      "slot": "2026-07-29-pm",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-29-Decision-and-Coordination-Office-오후.md",
+      "byteSize": 12740,
+      "sha256": "46189853240a66875db54846f860973802f0537f398b4ec8122d96cd255c7a66",
+      "modifiedAt": "2026-07-29T05:27:45.205Z",
+      "koreanCharacters": 3192,
+      "evidenceTier": "T1"
+    },
+    {
+      "type": "team-work-report",
+      "slot": "2026-07-30-am",
+      "path": "/Users/nova-ai/project/nco/REPORTS/2026-07-30-Decision-and-Coordination-Office-오전.md",
+      "byteSize": 14807,
+      "sha256": "338d895af406b08fc6935f27b960e0ae41b2359a5f10125396f5436323743aa8",
+      "modifiedAt": "2026-07-30T00:37:04.838Z",
+      "koreanCharacters": 3749,
+      "evidenceTier": "T1"
+    }
+  ],
+  "independentEvidence": [
+    {
+      "producer": "ax-decision-report-integrity-checker",
+      "kind": "independent_verifier",
+      "script": "report-integrity-check.mjs",
+      "output": "report-integrity.log",
+      "sha256": "62b694716a80d9ff2f5bb2157decee9e6ee6a82431603f7c77425eab3785d643",
+      "assertions": 22,
+      "verdict": "PASS"
+    },
+    {
+      "producer": "ax-decision-metrics-collector",
+      "kind": "ci",
+      "script": "collect-metrics.mjs",
+      "output": "metrics.json",
+      "sha256": "6e200a6219895f0ef73d162d2e1130444b88c2f7c4d2d65285c9fd998e7435ed",
+      "source": {
+        "ncoDatabase": "/Users/nova-ai/project/nco/db/nco.db",
+        "reportsDirectory": "/Users/nova-ai/project/nco/REPORTS"
+      },
+      "raw": {
+        "submittedThrough0729pm": 2,
+        "submittedNow": 3,
+        "lateSubmissions": 0,
+        "completedTasks7d": 6,
+        "failedTasks7d": 0,
+        "baselineReportBytes": 12740,
+        "currentReportBytes": 14807
+      }
+    },
+    {
+      "producer": "ax-decision-test-runner",
+      "kind": "ci",
+      "command": "npm run test:verification",
+      "output": "verification-suite.log",
+      "sha256": "7096935f807749c5f40951c9624e1403207f8652a7ccd210b949f850a1336b5b",
+      "exitCode": 0,
+      "durationMs": 8628
+    },
+    {
+      "producer": "ax-decision-optimization-monitor",
+      "kind": "monitor",
+      "output": "regression-guard.json",
+      "sha256": "25f134dfd0c2bae1fe0669fff0afb82108f5753714cd585be377630df9739dd3",
+      "passed": true,
+      "checks": [
+        {
+          "name": "work-reports-submitted",
+          "delta": 1,
+          "regressed": false,
+          "targetMet": true
+        },
+        {
+          "name": "latest-report-bytes",
+          "delta": 2067,
+          "regressed": false,
+          "targetMet": true
+        },
+        {
+          "name": "late-report-submissions",
+          "delta": 0,
+          "regressed": false,
+          "targetMet": true
+        },
+        {
+          "name": "failed-team-tasks-7d",
+          "delta": 0,
+          "regressed": false,
+          "targetMet": true
+        }
+      ]
+    },
+    {
+      "producer": "ax-decision-goal-verifier",
+      "kind": "independent_verifier",
+      "script": "goal-verifier.mjs",
+      "output": "goal-attestation.json",
+      "sha256": "04d97df4281e26b41503d173475c55cb6b8551135bc7c23a89cec33808727bd6",
+      "requirements": [
+        {
+          "id": "deliverables-directly-observed",
+          "satisfied": true,
+          "detail": "3 report files, 22 assertions, verdict PASS"
+        },
+        {
+          "id": "machine-metrics-meet-targets",
+          "satisfied": true,
+          "detail": "4 metrics from /Users/nova-ai/project/nco/db/nco.db, regression guard true"
+        },
+        {
+          "id": "verification-suite-executed",
+          "satisfied": true,
+          "detail": "exit 0, 15 unit assertions passed"
+        },
+        {
+          "id": "no-open-remediation-loop",
+          "satisfied": true,
+          "detail": "HTTP 200, 0 open loops of 0 total"
+        }
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "metricEvidenceHashes": {
+    "work-reports-submitted": "8a92ddbbf341c1bf5d2e8c9f7952418bc3758393c162d5aafba54b9be0a6bc51",
+    "latest-report-bytes": "67b91a5a8434aaf1be0db8f71217b7e14eb978abe02fc0a9bfe896ed9341cb97",
+    "late-report-submissions": "2e5bc533e2101d5f74d72384cb016f8acd87739ac3ab3a23d36c64e33e7eed7d",
+    "failed-team-tasks-7d": "73f0e1c578bd5ca438f37c503a795c3e7d5bfd7dc756e868c69a69d1ce2e3b7f"
+  },
+  "openRemediationLoops": [],
+  "ignoredByPolicy": [
+    "self-reported score",
+    "work journal",
+    "LLM narrative claims"
+  ]
+}

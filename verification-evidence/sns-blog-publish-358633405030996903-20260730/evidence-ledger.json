@@ -1,0 +1,64 @@
+{
+  "artifact": {
+    "path": "/Users/nova-ai/project/nova-ax/verification-evidence/sns-blog-publish-358633405030996903-20260730/publication-attestation.json",
+    "sha256": "b21a844ec0b098fddb39409a2c5cd6f3d3ffaa02aeefabcfe345712165524098"
+  },
+  "browser_evidence_hash": "f8ca561d41888382b0d5b56f028967757567f2cb27b0e341e021a40f498c5242",
+  "browser_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nova-ai/project/nova-ax/verification-evidence/sns-blog-publish-358633405030996903-20260730/browser_visual_inspection.py",
+    "commandHash": "69c680e30043e6f73a30e46226d0e406a20d4424bc98128c2d70b73bb7c79139",
+    "durationMs": 8512,
+    "exitCode": 0,
+    "outputBytes": 3232,
+    "outputHash": "c654a4e256b860c858eeff9b68bdf986fee98c8282d6b8be8162a68f6250e57b"
+  },
+  "built_at": "2026-07-31T01:44:33.076155+00:00",
+  "integrity_attestation_hash": "509feae8a3f94c4aa79db539ff6b2e1d8fb84582a756ca98641fd5cf92412308",
+  "kpis": [
+    {
+      "baseline": 3,
+      "current": 0,
+      "delta_toward_target": 3,
+      "direction": "lower_is_better",
+      "name": "retracted_earnings_claim_occurrences",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 0,
+      "target_met": true,
+      "unit": "occurrences"
+    },
+    {
+      "baseline": 5735,
+      "current": 17657,
+      "delta_toward_target": 11922,
+      "direction": "higher_is_better",
+      "name": "manuscript_visible_characters",
+      "regressed": false,
+      "surface": "blogger_api_manuscript",
+      "target": 1200,
+      "target_met": true,
+      "unit": "characters"
+    }
+  ],
+  "measurement_evidence_hash": "560a8ec5eaeda42f281e663dcf9c64dd0180d2546d8fa23f22a8de00d608acf8",
+  "probe_run": {
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nova-ai/project/nova-ax/verification-evidence/sns-blog-publish-358633405030996903-20260730/live_publication_probe.py",
+    "commandHash": "a5adcf989d851d69374810bd3deed82b08fe260a4fd2c280be401ef070e3da42",
+    "durationMs": 938,
+    "exitCode": 0,
+    "outputBytes": 3318,
+    "outputHash": "4aedcaa5e850ea7d80fdcc9f16da13b2b75078b0f56c49ec040d1a7dc9c483fa"
+  },
+  "regression_guard_hash": "b0b50703f33b1903e25e11856f7228d13a2b910a842d4c431254662ecce152f1",
+  "requirement_ids": [
+    "req-sns-publish-live-http-200",
+    "req-sns-publish-title-matches-current-manuscript",
+    "req-sns-publish-content-substantial",
+    "req-sns-publish-no-draft-marker-or-noindex",
+    "req-sns-publish-retracted-claim-absent-from-public-surface",
+    "req-sns-publish-rendered-surface-verified-in-browser"
+  ],
+  "requirements_hash": "2fa46fc001bb11db4d7d5949be8f8dfe4a43b81458aa60b1cc3197c1aa2cd8a6",
+  "screenshot_hash": "4b2482016de54c8339a5aa8ab89f8edc1fbe8d66bdab85b4691f18a49e62b967",
+  "ui_classification_hash": "8215f49ca306e0dd0581732c9f8d645676390ad9c152a8e87f50520762cc2ff5"
+}

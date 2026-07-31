@@ -1,0 +1,44 @@
+{
+  "producer": "kd-qh-audit3-test-runner",
+  "evidenceKind": "ci",
+  "machineProduced": true,
+  "observedAt": "2026-07-30T10:51:03.854Z",
+  "testRuns": [
+    {
+      "name": "kd-qh-deliverable-nonempty",
+      "exitCode": 0,
+      "durationMs": 14,
+      "command": "test every team deliverable is present and non-empty",
+      "commandHash": "f17079af007c9eb0ba0641be5f39628ec262afb7e5a62e7a9d0425c19b339c39",
+      "outputHash": "849d30357b623d7407c96cc81af223c45bd3ae81e4d1b1f0d6bc997e0af1a0fb",
+      "logFile": "kd-qh-deliverable-nonempty.log"
+    },
+    {
+      "name": "kd-qh-hook-dedup-regression",
+      "exitCode": 0,
+      "durationMs": 112,
+      "command": "test no UserPromptSubmit hook is registered both standalone and via the dispatcher",
+      "commandHash": "a1f1492aea8a6b88f3258ced573f1baafb1b2300d1dc3f0374c51bb0c27b9733",
+      "outputHash": "3cf6319a2f2d7bca9c8c5107e487131f13e0e245174abcc61e03de8aa54c9574",
+      "logFile": "kd-qh-hook-dedup-regression.log"
+    },
+    {
+      "name": "kd-qh-corpus-scan-determinism",
+      "exitCode": 0,
+      "durationMs": 441,
+      "command": "test the corpus hygiene scanner returns a byte-identical report on repeat execution",
+      "commandHash": "952fe6bb2ce6ed149d2c4a2ef870727288ad5122f2a85160ad06f21d42419903",
+      "outputHash": "56f5d49d39b5cb8e8f2600792c94b588f1399e049c332d9df853d3f4ebcd1279",
+      "logFile": "kd-qh-corpus-scan-determinism.log"
+    },
+    {
+      "name": "kd-qh-artifact-continuity",
+      "exitCode": 0,
+      "durationMs": 138,
+      "command": "test every previously certified deliverable still hashes to its certified value",
+      "commandHash": "65cac49b63c6bdf359213c4369e772f911e11677823e3ccd52a7ac4367a81f47",
+      "outputHash": "76b38c375cffd10ca5774849e5ef4f3af31e48cb831279185df97fda331e0491",
+      "logFile": "kd-qh-artifact-continuity.log"
+    }
+  ]
+}

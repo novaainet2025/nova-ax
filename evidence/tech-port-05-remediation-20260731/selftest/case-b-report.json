@@ -1,0 +1,81 @@
+{
+  "requirementId": "scope-and-loop-preflight",
+  "label": "case-b",
+  "companyId": "org_ui-inspection",
+  "teamId": "team_ui-audit-approval",
+  "selfLoopId": "vloop_6875d44c-b4ab-47fe-93a9-e6a340148188",
+  "observedAt": "2026-07-31T01:35:47.509Z",
+  "producer": "nova-ax-scope-loop-preflight",
+  "machineProduced": true,
+  "satisfied": false,
+  "checks": [
+    {
+      "id": "scope-registry-synced",
+      "passed": true,
+      "detail": "POST /api/verification/scopes/sync -> 200"
+    },
+    {
+      "id": "scope-registry-ready",
+      "passed": true,
+      "detail": "runtime.scopeRegistryReady=true lastSyncedAt=2026-07-31T01:35:47.738Z"
+    },
+    {
+      "id": "scope-registered",
+      "passed": true,
+      "detail": "scope present: total=25 approved=16 rejected=9"
+    },
+    {
+      "id": "no-blocking-open-loops",
+      "passed": false,
+      "detail": "blocking open loops: vloop_df49259e-6b53-4f6e-8fe6-b33fb1056a77(task_J4g18X1S58eCMt98_ui_approval/action_required), vloop_e21f5c26-11d4-4110-9548-0faddacdd15b(task_wh8zk8d9NjmytbAf/action_required)"
+    }
+  ],
+  "measured": {
+    "blockingOpenLoopCount": 2,
+    "openLoopCount": 3,
+    "scopeLoopCount": 5
+  },
+  "openLoops": [
+    {
+      "loopId": "vloop_6875d44c-b4ab-47fe-93a9-e6a340148188",
+      "taskId": "task_wh8zk8d9NjmytbAf",
+      "status": "action_required",
+      "actorId": "agy",
+      "currentIteration": 1
+    },
+    {
+      "loopId": "vloop_df49259e-6b53-4f6e-8fe6-b33fb1056a77",
+      "taskId": "task_J4g18X1S58eCMt98_ui_approval",
+      "status": "action_required",
+      "actorId": "designer",
+      "currentIteration": 1
+    },
+    {
+      "loopId": "vloop_e21f5c26-11d4-4110-9548-0faddacdd15b",
+      "taskId": "task_wh8zk8d9NjmytbAf",
+      "status": "action_required",
+      "actorId": "cursor-agent",
+      "currentIteration": 1
+    }
+  ],
+  "sources": [
+    {
+      "method": "POST",
+      "url": "http://127.0.0.1:6300/api/verification/scopes/sync",
+      "statusCode": 200,
+      "bodySha256": "eea95f0219c0b5016297495c89b4b7c0edbf5708dfaad0c3fe70952f275af217"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:6300/api/verification/oversight?companyId=org_ui-inspection&teamId=team_ui-audit-approval",
+      "statusCode": 200,
+      "bodySha256": "7ad23f959a6060f5869f7be308d009d8d8d4552f05473a4a30b90fdaaee91d06"
+    },
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:6300/api/verification/loops?companyId=org_ui-inspection&teamId=team_ui-audit-approval",
+      "statusCode": 200,
+      "bodySha256": "c8b89317270d1cb0bccc3e8ff6a255861b7a5420ca88bb62d9a34a11a0c36ade"
+    }
+  ]
+}

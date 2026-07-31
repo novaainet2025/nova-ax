@@ -1,0 +1,77 @@
+{
+  "schema": "nova-ax.marketing-lead-remediation-evidence.v1",
+  "status": "final",
+  "observedAt": "2026-07-30T07:54:43Z",
+  "observer": {
+    "id": "codex-code-engineer",
+    "independentFromTaskActor": true,
+    "machineProduced": true
+  },
+  "scope": {
+    "taskId": "task_6ri7yR6wsyJxciMd",
+    "companyId": "org_nova-ax",
+    "teamId": "team_marketing-lead",
+    "actorId": "cursor-agent",
+    "loopId": "vloop_2a8ad0a3-b515-46c2-8de6-25d8ccaeb388",
+    "iteration": 1,
+    "originalRunId": "vrun_fb338bf4-3928-4fe3-8f48-eeb41e4bffdd"
+  },
+  "deliverables": [
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_marketing-lead-2026-07-30.md",
+      "byteSize": 3056,
+      "sha256": "756e452926ed2a19beec657744482bf271f8043d8da358b2ade551a5e8ca49b6",
+      "observed": true
+    },
+    {
+      "path": "/Users/nova-ai/project/nco/data/team-runner/team_marketing-lead.last",
+      "byteSize": 11,
+      "sha256": "6d7d17cea48f2c4d8b89fc38afd8ef13cac9aea5caf20ac7e23b3700cd7fa86c",
+      "observed": true
+    }
+  ],
+  "verificationSuite": {
+    "command": "npm run test:verification",
+    "commandSha256": "b7d2576517a8e38d6547cd7d0efd8a453291390302adf065557974a14d87436c",
+    "exitCode": 0,
+    "durationMs": 15735.6685,
+    "outputPath": "/Users/nova-ai/project/nova-ax/evidence/org_nova-ax/team_marketing-lead/2026-07-30/verification-suite-remediation.log",
+    "outputSha256": "eb27f7da606d7108bc891cf8f88973f3621a991a011599eb406f5c3010305474",
+    "unit": {
+      "tests": 19,
+      "passed": 19,
+      "failed": 0
+    },
+    "httpScenarios": [
+      "verification-http",
+      "verification-loop-http",
+      "verification-loop-http-auto-start-off",
+      "verification-readiness-http"
+    ],
+    "sourceHashes": {
+      "src/core/verification-authority.test.ts": "2a6f83d962b1c90e5a815d54be37e00c8fb6f68cdb4a1a1bf8360ba7e61f3673",
+      "src/test-verification.ts": "65d1971cfc9119c952c38de5a089474133e782adde1902a2faa1db6dc1a041c4",
+      "src/test-verification-loop.ts": "68a225f7aae7cff0831eb792435c461e6069d5a3e04443bcb425e514855778be",
+      "src/test-verification-http.ts": "c3db3fcc219ee6ee9c12167dea35ed6e68bc622a16389e6d50ac1040d54f4c39",
+      "src/test-verification-loop-http.ts": "bbe43f5367462c40a236b459bb9d430877bc0c297d8e730bbb8124f5ac9c9fa7",
+      "src/test-verification-readiness-http.ts": "3680910187c022f1871e8e65632910dfd1400dbff793db1dabe9d893af54a50f"
+    }
+  },
+  "requirements": [
+    {
+      "id": "audit-scope-evidence",
+      "satisfied": true,
+      "evidence": [
+        "756e452926ed2a19beec657744482bf271f8043d8da358b2ade551a5e8ca49b6",
+        "6d7d17cea48f2c4d8b89fc38afd8ef13cac9aea5caf20ac7e23b3700cd7fa86c"
+      ]
+    },
+    {
+      "id": "verification-suite-passed",
+      "satisfied": true,
+      "evidence": [
+        "eb27f7da606d7108bc891cf8f88973f3621a991a011599eb406f5c3010305474"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+error: 감사 승인 조건을 충족하지 못했습니다. Nova-AX와 NCO 제출 서버가 모두 연결 불가하여 새 검증 실행 및 완료 결박을 수행할 수 없습니다.
+
+[Evidence Tier 1] SQLite 원장과 직접 HTTP 명령 출력 확인
+
+- 검증 runId: 없음 — 대상 `task_aOhQS4vg-g-Md93-`의 `verification_runs=0`
+- 기관별 판정: 6개 기관 모두 미평가 (`unknown`; 새 실행 없음)
+- receiptId: 없음 — `receipts=0`
+- 원본 작업: `reviewing`, `verificationStatus=pending`, 영수증 없음
+- 대상 작업의 artifact 레코드: 0건
+- 반시드 루프: 열린 루프 0건. 같은 회사·팀의 기존 4건은 모두 `completed`
+- 작업 보고: 회사 및 팀 보고 2건이 모두 `pending`, `submitted_at=null`
+
+직접 연결 실패 출력:
+
+```text
+curl: (7) Failed to connect to 127.0.0.1 port 6300 after 0 ms: Couldn't connect to server
+curl: (7) Failed to connect to 127.0.0.1 port 6200 after 0 ms: Couldn't connect to server
+```
+
+증거 경로:
+
+- `/Users/nova-ai/project/nco/db/nco.db`
+- `/Users/nova-ai/project/nova-ax/db/nova-ax.db`
+
+unverified/remaining:
+
+- Nova-AX `POST /api/verification/runs` 6/6 승인 및 receiptId 발급
+- 대기 중인 회사·팀 작업 보고 제출
+- NCO `POST /api/tasks/task_aOhQS4vg-g-Md93-/verification` 결박 및 완료 응답 확인

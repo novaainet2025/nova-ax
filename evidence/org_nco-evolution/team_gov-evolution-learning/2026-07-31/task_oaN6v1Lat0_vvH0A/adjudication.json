@@ -1,0 +1,319 @@
+{
+  "producer": "nco-ax-ledger-adjudication-probe",
+  "observedAt": "2026-07-31T03:12:07.619Z",
+  "subjectTask": "task_oaN6v1Lat0_vvH0A",
+  "nestedTask": "task_GvUI7HkcXw-6AszJ",
+  "companyId": "org_nco-evolution",
+  "teamId": "team_gov-evolution-learning",
+  "probes": {
+    "subject": {
+      "status": "reviewing",
+      "assignee": "ollama",
+      "teamId": "team_gov-evolution-learning",
+      "createdAt": "2026-07-31 01:04:17",
+      "updatedAt": "2026-07-31 03:09:05",
+      "completedAt": null,
+      "evidenceJson": null,
+      "verificationStatus": "pending",
+      "workReportId": "completion_audit_task_GvUI7HkcXw-6AszJ",
+      "responseChars": 1517,
+      "responseSha256": "cb6eb45f736cfae1b470a98a088b870e71b6a85b27109dac5cd3d5ae2ecd885e"
+    },
+    "nested": {
+      "id": "task_GvUI7HkcXw-6AszJ",
+      "status": "reviewing",
+      "assignee": "ollama",
+      "teamId": "team_gov-evolution-learning",
+      "responseChars": 950,
+      "evidenceJson": null,
+      "metadata": {
+        "projectDir": "/Users/nova-ai/project/nco",
+        "allowProviderFailover": true,
+        "organizationId": "org_nco-evolution",
+        "teamId": "team_gov-evolution-learning",
+        "workReportId": "completion_audit_task_5qJo8TXshKPOFxo_",
+        "workflowRunId": "wfr_ICedAF0zTlKvuEyD",
+        "workflowStage": "implementation",
+        "organizationAuditRequired": true,
+        "companyId": "org_nco-evolution",
+        "auditPriority": 10,
+        "requestedProvider": "opencode",
+        "promptGate": {
+          "score": 100
+        },
+        "attemptedAgents": [
+          "opencode",
+          "ollama"
+        ],
+        "reassignedFrom": "opencode",
+        "verificationStatus": "pending",
+        "verificationAuditQueuedAt": "2026-07-31T03:09:05.146Z"
+      },
+      "createdAt": "2026-07-30 19:05:23",
+      "updatedAt": "2026-07-31 03:09:05",
+      "completedAt": null
+    },
+    "claimedEvidence": {
+      "relativePath": "evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json",
+      "absolutePath": "/Users/nova-ai/project/nova-ax/evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json",
+      "exists": true,
+      "bytes": 18179,
+      "mtimeMs": 1785411123662.0374,
+      "mtimeIso": "2026-07-30T11:32:03.662Z",
+      "sha256": "36a491cb583743ed89b244e881337ebc005240995e5974446497502889479e90",
+      "parsedKeys": [
+        "runId",
+        "receiptId",
+        "decision",
+        "passedInstitutions",
+        "institutionResults",
+        "failures",
+        "loopStatus",
+        "auditCompletedAt",
+        "scope",
+        "commandOutputs",
+        "verificationRun",
+        "remediationLoop",
+        "completionEvent",
+        "artifactPath",
+        "artifactSha256",
+        "testExitCode",
+        "evidencePaths",
+        "oversightAfter"
+      ],
+      "parsedRunId": "vrun_e0e627e6-1c3f-4df2-8e24-7fe502540cb9",
+      "parsedReceiptId": "vrcpt_68449f5f-7c37-4b31-917a-7d55373e7c03",
+      "parsedStatus": "approved"
+    },
+    "learningEventsSchema": {
+      "columns": [
+        "id",
+        "agent_id",
+        "event_type",
+        "pattern",
+        "context",
+        "auto_applied",
+        "created_at"
+      ],
+      "hasEvidenceJson": false
+    },
+    "learningEventsForNested": [
+      {
+        "id": 5125,
+        "agent_id": "opencode",
+        "event_type": "failover_dispatch",
+        "pattern": "failure-pattern: agent reported error",
+        "ctx": "{\"taskId\":\"task_GvUI7HkcXw-6AszJ\",\"sourceTaskId\":\"task_2BFRzoJ8fEmGThnD\",\"fromAgent\":\"codex\",\"toAgent\":\"opencode\",\"retryCount\":1}",
+        "created_at": "2026-07-30 19:05:24"
+      }
+    ],
+    "axRunsSubject": [],
+    "axRunsNested": [],
+    "axOpenLoopsTeam": 0,
+    "teamCounts": {
+      "total": 64,
+      "completed": 31,
+      "failed": 16,
+      "reviewing": 7
+    },
+    "subjectClaimsText": {
+      "claimsNoRunId": true,
+      "claims0of6": true,
+      "claimsEvidenceMissing": true,
+      "claimsLearningNoEvidence": true,
+      "claimsOpenLoopNone": true,
+      "claimsPriorSuccess0Zba": true
+    }
+  },
+  "assertions": [
+    {
+      "id": "C01",
+      "claim": "대상이 인용한 증거 경로 evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json 은 미생성이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "exists": true,
+        "bytes": 18179,
+        "mtimeIso": "2026-07-30T11:32:03.662Z",
+        "sha256": "36a491cb583743ed89b244e881337ebc005240995e5974446497502889479e90",
+        "subjectCreatedAt": "2026-07-31 01:04:17",
+        "rationale": "대상 작업 생성(2026-07-31 01:04:17) 이전에 파일이 이미 존재(mtime 확인). '미생성' 주장은 파일시스템 지상 진실과 충돌한다."
+      }
+    },
+    {
+      "id": "C02",
+      "claim": "task_oaN6v1Lat0_vvH0A에 대한 Nova-AX verification_runs 행이 없다 (runId 없음)",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [],
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C03",
+      "claim": "task_GvUI7HkcXw-6AszJ에 대한 Nova-AX verification_runs 행이 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "runs": [],
+        "source": "nova-ax.db verification_runs"
+      }
+    },
+    {
+      "id": "C04",
+      "claim": "열린 remediation loop가 없다",
+      "verdict": "upheld",
+      "evidence": {
+        "openLoopsTeam": 0,
+        "openLoopsSubject": 0,
+        "source": "nova-ax.db verification_loops"
+      }
+    },
+    {
+      "id": "C05",
+      "claim": "task_GvUI7HkcXw-6AszJ의 learning_event_evidence 에서 evidence_json=없음",
+      "verdict": "contradicted",
+      "evidence": {
+        "schemaHasEvidenceJson": false,
+        "columns": [
+          "id",
+          "agent_id",
+          "event_type",
+          "pattern",
+          "context",
+          "auto_applied",
+          "created_at"
+        ],
+        "nestedEventCount": 1,
+        "nestedEvents": [
+          {
+            "id": 5125,
+            "agent_id": "opencode",
+            "event_type": "failover_dispatch",
+            "pattern": "failure-pattern: agent reported error",
+            "ctx": "{\"taskId\":\"task_GvUI7HkcXw-6AszJ\",\"sourceTaskId\":\"task_2BFRzoJ8fEmGThnD\",\"fromAgent\":\"codex\",\"toAgent\":\"opencode\",\"retryCount\":1}",
+            "created_at": "2026-07-30 19:05:24"
+          }
+        ],
+        "rationale": "learning_events 테이블에 evidence_json 컬럼이 없다. 대상은 존재하지 않는 컬럼 값을 '없음'으로 보고했다 — 스키마 오인용."
+      }
+    },
+    {
+      "id": "C06",
+      "claim": "task_oaN6v1Lat0_vvH0A status=reviewing 이고 verificationStatus=pending 이며 completed_at=null",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "verificationStatus": "pending",
+        "completedAt": null
+      }
+    },
+    {
+      "id": "C07",
+      "claim": "task_GvUI7HkcXw-6AszJ 는 여전히 reviewing / 미완료이다",
+      "verdict": "upheld",
+      "evidence": {
+        "status": "reviewing",
+        "completedAt": null,
+        "evidenceJson": null
+      }
+    },
+    {
+      "id": "C08",
+      "claim": "과거 성공 사례 task_0ZbaZuOBNf5AtTxz 는 승인 run·receipt이 실재한다",
+      "verdict": "upheld",
+      "evidence": {
+        "approvedRuns": [
+          {
+            "id": "vrun_c58e625e-49d0-41ca-bc2c-366640baebae",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "nova-ax-gov-evolution-learning-auditor",
+            "created_at": "2026-07-30T21:37:50.921Z"
+          },
+          {
+            "id": "vrun_9359d650-304b-471a-8f8b-63cfc22bbf89",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "antigravity",
+            "created_at": "2026-07-30T23:19:04.992Z"
+          }
+        ],
+        "receipts": [
+          {
+            "id": "vrcpt_a09787d8-66a8-4ef4-a18a-83a97f5bbd92",
+            "actor_id": "nova-ax-gov-evolution-learning-auditor",
+            "issued_at": "2026-07-30T21:37:50.921Z"
+          },
+          {
+            "id": "vrcpt_985957ad-79ed-45f4-9f55-bc09dc586249",
+            "actor_id": "antigravity",
+            "issued_at": "2026-07-30T23:19:04.992Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "claim": "기관별 0/6 실패는 증거 파일 미생성 때문이다",
+      "verdict": "contradicted",
+      "evidence": {
+        "evidenceFileExists": true,
+        "subjectRuns": 0,
+        "rationale": "증거 파일은 존재한다. 실제 실패 원인은 파일 부재가 아니라 POST /api/verification/runs 미제출(verification_runs=0)이다. 원인 귀속이 틀렸다."
+      }
+    },
+    {
+      "id": "C10",
+      "claim": "workReportId=completion_audit_task_GvUI7HkcXw-6AszJ 가 metadata에 기록되어 있다",
+      "verdict": "upheld",
+      "evidence": {
+        "workReportId": "completion_audit_task_GvUI7HkcXw-6AszJ"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "title": "실재하는 증거 파일을 '미생성'으로 오판정했다",
+      "detail": "경로 evidence/org_nco-evolution/team_gov-evolution-learning/2026-07-30/audit-result.json 은 bytes=18179, mtime=2026-07-30T11:32:03.662Z, sha256=36a491cb583743ed89b244e881337ebc005240995e5974446497502889479e90 로 존재한다. 대상 생성(2026-07-31 01:04:17)보다 이른 mtime이다. 파일 존재 여부를 파일시스템으로 확인하지 않고 미생성으로 보고했다.",
+      "assertionRefs": [
+        "C01",
+        "C09"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "존재하지 않는 learning_events.evidence_json 컬럼을 근거로 삼았다",
+      "detail": "pragma table_info(learning_events)=[id, agent_id, event_type, pattern, context, auto_applied, created_at]. evidence_json 컬럼이 없는데도 'evidence_json=없음'을 실패 원인으로 적시했다. 관련 learning_events 행은 1건이며 모두 failover_dispatch 등 실제 이벤트 타입을 가진다.",
+      "assertionRefs": [
+        "C05"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "0/6의 원인을 증거 파일 부재로 귀속했으나 실제 원인은 미제출이다",
+      "detail": "task_oaN6v1Lat0_vvH0A의 verification_runs=0, task_GvUI7HkcXw-6AszJ의 verification_runs=0. 인용된 audit-result.json은 존재하지만 이번 대상 task_id로 제출된 적이 없다. 감사 통과에는 해당 taskId로 POST /api/verification/runs 가 필요하다.",
+      "assertionRefs": [
+        "C02",
+        "C03",
+        "C09"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "원본·중첩 감사 작업이 모두 reviewing/pending으로 남아 완료 결박이 없다",
+      "detail": "task_oaN6v1Lat0_vvH0A: status=reviewing, verificationStatus=pending; task_GvUI7HkcXw-6AszJ: status=reviewing. 둘 다 completed_at=null, evidence_json=null. 6/6 영수증 결박이 필요하다.",
+      "assertionRefs": [
+        "C06",
+        "C07"
+      ]
+    }
+  ],
+  "totals": {
+    "assertions": 10,
+    "upheld": 7,
+    "contradicted": 3,
+    "unadjudicated": 0,
+    "findings": 4,
+    "findingsUnrecorded": 0
+  }
+}

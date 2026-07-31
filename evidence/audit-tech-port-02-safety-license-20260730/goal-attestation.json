@@ -1,0 +1,64 @@
+{
+  "monitor": "acceptance-monitor",
+  "observedAt": "2026-07-30T09:35:39.699Z",
+  "verdict": "PASS",
+  "artifactHashReproducible": true,
+  "evidenceHashes": {
+    "artifact": "ae682ec3d3f0d8d5c17a5f9083338258cb13eef0e9b2fe3792d73ab976385c90",
+    "claim": "036531369c5bd9d94e56a6973430c79060c1cfd07096472b417e94de9f19c200",
+    "negative": "5a53be593802c2f2c10fed39580c3a0ba1d506058ac4c9b8d6587738bd425988",
+    "metrics": "c37ae611df8edf9eec1a19ab950e4e22225924e37ca3b5564c7674383b37b64b",
+    "regression": "9b1d08adeb821e3d7afde5cc932e58bd7018bafcf9bb3746bfdcf9128f0f885c",
+    "inventory": "a463d10e0a9aff80b7b6c9e87faef0a01dbabdf1998aa4edcf9fde7e34cf34cf",
+    "integrity": "e6efe64d2b197e7aedd58297372f9fbe258f789f0b00001419eab469493372d3",
+    "baseline": "8702ae3c21cffe6a5f95b63d651291c9df0bad456a0513a1db463a1b38a24677"
+  },
+  "requirements": [
+    {
+      "id": "collect-in-scope-work-results",
+      "condition": true,
+      "detail": "Team task and work-report figures re-derive from NCO database.",
+      "evidenceHashes": [
+        "ae682ec3d3f0d8d5c17a5f9083338258cb13eef0e9b2fe3792d73ab976385c90",
+        "036531369c5bd9d94e56a6973430c79060c1cfd07096472b417e94de9f19c200"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "preserve-safety-license-deliverables",
+      "condition": true,
+      "detail": "Safety/license artifacts inventoried; no deliverable loss or hash drift.",
+      "evidenceHashes": [
+        "a463d10e0a9aff80b7b6c9e87faef0a01dbabdf1998aa4edcf9fde7e34cf34cf",
+        "8702ae3c21cffe6a5f95b63d651291c9df0bad456a0513a1db463a1b38a24677"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "safety-license-operational-kpis-met",
+      "condition": true,
+      "detail": "Task volume, work-report submission, deliverable preservation meet targets.",
+      "evidenceHashes": [
+        "c37ae611df8edf9eec1a19ab950e4e22225924e37ca3b5564c7674383b37b64b"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    },
+    {
+      "id": "independent-machine-evidence-only",
+      "condition": true,
+      "detail": "Verifier rejects falsified figures; artifact digest agrees across tools.",
+      "evidenceHashes": [
+        "9b1d08adeb821e3d7afde5cc932e58bd7018bafcf9bb3746bfdcf9128f0f885c",
+        "5a53be593802c2f2c10fed39580c3a0ba1d506058ac4c9b8d6587738bd425988",
+        "e6efe64d2b197e7aedd58297372f9fbe258f789f0b00001419eab469493372d3",
+        "ae682ec3d3f0d8d5c17a5f9083338258cb13eef0e9b2fe3792d73ab976385c90"
+      ],
+      "satisfied": true,
+      "allEvidenceReproducible": true
+    }
+  ],
+  "unmet": []
+}

@@ -1,0 +1,102 @@
+{
+  "submittedAt": "2026-07-31T01:36:35.041Z",
+  "scope": {
+    "TASK_ID": "task_1Uvs1cwmZdVne4KJ",
+    "COMPANY_ID": "org_technology-porting",
+    "TEAM_ID": "team_tech-port-07-value-gate-report",
+    "ACTOR_ID": "claude-code"
+  },
+  "scopeSync": {
+    "httpStatus": 200,
+    "body": {
+      "synced": 102,
+      "active": 101
+    }
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_53947f99-8b67-4fe2-b600-c9a4fa464398",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_9365e460-8dee-4891-a80b-caabf8581e98",
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 409,
+    "body": {
+      "error": "task_does_not_require_organization_audit"
+    }
+  },
+  "directConsumption": {
+    "eventId": "ax-scope-audit-tech-port-07-claude:task_1Uvs1cwmZdVne4KJ:1785461801919",
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "ax-scope-audit-tech-port-07-claude:task_1Uvs1cwmZdVne4KJ:1785461801919",
+      "status": "task_complete"
+    }
+  },
+  "oversightAfter": {
+    "totals": {
+      "total": 11,
+      "approved": 7,
+      "rejected": 4,
+      "pending": 0,
+      "consumedReceipts": 7,
+      "activeScopes": 1,
+      "compliantScopes": 0,
+      "unverifiedScopes": 1,
+      "failedScopes": 1,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 2,
+      "dispatchedDirectives": 6,
+      "completedDirectives": 1,
+      "cancelledDirectives": 0
+    },
+    "unverifiedScopeQueue": [
+      {
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-07-value-gate-report",
+        "teamName": "07 Value Gate Report",
+        "scopeType": "team",
+        "latestStatus": "rejected",
+        "unresolvedFailures": 1,
+        "lastSeenAt": "2026-07-31T01:36:37.913Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "producer": "nco-db-metrics-collector-node",
+  "observedAt": "2026-07-30T11:41:47.291Z",
+  "team": "team_gov-command-incident",
+  "companyId": "org_nco-command",
+  "groundTruthSources": [
+    "/Users/nova-ai/project/nco/db/nco.db",
+    "claim-verification.json",
+    "negative-control.json",
+    "drift-attestation.json"
+  ],
+  "rollups": {
+    "current": {
+      "anchor": "2026-07-30 05:06:07",
+      "total": 18,
+      "completed": 13,
+      "failed_like": 4,
+      "in_progress": 1,
+      "completion_pct": 72.2,
+      "reports_submitted": 8,
+      "snapshotDrift": [
+        {
+          "taskId": "task_zLuh07iEdMjtfPJH",
+          "currentStatus": "cancelled",
+          "settledAt": "2026-07-30 06:27:58"
+        }
+      ]
+    },
+    "baseline": {
+      "anchor": "2026-07-29 05:05:03",
+      "total": 14,
+      "completed": 10,
+      "failed_like": 4,
+      "in_progress": 0,
+      "completion_pct": 71.4,
+      "reports_submitted": 6,
+      "snapshotDrift": []
+    }
+  },
+  "crossImplementationChecks": 12,
+  "disagreements": [],
+  "metrics": [
+    {
+      "name": "audit-claims-verified-against-ground-truth",
+      "unit": "matched-assertions",
+      "baseline": 14,
+      "current": 73,
+      "target": 40,
+      "direction": "higher_is_better",
+      "sampleSize": 73,
+      "source": "claim-verification.json of both cycles",
+      "delta": 59,
+      "targetMet": true,
+      "regression": false
+    },
+    {
+      "name": "audit-claim-mismatches",
+      "unit": "unmatched-assertions",
+      "baseline": 0,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 73,
+      "source": "claim-verification.json of both cycles",
+      "delta": 0,
+      "targetMet": true,
+      "regression": false
+    },
+    {
+      "name": "verifier-mutation-detection-cases",
+      "unit": "cases-behaving-correctly",
+      "baseline": 7,
+      "current": 12,
+      "target": 12,
+      "direction": "higher_is_better",
+      "sampleSize": 12,
+      "source": "negative-control.json of both cycles",
+      "delta": 5,
+      "targetMet": true,
+      "regression": false
+    },
+    {
+      "name": "cross-implementation-rollup-agreements",
+      "unit": "fields-agreed-across-implementations",
+      "baseline": 0,
+      "current": 12,
+      "target": 12,
+      "direction": "higher_is_better",
+      "sampleSize": 12,
+      "source": "python verifier vs sqlite3 CLI vs this node collector; previous cycle ran no second implementation",
+      "delta": 12,
+      "targetMet": true,
+      "regression": false
+    }
+  ],
+  "failures": [],
+  "verdict": "PASS"
+}
+
+sha256(metrics.json)=e7eb0954afcaae22dcfe538ecabc79d3b29a27e5cf5d222ef2fa0110c96a2349
