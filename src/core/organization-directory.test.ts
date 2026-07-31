@@ -27,6 +27,7 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     status: "idle",
   }];
   const calls: Array<{ method: string; path: string }> = [];
+  const providerPolicies = new Map<string, Record<string, unknown>>();
 
   const fakeFetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === "string" ? input : input instanceof URL ? input : input.url);
@@ -39,6 +40,27 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     }
     if (method === "GET" && url.pathname === "/api/teams") {
       return Response.json({ teams });
+    }
+    if (method === "PUT" && url.pathname.endsWith("/provider-policy")) {
+      providerPolicies.set(url.pathname, body);
+      return Response.json({ policy: { policy: body, version: 1 } });
+    }
+    if (method === "GET" && url.pathname.endsWith("/provider-policy")) {
+      const policy = providerPolicies.get(url.pathname);
+      return policy
+        ? Response.json({ policy: { policy, version: 1 } })
+        : Response.json({ error: "not found" }, { status: 404 });
+    }
+    if (method === "GET" && url.pathname.endsWith("/provider-assignment")) {
+      const policyPath = url.pathname.replace(/\/provider-assignment$/, "/provider-policy");
+      return providerPolicies.has(policyPath)
+        ? Response.json({ assignment: {
+          assignmentId: `assignment:${url.pathname}`,
+          status: "assigned",
+          primaryProviderId: "pc-local-provider",
+          providerIds: ["pc-local-provider"],
+        } })
+        : Response.json({ error: "not found" }, { status: 404 });
     }
     if (method === "PATCH" && url.pathname.startsWith("/api/organizations/")) {
       const id = url.pathname.split("/").at(-1);
@@ -108,6 +130,15 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
       ?.teams.map((team) => team.name),
     UI_INSPECTION_TEAM_DEFINITIONS.map((team) => team.name),
   );
+  assert.ok(UI_INSPECTION_TEAM_DEFINITIONS.every(
+    (definition) => !("lead" in definition) && !("members" in definition),
+  ));
+  assert.ok(teams
+    .filter((team) => team.organizationId === UI_INSPECTION_ORGANIZATION_ID)
+    .every((team) => team.lead === null && (team.members ?? []).length === 0));
+  assert.ok(first
+    .find((organization) => organization.id === UI_INSPECTION_ORGANIZATION_ID)
+    ?.teams.every((team) => team.providerAssignmentStale === false));
 
   const createsBefore = calls.filter((call) => call.method === "POST").length;
   const second = await ensureKoreanUiInspectionDirectory("http://nco.test", fakeFetch);
@@ -116,4 +147,5 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     second.find((organization) => organization.id === UI_INSPECTION_ORGANIZATION_ID)?.teams.length,
     UI_INSPECTION_TEAM_DEFINITIONS.length,
   );
+  assert.equal(providerPolicies.size, UI_INSPECTION_TEAM_DEFINITIONS.length + 1);
 });

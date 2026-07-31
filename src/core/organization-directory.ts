@@ -33,14 +33,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "기능·정보구조 설계팀",
     description: "요구 기능, 사용자 흐름, 화면 상태, 정보구조와 오류·복구 동작 설계",
     color: "#38bdf8",
-    lead: "codex",
+    providerPolicy: {
+      requiredCapabilities: ["design"],
+      preferredCapabilities: ["architecture", "analysis"],
+      preferredRoles: ["Architect", "Engineer"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "구현 전에 기능 요구사항을 화면·상태·전환·오류·복구 흐름으로 설계한다. "
       + "설계 산출물에는 정상·빈 상태·로딩·실패·권한 차단과 완료 기준을 포함한다.",
-    members: [
-      { type: "provider", ref: "codex" },
-      { type: "provider", ref: "opencode" },
-    ],
   },
   {
     id: UI_VISUAL_DESIGN_TEAM_ID,
@@ -48,14 +51,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "UI·비주얼 시스템 설계팀",
     description: "컴포넌트, 레이아웃, 타이포그래피, 색상, 반응형 디자인 시스템 설계",
     color: "#c084fc",
-    lead: "cursor-agent",
+    providerPolicy: {
+      requiredCapabilities: ["visual"],
+      preferredCapabilities: ["ui-ux", "design"],
+      preferredRoles: ["Designer", "Reviewer"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "기능 구조를 일관된 컴포넌트와 시각 계층으로 변환하고 데스크톱·모바일 반응형 규칙, "
       + "타이포그래피, 색상, 간격과 상태 표현을 설계한다.",
-    members: [
-      { type: "provider", ref: "cursor-agent" },
-      { type: "provider", ref: "codex" },
-    ],
   },
   {
     id: UI_UX_DESIGN_TEAM_ID,
@@ -63,14 +69,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "UX·사용성 설계팀",
     description: "사용자 목표, 탐색 비용, 피드백, 오류 예방과 학습 용이성 설계",
     color: "#fb7185",
-    lead: "cursor-agent",
+    providerPolicy: {
+      requiredCapabilities: ["ui-ux"],
+      preferredCapabilities: ["analysis", "design"],
+      preferredRoles: ["Designer", "Reviewer"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "사용자가 최소한의 인지 부하로 목표를 완료하도록 탐색, 문구, 피드백, 오류 예방과 "
       + "복구 흐름을 설계하고 사용성 확인 기준을 정의한다.",
-    members: [
-      { type: "provider", ref: "cursor-agent" },
-      { type: "provider", ref: "claude-code" },
-    ],
   },
   {
     id: UI_AX_DESIGN_TEAM_ID,
@@ -78,14 +87,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "AX·에이전트 경험 설계팀",
     description: "AI 에이전트의 작업 상태, 권한, 진행, 실패, 재시도와 인계 경험 설계",
     color: "#34d399",
-    lead: "hermes",
+    providerPolicy: {
+      requiredCapabilities: ["tool-use"],
+      preferredCapabilities: ["function-calling", "reasoning"],
+      preferredRoles: ["ToolUser", "Designer"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 "
       + "사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.",
-    members: [
-      { type: "provider", ref: "hermes" },
-      { type: "provider", ref: "agy" },
-    ],
   },
   {
     id: UI_AI_INTERACTION_DESIGN_TEAM_ID,
@@ -93,14 +105,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "AI 상호작용 설계팀",
     description: "AI 입력·출력, 근거, 불확실성, 안전 경계와 사람 승인 인터페이스 설계",
     color: "#60a5fa",
-    lead: "claude-code",
+    providerPolicy: {
+      requiredCapabilities: ["analysis"],
+      preferredCapabilities: ["security", "reasoning"],
+      preferredRoles: ["Commander", "Architect"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "AI의 능력과 한계를 명확히 드러내고 프롬프트 입력, 생성 결과, 근거, 불확실성, "
       + "안전 경계와 사람 승인·수정 흐름을 설계한다.",
-    members: [
-      { type: "provider", ref: "claude-code" },
-      { type: "provider", ref: "ollama" },
-    ],
   },
   {
     id: UI_E2E_TEAM_ID,
@@ -108,14 +123,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "기능 E2E 확인팀",
     description: "Playwright 실제 브라우저 기능·상태·핵심 사용자 흐름과 콘솔 오류 검사",
     color: "#22d3ee",
-    lead: "codex",
+    providerPolicy: {
+      requiredCapabilities: ["testing"],
+      preferredCapabilities: ["verification", "code"],
+      preferredRoles: ["Engineer", "Reviewer"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "실제 브라우저에서 스냅샷 후 핵심 흐름을 수행하고 trace·스크린샷·콘솔 오류 증거를 남긴다. "
       + "자기 결과를 최종 승인하지 않는다.",
-    members: [
-      { type: "provider", ref: "codex" },
-      { type: "provider", ref: "opencode" },
-    ],
   },
   {
     id: UI_VISUAL_REGRESSION_TEAM_ID,
@@ -123,14 +141,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "가독성·디자인 검사팀",
     description: "데스크톱·모바일 가독성, 시각 계층, 한글 잘림, 겹침과 디자인 회귀 검사",
     color: "#a78bfa",
-    lead: "cursor-agent",
+    providerPolicy: {
+      requiredCapabilities: ["visual"],
+      preferredCapabilities: ["bug-detection", "review"],
+      preferredRoles: ["Reviewer", "Designer"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "데스크톱과 모바일 뷰포트에서 한글 회사·팀명 잘림, 겹침, 오버플로, 대비와 회귀를 "
       + "스크린샷으로 비교한다.",
-    members: [
-      { type: "provider", ref: "cursor-agent" },
-      { type: "provider", ref: "claude-code" },
-    ],
   },
   {
     id: UI_ACCESSIBILITY_TEAM_ID,
@@ -138,14 +159,17 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "접근성·사용성 검사팀",
     description: "키보드 탐색, 의미 구조, 상태 전달, 사용성 휴리스틱과 접근성 검사",
     color: "#f59e0b",
-    lead: "hermes",
+    providerPolicy: {
+      requiredCapabilities: ["analysis"],
+      preferredCapabilities: ["review", "bug-detection"],
+      preferredRoles: ["Reviewer", "ToolUser"],
+      minimumCandidates: 1,
+      assignmentSize: 2,
+      fallback: "relax-preferences",
+    },
     charter:
       "키보드 전용 탐색, 의미 구조, 포커스, 상태 전달, 색 대비와 읽기 순서를 검사하고 "
       + "재현 가능한 실패 증거를 남긴다.",
-    members: [
-      { type: "provider", ref: "hermes" },
-      { type: "provider", ref: "cursor-agent" },
-    ],
   },
   {
     id: UI_AUDIT_APPROVAL_TEAM_ID,
@@ -153,17 +177,28 @@ export const UI_INSPECTION_TEAM_DEFINITIONS = [
     name: "UI 독립 감사 승인팀",
     description: "설계·기능·가독성·디자인·사용성 증거 교차검토와 6/6 최종 승인 전담",
     color: "#22c55e",
-    lead: "claude-code",
+    providerPolicy: {
+      requiredCapabilities: ["review"],
+      preferredCapabilities: ["security", "verification", "validation"],
+      preferredRoles: ["Reviewer", "Commander"],
+      minimumCandidates: 1,
+      assignmentSize: 3,
+      fallback: "strict",
+    },
     charter:
       "설계·실행팀과 분리된 독립 승인팀이다. 기능·UI·UX·AX·AI 설계와 E2E·시각·접근성 증거를 "
       + "교차검토하고 Nova-AX 6/6 영수증 소비 전에는 통과시키지 않는다.",
-    members: [
-      { type: "provider", ref: "claude-code" },
-      { type: "provider", ref: "cursor-agent" },
-      { type: "provider", ref: "ollama" },
-    ],
   },
 ] as const;
+
+export const UI_INSPECTION_ORGANIZATION_PROVIDER_POLICY = {
+  requiredCapabilities: ["architecture"],
+  preferredCapabilities: ["design", "analysis"],
+  preferredRoles: ["Architect", "Commander"],
+  minimumCandidates: 1,
+  assignmentSize: 2,
+  fallback: "relax-preferences",
+} as const;
 
 export interface OrganizationDirectoryTeam {
   id: string;
@@ -175,6 +210,10 @@ export interface OrganizationDirectoryTeam {
   isActive: boolean;
   isAlwaysOn: boolean;
   status: string;
+  providerPolicy: Record<string, unknown> | null;
+  providerAssignment: Record<string, unknown> | null;
+  providerAssignmentStale: boolean;
+  legacyProviderHints: { lead: string | null; members: string[] };
 }
 
 export interface OrganizationDirectoryEntry {
@@ -184,6 +223,10 @@ export interface OrganizationDirectoryEntry {
   isActive: boolean;
   isAlwaysOn: boolean;
   teams: OrganizationDirectoryTeam[];
+  providerPolicy: Record<string, unknown> | null;
+  providerAssignment: Record<string, unknown> | null;
+  providerAssignmentStale: boolean;
+  legacyProviderHints: { manager: string | null };
 }
 
 type FetchLike = typeof fetch;
@@ -231,6 +274,31 @@ async function patchJson(
   });
 }
 
+interface ProviderDirectoryState {
+  policy: Record<string, unknown> | null;
+  assignment: Record<string, unknown> | null;
+  stale: boolean;
+}
+
+async function loadProviderDirectoryState(
+  fetcher: FetchLike,
+  baseUrl: string,
+  plural: "organizations" | "teams",
+  id: string,
+): Promise<ProviderDirectoryState> {
+  const [policyResult, assignmentResult] = await Promise.all([
+    requestJson(fetcher, baseUrl, `/api/${plural}/${id}/provider-policy`, undefined, [404]),
+    requestJson(fetcher, baseUrl, `/api/${plural}/${id}/provider-assignment`, undefined, [404, 409]),
+  ]);
+  const policyRecord = policyResult.status === 200 ? policyResult.body?.policy : null;
+  const assignment = assignmentResult.body?.assignment ?? null;
+  return {
+    policy: policyRecord?.policy ?? policyRecord ?? null,
+    assignment,
+    stale: assignmentResult.status === 409 || assignment?.status !== "assigned",
+  };
+}
+
 export async function loadOrganizationDirectory(
   baseUrl: string,
   fetcher: FetchLike = fetch,
@@ -248,14 +316,30 @@ export async function loadOrganizationDirectory(
     UI_INSPECTION_TEAM_DEFINITIONS.map((definition, index) => [definition.id, index]),
   );
 
-  return organizations
-    .filter((organization: any) => trackedIds.has(organization.id))
+  const selectedOrganizations = organizations
+    .filter((organization: any) => trackedIds.has(organization.id));
+  const organizationStates = new Map<string, ProviderDirectoryState>();
+  const teamStates = new Map<string, ProviderDirectoryState>();
+  await Promise.all(selectedOrganizations.flatMap((organization: any) => [
+    loadProviderDirectoryState(fetcher, baseUrl, "organizations", organization.id)
+      .then((state) => organizationStates.set(organization.id, state)),
+    ...teams
+      .filter((team: any) => team.organizationId === organization.id)
+      .map((team: any) => loadProviderDirectoryState(fetcher, baseUrl, "teams", team.id)
+        .then((state) => teamStates.set(team.id, state))),
+  ]));
+
+  return selectedOrganizations
     .map((organization: any) => ({
       id: organization.id,
       name: organization.name,
       manager: organization.manager ?? null,
       isActive: organization.isActive !== false,
       isAlwaysOn: organization.isAlwaysOn !== false,
+      providerPolicy: organizationStates.get(organization.id)?.policy ?? null,
+      providerAssignment: organizationStates.get(organization.id)?.assignment ?? null,
+      providerAssignmentStale: organizationStates.get(organization.id)?.stale ?? true,
+      legacyProviderHints: { manager: organization.manager ?? null },
       teams: teams
         .filter((team: any) => team.organizationId === organization.id)
         .map((team: any) => ({
@@ -268,6 +352,17 @@ export async function loadOrganizationDirectory(
           isActive: team.isActive !== false,
           isAlwaysOn: team.isAlwaysOn !== false,
           status: typeof team.status === "string" ? team.status : "idle",
+          providerPolicy: teamStates.get(team.id)?.policy ?? null,
+          providerAssignment: teamStates.get(team.id)?.assignment ?? null,
+          providerAssignmentStale: teamStates.get(team.id)?.stale ?? true,
+          legacyProviderHints: {
+            lead: team.lead ?? null,
+            members: Array.isArray(team.members)
+              ? team.members
+                .filter((member: any) => member?.type === "provider")
+                .map((member: any) => String(member.ref))
+              : [],
+          },
         }))
         .sort((left: OrganizationDirectoryTeam, right: OrganizationDirectoryTeam) => {
           if (organization.id !== UI_INSPECTION_ORGANIZATION_ID) return 0;
@@ -336,6 +431,15 @@ export async function ensureKoreanUiInspectionDirectory(
       }),
     }, [409]);
   }
+  await requestJson(
+    fetcher,
+    baseUrl,
+    `/api/organizations/${UI_INSPECTION_ORGANIZATION_ID}/provider-policy`,
+    {
+      method: "PUT",
+      body: JSON.stringify(UI_INSPECTION_ORGANIZATION_PROVIDER_POLICY),
+    },
+  );
 
   for (const definition of UI_INSPECTION_TEAM_DEFINITIONS) {
     const uiTeam = teams.find((team: any) => team.id === definition.id);
@@ -344,7 +448,7 @@ export async function ensureKoreanUiInspectionDirectory(
       organizationId: UI_INSPECTION_ORGANIZATION_ID,
       description: definition.description,
       color: definition.color,
-      lead: definition.lead,
+      lead: null,
       charter: definition.charter,
       isAlwaysOn: true,
       isActive: true,
@@ -355,7 +459,7 @@ export async function ensureKoreanUiInspectionDirectory(
         || uiTeam.organizationId !== teamDefinition.organizationId
         || uiTeam.description !== teamDefinition.description
         || uiTeam.color !== teamDefinition.color
-        || uiTeam.lead !== teamDefinition.lead
+        || uiTeam.lead !== null
         || uiTeam.charter !== teamDefinition.charter
         || uiTeam.isAlwaysOn === false
         || uiTeam.isActive === false;
@@ -363,26 +467,13 @@ export async function ensureKoreanUiInspectionDirectory(
         await patchJson(fetcher, baseUrl, `/api/teams/${definition.id}`, teamDefinition);
       }
       const existingMembers = Array.isArray(uiTeam.members) ? uiTeam.members : [];
-      const desiredKeys = new Set<string>(definition.members.map((member) => `${member.type}:${member.ref}`));
-      const existingKeys = new Set<string>(
-        existingMembers.map((member: any) => `${String(member.type)}:${String(member.ref)}`),
-      );
       const removals = existingMembers.filter(
-        (member: any) => !desiredKeys.has(`${String(member.type)}:${String(member.ref)}`),
-      );
-      const additions = definition.members.filter(
-        (member) => !existingKeys.has(`${member.type}:${member.ref}`),
+        (member: any) => String(member.type) === "provider",
       );
       if (removals.length > 0) {
         await requestJson(fetcher, baseUrl, `/api/teams/${definition.id}/members`, {
           method: "DELETE",
           body: JSON.stringify({ members: removals }),
-        });
-      }
-      if (additions.length > 0) {
-        await requestJson(fetcher, baseUrl, `/api/teams/${definition.id}/members`, {
-          method: "POST",
-          body: JSON.stringify({ members: additions }),
         });
       }
     } else {
@@ -391,10 +482,13 @@ export async function ensureKoreanUiInspectionDirectory(
         body: JSON.stringify({
           ...teamDefinition,
           slug: definition.slug,
-          members: definition.members,
         }),
       }, [409]);
     }
+    await requestJson(fetcher, baseUrl, `/api/teams/${definition.id}/provider-policy`, {
+      method: "PUT",
+      body: JSON.stringify(definition.providerPolicy),
+    });
   }
 
   return loadOrganizationDirectory(baseUrl, fetcher);
