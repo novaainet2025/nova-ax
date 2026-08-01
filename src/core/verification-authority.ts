@@ -209,8 +209,50 @@ export interface VerificationDirectiveClient {
   ): Promise<{ taskId?: string; id?: string; deduplicated?: boolean }>;
   getTask?(taskId: string): Promise<{
     status?: string;
-    task?: { status?: string; completedAt?: string; completed_at?: string };
+    task?: {
+      status?: string;
+      completedAt?: string;
+      completed_at?: string;
+      metadata?: Record<string, unknown>;
+      metadataJson?: string;
+      metadata_json?: string;
+    };
   }>;
+}
+
+function isNcoAuditControlPlaneTask(payload: unknown): boolean {
+  if (!payload || typeof payload !== "object") return false;
+  const response = payload as Record<string, unknown>;
+  const task = response.task && typeof response.task === "object"
+    ? response.task as Record<string, unknown>
+    : response;
+  let metadata: Record<string, unknown> = {};
+  if (task.metadata && typeof task.metadata === "object" && !Array.isArray(task.metadata)) {
+    metadata = task.metadata as Record<string, unknown>;
+  } else {
+    const raw = typeof task.metadata_json === "string"
+      ? task.metadata_json
+      : typeof task.metadataJson === "string"
+        ? task.metadataJson
+        : "";
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          metadata = parsed as Record<string, unknown>;
+        }
+      } catch {
+        return false;
+      }
+    }
+  }
+  if (metadata.auditControlPlane === true
+    || typeof metadata.verificationDirectiveId === "string") return true;
+  const workReportId = typeof metadata.workReportId === "string"
+    ? metadata.workReportId
+    : "";
+  return workReportId.startsWith("completion_audit_task_")
+    || workReportId.startsWith("remediation_vloop_");
 }
 
 export type VerificationLoopStatus = "action_required" | "resubmitted" | "completed" | "exhausted";
@@ -1538,6 +1580,7 @@ export class SupremeVerificationAuthority {
     dispatched: number;
     errors: number;
     requeued: number;
+    pruned: number;
     directiveIds: string[];
   }> {
     const falselyCompletedRequeued = this.reconcileFalselyCompletedTaskAuditDirectives();
@@ -1567,6 +1610,7 @@ export class SupremeVerificationAuthority {
     `).all(new Date().toISOString(), limit) as any[];
     let dispatched = 0;
     let errors = 0;
+    let pruned = 0;
     const directiveIds: string[] = [];
     for (const row of rows) {
       directiveIds.push(row.id);
@@ -1574,6 +1618,35 @@ export class SupremeVerificationAuthority {
       const subjectTaskId = typeof row.subject_task_id === "string"
         ? row.subject_task_id
         : "";
+      // Legacy NCO releases could recursively send an audit worker itself
+      // through the organization completion gate. Never dispatch another
+      // 6/6 audit for that control-plane subject.
+      if (row.type === "audit_required" && subjectTaskId && client.getTask) {
+        try {
+          const subject = await client.getTask(subjectTaskId);
+          if (isNcoAuditControlPlaneTask(subject)) {
+            const now = new Date().toISOString();
+            const reason = "invalid nested audit-control subject; directive pruned";
+            const updated = this.db.prepare(`
+              UPDATE verification_directives
+              SET status='cancelled', next_attempt_at=NULL, last_error=?, updated_at=?
+              WHERE id=? AND status='queued'
+            `).run(reason, now, row.id);
+            if (updated.changes > 0) {
+              this.audit("nested_audit_directive_pruned", {
+                taskId: subjectTaskId,
+                companyId: row.company_id,
+                teamId: row.team_id,
+                details: { directiveId: row.id, reason },
+              });
+              pruned++;
+            }
+            continue;
+          }
+        } catch {
+          // Preserve existing backoff behavior when task lookup is unavailable.
+        }
+      }
       const actions = row.type === "remediation"
         ? (this.db.prepare(`
             SELECT institution, failure, action, pass_criteria, evidence_required_json
@@ -1635,6 +1708,7 @@ export class SupremeVerificationAuthority {
           verificationLoopId: row.loop_id || undefined,
           auditControlPlane: true,
           scoreEligible: false,
+          localNetworkAccess: true,
           subjectTaskId: subjectTaskId || undefined,
         };
         if (!companyScope) metadata.teamId = row.team_id;
@@ -1694,7 +1768,7 @@ export class SupremeVerificationAuthority {
         errors++;
       }
     }
-    return { selected: rows.length, dispatched, errors, requeued, directiveIds };
+    return { selected: rows.length, dispatched, errors, requeued, pruned, directiveIds };
   }
 
   private validId(value: unknown): value is string {
