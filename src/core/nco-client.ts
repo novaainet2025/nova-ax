@@ -22,6 +22,12 @@ export interface NCOHooks {
   onSuccess?: (info: { method: string; path: string; agentId?: string; durationMs: number }) => void;
 }
 
+export interface NCOConditionalResponse<T> {
+  status: 200 | 304;
+  etag?: string;
+  data?: T;
+}
+
 /**
  * 모든 NCO 호출의 상한 시간(ms). NCO 이벤트 루프가 포화되면 응답이 10초 이상
  * 지연되므로, 상한이 없으면 호출자가 무한 대기하며 지시 디스패치가 정체된다.
@@ -88,6 +94,43 @@ export class NCOClient {
   providers() { return this.get("/api/ai-providers"); }
   providersEnabled() { return this.get("/api/ai-providers/enabled"); }
   providersStatus() { return this.get("/api/ai-providers/status"); }
+  async providerCatalog<T = unknown>(ifNoneMatch?: string): Promise<NCOConditionalResponse<T>> {
+    const path = "/api/ai-providers/registry";
+    const authHeaders = this.auth ? this.auth.signHeaders("GET", path) : {};
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      ...authHeaders,
+    };
+    if (ifNoneMatch) headers["If-None-Match"] = ifNoneMatch;
+
+    const startedAt = Date.now();
+    const res = await fetch(`${this.base}${path}`, {
+      method: "GET",
+      headers,
+      signal: AbortSignal.timeout(NCO_REQUEST_TIMEOUT_MS),
+    });
+    const etag = res.headers.get("etag") ?? undefined;
+    if (res.status === 304) {
+      try { this.hooks.onSuccess?.({ method: "GET", path, durationMs: Date.now() - startedAt }); } catch {}
+      return { status: 304, etag };
+    }
+
+    let parsedBody: unknown;
+    const text = await res.text();
+    if (text) {
+      try {
+        parsedBody = JSON.parse(text);
+      } catch {
+        parsedBody = text;
+      }
+    }
+    if (!res.ok) {
+      try { this.hooks.onError?.({ method: "GET", path, status: res.status, body: parsedBody }); } catch {}
+      throw new NCORequestError(res.status, parsedBody, `NCO GET ${path} → ${res.status}`);
+    }
+    try { this.hooks.onSuccess?.({ method: "GET", path, durationMs: Date.now() - startedAt }); } catch {}
+    return { status: 200, etag, data: parsedBody as T };
+  }
 
   // ═══ Tasks ═══
   createTask(prompt: string, ai?: string, priority?: number, metadata?: Record<string, unknown>) {

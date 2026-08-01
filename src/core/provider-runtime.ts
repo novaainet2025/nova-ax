@@ -18,6 +18,17 @@ export interface ProviderInfo {
   status: string;
   type: string;
   capabilities: string[];
+  protocol?: string;
+  adapter?: string;
+  loaded?: boolean;
+  executionModes?: string[];
+}
+
+interface ProviderCatalogEnvelope {
+  revision?: string | number;
+  providers?: unknown[];
+  data?: { revision?: string | number; providers?: unknown[] };
+  snapshot?: { revision?: string | number; providers?: unknown[] };
 }
 
 export interface CompletionRequest {
@@ -39,7 +50,16 @@ export interface CompletionResponse {
 export class ProviderRuntime {
   private nco: NCOClient | null = null;
   private cachedProviders: ProviderInfo[] = [];
+  private hasSnapshot = false;
   private lastFetchAt = 0;
+  private lastAttemptAt = 0;
+  private catalogRevision: string | null = null;
+  private catalogEtag: string | undefined;
+  private catalogSource: "nco-catalog" | "legacy-ai-providers" | null = null;
+  private stale = false;
+  private lastError: string | null = null;
+  private invalidationEpoch = 0;
+  private refreshInFlight: Promise<ProviderInfo[]> | null = null;
   private readonly CACHE_TTL = 30_000; // 30초 캐시
 
   /** NCOClient 연결 (index.ts에서 주입) */
@@ -48,30 +68,158 @@ export class ProviderRuntime {
   }
 
   /** NCO 프로바이더 목록 조회 (캐시됨) */
-  async listProviders(): Promise<ProviderInfo[]> {
+  async listProviders(force = false): Promise<ProviderInfo[]> {
     if (!this.nco) return [];
-    if (Date.now() - this.lastFetchAt < this.CACHE_TTL && this.cachedProviders.length > 0) {
+    if (!force && this.hasSnapshot && Date.now() - this.lastFetchAt < this.CACHE_TTL) {
       return this.cachedProviders;
     }
+    if (this.refreshInFlight) return this.refreshInFlight;
+
+    const epoch = this.invalidationEpoch;
+    const refresh = this.refreshProviders(epoch).finally(() => {
+      if (this.refreshInFlight === refresh) this.refreshInFlight = null;
+    });
+    this.refreshInFlight = refresh;
+    const providers = await refresh;
+    // An event that raced the HTTP response means its revision is not proven.
+    // Revalidate once more instead of allowing the older response to win.
+    if (epoch !== this.invalidationEpoch) return this.listProviders(true);
+    return providers;
+  }
+
+  private async refreshProviders(epoch: number): Promise<ProviderInfo[]> {
+    const nco = this.nco;
+    if (!nco) return [];
+    this.lastAttemptAt = Date.now();
     try {
-      const data = await this.nco.providers() as any;
-      const providers = data.providers || data;
-      if (Array.isArray(providers)) {
-        this.cachedProviders = providers.map((p: any) => ({
-          id: p.id,
-          name: p.name,
-          role: p.role,
-          model: p.model,
-          score: p.score,
-          enabled: p.enabled,
-          status: p.ai_status || p.status || "unknown",
-          type: p.type,
-          capabilities: p.capabilities || [],
-        }));
-        this.lastFetchAt = Date.now();
+      try {
+        const response = await nco.providerCatalog<ProviderCatalogEnvelope | unknown[]>(this.catalogEtag);
+        if (response.status === 304) {
+          if (!this.hasSnapshot || !this.catalogEtag) {
+            throw new Error("NCO provider catalog returned 304 without a cached ETag snapshot");
+          }
+          if (epoch !== this.invalidationEpoch) return this.cachedProviders;
+          this.lastFetchAt = Date.now();
+          this.stale = false;
+          this.lastError = null;
+          return this.cachedProviders;
+        }
+        const { providers, revision } = this.unwrapCatalog(response.data);
+        if (epoch !== this.invalidationEpoch) return this.cachedProviders;
+        this.commitSnapshot(providers, revision, "nco-catalog", response.etag);
+      } catch (error) {
+        if (!this.isNotFound(error)) throw error;
+        const legacy = await nco.providers() as ProviderCatalogEnvelope | unknown[];
+        const { providers, revision } = this.unwrapCatalog(legacy);
+        if (epoch !== this.invalidationEpoch) return this.cachedProviders;
+        this.commitSnapshot(providers, revision, "legacy-ai-providers");
       }
-    } catch {}
+    } catch (error) {
+      if (epoch !== this.invalidationEpoch) return this.cachedProviders;
+      this.stale = true;
+      this.lastError = error instanceof Error ? error.message : String(error);
+    }
     return this.cachedProviders;
+  }
+
+  /** 레지스트리 커밋 이벤트 수신 시 다음 조회가 즉시 NCO를 재검증하도록 한다. */
+  invalidate() {
+    this.invalidationEpoch++;
+    this.lastFetchAt = 0;
+    this.stale = true;
+  }
+
+  private unwrapCatalog(data: ProviderCatalogEnvelope | unknown[] | undefined): {
+    providers: unknown[];
+    revision: string | null;
+  } {
+    if (Array.isArray(data)) return { providers: data, revision: null };
+    if (!data || typeof data !== "object") throw new Error("NCO provider catalog is not an object");
+
+    const envelope = data as ProviderCatalogEnvelope;
+    const nested = envelope.data ?? envelope.snapshot;
+    const providers = envelope.providers ?? nested?.providers;
+    if (!Array.isArray(providers)) throw new Error("NCO provider catalog has no providers array");
+    const revision = envelope.revision ?? nested?.revision;
+    return { providers, revision: revision === undefined ? null : String(revision) };
+  }
+
+  private commitSnapshot(
+    providers: unknown[],
+    revision: string | null,
+    source: "nco-catalog" | "legacy-ai-providers",
+    etag?: string,
+  ) {
+    const seen = new Set<string>();
+    const normalized = providers.map((rawProvider, index) => {
+      if (!rawProvider || typeof rawProvider !== "object" || Array.isArray(rawProvider)) {
+        throw new Error(`NCO provider catalog row ${index} is not an object`);
+      }
+      const provider = rawProvider as Record<string, any>;
+      if (typeof provider.id !== "string" || provider.id.trim().length === 0) {
+        throw new Error(`NCO provider catalog row ${index} has no provider id`);
+      }
+      const id = provider.id.trim();
+      if (seen.has(id)) throw new Error(`NCO provider catalog has duplicate id: ${id}`);
+      seen.add(id);
+      if (provider.runtime !== undefined && (!provider.runtime || typeof provider.runtime !== "object")) {
+        throw new Error(`NCO provider catalog ${id}.runtime is invalid`);
+      }
+      if (provider.enabled !== undefined && typeof provider.enabled !== "boolean") {
+        throw new Error(`NCO provider catalog ${id}.enabled is invalid`);
+      }
+      if (provider.score !== undefined && (typeof provider.score !== "number" || !Number.isFinite(provider.score))) {
+        throw new Error(`NCO provider catalog ${id}.score is invalid`);
+      }
+      if (provider.capabilities !== undefined && (
+        !Array.isArray(provider.capabilities)
+        || provider.capabilities.some((capability: unknown) => typeof capability !== "string")
+      )) {
+        throw new Error(`NCO provider catalog ${id}.capabilities is invalid`);
+      }
+      if (provider.runtime?.loaded !== undefined && typeof provider.runtime.loaded !== "boolean") {
+        throw new Error(`NCO provider catalog ${id}.runtime.loaded is invalid`);
+      }
+      for (const field of ["executor", "adapter"] as const) {
+        if (provider.runtime?.[field] !== undefined && (
+          typeof provider.runtime[field] !== "string"
+          || provider.runtime[field].trim().length === 0
+        )) {
+          throw new Error(`NCO provider catalog ${id}.runtime.${field} is invalid`);
+        }
+      }
+      return {
+        id,
+        name: provider.name ?? provider.displayName ?? id,
+        role: provider.role ?? provider.routing?.role ?? "provider",
+        model: provider.model ?? provider.defaultModel ?? provider.defaults?.model ?? "",
+        score: Number.isFinite(Number(provider.score)) ? Number(provider.score) : 0,
+        enabled: provider.enabled ?? provider.availability?.enabled ?? true,
+        status: provider.runtime?.loaded === false
+          ? "offline"
+          : provider.ai_status ?? provider.status ?? provider.health?.status ?? "unknown",
+        type: provider.type ?? provider.transport?.kind ?? "nco",
+        capabilities: Array.isArray(provider.capabilities) ? provider.capabilities : [],
+        protocol: provider.protocol ?? provider.transport?.protocol ?? provider.runtime?.executor,
+        adapter: provider.runtime?.adapter ?? provider.transport?.adapter,
+        loaded: typeof provider.runtime?.loaded === "boolean" ? provider.runtime.loaded : undefined,
+        executionModes: Array.isArray(provider.executionModes)
+          ? provider.executionModes
+          : provider.runtime?.executor ? [provider.runtime.executor] : undefined,
+      };
+    });
+    this.cachedProviders = normalized;
+    this.catalogRevision = revision;
+    this.catalogEtag = etag;
+    this.catalogSource = source;
+    this.hasSnapshot = true;
+    this.lastFetchAt = Date.now();
+    this.stale = false;
+    this.lastError = null;
+  }
+
+  private isNotFound(error: unknown): boolean {
+    return !!error && typeof error === "object" && "status" in error && (error as { status?: number }).status === 404;
   }
 
   /** NCO를 통해 추론 요청 (Smart Router 자동 선택) */
@@ -114,7 +262,11 @@ export class ProviderRuntime {
   async recommend(capability: string): Promise<ProviderInfo | null> {
     const providers = await this.listProviders();
     const matching = providers
-      .filter(p => p.enabled && p.capabilities.includes(capability))
+      .filter(p => p.enabled
+        && p.loaded !== false
+        && p.status !== "offline"
+        && p.status !== "error"
+        && p.capabilities.includes(capability))
       .sort((a, b) => b.score - a.score);
     return matching[0] || null;
   }
@@ -135,6 +287,12 @@ export class ProviderRuntime {
       ncoConnected: !!this.nco,
       totalProviders: this.cachedProviders.length,
       enabled: this.cachedProviders.filter(p => p.enabled).length,
+      catalogRevision: this.catalogRevision,
+      catalogSource: this.catalogSource,
+      catalogEtag: this.catalogEtag ?? null,
+      stale: this.stale,
+      lastError: this.lastError,
+      lastAttemptAt: this.lastAttemptAt ? new Date(this.lastAttemptAt).toISOString() : null,
       lastFetchAt: this.lastFetchAt ? new Date(this.lastFetchAt).toISOString() : null,
       providers: this.cachedProviders.map(p => ({ id: p.id, role: p.role, score: p.score, status: p.status })),
     };

@@ -33,6 +33,11 @@ import { Observability } from "./core/observability.js";
 import { MCPServer } from "./core/mcp-server.js";
 import { ContextEngine } from "./core/context-engine.js";
 import { ProviderRuntime } from "./core/provider-runtime.js";
+import {
+  reconcileProviderRoster,
+  type ProviderRosterAgent,
+  type ProviderRosterChange,
+} from "./core/provider-roster.js";
 import { SecurityLayer } from "./core/security-layer.js";
 import { Logger } from "./core/logger.js";
 import { MetricsEngine } from "./core/metrics-engine.js";
@@ -149,12 +154,7 @@ for (const [name, type] of [
 
 // ── 에이전트 시딩 ──
 
-interface Agent {
-  id: string; name: string; role: string; type: string;
-  model: string; score: number; layer: string;
-  capabilities: string[]; status: string;
-  currentTask: string | null; successRate: number; totalTasks: number;
-}
+type Agent = ProviderRosterAgent;
 
 interface ActivityLog {
   id: string; timestamp: string; agentId: string; agentName: string;
@@ -234,6 +234,29 @@ let agents = loadAgents();
 let activityLog = loadActivity();
 
 // DB 업데이트 헬퍼
+const stmtUpsertNcoProvider = db.prepare(`
+  INSERT INTO agents (
+    id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks
+  ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+  ON CONFLICT(id) DO UPDATE SET
+    name=excluded.name,
+    role=excluded.role,
+    type=excluded.type,
+    model=excluded.model,
+    score=excluded.score,
+    layer=excluded.layer,
+    capabilities=excluded.capabilities,
+    status=excluded.status,
+    current_task=excluded.current_task,
+    success_rate=excluded.success_rate,
+    total_tasks=excluded.total_tasks,
+    updated_at=datetime('now')
+  WHERE agents.type IN ('native','orchestrated','api','local','nco-provider')
+`);
+const stmtDeleteNcoProvider = db.prepare(`
+  DELETE FROM agents
+  WHERE id=? AND type IN ('native','orchestrated','api','local','nco-provider')
+`);
 const stmtUpdateAgent = db.prepare("UPDATE agents SET status=?, current_task=?, success_rate=?, total_tasks=?, updated_at=datetime('now') WHERE id=?");
 const stmtInsertActivity = db.prepare(`
   INSERT INTO activity_log (
@@ -243,6 +266,33 @@ const stmtInsertActivity = db.prepare(`
 `);
 const stmtInsertAgent = db.prepare("INSERT INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
 const stmtDeleteAgent = db.prepare("DELETE FROM agents WHERE id=? AND type='dynamic'");
+
+const persistProviderRosterChanges = db.transaction((changes: ProviderRosterChange[]) => {
+  for (const change of changes) {
+    if (change.type === "removed") {
+      stmtDeleteNcoProvider.run(change.agent.id);
+      continue;
+    }
+    const agent = change.agent;
+    const result = stmtUpsertNcoProvider.run(
+      agent.id,
+      agent.name,
+      agent.role,
+      agent.type,
+      agent.model,
+      agent.score,
+      agent.layer,
+      JSON.stringify(agent.capabilities),
+      agent.status,
+      agent.currentTask,
+      agent.successRate,
+      agent.totalTasks,
+    );
+    if (result.changes !== 1) {
+      throw new Error(`provider roster conflict: ${agent.id}`);
+    }
+  }
+});
 
 const startTime = Date.now();
 
@@ -260,21 +310,29 @@ const stateSync = new StateSyncEngine({
   pollIntervalMs: 10_000,
   auth: authBridge,
   onAgentUpdate: (ncoAgents: any[]) => {
-    // NCO 프로바이더 상태를 AX 에이전트 상태에 실시간 반영
-    for (const p of ncoAgents) {
-      const agent = agents.find(a => a.id === p.id);
-      if (agent) {
-        const newStatus = p.ai_status || p.status || "idle";
-        const newTask = p.currentTask || p.current_task || null;
-        const changed = agent.status !== newStatus || agent.currentTask !== newTask;
-        if (changed) {
-          agent.status = newStatus;
-          agent.currentTask = newTask;
-          stmtUpdateAgent.run(agent.status, agent.currentTask, agent.successRate, agent.totalTasks, agent.id);
-          // SSE로 즉시 브로드캐스트
-          broadcast("agent_status", { id: agent.id, name: agent.name, status: newStatus, task: newTask, layer: agent.layer });
-        }
+    // 성공한 NCO 응답 전체를 권위 목록으로 취급한다. DB 커밋 후에만 메모리를 교체한다.
+    const reconciliation = reconcileProviderRoster(agents, ncoAgents);
+    persistProviderRosterChanges(reconciliation.changes);
+    agents = reconciliation.agents;
+
+    for (const change of reconciliation.changes) {
+      if (change.type === "added") {
+        broadcast("agent_created", change.agent);
+      } else if (change.type === "removed") {
+        broadcast("agent_destroyed", { id: change.agent.id, source: "nco-provider-roster" });
+      } else {
+        broadcast("agent_status", {
+          id: change.agent.id,
+          name: change.agent.name,
+          status: change.agent.status,
+          task: change.agent.currentTask,
+          layer: change.agent.layer,
+          source: "nco-provider-roster",
+        });
       }
+    }
+    for (const conflict of reconciliation.conflicts) {
+      console.warn(`[NCO] provider roster id '${conflict.id}' conflicts with protected '${conflict.protectedType}' agent`);
     }
   },
   onTaskEvent: (event: any) => {
@@ -294,6 +352,10 @@ const stateSync = new StateSyncEngine({
       };
       addActivity(log);
     }
+  },
+  onProviderCatalogChange: () => {
+    providerRuntime.invalidate();
+    void providerRuntime.listProviders(true);
   },
   onConnectionChange: (connected: boolean) => {
     console.log(`  [NCO] ${connected ? "✓ 연결됨" : "✗ 연결 끊김"} (${NCO_WS_URL})`);

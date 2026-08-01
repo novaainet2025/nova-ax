@@ -24,6 +24,7 @@ export interface SyncConfig {
   auth: AuthBridge;
   onAgentUpdate: (agents: any[]) => void;
   onTaskEvent: (event: any) => void;
+  onProviderCatalogChange?: (event: any) => void;
   onConnectionChange: (connected: boolean) => void;
 }
 
@@ -39,6 +40,7 @@ export class StateSyncEngine {
   private ws: any = null;
   private pollTimer: ReturnType<typeof setInterval> | null = null;
   private reconnectTimer: ReturnType<typeof setTimeout> | null = null;
+  private fullSyncInFlight: Promise<void> | null = null;
   private readonly config: SyncConfig;
   private stopped = false;
 
@@ -51,7 +53,7 @@ export class StateSyncEngine {
     await this.connectWebSocket();
     this.startPolling();
     // 즉시 1회 full sync
-    await this.fullSync();
+    await this.syncNow();
   }
 
   stop() {
@@ -121,22 +123,34 @@ export class StateSyncEngine {
       // WS 연결이 정상이면 폴링 빈도 줄임 (30초)
       // WS 끊어졌으면 10초마다 풀 싱크
       if (!this.state.ncoConnected) {
-        await this.fullSync();
+        await this.syncNow();
       }
     }, this.config.pollIntervalMs);
+  }
+
+  /**
+   * 즉시 전체 동기화. registry committed/changed 호환 이벤트가 연달아 와도
+   * 동일한 권위 스냅샷을 한 번만 가져오도록 single-flight로 직렬화한다.
+   */
+  syncNow(): Promise<void> {
+    if (this.fullSyncInFlight) return this.fullSyncInFlight;
+    const sync = this.fullSync().finally(() => {
+      if (this.fullSyncInFlight === sync) this.fullSyncInFlight = null;
+    });
+    this.fullSyncInFlight = sync;
+    return sync;
   }
 
   /** 전체 상태 동기화 (HTTP) */
   private async fullSync() {
     try {
-      const body = "";
-      const headers = {
-        ...this.config.auth.signHeaders("GET", "/api/ai-providers", body),
-        "Content-Type": "application/json",
-      };
-
       const [providersRes, tasksRes, eventsRes] = await Promise.allSettled([
-        fetch(`${this.config.ncoBaseUrl}/api/ai-providers`, { headers }),
+        fetch(`${this.config.ncoBaseUrl}/api/ai-providers`, {
+          headers: {
+            ...this.config.auth.signHeaders("GET", "/api/ai-providers"),
+            "Content-Type": "application/json",
+          },
+        }),
         fetch(`${this.config.ncoBaseUrl}/api/tasks?limit=20`, { headers: this.config.auth.signHeaders("GET", "/api/tasks?limit=20") }),
         fetch(`${this.config.ncoBaseUrl}/api/events`, { headers: this.config.auth.signHeaders("GET", "/api/events") }),
       ]);
@@ -180,10 +194,26 @@ export class StateSyncEngine {
     if (seq && typeof seq === "number" && seq <= this.state.lastEventSeq) return;
     if (seq && typeof seq === "number") this.state.lastEventSeq = seq;
 
+    if (this.isProviderCatalogEvent(event.type)) {
+      this.config.onProviderCatalogChange?.(event);
+      // WS가 정상인 동안 주기 polling은 생략되므로, registry 이벤트가 roster
+      // 추가/삭제를 반영하는 유일한 즉시 경로가 된다.
+      void this.syncNow();
+      this.state.totalSynced++;
+    }
+
     // 태스크 관련 이벤트 전달
     if (event.type?.startsWith("task:") || event.type?.startsWith("agent:")) {
       this.config.onTaskEvent(event);
       this.state.totalSynced++;
     }
+  }
+
+  private isProviderCatalogEvent(type: unknown): boolean {
+    if (typeof type !== "string") return false;
+    return type.startsWith("provider:")
+      || type.startsWith("provider.")
+      || type.includes("provider-registry")
+      || type.includes("provider_registry");
   }
 }
