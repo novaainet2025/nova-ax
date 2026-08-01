@@ -74,6 +74,7 @@ import {
   COMPLETION_ACTIONS,
   receiptActionRejectionReason,
 } from "./core/verified-completion.js";
+import { notifyProcessManagerReady } from "./core/process-readiness.js";
 
 const API_TOKEN = process.env.AX_API_TOKEN;
 if (!API_TOKEN) {
@@ -1594,6 +1595,7 @@ export { app };
 
 if (SHOULD_LISTEN) {
 await app.listen({ port: Number(process.env.AX_PORT || 6300), host: process.env.AX_HOST || "127.0.0.1" });
+notifyProcessManagerReady();
 try {
   await providerRosterSync.refresh(true);
 } catch (e) {

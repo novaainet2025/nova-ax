@@ -11,11 +11,17 @@ module.exports = {
     cwd: __dirname,
     env: { NODE_ENV: "production", PORT: 6300 },
     instances: 1,
+    exec_mode: "cluster",
+    // Do not mark the replacement worker online until Fastify has bound :6300.
+    wait_ready: true,
+    listen_timeout: 60_000,
     autorestart: true,
     max_restarts: 10,
     min_uptime: "30s",
     restart_delay: 5000,
     watch: false,
+    // Provider subprocesses must not inherit interactive terminal hooks.
+    filter_env: ["ORCA_", "OPENCODE_CONFIG_DIR"],
     max_memory_restart: "512M",
     error_file: "./logs/error.log",
     out_file: "./logs/out.log",
