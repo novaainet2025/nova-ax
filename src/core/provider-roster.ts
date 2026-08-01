@@ -1,3 +1,5 @@
+import type { ProviderRegistrySnapshot } from "./provider-runtime.js";
+
 export type ProviderRosterLayer = "management" | "information" | "execution" | "quality";
 
 export interface ProviderRosterAgent {
@@ -13,6 +15,7 @@ export interface ProviderRosterAgent {
   currentTask: string | null;
   successRate: number;
   totalTasks: number;
+  department?: string;
 }
 
 export interface ProviderRosterChange {
@@ -41,6 +44,71 @@ type ParsedProvider = {
   layer?: ProviderRosterLayer;
   departments: string[];
 };
+
+export interface ProviderRosterRegistrySource {
+  invalidate(): void;
+  getProviderRegistrySnapshot(force?: boolean): Promise<ProviderRegistrySnapshot | null>;
+}
+
+export type ProviderRosterSnapshotApplier = (
+  snapshot: ProviderRegistrySnapshot,
+) => void | Promise<void>;
+
+/**
+ * Serializes startup/manual/event refreshes and applies each committed
+ * Registry v2 revision at most once. Events received during an HTTP request
+ * advance the epoch, forcing one more ETag-aware read before completion.
+ */
+export class ProviderRosterSyncCoordinator {
+  private inFlight: Promise<boolean> | null = null;
+  private invalidationEpoch = 0;
+  private appliedRevision: string | null = null;
+
+  constructor(
+    private readonly source: ProviderRosterRegistrySource,
+    private readonly applySnapshot: ProviderRosterSnapshotApplier,
+  ) {}
+
+  refresh(force = false): Promise<boolean> {
+    if (this.inFlight) return this.inFlight;
+
+    const refresh = this.runRefresh(force).finally(() => {
+      if (this.inFlight === refresh) this.inFlight = null;
+    });
+    this.inFlight = refresh;
+    return refresh;
+  }
+
+  invalidateAndRefresh(): Promise<boolean> {
+    this.source.invalidate();
+    this.invalidationEpoch++;
+    return this.refresh(true);
+  }
+
+  getAppliedRevision(): string | null {
+    return this.appliedRevision;
+  }
+
+  private async runRefresh(force: boolean): Promise<boolean> {
+    let applied = false;
+    let forceNext = force;
+
+    while (true) {
+      const epoch = this.invalidationEpoch;
+      const snapshot = await this.source.getProviderRegistrySnapshot(forceNext);
+      if (epoch !== this.invalidationEpoch) {
+        forceNext = true;
+        continue;
+      }
+      if (snapshot && snapshot.revision !== this.appliedRevision) {
+        await this.applySnapshot(snapshot);
+        this.appliedRevision = snapshot.revision;
+        applied = true;
+      }
+      return applied;
+    }
+  }
+}
 
 /** Rows with these types are owned by the NCO provider roster. */
 const MANAGED_PROVIDER_TYPES = new Set([
@@ -129,7 +197,10 @@ function parseProvider(value: unknown, index: number): ParsedProvider {
     ) ?? null,
     loaded: optionalBoolean(runtime?.loaded, `providers[${index}].runtime.loaded`),
     layer: explicitLayer as ProviderRosterLayer | undefined,
-    departments: stringArray(routing?.departments, `providers[${index}].routing.departments`),
+    departments: stringArray(
+      provider.departments ?? routing?.departments,
+      `providers[${index}].routing.departments`,
+    ),
   };
 }
 
@@ -147,8 +218,22 @@ function inferLayer(provider: ParsedProvider, previous?: ProviderRosterAgent): P
   return previous?.layer ?? "execution";
 }
 
+function inferDepartment(
+  provider: ParsedProvider,
+  layer: ProviderRosterLayer,
+  previous?: ProviderRosterAgent,
+): string | undefined {
+  const previousDepartment = previous?.department?.trim() || undefined;
+  // Department assignment is durable company/team state. Registry routing may
+  // choose it for a new provider, but must not silently move an existing row.
+  if (previousDepartment) return previousDepartment;
+  if (provider.departments.includes(layer)) return layer;
+  return provider.departments[0];
+}
+
 function toRosterAgent(provider: ParsedProvider, previous?: ProviderRosterAgent): ProviderRosterAgent {
   const unavailable = provider.enabled === false || provider.loaded === false;
+  const layer = inferLayer(provider, previous);
   return {
     id: provider.id,
     name: provider.name ?? provider.id,
@@ -156,12 +241,13 @@ function toRosterAgent(provider: ParsedProvider, previous?: ProviderRosterAgent)
     type: "nco-provider",
     model: provider.model ?? previous?.model ?? "unknown",
     score: provider.score ?? previous?.score ?? 0,
-    layer: inferLayer(provider, previous),
+    layer,
     capabilities: provider.capabilities,
     status: unavailable ? "offline" : provider.status ?? "unknown",
     currentTask: unavailable ? null : provider.currentTask,
     successRate: previous?.successRate ?? 0,
     totalTasks: previous?.totalTasks ?? 0,
+    department: inferDepartment(provider, layer, previous),
   };
 }
 
@@ -177,6 +263,7 @@ function agentsEqual(left: ProviderRosterAgent, right: ProviderRosterAgent): boo
     && left.currentTask === right.currentTask
     && left.successRate === right.successRate
     && left.totalTasks === right.totalTasks
+    && left.department === right.department
     && left.capabilities.length === right.capabilities.length
     && left.capabilities.every((capability, index) => capability === right.capabilities[index]);
 }

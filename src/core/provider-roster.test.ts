@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  ProviderRosterSyncCoordinator,
   reconcileProviderRoster,
   type ProviderRosterAgent,
 } from "./provider-roster.js";
+import type { ProviderRegistrySnapshot } from "./provider-runtime.js";
 
 function agent(overrides: Partial<ProviderRosterAgent> = {}): ProviderRosterAgent {
   return {
@@ -72,11 +74,13 @@ test("reconciles provider rows without provider-id assumptions", () => {
     currentTask: "task-1",
     successRate: 0.91,
     totalTasks: 17,
+    department: "quality",
   });
   assert.equal(result.agents.some(item => item.id === "removed-provider"), false);
   assert.equal(result.agents.find(item => item.id === "internal-agent")?.type, "virtual");
   assert.equal(result.agents.find(item => item.id === "ax-expert-legal")?.type, "dynamic");
   assert.equal(result.agents.find(item => item.id === "provider-installed-on-this-pc")?.status, "unknown");
+  assert.equal(result.agents.find(item => item.id === "provider-installed-on-this-pc")?.department, "information");
   assert.deepEqual(result.changes.map(change => [change.type, change.agent.id]), [
     ["updated", "seed-provider"],
     ["removed", "removed-provider"],
@@ -163,6 +167,7 @@ test("an identical authoritative snapshot produces no writes or events", () => {
     layer: "quality",
     capabilities: ["code", "review"],
     status: "unknown",
+    department: "quality",
   })];
   const result = reconcileProviderRoster(current, [{
     id: "seed-provider",
@@ -177,4 +182,86 @@ test("an identical authoritative snapshot produces no writes or events", () => {
 
   assert.deepEqual(result.agents, current);
   assert.deepEqual(result.changes, []);
+});
+
+test("routing departments select a new department while every existing department is preserved", () => {
+  const result = reconcileProviderRoster([
+    agent({ id: "preserved", department: "research" }),
+    agent({ id: "moved", department: "legacy" }),
+    agent({ id: "unrouted", department: "engineering" }),
+  ], [
+    { id: "preserved", departments: ["quality", "research"] },
+    { id: "moved", departments: ["quality", "engineering"] },
+    { id: "unrouted", departments: [] },
+  ]);
+
+  assert.equal(result.agents.find(item => item.id === "preserved")?.department, "research");
+  assert.equal(result.agents.find(item => item.id === "moved")?.department, "legacy");
+  assert.equal(result.agents.find(item => item.id === "unrouted")?.department, "engineering");
+});
+
+function registrySnapshot(revision: string, ids: string[]): ProviderRegistrySnapshot {
+  return {
+    revision,
+    etag: `"${revision}"`,
+    stale: false,
+    providers: ids.map(id => ({
+      id,
+      name: id,
+      role: "provider",
+      model: "model",
+      score: 1,
+      enabled: true,
+      status: "unknown",
+      type: "nco",
+      capabilities: [],
+      departments: [],
+    })),
+  };
+}
+
+test("coordinator applies a valid empty revision and never reapplies the same LKG revision", async () => {
+  let current: ProviderRegistrySnapshot | null = registrySnapshot("r-empty", []);
+  const applied: string[] = [];
+  const coordinator = new ProviderRosterSyncCoordinator({
+    invalidate() {},
+    async getProviderRegistrySnapshot() { return current; },
+  }, snapshot => { applied.push(snapshot.revision); });
+
+  assert.equal(await coordinator.refresh(true), true);
+  assert.equal(coordinator.getAppliedRevision(), "r-empty");
+  current = { ...registrySnapshot("r-empty", ["must-not-reapply"]), stale: true };
+  assert.equal(await coordinator.refresh(true), false);
+  assert.deepEqual(applied, ["r-empty"]);
+});
+
+test("registry events share one flight and skip a response superseded by a newer event", async () => {
+  let calls = 0;
+  let active = 0;
+  let maxActive = 0;
+  let releaseFirst!: () => void;
+  const firstGate = new Promise<void>(resolve => { releaseFirst = resolve; });
+  const applied: string[] = [];
+  const coordinator = new ProviderRosterSyncCoordinator({
+    invalidate() {},
+    async getProviderRegistrySnapshot() {
+      calls++;
+      active++;
+      maxActive = Math.max(maxActive, active);
+      if (calls === 1) await firstGate;
+      active--;
+      return registrySnapshot(`r${calls}`, [`provider-${calls}`]);
+    },
+  }, snapshot => { applied.push(snapshot.revision); });
+
+  const first = coordinator.invalidateAndRefresh();
+  const second = coordinator.invalidateAndRefresh();
+  assert.equal(first, second, "compatibility events must share the same in-flight promise");
+  releaseFirst();
+  await first;
+
+  assert.equal(calls, 2, "the newer invalidation must receive one ETag-aware revalidation");
+  assert.equal(maxActive, 1);
+  assert.deepEqual(applied, ["r2"]);
+  assert.equal(coordinator.getAppliedRevision(), "r2");
 });

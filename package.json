@@ -6,7 +6,7 @@
     "dev": "tsx src/index.ts",
     "build": "tsc && mkdir -p dist/dashboard/public && cp src/dashboard/public/index.html dist/dashboard/public/index.html",
     "start": "node dist/index.js",
-    "test:provider-runtime": "node --import tsx --test src/core/provider-runtime.test.ts src/core/provider-roster.test.ts src/core/state-sync.test.ts",
+    "test:provider-runtime": "node --import tsx --test src/core/provider-runtime.test.ts src/core/provider-roster.test.ts src/core/provider-roster-store.test.ts src/core/state-sync.test.ts",
     "test:verification": "npm run test:verification:unit && npm run test:verification:http",
     "test:recovery": "node --import tsx --test src/core/subagent-recovery-engine.test.ts src/core/organization-directory.test.ts",
     "test:verification:unit": "node --import tsx --test src/core/verification-authority.test.ts src/core/verified-completion.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts",
