@@ -3,12 +3,10 @@ import assert from "node:assert/strict";
 import { AuthBridge } from "./auth-bridge.js";
 import { StateSyncEngine } from "./state-sync.js";
 
-test("provider registry events immediately refresh the authoritative roster once", async () => {
+test("state sync never treats the legacy provider health endpoint as roster authority", async () => {
   const originalFetch = globalThis.fetch;
-  const providerUpdates: unknown[][] = [];
-  let providerRequests = 0;
-  let releaseProviders!: () => void;
-  const providersReady = new Promise<void>(resolve => { releaseProviders = resolve; });
+  const catalogEvents: string[] = [];
+  const requestedPaths: string[] = [];
   const auth = new AuthBridge({
     sharedSecret: "state-sync-test-secret",
     timestampTolerance: 30_000,
@@ -17,11 +15,8 @@ test("provider registry events immediately refresh the authoritative roster once
 
   globalThis.fetch = (async (input: string | URL | Request) => {
     const url = new URL(typeof input === "string" ? input : input instanceof URL ? input : input.url);
-    if (url.pathname === "/api/ai-providers") {
-      providerRequests++;
-      await providersReady;
-      return Response.json({ providers: [{ id: "added-on-this-pc", enabled: true }] });
-    }
+    requestedPaths.push(url.pathname);
+    if (url.pathname === "/api/ai-providers") throw new Error("legacy provider endpoint must not be called");
     if (url.pathname === "/api/tasks") return Response.json({ tasks: [] });
     if (url.pathname === "/api/events") return Response.json({ events: [] });
     throw new Error(`unexpected request: ${url.pathname}`);
@@ -33,20 +28,17 @@ test("provider registry events immediately refresh the authoritative roster once
       ncoWsUrl: "ws://nco.test",
       pollIntervalMs: 10_000,
       auth,
-      onAgentUpdate: providers => providerUpdates.push(providers),
       onTaskEvent: () => {},
-      onProviderCatalogChange: () => {},
+      onProviderCatalogChange: event => catalogEvents.push(event.type),
       onConnectionChange: () => {},
     });
 
+    await engine.syncNow();
     (engine as any).handleEvent({ seq: 1, type: "provider.registry.committed" });
     (engine as any).handleEvent({ seq: 2, type: "provider.registry.changed" });
-    await new Promise(resolve => setImmediate(resolve));
-    assert.equal(providerRequests, 1, "compatibility events must share one in-flight refresh");
-
-    releaseProviders();
-    await engine.syncNow();
-    assert.deepEqual(providerUpdates, [[{ id: "added-on-this-pc", enabled: true }]]);
+    assert.deepEqual(catalogEvents, ["provider.registry.committed", "provider.registry.changed"]);
+    assert.equal(requestedPaths.includes("/api/ai-providers"), false);
+    assert.deepEqual(requestedPaths.sort(), ["/api/events", "/api/tasks"]);
   } finally {
     auth.stop();
     globalThis.fetch = originalFetch;

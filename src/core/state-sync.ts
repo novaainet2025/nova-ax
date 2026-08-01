@@ -1,10 +1,11 @@
 /**
  * Nova-AX ↔ NCO 상태 동기화 엔진
  *
- * - NCO에서 에이전트 상태, 태스크, 이벤트를 주기적으로 풀링
+ * - NCO에서 태스크와 이벤트를 주기적으로 풀링
  * - WebSocket 실시간 이벤트로 즉시 동기화 (primary)
  * - HTTP 폴링으로 누락분 복구 (fallback, 매 10초)
  * - 시퀀스 번호 기반 중복 제거
+ * - 프로바이더 roster는 ProviderRuntime의 Registry v2 snapshot만 사용
  */
 
 import { AuthBridge } from "./auth-bridge.js";
@@ -22,7 +23,6 @@ export interface SyncConfig {
   ncoWsUrl: string;
   pollIntervalMs: number;
   auth: AuthBridge;
-  onAgentUpdate: (agents: any[]) => void;
   onTaskEvent: (event: any) => void;
   onProviderCatalogChange?: (event: any) => void;
   onConnectionChange: (connected: boolean) => void;
@@ -144,26 +144,16 @@ export class StateSyncEngine {
   /** 전체 상태 동기화 (HTTP) */
   private async fullSync() {
     try {
-      const [providersRes, tasksRes, eventsRes] = await Promise.allSettled([
-        fetch(`${this.config.ncoBaseUrl}/api/ai-providers`, {
-          headers: {
-            ...this.config.auth.signHeaders("GET", "/api/ai-providers"),
-            "Content-Type": "application/json",
-          },
-        }),
+      const [tasksRes, eventsRes] = await Promise.allSettled([
         fetch(`${this.config.ncoBaseUrl}/api/tasks?limit=20`, { headers: this.config.auth.signHeaders("GET", "/api/tasks?limit=20") }),
         fetch(`${this.config.ncoBaseUrl}/api/events`, { headers: this.config.auth.signHeaders("GET", "/api/events") }),
       ]);
 
-      // 프로바이더 → 에이전트 상태 동기화
-      if (providersRes.status === "fulfilled" && providersRes.value.ok) {
-        const data = await providersRes.value.json() as any;
-        const agents = data.providers || data;
-        if (Array.isArray(agents)) {
-          this.config.onAgentUpdate(agents);
-          this.state.totalSynced++;
-        }
-      }
+      // Provider roster membership is deliberately absent here. It is driven
+      // exclusively by ProviderRuntime's validated Registry v2 snapshot.
+      // Keep the task request in this aggregate so connectivity reflects both
+      // state feeds even though task bodies are delivered through events.
+      void tasksRes;
 
       // 이벤트 시퀀스 추적
       if (eventsRes.status === "fulfilled" && eventsRes.value.ok) {
@@ -196,9 +186,6 @@ export class StateSyncEngine {
 
     if (this.isProviderCatalogEvent(event.type)) {
       this.config.onProviderCatalogChange?.(event);
-      // WS가 정상인 동안 주기 polling은 생략되므로, registry 이벤트가 roster
-      // 추가/삭제를 반영하는 유일한 즉시 경로가 된다.
-      void this.syncNow();
       this.state.totalSynced++;
     }
 

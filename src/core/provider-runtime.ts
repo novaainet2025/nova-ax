@@ -22,6 +22,19 @@ export interface ProviderInfo {
   adapter?: string;
   loaded?: boolean;
   executionModes?: string[];
+  departments: string[];
+}
+
+/**
+ * A provider roster may only consume this view. It is emitted after the whole
+ * Registry v2 response has been validated and atomically committed as the
+ * ProviderRuntime last-known-good snapshot.
+ */
+export interface ProviderRegistrySnapshot {
+  revision: string;
+  etag: string | null;
+  stale: boolean;
+  providers: readonly ProviderInfo[];
 }
 
 interface ProviderCatalogEnvelope {
@@ -104,11 +117,17 @@ export class ProviderRuntime {
           this.lastError = null;
           return this.cachedProviders;
         }
-        const { providers, revision } = this.unwrapCatalog(response.data);
+        const { providers, revision } = this.unwrapRegistryCatalog(response.data);
         if (epoch !== this.invalidationEpoch) return this.cachedProviders;
         this.commitSnapshot(providers, revision, "nco-catalog", response.etag);
       } catch (error) {
         if (!this.isNotFound(error)) throw error;
+        // Once Registry v2 has produced a committed snapshot, disappearance of
+        // the endpoint is a failure, not authority to replace it with the
+        // differently-shaped legacy health endpoint.
+        if (this.catalogSource === "nco-catalog") {
+          throw new Error("NCO provider registry disappeared after a committed snapshot");
+        }
         const legacy = await nco.providers() as ProviderCatalogEnvelope | unknown[];
         const { providers, revision } = this.unwrapCatalog(legacy);
         if (epoch !== this.invalidationEpoch) return this.cachedProviders;
@@ -129,6 +148,29 @@ export class ProviderRuntime {
     this.stale = true;
   }
 
+  /**
+   * Return the exact committed Registry v2 snapshot used by the runtime.
+   * Legacy fallback data is intentionally excluded so roster membership can
+   * never drift onto `/api/ai-providers` while selections use Registry v2.
+   */
+  async getProviderRegistrySnapshot(force = false): Promise<ProviderRegistrySnapshot | null> {
+    await this.listProviders(force);
+    if (!this.hasSnapshot || this.catalogSource !== "nco-catalog" || !this.catalogRevision) {
+      return null;
+    }
+    return {
+      revision: this.catalogRevision,
+      etag: this.catalogEtag ?? null,
+      stale: this.stale,
+      providers: this.cachedProviders.map(provider => ({
+        ...provider,
+        capabilities: [...provider.capabilities],
+        departments: [...provider.departments],
+        executionModes: provider.executionModes ? [...provider.executionModes] : undefined,
+      })),
+    };
+  }
+
   private unwrapCatalog(data: ProviderCatalogEnvelope | unknown[] | undefined): {
     providers: unknown[];
     revision: string | null;
@@ -142,6 +184,25 @@ export class ProviderRuntime {
     if (!Array.isArray(providers)) throw new Error("NCO provider catalog has no providers array");
     const revision = envelope.revision ?? nested?.revision;
     return { providers, revision: revision === undefined ? null : String(revision) };
+  }
+
+  private unwrapRegistryCatalog(data: ProviderCatalogEnvelope | unknown[] | undefined): {
+    providers: unknown[];
+    revision: string;
+  } {
+    if (!data || typeof data !== "object" || Array.isArray(data)) {
+      throw new Error("NCO provider registry is not an object");
+    }
+    const envelope = data as ProviderCatalogEnvelope;
+    if (!Array.isArray(envelope.providers)) {
+      throw new Error("NCO provider registry has no top-level providers array");
+    }
+    if (typeof envelope.revision !== "string" && typeof envelope.revision !== "number") {
+      throw new Error("NCO provider registry has no committed revision");
+    }
+    const revision = String(envelope.revision).trim();
+    if (!revision) throw new Error("NCO provider registry has no committed revision");
+    return { providers: envelope.providers, revision };
   }
 
   private commitSnapshot(
@@ -162,8 +223,15 @@ export class ProviderRuntime {
       const id = provider.id.trim();
       if (seen.has(id)) throw new Error(`NCO provider catalog has duplicate id: ${id}`);
       seen.add(id);
-      if (provider.runtime !== undefined && (!provider.runtime || typeof provider.runtime !== "object")) {
+      if (provider.runtime !== undefined && (
+        !provider.runtime || typeof provider.runtime !== "object" || Array.isArray(provider.runtime)
+      )) {
         throw new Error(`NCO provider catalog ${id}.runtime is invalid`);
+      }
+      if (provider.routing !== undefined && (
+        !provider.routing || typeof provider.routing !== "object" || Array.isArray(provider.routing)
+      )) {
+        throw new Error(`NCO provider catalog ${id}.routing is invalid`);
       }
       if (provider.enabled !== undefined && typeof provider.enabled !== "boolean") {
         throw new Error(`NCO provider catalog ${id}.enabled is invalid`);
@@ -176,6 +244,12 @@ export class ProviderRuntime {
         || provider.capabilities.some((capability: unknown) => typeof capability !== "string")
       )) {
         throw new Error(`NCO provider catalog ${id}.capabilities is invalid`);
+      }
+      if (provider.routing?.departments !== undefined && (
+        !Array.isArray(provider.routing.departments)
+        || provider.routing.departments.some((department: unknown) => typeof department !== "string")
+      )) {
+        throw new Error(`NCO provider catalog ${id}.routing.departments is invalid`);
       }
       if (provider.runtime?.loaded !== undefined && typeof provider.runtime.loaded !== "boolean") {
         throw new Error(`NCO provider catalog ${id}.runtime.loaded is invalid`);
@@ -206,6 +280,11 @@ export class ProviderRuntime {
         executionModes: Array.isArray(provider.executionModes)
           ? provider.executionModes
           : provider.runtime?.executor ? [provider.runtime.executor] : undefined,
+        departments: Array.isArray(provider.routing?.departments)
+          ? [...new Set<string>(provider.routing.departments
+            .map((department: string) => department.trim())
+            .filter(Boolean))].sort()
+          : [],
       };
     });
     this.cachedProviders = normalized;

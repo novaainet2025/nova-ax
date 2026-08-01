@@ -32,12 +32,14 @@ import { SmartRouter } from "./core/smart-router.js";
 import { Observability } from "./core/observability.js";
 import { MCPServer } from "./core/mcp-server.js";
 import { ContextEngine } from "./core/context-engine.js";
-import { ProviderRuntime } from "./core/provider-runtime.js";
+import { ProviderRuntime, type ProviderRegistrySnapshot } from "./core/provider-runtime.js";
 import {
+  ProviderRosterSyncCoordinator,
+  isManagedProviderAgent,
   reconcileProviderRoster,
   type ProviderRosterAgent,
-  type ProviderRosterChange,
 } from "./core/provider-roster.js";
+import { ProviderRosterStore } from "./core/provider-roster-store.js";
 import { SecurityLayer } from "./core/security-layer.js";
 import { Logger } from "./core/logger.js";
 import { MetricsEngine } from "./core/metrics-engine.js";
@@ -118,6 +120,7 @@ db.exec(`
     current_task TEXT,
     success_rate REAL DEFAULT 0,
     total_tasks INTEGER DEFAULT 0,
+    department TEXT,
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
   );
@@ -139,6 +142,11 @@ db.exec(`
 `);
 
 // CREATE TABLE IF NOT EXISTS does not evolve existing databases.
+const agentColumns = new Set(
+  (db.prepare("PRAGMA table_info(agents)").all() as Array<{ name: string }>).map(column => column.name)
+);
+if (!agentColumns.has("department")) db.exec("ALTER TABLE agents ADD COLUMN department TEXT");
+
 const activityColumns = new Set(
   (db.prepare("PRAGMA table_info(activity_log)").all() as Array<{ name: string }>).map(column => column.name)
 );
@@ -207,6 +215,11 @@ function loadAgents(): Agent[] {
   const insert = db.prepare(`INSERT OR IGNORE INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
   const tx = db.transaction(() => {
     for (const a of CORE_AGENTS) {
+      // Managed provider rows come only from a committed NCO Registry v2
+      // snapshot. Existing DB rows remain the restart LKG; static seeds must
+      // never resurrect a provider that NCO removed or an empty revision
+      // deleted. No-listen test harnesses keep deterministic seed actors.
+      if (SHOULD_LISTEN && isManagedProviderAgent(a)) continue;
       insert.run(a.id, a.name, a.role, a.type, a.model, a.score, a.layer, JSON.stringify(a.capabilities), a.status, a.currentTask, a.successRate, a.totalTasks);
     }
   });
@@ -216,6 +229,7 @@ function loadAgents(): Agent[] {
     id: r.id, name: r.name, role: r.role, type: r.type, model: r.model,
     score: r.score, layer: r.layer, capabilities: JSON.parse(r.capabilities),
     status: r.status, currentTask: r.current_task, successRate: r.success_rate, totalTasks: r.total_tasks,
+    department: r.department || undefined,
   }));
 }
 
@@ -234,29 +248,6 @@ let agents = loadAgents();
 let activityLog = loadActivity();
 
 // DB 업데이트 헬퍼
-const stmtUpsertNcoProvider = db.prepare(`
-  INSERT INTO agents (
-    id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks
-  ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
-  ON CONFLICT(id) DO UPDATE SET
-    name=excluded.name,
-    role=excluded.role,
-    type=excluded.type,
-    model=excluded.model,
-    score=excluded.score,
-    layer=excluded.layer,
-    capabilities=excluded.capabilities,
-    status=excluded.status,
-    current_task=excluded.current_task,
-    success_rate=excluded.success_rate,
-    total_tasks=excluded.total_tasks,
-    updated_at=datetime('now')
-  WHERE agents.type IN ('native','orchestrated','api','local','nco-provider')
-`);
-const stmtDeleteNcoProvider = db.prepare(`
-  DELETE FROM agents
-  WHERE id=? AND type IN ('native','orchestrated','api','local','nco-provider')
-`);
 const stmtUpdateAgent = db.prepare("UPDATE agents SET status=?, current_task=?, success_rate=?, total_tasks=?, updated_at=datetime('now') WHERE id=?");
 const stmtInsertActivity = db.prepare(`
   INSERT INTO activity_log (
@@ -267,32 +258,42 @@ const stmtInsertActivity = db.prepare(`
 const stmtInsertAgent = db.prepare("INSERT INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)");
 const stmtDeleteAgent = db.prepare("DELETE FROM agents WHERE id=? AND type='dynamic'");
 
-const persistProviderRosterChanges = db.transaction((changes: ProviderRosterChange[]) => {
-  for (const change of changes) {
-    if (change.type === "removed") {
-      stmtDeleteNcoProvider.run(change.agent.id);
-      continue;
-    }
-    const agent = change.agent;
-    const result = stmtUpsertNcoProvider.run(
-      agent.id,
-      agent.name,
-      agent.role,
-      agent.type,
-      agent.model,
-      agent.score,
-      agent.layer,
-      JSON.stringify(agent.capabilities),
-      agent.status,
-      agent.currentTask,
-      agent.successRate,
-      agent.totalTasks,
-    );
-    if (result.changes !== 1) {
-      throw new Error(`provider roster conflict: ${agent.id}`);
+const providerRosterStore = new ProviderRosterStore(db);
+
+function applyProviderRosterSnapshot(snapshot: ProviderRegistrySnapshot): void {
+  // The validated Registry v2 snapshot is the sole roster authority. Persist
+  // the complete revision before swapping memory so HTTP/SSE never observe a
+  // partially-applied provider set.
+  const reconciliation = reconcileProviderRoster(agents, snapshot.providers);
+  providerRosterStore.persist(reconciliation.changes);
+  agents = reconciliation.agents;
+
+  for (const change of reconciliation.changes) {
+    if (change.type === "added") {
+      broadcast("agent_created", { ...change.agent, revision: snapshot.revision });
+    } else if (change.type === "removed") {
+      broadcast("agent_destroyed", {
+        id: change.agent.id,
+        source: "nco-provider-registry-v2",
+        revision: snapshot.revision,
+      });
+    } else {
+      broadcast("agent_status", {
+        id: change.agent.id,
+        name: change.agent.name,
+        status: change.agent.status,
+        task: change.agent.currentTask,
+        layer: change.agent.layer,
+        department: change.agent.department,
+        source: "nco-provider-registry-v2",
+        revision: snapshot.revision,
+      });
     }
   }
-});
+  for (const conflict of reconciliation.conflicts) {
+    console.warn(`[NCO] provider roster id '${conflict.id}' conflicts with protected '${conflict.protectedType}' agent`);
+  }
+}
 
 const startTime = Date.now();
 
@@ -304,37 +305,13 @@ const authBridge = new AuthBridge({
   serviceId: "nova-ax",
 });
 
+let providerRosterSync: ProviderRosterSyncCoordinator;
+
 const stateSync = new StateSyncEngine({
   ncoBaseUrl: NCO_BASE_URL,
   ncoWsUrl: NCO_WS_URL,
   pollIntervalMs: 10_000,
   auth: authBridge,
-  onAgentUpdate: (ncoAgents: any[]) => {
-    // 성공한 NCO 응답 전체를 권위 목록으로 취급한다. DB 커밋 후에만 메모리를 교체한다.
-    const reconciliation = reconcileProviderRoster(agents, ncoAgents);
-    persistProviderRosterChanges(reconciliation.changes);
-    agents = reconciliation.agents;
-
-    for (const change of reconciliation.changes) {
-      if (change.type === "added") {
-        broadcast("agent_created", change.agent);
-      } else if (change.type === "removed") {
-        broadcast("agent_destroyed", { id: change.agent.id, source: "nco-provider-roster" });
-      } else {
-        broadcast("agent_status", {
-          id: change.agent.id,
-          name: change.agent.name,
-          status: change.agent.status,
-          task: change.agent.currentTask,
-          layer: change.agent.layer,
-          source: "nco-provider-roster",
-        });
-      }
-    }
-    for (const conflict of reconciliation.conflicts) {
-      console.warn(`[NCO] provider roster id '${conflict.id}' conflicts with protected '${conflict.protectedType}' agent`);
-    }
-  },
   onTaskEvent: (event: any) => {
     if (event.type?.startsWith("task:") || event.type?.startsWith("agent:")) {
       const log: ActivityLog = {
@@ -354,8 +331,9 @@ const stateSync = new StateSyncEngine({
     }
   },
   onProviderCatalogChange: () => {
-    providerRuntime.invalidate();
-    void providerRuntime.listProviders(true);
+    void providerRosterSync.invalidateAndRefresh().catch(error => {
+      console.warn("[WARN] Provider Registry v2 roster refresh failed:", (error as Error).message);
+    });
   },
   onConnectionChange: (connected: boolean) => {
     console.log(`  [NCO] ${connected ? "✓ 연결됨" : "✗ 연결 끊김"} (${NCO_WS_URL})`);
@@ -422,6 +400,16 @@ const securityLayer = new SecurityLayer();
 
 // NCO 프로바이더 프록시 연결 + 환경변수 기반 자동 설정
 providerRuntime.connect(ncoClient);
+providerRosterSync = new ProviderRosterSyncCoordinator(providerRuntime, applyProviderRosterSnapshot);
+const getProviderRuntimeStats = () => {
+  const runtime = providerRuntime.getStats();
+  const rosterRevision = providerRosterSync.getAppliedRevision();
+  return {
+    ...runtime,
+    rosterRevision,
+    rosterRevisionMatchesCatalog: rosterRevision !== null && rosterRevision === runtime.catalogRevision,
+  };
+};
 webSearch.autoConfigureFromEnv();
 
 // ── 운영 엔진 ──
@@ -1214,8 +1202,16 @@ app.get("/api/sync/state", async () => ({
 
 app.post("/api/sync/force", async () => {
   stateSync.stop();
-  await stateSync.start();
-  return { ok: true, state: stateSync.getState() };
+  const [rosterApplied] = await Promise.all([
+    providerRosterSync.refresh(true),
+    stateSync.start(),
+  ]);
+  return {
+    ok: true,
+    state: stateSync.getState(),
+    providerRosterRevision: providerRosterSync.getAppliedRevision(),
+    providerRosterApplied: rosterApplied,
+  };
 });
 
 // NCO가 AX에 이벤트를 push하는 엔드포인트 (HMAC 인증 필수)
@@ -1319,8 +1315,11 @@ app.get("/api/engines/context/:sessionId", async (req) => contextEngine.getWindo
 app.post("/api/engines/context/:sessionId/compress", async (req) => contextEngine.compress((req.params as any).sessionId));
 
 // Provider Runtime
-app.get("/api/engines/providers/stats", async () => providerRuntime.getStats());
-app.get("/api/engines/providers/list", async () => providerRuntime.listProviders());
+app.get("/api/engines/providers/stats", async () => getProviderRuntimeStats());
+app.get("/api/engines/providers/list", async () => {
+  await providerRosterSync.refresh();
+  return providerRuntime.listProviders();
+});
 
 // Security Layer
 app.get("/api/engines/security-layer/stats", async () => securityLayer.getStats());
@@ -1374,7 +1373,7 @@ app.get("/api/security/score", async () => {
 // Health
 app.get("/api/health", async () => ({
   healthy: true, version: "1.1.0", agents: agents.length, db: "sqlite", uptime: Date.now() - startTime, ncoSync: stateSync.getState(),
-  engines: { curator: curator.getStats(), rag: rag.getStats(), flows: flowEngine.getAll().length, mcp: mcpClient.listServers().length, cache: promptCache.getMetrics(), tools: toolRegistry.listAll().length, channels: channelGateway.getStats(), webSearch: webSearch.getStats(), voice: voiceEngine.getStats(), media: mediaEngine.getStats(), plugins: pluginSystem.getStats(), skills: skillsFramework.getStats(), memory: memorySystem.getStats(), mcpServer: mcpServer.getStats(), context: contextEngine.getStats(), providers: providerRuntime.getStats(), securityLayer: securityLayer.getStats(), verification: verificationAuthority.getOversight(), recovery: recoveryEngine.getStatus() },
+  engines: { curator: curator.getStats(), rag: rag.getStats(), flows: flowEngine.getAll().length, mcp: mcpClient.listServers().length, cache: promptCache.getMetrics(), tools: toolRegistry.listAll().length, channels: channelGateway.getStats(), webSearch: webSearch.getStats(), voice: voiceEngine.getStats(), media: mediaEngine.getStats(), plugins: pluginSystem.getStats(), skills: skillsFramework.getStats(), memory: memorySystem.getStats(), mcpServer: mcpServer.getStats(), context: contextEngine.getStats(), providers: getProviderRuntimeStats(), securityLayer: securityLayer.getStats(), verification: verificationAuthority.getOversight(), recovery: recoveryEngine.getStatus() },
 }));
 
 // ── Graceful Shutdown ──
@@ -1595,7 +1594,16 @@ export { app };
 
 if (SHOULD_LISTEN) {
 await app.listen({ port: Number(process.env.AX_PORT || 6300), host: process.env.AX_HOST || "127.0.0.1" });
-try { stateSync.start(); } catch (e) { console.warn("[WARN] StateSync start failed (NCO may be offline):", (e as Error).message); }
+try {
+  await providerRosterSync.refresh(true);
+} catch (e) {
+  console.warn("[WARN] Provider Registry v2 roster start failed (LKG preserved):", (e as Error).message);
+}
+try {
+  await stateSync.start();
+} catch (e) {
+  console.warn("[WARN] StateSync start failed (NCO may be offline):", (e as Error).message);
+}
 try { recoveryEngine.start(30_000); } catch (e) {
   console.warn("[WARN] Recovery engine failed to start:", (e as Error).message);
 }

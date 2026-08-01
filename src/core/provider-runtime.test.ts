@@ -25,6 +25,7 @@ test("provider runtime consumes revisioned NCO catalog without provider-id assum
             model: "local-model",
             capabilities: ["code"],
             runtime: { executor: "orchestrated-cli", adapter: "generic", loaded: true },
+            routing: { departments: ["engineering", "quality"] },
           }],
         },
       };
@@ -36,8 +37,12 @@ test("provider runtime consumes revisioned NCO catalog without provider-id assum
   assert.equal(providers[0]?.id, "pc-local-provider-added-after-deploy");
   assert.equal(providers[0]?.protocol, "orchestrated-cli");
   assert.equal(providers[0]?.adapter, "generic");
+  assert.deepEqual(providers[0]?.departments, ["engineering", "quality"]);
   assert.equal(runtime.getStats().catalogRevision, "revision-42");
   assert.equal(runtime.getStats().catalogSource, "nco-catalog");
+  const snapshot = await runtime.getProviderRegistrySnapshot();
+  assert.equal(snapshot?.revision, "revision-42");
+  assert.deepEqual(snapshot?.providers.map(provider => provider.id), ["pc-local-provider-added-after-deploy"]);
 
   await runtime.listProviders();
   assert.equal(catalogCalls, 1, "fresh snapshot should be cached");
@@ -59,6 +64,7 @@ test("valid empty catalog replaces the last-known snapshot", async () => {
   assert.deepEqual(await runtime.listProviders(), []);
   assert.equal(runtime.getStats().catalogRevision, "2");
   assert.equal(runtime.getStats().stale, false);
+  assert.deepEqual((await runtime.getProviderRegistrySnapshot())?.providers, []);
 });
 
 test("304 keeps the cached snapshot and refreshes its freshness", async () => {
@@ -98,6 +104,7 @@ test("404 falls back to legacy endpoint while transient failures preserve stale 
 
   assert.equal((await runtime.listProviders())[0]?.id, "legacy-dynamic");
   assert.equal(runtime.getStats().catalogSource, "legacy-ai-providers");
+  assert.equal(await runtime.getProviderRegistrySnapshot(), null, "legacy health data is never roster authority");
 
   fail = true;
   runtime.invalidate();
@@ -159,6 +166,66 @@ test("malformed runtime metadata rejects the whole response and preserves LKG", 
   assert.match(runtime.getStats().lastError ?? "", /runtime\.loaded is invalid/);
 });
 
+test("malformed routing metadata rejects the whole response and preserves the registry LKG", async () => {
+  const runtime = new ProviderRuntime();
+  let malformed = false;
+  runtime.connect({
+    async providerCatalog() {
+      return malformed
+        ? {
+            status: 200 as const,
+            data: {
+              revision: "broken-routing",
+              providers: [{ id: "good", routing: { departments: ["engineering", 42] } }],
+            },
+          }
+        : {
+            status: 200 as const,
+            etag: '"good-routing"',
+            data: {
+              revision: "good-routing",
+              providers: [{ id: "good", routing: { departments: ["engineering"] } }],
+            },
+          };
+    },
+    async providers() { return []; },
+  } as any);
+
+  await runtime.listProviders();
+  malformed = true;
+  runtime.invalidate();
+  await runtime.listProviders();
+  const snapshot = await runtime.getProviderRegistrySnapshot();
+  assert.equal(snapshot?.revision, "good-routing");
+  assert.equal(snapshot?.stale, true);
+  assert.deepEqual(snapshot?.providers[0]?.departments, ["engineering"]);
+  assert.match(runtime.getStats().lastError ?? "", /routing\.departments is invalid/);
+});
+
+test("registry disappearance after a committed revision preserves v2 LKG instead of legacy replacement", async () => {
+  const runtime = new ProviderRuntime();
+  let missing = false;
+  let legacyCalls = 0;
+  runtime.connect({
+    async providerCatalog() {
+      if (missing) throw new NCORequestError(404, { error: "not found" });
+      return { status: 200 as const, etag: '"r1"', data: { revision: "r1", providers: [{ id: "v2" }] } };
+    },
+    async providers() {
+      legacyCalls++;
+      return { providers: [{ id: "legacy-must-not-win" }] };
+    },
+  } as any);
+
+  await runtime.listProviders();
+  missing = true;
+  runtime.invalidate();
+  assert.equal((await runtime.listProviders())[0]?.id, "v2");
+  assert.equal(legacyCalls, 0);
+  assert.equal((await runtime.getProviderRegistrySnapshot())?.revision, "r1");
+  assert.equal(runtime.getStats().stale, true);
+});
+
 test("runtime.loaded=false is exposed as offline and is not recommended", async () => {
   const runtime = new ProviderRuntime();
   runtime.connect({
@@ -214,4 +281,21 @@ test("304 without a sent ETag snapshot is rejected", async () => {
   assert.deepEqual(await runtime.listProviders(), []);
   assert.equal(runtime.getStats().stale, true);
   assert.match(runtime.getStats().lastError ?? "", /without a cached ETag snapshot/);
+});
+
+test("Registry v2 rejects nested or revisionless envelopes instead of inventing authority", async () => {
+  for (const data of [
+    { data: { revision: "nested", providers: [] } },
+    { providers: [] },
+  ]) {
+    const runtime = new ProviderRuntime();
+    runtime.connect({
+      async providerCatalog() { return { status: 200 as const, data }; },
+      async providers() { throw new Error("malformed v2 must not use legacy fallback"); },
+    } as any);
+
+    assert.deepEqual(await runtime.listProviders(), []);
+    assert.equal(await runtime.getProviderRegistrySnapshot(), null);
+    assert.equal(runtime.getStats().stale, true);
+  }
 });
