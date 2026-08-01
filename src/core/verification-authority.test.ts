@@ -617,6 +617,42 @@ describe("SupremeVerificationAuthority", () => {
     assert.strictEqual(remediationDirectives[0].attemptCount, 1);
   });
 
+  test("14b. 재시작은 재시도 예산이 소진된 directive를 중복 생성하지 않는다", async () => {
+    const submission = createBaseSubmission();
+    submission.taskId = "retry-exhausted-restart-task";
+    submission.taskType = "blog";
+    submission.uiInspection!.required = true;
+    submission.uiInspection!.reason = "Published content has a browser user interface.";
+    submission.artifact.uri = "https://example.com/retry-exhausted-restart-task";
+    submission.artifact.publishedAt = new Date().toISOString();
+    observer.mockObservation = { ...validObservation, visibleCharacters: 500 };
+    const rejected = await authority.submit(submission);
+    assert.strictEqual(rejected.status, "rejected");
+    assert.ok(rejected.remediationLoop?.loopId);
+
+    db.prepare(`
+      UPDATE verification_directives
+      SET status='cancelled',
+        last_error='retry budget exhausted after 5 attempts: NCO task ended',
+        next_attempt_at=NULL
+      WHERE loop_id=? AND type='remediation'
+    `).run(rejected.remediationLoop!.loopId);
+
+    assert.doesNotThrow(() => {
+      authority = new SupremeVerificationAuthority(db, {
+        secret: "super-secret-key-1234567890",
+        observer,
+      });
+    });
+    const remediationDirectives = (authority.getOversight() as any).directives.filter(
+      (directive: any) => directive.loopId === rejected.remediationLoop!.loopId
+        && directive.type === "remediation"
+    );
+    assert.strictEqual(remediationDirectives.length, 1);
+    assert.strictEqual(remediationDirectives[0].status, "cancelled");
+    assert.match(remediationDirectives[0].lastError, /^retry budget exhausted/);
+  });
+
 
   test("15. getPolicies는 최고 권위 정책(topPriority)을 반환한다", () => {
     const policies = authority.getPolicies();
