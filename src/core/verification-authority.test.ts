@@ -962,6 +962,7 @@ describe("SupremeVerificationAuthority", () => {
     assert.strictEqual(calls[0].metadata.subjectTaskId, rejection.taskId);
     assert.strictEqual(calls[0].metadata.auditControlPlane, true);
     assert.strictEqual(calls[0].metadata.scoreEligible, false);
+    assert.strictEqual(calls[0].metadata.localNetworkAccess, true);
     assert.match(calls[0].prompt, /감사 대상 원본 작업=task-needs-audit/);
     // Task-specific: retains NCO /verification route; does not use scope activity instruction.
     assert.match(
@@ -1313,5 +1314,53 @@ describe("SupremeVerificationAuthority", () => {
       `).get(subjectTaskId) as any).count,
       0
     );
+  });
+
+  test("26. 감사 작업을 다시 감사하는 레거시 중첩 지시는 실행 없이 제거한다", async () => {
+    authority.syncScopes([{
+      companyId: "nested-company",
+      teamId: "nested-team",
+      teamName: "Nested Audit Team",
+      active: true,
+    }]);
+    authority.recordRejectedCompletion({
+      taskId: "legacy-audit-worker",
+      companyId: "nested-company",
+      teamId: "nested-team",
+      actorId: "legacy-worker",
+      eventId: "event-nested-audit",
+      reason: "verified completion requires receiptId",
+    });
+    db.prepare(`
+      UPDATE verification_directives
+      SET status='completed'
+      WHERE type='audit_required' AND subject_task_id IS NULL
+    `).run();
+
+    let createCalls = 0;
+    const outcome = await authority.dispatchDirectives({
+      async createTask() {
+        createCalls++;
+        return { taskId: "must-not-be-created" };
+      },
+      async getTask() {
+        return {
+          task: {
+            status: "reviewing",
+            metadata_json: JSON.stringify({
+              workReportId: "completion_audit_task_business-subject",
+            }),
+          },
+        };
+      },
+    }, { limit: 5 });
+
+    assert.strictEqual(createCalls, 0);
+    assert.strictEqual(outcome.pruned, 1);
+    const nested = (authority.getOversight() as any).directives.find(
+      (item: any) => item.subjectTaskId === "legacy-audit-worker"
+    );
+    assert.strictEqual(nested.status, "cancelled");
+    assert.match(nested.lastError, /invalid nested audit-control subject/);
   });
 });
