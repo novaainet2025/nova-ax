@@ -27,6 +27,11 @@ export const INFRA_BACKOFF_MAX_MS = (() => {
     : hardMaxMs;
 })();
 
+// Newer runtimes persist this terminal marker when a remediation directive
+// exhausts its retry budget. Older binaries must preserve that state during a
+// restart instead of trying to insert the same unique work report again.
+const DIRECTIVE_RETRY_EXHAUSTED_PREFIX = "retry budget exhausted";
+
 const INFRA_FAILURE_PATTERNS = [
   "fetch failed",
   "econnrefused",
@@ -1355,7 +1360,14 @@ export class SupremeVerificationAuthority {
     const reconcile = this.db.transaction(() => {
       const hasActiveDirective = this.db.prepare(`
         SELECT 1 FROM verification_directives
-        WHERE loop_id=? AND type='remediation' AND status IN ('queued','dispatched')
+        WHERE loop_id=? AND type='remediation'
+          AND (
+            status IN ('queued','dispatched')
+            OR (
+              status='cancelled'
+              AND COALESCE(last_error, '') LIKE '${DIRECTIVE_RETRY_EXHAUSTED_PREFIX}%'
+            )
+          )
       `);
       for (const loop of loops) {
         if (hasActiveDirective.get(loop.id)) continue;
