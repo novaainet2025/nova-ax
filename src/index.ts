@@ -52,6 +52,12 @@ import { SalesEngine } from "./core/sales-engine.js";
 import { SupportEngine } from "./core/support-engine.js";
 import { AnalyticsEngine } from "./core/analytics-engine.js";
 import { GovernanceEngine } from "./core/governance-engine.js";
+import {
+  OrchestrationGovernance,
+  OrchestrationGovernanceError,
+  type CapabilityDecisionInput,
+  type OrchestrationObservationInput,
+} from "./core/orchestration-governance.js";
 import { InfraEngine } from "./core/infra-engine.js";
 import { AutonomyEngine } from "./core/autonomy-engine.js";
 import { SubagentRecoveryEngine } from "./core/subagent-recovery-engine.js";
@@ -90,6 +96,17 @@ const TEST_SCOPE_REGISTRY_UNREADY =
 
 // ── 상호 인증 공유 시크릿 ──
 const BRIDGE_SECRET = process.env.AX_NCO_SECRET || API_TOKEN;
+const HAS_DEDICATED_NCO_AUTHORITY_SECRET =
+  typeof process.env.AX_NCO_SECRET === "string"
+  && process.env.AX_NCO_SECRET.length >= 32
+  && process.env.AX_NCO_SECRET !== API_TOKEN;
+const ORCHESTRATION_GOVERNANCE_SIGNING_SECRET =
+  process.env.AX_ORCHESTRATION_GOVERNANCE_SECRET
+  || process.env.AX_VERIFICATION_SECRET;
+const HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET =
+  typeof ORCHESTRATION_GOVERNANCE_SIGNING_SECRET === "string"
+  && ORCHESTRATION_GOVERNANCE_SIGNING_SECRET.length >= 32
+  && ORCHESTRATION_GOVERNANCE_SIGNING_SECRET !== API_TOKEN;
 const NCO_BASE_URL = process.env.NCO_URL || "http://localhost:6200";
 const NCO_WS_URL = process.env.NCO_WS_URL || "ws://localhost:6201";
 
@@ -427,6 +444,9 @@ const salesEngine = new SalesEngine(db);
 const supportEngine = new SupportEngine(db);
 const analyticsEngine = new AnalyticsEngine(db);
 const governanceEngine = new GovernanceEngine(db);
+const orchestrationGovernance = new OrchestrationGovernance(db, {
+  secret: ORCHESTRATION_GOVERNANCE_SIGNING_SECRET || BRIDGE_SECRET!,
+});
 const verificationAuthority = new SupremeVerificationAuthority(db, {
   secret: process.env.AX_VERIFICATION_SECRET || BRIDGE_SECRET!,
   allowedRoots: [
@@ -606,6 +626,7 @@ if (SHOULD_LISTEN) {
 // ── Server ─────────────────────────────────────────────────────
 
 const app = Fastify({ logger: false });
+const ncoAuthenticatedRequests = new WeakSet<object>();
 let runtimeTimersStopped = false;
 function stopRuntimeTimers(): void {
   if (runtimeTimersStopped) return;
@@ -700,7 +721,10 @@ app.addHook("preValidation", async (req, reply) => {
       headers: req.headers as Record<string, string | undefined>,
       body: req.body,
     });
-    if (result.valid) return;
+    if (result.valid) {
+      if (HAS_DEDICATED_NCO_AUTHORITY_SECRET) ncoAuthenticatedRequests.add(req);
+      return;
+    }
     // HMAC 실패 시 명시적 거부
     reply.status(403).send({ error: "Invalid HMAC signature", detail: result.error });
     return;
@@ -1431,6 +1455,70 @@ app.get("/api/engines/governance/stats", async () => governanceEngine.getStats()
 app.get("/api/engines/governance/compliance", async () => ({ score: governanceEngine.getComplianceScore() }));
 app.get("/api/engines/governance/audit", async (req) => governanceEngine.getAuditTrail(req.query as any));
 app.post("/api/engines/governance/policy", async (req) => { const { name, category, rules } = req.body as any; return { id: governanceEngine.createPolicy(name, category, rules) }; });
+// Nova-AX signs policy evidence; NCO HTTP remains the sole execution authority.
+app.post("/api/governance/orchestrations/decisions", async (req, reply) => {
+  try {
+    const input = req.body as CapabilityDecisionInput;
+    if (!HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated governance receipt signing secret is required",
+        code: "GOVERNANCE_SIGNING_SECRET_REQUIRED",
+      });
+    }
+    if (input.preauthorization && !HAS_DEDICATED_NCO_AUTHORITY_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated AX_NCO_SECRET is required for NCO authority",
+        code: "NCO_AUTHORITY_SECRET_REQUIRED",
+      });
+    }
+    if (input.preauthorization && !ncoAuthenticatedRequests.has(req)) {
+      return reply.status(403).send({
+        error: "NCO HMAC authentication is required for preauthorization attestations",
+        code: "NCO_HMAC_REQUIRED",
+      });
+    }
+    return orchestrationGovernance.decide(input);
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
+app.post("/api/governance/orchestrations/:runId/events", async (req, reply) => {
+  try {
+    const { runId } = req.params as { runId: string };
+    const input = req.body as Omit<OrchestrationObservationInput, "runId">;
+    if (input.source === "nco-http" && !HAS_DEDICATED_NCO_AUTHORITY_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated AX_NCO_SECRET is required for NCO authority",
+        code: "NCO_AUTHORITY_SECRET_REQUIRED",
+      });
+    }
+    if (input.source === "nco-http" && !ncoAuthenticatedRequests.has(req)) {
+      return reply.status(403).send({
+        error: "NCO HMAC authentication is required for authoritative observations",
+        code: "NCO_HMAC_REQUIRED",
+      });
+    }
+    return orchestrationGovernance.observe({ ...input, runId });
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
+app.get("/api/governance/orchestrations/:runId/gate", async (req, reply) => {
+  try {
+    return orchestrationGovernance.getGate((req.params as { runId: string }).runId);
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
 // Supreme Verification Commander — all six institutions must approve.
 app.get("/api/verification/institutions", async () => verificationAuthority.getInstitutions());
 app.get("/api/verification/policies", async () => verificationAuthority.getPolicies());
