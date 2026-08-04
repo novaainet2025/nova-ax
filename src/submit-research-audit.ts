@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { execSync } from "node:child_process";
+import { execFileSync } from "node:child_process";
 
 const hash = (value: string | Buffer) => createHash("sha256").update(value as any).digest("hex");
 const observedAt = new Date().toISOString();
@@ -15,7 +15,7 @@ const start = Date.now();
 let exitCode = 1;
 let testOutput = "";
 try {
-  testOutput = execSync("npm run test:verification", {
+  testOutput = execFileSync("npm", ["run", "test:verification"], {
     cwd: resolve("."),
     encoding: "utf8",
     stdio: ["ignore", "pipe", "pipe"],
