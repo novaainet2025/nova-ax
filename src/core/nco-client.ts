@@ -45,7 +45,13 @@ export class NCOClient {
 
   setHooks(hooks: NCOHooks) { this.hooks = { ...this.hooks, ...hooks }; }
 
-  private async req<T = any>(method: string, path: string, body?: unknown): Promise<T> {
+  private async reqAccepted<T = any>(
+    method: string,
+    path: string,
+    body?: unknown,
+    acceptedStatuses: readonly number[] = [],
+    requireAuthenticatedResponse = false,
+  ): Promise<{ status: number; body: T }> {
     const bodyStr = body ? JSON.stringify(body) : undefined;
     const authHeaders = this.auth ? this.auth.signHeaders(method, path, bodyStr) : {};
     const opts: RequestInit = {
@@ -64,6 +70,27 @@ export class NCOClient {
       ?? undefined;
     let parsedBody: unknown;
     const text = await res.text();
+    if (requireAuthenticatedResponse) {
+      const verified = this.auth?.verifyNcoResponse({
+        method,
+        path,
+        status: res.status,
+        headers: res.headers,
+        rawBody: text,
+      });
+      if (!verified?.valid) {
+        const failure = {
+          error: "nco_response_authentication_failed",
+          detail: verified?.error ?? "NCO authentication bridge is unavailable",
+        };
+        try { this.hooks.onError?.({ method, path, status: 502, agentId, body: failure }); } catch {}
+        throw new NCORequestError(
+          502,
+          failure,
+          `NCO ${method} ${path} response authentication failed`,
+        );
+      }
+    }
     if (text) {
       try {
         parsedBody = JSON.parse(text);
@@ -71,15 +98,37 @@ export class NCOClient {
         parsedBody = text;
       }
     }
-    if (!res.ok) {
+    if (!res.ok && !acceptedStatuses.includes(res.status)) {
       try { this.hooks.onError?.({ method, path, status: res.status, agentId, body: parsedBody }); } catch {}
       throw new NCORequestError(res.status, parsedBody, `NCO ${method} ${path} → ${res.status}`);
     }
     try { this.hooks.onSuccess?.({ method, path, agentId, durationMs: Date.now() - t0 }); } catch {}
-    return parsedBody as T;
+    return { status: res.status, body: parsedBody as T };
+  }
+  private async req<T = any>(method: string, path: string, body?: unknown): Promise<T> {
+    return (await this.reqAccepted<T>(method, path, body)).body;
   }
   private get<T = any>(p: string) { return this.req<T>("GET", p); }
+  private getAccepted<T = any>(p: string, statuses: readonly number[]) {
+    return this.reqAccepted<T>("GET", p, undefined, statuses);
+  }
+  private getAuthority<T = any>(p: string) {
+    return this.reqAccepted<T>("GET", p, undefined, [], true).then(response => response.body);
+  }
+  private getAuthorityAccepted<T = any>(p: string, statuses: readonly number[]) {
+    return this.reqAccepted<T>("GET", p, undefined, statuses, true);
+  }
   private post<T = any>(p: string, b?: unknown) { return this.req<T>("POST", p, b); }
+  private postAccepted<T = any>(p: string, b: unknown, statuses: readonly number[]) {
+    return this.reqAccepted<T>("POST", p, b, statuses);
+  }
+  private postAuthorityAccepted<T = any>(p: string, b: unknown, statuses: readonly number[]) {
+    return this.reqAccepted<T>("POST", p, b, statuses, true);
+  }
+  private put<T = any>(p: string, b: unknown) { return this.req<T>("PUT", p, b); }
+  private putAuthority<T = any>(p: string, b: unknown) {
+    return this.reqAccepted<T>("PUT", p, b, [], true).then(response => response.body);
+  }
   private del<T = any>(p: string) { return this.req<T>("DELETE", p); }
 
   // ═══ Health & Stats ═══
@@ -130,6 +179,57 @@ export class NCOClient {
     }
     try { this.hooks.onSuccess?.({ method: "GET", path, durationMs: Date.now() - startedAt }); } catch {}
     return { status: 200, etag, data: parsedBody as T };
+  }
+  providerControl() { return this.getAuthority("/api/provider-control"); }
+
+  // ═══ Provider assignment authority (NCO remains sole selector/store) ═══
+  providerPolicy(scopeType: "organization" | "team", scopeId: string) {
+    const plural = scopeType === "organization" ? "organizations" : "teams";
+    return this.getAuthority(`/api/${plural}/${encodeURIComponent(scopeId)}/provider-policy`);
+  }
+  providerPolicyEffective(
+    scopeType: "organization" | "team",
+    scopeId: string,
+    taskCapabilities: readonly string[] = [],
+  ) {
+    const plural = scopeType === "organization" ? "organizations" : "teams";
+    const query = new URLSearchParams();
+    for (const capability of taskCapabilities) query.append("taskCapability", capability);
+    const suffix = query.size > 0 ? `?${query.toString()}` : "";
+    return this.getAuthority(`/api/${plural}/${encodeURIComponent(scopeId)}/provider-policy/effective${suffix}`);
+  }
+  updateProviderPolicy(
+    scopeType: "organization" | "team",
+    scopeId: string,
+    policy: Record<string, unknown>,
+  ) {
+    const plural = scopeType === "organization" ? "organizations" : "teams";
+    return this.putAuthority(`/api/${plural}/${encodeURIComponent(scopeId)}/provider-policy`, policy);
+  }
+  providerAssignment(
+    scopeType: "organization" | "team",
+    scopeId: string,
+    options: { refresh?: boolean; taskCapabilities?: readonly string[] } = {},
+  ) {
+    const plural = scopeType === "organization" ? "organizations" : "teams";
+    const query = new URLSearchParams({ refresh: options.refresh ? "1" : "0" });
+    for (const capability of options.taskCapabilities ?? []) {
+      query.append("taskCapability", capability);
+    }
+    return this.getAuthorityAccepted(
+      `/api/${plural}/${encodeURIComponent(scopeId)}/provider-assignment?${query.toString()}`,
+      [409],
+    );
+  }
+  reconcileProviderAssignment(input: {
+    scopeType: "organization" | "team";
+    scopeId: string;
+    taskCapabilities: string[];
+  }) {
+    return this.postAuthorityAccepted("/api/provider-assignments/reconcile", input, [409]);
+  }
+  providerAssignmentDetail(assignmentId: string) {
+    return this.getAuthority(`/api/provider-assignments/${encodeURIComponent(assignmentId)}`);
   }
 
   // ═══ Tasks ═══

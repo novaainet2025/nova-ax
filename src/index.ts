@@ -17,7 +17,7 @@ import { LSPBridge } from "./core/lsp-bridge.js";
 import { PromptCacheManager } from "./core/prompt-cache.js";
 import { MultiBackend } from "./core/multi-backend.js";
 import { ToolRegistry } from "./core/tool-registry.js";
-import { NCOClient } from "./core/nco-client.js";
+import { NCOClient, NCORequestError } from "./core/nco-client.js";
 import { SecurityAgent } from "./agents/security-agent.js";
 import { AuthBridge } from "./core/auth-bridge.js";
 import { StateSyncEngine } from "./core/state-sync.js";
@@ -58,6 +58,13 @@ import {
   type CapabilityDecisionInput,
   type OrchestrationObservationInput,
 } from "./core/orchestration-governance.js";
+import {
+  ProviderControlError,
+  ProviderControlGovernance,
+  type ProviderAssignmentEvidenceOperation,
+  type ProviderAssignmentScope,
+  type ProviderControlApprovalInput,
+} from "./core/provider-control-governance.js";
 import { InfraEngine } from "./core/infra-engine.js";
 import { AutonomyEngine } from "./core/autonomy-engine.js";
 import { SubagentRecoveryEngine } from "./core/subagent-recovery-engine.js";
@@ -109,6 +116,11 @@ const HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET =
   && ORCHESTRATION_GOVERNANCE_SIGNING_SECRET !== API_TOKEN;
 const NCO_BASE_URL = process.env.NCO_URL || "http://localhost:6200";
 const NCO_WS_URL = process.env.NCO_WS_URL || "ws://localhost:6201";
+const AX_SERVICE_VERSION = "1.1.0";
+const AX_REVISION = process.env.AX_REVISION
+  || process.env.GITHUB_SHA
+  || process.env.SOURCE_REVISION
+  || "unversioned";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -447,6 +459,11 @@ const governanceEngine = new GovernanceEngine(db);
 const orchestrationGovernance = new OrchestrationGovernance(db, {
   secret: ORCHESTRATION_GOVERNANCE_SIGNING_SECRET || BRIDGE_SECRET!,
 });
+const providerControlGovernance = new ProviderControlGovernance(
+  db,
+  ORCHESTRATION_GOVERNANCE_SIGNING_SECRET
+    || crypto.createHash("sha256").update("provider-control-signing-disabled").digest("hex"),
+);
 const verificationAuthority = new SupremeVerificationAuthority(db, {
   secret: process.env.AX_VERIFICATION_SECRET || BRIDGE_SECRET!,
   allowedRoots: [
@@ -657,7 +674,7 @@ app.addHook("onRequest", async (req, reply) => {
   const allowed = ["http://localhost:6300","http://127.0.0.1:6300","http://localhost:3000"];
   const allowOrigin = allowed.includes(origin) ? origin : allowed[0];
   reply.header("Access-Control-Allow-Origin", allowOrigin);
-  reply.header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+  reply.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   reply.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce");
   if (req.method === "OPTIONS") { reply.status(204).send(); return; }
 });
@@ -705,7 +722,7 @@ app.addHook("preValidation", async (req, reply) => {
     rateLimitMap.set(clientIp, { count: 1, resetAt: now + RATE_WINDOW });
   }
   } // end rate limit block
-  const publicPaths = ["/", "/api/health", "/api/stream", "/api/statusline", "/api/sync/state", "/metrics", "/api/logs", "/api/logs/stats", "/api/metrics", "/api/db/stats"];
+  const publicPaths = ["/", "/api/health", "/api/capabilities", "/api/stream", "/api/statusline", "/api/sync/state", "/metrics", "/api/logs", "/api/logs/stats", "/api/metrics", "/api/db/stats"];
   if (publicPaths.some(p => req.url === p || req.url.startsWith("/?") || req.url.match(/\.(html|js|css|ico)$/))) return;
 
   // 인증 방법 1: Bearer 토큰
@@ -1397,8 +1414,14 @@ app.get("/api/security/score", async () => {
 
 // Health
 app.get("/api/health", async () => ({
-  healthy: true, version: "1.1.0", agents: agents.length, db: "sqlite", uptime: Date.now() - startTime, ncoSync: stateSync.getState(),
+  status: "ready", healthy: true, service: "nova-ax", version: AX_SERVICE_VERSION,
+  revision: AX_REVISION, agents: agents.length, db: "sqlite", uptime: Date.now() - startTime, ncoSync: stateSync.getState(),
   engines: { curator: curator.getStats(), rag: rag.getStats(), flows: flowEngine.getAll().length, mcp: mcpClient.listServers().length, cache: promptCache.getMetrics(), tools: toolRegistry.listAll().length, channels: channelGateway.getStats(), webSearch: webSearch.getStats(), voice: voiceEngine.getStats(), media: mediaEngine.getStats(), plugins: pluginSystem.getStats(), skills: skillsFramework.getStats(), memory: memorySystem.getStats(), mcpServer: mcpServer.getStats(), context: contextEngine.getStats(), providers: getProviderRuntimeStats(), securityLayer: securityLayer.getStats(), verification: verificationAuthority.getOversight(), recovery: recoveryEngine.getStatus() },
+}));
+app.get("/api/capabilities", async () => ({
+  service: "nova-ax",
+  protocol: "nova-suite-service/v1",
+  capabilities: ["governance-receipt-v1", "signed-preauthorization-v1"],
 }));
 
 // ── Graceful Shutdown ──
@@ -1455,6 +1478,234 @@ app.get("/api/engines/governance/stats", async () => governanceEngine.getStats()
 app.get("/api/engines/governance/compliance", async () => ({ score: governanceEngine.getComplianceScore() }));
 app.get("/api/engines/governance/audit", async (req) => governanceEngine.getAuditTrail(req.query as any));
 app.post("/api/engines/governance/policy", async (req) => { const { name, category, rules } = req.body as any; return { id: governanceEngine.createPolicy(name, category, rules) }; });
+
+function providerControlSigningReady(reply: any): boolean {
+  if (HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET) return true;
+  reply.status(503).send({
+    error: "A dedicated governance receipt signing secret is required",
+    code: "GOVERNANCE_SIGNING_SECRET_REQUIRED",
+  });
+  return false;
+}
+
+function providerAuthorityReady(reply: any): boolean {
+  if (!providerControlSigningReady(reply)) return false;
+  if (HAS_DEDICATED_NCO_AUTHORITY_SECRET) return true;
+  reply.status(503).send({
+    error: "A dedicated AX_NCO_SECRET is required for NCO provider authority",
+    code: "NCO_AUTHORITY_SECRET_REQUIRED",
+  });
+  return false;
+}
+
+function providerFacadeResponse(body: unknown, governanceEvidence: Record<string, unknown>) {
+  if (body && typeof body === "object" && !Array.isArray(body)) {
+    return { ...(body as Record<string, unknown>), governanceEvidence };
+  }
+  return { result: body, governanceEvidence };
+}
+
+function providerControlRouteError(error: unknown, reply: any) {
+  if (error instanceof ProviderControlError) {
+    return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+  }
+  if (error instanceof NCORequestError) {
+    const body = error.body && typeof error.body === "object"
+      ? error.body
+      : { error: "nco_provider_assignment_request_failed", detail: error.body };
+    return reply.status(error.status).send(body);
+  }
+  throw error;
+}
+
+function providerScope(params: unknown): { scopeType: ProviderAssignmentScope; scopeId: string } {
+  const values = params as { scopeType?: unknown; scopeId?: unknown };
+  return providerControlGovernance.validateScope(values.scopeType, values.scopeId);
+}
+
+function taskCapabilitiesFromQuery(query: unknown): string[] {
+  const values = query && typeof query === "object" ? query as Record<string, unknown> : {};
+  return providerControlGovernance.validateTaskCapabilities(
+    values.taskCapability ?? values.taskCapabilities,
+  );
+}
+
+function assignmentEvidence(
+  operation: ProviderAssignmentEvidenceOperation,
+  scopeType: ProviderAssignmentScope,
+  scopeId: string,
+  ncoStatus: number,
+  responseBody: unknown,
+  requestBody?: unknown,
+) {
+  return providerControlGovernance.recordAssignmentEvidence({
+    operation,
+    scopeType,
+    scopeId,
+    ncoStatus,
+    requestBody,
+    responseBody,
+  });
+}
+
+app.get("/api/provider-control", async (_req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const snapshot = providerControlGovernance.validateSnapshot(await ncoClient.providerControl());
+    providerControlGovernance.recordSnapshotEvidence(snapshot);
+    return snapshot;
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/provider-control/evidence", async (req, reply) => {
+  try {
+    const revision = (req.query as { revision?: string }).revision;
+    const evidence = providerControlGovernance.getSnapshotEvidence(revision);
+    if (!evidence) return reply.status(404).send({ error: "provider_control_evidence_not_found" });
+    return evidence;
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/policy", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const body = await ncoClient.providerPolicy(scope.scopeType, scope.scopeId);
+    return providerFacadeResponse(
+      body,
+      assignmentEvidence("policy_read", scope.scopeType, scope.scopeId, 200, body),
+    );
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/policy/effective", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const taskCapabilities = taskCapabilitiesFromQuery(req.query);
+    const body = await ncoClient.providerPolicyEffective(scope.scopeType, scope.scopeId, taskCapabilities);
+    return providerFacadeResponse(
+      body,
+      assignmentEvidence("policy_read", scope.scopeType, scope.scopeId, 200, body, { taskCapabilities }),
+    );
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.put("/api/governance/provider-assignments/:scopeType/:scopeId/policy", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const policy = providerControlGovernance.validatePolicyInput(req.body);
+    const body = await ncoClient.updateProviderPolicy(scope.scopeType, scope.scopeId, policy as Record<string, unknown>);
+    return providerFacadeResponse(
+      body,
+      assignmentEvidence("policy_update", scope.scopeType, scope.scopeId, 200, body, policy),
+    );
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/assignment", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const query = req.query as { refresh?: string };
+    if (query.refresh !== undefined && query.refresh !== "0" && query.refresh !== "1") {
+      throw new ProviderControlError("refresh must be 0 or 1", "INVALID_REFRESH", 400);
+    }
+    const taskCapabilities = taskCapabilitiesFromQuery(query);
+    const refresh = query.refresh === "1";
+    const result = await ncoClient.providerAssignment(scope.scopeType, scope.scopeId, { refresh, taskCapabilities });
+    const evidence = assignmentEvidence(
+      "assignment_read", scope.scopeType, scope.scopeId, result.status, result.body,
+      { refresh, taskCapabilities },
+    );
+    return reply.status(result.status).send(providerFacadeResponse(result.body, evidence));
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.post("/api/governance/provider-assignments/reconcile", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const normalizedRequest = providerControlGovernance.validateReconcileInput(req.body);
+    const result = await ncoClient.reconcileProviderAssignment(normalizedRequest);
+    const evidence = assignmentEvidence(
+      "assignment_reconcile", normalizedRequest.scopeType, normalizedRequest.scopeId,
+      result.status, result.body, normalizedRequest,
+    );
+    return reply.status(result.status).send(providerFacadeResponse(result.body, evidence));
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/evidence", async (req, reply) => {
+  try {
+    const scope = providerScope(req.params);
+    return {
+      scopeType: scope.scopeType,
+      scopeId: scope.scopeId,
+      evidence: providerControlGovernance.getAssignmentEvidence(scope.scopeType, scope.scopeId),
+    };
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/receipts/:assignmentId", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const assignmentId = (req.params as { assignmentId: string }).assignmentId;
+    const body = await ncoClient.providerAssignmentDetail(assignmentId);
+    const assignment = body && typeof body === "object" ? (body as Record<string, any>).assignment : null;
+    const scope = providerControlGovernance.validateScope(assignment?.scopeType, assignment?.scopeId);
+    return providerFacadeResponse(
+      body,
+      assignmentEvidence(
+        "assignment_events_read", scope.scopeType, scope.scopeId, 200, body, { assignmentId },
+      ),
+    );
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.post("/api/provider-control/approvals", async (req, reply) => {
+  try {
+    if (!providerControlSigningReady(reply)) return;
+    const input = req.body as ProviderControlApprovalInput;
+    if (input.preauthorization && !HAS_DEDICATED_NCO_AUTHORITY_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated AX_NCO_SECRET is required for NCO authority",
+        code: "NCO_AUTHORITY_SECRET_REQUIRED",
+      });
+    }
+    if (input.preauthorization && !ncoAuthenticatedRequests.has(req)) {
+      return reply.status(403).send({
+        error: "NCO HMAC authentication is required for preauthorization attestations",
+        code: "NCO_HMAC_REQUIRED",
+      });
+    }
+    return orchestrationGovernance.decide(providerControlGovernance.approvalDecisionInput(input));
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    return providerControlRouteError(error, reply);
+  }
+});
+
 // Nova-AX signs policy evidence; NCO HTTP remains the sole execution authority.
 app.post("/api/governance/orchestrations/decisions", async (req, reply) => {
   try {
