@@ -10,6 +10,8 @@
 
 import crypto from "crypto";
 
+const NCO_RESPONSE_FRESHNESS_MS = 5 * 60_000;
+
 export interface AuthConfig {
   /** 공유 시크릿 (양측 동일) */
   sharedSecret: string;
@@ -23,7 +25,7 @@ export class AuthBridge {
   private readonly secret: string;
   private readonly tolerance: number;
   private readonly serviceId: string;
-  private readonly nonceCache = new Set<string>();
+  private readonly nonceCache = new Map<string, number>();
   private nonceCleanupInterval: ReturnType<typeof setInterval>;
 
   constructor(config: AuthConfig) {
@@ -33,8 +35,8 @@ export class AuthBridge {
 
     // 5분마다 오래된 nonce 정리
     this.nonceCleanupInterval = setInterval(() => {
-      this.nonceCache.clear();
-    }, 300_000);
+      this.pruneNonceCache(Date.now());
+    }, 60_000);
   }
 
   /**
@@ -61,10 +63,11 @@ export class AuthBridge {
     }
 
     // 2. Nonce 중복 검사 (replay)
-    if (this.nonceCache.has(nonce)) {
+    this.pruneNonceCache(now);
+    const requestNonceKey = `request:${nonce}`;
+    if ((this.nonceCache.get(requestNonceKey) ?? 0) > now) {
       return { valid: false, error: "Duplicate nonce (replay detected)" };
     }
-    this.nonceCache.add(nonce);
 
     // 3. HMAC 검증
     const payload = `${method.toUpperCase()}:${path}:${timestamp}:${nonce}:${body || ""}`;
@@ -74,6 +77,7 @@ export class AuthBridge {
       return { valid: false, error: "Invalid signature" };
     }
 
+    this.nonceCache.set(requestNonceKey, reqTime + this.tolerance);
     return { valid: true };
   }
 
@@ -106,6 +110,66 @@ export class AuthBridge {
       [`${prefix}-nonce`]: nonce,
       [`${prefix}-service`]: this.serviceId,
     };
+  }
+
+  /**
+   * Verify an NCO response before Nova-AX attributes and signs its body as NCO
+   * evidence. The MAC binds the originating request path (including query),
+   * HTTP status, freshness nonce, and exact raw response body digest.
+   */
+  verifyNcoResponse(input: {
+    method: string;
+    path: string;
+    status: number;
+    headers: Headers;
+    rawBody: string;
+  }): { valid: boolean; error?: string } {
+    const signature = input.headers.get("x-nco-response-signature") || "";
+    const timestamp = input.headers.get("x-nco-response-timestamp") || "";
+    const nonce = input.headers.get("x-nco-response-nonce") || "";
+    const service = input.headers.get("x-nco-service") || "";
+    if (!signature || !timestamp || !nonce || service !== "nco") {
+      return { valid: false, error: "Missing or invalid NCO response authentication headers" };
+    }
+    if (!/^[a-f0-9]{64}$/i.test(signature)) {
+      return { valid: false, error: "Invalid NCO response signature encoding" };
+    }
+    const responseTime = Number(timestamp);
+    const drift = Math.abs(Date.now() - responseTime);
+    if (!Number.isFinite(responseTime) || drift > NCO_RESPONSE_FRESHNESS_MS) {
+      return { valid: false, error: `NCO response timestamp expired (drift: ${drift}ms)` };
+    }
+    this.pruneNonceCache(Date.now());
+    const responseNonceKey = `response:${nonce}`;
+    if ((this.nonceCache.get(responseNonceKey) ?? 0) > Date.now()) {
+      return { valid: false, error: "Duplicate NCO response nonce (replay detected)" };
+    }
+    const bodyDigest = crypto.createHash("sha256").update(input.rawBody).digest("hex");
+    const payload = [
+      input.method.toUpperCase(),
+      input.path,
+      String(input.status),
+      timestamp,
+      nonce,
+      bodyDigest,
+    ].join(":");
+    const expected = crypto.createHmac("sha256", this.secret).update(payload).digest("hex");
+    const signatureBytes = Buffer.from(signature, "hex");
+    const expectedBytes = Buffer.from(expected, "hex");
+    if (
+      signatureBytes.length !== expectedBytes.length
+      || !crypto.timingSafeEqual(new Uint8Array(signatureBytes), new Uint8Array(expectedBytes))
+    ) {
+      return { valid: false, error: "Invalid NCO response signature" };
+    }
+    this.nonceCache.set(responseNonceKey, responseTime + NCO_RESPONSE_FRESHNESS_MS);
+    return { valid: true };
+  }
+
+  private pruneNonceCache(now: number): void {
+    for (const [nonce, expiresAt] of this.nonceCache) {
+      if (expiresAt <= now) this.nonceCache.delete(nonce);
+    }
   }
 
   stop() {

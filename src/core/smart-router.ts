@@ -4,6 +4,10 @@
  */
 
 import Database from "better-sqlite3";
+import {
+  classifyLocalRoutineTask,
+  type LocalRoutineTaskClassification,
+} from "./local-task-routing-policy.js";
 
 export interface RouterAgent {
   id: string;
@@ -30,6 +34,14 @@ export interface RouterSelection {
   confidence: number;
   fallbacks: RouterAgent[];
   reasoning: string;
+}
+
+export interface TaskRouterSelection extends RouterSelection {
+  inferredDepartment: string | null;
+  routingPolicy: LocalRoutineTaskClassification & {
+    preferredAgentId: "ollama" | null;
+    preferenceApplied: boolean;
+  };
 }
 
 export class SmartRouter {
@@ -70,7 +82,7 @@ export class SmartRouter {
     } catch { /* audit_trail 없거나 컬럼 변경 시 무시 */ }
   }
 
-  select(opts: RouterSelectOptions = {}): RouterSelection | null {
+  private selectRanked(opts: RouterSelectOptions = {}, preferredAgentId?: string): RouterSelection | null {
     let query = "SELECT * FROM agents WHERE 1=1";
     const params: any[] = [];
     if (opts.layer) { query += " AND layer=?"; params.push(opts.layer); }
@@ -98,21 +110,36 @@ export class SmartRouter {
 
     const caps = opts.capabilities || [];
     const scored = agents.map(a => ({ agent: a, w: this.weight(a, caps) })).sort((a, b) => b.w - a.w);
-    const best = scored[0];
-    const fallbacks = scored.slice(1, 4).map(s => s.agent);
+    const preferred = preferredAgentId
+      ? scored.find(candidate => candidate.agent.id === preferredAgentId)
+      : undefined;
+    const best = preferred || scored[0];
+    const fallbacks = scored
+      .filter(candidate => candidate.agent.id !== best.agent.id)
+      .slice(0, 3)
+      .map(candidate => candidate.agent);
+    const preferenceApplied = preferred?.agent.id === best.agent.id;
 
     this.auditTrail("select", best.agent.id, "selected", {
       weight: Number(best.w.toFixed(3)),
       capabilities: caps,
       fallbacks: fallbacks.map(f => f.id),
+      preferredAgentId: preferredAgentId || null,
+      preferenceApplied,
     });
 
     return {
       agent: best.agent,
       confidence: Number(best.w.toFixed(3)),
       fallbacks,
-      reasoning: `weight=${best.w.toFixed(3)} = cap_match×0.4 + success_rate×0.3 + (1-load)×0.2 + score×0.1`,
+      reasoning: preferenceApplied
+        ? `local-first routine policy preferred ${best.agent.id}; base weight=${best.w.toFixed(3)}`
+        : `${preferredAgentId ? `preferred ${preferredAgentId} unavailable; ` : ""}weight=${best.w.toFixed(3)} = cap_match×0.4 + success_rate×0.3 + (1-load)×0.2 + score×0.1`,
     };
+  }
+
+  select(opts: RouterSelectOptions = {}): RouterSelection | null {
+    return this.selectRanked(opts);
   }
 
   /** 비선형 penalty: 낮은 success_rate일수록 더 강한 페널티 (1차 함수 vs 누진세) */
@@ -189,15 +216,50 @@ export class SmartRouter {
   }
 
   /** task 텍스트 → 부서 자동 추론 → select (dept_id 기반 워크플로우 라우팅) */
-  selectByTaskKeywords(text: string, capabilities?: string[]): RouterSelection & { inferredDepartment: string | null } {
+  selectByTaskKeywords(text: string, capabilities?: string[]): TaskRouterSelection {
     const dept = this.inferDepartment(text);
+    const routingPolicy = classifyLocalRoutineTask(text, capabilities);
+
+    if (routingPolicy.eligible) {
+      // Ignore department affinity only for policy-approved routine work. Keep
+      // offline filtering enabled so an unavailable Ollama falls back safely.
+      const localFirst = this.selectRanked({ capabilities }, "ollama");
+      if (localFirst) {
+        return {
+          ...localFirst,
+          inferredDepartment: dept,
+          routingPolicy: {
+            ...routingPolicy,
+            preferredAgentId: "ollama",
+            preferenceApplied: localFirst.agent.id === "ollama",
+          },
+        };
+      }
+    }
+
     const selection = this.select({ department: dept || undefined, capabilities, excludeOffline: false });
     if (!selection) {
       // fallback: dept 무시하고 capability만으로 다시 시도
       const noDept = this.select({ capabilities, excludeOffline: false });
-      return { ...(noDept as RouterSelection), inferredDepartment: dept };
+      return {
+        ...(noDept as RouterSelection),
+        inferredDepartment: dept,
+        routingPolicy: {
+          ...routingPolicy,
+          preferredAgentId: null,
+          preferenceApplied: false,
+        },
+      };
     }
-    return { ...selection, inferredDepartment: dept };
+    return {
+      ...selection,
+      inferredDepartment: dept,
+      routingPolicy: {
+        ...routingPolicy,
+        preferredAgentId: null,
+        preferenceApplied: false,
+      },
+    };
   }
 
   getStats() {

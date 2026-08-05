@@ -4,7 +4,7 @@
  */
 import { execFile } from "child_process";
 import { promisify } from "util";
-import { existsSync, readFileSync } from "fs";
+import { existsSync, readFileSync, statSync } from "fs";
 import { join } from "path";
 
 const execFileAsync = promisify(execFile);
@@ -27,6 +27,41 @@ export interface SecurityReport {
   findings: SecurityFinding[];
   summary: { critical: number; high: number; medium: number; low: number; info: number; total: number };
   score: number; // 0-100 (높을수록 안전)
+}
+
+type FindingWithoutId = Omit<SecurityFinding, "id">;
+
+/**
+ * npm audit exits with code 1 when it finds vulnerabilities. Keep parsing the
+ * JSON report from stdout instead of treating that expected exit as no result.
+ */
+export function parseNpmAuditFindings(audit: unknown): FindingWithoutId[] {
+  if (!audit || typeof audit !== "object") return [];
+  const vulnerabilities = (audit as { vulnerabilities?: unknown }).vulnerabilities;
+  if (!vulnerabilities || typeof vulnerabilities !== "object") return [];
+
+  return Object.entries(vulnerabilities).map(([name, raw]) => {
+    const vulnerability = raw && typeof raw === "object"
+      ? raw as Record<string, any>
+      : {};
+    const firstAdvisory = Array.isArray(vulnerability.via)
+      ? vulnerability.via.find(item => item && typeof item === "object")
+      : undefined;
+    const auditSeverity = String(vulnerability.severity || "medium").toLowerCase();
+    const severity: SecurityFinding["severity"] = auditSeverity === "moderate"
+      ? "medium"
+      : (["critical", "high", "medium", "low", "info"] as const).includes(auditSeverity as any)
+        ? auditSeverity as SecurityFinding["severity"]
+        : "medium";
+    return {
+      severity,
+      category: "dependency",
+      title: `취약한 의존성: ${name}`,
+      description: `${name}@${vulnerability.range || "unknown"} — ${firstAdvisory?.title || "알려진 취약점"}`,
+      recommendation: vulnerability.fixAvailable ? "안전한 호환 버전으로 업데이트" : "대체 패키지 검토",
+      cwe: Array.isArray(firstAdvisory?.cwe) ? firstAdvisory.cwe.join(", ") : undefined,
+    } satisfies FindingWithoutId;
+  });
 }
 
 export class SecurityAgent {
@@ -82,24 +117,32 @@ export class SecurityAgent {
 
     if (!existsSync(pkgPath)) return findings;
 
+    let auditStdout = "";
     try {
-      const { stdout } = await execFileAsync("npm", ["audit", "--json"], { cwd: projectPath, timeout: 30000 });
-      const audit = JSON.parse(stdout);
-      if (audit.vulnerabilities) {
-        for (const [name, vuln] of Object.entries(audit.vulnerabilities) as any[]) {
-          findings.push({
-            id: this.nextId(),
-            severity: vuln.severity || "medium",
-            category: "dependency",
-            title: `취약한 의존성: ${name}`,
-            description: `${name}@${vuln.range || "unknown"} — ${vuln.via?.[0]?.title || "알려진 취약점"}`,
-            recommendation: vuln.fixAvailable ? `npm audit fix 또는 수동 업데이트` : "대체 패키지 검토",
-            cwe: vuln.via?.[0]?.cwe?.join(", "),
-          });
-        }
+      const { stdout } = await execFileAsync("npm", ["audit", "--json"], {
+        cwd: projectPath,
+        timeout: 30000,
+        maxBuffer: 10 * 1024 * 1024,
+      });
+      auditStdout = stdout;
+    } catch (error: unknown) {
+      // npm audit returns exit 1 when vulnerabilities are present. Its stdout
+      // is still the authoritative machine report and must not be discarded.
+      const failed = error as { stdout?: string | Buffer };
+      auditStdout = Buffer.isBuffer(failed.stdout)
+        ? failed.stdout.toString("utf8")
+        : failed.stdout || "";
+    }
+    if (auditStdout) {
+      try {
+        const audit = JSON.parse(auditStdout);
+        findings.push(...parseNpmAuditFindings(audit).map(finding => ({
+          id: this.nextId(),
+          ...finding,
+        })));
+      } catch {
+        // 네트워크/레지스트리 오류처럼 JSON 보고서가 없으면 정적 검사만 계속한다.
       }
-    } catch {
-      // npm audit 실패 시 무시 (네트워크 등)
     }
 
     // package.json 버전 고정 검사
@@ -152,8 +195,10 @@ export class SecurityAgent {
         try {
           const content = readFileSync(file, "utf-8");
           const lines = content.split("\n");
+          const credentialFixture = /(?:\.test\.[cm]?[jt]sx?|\/test-[^/]+\.[cm]?[jt]sx?)$/.test(file);
 
           for (const pattern of patterns) {
+            if (credentialFixture && pattern.category === "credential") continue;
             for (let i = 0; i < lines.length; i++) {
               if (pattern.regex.test(lines[i])) {
                 findings.push({
@@ -201,11 +246,46 @@ export class SecurityAgent {
       }
     }
 
-    // HTTPS 설정 확인
+    // Local secret and audit-state files must be owner-only on POSIX hosts.
+    if (process.platform !== "win32") {
+      for (const [relativePath, label] of [
+        [".env", "환경 시크릿"],
+        ["db/nova-ax.db", "감사 상태 DB"],
+        ["db/nova-ax.db-wal", "감사 상태 DB WAL"],
+        ["db/nova-ax.db-shm", "감사 상태 DB SHM"],
+      ] as const) {
+        const path = join(projectPath, relativePath);
+        if (existsSync(path) && (statSync(path).mode & 0o077) !== 0) {
+          findings.push({
+            id: this.nextId(),
+            severity: "high",
+            category: "config",
+            title: `민감 파일 권한 과다: ${relativePath}`,
+            description: `${label} 파일을 소유자 외 사용자가 읽거나 쓸 수 있음`,
+            file: relativePath,
+            recommendation: `chmod 600 ${relativePath}`,
+            cwe: "CWE-732",
+          });
+        }
+      }
+    }
+
+    // 외부 인터페이스에 노출되는 서버만 TLS 미설정을 경고한다. 기본값과
+    // .env가 loopback이면 로컬 제어면이므로 평문 HTTP가 신뢰 경계를 넘지 않는다.
     const indexPath = join(projectPath, "src/index.ts");
     if (existsSync(indexPath)) {
       const content = readFileSync(indexPath, "utf-8");
-      if (!content.includes("https") && !content.includes("tls") && !content.includes("ssl")) {
+      const defaultHost = content.match(
+        /process\.env\.AX_HOST\s*\|\|\s*["']([^"']+)["']/
+      )?.[1];
+      const envPath = join(projectPath, ".env");
+      const configuredHost = existsSync(envPath)
+        ? readFileSync(envPath, "utf-8").match(/^\s*AX_HOST\s*=\s*([^#\r\n]+)/m)?.[1]?.trim().replace(/^['"]|['"]$/g, "")
+        : undefined;
+      const effectiveHost = configuredHost || defaultHost;
+      const loopbackOnly = ["127.0.0.1", "localhost", "::1"].includes(effectiveHost || "");
+      const hasTlsConfig = /\b(?:https|http2)\s*:\s*\{|\b(?:key|cert)\s*:/.test(content);
+      if (!hasTlsConfig && !loopbackOnly) {
         findings.push({
           id: this.nextId(),
           severity: "medium",

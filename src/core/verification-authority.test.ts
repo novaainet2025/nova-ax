@@ -5,7 +5,9 @@ import { randomUUID } from "node:crypto";
 import {
   COMPANY_SCOPE_TEAM_ID,
   INFRA_BACKOFF_MAX_MS,
+  isInfrastructureFailure,
   NCO_DIRECTIVE_PRIORITY,
+  VERIFICATION_DIRECTIVE_MAX_ATTEMPTS,
   SupremeVerificationAuthority,
   ArtifactObserver,
   ArtifactObservation,
@@ -962,6 +964,7 @@ describe("SupremeVerificationAuthority", () => {
     assert.strictEqual(calls[0].metadata.subjectTaskId, rejection.taskId);
     assert.strictEqual(calls[0].metadata.auditControlPlane, true);
     assert.strictEqual(calls[0].metadata.scoreEligible, false);
+    assert.strictEqual(calls[0].metadata.localNetworkAccess, true);
     assert.match(calls[0].prompt, /감사 대상 원본 작업=task-needs-audit/);
     // Task-specific: retains NCO /verification route; does not use scope activity instruction.
     assert.match(
@@ -1008,7 +1011,7 @@ describe("SupremeVerificationAuthority", () => {
     assert.strictEqual(taskDirectives[0].status, "completed");
   });
 
-  test("21. 영수증 없이 종료된 NCO 감사 작업은 자동 재대기한다", async () => {
+  test("21. 영수증 없이 반복 종료된 NCO 감사 작업은 재시도 예산 뒤 운영자 주의로 전환한다", async () => {
     authority.syncScopes([{
       companyId: "retry-company",
       teamId: "retry-team",
@@ -1022,11 +1025,10 @@ describe("SupremeVerificationAuthority", () => {
     }, { limit: 1 });
     db.prepare(`
       UPDATE verification_directives
-      SET dispatched_at=datetime('now','-2 minutes'), attempt_count=20
+      SET dispatched_at=datetime('now','-2 minutes'), attempt_count=?
       WHERE task_id='nco-ended-without-receipt'
-    `).run();
+    `).run(VERIFICATION_DIRECTIVE_MAX_ATTEMPTS);
 
-    const beforeReconcile = Date.now();
     const reconciled = await authority.dispatchDirectives({
       async createTask() {
         throw new Error("backoff should prevent immediate redispatch");
@@ -1035,20 +1037,33 @@ describe("SupremeVerificationAuthority", () => {
         return { task: { status: "completed" } };
       },
     }, { limit: 1 });
-    assert.strictEqual(reconciled.requeued, 1);
+    assert.strictEqual(reconciled.requeued, 0);
+    assert.strictEqual(reconciled.exhausted, 1);
     assert.strictEqual(reconciled.selected, 0);
     const directive = (authority.getOversight() as any).directives.find(
       (item: any) => item.companyId === "retry-company"
     );
-    assert.strictEqual(directive.status, "queued");
+    assert.strictEqual(directive.status, "cancelled");
+    assert.match(directive.lastError, /retry budget exhausted/);
     assert.match(directive.lastError, /without a consumed 6\/6 receipt/);
-    assert.ok(directive.nextAttemptAt);
-    const retryDelayMs = Date.parse(directive.nextAttemptAt) - beforeReconcile;
-    assert.ok(retryDelayMs >= 59 * 60_000);
-    assert.ok(retryDelayMs <= 60 * 60_000 + 1_000);
+    assert.strictEqual(directive.nextAttemptAt, null);
+
+    // 주기적 scope sync가 운영자 주의 지시의 예산을 0으로 되돌려 폭주를 재개하면 안 된다.
+    authority.syncScopes([{
+      companyId: "retry-company",
+      teamId: "retry-team",
+      teamName: "Retry Team",
+      active: true,
+    }]);
+    const afterSync = (authority.getOversight() as any).directives.find(
+      (item: any) => item.companyId === "retry-company"
+    );
+    assert.strictEqual(afterSync.status, "cancelled");
+    assert.strictEqual(afterSync.attemptCount, VERIFICATION_DIRECTIVE_MAX_ATTEMPTS);
+    assert.ok((authority.getOversight() as any).totals.exhaustedDirectives >= 1);
   });
 
-  test("22. NCO 상태 조회 인프라 실패는 높은 시도 횟수에서도 5분 안에 재확인한다", async () => {
+  test("22. NCO 상태 조회 실패는 원 작업 결박을 보존하고 5분 안에 재확인한다", async () => {
     authority.syncScopes([{
       companyId: "infra-retry-company",
       teamId: "infra-retry-team",
@@ -1067,22 +1082,27 @@ describe("SupremeVerificationAuthority", () => {
     `).run();
 
     const beforeReconcile = Date.now();
+    let createCalls = 0;
     const reconciled = await authority.dispatchDirectives({
       async createTask() {
-        throw new Error("bounded backoff should prevent immediate redispatch");
+        createCalls++;
+        throw new Error("status lookup failure must not create a duplicate task");
       },
       async getTask() {
         throw new Error("fetch failed");
       },
     }, { limit: 1 });
-    assert.strictEqual(reconciled.requeued, 1);
+    assert.strictEqual(reconciled.requeued, 0);
+    assert.strictEqual(reconciled.exhausted, 0);
     assert.strictEqual(reconciled.selected, 0);
+    assert.strictEqual(createCalls, 0);
 
     const directive = (authority.getOversight() as any).directives.find(
       (item: any) => item.companyId === "infra-retry-company"
     );
     const retryDelayMs = Date.parse(directive.nextAttemptAt) - beforeReconcile;
-    assert.strictEqual(directive.status, "queued");
+    assert.strictEqual(directive.status, "dispatched");
+    assert.strictEqual(directive.taskId, "nco-status-fetch-failure");
     assert.match(directive.lastError, /status unavailable: fetch failed/);
     assert.ok(retryDelayMs > 0);
     assert.ok(INFRA_BACKOFF_MAX_MS <= 5 * 60_000);
@@ -1313,5 +1333,122 @@ describe("SupremeVerificationAuthority", () => {
       `).get(subjectTaskId) as any).count,
       0
     );
+  });
+
+  test("26. 업그레이드 전 예산 초과 queued 지시는 새 NCO 작업 없이 정지한다", async () => {
+    authority.syncScopes([{
+      companyId: "legacy-flood-company",
+      teamId: "legacy-flood-team",
+      teamName: "Legacy Flood Team",
+      active: true,
+    }]);
+    db.prepare(`
+      UPDATE verification_directives
+      SET attempt_count=?, last_error='NCO audit task ended as failed'
+      WHERE company_id='legacy-flood-company' AND team_id='legacy-flood-team'
+    `).run(VERIFICATION_DIRECTIVE_MAX_ATTEMPTS + 7);
+
+    let createCalls = 0;
+    const outcome = await authority.dispatchDirectives({
+      async createTask() {
+        createCalls++;
+        return { taskId: "must-not-exist" };
+      },
+    }, { limit: 5 });
+
+    assert.strictEqual(createCalls, 0);
+    assert.strictEqual(outcome.dispatched, 0);
+    assert.strictEqual(outcome.exhausted, 1);
+    const directive = (authority.getOversight() as any).directives.find(
+      (item: any) => item.companyId === "legacy-flood-company"
+    );
+    assert.strictEqual(directive.status, "cancelled");
+    assert.match(directive.lastError, /retry budget exhausted after 12 attempts/);
+  });
+
+  test("27. 감사 작업을 다시 감사하는 레거시 중첩 지시는 실행 없이 제거한다", async () => {
+    authority.syncScopes([{
+      companyId: "nested-company",
+      teamId: "nested-team",
+      teamName: "Nested Audit Team",
+      active: true,
+    }]);
+    authority.recordRejectedCompletion({
+      taskId: "legacy-audit-worker",
+      companyId: "nested-company",
+      teamId: "nested-team",
+      actorId: "legacy-worker",
+      eventId: "event-nested-audit",
+      reason: "verified completion requires receiptId",
+    });
+    db.prepare(`
+      UPDATE verification_directives
+      SET status='completed'
+      WHERE type='audit_required' AND subject_task_id IS NULL
+    `).run();
+
+    let createCalls = 0;
+    const outcome = await authority.dispatchDirectives({
+      async createTask() {
+        createCalls++;
+        return { taskId: "must-not-be-created" };
+      },
+      async getTask() {
+        return {
+          task: {
+            status: "reviewing",
+            metadata_json: JSON.stringify({
+              workReportId: "completion_audit_task_business-subject",
+            }),
+          },
+        };
+      },
+    }, { limit: 5 });
+
+    assert.strictEqual(createCalls, 0);
+    assert.strictEqual(outcome.pruned, 1);
+    const nested = (authority.getOversight() as any).directives.find(
+      (item: any) => item.subjectTaskId === "legacy-audit-worker"
+    );
+    assert.strictEqual(nested.status, "cancelled");
+    assert.match(nested.lastError, /invalid nested audit-control subject/);
+  });
+
+  test("28. NCO background queue 429/503은 예산을 소진하는 감사 실패가 아니다", async () => {
+    assert.strictEqual(isInfrastructureFailure("NCO POST /api/task → 429"), true);
+    assert.strictEqual(isInfrastructureFailure("NCO POST /api/task → 503"), true);
+    assert.strictEqual(isInfrastructureFailure("background_queue_backpressure"), true);
+    assert.strictEqual(isInfrastructureFailure("NCO_BACKGROUND_QUEUE_HIGH_WATER"), true);
+
+    authority.syncScopes([{
+      companyId: "backpressure-company",
+      teamId: "backpressure-team",
+      teamName: "Backpressure Team",
+      active: true,
+    }]);
+    db.prepare(`
+      UPDATE verification_directives
+      SET attempt_count=?, next_attempt_at=NULL
+      WHERE company_id='backpressure-company' AND team_id='backpressure-team'
+    `).run(VERIFICATION_DIRECTIVE_MAX_ATTEMPTS - 1);
+
+    const beforeDispatch = Date.now();
+    const outcome = await authority.dispatchDirectives({
+      async createTask() {
+        throw new Error("NCO POST /api/task → 429");
+      },
+    }, { limit: 1 });
+
+    assert.strictEqual(outcome.errors, 1);
+    assert.strictEqual(outcome.exhausted, 0);
+    const directive = (authority.getOversight() as any).directives.find(
+      (item: any) => item.companyId === "backpressure-company"
+    );
+    assert.strictEqual(directive.status, "queued");
+    assert.strictEqual(directive.attemptCount, VERIFICATION_DIRECTIVE_MAX_ATTEMPTS);
+    assert.match(directive.lastError, /NCO POST \/api\/task → 429/);
+    const retryDelayMs = Date.parse(directive.nextAttemptAt) - beforeDispatch;
+    assert.ok(retryDelayMs > 0);
+    assert.ok(retryDelayMs <= INFRA_BACKOFF_MAX_MS + 1_000);
   });
 });

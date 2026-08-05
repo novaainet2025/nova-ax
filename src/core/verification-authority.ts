@@ -27,6 +27,22 @@ export const INFRA_BACKOFF_MAX_MS = (() => {
     : hardMaxMs;
 })();
 
+/**
+ * 한 검증 지시가 NCO 작업을 새로 만들 수 있는 최대 횟수다.
+ *
+ * 백오프만 두면 영수증을 만들 수 없는 감사 작업이 영구 재발행되어 NCO 큐와
+ * 프로바이더 한도를 소진한다. 반시드 루프의 기본 반복 상한(5회)과 동일한
+ * 보수적 기본값을 쓰고, 운영자가 필요할 때만 환경변수로 1~20회 범위에서 조정한다.
+ */
+export const VERIFICATION_DIRECTIVE_MAX_ATTEMPTS = (() => {
+  const configured = Number(process.env.AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS || 5);
+  return Number.isFinite(configured)
+    ? Math.min(20, Math.max(1, Math.trunc(configured)))
+    : 5;
+})();
+
+const DIRECTIVE_RETRY_EXHAUSTED_PREFIX = "retry budget exhausted";
+
 const INFRA_FAILURE_PATTERNS = [
   "fetch failed",
   "econnrefused",
@@ -37,6 +53,10 @@ const INFRA_FAILURE_PATTERNS = [
   "timeouterror",
   "network",
   "http undefined",
+  "nco post /api/task → 429",
+  "nco post /api/task → 503",
+  "background_queue_backpressure",
+  "nco_background_queue_high_water",
 ];
 
 /** NCO 전송 계층 장애인지 판정 — 감사 판정 실패와 구분해 백오프를 다르게 준다. */
@@ -207,10 +227,104 @@ export interface VerificationDirectiveClient {
     priority?: number,
     metadata?: Record<string, unknown>
   ): Promise<{ taskId?: string; id?: string; deduplicated?: boolean }>;
+  providerAssignment?(
+    scopeType: "organization" | "team",
+    scopeId: string,
+    options?: { refresh?: boolean; taskCapabilities?: readonly string[] }
+  ): Promise<{
+    status: number;
+    body?: {
+      assignment?: {
+        status?: string;
+        primaryProviderId?: string | null;
+        providerIds?: string[];
+      } | null;
+    };
+  }>;
   getTask?(taskId: string): Promise<{
     status?: string;
-    task?: { status?: string; completedAt?: string; completed_at?: string };
+    task?: {
+      status?: string;
+      completedAt?: string;
+      completed_at?: string;
+      metadata?: Record<string, unknown>;
+      metadataJson?: string;
+      metadata_json?: string;
+    };
   }>;
+}
+
+/** 지시 유형별 요구 역량. NCO 배정 권한이 후보를 좁힐 때 쓰는 힌트다. */
+export const DIRECTIVE_TASK_CAPABILITIES: Readonly<Record<string, readonly string[]>> = {
+  remediation: ["code"],
+  audit_required: ["review"],
+};
+
+/**
+ * 지시 실행자를 NCO 배정 권한에서 조회한다.
+ *
+ * Nova-AX 는 provider 를 스스로 고르지 않는다 — provider-control-governance 가
+ * positive pinning 을 거부하고, NCO 가 유일한 selector 다. 배정이 없거나 조회가
+ * 실패하면 provider 를 비운 채 디스패치해 NCO 라우터가 살아있는 실행자를 고르게 한다.
+ * 과거처럼 codex/cursor-agent 를 소스에 박으면 해당 provider 가 offline 일 때
+ * 지시가 통째로 실패한다.
+ */
+export async function resolveDirectiveExecutor(
+  client: VerificationDirectiveClient,
+  scopeType: "organization" | "team",
+  scopeId: string,
+  taskCapabilities: readonly string[],
+): Promise<string | undefined> {
+  if (typeof client.providerAssignment !== "function") return undefined;
+  if (!scopeId || scopeId === COMPANY_SCOPE_TEAM_ID) return undefined;
+  try {
+    const response = await client.providerAssignment(scopeType, scopeId, { taskCapabilities });
+    if (response?.status !== 200) return undefined;
+    const assignment = response.body?.assignment;
+    if (!assignment || assignment.status !== "assigned") return undefined;
+    const primary = assignment.primaryProviderId;
+    if (typeof primary === "string" && primary.length > 0) return primary;
+    const first = Array.isArray(assignment.providerIds) ? assignment.providerIds[0] : undefined;
+    return typeof first === "string" && first.length > 0 ? first : undefined;
+  } catch {
+    // 배정 조회 실패가 지시 디스패치를 막지 않는다. NCO 라우터로 위임한다.
+    return undefined;
+  }
+}
+
+function isNcoAuditControlPlaneTask(payload: unknown): boolean {
+  if (!payload || typeof payload !== "object") return false;
+  const response = payload as Record<string, unknown>;
+  const task = response.task && typeof response.task === "object"
+    ? response.task as Record<string, unknown>
+    : response;
+  let metadata: Record<string, unknown> = {};
+  if (task.metadata && typeof task.metadata === "object" && !Array.isArray(task.metadata)) {
+    metadata = task.metadata as Record<string, unknown>;
+  } else {
+    const raw = typeof task.metadata_json === "string"
+      ? task.metadata_json
+      : typeof task.metadataJson === "string"
+        ? task.metadataJson
+        : "";
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          metadata = parsed as Record<string, unknown>;
+        }
+      } catch {
+        return false;
+      }
+    }
+  }
+  if (metadata.auditControlPlane === true
+    || typeof metadata.verificationDirectiveId === "string") return true;
+  const workReportId = typeof metadata.workReportId === "string"
+    ? metadata.workReportId
+    : "";
+  return workReportId.startsWith("completion_audit_task_")
+    || workReportId.startsWith("remediation_vloop_");
 }
 
 export type VerificationLoopStatus = "action_required" | "resubmitted" | "completed" | "exhausted";
@@ -1131,6 +1245,7 @@ export class SupremeVerificationAuthority {
         SET status='queued', task_id=NULL, dispatched_at=NULL, last_error=NULL,
           attempt_count=0, next_attempt_at=NULL, updated_at=?
         WHERE work_report_id=? AND status IN ('completed','cancelled')
+          AND COALESCE(last_error, '') NOT LIKE '${DIRECTIVE_RETRY_EXHAUSTED_PREFIX}%'
       `);
 
       const closeDirective = this.db.prepare(`
@@ -1251,6 +1366,7 @@ export class SupremeVerificationAuthority {
         SET status='queued', task_id=NULL, dispatched_at=NULL,
           last_error=?, next_attempt_at=NULL, updated_at=?
         WHERE work_report_id=? AND status IN ('completed','cancelled')
+          AND COALESCE(last_error, '') NOT LIKE '${DIRECTIVE_RETRY_EXHAUSTED_PREFIX}%'
       `).run(input.reason.slice(0, 1_000), now, workReportId);
       return reopened.changes > 0;
     })();
@@ -1313,7 +1429,14 @@ export class SupremeVerificationAuthority {
     const reconcile = this.db.transaction(() => {
       const hasActiveDirective = this.db.prepare(`
         SELECT 1 FROM verification_directives
-        WHERE loop_id=? AND type='remediation' AND status IN ('queued','dispatched')
+        WHERE loop_id=? AND type='remediation'
+          AND (
+            status IN ('queued','dispatched')
+            OR (
+              status='cancelled'
+              AND COALESCE(last_error, '') LIKE '${DIRECTIVE_RETRY_EXHAUSTED_PREFIX}%'
+            )
+          )
       `);
       for (const loop of loops) {
         if (hasActiveDirective.get(loop.id)) continue;
@@ -1438,18 +1561,56 @@ export class SupremeVerificationAuthority {
     return requeued;
   }
 
+  private exhaustDirective(
+    row: {
+      id: string;
+      company_id: string;
+      team_id: string;
+      subject_task_id: string | null;
+      type: string;
+      task_id?: string | null;
+    },
+    attemptCount: number,
+    reason: string
+  ): boolean {
+    const now = new Date().toISOString();
+    const lastError = `${DIRECTIVE_RETRY_EXHAUSTED_PREFIX} after ${attemptCount} attempts: ${reason}`
+      .slice(0, 1_000);
+    const updated = this.db.prepare(`
+      UPDATE verification_directives
+      SET status='cancelled', next_attempt_at=NULL, last_error=?, updated_at=?
+      WHERE id=? AND status IN ('queued','dispatched')
+    `).run(lastError, now, row.id);
+    if (updated.changes === 0) return false;
+    this.audit("directive_retry_exhausted", {
+      taskId: row.subject_task_id || undefined,
+      companyId: row.company_id,
+      teamId: row.team_id,
+      details: {
+        directiveId: row.id,
+        directiveType: row.type,
+        priorNcoTaskId: row.task_id || undefined,
+        attemptCount,
+        maxAttempts: VERIFICATION_DIRECTIVE_MAX_ATTEMPTS,
+        reason,
+      },
+    });
+    return true;
+  }
+
   private async reconcileDispatchedDirectives(
     client: VerificationDirectiveClient
-  ): Promise<number> {
-    if (!client.getTask) return 0;
+  ): Promise<{ requeued: number; exhausted: number }> {
+    if (!client.getTask) return { requeued: 0, exhausted: 0 };
     const rows = this.db.prepare(`
       SELECT id, task_id, company_id, team_id, subject_task_id, type,
         attempt_count, dispatched_at
       FROM verification_directives
       WHERE status='dispatched'
+        AND (next_attempt_at IS NULL OR next_attempt_at<=?)
       ORDER BY dispatched_at, id
       LIMIT 100
-    `).all() as Array<{
+    `).all(new Date().toISOString()) as Array<{
       id: string;
       task_id: string | null;
       company_id: string;
@@ -1463,6 +1624,7 @@ export class SupremeVerificationAuthority {
       "completed", "failed", "timed_out", "cancelled", "lease_expired",
     ]);
     let requeued = 0;
+    let exhausted = 0;
     for (const row of rows) {
       const dispatchedAt = Date.parse(row.dispatched_at || "");
       const ageMs = Number.isFinite(dispatchedAt) ? Date.now() - dispatchedAt : Infinity;
@@ -1485,13 +1647,48 @@ export class SupremeVerificationAuthority {
         }
       } catch (error) {
         if (ageMs < 5 * 60_000) continue;
-        reason = `NCO audit task status unavailable: ${
+        const statusError = `NCO audit task status unavailable: ${
           error instanceof Error ? error.message : String(error)
         }`;
+        // 상태를 읽지 못했다고 원래 task_id를 버리고 새 작업을 만들면 동일 감사 작업이
+        // 중복 실행된다. 기존 dispatched 결박을 보존하고 상태 조회만 지수 백오프한다.
+        const attemptCount = Math.max(1, Number(row.attempt_count || 0));
+        const backoffMs = Math.min(
+          INFRA_BACKOFF_MAX_MS,
+          30_000 * (2 ** Math.min(attemptCount - 1, 4))
+        );
+        const now = new Date();
+        this.db.prepare(`
+          UPDATE verification_directives
+          SET last_error=?, next_attempt_at=?, updated_at=?
+          WHERE id=? AND status='dispatched'
+        `).run(
+          statusError.slice(0, 1_000),
+          new Date(now.getTime() + backoffMs).toISOString(),
+          now.toISOString(),
+          row.id
+        );
+        this.audit("directive_status_check_failed", {
+          taskId: row.subject_task_id || undefined,
+          companyId: row.company_id,
+          teamId: row.team_id,
+          details: {
+            directiveId: row.id,
+            directiveType: row.type,
+            ncoTaskId: row.task_id,
+            retryAt: new Date(now.getTime() + backoffMs).toISOString(),
+            error: statusError,
+          },
+        });
+        continue;
       }
       if (!reason) continue;
 
       const attemptCount = Math.max(1, Number(row.attempt_count || 0));
+      if (attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS) {
+        if (this.exhaustDirective(row, attemptCount, reason)) exhausted++;
+        continue;
+      }
       // 상태 조회 자체가 실패한 경우는 감사 판정 실패가 아니라 전송 계층 장애다.
       // 오래된 directive도 인프라 복구 후 5분 안에 다시 확인할 수 있게 상한을 분리한다.
       const backoffMs = isInfrastructureFailure(reason)
@@ -1527,7 +1724,7 @@ export class SupremeVerificationAuthority {
       });
       requeued++;
     }
-    return requeued;
+    return { requeued, exhausted };
   }
 
   async dispatchDirectives(
@@ -1538,11 +1735,13 @@ export class SupremeVerificationAuthority {
     dispatched: number;
     errors: number;
     requeued: number;
+    exhausted: number;
+    pruned: number;
     directiveIds: string[];
   }> {
     const falselyCompletedRequeued = this.reconcileFalselyCompletedTaskAuditDirectives();
-    const requeued = falselyCompletedRequeued
-      + await this.reconcileDispatchedDirectives(client);
+    const reconciled = await this.reconcileDispatchedDirectives(client);
+    const requeued = falselyCompletedRequeued + reconciled.requeued;
     const requestedLimit = Number(options.limit ?? 5);
     const limit = Number.isFinite(requestedLimit)
       ? Math.min(Math.max(Math.trunc(requestedLimit), 1), 50)
@@ -1567,13 +1766,59 @@ export class SupremeVerificationAuthority {
     `).all(new Date().toISOString(), limit) as any[];
     let dispatched = 0;
     let errors = 0;
+    let exhausted = reconciled.exhausted;
+    let pruned = 0;
     const directiveIds: string[] = [];
     for (const row of rows) {
       directiveIds.push(row.id);
+      const priorAttemptCount = Math.max(0, Number(row.attempt_count || 0));
+      const priorError = String(row.last_error || "");
+      // 업그레이드 전에 이미 예산을 넘긴 queued 적체도 새 NCO 작업을 한 번 더
+      // 만들지 않는다. 단, task를 만들지 못한 순수 전송 장애는 저빈도 복구를 계속한다.
+      if (priorAttemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS
+        && !isInfrastructureFailure(priorError)) {
+        if (this.exhaustDirective(
+          row,
+          priorAttemptCount,
+          priorError || "dispatch retry budget reached before task creation"
+        )) exhausted++;
+        continue;
+      }
       const companyScope = row.team_id === COMPANY_SCOPE_TEAM_ID;
       const subjectTaskId = typeof row.subject_task_id === "string"
         ? row.subject_task_id
         : "";
+      // Legacy NCO releases could recursively send an audit worker itself
+      // through the organization completion gate.  Never dispatch another
+      // 6/6 audit for that control-plane subject: it cannot produce business
+      // evidence and creates an unbounded reviewing/directive chain.
+      if (row.type === "audit_required" && subjectTaskId && client.getTask) {
+        try {
+          const subject = await client.getTask(subjectTaskId);
+          if (isNcoAuditControlPlaneTask(subject)) {
+            const now = new Date().toISOString();
+            const reason = "invalid nested audit-control subject; directive pruned";
+            const updated = this.db.prepare(`
+              UPDATE verification_directives
+              SET status='cancelled', next_attempt_at=NULL, last_error=?, updated_at=?
+              WHERE id=? AND status='queued'
+            `).run(reason, now, row.id);
+            if (updated.changes > 0) {
+              this.audit("nested_audit_directive_pruned", {
+                taskId: subjectTaskId,
+                companyId: row.company_id,
+                teamId: row.team_id,
+                details: { directiveId: row.id, reason },
+              });
+              pruned++;
+            }
+            continue;
+          }
+        } catch {
+          // Preserve the existing dispatch/backoff behavior when NCO status
+          // lookup itself is unavailable; createTask owns transport errors.
+        }
+      }
       const actions = row.type === "remediation"
         ? (this.db.prepare(`
             SELECT institution, failure, action, pass_criteria, evidence_required_json
@@ -1635,12 +1880,23 @@ export class SupremeVerificationAuthority {
           verificationLoopId: row.loop_id || undefined,
           auditControlPlane: true,
           scoreEligible: false,
+          localNetworkAccess: true,
           subjectTaskId: subjectTaskId || undefined,
         };
         if (!companyScope) metadata.teamId = row.team_id;
+        const taskCapabilities = DIRECTIVE_TASK_CAPABILITIES[row.type]
+          ?? DIRECTIVE_TASK_CAPABILITIES.audit_required;
+        const executor = await resolveDirectiveExecutor(
+          client,
+          companyScope ? "organization" : "team",
+          companyScope ? row.company_id : row.team_id,
+          taskCapabilities,
+        );
+        metadata.providerAssignmentCapabilities = [...taskCapabilities];
+        metadata.providerAssignmentExecutor = executor ?? null;
         const response = await client.createTask(
           prompt,
-          row.type === "remediation" ? "codex" : "cursor-agent",
+          executor,
           NCO_DIRECTIVE_PRIORITY,
           metadata
         );
@@ -1668,6 +1924,12 @@ export class SupremeVerificationAuthority {
       } catch (error) {
         const attemptCount = Number(row.attempt_count || 0) + 1;
         const message = error instanceof Error ? error.message : String(error);
+        if (!isInfrastructureFailure(message)
+          && attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS) {
+          if (this.exhaustDirective(row, attemptCount, message)) exhausted++;
+          errors++;
+          continue;
+        }
         // NCO 다운/포화로 인한 전송 실패는 감사 판정 실패가 아니다. 같은 곡선으로
         // 백오프하면 몇 번의 인프라 장애만으로 지시가 1시간씩 잠겨 적체된다.
         const backoffMs = isInfrastructureFailure(message)
@@ -1694,7 +1956,7 @@ export class SupremeVerificationAuthority {
         errors++;
       }
     }
-    return { selected: rows.length, dispatched, errors, requeued, directiveIds };
+    return { selected: rows.length, dispatched, errors, requeued, exhausted, pruned, directiveIds };
   }
 
   private validId(value: unknown): value is string {
@@ -2524,7 +2786,10 @@ export class SupremeVerificationAuthority {
         SUM(CASE WHEN status='queued' THEN 1 ELSE 0 END) queued,
         SUM(CASE WHEN status='dispatched' THEN 1 ELSE 0 END) dispatched,
         SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) completed,
-        SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) cancelled
+        SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) cancelled,
+        SUM(CASE WHEN status='cancelled'
+          AND COALESCE(last_error, '') LIKE '${DIRECTIVE_RETRY_EXHAUSTED_PREFIX}%'
+          THEN 1 ELSE 0 END) exhausted
       FROM verification_directives
       WHERE 1=1
       ${filters.companyId ? 'AND company_id=?' : ''}
@@ -2561,6 +2826,7 @@ export class SupremeVerificationAuthority {
         dispatchedDirectives: directiveSummary.dispatched || 0,
         completedDirectives: directiveSummary.completed || 0,
         cancelledDirectives: directiveSummary.cancelled || 0,
+        exhaustedDirectives: directiveSummary.exhausted || 0,
       },
       scopes,
       historicalRejectedRuns,

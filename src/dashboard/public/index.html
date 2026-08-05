@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Nova-AX 대시보드</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306b6d4'/%3E%3Cpath d='M15 45V19h7l20 18V19h7v26h-7L22 27v18z' fill='white'/%3E%3C/svg%3E">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <link rel="stylesheet" href="/assets/tailwind.css">
+  <script defer src="/assets/alpine.min.js"></script>
   <style>
     [x-cloak]{display:none!important}
     @keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.3}}
@@ -25,7 +25,7 @@
     .skip-link:focus{top:1rem}
   </style>
 </head>
-<body class="bg-gray-950 text-gray-100 min-h-screen" x-data="dashboard()" x-init="init()">
+<body class="bg-gray-950 text-gray-100 min-h-screen" x-data="dashboard()">
   <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 
   <!-- 헤더 -->
@@ -369,7 +369,7 @@
       agents:[],organizations:[],activity:[],workHistory:[],kanban:{inProgress:[],done:[],failed:[]},
       metrics:{totalTasksToday:0,completedToday:0,failedToday:0,decisions:0,discussions:0,activeAgents:0,uptime:0},
       verification:{totals:{activeScopes:0,compliantScopes:0,unverifiedScopes:0},enforcement:{coverageComplete:false,coveredByDirectiveOrLoop:0,unverifiedScopes:0},unverifiedScopeQueue:[]},
-      selectedAgent:null,selectedTask:null,filter:'all',workFilter:'all',newDomain:'',clock:'',
+      selectedAgent:null,selectedTask:null,filter:'all',workFilter:'all',newDomain:'',clock:'',eventSource:null,
       mainTab:'work',
       kanbanCols:[
         {key:'inProgress',label:'진행 중',color:'text-amber-400'},
@@ -395,10 +395,11 @@
         const labels={management:'경영진',information:'정보팀',execution:'실행팀',quality:'품질팀'};
         return order.map(l=>({layer:l,label:labels[l],agents:this.agents.filter(a=>a.layer===l)})).filter(g=>g.agents.length>0);
       },
+      uniqueById(items){const seen=new Set();return items.filter(item=>{if(!item?.id)return true;if(seen.has(item.id))return false;seen.add(item.id);return true})},
       async init(){await this.refresh();this.sse();setInterval(()=>{this.clock=new Date().toLocaleTimeString('ko-KR')},1000);setInterval(()=>this.refresh(),10000)},
-      async refresh(){try{const r=await fetch('/api/dashboard');const d=await r.json();this.agents=d.agents||[];this.organizations=d.organizations||[];this.activity=d.recentActivity||[];this.workHistory=d.workHistory||[];this.kanban=d.kanban||this.kanban;this.metrics=d.metrics||this.metrics;this.verification=d.verification||this.verification}catch(e){}},
-      sse(){const es=new EventSource('/api/stream');
-        es.addEventListener('activity',e=>{const log=JSON.parse(e.data);this.activity.push(log);if(this.activity.length>300)this.activity=this.activity.slice(-300);
+      async refresh(){try{const r=await fetch('/api/dashboard');const d=await r.json();this.agents=d.agents||[];this.organizations=d.organizations||[];this.activity=this.uniqueById(d.recentActivity||[]);this.workHistory=this.uniqueById(d.workHistory||[]);this.kanban=d.kanban||this.kanban;this.metrics=d.metrics||this.metrics;this.verification=d.verification||this.verification}catch(e){}},
+      sse(){if(this.eventSource)return;const es=new EventSource('/api/stream');this.eventSource=es;
+        es.addEventListener('activity',e=>{const log=JSON.parse(e.data);if(this.activity.some(x=>x.id===log.id))return;this.activity.push(log);if(this.activity.length>300)this.activity=this.activity.slice(-300);
           const ag=this.agents.find(a=>a.id===log.agentId);if(ag){if(log.action==='task_start'){ag.status='active';ag.currentTask=log.description}else if(log.action==='task_complete'||log.action==='task_fail'){ag.status='idle';ag.currentTask=null}}
           // 작업 내역 실시간 업데이트
           if(log.action==='task_start')this.workHistory.push({id:log.id,title:log.description,agent:log.agentId,agentName:log.agentName,status:'running',startedAt:log.timestamp});
@@ -407,7 +408,6 @@
         });
         es.addEventListener('agent_created',e=>{const ag=JSON.parse(e.data);this.agents.push({...ag,successRate:0,totalTasks:0,currentTask:null})});
         es.addEventListener('agent_destroyed',e=>{const{id}=JSON.parse(e.data);this.agents=this.agents.filter(a=>a.id!==id)});
-        es.onerror=()=>setTimeout(()=>this.sse(),3000);
       },
       getAuthToken(){return sessionStorage.getItem('ax_token')||''},
       async createExpert(){if(!this.newDomain)return;const t=this.getAuthToken();if(!t){alert('토큰이 설정되지 않았습니다. sessionStorage에 ax_token을 설정하세요.');return}await fetch('/api/agents/create-expert',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({domain:this.newDomain,expertise:[this.newDomain.toLowerCase()]})});this.newDomain=''},

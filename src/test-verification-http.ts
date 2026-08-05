@@ -40,6 +40,14 @@ const companyId = "nova-ax-verification-test";
 const teamId = "http-integration";
 const actorId = "codex";
 
+const healthResponse = await app.inject({ method: "GET", url: "/api/health" });
+assert.equal(healthResponse.statusCode, 200);
+assert.ok(Buffer.byteLength(healthResponse.body) < 64 * 1024, "health response must remain bounded");
+const healthBody = JSON.parse(healthResponse.body) as any;
+assert.equal(healthBody.engines.verification.runtime.scopeRegistryReady, true);
+assert.equal(healthBody.engines.verification.scopes, undefined);
+assert.equal(healthBody.engines.verification.remediationLoops, undefined);
+
 const before = await request("/api/dashboard");
 assert.equal(before.status, 200);
 const beforeCompleted = before.body.metrics.completedToday;

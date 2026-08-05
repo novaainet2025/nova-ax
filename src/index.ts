@@ -4,7 +4,7 @@ import fastifyStatic from "@fastify/static";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import crypto from "crypto";
-import { existsSync, mkdirSync } from "fs";
+import { chmodSync, existsSync, mkdirSync } from "fs";
 import Database from "better-sqlite3";
 import { CuratorEngine } from "./core/curator-engine.js";
 import { CredentialPool } from "./core/credential-pool.js";
@@ -17,7 +17,7 @@ import { LSPBridge } from "./core/lsp-bridge.js";
 import { PromptCacheManager } from "./core/prompt-cache.js";
 import { MultiBackend } from "./core/multi-backend.js";
 import { ToolRegistry } from "./core/tool-registry.js";
-import { NCOClient } from "./core/nco-client.js";
+import { NCOClient, NCORequestError } from "./core/nco-client.js";
 import { SecurityAgent } from "./agents/security-agent.js";
 import { AuthBridge } from "./core/auth-bridge.js";
 import { StateSyncEngine } from "./core/state-sync.js";
@@ -45,6 +45,19 @@ import { SalesEngine } from "./core/sales-engine.js";
 import { SupportEngine } from "./core/support-engine.js";
 import { AnalyticsEngine } from "./core/analytics-engine.js";
 import { GovernanceEngine } from "./core/governance-engine.js";
+import {
+  OrchestrationGovernance,
+  OrchestrationGovernanceError,
+  type CapabilityDecisionInput,
+  type OrchestrationObservationInput,
+} from "./core/orchestration-governance.js";
+import {
+  ProviderControlError,
+  ProviderControlGovernance,
+  type ProviderAssignmentEvidenceOperation,
+  type ProviderAssignmentScope,
+  type ProviderControlApprovalInput,
+} from "./core/provider-control-governance.js";
 import { InfraEngine } from "./core/infra-engine.js";
 import { AutonomyEngine } from "./core/autonomy-engine.js";
 import { SubagentRecoveryEngine } from "./core/subagent-recovery-engine.js";
@@ -67,6 +80,7 @@ import {
   COMPLETION_ACTIONS,
   receiptActionRejectionReason,
 } from "./core/verified-completion.js";
+import { notifyProcessManagerReady } from "./core/process-readiness.js";
 
 const API_TOKEN = process.env.AX_API_TOKEN;
 if (!API_TOKEN) {
@@ -75,6 +89,13 @@ if (!API_TOKEN) {
   process.exit(1);
 }
 const SHOULD_LISTEN = process.env.AX_NO_LISTEN !== "1";
+const AX_HOST = process.env.AX_HOST || "127.0.0.1";
+// AX_PORT is the explicit Nova-AX setting. PORT keeps the server compatible
+// with OCI/PaaS runtimes that allocate and inject their listening port.
+const AX_PORT = Number(process.env.AX_PORT || process.env.PORT || 6300);
+if (!Number.isInteger(AX_PORT) || AX_PORT < 1 || AX_PORT > 65535) {
+  throw new Error("AX_PORT/PORT must be an integer between 1 and 65535");
+}
 const TEST_SCOPE_REGISTRY_UNREADY =
   !SHOULD_LISTEN
   && process.env.NODE_ENV === "test"
@@ -82,8 +103,24 @@ const TEST_SCOPE_REGISTRY_UNREADY =
 
 // ── 상호 인증 공유 시크릿 ──
 const BRIDGE_SECRET = process.env.AX_NCO_SECRET || API_TOKEN;
+const HAS_DEDICATED_NCO_AUTHORITY_SECRET =
+  typeof process.env.AX_NCO_SECRET === "string"
+  && process.env.AX_NCO_SECRET.length >= 32
+  && process.env.AX_NCO_SECRET !== API_TOKEN;
+const ORCHESTRATION_GOVERNANCE_SIGNING_SECRET =
+  process.env.AX_ORCHESTRATION_GOVERNANCE_SECRET
+  || process.env.AX_VERIFICATION_SECRET;
+const HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET =
+  typeof ORCHESTRATION_GOVERNANCE_SIGNING_SECRET === "string"
+  && ORCHESTRATION_GOVERNANCE_SIGNING_SECRET.length >= 32
+  && ORCHESTRATION_GOVERNANCE_SIGNING_SECRET !== API_TOKEN;
 const NCO_BASE_URL = process.env.NCO_URL || "http://localhost:6200";
 const NCO_WS_URL = process.env.NCO_WS_URL || "ws://localhost:6201";
+const AX_SERVICE_VERSION = "1.1.0";
+const AX_REVISION = process.env.AX_REVISION
+  || process.env.GITHUB_SHA
+  || process.env.SOURCE_REVISION
+  || "unversioned";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -94,9 +131,19 @@ const DB_PATH = process.env.AX_DB_PATH || join(__dirname, "../db/nova-ax.db");
 const DB_DIR = dirname(DB_PATH);
 if (!existsSync(DB_DIR)) mkdirSync(DB_DIR, { recursive: true });
 
+// Runtime state, audit receipts, and provider metadata must never be created
+// group/world-readable. This also applies to SQLite WAL/SHM files recreated
+// later in the process lifetime.
+process.umask(0o077);
+
 const db = new Database(DB_PATH);
 db.pragma("journal_mode = WAL");
 db.pragma("synchronous = NORMAL");
+if (DB_PATH !== ":memory:") {
+  for (const path of [DB_PATH, `${DB_PATH}-wal`, `${DB_PATH}-shm`]) {
+    if (existsSync(path)) chmodSync(path, 0o600);
+  }
+}
 
 // 마이그레이션
 db.exec(`
@@ -113,6 +160,7 @@ db.exec(`
     current_task TEXT,
     success_rate REAL DEFAULT 0,
     total_tasks INTEGER DEFAULT 0,
+    department TEXT,
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
   );
@@ -134,6 +182,11 @@ db.exec(`
 `);
 
 // CREATE TABLE IF NOT EXISTS does not evolve existing databases.
+const agentColumns = new Set(
+  (db.prepare("PRAGMA table_info(agents)").all() as Array<{ name: string }>).map(column => column.name)
+);
+if (!agentColumns.has("department")) db.exec("ALTER TABLE agents ADD COLUMN department TEXT");
+
 const activityColumns = new Set(
   (db.prepare("PRAGMA table_info(activity_log)").all() as Array<{ name: string }>).map(column => column.name)
 );
@@ -154,6 +207,7 @@ interface Agent {
   model: string; score: number; layer: string;
   capabilities: string[]; status: string;
   currentTask: string | null; successRate: number; totalTasks: number;
+  department?: string;
 }
 
 interface ActivityLog {
@@ -170,6 +224,7 @@ const CORE_AGENTS: Agent[] = [
   { id:"gemini", name:"Gemini", role:"designer", type:"orchestrated", model:"gemini-2.5-pro", score:85, layer:"execution", capabilities:["ui-ux","multimodal","frontend","visualization"], status:"idle", currentTask:null, successRate:0.90, totalTasks:18 },
   { id:"codex", name:"Codex", role:"developer", type:"orchestrated", model:"codex", score:83, layer:"execution", capabilities:["code-generation","algorithms","testing","automation"], status:"idle", currentTask:null, successRate:0.87, totalTasks:56 },
   { id:"mlx", name:"MLX Local", role:"developer", type:"api", model:"gemma-4-26b-a4b-it", score:82, layer:"execution", capabilities:["local-inference","korean","fast-iteration","embedding"], status:"idle", currentTask:null, successRate:0.83, totalTasks:29 },
+  { id:"ollama", name:"Ollama Local", role:"routine-worker", type:"local", model:"qwen3:30b-a3b", score:72, layer:"execution", capabilities:["local-inference","free","simple-text","summarization","text-classification","formatting","repetitive-tasks"], status:"idle", currentTask:null, successRate:0.82, totalTasks:0 },
   { id:"cursor-agent", name:"Cursor Agent", role:"reviewer", type:"orchestrated", model:"cursor", score:78, layer:"quality", capabilities:["code-review","bug-detection","lsp","refactoring"], status:"idle", currentTask:null, successRate:0.91, totalTasks:34 },
   { id:"copilot", name:"GitHub Copilot", role:"researcher", type:"orchestrated", model:"claude-haiku-4.5", score:75, layer:"information", capabilities:["research","documentation","completion","discovery"], status:"idle", currentTask:null, successRate:0.80, totalTasks:15 },
   { id:"openrouter", name:"OpenRouter", role:"generalist", type:"api", model:"nemotron-3-super", score:75, layer:"information", capabilities:["general","routing","cost-efficient","fallback"], status:"idle", currentTask:null, successRate:0.78, totalTasks:12 },
@@ -201,13 +256,55 @@ const CORE_AGENTS: Agent[] = [
   { id:"goal-achievement-authority", name:"목표달성 체크기관", role:"goal-achievement-authority", type:"virtual", model:"deterministic", score:0, layer:"quality", capabilities:["requirement-coverage","goal-evidence-linking","acceptance-gate"], status:"idle", currentTask:null, successRate:0, totalTasks:0 },
 ];
 
+// Every department inferred by SmartRouter must have at least one explicit owner.
+// Keep this mapping separate from display metadata so existing seed rows can be
+// backfilled safely during additive migrations.
+const CORE_AGENT_DEPARTMENTS: Record<string, string> = {
+  "claude-code": "governance",
+  opencode: "engineering",
+  nvidia: "engineering",
+  gemini: "engineering",
+  codex: "engineering",
+  mlx: "engineering",
+  "cursor-agent": "quality",
+  copilot: "research",
+  openrouter: "engineering",
+  openai: "engineering",
+  "ax-research": "research",
+  "ax-git": "engineering",
+  "ax-discuss": "comms",
+  "ax-collab": "comms",
+  "ax-docs": "docs",
+  "ax-security": "security",
+  "hr-director": "hr",
+  cfo: "finance",
+  "legal-counsel": "legal",
+  "marketing-lead": "marketing",
+  "sales-director": "sales",
+  "support-lead": "support",
+  "analytics-lead": "analytics",
+  "governance-officer": "governance",
+  "infra-engineer": "infra",
+  "autonomy-controller": "autonomy",
+  "supreme-verification-commander": "governance",
+  "inspection-authority": "quality",
+  "validation-authority": "quality",
+  "measurement-authority": "quality",
+  "performance-test-authority": "quality",
+  "optimization-authority": "quality",
+  "goal-achievement-authority": "quality",
+};
+
 // DB에서 에이전트 로드 또는 시딩
 function loadAgents(): Agent[] {
   // INSERT OR IGNORE: 기존 에이전트 유지, 신규 에이전트만 추가
-  const insert = db.prepare(`INSERT OR IGNORE INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const insert = db.prepare(`INSERT OR IGNORE INTO agents (id,name,role,type,model,score,layer,capabilities,status,current_task,success_rate,total_tasks,department) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const backfillDepartment = db.prepare("UPDATE agents SET department=? WHERE id=? AND (department IS NULL OR department='')");
   const tx = db.transaction(() => {
     for (const a of CORE_AGENTS) {
-      insert.run(a.id, a.name, a.role, a.type, a.model, a.score, a.layer, JSON.stringify(a.capabilities), a.status, a.currentTask, a.successRate, a.totalTasks);
+      const department = CORE_AGENT_DEPARTMENTS[a.id] ?? a.department ?? null;
+      insert.run(a.id, a.name, a.role, a.type, a.model, a.score, a.layer, JSON.stringify(a.capabilities), a.status, a.currentTask, a.successRate, a.totalTasks, department);
+      if (department) backfillDepartment.run(department, a.id);
     }
   });
   tx();
@@ -216,6 +313,7 @@ function loadAgents(): Agent[] {
     id: r.id, name: r.name, role: r.role, type: r.type, model: r.model,
     score: r.score, layer: r.layer, capabilities: JSON.parse(r.capabilities),
     status: r.status, currentTask: r.current_task, successRate: r.success_rate, totalTasks: r.total_tasks,
+    department: r.department || undefined,
   }));
 }
 
@@ -232,6 +330,27 @@ function loadActivity(): ActivityLog[] {
 
 let agents = loadAgents();
 let activityLog = loadActivity();
+
+/**
+ * 실패한 에이전트를 대신할 유휴 에이전트를 역량 교집합으로 고른다.
+ * 고정 fallback 표는 provider 가 늘거나(openclaw) 사라질 때(mlx·gemini) 즉시 죽는다.
+ * 동점이면 score 우선, 그다음 성공률 순.
+ */
+function pickFallbackAgent(failed: Agent): Agent | null {
+  const wanted = new Set(failed.capabilities ?? []);
+  const scored = agents
+    .filter(candidate => candidate.id !== failed.id && candidate.status === "idle")
+    .map(candidate => ({
+      candidate,
+      overlap: (candidate.capabilities ?? []).filter(capability => wanted.has(capability)).length,
+    }))
+    .filter(entry => entry.overlap > 0)
+    .sort((left, right) =>
+      right.overlap - left.overlap
+      || right.candidate.score - left.candidate.score
+      || right.candidate.successRate - left.candidate.successRate);
+  return scored[0]?.candidate ?? null;
+}
 
 // DB 업데이트 헬퍼
 const stmtUpdateAgent = db.prepare("UPDATE agents SET status=?, current_task=?, success_rate=?, total_tasks=?, updated_at=datetime('now') WHERE id=?");
@@ -353,7 +472,7 @@ ncoClient.setHooks({
     }
   },
 });
-const mcpServer = new MCPServer({ name: "nova-ax", version: "1.1.0" });
+const mcpServer = new MCPServer({ name: "nova-ax", version: AX_SERVICE_VERSION });
 const contextEngine = new ContextEngine();
 const providerRuntime = new ProviderRuntime();
 const securityLayer = new SecurityLayer();
@@ -361,6 +480,81 @@ const securityLayer = new SecurityLayer();
 // NCO 프로바이더 프록시 연결 + 환경변수 기반 자동 설정
 providerRuntime.connect(ncoClient);
 webSearch.autoConfigureFromEnv();
+
+/** NCO provider 를 그대로 위임받는 에이전트 타입. 내부 virtual 에이전트와 구분한다. */
+const NCO_BACKED_AGENT_TYPES = new Set(["orchestrated", "api", "local", "native", "cli"]);
+
+/**
+ * 에이전트 로스터를 NCO 프로바이더 레지스트리로 동기화한다.
+ *
+ * CORE_AGENTS 는 부팅 seed 일 뿐이고, 실제로 작업을 받을 수 있는 실행자 명단은 NCO 가
+ * 정한다. seed 에만 존재하던 mlx·gemini·nvidia 는 NCO 에 등록이 없어 배정될 수 없고,
+ * 반대로 NCO 에 등록된 openclaw 는 seed 에 없어 로스터에서 누락돼 있었다.
+ * virtual 부서 에이전트(ax-*, hr-director 등)는 NCO provider 가 아니므로 건드리지 않는다.
+ */
+async function syncAgentRosterFromNco(): Promise<{
+  registered: number; added: number; markedOffline: number; restored: number;
+}> {
+  const providers = await providerRuntime.listProviders();
+  if (providers.length === 0) {
+    return { registered: 0, added: 0, markedOffline: 0, restored: 0 };
+  }
+  const live = new Map(providers.map(provider => [provider.id, provider]));
+  const updateProfile = db.prepare(
+    "UPDATE agents SET name=?, role=?, model=?, score=?, capabilities=?, updated_at=datetime('now') WHERE id=?",
+  );
+  const updateStatus = db.prepare(
+    "UPDATE agents SET status=?, updated_at=datetime('now') WHERE id=?",
+  );
+  let added = 0;
+  let markedOffline = 0;
+  let restored = 0;
+
+  const tx = db.transaction(() => {
+    for (const [id, provider] of live) {
+      const known = agents.find(agent => agent.id === id);
+      const unavailable = provider.enabled === false
+        || provider.status === "offline"
+        || provider.status === "disabled";
+      const capabilities = JSON.stringify(provider.capabilities ?? []);
+      if (!known) {
+        stmtInsertAgent.run(
+          id, provider.name || id, provider.role || "generalist",
+          provider.type || "orchestrated", provider.model || id,
+          provider.score ?? 50, "execution", capabilities,
+          unavailable ? "offline" : "idle", null, 0, 0,
+        );
+        added++;
+        continue;
+      }
+      updateProfile.run(
+        provider.name || known.name, provider.role || known.role,
+        provider.model || known.model, provider.score ?? known.score,
+        capabilities, id,
+      );
+      // 실행 중(active)인 에이전트의 상태는 덮지 않는다. 죽은 실행자만 배제하고,
+      // 살아 돌아오면 다시 배정 대상으로 복귀시킨다.
+      if (unavailable && known.status !== "offline" && known.status !== "active") {
+        updateStatus.run("offline", id);
+        markedOffline++;
+      } else if (!unavailable && known.status === "offline") {
+        updateStatus.run("idle", id);
+        restored++;
+      }
+    }
+    // NCO 가 더 이상 모르는 provider 계열 에이전트는 배정 후보에서 제외한다.
+    for (const agent of agents) {
+      if (live.has(agent.id)) continue;
+      if (!NCO_BACKED_AGENT_TYPES.has(agent.type)) continue;
+      if (agent.status === "offline") continue;
+      updateStatus.run("offline", agent.id);
+      markedOffline++;
+    }
+  });
+  tx();
+  agents = loadAgents();
+  return { registered: live.size, added, markedOffline, restored };
+}
 
 // ── 운영 엔진 ──
 const logger = new Logger("nova-ax", (process.env.AX_LOG_LEVEL as any) || "info");
@@ -376,6 +570,16 @@ const salesEngine = new SalesEngine(db);
 const supportEngine = new SupportEngine(db);
 const analyticsEngine = new AnalyticsEngine(db);
 const governanceEngine = new GovernanceEngine(db);
+const orchestrationGovernance = new OrchestrationGovernance(db, {
+  // Construction performs the additive schema migration. The route boundary
+  // below refuses to issue receipts unless a distinct signing key is configured.
+  secret: ORCHESTRATION_GOVERNANCE_SIGNING_SECRET || BRIDGE_SECRET!,
+});
+const providerControlGovernance = new ProviderControlGovernance(
+  db,
+  ORCHESTRATION_GOVERNANCE_SIGNING_SECRET
+    || crypto.createHash("sha256").update("provider-control-signing-disabled").digest("hex"),
+);
 const verificationAuthority = new SupremeVerificationAuthority(db, {
   secret: process.env.AX_VERIFICATION_SECRET || BRIDGE_SECRET!,
   allowedRoots: [
@@ -555,6 +759,9 @@ if (SHOULD_LISTEN) {
 // ── Server ─────────────────────────────────────────────────────
 
 const app = Fastify({ logger: false });
+// A successful service-to-service HMAC is remembered only for this request.
+// Bearer/local access remains useful for ordinary APIs but cannot impersonate NCO authority.
+const ncoAuthenticatedRequests = new WeakSet<object>();
 let runtimeTimersStopped = false;
 function stopRuntimeTimers(): void {
   if (runtimeTimersStopped) return;
@@ -581,11 +788,21 @@ app.addHook("onClose", async () => {
 
 // ── CORS ──
 app.addHook("onRequest", async (req, reply) => {
-  const origin = req.headers.origin || "*";
-  const allowed = ["http://localhost:6300","http://127.0.0.1:6300","http://localhost:3000"];
-  const allowOrigin = allowed.includes(origin) ? origin : allowed[0];
-  reply.header("Access-Control-Allow-Origin", allowOrigin);
-  reply.header("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+  const origin = req.headers.origin;
+  const configuredOrigins = (process.env.AX_CORS_ORIGINS || "")
+    .split(",")
+    .map(value => value.trim())
+    .filter(Boolean);
+  const allowed = new Set([
+    `http://localhost:${AX_PORT}`,
+    `http://127.0.0.1:${AX_PORT}`,
+    `http://${AX_HOST}:${AX_PORT}`,
+    "http://localhost:3000",
+    ...configuredOrigins,
+  ]);
+  if (origin && allowed.has(origin)) reply.header("Access-Control-Allow-Origin", origin);
+  reply.header("Vary", "Origin");
+  reply.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
   reply.header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-NCO-Signature, X-NCO-Timestamp, X-NCO-Nonce");
   if (req.method === "OPTIONS") { reply.status(204).send(); return; }
 });
@@ -593,6 +810,9 @@ app.addHook("onRequest", async (req, reply) => {
 // ── Rate Limiting (IP당 분당 100회) ──
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 const RATE_LIMIT = Number(process.env.AX_RATE_LIMIT || 100);
+if (!Number.isInteger(RATE_LIMIT) || RATE_LIMIT < 1) {
+  throw new Error("AX_RATE_LIMIT must be a positive integer");
+}
 const RATE_WINDOW = 60000; // 1분
 
 
@@ -633,7 +853,7 @@ app.addHook("preValidation", async (req, reply) => {
     rateLimitMap.set(clientIp, { count: 1, resetAt: now + RATE_WINDOW });
   }
   } // end rate limit block
-  const publicPaths = ["/", "/api/health", "/api/stream", "/api/statusline", "/api/sync/state", "/metrics", "/api/logs", "/api/logs/stats", "/api/metrics", "/api/db/stats"];
+  const publicPaths = ["/", "/api/health", "/api/capabilities", "/api/stream", "/api/statusline", "/api/sync/state", "/metrics", "/api/logs", "/api/logs/stats", "/api/metrics", "/api/db/stats"];
   if (publicPaths.some(p => req.url === p || req.url.startsWith("/?") || req.url.match(/\.(html|js|css|ico)$/))) return;
 
   // 인증 방법 1: Bearer 토큰
@@ -649,7 +869,10 @@ app.addHook("preValidation", async (req, reply) => {
       headers: req.headers as Record<string, string | undefined>,
       body: req.body,
     });
-    if (result.valid) return;
+    if (result.valid) {
+      if (HAS_DEDICATED_NCO_AUTHORITY_SECRET) ncoAuthenticatedRequests.add(req);
+      return;
+    }
     // HMAC 실패 시 명시적 거부
     reply.status(403).send({ error: "Invalid HMAC signature", detail: result.error });
     return;
@@ -663,13 +886,156 @@ app.addHook("preValidation", async (req, reply) => {
   }
 });
 
+type MutationBodyRequirement = {
+  strings?: readonly string[];
+  numbers?: readonly string[];
+  arrays?: readonly string[];
+};
+
+// Fail at the HTTP boundary instead of leaking TypeError/SQLite constraint
+// failures as 5xx responses. Keys use Fastify's route template, so dynamic
+// IDs remain covered without duplicating path parsing logic.
+const MUTATION_BODY_REQUIREMENTS: Record<string, MutationBodyRequirement> = {
+  "/api/activity": { strings: ["agentId", "agentName", "action", "description"] },
+  "/api/agents/create-expert": { strings: ["domain"] },
+  "/api/engines/flows": { strings: ["name"] },
+  "/api/engines/rag/ingest": { strings: ["source", "content"] },
+  "/api/sync/push": { arrays: ["events"] },
+  "/api/engines/channels/create": { strings: ["type"] },
+  "/api/engines/channels/send": { strings: ["channelId", "target", "message"] },
+  "/api/engines/channels/broadcast": { strings: ["message"] },
+  "/api/engines/voice/tts": { strings: ["text"] },
+  "/api/engines/media/image": { strings: ["prompt"] },
+  "/api/engines/media/video": { strings: ["prompt"] },
+  "/api/engines/plugins/register": {
+    strings: ["id", "name", "version", "description", "type"],
+    arrays: ["capabilities"],
+  },
+  "/api/engines/skills/execute": { strings: ["skillId", "query"] },
+  "/api/engines/skills/match": { strings: ["query"] },
+  "/api/engines/memory/store": { strings: ["content"] },
+  "/api/engines/memory/recall-embedding": { strings: ["query"] },
+  "/api/engines/router/penalize": { strings: ["agentId"] },
+  "/api/engines/router/reward": { strings: ["agentId"] },
+  "/api/engines/router/select-by-task": { strings: ["text"] },
+  "/api/engines/memory/embed-async": { strings: ["id", "content"] },
+  "/api/engines/observability/track-error": { strings: ["agentId", "service", "description"] },
+  "/api/engines/observability/track-success": { strings: ["agentId"] },
+  "/api/engines/context/create": { strings: ["sessionId"] },
+  "/api/engines/context/add": { strings: ["sessionId", "role", "content"] },
+  "/api/engines/security-layer/evaluate": { strings: ["action", "actor"] },
+  "/api/engines/hr/register": { strings: ["agentId", "name", "role", "department"] },
+  "/api/engines/hr/review": {
+    strings: ["agentId", "reviewer", "period"],
+    numbers: ["score"],
+  },
+  "/api/engines/finance/cost": {
+    strings: ["agentId", "model"],
+    numbers: ["tokensInput", "tokensOutput", "costUsd"],
+  },
+  "/api/engines/finance/budget": {
+    strings: ["department", "period"],
+    numbers: ["allocated"],
+  },
+  "/api/engines/legal/check": { strings: ["type", "target", "checkedBy"] },
+  "/api/engines/marketing/campaign": { strings: ["name", "type", "channel"] },
+  "/api/engines/sales/lead": { strings: ["name", "source"] },
+  "/api/engines/sales/deal": {
+    strings: ["leadId", "title", "owner"],
+    numbers: ["value"],
+  },
+  "/api/engines/support/ticket": { strings: ["subject", "description", "priority"] },
+  "/api/engines/analytics/metric": {
+    strings: ["name", "unit"],
+    numbers: ["value"],
+  },
+  "/api/engines/governance/policy": {
+    strings: ["name", "category"],
+    arrays: ["rules"],
+  },
+  "/api/governance/orchestrations/decisions": {
+    strings: [
+      "idempotencyKey",
+      "runId",
+      "taskId",
+      "capabilityProfileId",
+      "profileHash",
+      "operation",
+    ],
+  },
+  "/api/governance/orchestrations/:runId/events": {
+    strings: ["idempotencyKey", "taskId", "profileHash", "eventType", "source"],
+  },
+  "/api/governance/provider-assignments/reconcile": {
+    strings: ["scopeType", "scopeId"],
+  },
+  "/api/provider-control/approvals": {
+    strings: [
+      "idempotencyKey",
+      "runId",
+      "taskId",
+      "capabilityProfileId",
+      "profileHash",
+      "action",
+      "providerId",
+      "policyHash",
+    ],
+  },
+  "/api/verification/loops": { strings: ["runId"] },
+  "/api/engines/infra/incident": { strings: ["service", "severity", "description"] },
+  "/api/engines/autonomy/goal": {
+    strings: ["title", "description"],
+    numbers: ["priority"],
+  },
+  "/api/engines/comms/announcements": { strings: ["title", "content", "author"] },
+  "/api/engines/comms/announcements/:id/read": { strings: ["agentId"] },
+  "/api/engines/comms/broadcast": { strings: ["message", "author"] },
+  "/api/engines/comms/meetings": { strings: ["title", "organizer", "scheduledAt"] },
+  "/api/engines/comms/meetings/:id/participant": { strings: ["agentId"] },
+  "/api/engines/comms/newsletters": { strings: ["title", "content", "author"] },
+  "/api/engines/comms/notify": { strings: ["targetAgentId", "message", "fromAgent"] },
+};
+
+app.addHook("preValidation", async (req, reply) => {
+  if (req.method !== "POST") return;
+  const routeUrl = req.routeOptions.url;
+  if (!routeUrl) return;
+  const requirement = MUTATION_BODY_REQUIREMENTS[routeUrl];
+  if (!requirement) return;
+
+  const body = req.body;
+  const objectBody = body && typeof body === "object" && !Array.isArray(body)
+    ? body as Record<string, unknown>
+    : {};
+  const invalidFields = [
+    ...(requirement.strings || []).filter(field =>
+      typeof objectBody[field] !== "string" || (objectBody[field] as string).trim().length === 0
+    ),
+    ...(requirement.numbers || []).filter(field =>
+      typeof objectBody[field] !== "number" || !Number.isFinite(objectBody[field] as number)
+    ),
+    ...(requirement.arrays || []).filter(field => !Array.isArray(objectBody[field])),
+  ];
+  if (invalidFields.length > 0) {
+    return reply.status(400).send({
+      ok: false,
+      error: "Invalid request body",
+      invalidFields: [...new Set(invalidFields)],
+    });
+  }
+});
+
 await app.register(fastifyStatic, { root: join(__dirname, "dashboard/public"), prefix: "/" });
 
 // ── SSE ──
 const sseClients = new Set<any>();
 
 app.get("/api/stream", (req, reply) => {
+  reply.hijack();
   reply.raw.writeHead(200, { "Content-Type": "text/event-stream", "Cache-Control": "no-cache", Connection: "keep-alive" });
+  // Flush an initial SSE comment so clients observe a connected stream even
+  // when no application event is currently being broadcast.
+  reply.raw.write(": connected\n\n");
   sseClients.add(reply.raw);
   req.raw.on("close", () => sseClients.delete(reply.raw));
 });
@@ -811,29 +1177,23 @@ function addActivity(log: ActivityLog): { accepted: boolean; id: string; reason?
         agent.successRate = completed / total;
         agent.score = Math.round(agent.score * 0.9 + Math.min(99, Math.round(agent.successRate * 100)) * 0.1);
       }
-      // S4: 자동 재시도 — fallback 에이전트 배정
-      const fallbacks: Record<string, string> = {
-        "codex": "mlx", "mlx": "codex", "gemini": "codex", "cursor-agent": "mlx",
-        "opencode": "claude-code", "copilot": "openrouter", "openrouter": "copilot",
-        "nvidia": "mlx", "claude-code": "opencode",
-      };
-      const fallbackId = fallbacks[log.agentId];
-      if (fallbackId) {
-        const fallbackAgent = agents.find(a => a.id === fallbackId);
-        if (fallbackAgent && fallbackAgent.status === "idle") {
-          addActivity({
-            id: crypto.randomUUID(), timestamp: new Date().toISOString(),
-            agentId: "claude-code", agentName: "Claude Code",
-            action: "decision",
-            description: `자동 복구: ${log.agentName} 실패 → ${fallbackAgent.name}에 재배정`,
-          });
-          addActivity({
-            id: crypto.randomUUID(), timestamp: new Date().toISOString(),
-            agentId: fallbackId, agentName: fallbackAgent.name,
-            action: "task_start",
-            description: `[재시도] ${log.description}`,
-          });
-        }
+      // S4: 자동 재시도 — 역량이 겹치는 유휴 에이전트로 동적 재배정.
+      // 과거의 고정 fallback 표는 mlx·gemini·nvidia·openrouter 처럼 NCO 에 등록조차
+      // 없는 id 를 가리켜 대부분의 실패에서 재배정이 아예 일어나지 않았다.
+      const fallbackAgent = pickFallbackAgent(agent);
+      if (fallbackAgent) {
+        addActivity({
+          id: crypto.randomUUID(), timestamp: new Date().toISOString(),
+          agentId: "claude-code", agentName: "Claude Code",
+          action: "decision",
+          description: `자동 복구: ${log.agentName} 실패 → ${fallbackAgent.name}에 재배정`,
+        });
+        addActivity({
+          id: crypto.randomUUID(), timestamp: new Date().toISOString(),
+          agentId: fallbackAgent.id, agentName: fallbackAgent.name,
+          action: "task_start",
+          description: `[재시도] ${log.description}`,
+        });
       }
     }
     stmtUpdateAgent.run(agent.status, agent.currentTask, agent.successRate, agent.totalTasks, agent.id);
@@ -949,9 +1309,11 @@ app.post("/api/organization-directory/sync", async () => {
 });
 
 app.get("/api/agents", async () => verifiedAgentViews());
-app.get("/api/agents/:id", async (req) => {
+app.get("/api/agents/:id", async (req, reply) => {
   const { id } = req.params as { id: string };
-  return verifiedAgentViews().find(a => a.id === id) || { error: "Not found" };
+  const agent = verifiedAgentViews().find(a => a.id === id);
+  if (!agent) return reply.status(404).send({ error: "Agent not found" });
+  return agent;
 });
 
 app.get("/api/activity", async (req) => {
@@ -985,15 +1347,24 @@ app.post("/api/agents/create-expert", async (req, reply) => {
     reply.status(400).send({ error: "Invalid domain name (alphanumeric, Korean, spaces, hyphens only, max 50 chars)" });
     return;
   }
+  if (expertise !== undefined && (
+    !Array.isArray(expertise)
+    || expertise.some(item => typeof item !== "string" || item.trim().length === 0)
+  )) {
+    return reply.status(400).send({ error: "expertise must be an array of non-empty strings" });
+  }
   const id = `ax-expert-${domain.toLowerCase().replace(/\s+/g, "-")}`;
+  if (agents.some(existing => existing.id === id)) {
+    return reply.status(409).send({ error: "Expert already exists", id });
+  }
   const agent: Agent = {
     id, name: `${domain} Expert`, role: "domain-expert", type: "dynamic",
     model: "mlx", score: 80, layer: "information",
     capabilities: expertise || [domain.toLowerCase()],
     status: "idle", currentTask: null, successRate: 0, totalTasks: 0,
   };
-  agents.push(agent);
   stmtInsertAgent.run(id, agent.name, agent.role, agent.type, agent.model, agent.score, agent.layer, JSON.stringify(agent.capabilities), "idle", null, 0, 0);
+  agents.push(agent);
   broadcast("agent_created", agent);
   addActivity({ id: crypto.randomUUID(), timestamp: new Date().toISOString(), agentId: "claude-code", agentName: "Claude Code", action: "decision", description: `전문가 생성: ${domain}` });
   return agent;
@@ -1196,7 +1567,20 @@ app.get("/api/engines/search/all", async (req) => { const { q, limit } = req.que
 // Voice
 app.get("/api/engines/voice/stats", async () => voiceEngine.getStats());
 app.get("/api/engines/voice/providers", async () => voiceEngine.listProviders());
-app.post("/api/engines/voice/tts", async (req) => { const { text, voice, model } = req.body as any; const r = await voiceEngine.synthesize({ text, voice, model }); return { ok: true, format: r.format, provider: r.provider, size: (r.audioBuffer as ArrayBuffer).byteLength }; });
+app.post("/api/engines/voice/tts", async (req, reply) => {
+  const { text, voice, model } = req.body as any;
+  if (voiceEngine.listProviders().tts.length === 0) {
+    reply.status(503);
+    return { ok: false, error: "TTS provider is not configured" };
+  }
+  try {
+    const r = await voiceEngine.synthesize({ text, voice, model });
+    return { ok: true, format: r.format, provider: r.provider, size: (r.audioBuffer as ArrayBuffer).byteLength };
+  } catch {
+    reply.status(502);
+    return { ok: false, error: "TTS provider request failed" };
+  }
+});
 
 // Media
 app.get("/api/engines/media/stats", async () => mediaEngine.getStats());
@@ -1309,11 +1693,323 @@ app.get("/api/security/score", async () => {
   return securityAgent.quickScore(join(__dirname, ".."));
 });
 
-// Health
-app.get("/api/health", async () => ({
-  healthy: true, version: "1.1.0", agents: agents.length, db: "sqlite", uptime: Date.now() - startTime, ncoSync: stateSync.getState(),
-  engines: { curator: curator.getStats(), rag: rag.getStats(), flows: flowEngine.getAll().length, mcp: mcpClient.listServers().length, cache: promptCache.getMetrics(), tools: toolRegistry.listAll().length, channels: channelGateway.getStats(), webSearch: webSearch.getStats(), voice: voiceEngine.getStats(), media: mediaEngine.getStats(), plugins: pluginSystem.getStats(), skills: skillsFramework.getStats(), memory: memorySystem.getStats(), mcpServer: mcpServer.getStats(), context: contextEngine.getStats(), providers: providerRuntime.getStats(), securityLayer: securityLayer.getStats(), verification: verificationAuthority.getOversight(), recovery: recoveryEngine.getStatus() },
+// Health must stay a bounded liveness/readiness summary. Full verification
+// ledgers are available from /api/verification/oversight and can grow without
+// bound as runs, loops, actions, and directives accumulate.
+app.get("/api/health", async () => {
+  const verification = verificationAuthority.getOversight();
+  return {
+    status: "ready",
+    healthy: true,
+    service: "nova-ax",
+    version: AX_SERVICE_VERSION,
+    revision: AX_REVISION,
+    agents: agents.length,
+    db: "sqlite",
+    uptime: Date.now() - startTime,
+    ncoSync: stateSync.getState(),
+    engines: {
+      curator: curator.getStats(),
+      rag: rag.getStats(),
+      flows: flowEngine.getAll().length,
+      mcp: mcpClient.listServers().length,
+      cache: promptCache.getMetrics(),
+      tools: toolRegistry.listAll().length,
+      channels: channelGateway.getStats(),
+      webSearch: webSearch.getStats(),
+      voice: voiceEngine.getStats(),
+      media: mediaEngine.getStats(),
+      plugins: pluginSystem.getStats(),
+      skills: skillsFramework.getStats(),
+      memory: memorySystem.getStats(),
+      mcpServer: mcpServer.getStats(),
+      context: contextEngine.getStats(),
+      providers: providerRuntime.getStats(),
+      securityLayer: securityLayer.getStats(),
+      verification: {
+        commander: verification.commander,
+        topPriority: verification.topPriority,
+        policy: verification.policy,
+        totals: verification.totals,
+        runtime: {
+          scopeRegistryReady: verificationScopesReady,
+          scopeRegistryLastSyncedAt: verificationScopesLastSyncedAt,
+          scopeRegistryCoverage: verificationScopeCoverage,
+          enforcementActive: verificationScopesReady
+            && verificationScopeCoverage.complete,
+        },
+        enforcement: verification.enforcement,
+      },
+      recovery: recoveryEngine.getStatus(),
+    },
+  };
+});
+
+app.get("/api/capabilities", async () => ({
+  service: "nova-ax",
+  protocol: "nova-suite-service/v1",
+  capabilities: ["governance-receipt-v1", "signed-preauthorization-v1"],
 }));
+
+function providerControlSigningReady(reply: any): boolean {
+  if (HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET) return true;
+  reply.status(503).send({
+    error: "A dedicated governance receipt signing secret is required",
+    code: "GOVERNANCE_SIGNING_SECRET_REQUIRED",
+  });
+  return false;
+}
+
+function providerAuthorityReady(reply: any): boolean {
+  if (!providerControlSigningReady(reply)) return false;
+  if (HAS_DEDICATED_NCO_AUTHORITY_SECRET) return true;
+  reply.status(503).send({
+    error: "A dedicated AX_NCO_SECRET is required for NCO provider authority",
+    code: "NCO_AUTHORITY_SECRET_REQUIRED",
+  });
+  return false;
+}
+
+function providerFacadeResponse(body: unknown, governanceEvidence: Record<string, unknown>) {
+  if (body && typeof body === "object" && !Array.isArray(body)) {
+    return { ...(body as Record<string, unknown>), governanceEvidence };
+  }
+  return { result: body, governanceEvidence };
+}
+
+function providerControlRouteError(error: unknown, reply: any) {
+  if (error instanceof ProviderControlError) {
+    return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+  }
+  if (error instanceof NCORequestError) {
+    const body = error.body && typeof error.body === "object"
+      ? error.body
+      : { error: "nco_provider_assignment_request_failed", detail: error.body };
+    return reply.status(error.status).send(body);
+  }
+  throw error;
+}
+
+function providerScope(params: unknown): { scopeType: ProviderAssignmentScope; scopeId: string } {
+  const values = params as { scopeType?: unknown; scopeId?: unknown };
+  return providerControlGovernance.validateScope(values.scopeType, values.scopeId);
+}
+
+function taskCapabilitiesFromQuery(query: unknown): string[] {
+  const values = query && typeof query === "object" ? query as Record<string, unknown> : {};
+  return providerControlGovernance.validateTaskCapabilities(
+    values.taskCapability ?? values.taskCapabilities,
+  );
+}
+
+function assignmentEvidence(
+  operation: ProviderAssignmentEvidenceOperation,
+  scopeType: ProviderAssignmentScope,
+  scopeId: string,
+  ncoStatus: number,
+  responseBody: unknown,
+  requestBody?: unknown,
+) {
+  return providerControlGovernance.recordAssignmentEvidence({
+    operation,
+    scopeType,
+    scopeId,
+    ncoStatus,
+    requestBody,
+    responseBody,
+  });
+}
+
+// NCO owns the provider registry snapshot. Nova-AX validates and signs the
+// exact secretless snapshot without deriving provider state or selecting a provider.
+app.get("/api/provider-control", async (_req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const snapshot = providerControlGovernance.validateSnapshot(await ncoClient.providerControl());
+    providerControlGovernance.recordSnapshotEvidence(snapshot);
+    return snapshot;
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/provider-control/evidence", async (req, reply) => {
+  try {
+    const revision = (req.query as { revision?: string }).revision;
+    const evidence = providerControlGovernance.getSnapshotEvidence(revision);
+    if (!evidence) {
+      return reply.status(404).send({ error: "provider_control_evidence_not_found" });
+    }
+    return evidence;
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/policy", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const body = await ncoClient.providerPolicy(scope.scopeType, scope.scopeId);
+    const evidence = assignmentEvidence(
+      "policy_read", scope.scopeType, scope.scopeId, 200, body,
+    );
+    return providerFacadeResponse(body, evidence);
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/policy/effective", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const taskCapabilities = taskCapabilitiesFromQuery(req.query);
+    const body = await ncoClient.providerPolicyEffective(
+      scope.scopeType,
+      scope.scopeId,
+      taskCapabilities,
+    );
+    const evidence = assignmentEvidence(
+      "policy_read",
+      scope.scopeType,
+      scope.scopeId,
+      200,
+      body,
+      { taskCapabilities },
+    );
+    return providerFacadeResponse(body, evidence);
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.put("/api/governance/provider-assignments/:scopeType/:scopeId/policy", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const policy = providerControlGovernance.validatePolicyInput(req.body);
+    const body = await ncoClient.updateProviderPolicy(
+      scope.scopeType,
+      scope.scopeId,
+      policy as Record<string, unknown>,
+    );
+    const evidence = assignmentEvidence(
+      "policy_update", scope.scopeType, scope.scopeId, 200, body, policy,
+    );
+    return providerFacadeResponse(body, evidence);
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/assignment", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const scope = providerScope(req.params);
+    const query = req.query as { refresh?: string };
+    if (query.refresh !== undefined && query.refresh !== "0" && query.refresh !== "1") {
+      throw new ProviderControlError("refresh must be 0 or 1", "INVALID_REFRESH", 400);
+    }
+    const taskCapabilities = taskCapabilitiesFromQuery(query);
+    const refresh = query.refresh === "1";
+    const result = await ncoClient.providerAssignment(scope.scopeType, scope.scopeId, {
+      refresh,
+      taskCapabilities,
+    });
+    const evidence = assignmentEvidence(
+      "assignment_read",
+      scope.scopeType,
+      scope.scopeId,
+      result.status,
+      result.body,
+      { refresh, taskCapabilities },
+    );
+    return reply.status(result.status).send(providerFacadeResponse(result.body, evidence));
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.post("/api/governance/provider-assignments/reconcile", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const normalizedRequest = providerControlGovernance.validateReconcileInput(req.body);
+    const result = await ncoClient.reconcileProviderAssignment(normalizedRequest);
+    const evidence = assignmentEvidence(
+      "assignment_reconcile",
+      normalizedRequest.scopeType,
+      normalizedRequest.scopeId,
+      result.status,
+      result.body,
+      normalizedRequest,
+    );
+    return reply.status(result.status).send(providerFacadeResponse(result.body, evidence));
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/:scopeType/:scopeId/evidence", async (req, reply) => {
+  try {
+    const scope = providerScope(req.params);
+    return {
+      scopeType: scope.scopeType,
+      scopeId: scope.scopeId,
+      evidence: providerControlGovernance.getAssignmentEvidence(scope.scopeType, scope.scopeId),
+    };
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.get("/api/governance/provider-assignments/receipts/:assignmentId", async (req, reply) => {
+  try {
+    if (!providerAuthorityReady(reply)) return;
+    const assignmentId = (req.params as { assignmentId: string }).assignmentId;
+    const body = await ncoClient.providerAssignmentDetail(assignmentId);
+    const assignment = body && typeof body === "object"
+      ? (body as Record<string, any>).assignment
+      : null;
+    const scope = providerControlGovernance.validateScope(
+      assignment?.scopeType,
+      assignment?.scopeId,
+    );
+    const evidence = assignmentEvidence(
+      "assignment_events_read", scope.scopeType, scope.scopeId, 200, body, { assignmentId },
+    );
+    return providerFacadeResponse(body, evidence);
+  } catch (error) {
+    return providerControlRouteError(error, reply);
+  }
+});
+
+app.post("/api/provider-control/approvals", async (req, reply) => {
+  try {
+    if (!providerControlSigningReady(reply)) return;
+    const input = req.body as ProviderControlApprovalInput;
+    if (input.preauthorization && !HAS_DEDICATED_NCO_AUTHORITY_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated AX_NCO_SECRET is required for NCO authority",
+        code: "NCO_AUTHORITY_SECRET_REQUIRED",
+      });
+    }
+    if (input.preauthorization && !ncoAuthenticatedRequests.has(req)) {
+      return reply.status(403).send({
+        error: "NCO HMAC authentication is required for preauthorization attestations",
+        code: "NCO_HMAC_REQUIRED",
+      });
+    }
+    return orchestrationGovernance.decide(
+      providerControlGovernance.approvalDecisionInput(input),
+    );
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    return providerControlRouteError(error, reply);
+  }
+});
 
 // ── Graceful Shutdown ──
 async function shutdown(signal: string) {
@@ -1369,6 +2065,73 @@ app.get("/api/engines/governance/stats", async () => governanceEngine.getStats()
 app.get("/api/engines/governance/compliance", async () => ({ score: governanceEngine.getComplianceScore() }));
 app.get("/api/engines/governance/audit", async (req) => governanceEngine.getAuditTrail(req.query as any));
 app.post("/api/engines/governance/policy", async (req) => { const { name, category, rules } = req.body as any; return { id: governanceEngine.createPolicy(name, category, rules) }; });
+// Nova-AX observes and signs policy state; NCO HTTP remains the sole execution authority.
+app.post("/api/governance/orchestrations/decisions", async (req, reply) => {
+  try {
+    const input = req.body as CapabilityDecisionInput;
+    if (!HAS_DEDICATED_GOVERNANCE_SIGNING_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated governance receipt signing secret is required",
+        code: "GOVERNANCE_SIGNING_SECRET_REQUIRED",
+      });
+    }
+    if (input.preauthorization && !HAS_DEDICATED_NCO_AUTHORITY_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated AX_NCO_SECRET is required for NCO authority",
+        code: "NCO_AUTHORITY_SECRET_REQUIRED",
+      });
+    }
+    if (input.preauthorization && !ncoAuthenticatedRequests.has(req)) {
+      return reply.status(403).send({
+        error: "NCO HMAC authentication is required for preauthorization attestations",
+        code: "NCO_HMAC_REQUIRED",
+      });
+    }
+    return orchestrationGovernance.decide(input);
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
+app.post("/api/governance/orchestrations/:runId/events", async (req, reply) => {
+  try {
+    const { runId } = req.params as { runId: string };
+    const input = req.body as Omit<OrchestrationObservationInput, "runId">;
+    if (input.source === "nco-http" && !HAS_DEDICATED_NCO_AUTHORITY_SECRET) {
+      return reply.status(503).send({
+        error: "A dedicated AX_NCO_SECRET is required for NCO authority",
+        code: "NCO_AUTHORITY_SECRET_REQUIRED",
+      });
+    }
+    if (input.source === "nco-http" && !ncoAuthenticatedRequests.has(req)) {
+      return reply.status(403).send({
+        error: "NCO HMAC authentication is required for authoritative observations",
+        code: "NCO_HMAC_REQUIRED",
+      });
+    }
+    return orchestrationGovernance.observe({
+      ...input,
+      runId,
+    });
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
+app.get("/api/governance/orchestrations/:runId/gate", async (req, reply) => {
+  try {
+    return orchestrationGovernance.getGate((req.params as { runId: string }).runId);
+  } catch (error) {
+    if (error instanceof OrchestrationGovernanceError) {
+      return reply.status(error.statusCode).send({ error: error.message, code: error.code });
+    }
+    throw error;
+  }
+});
 // Supreme Verification Commander — all six institutions must approve.
 app.get("/api/verification/institutions", async () => verificationAuthority.getInstitutions());
 app.get("/api/verification/policies", async () => verificationAuthority.getPolicies());
@@ -1459,7 +2222,16 @@ app.get("/api/engines/recovery/status", async () => recoveryEngine.getStatus());
 app.get("/api/engines/recovery/cases", async () => recoveryEngine.getCases());
 app.get("/api/engines/recovery/attempts", async () => recoveryEngine.getAttempts());
 app.post("/api/engines/recovery/run", async () => { await recoveryEngine.tick(); return { ok: true }; });
-app.post("/api/engines/recovery/:id/retry-now", async (req) => recoveryEngine.retryNow((req.params as any).id));
+app.post("/api/engines/recovery/:id/retry-now", async (req, reply) => {
+  try {
+    return await recoveryEngine.retryNow((req.params as any).id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Recovery retry failed";
+    if (message === "Case not found") return reply.status(404).send({ error: message });
+    if (message === "Case already resolved") return reply.status(409).send({ error: message });
+    throw error;
+  }
+});
 
 // ── Communications 부서 엔진 ──
 app.get("/api/engines/comms/stats", async () => commsEngine.getStats());
@@ -1532,10 +2304,20 @@ app.post("/api/engines/comms/notify", async (req) => {
 export { app };
 
 if (SHOULD_LISTEN) {
-await app.listen({ port: Number(process.env.AX_PORT || 6300), host: process.env.AX_HOST || "127.0.0.1" });
+await app.listen({ port: AX_PORT, host: AX_HOST });
+notifyProcessManagerReady();
 try { stateSync.start(); } catch (e) { console.warn("[WARN] StateSync start failed (NCO may be offline):", (e as Error).message); }
 try { recoveryEngine.start(30_000); } catch (e) {
   console.warn("[WARN] Recovery engine failed to start:", (e as Error).message);
+}
+try {
+  const roster = await syncAgentRosterFromNco();
+  logger.child("providers").info(
+    `Agent roster synced from NCO (registered=${roster.registered} added=${roster.added} `
+    + `offline=${roster.markedOffline} restored=${roster.restored})`,
+  );
+} catch (e) {
+  console.warn("[WARN] Agent roster sync failed (NCO may be offline):", (e as Error).message);
 }
 try {
   const directory = await refreshOrganizationDirectory(true);
@@ -1568,7 +2350,11 @@ commsEngine.createAnnouncement(
   }
 );
 verificationScopeTimer = setInterval(() => {
-  void refreshOrganizationDirectory(true)
+  // provider 헬스는 분 단위로 뒤집힌다. 로스터를 같이 갱신해야 죽은 실행자가
+  // 계속 배정 후보로 남거나, 살아난 실행자가 offline 으로 묶여 있지 않는다.
+  void syncAgentRosterFromNco()
+    .catch(error => logger.child("providers").warn(`Agent roster sync failed: ${error.message}`))
+    .then(() => refreshOrganizationDirectory(true))
     .then(() => syncVerificationScopesFromNco())
     .catch(error => logger.child("verification").warn(`Verification scope sync failed: ${error.message}`));
 }, 5 * 60_000);
@@ -1639,9 +2425,14 @@ async function selfDiagnose() {
   const issues: string[] = [];
   // DB 체크
   const agentCount = (db.prepare("SELECT COUNT(*) as c FROM agents").get() as any).c;
-  if (agentCount < 14) issues.push(`에이전트 ${agentCount}/14 (부족)`);
+  if (agentCount < CORE_AGENTS.length) issues.push(`에이전트 ${agentCount}/${CORE_AGENTS.length} (부족)`);
   // NCO 체크
-  try { const r = await fetch("http://localhost:6200/api/health"); if (!r.ok) issues.push("NCO 연결 실패"); } catch { issues.push("NCO 미실행"); }
+  try {
+    const r = await fetch(`${NCO_BASE_URL.replace(/\/+$/, "")}/api/health`, {
+      signal: AbortSignal.timeout(NCO_DIRECTORY_TIMEOUT_MS),
+    });
+    if (!r.ok) issues.push("NCO 연결 실패");
+  } catch { issues.push("NCO 미실행"); }
   // 스킬 체크
   const skills = curator.getStats();
   // RAG 체크
@@ -1660,7 +2451,7 @@ const skillStats = curator.getStats();
 const ragStats = rag.getStats();
 console.log("\n  ╔════════════════════════════════════════════════╗");
 console.log("  ║   Nova-AX v1.1.0 (Self-Evolving)              ║");
-console.log("  ║   http://localhost:6300                        ║");
+console.log("  ║   " + `http://${AX_HOST}:${AX_PORT}`.padEnd(44) + "║");
 console.log("  ║   Agents: " + agents.length + " | DB: SQLite | SSE: active      ║");
 console.log("  ║   Skills: " + skillStats.total + " | RAG: " + ragStats.totalChunks + " chunks              ║");
 console.log("  ║   Auto: Curator + Score + Fallback + RAG       ║");

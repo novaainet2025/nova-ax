@@ -143,7 +143,7 @@ const TOOLS: McpTool[] = [
     description: 'Recall entries from the Nova-AX memory engine',
     inputSchema: {
       type: 'object',
-      properties: { query: STRING_PROPERTY, agentId: STRING_PROPERTY },
+      properties: { query: STRING_PROPERTY, limit: { type: 'number', minimum: 1 } },
       required: ['query'],
       additionalProperties: false,
     },
@@ -221,20 +221,20 @@ function requiredString(args: JsonObject, name: string): string {
   return value;
 }
 
-function optionalString(args: JsonObject, name: string): string | undefined {
-  const value = args[name];
-  if (value === undefined) return undefined;
-  if (typeof value !== 'string') {
-    throw new ToolInputError(`${name} must be a string`);
-  }
-  return value;
-}
-
 function optionalStringArray(args: JsonObject, name: string): string[] | undefined {
   const value = args[name];
   if (value === undefined) return undefined;
   if (!Array.isArray(value) || value.some(item => typeof item !== 'string')) {
     throw new ToolInputError(`${name} must be an array of strings`);
+  }
+  return value;
+}
+
+function optionalPositiveNumber(args: JsonObject, name: string): number | undefined {
+  const value = args[name];
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) {
+    throw new ToolInputError(`${name} must be a positive number`);
   }
   return value;
 }
@@ -274,7 +274,7 @@ function validateApiPath(path: string): void {
     throw new ToolInputError('path must not contain a URL scheme');
   }
   // eslint-disable-next-line no-control-regex
-  if (/[ -]/.test(decodedPath)) {
+  if (/[\x00-\x1f\x7f]/.test(decodedPath)) {
     throw new ToolInputError('path must not contain control characters');
   }
   if (!decodedPath.startsWith('/api/')) {
@@ -450,16 +450,16 @@ export async function handleTool(name: string, args: JsonObject): Promise<string
         result = await curatedFetch('/api/engines/governance/audit');
         break;
       case 'ax_memory_recall': {
-        const agentId = optionalString(args, 'agentId');
+        const limit = optionalPositiveNumber(args, 'limit');
         result = await curatedFetch('/api/engines/memory/recall', 'POST', {
           query: requiredString(args, 'query'),
-          ...(agentId === undefined ? {} : { agentId }),
+          ...(limit === undefined ? {} : { limit }),
         });
         break;
       }
       case 'ax_router_select':
-        result = await curatedFetch('/api/engines/router/select', 'POST', {
-          task: requiredString(args, 'task'),
+        result = await curatedFetch('/api/engines/router/select-by-task', 'POST', {
+          text: requiredString(args, 'task'),
         });
         break;
       case 'ax_request': {
@@ -496,6 +496,15 @@ export async function handleTool(name: string, args: JsonObject): Promise<string
       return JSON.stringify({ error: error.message });
     }
     return JSON.stringify({ error: 'nova-ax tool call failed' });
+  }
+}
+
+export function isToolErrorPayload(text: string): boolean {
+  try {
+    const parsed = JSON.parse(text);
+    return isJsonObject(parsed) && typeof parsed.error === 'string';
+  } catch {
+    return false;
   }
 }
 
@@ -564,6 +573,7 @@ async function handleLine(line: string): Promise<void> {
         id,
         result: {
           content: [{ type: 'text', text }],
+          ...(isToolErrorPayload(text) ? { isError: true } : {}),
         },
       });
     } else if (method === 'notifications/initialized') {

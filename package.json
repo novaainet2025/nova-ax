@@ -1,28 +1,46 @@
 {
   "name": "nova-ax",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "tsx src/index.ts",
-    "build": "tsc && mkdir -p dist/dashboard/public && cp src/dashboard/public/index.html dist/dashboard/public/index.html",
+    "build:dashboard": "mkdir -p src/dashboard/public/assets && tailwindcss -i src/dashboard/tailwind.css -o src/dashboard/public/assets/tailwind.css --minify && cp node_modules/alpinejs/dist/cdn.min.js src/dashboard/public/assets/alpine.min.js",
+    "dev": "npm run build:dashboard && tsx src/index.ts",
+    "build": "npm run build:dashboard && tsc && mkdir -p dist/dashboard/public && cp -R src/dashboard/public/. dist/dashboard/public/",
     "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run test:all",
     "test:verification": "npm run test:verification:unit && npm run test:verification:http",
     "test:recovery": "node --import tsx --test src/core/subagent-recovery-engine.test.ts src/core/organization-directory.test.ts",
+    "test:readiness": "node --import tsx --test src/core/process-readiness.test.ts",
+    "test:orchestration-governance": "node --import tsx --test src/core/orchestration-governance.test.ts && node --import tsx src/test-orchestration-governance-http.ts && node --import tsx src/test-orchestration-governance-secret-boundary-http.ts && node --import tsx src/test-orchestration-governance-signing-boundary-http.ts",
+    "test:provider-control": "node --import tsx --test src/core/provider-control-governance.test.ts && node --import tsx src/test-provider-control-http.ts && node --import tsx src/test-provider-control-authority-boundary-http.ts",
+    "test:security": "node --import tsx --test src/agents/security-agent.test.ts",
+    "test:mcp": "node --import tsx --test src/mcp/server.test.ts",
+    "test:dashboard": "node --import tsx --test src/dashboard/dashboard.test.ts",
+    "test:engines": "node --import tsx src/test-agent-schema-migration.ts && node --import tsx src/test-engine-http.ts",
+    "verify:live": "node scripts/verify-live-audit.mjs",
+    "test:all": "npm run typecheck && npm run test:verification && npm run test:recovery && npm run test:readiness && npm run test:orchestration-governance && npm run test:provider-control && npm run test:security && npm run test:mcp && npm run test:dashboard && npm run test:engines",
     "test:verification:unit": "node --import tsx --test src/core/verification-authority.test.ts src/core/verified-completion.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts",
     "test:verification:http": "node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts"
   },
   "dependencies": {
-    "@fastify/static": "8.0.0",
-    "better-sqlite3": "12.10.0",
-    "fastify": "5.8.0",
-    "ws": "8.20.1",
-    "dotenv": "^16.4.0"
+    "@fastify/static": "10.1.2",
+    "alpinejs": "3.15.12",
+    "better-sqlite3": "13.0.2",
+    "dotenv": "17.4.2",
+    "fastify": "5.11.0",
+    "ws": "8.21.1"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
     "@types/better-sqlite3": "7.6.13",
-    "@types/node": "22.0.0",
+    "@types/node": "26.1.2",
     "@types/ws": "8.18.1",
-    "tsx": "4.19.0",
-    "typescript": "^5.8.2"
+    "tailwindcss": "4.3.3",
+    "tsx": "4.23.1",
+    "typescript": "7.0.2"
   }
 }

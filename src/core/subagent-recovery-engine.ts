@@ -245,9 +245,21 @@ export class SubagentRecoveryEngine {
     try {
       const response = await this.nco.providersStatus();
       const providers = response.providers ?? {};
-      const healthy = DEFAULT_PROVIDER_CHAIN.filter((id) => this.isProviderHealthy(id, providers));
-      this.healthyProviders = new Set(healthy);
+      const registered = Object.keys(providers);
+      // 정적 체인은 우선순위 seed 일 뿐 후보 명단이 아니다. NCO 에 등록된 provider 가
+      // 체인 배열에 없으면(실제로 openclaw 가 빠져 있었다) 복구가 그 실행자를 영영
+      // 쓰지 못하고, 체인 상위가 전부 offline 이면 복구 자체가 정지한다.
+      const seeded = DEFAULT_PROVIDER_CHAIN.filter((id) => registered.includes(id));
+      const discovered = registered.filter(
+        (id) => !(DEFAULT_PROVIDER_CHAIN as readonly string[]).includes(id),
+      );
+      const ordered = [...seeded, ...discovered];
+      this.providerChain = ordered.length > 0 ? ordered : DEFAULT_PROVIDER_CHAIN;
+      this.healthyProviders = new Set(
+        this.providerChain.filter((id) => this.isProviderHealthy(id, providers)),
+      );
     } catch {
+      this.providerChain = DEFAULT_PROVIDER_CHAIN;
       this.healthyProviders = new Set(DEFAULT_PROVIDER_CHAIN);
     }
   }

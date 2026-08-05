@@ -4,6 +4,7 @@ import {
   UI_E2E_TEAM_ID,
   UI_INSPECTION_TEAM_DEFINITIONS,
   UI_INSPECTION_ORGANIZATION_ID,
+  UI_VISUAL_DESIGN_TEAM_ID,
   ensureKoreanUiInspectionDirectory,
 } from "./organization-directory.js";
 
@@ -27,6 +28,7 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     status: "idle",
   }];
   const calls: Array<{ method: string; path: string }> = [];
+  const providerPolicies = new Map<string, Record<string, unknown>>();
 
   const fakeFetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(typeof input === "string" ? input : input instanceof URL ? input : input.url);
@@ -39,6 +41,27 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     }
     if (method === "GET" && url.pathname === "/api/teams") {
       return Response.json({ teams });
+    }
+    if (method === "PUT" && url.pathname.endsWith("/provider-policy")) {
+      providerPolicies.set(url.pathname, body);
+      return Response.json({ policy: { policy: body, version: 1 } });
+    }
+    if (method === "GET" && url.pathname.endsWith("/provider-policy")) {
+      const policy = providerPolicies.get(url.pathname);
+      return policy
+        ? Response.json({ policy: { policy, version: 1 } })
+        : Response.json({ error: "not found" }, { status: 404 });
+    }
+    if (method === "GET" && url.pathname.endsWith("/provider-assignment")) {
+      const policyPath = url.pathname.replace(/\/provider-assignment$/, "/provider-policy");
+      return providerPolicies.has(policyPath)
+        ? Response.json({ assignment: {
+          assignmentId: `assignment:${url.pathname}`,
+          status: "assigned",
+          primaryProviderId: "pc-local-provider",
+          providerIds: ["pc-local-provider"],
+        } })
+        : Response.json({ error: "not found" }, { status: 404 });
     }
     if (method === "PATCH" && url.pathname.startsWith("/api/organizations/")) {
       const id = url.pathname.split("/").at(-1);
@@ -108,6 +131,15 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
       ?.teams.map((team) => team.name),
     UI_INSPECTION_TEAM_DEFINITIONS.map((team) => team.name),
   );
+  assert.ok(UI_INSPECTION_TEAM_DEFINITIONS.every(
+    (definition) => !("lead" in definition) && !("members" in definition),
+  ));
+  assert.ok(teams
+    .filter((team) => team.organizationId === UI_INSPECTION_ORGANIZATION_ID)
+    .every((team) => team.lead === null && (team.members ?? []).length === 0));
+  assert.ok(first
+    .find((organization) => organization.id === UI_INSPECTION_ORGANIZATION_ID)
+    ?.teams.every((team) => team.providerAssignmentStale === false));
 
   const createsBefore = calls.filter((call) => call.method === "POST").length;
   const second = await ensureKoreanUiInspectionDirectory("http://nco.test", fakeFetch);
@@ -116,4 +148,24 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     second.find((organization) => organization.id === UI_INSPECTION_ORGANIZATION_ID)?.teams.length,
     UI_INSPECTION_TEAM_DEFINITIONS.length,
   );
+  // UI 9팀 + UI 조직 + Nova-AX 조직. Nova-AX 팀 정책은 원장에 실재하는 팀에만 쓴다.
+  assert.equal(providerPolicies.size, UI_INSPECTION_TEAM_DEFINITIONS.length + 2);
+
+  // 배정 후보를 좁히는 requiredCapabilities 는 비어 있어야 한다. 단일 provider 만 가진
+  // 역량(visual·tool-use)이 required 로 남으면 그 provider 가 offline 인 순간 팀이
+  // 영구 unassignable 이 되고 enforce 모드에서 팀 작업이 409 로 차단된다.
+  for (const [path, policy] of providerPolicies) {
+    assert.deepEqual(
+      policy.requiredCapabilities,
+      [],
+      `${path} must not narrow the eligible provider set`,
+    );
+    assert.ok(
+      Array.isArray(policy.preferredCapabilities)
+      && (policy.preferredCapabilities as string[]).length > 0,
+      `${path} must keep its domain capabilities as preferences`,
+    );
+  }
+  const uiVisual = providerPolicies.get(`/api/teams/${UI_VISUAL_DESIGN_TEAM_ID}/provider-policy`);
+  assert.ok((uiVisual?.preferredCapabilities as string[]).includes("visual"));
 });

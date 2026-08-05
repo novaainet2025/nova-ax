@@ -11,11 +11,18 @@ module.exports = {
     cwd: __dirname,
     env: { NODE_ENV: "production", PORT: 6300 },
     instances: 1,
+    exec_mode: "cluster",
+    // `online` must mean that Fastify has bound :6300. PM2 waits for the
+    // explicit IPC ready signal emitted immediately after app.listen().
+    wait_ready: true,
+    listen_timeout: 60_000,
     autorestart: true,
     max_restarts: 10,
     min_uptime: "30s",
     restart_delay: 5000,
     watch: false,
+    // NCO provider subprocesses must not inherit Orca terminal hooks.
+    filter_env: ["ORCA_", "OPENCODE_CONFIG_DIR"],
     max_memory_restart: "512M",
     error_file: "./logs/error.log",
     out_file: "./logs/out.log",
