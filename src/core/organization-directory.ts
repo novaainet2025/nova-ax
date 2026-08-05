@@ -233,6 +233,18 @@ export const NOVA_AX_TEAM_PROVIDER_POLICIES: Readonly<Record<string, ProviderPol
   },
 };
 
+/**
+ * UI 팀의 정적 provider 멤버·lead 를 실제로 지울지 여부.
+ *
+ * 기본값은 꺼짐이다. 서버 재기동은 흔하고, 부팅 한 번이 원장에서 19개 멤버 행을
+ * 지우는 파괴적 동작이어서는 안 된다. 배정이 팀마다 2개 이상 후보를 안정적으로
+ * 내놓는 것을 확인한 뒤 AX_UI_TEAM_MEMBER_CLEANUP=1 로 명시적으로 켠다.
+ */
+export function uiTeamMemberCleanupEnabled(): boolean {
+  const raw = (process.env.AX_UI_TEAM_MEMBER_CLEANUP || "").trim().toLowerCase();
+  return raw === "1" || raw === "true" || raw === "yes";
+}
+
 export interface ProviderPolicyDefinition {
   requiredCapabilities: readonly string[];
   preferredCapabilities: readonly string[];
@@ -529,23 +541,27 @@ export async function ensureKoreanUiInspectionDirectory(
 
   for (const definition of UI_INSPECTION_TEAM_DEFINITIONS) {
     const uiTeam = teams.find((team: any) => team.id === definition.id);
-    const teamDefinition = {
+    const teamDefinition: Record<string, unknown> = {
       name: definition.name,
       organizationId: UI_INSPECTION_ORGANIZATION_ID,
       description: definition.description,
       color: definition.color,
-      lead: null,
       charter: definition.charter,
       isAlwaysOn: true,
       isActive: true,
     };
+    // 정적 멤버 제거는 배정이 실제로 후보를 내놓을 때만 안전하다. 적격 provider 가
+    // 0~1개인 동안 멤버를 지우면 개별 태스크 폴백(nextTeamExecutor)의 실행자 체인이
+    // resolveExecutorChain 의 최종 폴백 하나로 축소된다. 그래서 기본값은 "보존"이고,
+    // 서버 부팅만으로 원장이 파괴되지 않는다.
+    if (uiTeamMemberCleanupEnabled()) teamDefinition.lead = null;
     if (uiTeam) {
       const requiresPatch =
         uiTeam.name !== teamDefinition.name
         || uiTeam.organizationId !== teamDefinition.organizationId
         || uiTeam.description !== teamDefinition.description
         || uiTeam.color !== teamDefinition.color
-        || uiTeam.lead !== null
+        || (uiTeamMemberCleanupEnabled() && uiTeam.lead !== null)
         || uiTeam.charter !== teamDefinition.charter
         || uiTeam.isAlwaysOn === false
         || uiTeam.isActive === false;
@@ -553,9 +569,9 @@ export async function ensureKoreanUiInspectionDirectory(
         await patchJson(fetcher, baseUrl, `/api/teams/${definition.id}`, teamDefinition);
       }
       const existingMembers = Array.isArray(uiTeam.members) ? uiTeam.members : [];
-      const removals = existingMembers.filter(
-        (member: any) => String(member.type) === "provider",
-      );
+      const removals = uiTeamMemberCleanupEnabled()
+        ? existingMembers.filter((member: any) => String(member.type) === "provider")
+        : [];
       if (removals.length > 0) {
         await requestJson(fetcher, baseUrl, `/api/teams/${definition.id}/members`, {
           method: "DELETE",

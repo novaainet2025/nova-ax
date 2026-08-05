@@ -26,6 +26,18 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     isAlwaysOn: true,
     isActive: true,
     status: "idle",
+  }, {
+    // 이미 정적 멤버가 박혀 있는 UI 팀. 부팅 동기화가 이 행을 지우면 안 된다.
+    id: UI_E2E_TEAM_ID,
+    organizationId: "org_ui-inspection",
+    name: "legacy e2e",
+    description: null,
+    color: null,
+    lead: "codex",
+    isAlwaysOn: true,
+    isActive: true,
+    status: "idle",
+    members: [{ type: "provider", ref: "codex" }, { type: "provider", ref: "opencode" }],
   }];
   const calls: Array<{ method: string; path: string }> = [];
   const providerPolicies = new Map<string, Record<string, unknown>>();
@@ -134,9 +146,18 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
   assert.ok(UI_INSPECTION_TEAM_DEFINITIONS.every(
     (definition) => !("lead" in definition) && !("members" in definition),
   ));
-  assert.ok(teams
-    .filter((team) => team.organizationId === UI_INSPECTION_ORGANIZATION_ID)
-    .every((team) => team.lead === null && (team.members ?? []).length === 0));
+  // 기본값은 보존이다. 서버 부팅 한 번이 원장의 정적 멤버 행을 지워서는 안 된다.
+  const seededTeam = teams.find((team) => team.id === UI_E2E_TEAM_ID);
+  assert.deepEqual(
+    (seededTeam.members ?? []).map((member: any) => member.ref),
+    ["codex", "opencode"],
+    "boot sync must not delete existing provider members by default",
+  );
+  assert.equal(seededTeam.lead, "codex", "boot sync must not clear team lead by default");
+  assert.equal(
+    calls.filter((call) => call.method === "DELETE" && call.path.endsWith("/members")).length,
+    0,
+  );
   assert.ok(first
     .find((organization) => organization.id === UI_INSPECTION_ORGANIZATION_ID)
     ?.teams.every((team) => team.providerAssignmentStale === false));
@@ -168,4 +189,15 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
   }
   const uiVisual = providerPolicies.get(`/api/teams/${UI_VISUAL_DESIGN_TEAM_ID}/provider-policy`);
   assert.ok((uiVisual?.preferredCapabilities as string[]).includes("visual"));
+
+  // 명시적으로 켰을 때만 정적 멤버를 회수한다.
+  process.env.AX_UI_TEAM_MEMBER_CLEANUP = "1";
+  try {
+    await ensureKoreanUiInspectionDirectory("http://nco.test", fakeFetch);
+  } finally {
+    delete process.env.AX_UI_TEAM_MEMBER_CLEANUP;
+  }
+  const cleaned = teams.find((team) => team.id === UI_E2E_TEAM_ID);
+  assert.equal((cleaned.members ?? []).length, 0);
+  assert.equal(cleaned.lead, null);
 });
