@@ -38,6 +38,27 @@ export function isTransientRecoveryFailure(message: string): boolean {
   return TRANSIENT_RECOVERY_FAILURE_PATTERNS.some(pattern => normalized.includes(pattern));
 }
 
+/**
+ * 재시도로는 영영 풀리지 않는 실패들.
+ *
+ * NCO 의 loadRetryPayload 는 존재가 아니라 상태로 원본을 고른다
+ * (status IN ('failed','timed_out','lease_expired')). 그래서 이 404 는 두 가지를
+ * 뜻한다 — 원본이 아예 사라졌거나(kangNote 실측: activation 전환으로 NCO 가 보는
+ * DB 가 바뀜), 원본이 있어도 재시도 적격 상태가 아니거나(macStudio 실측: 87건
+ * 전부 NCO 에 존재하지만 status=cancelled). 어느 쪽이든 몇 번을 더 쳐도 같은
+ * 404 이고, 사람이 와도 되살릴 수 없다. operator_attention 에 두면 조치 가능한
+ * 대기열처럼 보이지만 실제로는 아무도 할 수 있는 것이 없다.
+ */
+const UNRETRYABLE_SOURCE_PATTERNS = [
+  "retry source not found",
+  "task_not_found",
+] as const;
+
+export function isUnretryableSourceFailure(message: string): boolean {
+  const normalized = String(message ?? "").toLowerCase();
+  return UNRETRYABLE_SOURCE_PATTERNS.some(pattern => normalized.includes(pattern));
+}
+
 /** 인프라 사유로 물러날 때의 재시도 간격(ms). */
 export const TRANSIENT_DEFER_BACKOFF_MS = (() => {
   const configured = Number(process.env.AX_RECOVERY_TRANSIENT_BACKOFF_MS || 120_000);
@@ -288,13 +309,14 @@ export class SubagentRecoveryEngine {
    * 영구히 남는다. 창 안의 케이스만 회수하고, 창을 넘긴 것은 실제로 사람이 볼
    * 필요가 있다고 보고 그대로 둔다.
    */
-  private reclaimTransientOperatorAttention(): number {
+  private reclaimTransientOperatorAttention(): { reclaimed: number; closed: number } {
     const rows = this.db.prepare(`
       SELECT id, created_at, last_error
       FROM subagent_recovery_cases
       WHERE status='operator_attention' AND last_error IS NOT NULL
     `).all() as Array<{ id: string; created_at: number; last_error: string }>;
     let reclaimed = 0;
+    let closed = 0;
     const cutoff = this.now() - TRANSIENT_DEFER_WINDOW_MS;
     const update = this.db.prepare(`
       UPDATE subagent_recovery_cases
@@ -302,8 +324,20 @@ export class SubagentRecoveryEngine {
       WHERE id=? AND status='operator_attention'
     `);
     const retryAt = this.now() + TRANSIENT_DEFER_BACKOFF_MS;
+    // 재시도 불가 원본은 회수 대상이 아니라 종결 대상이다. 되돌려 봐야 같은 404 를
+    // 다시 받고 예산만 태워 operator_attention 으로 돌아온다.
+    const close = this.db.prepare(`
+      UPDATE subagent_recovery_cases
+      SET status='policy_paused', next_retry_at=NULL, updated_at=?
+      WHERE id=? AND status='operator_attention'
+    `);
     const tx = this.db.transaction(() => {
       for (const row of rows) {
+        if (isUnretryableSourceFailure(row.last_error)) {
+          close.run(this.now(), row.id);
+          closed++;
+          continue;
+        }
         if (!isTransientRecoveryFailure(row.last_error)) continue;
         if (Number(row.created_at) <= cutoff) continue;
         update.run(retryAt, this.now(), row.id);
@@ -311,7 +345,7 @@ export class SubagentRecoveryEngine {
       }
     });
     tx();
-    return reclaimed;
+    return { reclaimed, closed };
   }
 
   async tick(): Promise<void> {
@@ -319,9 +353,12 @@ export class SubagentRecoveryEngine {
     this.isTicking = true;
     try {
       await this.refreshProviderHealth();
-      const reclaimed = this.reclaimTransientOperatorAttention();
-      if (reclaimed > 0) {
-        console.info(`[RecoveryEngine] reclaimed ${reclaimed} transient operator_attention cases`);
+      const sweep = this.reclaimTransientOperatorAttention();
+      if (sweep.reclaimed > 0 || sweep.closed > 0) {
+        console.info(
+          `[RecoveryEngine] operator_attention sweep: reclaimed ${sweep.reclaimed} transient, `
+          + `closed ${sweep.closed} unretryable-source`,
+        );
       }
       await this.scanRecentTasks();
       await this.processCases();
@@ -769,6 +806,19 @@ export class SubagentRecoveryEngine {
     // no_healthy_provider — 75%가 사람이 손댈 일이 아닌데 사람을 부르고 있었다.
     // 예산을 태우지 않고 물러난다. 다만 창을 넘기면 태워서 정말 막힌 케이스는
     // 드러나게 한다(fail-open).
+    // 원본을 재시도할 수 없는 경우는 예산을 태울 것도, 사람을 부를 것도 없다.
+    // 이미 cancelled 원본에 policy_paused 를 쓰는 선례가 있으므로(아래 checkAwaitingResult)
+    // 같은 종결 상태로 보낸다. resolved 는 성공을 뜻하므로 쓰지 않는다.
+    if (isUnretryableSourceFailure(errorText0)) {
+      this.updateCase(caseRow.id, {
+        status: "policy_paused",
+        next_retry_at: null,
+        last_error: errorText0,
+      });
+      this.recordAttempt(caseRow.id, "retry", provider, "unretryable_source", errorText0, null, null);
+      return;
+    }
+
     if (isTransientRecoveryFailure(errorText0) && this.withinTransientDeferWindow(caseRow)) {
       const retryAt = this.now() + TRANSIENT_DEFER_BACKOFF_MS;
       this.updateCase(caseRow.id, {

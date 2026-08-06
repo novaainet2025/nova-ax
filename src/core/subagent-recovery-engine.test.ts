@@ -5,6 +5,7 @@ import { NCORequestError } from "./nco-client.js";
 import {
   BACKOFF_MS,
   isTransientRecoveryFailure,
+  isUnretryableSourceFailure,
   TRANSIENT_DEFER_WINDOW_MS,
   COLD_RETRY_MS,
   RETRY_BATCH_SIZE,
@@ -636,7 +637,11 @@ test("13 인프라 실패는 재시도 예산을 태우지 않고, 갇힌 케이
   ).get(id) as { status: string; attempt_count: number });
   assert.equal(status("case_infra").status, "waiting_retry");
   assert.equal(status("case_infra").attempt_count, 0);
-  assert.equal(status("case_human").status, "operator_attention");
+  // 재시도 불가 원본은 회수도 대기도 아니라 종결이다. 되돌리면 같은 404 를 다시
+  // 받고 예산만 태워 돌아온다.
+  assert.equal(isUnretryableSourceFailure('{"error":"Retry source not found"}'), true);
+  assert.equal(isUnretryableSourceFailure('{"error":"background_queue_backpressure"}'), false);
+  assert.equal(status("case_human").status, "policy_paused");
   assert.equal(status("case_stale").status, "operator_attention");
   db.close();
 });
