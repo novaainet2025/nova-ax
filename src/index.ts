@@ -856,7 +856,7 @@ app.addHook("preValidation", async (req, reply) => {
     rateLimitMap.set(clientIp, { count: 1, resetAt: now + RATE_WINDOW });
   }
   } // end rate limit block
-  const publicPaths = ["/", "/api/health", "/api/capabilities", "/api/stream", "/api/statusline", "/api/sync/state", "/metrics", "/api/logs", "/api/logs/stats", "/api/metrics", "/api/db/stats"];
+  const publicPaths = ["/", "/health", "/api/health", "/api/capabilities", "/api/stream", "/api/statusline", "/api/sync/state", "/metrics", "/api/logs", "/api/logs/stats", "/api/metrics", "/api/db/stats"];
   if (publicPaths.some(p => req.url === p || req.url.startsWith("/?") || req.url.match(/\.(html|js|css|ico)$/))) return;
 
   // 인증 방법 1: Bearer 토큰
@@ -1764,6 +1764,28 @@ app.get("/api/health", async () => {
       recovery: recoveryEngine.getStatus(),
     },
   };
+});
+
+/**
+ * /health 별칭.
+ *
+ * NCO 를 비롯한 플릿의 다른 서비스는 /health 에 헬스를 둔다. 외부 모니터가
+ * 관례대로 /health 를 때리면 404 를 받고 서비스가 죽은 것으로 오인한다
+ * (kangNote 실측). 같은 본문을 돌려주는 얇은 별칭으로 맞춘다.
+ */
+app.get("/health", async (req, reply) => {
+  const response = await app.inject({ method: "GET", url: "/api/health" });
+  reply.status(response.statusCode);
+  return response.json();
+});
+
+/**
+ * 엔진 요약. /api/health 의 engines 블록과 같은 내용을 독립 경로로도 준다 —
+ * ax_engines_* MCP 도구가 있어 이 경로를 기대하기 쉬운데 404 였다.
+ */
+app.get("/api/engines", async () => {
+  const health = await app.inject({ method: "GET", url: "/api/health" });
+  return { engines: health.json().engines };
 });
 
 app.get("/api/capabilities", async () => ({

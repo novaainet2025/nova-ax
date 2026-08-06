@@ -26,6 +26,9 @@ export class Logger {
   private buffer: LogEntry[] = [];
   private maxBuffer = 500;
   private correlationStore = new Map<string, string>();
+  /** requestId → 만료 시각(ms). 타이머 없이 게으른 스윕으로 정리한다. */
+  private correlationExpiry: Map<string, number> = new Map();
+  private static readonly CORRELATION_TTL_MS = 300_000;
 
   constructor(service = "nova-ax", minLevel: LogLevel = "info") {
     this.service = service;
@@ -39,13 +42,34 @@ export class Logger {
 
   /** 리퀘스트에 Correlation ID 바인딩 */
   bindCorrelation(requestId: string, correlationId: string) {
+    // 만료 시각만 기록하고 타이머는 만들지 않는다. 예전에는 바인딩마다
+    // setTimeout(300_000) 을 걸었는데 unref 가 없어 두 가지 문제가 났다.
+    // (1) 요청 하나가 이벤트 루프를 5분간 붙잡아 프로세스가 종료하지 못한다
+    //     — kangNote 실측: logger 테스트가 60초 타임아웃, 내 실행은 duration_ms 300105.
+    // (2) 요청마다 타이머가 하나씩 쌓여 트래픽이 많을수록 누적된다.
+    // 만료는 조회·기록 시점의 게으른 스윕으로 처리한다.
+    this.sweepExpiredCorrelations();
     this.correlationStore.set(requestId, correlationId);
-    // 5분 후 자동 정리
-    setTimeout(() => this.correlationStore.delete(requestId), 300_000);
+    this.correlationExpiry.set(requestId, Date.now() + Logger.CORRELATION_TTL_MS);
   }
 
   getCorrelation(requestId: string): string | undefined {
+    const expiresAt = this.correlationExpiry.get(requestId);
+    if (expiresAt !== undefined && Date.now() >= expiresAt) {
+      this.correlationStore.delete(requestId);
+      this.correlationExpiry.delete(requestId);
+      return undefined;
+    }
     return this.correlationStore.get(requestId);
+  }
+
+  private sweepExpiredCorrelations(): void {
+    const now = Date.now();
+    for (const [requestId, expiresAt] of this.correlationExpiry) {
+      if (now < expiresAt) continue;
+      this.correlationExpiry.delete(requestId);
+      this.correlationStore.delete(requestId);
+    }
   }
 
   /** 모듈별 child logger 생성 */

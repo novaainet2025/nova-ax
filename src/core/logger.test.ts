@@ -65,6 +65,38 @@ describe("Logger", () => {
     assert.equal(logger.getStats().activeCorrelations, 2);
   });
 
+  test("correlation 바인딩이 이벤트 루프를 붙잡지 않는다", () => {
+    // 예전에는 바인딩마다 unref 없는 setTimeout(300_000) 을 걸어, 요청 하나가
+    // 프로세스 종료를 5분 지연시키고 타이머가 계속 쌓였다. 이 테스트 파일 자체가
+    // 60초 타임아웃에 걸렸던 것이 그 증상이다.
+    const before = (process as any)._getActiveHandles().length;
+    const logger = new Logger("test", "debug");
+    for (let i = 0; i < 50; i++) logger.bindCorrelation(`req-${i}`, `cor-${i}`);
+    assert.equal(logger.getStats().activeCorrelations, 50);
+    assert.equal(
+      (process as any)._getActiveHandles().length,
+      before,
+      "binding must not create timers that keep the loop alive",
+    );
+  });
+
+  test("만료된 correlation 은 타이머 없이 정리된다", () => {
+    const logger = new Logger("test", "debug");
+    logger.bindCorrelation("req-old", "cor-old");
+    // TTL 을 지난 것처럼 시계를 밀어 만료 경로를 결정론적으로 태운다.
+    const realNow = Date.now;
+    try {
+      Date.now = () => realNow() + 300_001;
+      assert.equal(logger.getCorrelation("req-old"), undefined);
+      // 새 바인딩 시점의 스윕이 만료분을 걷어낸다.
+      logger.bindCorrelation("req-new", "cor-new");
+      assert.equal(logger.getStats().activeCorrelations, 1);
+    } finally {
+      Date.now = realNow;
+    }
+    assert.equal(logger.getCorrelation("req-new"), "cor-new");
+  });
+
   test("child 로거는 모듈명을 붙여 부모 버퍼에 기록한다", () => {
     const logger = new Logger("test", "debug");
     const child = logger.child("verification");

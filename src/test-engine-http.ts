@@ -588,6 +588,8 @@ try {
     { url: "/api/security/scan" },
     { url: "/api/security/score" },
     { url: "/api/health" },
+    { url: "/health" },
+    { url: "/api/engines" },
     { url: "/api/capabilities" },
     { url: "/api/provider-control" },
     { url: "/api/provider-control/evidence?revision=engine-http-provider-revision-1" },
