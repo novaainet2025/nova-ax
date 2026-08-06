@@ -22,10 +22,11 @@
     "test:dashboard": "node --import tsx --test src/dashboard/dashboard.test.ts",
     "test:engines": "node --import tsx src/test-agent-schema-migration.ts && node --import tsx src/test-engine-http.ts",
     "verify:live": "node scripts/verify-live-audit.mjs",
-    "test:all": "npm run typecheck && npm run test:verification && npm run test:recovery && npm run test:nco-client && npm run test:readiness && npm run test:orchestration-governance && npm run test:provider-control && npm run test:security && npm run test:mcp && npm run test:dashboard && npm run test:engines",
+    "test:all": "npm run typecheck && npm run test:verification && npm run test:recovery && npm run test:nco-client && npm run test:core-modules && npm run test:readiness && npm run test:orchestration-governance && npm run test:provider-control && npm run test:security && npm run test:mcp && npm run test:dashboard && npm run test:engines",
     "test:verification:unit": "node --import tsx --test src/core/verification-authority.test.ts src/core/verified-completion.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts",
     "test:verification:http": "node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts",
-    "test:nco-client": "node --import tsx --test src/core/nco-client.test.ts"
+    "test:nco-client": "node --import tsx --test src/core/nco-client.test.ts",
+    "test:core-modules": "node --import tsx --test src/core/credential-pool.test.ts src/core/tool-registry.test.ts src/core/logger.test.ts src/core/flow-engine.test.ts"
   },
   "dependencies": {
     "@fastify/static": "10.1.2",

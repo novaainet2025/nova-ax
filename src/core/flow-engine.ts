@@ -120,8 +120,24 @@ export class FlowEngine {
   fork(flowId: string): FlowDefinition | null {
     const original = this.flows.get(flowId);
     if (!original) return null;
-    const forked: FlowDefinition = JSON.parse(JSON.stringify(original));
-    forked.id = `flow_${Date.now().toString(36)}_fork`;
+    // 상태만 JSON 으로 깊은 복사하고 handler 는 참조로 옮긴다. 예전에는 플로우
+    // 전체를 JSON 왕복시켜 노드의 handler 가 소실됐고, 그래도 fork 는 성공한 것처럼
+    // 보였다. 분기본을 실행하면 handler 가 undefined 라 전 노드가 failed 로 떨어지는데
+    // 그 실패가 execute 의 catch 에 삼켜져 원인이 드러나지 않았다.
+    const forked: FlowDefinition = {
+      ...original,
+      id: `flow_${Date.now().toString(36)}_fork`,
+      nodes: original.nodes.map(node => ({
+        ...node,
+        dependencies: [...node.dependencies],
+        result: node.result === undefined ? undefined : JSON.parse(JSON.stringify(node.result)),
+      })),
+      state: {
+        id: "",
+        data: JSON.parse(JSON.stringify(original.state.data)),
+        checkpoints: JSON.parse(JSON.stringify(original.state.checkpoints)),
+      },
+    };
     forked.state.id = forked.id;
     this.flows.set(forked.id, forked);
     return forked;
