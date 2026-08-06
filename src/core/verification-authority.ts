@@ -238,6 +238,8 @@ export interface VerificationDirectiveClient {
         status?: string;
         primaryProviderId?: string | null;
         providerIds?: string[];
+        /** 후보별 적격 여부와 탈락 사유. 정원 소진 판정에 쓴다. */
+        candidates?: Array<{ id?: string; eligible?: boolean; reasons?: string[] }>;
       } | null;
     };
   }>;
@@ -254,6 +256,29 @@ export interface VerificationDirectiveClient {
   }>;
 }
 
+export const CAPACITY_DEFER_REASON = "provider capacity saturated; deferred before dispatch";
+
+/** 정원 소진으로 물러날 때의 재시도 간격(ms). */
+export const CAPACITY_DEFER_BACKOFF_MS = (() => {
+  const configured = Number(process.env.AX_VERIFICATION_CAPACITY_DEFER_BACKOFF_MS || 60_000);
+  return Number.isFinite(configured)
+    ? Math.min(10 * 60_000, Math.max(10_000, Math.trunc(configured)))
+    : 60_000;
+})();
+
+/**
+ * 정원 소진을 이유로 지시를 미룰 수 있는 총 시간(ms).
+ *
+ * 이 창을 넘기면 포화가 계속되더라도 폴백으로 내보낸다. 백프레셔가 감사 자체를
+ * 영구 정지시키면 안 되기 때문이다.
+ */
+export const CAPACITY_DEFER_WINDOW_MS = (() => {
+  const configured = Number(process.env.AX_VERIFICATION_CAPACITY_DEFER_WINDOW_MS || 15 * 60_000);
+  return Number.isFinite(configured)
+    ? Math.min(60 * 60_000, Math.max(60_000, Math.trunc(configured)))
+    : 15 * 60_000;
+})();
+
 /** 지시 유형별 요구 역량. NCO 배정 권한이 후보를 좁힐 때 쓰는 힌트다. */
 export const DIRECTIVE_TASK_CAPABILITIES: Readonly<Record<string, readonly string[]>> = {
   remediation: ["code"],
@@ -269,20 +294,50 @@ export const DIRECTIVE_TASK_CAPABILITIES: Readonly<Record<string, readonly strin
  * 과거처럼 codex/cursor-agent 를 소스에 박으면 해당 provider 가 offline 일 때
  * 지시가 통째로 실패한다.
  */
-async function assignedProviderFor(
+export interface DirectiveExecutorResolution {
+  /** NCO 배정이 지정한 실행자. 없으면 NCO 라우터에 위임한다. */
+  executor?: string;
+  /**
+   * 배정이 비었고, 그 원인이 전적으로 프로바이더 정원 소진인 경우 true.
+   * 정책·역량 때문에 비었을 때와 구분해야 한다 — 전자는 기다리면 풀리지만
+   * 후자는 기다려도 안 풀린다.
+   */
+  saturated: boolean;
+}
+
+/** 배정이 비어 있고 후보 탈락 사유가 정원 소진뿐인지 판정한다. */
+function isCapacitySaturated(assignment: any): boolean {
+  const candidates = Array.isArray(assignment?.candidates) ? assignment.candidates : [];
+  if (candidates.length === 0) return false;
+  const blocked = candidates.filter((candidate: any) => candidate?.eligible !== true);
+  if (blocked.length !== candidates.length) return false;
+  // 한 명이라도 정원만 비면 통과할 후보가 있어야 "포화"다. 전원이 서킷 오픈이거나
+  // 미등록이면 기다린다고 풀리지 않으므로 포화로 취급하지 않는다.
+  return blocked.some((candidate: any) =>
+    Array.isArray(candidate.reasons)
+    && candidate.reasons.length > 0
+    && candidate.reasons.every((reason: string) => reason === "capacity_full"));
+}
+
+async function assignmentFor(
   client: VerificationDirectiveClient,
   scopeType: "organization" | "team",
   scopeId: string,
   taskCapabilities: readonly string[],
-): Promise<string | undefined> {
+): Promise<{ executor?: string; saturated: boolean }> {
   const response = await client.providerAssignment!(scopeType, scopeId, { taskCapabilities });
-  if (response?.status !== 200) return undefined;
+  if (response?.status !== 200) return { saturated: false };
   const assignment = response.body?.assignment;
-  if (!assignment || assignment.status !== "assigned") return undefined;
+  if (!assignment || assignment.status !== "assigned") {
+    return { saturated: isCapacitySaturated(assignment) };
+  }
   const primary = assignment.primaryProviderId;
-  if (typeof primary === "string" && primary.length > 0) return primary;
+  if (typeof primary === "string" && primary.length > 0) return { executor: primary, saturated: false };
   const first = Array.isArray(assignment.providerIds) ? assignment.providerIds[0] : undefined;
-  return typeof first === "string" && first.length > 0 ? first : undefined;
+  return {
+    executor: typeof first === "string" && first.length > 0 ? first : undefined,
+    saturated: false,
+  };
 }
 
 export async function resolveDirectiveExecutor(
@@ -290,26 +345,27 @@ export async function resolveDirectiveExecutor(
   scopeType: "organization" | "team",
   scopeId: string,
   taskCapabilities: readonly string[],
-): Promise<string | undefined> {
-  if (typeof client.providerAssignment !== "function") return undefined;
-  if (!scopeId || scopeId === COMPANY_SCOPE_TEAM_ID) return undefined;
+): Promise<DirectiveExecutorResolution> {
+  if (typeof client.providerAssignment !== "function") return { saturated: false };
+  if (!scopeId || scopeId === COMPANY_SCOPE_TEAM_ID) return { saturated: false };
   try {
     // 1단계: 역량이 맞는 실행자를 우선한다.
-    const scoped = await assignedProviderFor(client, scopeType, scopeId, taskCapabilities);
-    if (scoped) return scoped;
+    const scoped = await assignmentFor(client, scopeType, scopeId, taskCapabilities);
+    if (scoped.executor) return { executor: scoped.executor, saturated: false };
     // 2단계: taskCapability 는 NCO 에서 선호가 아니라 requiredCapabilities 로 합류해
     // 후보를 탈락시킨다. review 보유자는 3개뿐이라 그들이 바쁘면 배정이 통째로
     // 비어버린다(실측: cap=review → 적격 0, cap 없음 → opencode). 팀 정책의
     // preferredCapabilities 가 이미 성격을 담고 있으므로, 역량으로 좁혀서 실패하면
     // 역량 없이 한 번 더 물어 팀 배정을 살린다.
     if (taskCapabilities.length > 0) {
-      const relaxed = await assignedProviderFor(client, scopeType, scopeId, []);
-      if (relaxed) return relaxed;
+      const relaxed = await assignmentFor(client, scopeType, scopeId, []);
+      if (relaxed.executor) return { executor: relaxed.executor, saturated: false };
+      return { saturated: relaxed.saturated };
     }
-    return undefined;
+    return { saturated: scoped.saturated };
   } catch {
     // 배정 조회 실패가 지시 디스패치를 막지 않는다. NCO 라우터로 위임한다.
-    return undefined;
+    return { saturated: false };
   }
 }
 
@@ -1758,6 +1814,7 @@ export class SupremeVerificationAuthority {
     requeued: number;
     exhausted: number;
     pruned: number;
+    capacityDeferred: number;
     directiveIds: string[];
   }> {
     const falselyCompletedRequeued = this.reconcileFalselyCompletedTaskAuditDirectives();
@@ -1789,6 +1846,7 @@ export class SupremeVerificationAuthority {
     let errors = 0;
     let exhausted = reconciled.exhausted;
     let pruned = 0;
+    let capacityDeferred = 0;
     const directiveIds: string[] = [];
     for (const row of rows) {
       directiveIds.push(row.id);
@@ -1907,14 +1965,36 @@ export class SupremeVerificationAuthority {
         if (!companyScope) metadata.teamId = row.team_id;
         const taskCapabilities = DIRECTIVE_TASK_CAPABILITIES[row.type]
           ?? DIRECTIVE_TASK_CAPABILITIES.audit_required;
-        const executor = await resolveDirectiveExecutor(
+        const resolution = await resolveDirectiveExecutor(
           client,
           companyScope ? "organization" : "team",
           companyScope ? row.company_id : row.team_id,
           taskCapabilities,
         );
+        const executor = resolution.executor;
+        // 정원 소진으로 배정이 비었는데도 라우터 폴백으로 밀어 넣으면, 그 작업이
+        // 다시 정원을 먹어 다음 배정을 막는다. 실측: 유효 리스를 쥔 running 작업이
+        // 전부 이 감사 지시들이었고 배정 성공률이 20% 로 떨어졌다. 창 안에서는
+        // 물러나서 정원이 풀릴 시간을 준다. 창 밖이면 감사가 영구 정지하지 않도록
+        // 폴백으로 내보낸다(fail-open).
+        if (!executor && resolution.saturated && this.withinCapacityDeferWindow(row)) {
+          const retryAt = new Date(Date.now() + CAPACITY_DEFER_BACKOFF_MS).toISOString();
+          this.db.prepare(`
+            UPDATE verification_directives
+            SET next_attempt_at=?, last_error=?, updated_at=?
+            WHERE id=? AND status='queued'
+          `).run(retryAt, CAPACITY_DEFER_REASON, new Date().toISOString(), row.id);
+          this.audit("directive_capacity_deferred", {
+            companyId: row.company_id,
+            teamId: row.team_id,
+            details: { directiveId: row.id, directiveType: row.type, retryAt },
+          });
+          capacityDeferred++;
+          continue;
+        }
         metadata.providerAssignmentCapabilities = [...taskCapabilities];
         metadata.providerAssignmentExecutor = executor ?? null;
+        metadata.providerAssignmentSaturated = resolution.saturated;
         const response = await client.createTask(
           prompt,
           executor,
@@ -1977,7 +2057,21 @@ export class SupremeVerificationAuthority {
         errors++;
       }
     }
-    return { selected: rows.length, dispatched, errors, requeued, exhausted, pruned, directiveIds };
+    return {
+      selected: rows.length, dispatched, errors, requeued, exhausted, pruned,
+      capacityDeferred, directiveIds,
+    };
+  }
+
+  /**
+   * 이 지시가 아직 정원 소진을 이유로 물러날 수 있는 창 안에 있는지 판정한다.
+   * 기준점은 지시 생성 시각이다 — 물러날 때마다 갱신되는 값을 쓰면 포화가 지속되는
+   * 한 창이 영원히 리셋되어 감사가 정지한다.
+   */
+  private withinCapacityDeferWindow(row: { created_at?: string }): boolean {
+    const createdAt = Date.parse(String(row.created_at ?? ""));
+    if (!Number.isFinite(createdAt)) return false;
+    return Date.now() - createdAt < CAPACITY_DEFER_WINDOW_MS;
   }
 
   private validId(value: unknown): value is string {

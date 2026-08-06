@@ -10,6 +10,7 @@ import {
   VERIFICATION_DIRECTIVE_MAX_ATTEMPTS,
   SupremeVerificationAuthority,
   resolveDirectiveExecutor,
+  CAPACITY_DEFER_WINDOW_MS,
   ArtifactObserver,
   ArtifactObservation,
   VerificationSubmission,
@@ -1476,8 +1477,9 @@ describe("resolveDirectiveExecutor", () => {
     const client = clientWith((capabilities) => capabilities.includes("review")
       ? { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "cursor-agent" } } }
       : { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } });
-    const executor = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
-    assert.strictEqual(executor, "cursor-agent");
+    const resolved = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
+    assert.strictEqual(resolved.executor, "cursor-agent");
+    assert.strictEqual(resolved.saturated, false);
     assert.strictEqual(scopedCalls.length, 1);
   });
 
@@ -1487,8 +1489,8 @@ describe("resolveDirectiveExecutor", () => {
     const client = clientWith((capabilities) => capabilities.length > 0
       ? { status: 200, body: { assignment: { status: "unassigned", primaryProviderId: null } } }
       : { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } });
-    const executor = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
-    assert.strictEqual(executor, "opencode");
+    const resolved = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
+    assert.strictEqual(resolved.executor, "opencode");
     assert.deepStrictEqual(scopedCalls, [["review"], []]);
   });
 
@@ -1497,7 +1499,7 @@ describe("resolveDirectiveExecutor", () => {
       { status: 200, body: { assignment: { status: "unassigned", primaryProviderId: null } } }
     ));
     assert.strictEqual(
-      await resolveDirectiveExecutor(client, "team", "team-x", ["review"]),
+      (await resolveDirectiveExecutor(client, "team", "team-x", ["review"])).executor,
       undefined,
     );
   });
@@ -1507,7 +1509,7 @@ describe("resolveDirectiveExecutor", () => {
       { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } }
     ));
     assert.strictEqual(
-      await resolveDirectiveExecutor(client, "team", COMPANY_SCOPE_TEAM_ID, ["review"]),
+      (await resolveDirectiveExecutor(client, "team", COMPANY_SCOPE_TEAM_ID, ["review"])).executor,
       undefined,
     );
     assert.strictEqual(scopedCalls.length, 0);
@@ -1519,8 +1521,104 @@ describe("resolveDirectiveExecutor", () => {
       providerAssignment: async () => { throw new Error("NCO unreachable"); },
     };
     assert.strictEqual(
-      await resolveDirectiveExecutor(client, "team", "team-x", ["review"]),
+      (await resolveDirectiveExecutor(client, "team", "team-x", ["review"])).executor,
       undefined,
     );
+  });
+});
+
+describe("capacity backpressure", () => {
+  const saturatedAssignment = {
+    status: "unassigned",
+    primaryProviderId: null,
+    candidates: [
+      { id: "opencode", eligible: false, reasons: ["capacity_full"] },
+      { id: "claude-code", eligible: false, reasons: ["capacity_full"] },
+      { id: "hermes", eligible: false, reasons: ["health_unavailable", "circuit_open"] },
+    ],
+  };
+  const deadAssignment = {
+    status: "unassigned",
+    primaryProviderId: null,
+    candidates: [
+      { id: "hermes", eligible: false, reasons: ["health_unavailable", "circuit_open"] },
+      { id: "agy", eligible: false, reasons: ["not_enabled_by_local_nco"] },
+    ],
+  };
+  const clientFor = (assignment: {
+    status?: string;
+    primaryProviderId?: string | null;
+    candidates?: Array<{ id?: string; eligible?: boolean; reasons?: string[] }>;
+  }) => ({
+    createTask: async () => ({ taskId: "unused" }),
+    providerAssignment: async () => ({ status: 200, body: { assignment } }),
+  });
+
+  test("정원 소진은 포화로 보고한다", async () => {
+    const resolved = await resolveDirectiveExecutor(
+      clientFor(saturatedAssignment), "team", "team-x", ["review"],
+    );
+    assert.strictEqual(resolved.executor, undefined);
+    assert.strictEqual(resolved.saturated, true);
+  });
+
+  // 기다려도 안 풀리는 실패를 포화로 오인하면 감사가 창 내내 멈춘다.
+  test("서킷 오픈·미등록만 있으면 포화가 아니다", async () => {
+    const resolved = await resolveDirectiveExecutor(
+      clientFor(deadAssignment), "team", "team-x", ["review"],
+    );
+    assert.strictEqual(resolved.saturated, false);
+  });
+
+  test("배정이 성사되면 포화가 아니다", async () => {
+    const resolved = await resolveDirectiveExecutor(
+      clientFor({ status: "assigned", primaryProviderId: "codex", candidates: [] }),
+      "team", "team-x", ["review"],
+    );
+    assert.strictEqual(resolved.executor, "codex");
+    assert.strictEqual(resolved.saturated, false);
+  });
+
+  test("포화 상태의 지시는 NCO 작업을 만들지 않고 물러난다", async () => {
+    const db = new Database(":memory:");
+    const authority = new SupremeVerificationAuthority(db, { secret: "capacity-secret-1234567890" });
+    const created: string[] = [];
+    const client = {
+      createTask: async (prompt: string) => { created.push(prompt); return { taskId: `task_${created.length}` }; },
+      providerAssignment: async () => ({ status: 200, body: { assignment: saturatedAssignment } }),
+    };
+    authority.syncScopes([{
+      companyId: "cap-company", teamId: "cap-team", teamName: "Capacity Team", active: true,
+    }]);
+    const outcome = await authority.dispatchDirectives(client as any, { limit: 5 });
+    assert.strictEqual(created.length, 0, "포화 중에는 NCO 작업을 만들면 안 된다");
+    assert.ok(outcome.capacityDeferred >= 1);
+    const directive = (authority.getOversight() as any).directives
+      .find((item: any) => item.companyId === "cap-company");
+    assert.strictEqual(directive.status, "queued");
+    // 재시도 예산을 태우면 포화가 지시를 소멸시킨다.
+    assert.strictEqual(directive.attemptCount, 0);
+    assert.ok(Date.parse(directive.nextAttemptAt) > Date.now());
+    db.close();
+  });
+
+  test("창을 넘긴 지시는 포화여도 폴백으로 내보낸다", async () => {
+    const db = new Database(":memory:");
+    const authority = new SupremeVerificationAuthority(db, { secret: "capacity-secret-1234567890" });
+    const created: string[] = [];
+    const client = {
+      createTask: async (prompt: string) => { created.push(prompt); return { taskId: "task_late" }; },
+      providerAssignment: async () => ({ status: 200, body: { assignment: saturatedAssignment } }),
+    };
+    authority.syncScopes([{
+      companyId: "late-company", teamId: "late-team", teamName: "Late Team", active: true,
+    }]);
+    const stale = new Date(Date.now() - CAPACITY_DEFER_WINDOW_MS - 60_000).toISOString();
+    db.prepare("UPDATE verification_directives SET created_at=? WHERE company_id=?")
+      .run(stale, "late-company");
+    const outcome = await authority.dispatchDirectives(client as any, { limit: 5 });
+    assert.strictEqual(outcome.capacityDeferred, 0);
+    assert.strictEqual(created.length, 1, "창 밖에서는 감사가 정지하면 안 된다");
+    db.close();
   });
 });
