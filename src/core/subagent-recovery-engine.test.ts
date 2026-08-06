@@ -637,11 +637,59 @@ test("13 인프라 실패는 재시도 예산을 태우지 않고, 갇힌 케이
   ).get(id) as { status: string; attempt_count: number });
   assert.equal(status("case_infra").status, "waiting_retry");
   assert.equal(status("case_infra").attempt_count, 0);
-  // 재시도 불가 원본은 회수도 대기도 아니라 종결이다. 되돌리면 같은 404 를 다시
-  // 받고 예산만 태워 돌아온다.
   assert.equal(isUnretryableSourceFailure('{"error":"Retry source not found"}'), true);
   assert.equal(isUnretryableSourceFailure('{"error":"background_queue_backpressure"}'), false);
-  assert.equal(status("case_human").status, "policy_paused");
+  // source-not-found 는 sweep 이 종결하지 않는다. 영구(원본이 부적격)인지
+  // 가역(NCO 가 못 봄 — 설정 문제)인지는 원본 조회로만 갈리고, 그 판정은
+  // handleRetryFailure 가 한다. 여기서는 갇힌 상태만 풀어 준다.
+  assert.equal(status("case_human").status, "waiting_retry");
   assert.equal(status("case_stale").status, "operator_attention");
   db.close();
+});
+
+test("14 source-not-found 는 원본이 보일 때만 종결한다", async () => {
+  // 영구: 원본이 보이는데 재시도 적격 상태가 아니다 → 종결.
+  const permanent = createHarness();
+  permanent.addTask(task("task-cancelled-src", "cancelled", { assigned_to: "codex" }));
+  permanent.db.prepare(`
+    INSERT INTO subagent_recovery_cases (
+      id, root_task_id, current_task_id, status, attempt_count,
+      created_at, updated_at, next_retry_at
+    ) VALUES (?,?,?,?,?,?,?,?)
+  `).run(
+    "case_perm", "task-cancelled-src", "task-cancelled-src", "waiting_retry", 0,
+    String(permanent.now()), String(permanent.now()), permanent.now() - 1_000,
+  );
+  permanent.nco.retryTask = async () => {
+    throw new NCORequestError(404, { error: "Retry source not found" }, "retry failed");
+  };
+  await permanent.engine.tick();
+  assert.equal(
+    (permanent.db.prepare("SELECT status FROM subagent_recovery_cases WHERE id=?")
+      .get("case_perm") as { status: string }).status,
+    "policy_paused",
+  );
+  permanent.db.close();
+
+  // 가역: NCO 가 원본을 아예 못 본다 → 종결 금지. 설정이 고쳐지면 되살아나야 한다.
+  const reversible = createHarness();
+  reversible.db.prepare(`
+    INSERT INTO subagent_recovery_cases (
+      id, root_task_id, current_task_id, status, attempt_count,
+      created_at, updated_at, next_retry_at
+    ) VALUES (?,?,?,?,?,?,?,?)
+  `).run(
+    "case_rev", "task-invisible", "task-invisible", "waiting_retry", 0,
+    String(reversible.now()), String(reversible.now()), reversible.now() - 1_000,
+  );
+  reversible.nco.retryTask = async () => {
+    throw new NCORequestError(404, { error: "Retry source not found" }, "retry failed");
+  };
+  await reversible.engine.tick();
+  const rev = reversible.db.prepare(
+    "SELECT status, next_retry_at FROM subagent_recovery_cases WHERE id=?",
+  ).get("case_rev") as { status: string; next_retry_at: number };
+  assert.notEqual(rev.status, "policy_paused");
+  assert.ok(rev.next_retry_at > reversible.now());
+  reversible.db.close();
 });

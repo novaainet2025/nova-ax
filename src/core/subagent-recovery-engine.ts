@@ -39,15 +39,18 @@ export function isTransientRecoveryFailure(message: string): boolean {
 }
 
 /**
- * 재시도로는 영영 풀리지 않는 실패들.
+ * 원본을 재시도 대상으로 집을 수 없을 때 NCO 가 내는 404.
  *
  * NCO 의 loadRetryPayload 는 존재가 아니라 상태로 원본을 고른다
- * (status IN ('failed','timed_out','lease_expired')). 그래서 이 404 는 두 가지를
- * 뜻한다 — 원본이 아예 사라졌거나(kangNote 실측: activation 전환으로 NCO 가 보는
- * DB 가 바뀜), 원본이 있어도 재시도 적격 상태가 아니거나(macStudio 실측: 87건
- * 전부 NCO 에 존재하지만 status=cancelled). 어느 쪽이든 몇 번을 더 쳐도 같은
- * 404 이고, 사람이 와도 되살릴 수 없다. operator_attention 에 두면 조치 가능한
- * 대기열처럼 보이지만 실제로는 아무도 할 수 있는 것이 없다.
+ * (status IN ('failed','timed_out','lease_expired')). 그래서 이 한 문구가 성질이
+ * 다른 두 상황을 함께 가리킨다.
+ *   영구: 원본은 보이는데 적격 상태가 아니다(macStudio 실측 — 87건 전수 대조 결과
+ *         소실 0건·존재 87건, 전부 status=cancelled). 사람이 와도 되살릴 수 없다.
+ *   가역: NCO 가 원본을 아예 못 본다. 설정 문제일 수 있다(kangNote 실측 —
+ *         activation 전환 시 DATABASE_PATH 누락으로 빈 DB 를 새로 만들었고,
+ *         정본 경로로 되돌리자 같은 task id 의 재시도가 404 에서 newTaskId 반환으로
+ *         바뀌었다).
+ * 그래서 이 문구만으로 종결을 결정하면 안 된다. 원본 조회로 갈라야 한다.
  */
 const UNRETRYABLE_SOURCE_PATTERNS = [
   "retry source not found",
@@ -309,14 +312,14 @@ export class SubagentRecoveryEngine {
    * 영구히 남는다. 창 안의 케이스만 회수하고, 창을 넘긴 것은 실제로 사람이 볼
    * 필요가 있다고 보고 그대로 둔다.
    */
-  private reclaimTransientOperatorAttention(): { reclaimed: number; closed: number } {
+  private reclaimTransientOperatorAttention(): { reclaimed: number; released: number } {
     const rows = this.db.prepare(`
       SELECT id, created_at, last_error
       FROM subagent_recovery_cases
       WHERE status='operator_attention' AND last_error IS NOT NULL
     `).all() as Array<{ id: string; created_at: number; last_error: string }>;
     let reclaimed = 0;
-    let closed = 0;
+    let released = 0;
     const cutoff = this.now() - TRANSIENT_DEFER_WINDOW_MS;
     const update = this.db.prepare(`
       UPDATE subagent_recovery_cases
@@ -324,28 +327,22 @@ export class SubagentRecoveryEngine {
       WHERE id=? AND status='operator_attention'
     `);
     const retryAt = this.now() + TRANSIENT_DEFER_BACKOFF_MS;
-    // 재시도 불가 원본은 회수 대상이 아니라 종결 대상이다. 되돌려 봐야 같은 404 를
-    // 다시 받고 예산만 태워 operator_attention 으로 돌아온다.
-    const close = this.db.prepare(`
-      UPDATE subagent_recovery_cases
-      SET status='policy_paused', next_retry_at=NULL, updated_at=?
-      WHERE id=? AND status='operator_attention'
-    `);
+    // 재시도 불가 원본도 여기서 바로 종결하지 않는다. 원본이 정말 영구히 못 쓰는
+    // 것인지(cancelled)와 NCO 가 잠시 못 보는 것인지(설정 문제)는 원본을 조회해야
+    // 갈리는데, 그 판정은 handleRetryFailure 가 이미 한다. 여기서는 갇힌 상태만
+    // 풀어 주고 판정은 재시도 경로에 맡긴다 — 종결은 되돌아오는 경로가 없으므로
+    // 조회 없이 내려서는 안 되는 결정이다.
     const tx = this.db.transaction(() => {
       for (const row of rows) {
-        if (isUnretryableSourceFailure(row.last_error)) {
-          close.run(this.now(), row.id);
-          closed++;
-          continue;
-        }
-        if (!isTransientRecoveryFailure(row.last_error)) continue;
-        if (Number(row.created_at) <= cutoff) continue;
+        const unretryable = isUnretryableSourceFailure(row.last_error);
+        if (!unretryable && !isTransientRecoveryFailure(row.last_error)) continue;
+        if (!unretryable && Number(row.created_at) <= cutoff) continue;
         update.run(retryAt, this.now(), row.id);
-        reclaimed++;
+        if (unretryable) released++; else reclaimed++;
       }
     });
     tx();
-    return { reclaimed, closed };
+    return { reclaimed, released };
   }
 
   async tick(): Promise<void> {
@@ -354,10 +351,10 @@ export class SubagentRecoveryEngine {
     try {
       await this.refreshProviderHealth();
       const sweep = this.reclaimTransientOperatorAttention();
-      if (sweep.reclaimed > 0 || sweep.closed > 0) {
+      if (sweep.reclaimed > 0 || sweep.released > 0) {
         console.info(
           `[RecoveryEngine] operator_attention sweep: reclaimed ${sweep.reclaimed} transient, `
-          + `closed ${sweep.closed} unretryable-source`,
+          + `released ${sweep.released} source-not-found for re-classification`,
         );
       }
       await this.scanRecentTasks();
@@ -806,16 +803,37 @@ export class SubagentRecoveryEngine {
     // no_healthy_provider — 75%가 사람이 손댈 일이 아닌데 사람을 부르고 있었다.
     // 예산을 태우지 않고 물러난다. 다만 창을 넘기면 태워서 정말 막힌 케이스는
     // 드러나게 한다(fail-open).
-    // 원본을 재시도할 수 없는 경우는 예산을 태울 것도, 사람을 부를 것도 없다.
-    // 이미 cancelled 원본에 policy_paused 를 쓰는 선례가 있으므로(아래 checkAwaitingResult)
-    // 같은 종결 상태로 보낸다. resolved 는 성공을 뜻하므로 쓰지 않는다.
+    // "Retry source not found" 는 두 가지를 같은 문구로 말한다. 원본이 있는데 재시도
+    // 적격 상태가 아니거나(cancelled 등 — 영구), NCO 가 원본을 아예 못 보거나(설정
+    // 문제일 수 있음 — 가역). 후자를 종결시키면 안 된다. kangNote 실측: DATABASE_PATH
+    // 를 바로잡자 같은 task id 의 재시도가 404 에서 newTaskId 반환으로 바뀌었다.
+    // 종결(policy_paused)은 되돌아오는 경로가 없으므로, 원본이 실제로 보이는데
+    // 적격이 아닐 때만 종결한다.
     if (isUnretryableSourceFailure(errorText0)) {
+      const source = await this.fetchTask(caseRow.current_task_id);
+      if (source) {
+        this.updateCase(caseRow.id, {
+          status: "policy_paused",
+          next_retry_at: null,
+          last_error: errorText0,
+        });
+        this.recordAttempt(
+          caseRow.id, "retry", provider,
+          `unretryable_source:${source.status ?? "unknown"}`, errorText0, null, null,
+        );
+        return;
+      }
+      // 원본이 보이지 않는다 — 설정 문제라면 고쳐졌을 때 되살아나야 한다.
+      // 종결하지 말고 인프라 사유와 같이 물러난다.
+      const retryAt = this.now() + TRANSIENT_DEFER_BACKOFF_MS;
       this.updateCase(caseRow.id, {
-        status: "policy_paused",
-        next_retry_at: null,
+        status: "waiting_retry",
+        next_retry_at: retryAt,
         last_error: errorText0,
       });
-      this.recordAttempt(caseRow.id, "retry", provider, "unretryable_source", errorText0, null, null);
+      this.recordAttempt(
+        caseRow.id, "retry", provider, "source_invisible_deferred", errorText0, null, retryAt,
+      );
       return;
     }
 
