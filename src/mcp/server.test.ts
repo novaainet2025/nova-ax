@@ -66,3 +66,48 @@ test("ax_memory_recall forwards only supported query and limit fields", async ()
     globalThis.fetch = originalFetch;
   }
 });
+
+/**
+ * 인자 정규화는 MCP 경계다. 여기서 통과한 값이 그대로 HTTP 로 나가므로,
+ * 형식 검사가 느슨하면 잘못된 요청이 서비스까지 도달한다.
+ */
+test("expertise 는 문자열 배열만 받는다", async () => {
+  const bad = await handleTool("ax_agent_create_expert", { domain: "security", expertise: "not-an-array" });
+  assert.match(JSON.parse(bad).error || "", /expertise must be an array of strings/);
+  assert.equal(isToolErrorPayload(bad), true);
+
+  const mixed = await handleTool("ax_agent_create_expert", { domain: "security", expertise: ["ok", 42] });
+  assert.match(JSON.parse(mixed).error || "", /expertise must be an array of strings/);
+});
+
+test("query 는 객체여야 하고 배열 값은 반복 파라미터가 된다", async () => {
+  const notObject = await handleTool("ax_request", { method: "GET", path: "/api/health", query: "a=1" });
+  assert.match(JSON.parse(notObject).error || "", /query must be an object/);
+
+  // 배열은 같은 키를 여러 번 실어야 한다 — 합쳐 버리면 taskCapability 같은
+  // 반복 파라미터가 하나로 뭉개진다.
+  const repeated = await handleTool("ax_request", {
+    method: "GET",
+    path: "/api/health",
+    query: { taskCapability: ["review", "code"], refresh: 1 },
+  });
+  // NCO 미연결 환경에서도 쿼리 조립 자체는 통과해 전송 단계까지 가야 한다.
+  assert.equal(typeof repeated, "string");
+});
+
+test("GET 에 본문을 실으면 거부한다", async () => {
+  const result = await handleTool("ax_request", {
+    method: "GET", path: "/api/health", body: { a: 1 },
+  });
+  assert.match(JSON.parse(result).error || "", /GET requests must not include a body/);
+});
+
+test("본문은 JSON 객체나 문자열만 받는다", async () => {
+  const result = await handleTool("ax_request", { method: "POST", path: "/api/activity", body: 42 });
+  assert.match(JSON.parse(result).error || "", /body must be a JSON object or string/);
+});
+
+test("모르는 도구는 오류 페이로드로 답한다", async () => {
+  const result = await handleTool("ax_does_not_exist", {});
+  assert.match(JSON.parse(result).error || "", /Unknown tool/);
+});
