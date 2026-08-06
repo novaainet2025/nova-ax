@@ -12,6 +12,52 @@ export const DEFAULT_PROVIDER_CHAIN = [
   "ollama",
 ] as const;
 
+/**
+ * 케이스가 아니라 인프라가 원인인 실패들.
+ *
+ * 이것들은 잠시 뒤면 스스로 풀리므로 재시도 예산을 태우면 안 된다. 예산을 태우면
+ * 케이스가 operator_attention 으로 떨어지고, 사람이 손댈 것이 없는데도 사람을
+ * 기다리며 영구히 갇힌다.
+ */
+const TRANSIENT_RECOVERY_FAILURE_PATTERNS = [
+  "background_queue_backpressure",
+  "nco_background_queue_high_water",
+  "background_queue_telemetry_unavailable",
+  "no_healthy_provider",
+  "team_circuit_open",
+  "fetch failed",
+  "econnrefused",
+  "econnreset",
+  "etimedout",
+  "socket hang up",
+  "aborted due to timeout",
+] as const;
+
+export function isTransientRecoveryFailure(message: string): boolean {
+  const normalized = String(message ?? "").toLowerCase();
+  return TRANSIENT_RECOVERY_FAILURE_PATTERNS.some(pattern => normalized.includes(pattern));
+}
+
+/** 인프라 사유로 물러날 때의 재시도 간격(ms). */
+export const TRANSIENT_DEFER_BACKOFF_MS = (() => {
+  const configured = Number(process.env.AX_RECOVERY_TRANSIENT_BACKOFF_MS || 120_000);
+  return Number.isFinite(configured)
+    ? Math.min(30 * 60_000, Math.max(10_000, Math.trunc(configured)))
+    : 120_000;
+})();
+
+/**
+ * 인프라 사유로 예산을 면제해 줄 수 있는 총 시간(ms). 케이스 생성 시각 기준이다.
+ * 물러날 때마다 갱신되는 값을 기준으로 삼으면 인프라가 계속 나쁜 동안 창이 영원히
+ * 리셋되어 정말 막힌 케이스가 영영 드러나지 않는다.
+ */
+export const TRANSIENT_DEFER_WINDOW_MS = (() => {
+  const configured = Number(process.env.AX_RECOVERY_TRANSIENT_WINDOW_MS || 6 * 60 * 60_000);
+  return Number.isFinite(configured)
+    ? Math.min(48 * 60 * 60_000, Math.max(10 * 60_000, Math.trunc(configured)))
+    : 6 * 60 * 60_000;
+})();
+
 export const BACKOFF_MS = [30_000, 120_000, 600_000, 1_800_000, 7_200_000] as const;
 export const COLD_RETRY_MS = 6 * 60 * 60 * 1000;
 export const SCAN_LIMIT = 200;
@@ -227,11 +273,56 @@ export class SubagentRecoveryEngine {
     }
   }
 
+  /** 케이스 생성 시각 기준으로 인프라 예산 면제 창 안에 있는지 판정한다. */
+  private withinTransientDeferWindow(caseRow: RecoveryCaseRow): boolean {
+    const createdAt = Number(caseRow.created_at);
+    if (!Number.isFinite(createdAt) || createdAt <= 0) return false;
+    return this.now() - createdAt < TRANSIENT_DEFER_WINDOW_MS;
+  }
+
+  /**
+   * 인프라 사유로 operator_attention 에 갇힌 케이스를 재시도 대기로 되돌린다.
+   *
+   * 코드를 고쳐도 이미 갇힌 케이스는 스스로 나오지 못한다. 이 경로가 없으면
+   * macStudio 의 663건(backpressure)·19건(telemetry)·29건(no_healthy_provider)이
+   * 영구히 남는다. 창 안의 케이스만 회수하고, 창을 넘긴 것은 실제로 사람이 볼
+   * 필요가 있다고 보고 그대로 둔다.
+   */
+  private reclaimTransientOperatorAttention(): number {
+    const rows = this.db.prepare(`
+      SELECT id, created_at, last_error
+      FROM subagent_recovery_cases
+      WHERE status='operator_attention' AND last_error IS NOT NULL
+    `).all() as Array<{ id: string; created_at: number; last_error: string }>;
+    let reclaimed = 0;
+    const cutoff = this.now() - TRANSIENT_DEFER_WINDOW_MS;
+    const update = this.db.prepare(`
+      UPDATE subagent_recovery_cases
+      SET status='waiting_retry', attempt_count=0, next_retry_at=?, updated_at=?
+      WHERE id=? AND status='operator_attention'
+    `);
+    const retryAt = this.now() + TRANSIENT_DEFER_BACKOFF_MS;
+    const tx = this.db.transaction(() => {
+      for (const row of rows) {
+        if (!isTransientRecoveryFailure(row.last_error)) continue;
+        if (Number(row.created_at) <= cutoff) continue;
+        update.run(retryAt, this.now(), row.id);
+        reclaimed++;
+      }
+    });
+    tx();
+    return reclaimed;
+  }
+
   async tick(): Promise<void> {
     if (this.isTicking) return;
     this.isTicking = true;
     try {
       await this.refreshProviderHealth();
+      const reclaimed = this.reclaimTransientOperatorAttention();
+      if (reclaimed > 0) {
+        console.info(`[RecoveryEngine] reclaimed ${reclaimed} transient operator_attention cases`);
+      }
       await this.scanRecentTasks();
       await this.processCases();
     } catch (error) {
@@ -665,6 +756,30 @@ export class SubagentRecoveryEngine {
   }
 
   private async handleRetryFailure(caseRow: RecoveryCaseRow, provider: string, error: unknown): Promise<void> {
+    let errorText0 = error instanceof Error ? error.message : String(error);
+    if (error instanceof NCORequestError) {
+      errorText0 = JSON.stringify(
+        (error.body as Record<string, unknown> | undefined) ?? { status: error.status },
+      );
+    }
+    // NCO 큐 포화·텔레메트리 부재·가용 프로바이더 없음은 이 케이스의 문제가 아니라
+    // 잠시 뒤면 풀리는 인프라 상태다. 그런데도 예산을 태워 operator_attention 으로
+    // 보내고 있었다. 실측(macStudio): operator_attention 947건 중 663건이
+    // background_queue_backpressure, 19건이 telemetry_unavailable, 29건이
+    // no_healthy_provider — 75%가 사람이 손댈 일이 아닌데 사람을 부르고 있었다.
+    // 예산을 태우지 않고 물러난다. 다만 창을 넘기면 태워서 정말 막힌 케이스는
+    // 드러나게 한다(fail-open).
+    if (isTransientRecoveryFailure(errorText0) && this.withinTransientDeferWindow(caseRow)) {
+      const retryAt = this.now() + TRANSIENT_DEFER_BACKOFF_MS;
+      this.updateCase(caseRow.id, {
+        status: "waiting_retry",
+        next_retry_at: retryAt,
+        last_error: errorText0,
+      });
+      this.recordAttempt(caseRow.id, "retry", provider, "transient_deferred", errorText0, null, retryAt);
+      return;
+    }
+
     const attemptCount = caseRow.attempt_count + 1;
     const nextRetryAt = this.computeNextRetryAt(caseRow.id, attemptCount);
     const status: RecoveryCaseStatus = attemptCount >= BACKOFF_MS.length
@@ -672,11 +787,10 @@ export class SubagentRecoveryEngine {
       : "waiting_retry";
     let coldRearmAt: number | null = null;
     let coldRearmReason: string | null = null;
-    let errorText = error instanceof Error ? error.message : String(error);
+    let errorText = errorText0;
 
     if (error instanceof NCORequestError) {
       const body = error.body as { error?: string; reason?: string } | undefined;
-      errorText = JSON.stringify(body ?? { status: error.status });
       if (error.status === 429 && body?.error === "retry limit exceeded") {
         coldRearmAt = this.now() + COLD_RETRY_MS;
         coldRearmReason = body.reason ?? "window_limit";

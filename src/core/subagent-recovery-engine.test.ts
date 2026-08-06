@@ -4,6 +4,8 @@ import Database from "better-sqlite3";
 import { NCORequestError } from "./nco-client.js";
 import {
   BACKOFF_MS,
+  isTransientRecoveryFailure,
+  TRANSIENT_DEFER_WINDOW_MS,
   COLD_RETRY_MS,
   RETRY_BATCH_SIZE,
   SubagentRecoveryEngine,
@@ -577,4 +579,64 @@ test("12 legacy recovery tables migrate before indexes are created", () => {
   assert.ok(caseColumns.has("audit_next_at"));
   assert.ok(attemptColumns.has("phase"));
   assert.ok(attemptColumns.has("outcome"));
+});
+
+test("13 인프라 실패는 재시도 예산을 태우지 않고, 갇힌 케이스는 회수된다", async () => {
+  const h = createHarness();
+  const { db, engine } = h;
+  const baseNow = h.now();
+
+  // 분류기: 인프라 사유만 true.
+  assert.equal(isTransientRecoveryFailure('{"error":"background_queue_backpressure"}'), true);
+  assert.equal(isTransientRecoveryFailure("no_healthy_provider"), true);
+  assert.equal(isTransientRecoveryFailure('{"error":"team_circuit_open"}'), true);
+  // 사람이 봐야 하는 사유는 그대로 예산을 태워야 한다.
+  assert.equal(isTransientRecoveryFailure('{"error":"Retry source not found"}'), false);
+  assert.equal(isTransientRecoveryFailure('{"error":"retry limit exceeded","reason":"window_limit"}'), false);
+
+  // 창 안에서 인프라 사유로 갇힌 케이스는 재시도 대기로 회수된다.
+  const now = Date.now();
+  db.prepare(`
+    INSERT INTO subagent_recovery_cases (
+      id, root_task_id, current_task_id, status, attempt_count,
+      created_at, updated_at, last_error, next_retry_at
+    ) VALUES (?,?,?,?,?,?,?,?,?)
+  `).run(
+    "case_infra", "task_infra", "task_infra", "operator_attention", 5,
+    baseNow - 60_000, baseNow - 60_000, '{"error":"background_queue_backpressure"}',
+    baseNow + 3_600_000,
+  );
+  // 같은 창 안이어도 사람이 봐야 하는 사유는 회수하지 않는다.
+  db.prepare(`
+    INSERT INTO subagent_recovery_cases (
+      id, root_task_id, current_task_id, status, attempt_count,
+      created_at, updated_at, last_error, next_retry_at
+    ) VALUES (?,?,?,?,?,?,?,?,?)
+  `).run(
+    "case_human", "task_human", "task_human", "operator_attention", 5,
+    baseNow - 60_000, baseNow - 60_000, '{"error":"Retry source not found"}',
+    baseNow + 3_600_000,
+  );
+  // 창을 넘긴 인프라 케이스는 정말 막힌 것으로 보고 그대로 둔다.
+  db.prepare(`
+    INSERT INTO subagent_recovery_cases (
+      id, root_task_id, current_task_id, status, attempt_count,
+      created_at, updated_at, last_error, next_retry_at
+    ) VALUES (?,?,?,?,?,?,?,?,?)
+  `).run(
+    "case_stale", "task_stale", "task_stale", "operator_attention", 5,
+    baseNow - TRANSIENT_DEFER_WINDOW_MS - 60_000, baseNow, '{"error":"background_queue_backpressure"}',
+    baseNow + 3_600_000,
+  );
+
+  await engine.tick();
+
+  const status = (id: string) => (db.prepare(
+    "SELECT status, attempt_count FROM subagent_recovery_cases WHERE id=?",
+  ).get(id) as { status: string; attempt_count: number });
+  assert.equal(status("case_infra").status, "waiting_retry");
+  assert.equal(status("case_infra").attempt_count, 0);
+  assert.equal(status("case_human").status, "operator_attention");
+  assert.equal(status("case_stale").status, "operator_attention");
+  db.close();
 });
