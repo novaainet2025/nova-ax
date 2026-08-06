@@ -136,7 +136,40 @@ if (!existsSync(DB_DIR)) mkdirSync(DB_DIR, { recursive: true });
 // later in the process lifetime.
 process.umask(0o077);
 
-const db = new Database(DB_PATH);
+/**
+ * DB 를 여는 첫 지점이자, 네이티브 바인딩(better-sqlite3)이 처음 dlopen 되는 지점.
+ *
+ * 여기서 ABI 가 안 맞으면 ERR_DLOPEN_FAILED 가 그대로 튀어나오고 프로세스가 죽는데,
+ * 그 메시지만으로는 "무엇을 해야 하는지"가 드러나지 않는다. 젠탑 실측: 활성화본의
+ * better_sqlite3.node 가 NODE_MODULE_VERSION 147(node 24)로 컴파일됐는데 런타임은
+ * 127(node 22 toolchain)이라 부팅이 4회 실패했다. 그런데도 PM2 는 online·restarts 0
+ * 으로 보고해(wait_ready 미사용) 44시간 동안 죽은 줄 몰랐다.
+ *
+ * 원인을 즉시 읽을 수 있는 형태로 바꾼다. 배포 경계에서 깨지는 실패라, 진단 문구
+ * 하나가 몇 시간을 아낀다.
+ */
+function openDatabase(path: string): Database.Database {
+  try {
+    return new Database(path);
+  } catch (error) {
+    const err = error as NodeJS.ErrnoException;
+    if (err?.code === "ERR_DLOPEN_FAILED" || /NODE_MODULE_VERSION/.test(String(err?.message))) {
+      const wanted = /NODE_MODULE_VERSION (\d+)/.exec(String(err.message))?.[1] ?? "unknown";
+      console.error(
+        "[FATAL] better-sqlite3 네이티브 바인딩을 열 수 없습니다 — Node ABI 불일치.\n"
+        + `  실행 중인 Node: ${process.version} (NODE_MODULE_VERSION ${process.versions.modules})\n`
+        + `  모듈이 요구하는 버전: ${wanted}\n`
+        + "  이 배포본의 node_modules 가 다른 Node 로 빌드됐습니다. 조치:\n"
+        + "    npm rebuild better-sqlite3   또는   같은 Node 로 npm ci 재실행\n"
+        + "  PM2 로 띄운다면 ecosystem 에 wait_ready: true 를 두십시오. 없으면 이 실패에도\n"
+        + "  status 가 online 으로 보고돼 서비스가 죽은 것을 오래 모르게 됩니다.",
+      );
+    }
+    throw error;
+  }
+}
+
+const db = openDatabase(DB_PATH);
 db.pragma("journal_mode = WAL");
 db.pragma("synchronous = NORMAL");
 if (DB_PATH !== ":memory:") {
