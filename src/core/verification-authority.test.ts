@@ -8,6 +8,7 @@ import {
   isInfrastructureFailure,
   NCO_DIRECTIVE_PRIORITY,
   VERIFICATION_DIRECTIVE_MAX_ATTEMPTS,
+  VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS,
   SupremeVerificationAuthority,
   resolveDirectiveExecutor,
   CAPACITY_DEFER_WINDOW_MS,
@@ -1620,5 +1621,57 @@ describe("capacity backpressure", () => {
     assert.strictEqual(outcome.capacityDeferred, 0);
     assert.strictEqual(created.length, 1, "창 밖에서는 감사가 정지하면 안 된다");
     db.close();
+  });
+});
+
+describe("infrastructure retry ceiling", () => {
+  test("인프라 실패 면제에도 절대 상한이 있다", async () => {
+    const db = new Database(":memory:");
+    const authority = new SupremeVerificationAuthority(db, { secret: "infra-ceiling-secret-1234567890" });
+    const created: string[] = [];
+    const client = {
+      // NCO 포화는 인프라 실패로 분류돼 일반 예산(5회)을 면제받는다.
+      createTask: async () => { throw new Error("NCO POST /api/task → 503"); },
+      providerAssignment: async () => ({ status: 200, body: { assignment: null } }),
+    };
+    authority.syncScopes([{
+      companyId: "infra-company", teamId: "infra-team", teamName: "Infra Team", active: true,
+    }]);
+
+    const directiveId = (authority.getOversight() as any).directives
+      .find((item: any) => item.companyId === "infra-company").id;
+
+    // 절대 상한 직전까지 밀어 올린다. 디스패치 실패는 attempt_count+1 로 세므로
+    // 이번 시도가 천장에 닿지 않으려면 두 칸을 남겨야 한다.
+    // last_error 도 함께 심는다. 면제는 "직전 실패가 인프라성일 때" 적용되므로,
+    // 비워 두면 일반 예산에 걸려 천장을 시험하지 못한다.
+    db.prepare(
+      "UPDATE verification_directives SET attempt_count=?, last_error=?, next_attempt_at=NULL WHERE id=?",
+    ).run(VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS - 2, "NCO POST /api/task → 503", directiveId);
+    await authority.dispatchDirectives(client as any, { limit: 5 });
+    const beforeCeiling = (authority.getOversight() as any).directives
+      .find((item: any) => item.id === directiveId);
+    // 아직은 면제가 살아 있어야 한다 — 천장이 너무 일찍 걸리면 인프라 복구를 못 기다린다.
+    assert.equal(beforeCeiling.status, "queued");
+
+    db.prepare(
+      "UPDATE verification_directives SET attempt_count=?, last_error=?, next_attempt_at=NULL WHERE id=?",
+    ).run(VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS - 1, "NCO POST /api/task → 503", directiveId);
+    const outcome = await authority.dispatchDirectives(client as any, { limit: 5 });
+    const atCeiling = (authority.getOversight() as any).directives
+      .find((item: any) => item.id === directiveId);
+    // 천장에서는 인프라 실패여도 종결한다. 아니면 NCO 가 죽어 있는 동안 영원히 돈다.
+    assert.equal(atCeiling.status, "cancelled");
+    assert.match(atCeiling.lastError, /retry budget exhausted/);
+    assert.ok(outcome.exhausted >= 1);
+    assert.equal(created.length, 0);
+    db.close();
+  });
+
+  test("절대 상한은 일반 예산보다 낮을 수 없다", () => {
+    assert.ok(
+      VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS,
+      "ceiling below the normal budget would make the exemption meaningless",
+    );
   });
 });

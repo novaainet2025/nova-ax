@@ -41,6 +41,26 @@ export const VERIFICATION_DIRECTIVE_MAX_ATTEMPTS = (() => {
     : 5;
 })();
 
+/**
+ * 인프라 실패까지 포함한 절대 재시도 상한.
+ *
+ * 인프라 장애는 감사 판정 실패가 아니므로 일반 예산에서 면제하는데, 그 면제에
+ * 상한이 없으면 NCO 가 회복되지 않는 동안 같은 지시가 영원히 큐를 두드린다.
+ * 젠탑 실측(2026-08-04~05, 26시간): 지시 181개가 dispatched 2,115회·requeued 2,115회
+ * — 평균 11.7회 반복이고 간격이 120→840→2,340→13,980→20,280초로 벌어지기만 했다.
+ * 내 기기에서도 상한 도입 이후 생성된 지시가 attempt_count 23 까지 올라갔다.
+ *
+ * 면제는 유지하되 천장을 둔다. 인프라가 정말 오래 죽어 있으면 그 사실이 적체가
+ * 아니라 종결로 드러나야 한다.
+ */
+export const VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS = (() => {
+  const fallback = VERIFICATION_DIRECTIVE_MAX_ATTEMPTS * 4;
+  const configured = Number(process.env.AX_VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS || fallback);
+  return Number.isFinite(configured)
+    ? Math.min(200, Math.max(VERIFICATION_DIRECTIVE_MAX_ATTEMPTS, Math.trunc(configured)))
+    : fallback;
+})();
+
 const DIRECTIVE_RETRY_EXHAUSTED_PREFIX = "retry budget exhausted";
 
 const INFRA_FAILURE_PATTERNS = [
@@ -1854,8 +1874,11 @@ export class SupremeVerificationAuthority {
       const priorError = String(row.last_error || "");
       // 업그레이드 전에 이미 예산을 넘긴 queued 적체도 새 NCO 작업을 한 번 더
       // 만들지 않는다. 단, task를 만들지 못한 순수 전송 장애는 저빈도 복구를 계속한다.
-      if (priorAttemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS
-        && !isInfrastructureFailure(priorError)) {
+      // 인프라 실패는 일반 예산에서 면제하되, 절대 상한은 넘기지 못한다. 면제에
+      // 천장이 없으면 NCO 가 죽어 있는 동안 같은 지시가 영원히 재발송된다.
+      if (priorAttemptCount >= VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS
+        || (priorAttemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS
+          && !isInfrastructureFailure(priorError))) {
         if (this.exhaustDirective(
           row,
           priorAttemptCount,
@@ -2025,8 +2048,9 @@ export class SupremeVerificationAuthority {
       } catch (error) {
         const attemptCount = Number(row.attempt_count || 0) + 1;
         const message = error instanceof Error ? error.message : String(error);
-        if (!isInfrastructureFailure(message)
-          && attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS) {
+        if (attemptCount >= VERIFICATION_DIRECTIVE_ABSOLUTE_MAX_ATTEMPTS
+          || (!isInfrastructureFailure(message)
+            && attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS)) {
           if (this.exhaustDirective(row, attemptCount, message)) exhausted++;
           errors++;
           continue;
