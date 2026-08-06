@@ -532,9 +532,12 @@ async function syncAgentRosterFromNco(): Promise<{
         provider.model || known.model, provider.score ?? known.score,
         capabilities, id,
       );
-      // 실행 중(active)인 에이전트의 상태는 덮지 않는다. 죽은 실행자만 배제하고,
+      // 실행 중(active)이거나 검증 반려로 격리된(review) 에이전트의 상태는 덮지 않는다.
+      // provider 헬스는 분 단위로 플랩하는데, 그 플랩이 격리를 해제해 버리면 반려된
+      // 실행자가 아무 조치 없이 배정 후보로 되돌아온다. 죽은 실행자만 배제하고,
       // 살아 돌아오면 다시 배정 대상으로 복귀시킨다.
-      if (unavailable && known.status !== "offline" && known.status !== "active") {
+      const protectedStatus = known.status === "active" || known.status === "review";
+      if (unavailable && known.status !== "offline" && !protectedStatus) {
         updateStatus.run("offline", id);
         markedOffline++;
       } else if (!unavailable && known.status === "offline") {
