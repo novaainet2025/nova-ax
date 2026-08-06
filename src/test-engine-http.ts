@@ -192,6 +192,22 @@ try {
   checks += 1;
   assert.equal(missingAgent.status, 404);
 
+  // /api/metrics 는 /metrics 를 먼저 치지 않아도 스스로 갱신해야 한다. 예전에는
+  // 갱신이 /metrics 핸들러 안에만 있어서, /api/health 는 에이전트 수를 말하는데
+  // /api/metrics 는 0 을 말하는 상태가 됐다. 이 조회 순서가 회귀 방어의 핵심이라
+  // 아래 라우트 전수 점검(/metrics 포함)보다 반드시 앞에 있어야 한다.
+  const coldMetrics = checked(await request("GET", "/api/metrics"), "cold /api/metrics");
+  const coldGauges = (coldMetrics as any).gauges ?? coldMetrics;
+  assert.ok(
+    Number(coldGauges.ax_agents_total) > 0,
+    "/api/metrics must refresh its own gauges without a prior /metrics call",
+  );
+  assert.equal(
+    Number(coldGauges.ax_agents_total),
+    (await request("GET", "/api/health")).body.agents,
+    "/api/metrics and /api/health must report the same agent count",
+  );
+
   const preflight = await request("OPTIONS", "/api/agents", undefined, { remoteAddress: "203.0.113.10" });
   checks += 1;
   assert.equal(preflight.status, 204);

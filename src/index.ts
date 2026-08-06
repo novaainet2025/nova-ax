@@ -1660,10 +1660,21 @@ app.get("/api/logs", async (req) => {
 });
 app.get("/api/logs/stats", async () => logger.getStats());
 
-app.get("/metrics", async (_req, reply) => {
-  // 시스템 메트릭 업데이트
-  const stats = await import("fs").then(fs => {
-    try { return fs.statSync(join(__dirname, "../db/nova-ax.db")).size; } catch { return 0; }
+/**
+ * 게이지를 현재 상태로 갱신한다.
+ *
+ * 예전에는 이 갱신이 /metrics 핸들러 안에만 있어서 /api/metrics 는 아무도 갱신하지
+ * 않은 값을 그대로 돌려줬다. 결과적으로 /api/health 는 에이전트 33개를 말하는데
+ * /api/metrics 는 0을 말하는 상태가 됐다(kangNote 교차검증에서 확인). 두 표면이
+ * 같은 사실을 말하도록 갱신을 공유한다.
+ */
+async function refreshSystemMetrics(): Promise<void> {
+  const dbSizeBytes = await import("fs").then(fs => {
+    // DB_PATH 를 쓴다. 예전의 join(__dirname, "../db/nova-ax.db") 는 AX_DB_PATH 를
+    // 무시해서, 파일이 없으면 조용히 0 을 보고하고(kangNote) 저장소에 옛 사본이
+    // 남아 있으면 살아있는 DB 가 아닌 그 사본의 크기를 보고했다(macStudio 실측:
+    // 334,487,552 B 보고 vs 실제 128,901,120 B). 0 보다 틀린 값이 더 위험하다.
+    try { return fs.statSync(DB_PATH).size; } catch { return 0; }
   });
   metricsEngine.updateSystemMetrics({
     agents: agents.length,
@@ -1677,12 +1688,19 @@ app.get("/metrics", async (_req, reply) => {
     connectedChannels: channelGateway.getStats().connected,
     ncoSyncTotal: stateSync.getState().totalSynced,
     securityBlocked: securityLayer.getStats().blockedActions,
-    dbSizeBytes: stats,
+    dbSizeBytes,
   });
+}
+
+app.get("/metrics", async (_req, reply) => {
+  await refreshSystemMetrics();
   reply.header("Content-Type", "text/plain; version=0.0.4");
   return metricsEngine.toPrometheus();
 });
-app.get("/api/metrics", async () => metricsEngine.toJSON());
+app.get("/api/metrics", async () => {
+  await refreshSystemMetrics();
+  return metricsEngine.toJSON();
+});
 
 app.get("/api/db/stats", async () => dbMaintenance.getStats());
 app.post("/api/db/maintenance", async () => dbMaintenance.run());
