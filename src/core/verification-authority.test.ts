@@ -9,6 +9,7 @@ import {
   NCO_DIRECTIVE_PRIORITY,
   VERIFICATION_DIRECTIVE_MAX_ATTEMPTS,
   SupremeVerificationAuthority,
+  resolveDirectiveExecutor,
   ArtifactObserver,
   ArtifactObservation,
   VerificationSubmission,
@@ -1450,5 +1451,76 @@ describe("SupremeVerificationAuthority", () => {
     const retryDelayMs = Date.parse(directive.nextAttemptAt) - beforeDispatch;
     assert.ok(retryDelayMs > 0);
     assert.ok(retryDelayMs <= INFRA_BACKOFF_MAX_MS + 1_000);
+  });
+});
+
+describe("resolveDirectiveExecutor", () => {
+  const scopedCalls: Array<readonly string[] | undefined> = [];
+  const clientWith = (
+    reply: (capabilities: readonly string[]) => { status: number; body?: any },
+  ) => ({
+    createTask: async () => ({ taskId: "unused" }),
+    providerAssignment: async (
+      _scopeType: "organization" | "team",
+      _scopeId: string,
+      options?: { refresh?: boolean; taskCapabilities?: readonly string[] },
+    ) => {
+      scopedCalls.push(options?.taskCapabilities);
+      return reply(options?.taskCapabilities ?? []);
+    },
+  });
+
+  beforeEach(() => { scopedCalls.length = 0; });
+
+  test("uses the capability-scoped assignment when one exists", async () => {
+    const client = clientWith((capabilities) => capabilities.includes("review")
+      ? { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "cursor-agent" } } }
+      : { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } });
+    const executor = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
+    assert.strictEqual(executor, "cursor-agent");
+    assert.strictEqual(scopedCalls.length, 1);
+  });
+
+  // NCO 는 taskCapability 를 requiredCapabilities 로 합류시켜 후보를 탈락시킨다.
+  // review 보유자가 전부 바쁘면 배정이 비는데, 그때 팀 배정을 포기하면 안 된다.
+  test("retries without capabilities when the scoped assignment is empty", async () => {
+    const client = clientWith((capabilities) => capabilities.length > 0
+      ? { status: 200, body: { assignment: { status: "unassigned", primaryProviderId: null } } }
+      : { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } });
+    const executor = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
+    assert.strictEqual(executor, "opencode");
+    assert.deepStrictEqual(scopedCalls, [["review"], []]);
+  });
+
+  test("falls back to NCO routing when no assignment exists at all", async () => {
+    const client = clientWith(() => (
+      { status: 200, body: { assignment: { status: "unassigned", primaryProviderId: null } } }
+    ));
+    assert.strictEqual(
+      await resolveDirectiveExecutor(client, "team", "team-x", ["review"]),
+      undefined,
+    );
+  });
+
+  test("never queries a scope it cannot address", async () => {
+    const client = clientWith(() => (
+      { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } }
+    ));
+    assert.strictEqual(
+      await resolveDirectiveExecutor(client, "team", COMPANY_SCOPE_TEAM_ID, ["review"]),
+      undefined,
+    );
+    assert.strictEqual(scopedCalls.length, 0);
+  });
+
+  test("a failing assignment lookup does not block dispatch", async () => {
+    const client = {
+      createTask: async () => ({ taskId: "unused" }),
+      providerAssignment: async () => { throw new Error("NCO unreachable"); },
+    };
+    assert.strictEqual(
+      await resolveDirectiveExecutor(client, "team", "team-x", ["review"]),
+      undefined,
+    );
   });
 });

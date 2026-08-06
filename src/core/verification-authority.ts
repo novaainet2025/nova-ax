@@ -269,6 +269,22 @@ export const DIRECTIVE_TASK_CAPABILITIES: Readonly<Record<string, readonly strin
  * 과거처럼 codex/cursor-agent 를 소스에 박으면 해당 provider 가 offline 일 때
  * 지시가 통째로 실패한다.
  */
+async function assignedProviderFor(
+  client: VerificationDirectiveClient,
+  scopeType: "organization" | "team",
+  scopeId: string,
+  taskCapabilities: readonly string[],
+): Promise<string | undefined> {
+  const response = await client.providerAssignment!(scopeType, scopeId, { taskCapabilities });
+  if (response?.status !== 200) return undefined;
+  const assignment = response.body?.assignment;
+  if (!assignment || assignment.status !== "assigned") return undefined;
+  const primary = assignment.primaryProviderId;
+  if (typeof primary === "string" && primary.length > 0) return primary;
+  const first = Array.isArray(assignment.providerIds) ? assignment.providerIds[0] : undefined;
+  return typeof first === "string" && first.length > 0 ? first : undefined;
+}
+
 export async function resolveDirectiveExecutor(
   client: VerificationDirectiveClient,
   scopeType: "organization" | "team",
@@ -278,14 +294,19 @@ export async function resolveDirectiveExecutor(
   if (typeof client.providerAssignment !== "function") return undefined;
   if (!scopeId || scopeId === COMPANY_SCOPE_TEAM_ID) return undefined;
   try {
-    const response = await client.providerAssignment(scopeType, scopeId, { taskCapabilities });
-    if (response?.status !== 200) return undefined;
-    const assignment = response.body?.assignment;
-    if (!assignment || assignment.status !== "assigned") return undefined;
-    const primary = assignment.primaryProviderId;
-    if (typeof primary === "string" && primary.length > 0) return primary;
-    const first = Array.isArray(assignment.providerIds) ? assignment.providerIds[0] : undefined;
-    return typeof first === "string" && first.length > 0 ? first : undefined;
+    // 1단계: 역량이 맞는 실행자를 우선한다.
+    const scoped = await assignedProviderFor(client, scopeType, scopeId, taskCapabilities);
+    if (scoped) return scoped;
+    // 2단계: taskCapability 는 NCO 에서 선호가 아니라 requiredCapabilities 로 합류해
+    // 후보를 탈락시킨다. review 보유자는 3개뿐이라 그들이 바쁘면 배정이 통째로
+    // 비어버린다(실측: cap=review → 적격 0, cap 없음 → opencode). 팀 정책의
+    // preferredCapabilities 가 이미 성격을 담고 있으므로, 역량으로 좁혀서 실패하면
+    // 역량 없이 한 번 더 물어 팀 배정을 살린다.
+    if (taskCapabilities.length > 0) {
+      const relaxed = await assignedProviderFor(client, scopeType, scopeId, []);
+      if (relaxed) return relaxed;
+    }
+    return undefined;
   } catch {
     // 배정 조회 실패가 지시 디스패치를 막지 않는다. NCO 라우터로 위임한다.
     return undefined;
