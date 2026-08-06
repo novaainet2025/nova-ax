@@ -175,3 +175,69 @@ describe("NCOClient transport contract", () => {
     assert.equal(sent.metadata.teamId, "team-x");
   });
 });
+
+/**
+ * 전 메서드 스모크.
+ *
+ * kangNote 가 실제 NCO(1.0.5)를 붙여도 커버리지가 안 오른다는 것을 실측으로
+ * 보였다 — 스텁 24/126, 실제 19/125. 스텁의 깊이가 아니라 테스트가 부르는
+ * 메서드 수가 문제였다. 부르지 않으면 실제 연동이어도 안 밟힌다.
+ *
+ * 여기서 검증하는 것은 각 엔드포인트의 의미가 아니라, 모든 래퍼가 실제로
+ * 호출 가능하고 전송 계층을 통과한다는 것이다. 래퍼 하나가 잘못된 경로나
+ * 메서드로 나가면 상위 계층은 런타임에야 알게 된다.
+ */
+describe("NCOClient method surface smoke", () => {
+  test("모든 public 래퍼가 전송 계층을 통과한다", async () => {
+    const seen: Captured[] = [];
+    const fetchImpl = (async (input: any, init?: RequestInit) => {
+      seen.push({
+        method: init?.method ?? "GET",
+        url: String(input),
+        headers: {},
+        body: typeof init?.body === "string" ? init.body : undefined,
+      });
+      // reconcile·assignment 계열은 409 를 accepted 로 선언하므로 200 으로 충분하다.
+      return Response.json({ ok: true });
+    }) as typeof fetch;
+
+    await withFetch(fetchImpl, async () => {
+      const client = new NCOClient("http://nco.test", acceptingAuth());
+      // eventsStream 은 브라우저 EventSource 를 쓴다. Node 런타임에는 없으므로
+      // 전송 계층 스모크 대상이 아니다.
+      const skip = new Set(["setHooks", "constructor", "eventsStream"]);
+      const proto = Object.getPrototypeOf(client) as Record<string, unknown>;
+      const names = Object.getOwnPropertyNames(proto)
+        .filter((name) => !skip.has(name))
+        .filter((name) => typeof (client as any)[name] === "function")
+        // private 헬퍼는 전송 계층 자체라 래퍼를 통해 이미 밟힌다.
+        .filter((name) => !/^(req|reqAccepted|get|getAccepted|getAuthority|getAuthorityAccepted|post|postAccepted|postAuthorityAccepted|put|putAuthority|del)$/.test(name));
+
+      assert.ok(names.length >= 90, `expected the full wrapper surface, got ${names.length}`);
+
+      const failures: string[] = [];
+      for (const name of names) {
+        const fn = (client as any)[name] as (...args: unknown[]) => unknown;
+        // 인자는 타입만 맞으면 된다 — 전송 계층 통과 여부만 본다.
+        const args = Array.from({ length: fn.length }, (_, index) => {
+          if (index === 0 && /^(providerPolicy|providerPolicyEffective|updateProviderPolicy|providerAssignment)$/.test(name)) {
+            return "team";
+          }
+          return "smoke";
+        });
+        try {
+          await (fn.apply(client, args) as Promise<unknown>);
+        } catch (error) {
+          // 스텁이 200 만 주므로 전송 실패는 래퍼 결함이다.
+          failures.push(`${name}: ${(error as Error).message}`);
+        }
+      }
+      assert.deepEqual(failures, [], "every wrapper must reach the transport layer");
+      assert.ok(seen.length >= 90, `expected one request per wrapper, got ${seen.length}`);
+
+      // 경로는 전부 /api 아래여야 한다. 오타 난 래퍼는 여기서 걸린다.
+      const strays = seen.filter((call) => !new URL(call.url).pathname.startsWith("/api/"));
+      assert.deepEqual(strays.map((call) => call.url), []);
+    });
+  });
+});
