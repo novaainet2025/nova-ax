@@ -26,7 +26,7 @@
     "test:verification:unit": "node --import tsx --test src/core/verification-authority.test.ts src/core/verified-completion.test.ts && node --import tsx src/test-verification.ts && node --import tsx src/test-verification-loop.ts",
     "test:verification:http": "node --import tsx src/test-verification-http.ts && node --import tsx src/test-verification-loop-http.ts && node --import tsx src/test-verification-readiness-http.ts",
     "test:nco-client": "node --import tsx --test src/core/nco-client.test.ts",
-    "test:core-modules": "node --import tsx --test src/core/credential-pool.test.ts src/core/tool-registry.test.ts src/core/logger.test.ts src/core/flow-engine.test.ts src/core/native-abi-diagnostics.test.ts src/core/auth-bridge.test.ts src/core/prompt-cache.test.ts src/core/security-layer.test.ts"
+    "test:core-modules": "node --import tsx --test src/core/credential-pool.test.ts src/core/tool-registry.test.ts src/core/logger.test.ts src/core/flow-engine.test.ts src/core/native-abi-diagnostics.test.ts src/core/auth-bridge.test.ts src/core/prompt-cache.test.ts src/core/security-layer.test.ts src/core/plugin-system.test.ts src/core/skills-framework.test.ts"
   },
   "dependencies": {
     "@fastify/static": "10.1.2",
