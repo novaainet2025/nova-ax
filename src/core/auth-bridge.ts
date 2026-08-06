@@ -33,10 +33,14 @@ export class AuthBridge {
     this.tolerance = config.timestampTolerance;
     this.serviceId = config.serviceId;
 
-    // 5분마다 오래된 nonce 정리
+    // 5분마다 오래된 nonce 정리.
+    // unref 로 이벤트 루프를 붙잡지 않게 한다. 정리 타이머 하나 때문에 프로세스가
+    // 종료하지 못하면 안 된다 — logger 의 correlation 타이머가 같은 이유로 종료를
+    // 5분 지연시켰다. 서버는 종료 시 stop() 으로 명시적으로 걷어낸다.
     this.nonceCleanupInterval = setInterval(() => {
       this.pruneNonceCache(Date.now());
     }, 60_000);
+    this.nonceCleanupInterval.unref?.();
   }
 
   /**
@@ -70,6 +74,13 @@ export class AuthBridge {
     }
 
     // 3. HMAC 검증
+    // 서명은 인증되지 않은 입력이다. 인코딩을 먼저 검사한다 — timingSafeEqual 은
+    // 길이가 다르면 false 를 주는 게 아니라 RangeError 를 던진다. 검사 없이 넘기면
+    // 잘못된 서명 하나가 검증 실패가 아니라 예외로 번진다(실측: "abcd"·"zzzz"·""
+    // 모두 RangeError). verifyNcoResponse 는 이 가드를 갖고 있었는데 여기만 없었다.
+    if (!/^[a-f0-9]{64}$/i.test(signature)) {
+      return { valid: false, error: "Invalid signature encoding" };
+    }
     const payload = `${method.toUpperCase()}:${path}:${timestamp}:${nonce}:${body || ""}`;
     const expected = crypto.createHmac("sha256", this.secret).update(payload).digest("hex");
 

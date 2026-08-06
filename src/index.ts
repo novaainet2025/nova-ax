@@ -81,6 +81,7 @@ import {
   receiptActionRejectionReason,
 } from "./core/verified-completion.js";
 import { notifyProcessManagerReady } from "./core/process-readiness.js";
+import { describeNativeAbiFailure } from "./core/native-abi-diagnostics.js";
 
 const API_TOKEN = process.env.AX_API_TOKEN;
 if (!API_TOKEN) {
@@ -152,19 +153,8 @@ function openDatabase(path: string): Database.Database {
   try {
     return new Database(path);
   } catch (error) {
-    const err = error as NodeJS.ErrnoException;
-    if (err?.code === "ERR_DLOPEN_FAILED" || /NODE_MODULE_VERSION/.test(String(err?.message))) {
-      const wanted = /NODE_MODULE_VERSION (\d+)/.exec(String(err.message))?.[1] ?? "unknown";
-      console.error(
-        "[FATAL] better-sqlite3 네이티브 바인딩을 열 수 없습니다 — Node ABI 불일치.\n"
-        + `  실행 중인 Node: ${process.version} (NODE_MODULE_VERSION ${process.versions.modules})\n`
-        + `  모듈이 요구하는 버전: ${wanted}\n`
-        + "  이 배포본의 node_modules 가 다른 Node 로 빌드됐습니다. 조치:\n"
-        + "    npm rebuild better-sqlite3   또는   같은 Node 로 npm ci 재실행\n"
-        + "  PM2 로 띄운다면 ecosystem 에 wait_ready: true 를 두십시오. 없으면 이 실패에도\n"
-        + "  status 가 online 으로 보고돼 서비스가 죽은 것을 오래 모르게 됩니다.",
-      );
-    }
+    const diagnosis = describeNativeAbiFailure(error);
+    if (diagnosis) console.error(diagnosis);
     throw error;
   }
 }
