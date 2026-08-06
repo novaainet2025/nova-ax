@@ -144,9 +144,16 @@ export class SecurityLayer {
   listPolicies() { return this.policies.map(p => ({ id: p.id, name: p.name, type: p.type, enabled: p.enabled })); }
 
   /** 정책 토글 */
-  togglePolicy(id: string, enabled: boolean) {
+  /**
+   * 정책을 켜고 끈다. 적용 여부를 돌려준다 — 예전에는 항상 undefined 였다.
+   * 없는 정책 id 를 넘겨도 호출자는 성공과 구분할 수 없었고, 보안 정책이
+   * 꺼졌다고 믿는 상태와 실제로 안 꺼진 상태가 조용히 갈렸다.
+   */
+  togglePolicy(id: string, enabled: boolean): boolean {
     const policy = this.policies.find(p => p.id === id);
-    if (policy) policy.enabled = enabled;
+    if (!policy) return false;
+    policy.enabled = enabled;
+    return true;
   }
 
   getStats() {

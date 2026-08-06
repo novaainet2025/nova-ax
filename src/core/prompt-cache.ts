@@ -24,7 +24,10 @@ export class PromptCacheManager {
   }
 
   computeKey(systemPrompt: string, tools: string[], recentMessages: string): string {
-    const input = `${systemPrompt}|${tools.sort().join(",")}|${recentMessages}`;
+    // 사본을 정렬한다. Array.sort 는 제자리 정렬이라 [...tools] 없이 부르면 키를
+    // 계산하는 것만으로 호출자의 도구 목록 순서가 바뀐다 — 순서에 의미를 두는
+    // 호출자(우선순위 배열 등)에게는 조용한 오염이다.
+    const input = `${systemPrompt}|${[...tools].sort().join(",")}|${recentMessages}`;
     return crypto.createHash("sha256").update(input).digest("hex").slice(0, 16);
   }
 
