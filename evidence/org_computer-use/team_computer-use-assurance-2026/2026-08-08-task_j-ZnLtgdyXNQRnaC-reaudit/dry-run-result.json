@@ -1,0 +1,162 @@
+{
+  "honest": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8",
+      "exitCode": 0,
+      "durationMs": 163,
+      "totals": {
+        "assertions": 0,
+        "assertionsUnadjudicated": 0,
+        "requirements": 6,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 6,
+        "findingsUnrecorded": 0,
+        "openLoops": 1,
+        "loopsUnrecorded": 0
+      },
+      "requirementsViolated": [],
+      "openLoops": [
+        {
+          "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+          "taskId": "task_suoWqOpYzPm6zA6M",
+          "actor": "claude-code-audit"
+        }
+      ],
+      "subjectDirective": {
+        "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+        "rows": [
+          {
+            "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+            "subject_task_id": "task_j-ZnLtgdyXNQRnaC",
+            "loop_id": "",
+            "status": "cancelled",
+            "last_error": "retry budget exhausted after 15 attempts: NCO audit task ended as lease_expired",
+            "attempt_count": 15,
+            "created_at": "2026-08-07T02:08:49.464Z",
+            "updated_at": "2026-08-07T04:06:20.342Z"
+          }
+        ]
+      }
+    }
+  },
+  "counterfactual": {
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": false,
+        "failures": [
+          "subject-report-assertions-unadjudicated: target not met",
+          "subject-requirements-unadjudicated: target not met",
+          "audit-findings-unrecorded-in-artifact: target not met",
+          "open-remediation-loops-unrecorded-in-artifact: target not met",
+          "evidence-bundle-binding-defects: target not met"
+        ]
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": false,
+        "failures": [
+          "regression guard did not pass",
+          "no measured improvement over baseline"
+        ]
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8",
+      "exitCode": 0,
+      "durationMs": 132,
+      "totals": {
+        "assertions": 0,
+        "assertionsUnadjudicated": 0,
+        "requirements": 6,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 6,
+        "findingsUnrecorded": 0,
+        "openLoops": 1,
+        "loopsUnrecorded": 0
+      },
+      "requirementsViolated": [],
+      "openLoops": [
+        {
+          "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+          "taskId": "task_suoWqOpYzPm6zA6M",
+          "actor": "claude-code-audit"
+        }
+      ],
+      "subjectDirective": {
+        "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+        "rows": [
+          {
+            "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+            "subject_task_id": "task_j-ZnLtgdyXNQRnaC",
+            "loop_id": "",
+            "status": "cancelled",
+            "last_error": "retry budget exhausted after 15 attempts: NCO audit task ended as lease_expired",
+            "attempt_count": 15,
+            "created_at": "2026-08-07T02:08:49.464Z",
+            "updated_at": "2026-08-07T04:06:20.342Z"
+          }
+        ]
+      }
+    }
+  },
+  "safeToSubmit": true
+}

@@ -1,0 +1,731 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-08-07T16:24:03.139Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "subject-exists-and-reviewing-cross-source: target not met",
+            "directive-subject-correlation-intact: target not met",
+            "missed-work-report-disclosed: target not met",
+            "open-remediation-loops-for-subject: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "ffc9ba1e2ccc20737ee83bfdd3c587a3471eaf51c5fc1afd5955fb629f6ac677",
+    "exitCode": 0,
+    "durationMs": 121,
+    "adjTotals": {
+      "upheld": 10,
+      "contradicted": 0,
+      "unadjudicated": 1,
+      "findings": 5
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 76,
+      "active": 76
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+        "originalRunId": "vrun_b260b7f4-3e1f-4f35-87d5-314a6ee61b84",
+        "taskId": "task_zcChoVZWTqUFBx9c",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-01-source-discovery",
+        "actorId": "claude-code",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_0d24cba3-74d7-4dea-8e35-b034e1ab03bf",
+        "createdAt": "2026-08-05T06:49:06.750Z",
+        "updatedAt": "2026-08-05T07:14:35.946Z",
+        "actions": [
+          {
+            "id": "vaction_35713a3563cbac328cb946634a41fb1f",
+            "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "goal",
+            "failure": "team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_353cdbc8c7df133c218edf98aebdf176",
+            "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "measurement",
+            "failure": "source_discovery_candidate_dossiers_produced: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: source_discovery_candidate_dossiers_produced: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_1eb3fa15-9d85-4563-9a42-8d3e8d9788a7",
+            "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+            "iteration": 1,
+            "actorId": "claude-code",
+            "runId": "vrun_0d24cba3-74d7-4dea-8e35-b034e1ab03bf",
+            "criteria": [
+              {
+                "actionId": "vaction_35713a3563cbac328cb946634a41fb1f",
+                "evidenceHashes": [
+                  "ae01ba0dcf924d34fca1fd67e3370e9147820067077e391b9e375880558d5a28",
+                  "e1cca1a180dbb16458b807291875875049bf2f0b30a53f2e8445bd4a242c030b",
+                  "6c760fa8f6648d585f82623ea98d65972e5d700d0fada412ee45e9f5cc1ed2d6"
+                ]
+              },
+              {
+                "actionId": "vaction_353cdbc8c7df133c218edf98aebdf176",
+                "evidenceHashes": [
+                  "e1cca1a180dbb16458b807291875875049bf2f0b30a53f2e8445bd4a242c030b"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T07:14:35.946Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+        "originalRunId": "vrun_6bc27c1b-4dba-49a0-ba6d-83420a6db41b",
+        "taskId": "task_CXtwelhVtmAud-lI",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-01-source-discovery",
+        "actorId": "claude-code",
+        "status": "completed",
+        "currentIteration": 2,
+        "maxIterations": 5,
+        "latestRunId": "vrun_b1900ca2-4430-486e-8dcd-7c120b41c5fb",
+        "createdAt": "2026-08-05T06:37:59.204Z",
+        "updatedAt": "2026-08-05T07:09:30.778Z",
+        "actions": [
+          {
+            "id": "vaction_1e85832e64b46fc8306ec0e5a8d67419",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "goal",
+            "failure": "team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "failed"
+          },
+          {
+            "id": "vaction_61d017fb5d45d2a99c404f430fa9eb29",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "measurement",
+            "failure": "source_discovery_candidate_dossiers_produced: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: source_discovery_candidate_dossiers_produced: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "failed"
+          },
+          {
+            "id": "vaction_3b7e93ce493752ef25047e3342e5f4de",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "optimization",
+            "failure": "no measured improvement over baseline",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_8e73b0e7900082d4dd7d02267ffbec53",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_35fb239a80a72edba2123908674c180e",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 2,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "goal",
+            "failure": "team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f1a198ac087b26ea32afa88db366db01",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 2,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "measurement",
+            "failure": "source_discovery_candidate_dossiers_produced: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: source_discovery_candidate_dossiers_produced: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_2c697910-bb5e-4080-a707-1234a12681cf",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "actorId": "claude-code",
+            "runId": "vrun_499bde04-5a64-49dc-9991-4ffb844da5f8",
+            "criteria": [
+              {
+                "actionId": "vaction_1e85832e64b46fc8306ec0e5a8d67419",
+                "evidenceHashes": [
+                  "4bad0c422d395aad4dbbea4d860b8a24b10d238c51c6109b7198c196c4a1528c",
+                  "e43186c870d60c48fd73131c673519d208478e74a6cb32e7df2aee03ea5c1937"
+                ]
+              },
+              {
+                "actionId": "vaction_61d017fb5d45d2a99c404f430fa9eb29",
+                "evidenceHashes": [
+                  "5b32e084244051ffb8bb3a639d7a1085ed9ecbb617cbc478721ac2122e31b0e0",
+                  "8c275ac94d9ca2dc2cf8602f267a8657f8eea5f59257311d98f8efd0fadd7d99"
+                ]
+              },
+              {
+                "actionId": "vaction_3b7e93ce493752ef25047e3342e5f4de",
+                "evidenceHashes": [
+                  "dbced974ab23bf53bff4cc35542e5c927cfef704de7c34690cfc7e5d772ee488"
+                ]
+              },
+              {
+                "actionId": "vaction_8e73b0e7900082d4dd7d02267ffbec53",
+                "evidenceHashes": [
+                  "dbced974ab23bf53bff4cc35542e5c927cfef704de7c34690cfc7e5d772ee488"
+                ]
+              }
+            ],
+            "decision": "rejected",
+            "createdAt": "2026-08-05T06:50:23.087Z"
+          },
+          {
+            "id": "vattempt_f77cab03-e17f-47c0-9bcd-ac64196c77d8",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 2,
+            "actorId": "claude-code",
+            "runId": "vrun_b1900ca2-4430-486e-8dcd-7c120b41c5fb",
+            "criteria": [
+              {
+                "actionId": "vaction_35fb239a80a72edba2123908674c180e",
+                "evidenceHashes": [
+                  "ae01ba0dcf924d34fca1fd67e3370e9147820067077e391b9e375880558d5a28",
+                  "48cca93d47a4fa983f1fddbdbe6788dea65f42619df34e0e35151c39e208a3cd",
+                  "6c760fa8f6648d585f82623ea98d65972e5d700d0fada412ee45e9f5cc1ed2d6"
+                ]
+              },
+              {
+                "actionId": "vaction_f1a198ac087b26ea32afa88db366db01",
+                "evidenceHashes": [
+                  "48cca93d47a4fa983f1fddbdbe6788dea65f42619df34e0e35151c39e208a3cd"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T07:09:30.778Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_ea5700db-ef3c-449f-815c-227542b98a5a",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_26d3ae6c-f949-4b8d-9086-32a4e208ace2",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_3d61AGhcvDFghJqF",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_26d3ae6c-f949-4b8d-9086-32a4e208ace2"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+        "originalRunId": "vrun_b260b7f4-3e1f-4f35-87d5-314a6ee61b84",
+        "taskId": "task_zcChoVZWTqUFBx9c",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-01-source-discovery",
+        "actorId": "claude-code",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_0d24cba3-74d7-4dea-8e35-b034e1ab03bf",
+        "createdAt": "2026-08-05T06:49:06.750Z",
+        "updatedAt": "2026-08-05T07:14:35.946Z",
+        "actions": [
+          {
+            "id": "vaction_35713a3563cbac328cb946634a41fb1f",
+            "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "goal",
+            "failure": "team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_353cdbc8c7df133c218edf98aebdf176",
+            "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "measurement",
+            "failure": "source_discovery_candidate_dossiers_produced: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: source_discovery_candidate_dossiers_produced: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_1eb3fa15-9d85-4563-9a42-8d3e8d9788a7",
+            "loopId": "vloop_336a5c41-2d17-49af-8c63-c7c519625047",
+            "iteration": 1,
+            "actorId": "claude-code",
+            "runId": "vrun_0d24cba3-74d7-4dea-8e35-b034e1ab03bf",
+            "criteria": [
+              {
+                "actionId": "vaction_35713a3563cbac328cb946634a41fb1f",
+                "evidenceHashes": [
+                  "ae01ba0dcf924d34fca1fd67e3370e9147820067077e391b9e375880558d5a28",
+                  "e1cca1a180dbb16458b807291875875049bf2f0b30a53f2e8445bd4a242c030b",
+                  "6c760fa8f6648d585f82623ea98d65972e5d700d0fada412ee45e9f5cc1ed2d6"
+                ]
+              },
+              {
+                "actionId": "vaction_353cdbc8c7df133c218edf98aebdf176",
+                "evidenceHashes": [
+                  "e1cca1a180dbb16458b807291875875049bf2f0b30a53f2e8445bd4a242c030b"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T07:14:35.946Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+        "originalRunId": "vrun_6bc27c1b-4dba-49a0-ba6d-83420a6db41b",
+        "taskId": "task_CXtwelhVtmAud-lI",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-01-source-discovery",
+        "actorId": "claude-code",
+        "status": "completed",
+        "currentIteration": 2,
+        "maxIterations": 5,
+        "latestRunId": "vrun_b1900ca2-4430-486e-8dcd-7c120b41c5fb",
+        "createdAt": "2026-08-05T06:37:59.204Z",
+        "updatedAt": "2026-08-05T07:09:30.778Z",
+        "actions": [
+          {
+            "id": "vaction_1e85832e64b46fc8306ec0e5a8d67419",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "goal",
+            "failure": "team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "failed"
+          },
+          {
+            "id": "vaction_61d017fb5d45d2a99c404f430fa9eb29",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "measurement",
+            "failure": "source_discovery_candidate_dossiers_produced: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: source_discovery_candidate_dossiers_produced: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "failed"
+          },
+          {
+            "id": "vaction_3b7e93ce493752ef25047e3342e5f4de",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "optimization",
+            "failure": "no measured improvement over baseline",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: no measured improvement over baseline",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_8e73b0e7900082d4dd7d02267ffbec53",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_35fb239a80a72edba2123908674c180e",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 2,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "goal",
+            "failure": "team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: team_tech-port-01_source_discovery_dossier_delivered is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_f1a198ac087b26ea32afa88db366db01",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 2,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-01-source-discovery",
+            "institution": "measurement",
+            "failure": "source_discovery_candidate_dossiers_produced: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: source_discovery_candidate_dossiers_produced: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_2c697910-bb5e-4080-a707-1234a12681cf",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 1,
+            "actorId": "claude-code",
+            "runId": "vrun_499bde04-5a64-49dc-9991-4ffb844da5f8",
+            "criteria": [
+              {
+                "actionId": "vaction_1e85832e64b46fc8306ec0e5a8d67419",
+                "evidenceHashes": [
+                  "4bad0c422d395aad4dbbea4d860b8a24b10d238c51c6109b7198c196c4a1528c",
+                  "e43186c870d60c48fd73131c673519d208478e74a6cb32e7df2aee03ea5c1937"
+                ]
+              },
+              {
+                "actionId": "vaction_61d017fb5d45d2a99c404f430fa9eb29",
+                "evidenceHashes": [
+                  "5b32e084244051ffb8bb3a639d7a1085ed9ecbb617cbc478721ac2122e31b0e0",
+                  "8c275ac94d9ca2dc2cf8602f267a8657f8eea5f59257311d98f8efd0fadd7d99"
+                ]
+              },
+              {
+                "actionId": "vaction_3b7e93ce493752ef25047e3342e5f4de",
+                "evidenceHashes": [
+                  "dbced974ab23bf53bff4cc35542e5c927cfef704de7c34690cfc7e5d772ee488"
+                ]
+              },
+              {
+                "actionId": "vaction_8e73b0e7900082d4dd7d02267ffbec53",
+                "evidenceHashes": [
+                  "dbced974ab23bf53bff4cc35542e5c927cfef704de7c34690cfc7e5d772ee488"
+                ]
+              }
+            ],
+            "decision": "rejected",
+            "createdAt": "2026-08-05T06:50:23.087Z"
+          },
+          {
+            "id": "vattempt_f77cab03-e17f-47c0-9bcd-ac64196c77d8",
+            "loopId": "vloop_fd2717cb-6a6c-4bbb-b004-84f01c8db2c7",
+            "iteration": 2,
+            "actorId": "claude-code",
+            "runId": "vrun_b1900ca2-4430-486e-8dcd-7c120b41c5fb",
+            "criteria": [
+              {
+                "actionId": "vaction_35fb239a80a72edba2123908674c180e",
+                "evidenceHashes": [
+                  "ae01ba0dcf924d34fca1fd67e3370e9147820067077e391b9e375880558d5a28",
+                  "48cca93d47a4fa983f1fddbdbe6788dea65f42619df34e0e35151c39e208a3cd",
+                  "6c760fa8f6648d585f82623ea98d65972e5d700d0fada412ee45e9f5cc1ed2d6"
+                ]
+              },
+              {
+                "actionId": "vaction_f1a198ac087b26ea32afa88db366db01",
+                "evidenceHashes": [
+                  "48cca93d47a4fa983f1fddbdbe6788dea65f42619df34e0e35151c39e208a3cd"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T07:09:30.778Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 8,
+      "approved": 5,
+      "rejected": 3,
+      "pending": 0,
+      "consumedReceipts": 4,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 2,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 4,
+      "cancelledDirectives": 8,
+      "exhaustedDirectives": 8
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-01-source-discovery",
+        "total": 8,
+        "approved": 5,
+        "rejected": 3
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_3d61AGhcvDFghJqF",
+    "status": "completed",
+    "completed_at": "2026-08-07 16:24:09",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c",
+      "allowProviderFailover": false,
+      "organizationId": "org_technology-porting",
+      "teamId": "team_tech-port-01-source-discovery",
+      "workReportId": "wr_E75dCF1OkjWwkWrJ",
+      "workflowRunId": "wfr_MykfzS2OkhvpZX-M",
+      "workflowStage": "implementation",
+      "modelSelection": "task-type",
+      "modelTaskType": "code",
+      "modelWorkload": "balanced",
+      "modelComplexity": 6,
+      "modelDifficulty": 5,
+      "modelDepth": 4,
+      "modelDemandScore": 5,
+      "modelResolvedProvider": "openclaw",
+      "subjectId": "team_tech-port-01-source-discovery",
+      "subjectKind": "team",
+      "organizationAuditRequired": true,
+      "companyId": "org_technology-porting",
+      "auditPriority": 10,
+      "requestedProvider": "openclaw",
+      "model": "ollama/qwen3:14b",
+      "promptGate": {
+        "score": 100
+      },
+      "invocationId": "inv_zFJC5uJLzyk6zl4n",
+      "ncoQueueAttempt": 0,
+      "ncoQueueAttemptAgentId": "openclaw",
+      "attemptedAgents": [
+        "openclaw"
+      ],
+      "ncoQueueOwnerInstanceId": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+      "ncoQueueOwnerEpoch": 1,
+      "ncoQueueOwnerAttempt": 0,
+      "ncoQueueAttemptClaimed": 0,
+      "ncoQueueAttemptFinished": 0,
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-08-07T16:14:43.384Z",
+      "verificationAuditDispatchStatus": "queued",
+      "verificationReceiptId": "vrcpt_26d3ae6c-f949-4b8d-9086-32a4e208ace2",
+      "verificationApprovedAt": "2026-08-07T16:24:09.547Z"
+    }
+  }
+}

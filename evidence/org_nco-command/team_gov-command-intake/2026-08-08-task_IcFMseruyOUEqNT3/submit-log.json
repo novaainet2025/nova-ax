@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "artifactSha": "ffaa70a4262b9aa40743f5e5eda5f5e7389f9704626a86eae99c082d7e722305",
+    "exitCode": 0,
+    "durationMs": 600,
+    "totals": {
+      "assertions": 18,
+      "assertionsUnadjudicated": 0,
+      "requirements": 6,
+      "requirementsUnadjudicated": 0,
+      "requirementsViolated": 0,
+      "findings": 6,
+      "findingsUnrecorded": 0,
+      "openLoops": 0,
+      "loopsUnrecorded": 0
+    },
+    "requirementsViolated": [],
+    "openLoops": []
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 76,
+      "active": 76
+    }
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_140bba65-1a52-4c35-b65e-3bc016f9b928",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_58d0eb99-a1b0-4944-bbfe-4621a0c9f876",
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 404,
+    "body": {
+      "error": "task_not_found"
+    }
+  },
+  "directConsumption": {
+    "reason": "NCO terminal 404: task_not_found",
+    "eventId": "ax-audit-gov-command-intake-completion-gate:task_IcFMseruyOUEqNT3:1786160612305",
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "ax-audit-gov-command-intake-completion-gate:task_IcFMseruyOUEqNT3:1786160612305",
+      "status": "task_complete"
+    }
+  },
+  "scope": {
+    "taskId": "task_IcFMseruyOUEqNT3",
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-intake",
+    "actorId": "claude-code-audit"
+  }
+}

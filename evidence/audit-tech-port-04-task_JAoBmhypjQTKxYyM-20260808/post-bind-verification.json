@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-08-08T11:13:30Z",
+  "method": "T1 direct re-query — NCO gateway HTTP + AX/NCO live SQLite (not the run response, not self-report)",
+  "ncoTask": {
+    "source": "GET http://127.0.0.1:6200/api/tasks/task_JAoBmhypjQTKxYyM",
+    "status": "completed",
+    "completed_at": "2026-08-08 11:13:11",
+    "verificationStatus": "approved"
+  },
+  "axReceiptConsumption": {
+    "source": "SELECT * FROM verification_receipt_consumptions WHERE receipt_id='vrcpt_7ec4df15-edd7-4af6-90e9-19d32b0a5cde' (nova-ax.db)",
+    "row": {
+      "id": "vuse_945ab370-5113-46ec-a674-879c3f57f9f7",
+      "receipt_id": "vrcpt_7ec4df15-edd7-4af6-90e9-19d32b0a5cde",
+      "event_id": "nco-audit-approved:task_JAoBmhypjQTKxYyM:1786187591843",
+      "consumed_at": "2026-08-08T11:13:11.846Z"
+    },
+    "note": "event_id prefix nco-audit-approved: confirms the NCO gateway issued the task_complete activity itself — this run did not self-consume."
+  },
+  "openLoopCheck": {
+    "source": "SELECT id, status, current_iteration, max_iterations FROM verification_loops WHERE task_id='task_JAoBmhypjQTKxYyM' (nova-ax.db)",
+    "rows": [],
+    "conclusion": "no verification_loops row exists for this task — first-attempt clean approval (attempt_count=1), no remediation loop was ever opened. The [검증기준] clause 'open loop attempt must be completed' is a vacuous pass."
+  },
+  "directiveAfterBind": {
+    "source": "SELECT id, status, attempt_count, updated_at FROM verification_directives WHERE id='vdir_a35f6333-95a6-478f-8611-19b175f834d7' (nova-ax.db)",
+    "before": { "status": "dispatched", "attempt_count": 1 },
+    "after": { "status": "queued", "attempt_count": 1, "updated_at": "2026-08-08T11:13:11.851Z" },
+    "note": "the completion event re-queued this same-scope audit_required directive — the same pattern observed after the prior sibling task_UswWskxEWDaYk3Cw bind. Not attributable to a failure of this run; the run itself is 6/6 approved and the NCO binding returned 200/completed."
+  },
+  "workReportPostBind": {
+    "source": "SELECT id, status, submitted_at, LENGTH(body_md), source_task_id FROM work_reports WHERE id='wr_dVC_-5nvoWDQukEr' (nco.db)",
+    "row": { "id": "wr_dVC_-5nvoWDQukEr", "status": "missed", "submitted_at": null, "body_len": 0, "source_task_id": null },
+    "conclusion": "unchanged from pre-bind state (F4/F6 in audit-report.md) — same result as observed for the prior sibling task's bind earlier today. NCO task completion did NOT flip this work_reports row to submitted in this run either — reconfirms this cannot be assumed as guaranteed behavior and must be measured every time."
+  }
+}

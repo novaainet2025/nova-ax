@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-08-08T10:14:00Z",
+  "source": {
+    "ncoDb": "/Users/nova-ai/.nova/nova-suite/data/nco/nco.db (lsof pid 80846)",
+    "axDb": "/Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db (lsof pid 43154)"
+  },
+  "task": {
+    "id": "task_HrT_T90jMf5Le6_Q",
+    "status": "completed",
+    "completed_at": "2026-08-08 10:13:02",
+    "updated_at": "2026-08-08 10:13:02"
+  },
+  "workReport": {
+    "id": "wr_oHKRWVEzr8z0JA2-",
+    "status": "missed",
+    "submitted_at": null,
+    "body_len": 0,
+    "source_task_id": null,
+    "note": "결박 후에도 전환되지 않았다 — F3/F5 참조. NCO 결박이 work_reports를 함께 채우는 것은 보장된 동작이 아니다."
+  },
+  "verificationLoop": {
+    "rowsForThisTask": 0,
+    "note": "1회차에 바로 6/6 승인되어 반시드 루프 자체가 열리지 않았다. [검증기준]의 '열린 루프면 completed' 조항은 vacuous pass."
+  },
+  "receiptConsumption": {
+    "id": "vuse_a3b56547-75d2-469c-95aa-05cd8f427115",
+    "receipt_id": "vrcpt_71fef6b0-8737-480f-a826-60f8be97a2bf",
+    "event_id": "nco-audit-approved:task_HrT_T90jMf5Le6_Q:1786183982240",
+    "consumed_at": "2026-08-08T10:13:02.243Z",
+    "note": "event_id 접두사가 nco-audit-approved: 이며, submit.mjs 로그의 ncoBinding httpStatus=200 + directConsumption.skipped='NCO gateway bound the receipt; direct consumption would 409' 와 정합 — 게이트웨이가 대신 발행, 자체 소비 아님."
+  },
+  "directive": {
+    "id": "vdir_873aade4-9014-48dd-b622-fa42448a9746",
+    "subject_task_id": "task_HrT_T90jMf5Le6_Q",
+    "status": "cancelled",
+    "attempt_count": 6,
+    "updated_at": "2026-08-08T10:13:26.071Z",
+    "note": "결박 직후(completed_at 24초 후) 자동 cancelled 로 종결 — approved run 이 팀 큐를 정리한 정상 동작."
+  }
+}

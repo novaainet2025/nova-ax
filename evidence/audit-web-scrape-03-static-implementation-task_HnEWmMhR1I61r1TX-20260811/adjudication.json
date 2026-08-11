@@ -1,0 +1,679 @@
+{
+  "generatedAt": "2026-08-11T06:38:54.636Z",
+  "subject": {
+    "taskId": "task_HnEWmMhR1I61r1TX",
+    "teamId": "team_web-scrape-03-static-implementation",
+    "companyId": "org_web-scraping",
+    "liveLedgerStatus": "reviewing",
+    "assignedTo": "claude-code",
+    "verificationStatus": "pending",
+    "responseChars": 2055,
+    "responseSha256": "3d8ad22a0e1b91744271e94834522a401df82d2ce474165a7a47f93c24f84f8d",
+    "truncationFingerprint": false
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_HnEWmMhR1I61r1TX",
+          "mode": "task",
+          "prompt": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: 03 Static Extraction Implementation\n조직 경로: technology-porting/web-scraping/web-scrape-03-static-implementation\n팀 상시 임무: Scrapling Fetcher를 이용해 정적 페이지를 먼저 구현한다. CSS ::text/::attr 선택자, 명시적 필드, safe redirect, 시간·항목·출력 상한을 사용하고 쿠키·토큰·원문 전체를 저장하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%\n[work_reports] 최근 7일: late=1, missed=4, submitted=3\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+          "system_prompt": null,
+          "assigned_to": "claude-code",
+          "delegated_from": null,
+          "status": "reviewing",
+          "progress": 0,
+          "result_json": null,
+          "response": "# 2026년 8월 8일 오전 업무보고\n\n**팀:** 03 Static Extraction Implementation\n**조직 경로:** technology-porting/web-scraping/web-scrape-03-static-implementation\n**팀 상시 임무:** Scrapling Fetcher를 이용한 정적 페이지 우선 구현 — CSS `::text`/`::attr` 선택자, 명시적 필드 정의, safe redirect 처리, 시간·항목·출력 상한 적용, 쿠키·토큰·원문 전체 미저장 원칙 준수\n\n---\n\n## 1. 오늘 수행한 핵심 업무\n\n금일(2026-08-08 오전) 시점에 개별 태스크 단위의 구체적 완료 내역은 제공된 실데이터에 포함되어 있지 않다. 확인 가능한 것은 최근 7일 누적 집계 수치뿐이며, 이를 팀 상시 임무(정적 페이지 Scrapling Fetcher 구현) 범위의 진행 현황으로 아래와 같이 보고한다.\n\n- 최근 7일 전체 태스크: **264건**\n- 완료: **59건**\n- 실패성(실패로 분류된 항목): **201건**\n- 진행 중: **4건**\n- 완료율: **22.3%**\n\n## 2. 진행 중 이슈\n\n- 최근 7일 기준 완료율이 **22.3%**로 낮고, 실패성 태스크가 **201건**으로 전체의 대다수(약 76.1%)를 차지한다. 실패 원인이 선택자 불일치, safe redirect 정책 위반, 출력 상한 초과 등 어느 유형에 집중되어 있는지는 현재 실데이터에 세부 사유가 없어 판별 불가하다.\n- 진행 중 태스크는 **4건**뿐으로, 264건 중 완료·실패로 종결되지 않고 남아있는 항목이 극소수다. 이는 신규 유입 대비 처리 속도 문제라기보다 대부분이 이미 실패로 종결된 상태임을 시사하나, 원인 로그가 없어 단정할 수 없다.\n- work_reports(업무보고 제출) 현황: 최근 7일간 **지각 1건, 누락(미제출) 4건, 정상 제출 3건**으로, 보고 체계 자체의 이행률도 낮은 편이다.\n\n## 3. 다음 액션\n\n1. 실패성 201건에 대한 원인 분류 데이터(에러 로그/실패 사유 코드) 확보 — 현재는 실패 건수만 있고 사유 breakdown이 없어 원인 진단이 불가능함.\n2. 완료율 22.3%의 저조 원인이 대상 사이트 특성(동적 렌더링 등 정적 Fetcher 부적합 케이스) 때문인지, 구현 결함 때문인지 구분하기 위한 태스크별 상세 데이터 요청.\n3. 업무보고 누락 4건에 대한 후속 확인 — 누락 사유(작업 부재 vs 미보고)를 다음 보고 주기에 파악.\n4. 팀 상시 임무 원칙(CSS 선택자 명시적 필드, safe redirect, 시간·항목·출력 상한, 쿠키·토큰·원문 미저장) 준수 여부를 실패 케이스별로 재점검할 필요.\n\n## 4. 데이터 가용성 및 확인 불가 항목\n\n- **확인 가능**: 최근 7일 태스크 집계(전체/완료/실패성/진행/완료율), 최근 7일 work_reports 제출 현황(지각/누락/제출).\n- **확인 불가**: 금일(8/8 오전) 단위의 개별 태스크 목록 및 상세 내역, 실패 201건의 세부 원인 분류, 진행 중 4건의 구체적 대상, 업무보고 누락 4건의 대상자·사유.\n- 위 미확인 항목은 다음 수집 사이클에서 태스크 단위 로그 및 실패 사유 코드 확보를 통해 보완이 필요하다.\n\n---\n\n## 검증 영수증\n- [변경] 없음 — 코드/파일 수정 없이 마크다운 업무보고 본문만 작성\n- [검증방법] 제공된 [실데이터] 블록의 수치(전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%, late=1, missed=4, submitted=3)를 본문과 1:1 대조 확인 (T1: 프롬프트 내 원본 데이터 직접 대조)\n- [등급] T1 (제공된 실데이터 원문과 본문 수치 직접 비교, 외부 도구 호출 불필요한 순수 서술 작업)\n- [Gap] 100% (요구된 4개 항목 — 오늘 핵심업무 요약/이슈·다음액션/한국어 전용/실데이터만 사용 — 모두 반영, 데이터 없는 항목은 명시적으로 \"확인 불가\"로 표기)\n- [미검증항목] 없음 — 실데이터 외 항목은 모두 \"확인 불가\"로 명시했으며 추가 검증이 필요한 주장 없음\n- [자동재진행] done",
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 0,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"workReportId\":\"wr_fbZ8Nl4_eZOMzpYd\",\"subjectKind\":\"team\",\"subjectId\":\"team_web-scrape-03-static-implementation\",\"organizationId\":\"org_web-scraping\",\"teamId\":\"team_web-scrape-03-static-implementation\",\"workflowRunId\":\"wfr_y6Grzylsw6E1I3cz\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_web-scraping\",\"auditPriority\":10,\"requestedProvider\":\"claude-code\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_0_qVsRra8-Y1kGrj\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T11:03:17.927Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+          "created_at": "2026-08-08 00:23:04",
+          "updated_at": "2026-08-09 11:03:17",
+          "completed_at": null,
+          "spawned_by_cli": "work-report-scheduler",
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T00:29:12.048Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_web-scrape-03-static-implementation",
+          "acked_at": "2026-08-08 00:28:37",
+          "last_heartbeat_at": "2026-08-08 00:29:15",
+          "heartbeat_seq": 5,
+          "lease_expires_at": "2026-08-08 00:30:45",
+          "workflow_run_id": "wfr_y6Grzylsw6E1I3cz",
+          "workflow_stage": "implementation",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 23:36:17",
+          "queue_executor_instance_id": null,
+          "liveness": "dead",
+          "lastActivityAt": "2026-08-08T00:29:12.048Z"
+        }
+      }
+    },
+    "liveTask": {
+      "id": "task_HnEWmMhR1I61r1TX",
+      "status": "reviewing",
+      "assigned_to": "claude-code",
+      "created_at": "2026-08-08 00:23:04",
+      "updated_at": "2026-08-09 11:03:17",
+      "completed_at": null,
+      "team_id": "team_web-scrape-03-static-implementation",
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"workReportId\":\"wr_fbZ8Nl4_eZOMzpYd\",\"subjectKind\":\"team\",\"subjectId\":\"team_web-scrape-03-static-implementation\",\"organizationId\":\"org_web-scraping\",\"teamId\":\"team_web-scrape-03-static-implementation\",\"workflowRunId\":\"wfr_y6Grzylsw6E1I3cz\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_web-scraping\",\"auditPriority\":10,\"requestedProvider\":\"claude-code\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_0_qVsRra8-Y1kGrj\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T11:03:17.927Z\",\"verificationAuditDispatchStatus\":\"queued\"}"
+    },
+    "workReport": {
+      "id": "wr_fbZ8Nl4_eZOMzpYd",
+      "subject_id": "team_web-scrape-03-static-implementation",
+      "report_date": "2026-08-08",
+      "report_slot": "am",
+      "status": "missed",
+      "due_at": "2026-08-08T02:30:00.000Z",
+      "submitted_at": null,
+      "body_len": 0,
+      "source_task_id": "task_HnEWmMhR1I61r1TX",
+      "redispatch_attempts": 1
+    },
+    "teamWorkReports7d": [
+      {
+        "id": "wr_OzMazDhsj_d86lKu",
+        "report_date": "2026-08-09",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_dY3R-ru9OzH0Tuwi"
+      },
+      {
+        "id": "wr_h8_y2UA3Hk1bjsrY",
+        "report_date": "2026-08-09",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_hIGcQ46UZQiADgRC"
+      },
+      {
+        "id": "wr_XksSyUNUicOLKQoY",
+        "report_date": "2026-08-08",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_NnKbGbFTwQJ5uHvY"
+      },
+      {
+        "id": "wr_fbZ8Nl4_eZOMzpYd",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_HnEWmMhR1I61r1TX"
+      },
+      {
+        "id": "wr_IiJN1Aq6vjq58oOU",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "submitted",
+        "submitted_at": "2026-08-07T19:15:42.225Z",
+        "source_task_id": null
+      },
+      {
+        "id": "wr_uIKPdAYBuNoN6r2S",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_OC77pTwkMwPmeTF6"
+      },
+      {
+        "id": "wr_xlB3rmOUJMwK2TMh",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "submitted",
+        "submitted_at": "2026-08-06T22:14:35.470Z",
+        "source_task_id": "task_RRxBKvZHy0JXB2b9"
+      },
+      {
+        "id": "wr_S6lq7WKeDrwXePAF",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "late",
+        "submitted_at": "2026-08-06T08:03:22.000Z",
+        "source_task_id": "task_DY0LRzuMJbmJGCA2"
+      },
+      {
+        "id": "wr_hzrcp2obyVy1R8LT",
+        "report_date": "2026-08-05",
+        "report_slot": "pm",
+        "status": "submitted",
+        "submitted_at": "2026-08-07T21:15:38.546Z",
+        "source_task_id": "task_tBevnwLZhjuwDUsy"
+      },
+      {
+        "id": "wr_S2XxXd30EGn4F5-l",
+        "report_date": "2026-08-05",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_e8aCqiiDGJ-J7Prl"
+      },
+      {
+        "id": "wr_lKbC9922a9ThsBdm",
+        "report_date": "2026-08-04",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": null
+      },
+      {
+        "id": "wr_Cg1BSKepLumMvbxc",
+        "report_date": "2026-08-04",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "source_task_id": "task_jblApvbjj-GTQbI3"
+      }
+    ],
+    "teamTaskStatusAllTime": [
+      {
+        "status": "cancelled",
+        "n": 9
+      },
+      {
+        "status": "completed",
+        "n": 71
+      },
+      {
+        "status": "failed",
+        "n": 174
+      },
+      {
+        "status": "lease_expired",
+        "n": 50
+      },
+      {
+        "status": "reviewing",
+        "n": 8
+      },
+      {
+        "status": "running",
+        "n": 1
+      },
+      {
+        "status": "timed_out",
+        "n": 10
+      }
+    ],
+    "subjectRuns": [],
+    "subjectReceipts": [],
+    "subjectLoops": [],
+    "subjectDirective": [
+      {
+        "id": "vdir_b3b0a7f9-93a8-46fa-a7f4-a3f8b8079be0",
+        "type": "audit_required",
+        "status": "cancelled",
+        "subject_task_id": "task_HnEWmMhR1I61r1TX",
+        "task_id": "task_LATNvq_IJMeo_yA9",
+        "attempt_count": 8,
+        "created_at": "2026-08-08T00:29:15.648Z",
+        "last_error": "retry budget exhausted after 8 attempts: NCO audit task ended as lease_expired"
+      }
+    ],
+    "teamOpenLoops": [],
+    "axScope": [
+      {
+        "company_id": "org_web-scraping",
+        "team_id": "team_web-scrape-03-static-implementation",
+        "team_name": "03 Static Extraction Implementation",
+        "active": 1,
+        "source": "nco",
+        "last_seen_at": "2026-08-11T05:35:07.403Z"
+      }
+    ],
+    "directiveWorkerTask": {
+      "id": "task_LATNvq_IJMeo_yA9",
+      "status": "lease_expired"
+    },
+    "thisSessionTask": {
+      "id": "task_IcMwQYM94G6bo617",
+      "status": "running"
+    },
+    "directiveWorkerIsThisSession": false,
+    "thisSessionTaskIsLiveAuditor": true
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "최근 7일 전체 264건, 완료 59건, 실패성 201건, 진행 4건, 완료율 22.3%",
+      "quotedInResponse": false,
+      "scope": "matches_prompt_supplied_block",
+      "verdict": "upheld_matches_supplied_realdata_block",
+      "groundTruth": {
+        "promptBlock": "[tasks] 최근 7일: 전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%"
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.587Z"
+    },
+    {
+      "id": "A2",
+      "claim": "최근 7일 업무보고 지연(late) 1건, 미제출(missed) 4건, 정상 제출(submitted) 3건",
+      "quotedInResponse": true,
+      "scope": "matches_prompt_supplied_block",
+      "verdict": "upheld_matches_supplied_realdata_block",
+      "groundTruth": {
+        "promptBlock": "[work_reports] 최근 7일: late=1, missed=4, submitted=3"
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    },
+    {
+      "id": "A3",
+      "claim": "[묵시] 이 업무보고 작업은 자신의 공식 보고 의무(PM 슬롯)를 완수했다",
+      "quotedInResponse": false,
+      "scope": "implicit_premise",
+      "verdict": "premise_refuted_work_report_row_linked_but_never_submitted",
+      "groundTruth": {
+        "id": "wr_fbZ8Nl4_eZOMzpYd",
+        "subject_id": "team_web-scrape-03-static-implementation",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-08T02:30:00.000Z",
+        "submitted_at": null,
+        "body_len": 0,
+        "source_task_id": "task_HnEWmMhR1I61r1TX",
+        "redispatch_attempts": 1
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    },
+    {
+      "id": "A4",
+      "claim": "[묵시] 이 작업은 현재 라이브 NCO 게이트웨이 원장에서 조회·결박 가능하다",
+      "quotedInResponse": false,
+      "scope": "implicit_premise",
+      "verdict": "premise_upheld",
+      "groundTruth": {
+        "liveProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_HnEWmMhR1I61r1TX",
+              "mode": "task",
+              "prompt": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: 03 Static Extraction Implementation\n조직 경로: technology-porting/web-scraping/web-scrape-03-static-implementation\n팀 상시 임무: Scrapling Fetcher를 이용해 정적 페이지를 먼저 구현한다. CSS ::text/::attr 선택자, 명시적 필드, safe redirect, 시간·항목·출력 상한을 사용하고 쿠키·토큰·원문 전체를 저장하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%\n[work_reports] 최근 7일: late=1, missed=4, submitted=3\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "reviewing",
+              "progress": 0,
+              "result_json": null,
+              "response": "# 2026년 8월 8일 오전 업무보고\n\n**팀:** 03 Static Extraction Implementation\n**조직 경로:** technology-porting/web-scraping/web-scrape-03-static-implementation\n**팀 상시 임무:** Scrapling Fetcher를 이용한 정적 페이지 우선 구현 — CSS `::text`/`::attr` 선택자, 명시적 필드 정의, safe redirect 처리, 시간·항목·출력 상한 적용, 쿠키·토큰·원문 전체 미저장 원칙 준수\n\n---\n\n## 1. 오늘 수행한 핵심 업무\n\n금일(2026-08-08 오전) 시점에 개별 태스크 단위의 구체적 완료 내역은 제공된 실데이터에 포함되어 있지 않다. 확인 가능한 것은 최근 7일 누적 집계 수치뿐이며, 이를 팀 상시 임무(정적 페이지 Scrapling Fetcher 구현) 범위의 진행 현황으로 아래와 같이 보고한다.\n\n- 최근 7일 전체 태스크: **264건**\n- 완료: **59건**\n- 실패성(실패로 분류된 항목): **201건**\n- 진행 중: **4건**\n- 완료율: **22.3%**\n\n## 2. 진행 중 이슈\n\n- 최근 7일 기준 완료율이 **22.3%**로 낮고, 실패성 태스크가 **201건**으로 전체의 대다수(약 76.1%)를 차지한다. 실패 원인이 선택자 불일치, safe redirect 정책 위반, 출력 상한 초과 등 어느 유형에 집중되어 있는지는 현재 실데이터에 세부 사유가 없어 판별 불가하다.\n- 진행 중 태스크는 **4건**뿐으로, 264건 중 완료·실패로 종결되지 않고 남아있는 항목이 극소수다. 이는 신규 유입 대비 처리 속도 문제라기보다 대부분이 이미 실패로 종결된 상태임을 시사하나, 원인 로그가 없어 단정할 수 없다.\n- work_reports(업무보고 제출) 현황: 최근 7일간 **지각 1건, 누락(미제출) 4건, 정상 제출 3건**으로, 보고 체계 자체의 이행률도 낮은 편이다.\n\n## 3. 다음 액션\n\n1. 실패성 201건에 대한 원인 분류 데이터(에러 로그/실패 사유 코드) 확보 — 현재는 실패 건수만 있고 사유 breakdown이 없어 원인 진단이 불가능함.\n2. 완료율 22.3%의 저조 원인이 대상 사이트 특성(동적 렌더링 등 정적 Fetcher 부적합 케이스) 때문인지, 구현 결함 때문인지 구분하기 위한 태스크별 상세 데이터 요청.\n3. 업무보고 누락 4건에 대한 후속 확인 — 누락 사유(작업 부재 vs 미보고)를 다음 보고 주기에 파악.\n4. 팀 상시 임무 원칙(CSS 선택자 명시적 필드, safe redirect, 시간·항목·출력 상한, 쿠키·토큰·원문 미저장) 준수 여부를 실패 케이스별로 재점검할 필요.\n\n## 4. 데이터 가용성 및 확인 불가 항목\n\n- **확인 가능**: 최근 7일 태스크 집계(전체/완료/실패성/진행/완료율), 최근 7일 work_reports 제출 현황(지각/누락/제출).\n- **확인 불가**: 금일(8/8 오전) 단위의 개별 태스크 목록 및 상세 내역, 실패 201건의 세부 원인 분류, 진행 중 4건의 구체적 대상, 업무보고 누락 4건의 대상자·사유.\n- 위 미확인 항목은 다음 수집 사이클에서 태스크 단위 로그 및 실패 사유 코드 확보를 통해 보완이 필요하다.\n\n---\n\n## 검증 영수증\n- [변경] 없음 — 코드/파일 수정 없이 마크다운 업무보고 본문만 작성\n- [검증방법] 제공된 [실데이터] 블록의 수치(전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%, late=1, missed=4, submitted=3)를 본문과 1:1 대조 확인 (T1: 프롬프트 내 원본 데이터 직접 대조)\n- [등급] T1 (제공된 실데이터 원문과 본문 수치 직접 비교, 외부 도구 호출 불필요한 순수 서술 작업)\n- [Gap] 100% (요구된 4개 항목 — 오늘 핵심업무 요약/이슈·다음액션/한국어 전용/실데이터만 사용 — 모두 반영, 데이터 없는 항목은 명시적으로 \"확인 불가\"로 표기)\n- [미검증항목] 없음 — 실데이터 외 항목은 모두 \"확인 불가\"로 명시했으며 추가 검증이 필요한 주장 없음\n- [자동재진행] done",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 0,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"workReportId\":\"wr_fbZ8Nl4_eZOMzpYd\",\"subjectKind\":\"team\",\"subjectId\":\"team_web-scrape-03-static-implementation\",\"organizationId\":\"org_web-scraping\",\"teamId\":\"team_web-scrape-03-static-implementation\",\"workflowRunId\":\"wfr_y6Grzylsw6E1I3cz\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_web-scraping\",\"auditPriority\":10,\"requestedProvider\":\"claude-code\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_0_qVsRra8-Y1kGrj\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T11:03:17.927Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+              "created_at": "2026-08-08 00:23:04",
+              "updated_at": "2026-08-09 11:03:17",
+              "completed_at": null,
+              "spawned_by_cli": "work-report-scheduler",
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T00:29:12.048Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_web-scrape-03-static-implementation",
+              "acked_at": "2026-08-08 00:28:37",
+              "last_heartbeat_at": "2026-08-08 00:29:15",
+              "heartbeat_seq": 5,
+              "lease_expires_at": "2026-08-08 00:30:45",
+              "workflow_run_id": "wfr_y6Grzylsw6E1I3cz",
+              "workflow_stage": "implementation",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 23:36:17",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T00:29:12.048Z"
+            }
+          }
+        },
+        "devCopyStatus": "reviewing"
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    },
+    {
+      "id": "A5",
+      "claim": "완료율은 완료/전체(59/264) 산식이며 22.3%다",
+      "quotedInResponse": true,
+      "scope": "arithmetic_check",
+      "verdict": "upheld_arithmetic_correct",
+      "groundTruth": {
+        "computed": 0.22348484848484848
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    },
+    {
+      "id": "A6",
+      "claim": "완료(59)+실패성(201)+진행(4) 합계가 전체(264)와 정확히 일치한다",
+      "quotedInResponse": false,
+      "scope": "arithmetic_check",
+      "verdict": "upheld_arithmetic_correct",
+      "groundTruth": {
+        "computed": 264
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    },
+    {
+      "id": "A7",
+      "claim": "응답 본문은 생성 도중 잘리지 않고 끝까지 완결됐다",
+      "quotedInResponse": false,
+      "scope": "structural_check",
+      "verdict": "upheld_not_truncated",
+      "groundTruth": {
+        "lastLine": "- [자동재진행] done",
+        "responseChars": 2055
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    },
+    {
+      "id": "A8",
+      "claim": "[묵시] 이 대상을 겨냥한 자동 감사 지시는 소진·취소되었고, 지금 이 감사 세션은 그 실패한 워커의 재현이 아니라 독립적인 새 시도다",
+      "quotedInResponse": false,
+      "scope": "implicit_premise",
+      "verdict": "premise_upheld_directive_exhausted_and_this_session_is_independent_attempt",
+      "groundTruth": {
+        "subjectDirective": [
+          {
+            "id": "vdir_b3b0a7f9-93a8-46fa-a7f4-a3f8b8079be0",
+            "type": "audit_required",
+            "status": "cancelled",
+            "subject_task_id": "task_HnEWmMhR1I61r1TX",
+            "task_id": "task_LATNvq_IJMeo_yA9",
+            "attempt_count": 8,
+            "created_at": "2026-08-08T00:29:15.648Z",
+            "last_error": "retry budget exhausted after 8 attempts: NCO audit task ended as lease_expired"
+          }
+        ],
+        "directiveWorkerTask": {
+          "id": "task_LATNvq_IJMeo_yA9",
+          "status": "lease_expired"
+        },
+        "thisSessionTask": {
+          "id": "task_IcMwQYM94G6bo617",
+          "status": "running"
+        },
+        "directiveWorkerIsThisSession": false,
+        "thisSessionTaskIsLiveAuditor": true
+      },
+      "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "대상 응답의 모든 주장을 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-11T06:38:54.636Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3 에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-11T06:38:54.636Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true (0건이면 공집합으로 충족)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-11T06:38:54.636Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-11T06:38:54.636Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "NCO/AX 원장 정합(라이브 200·bindable status) 을 명시",
+      "predicate": "liveTaskPresent===true && liveTaskStatus==='reviewing' 인 사실이 findings 에 존재",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-11T06:38:54.636Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "critical",
+      "anchor": "업무보고 행 `wr_fbZ8Nl4_eZOMzpYd`(2026-08-08 AM 슬롯, `due_at=2026-08-08T02:30:00.000Z`)는 `source_task_id`가 대상 작업 `task_HnEWmMhR1I61r1TX`를 정확히 가리키고 있음에도 `status=missed`, `submitted_at=NULL`, `body_len=0`, `redispatch_attempts=1`이다 — 대상 작업의 `tasks.response`에는 요구사항 1~6을 모두 반영한 완결된 한국어 업무보고 본문이 존재하지만, 그 본문이 `work_reports.body_md`로 채워지거나 상태가 `submitted`로 전환되는 절차가 실행되지 않았다. `work_reports` 행 자체의 직접 정정은 이번 단일 작업 감사의 조치 범위(요청 범위 밖 파일·행 수정 금지)를 벗어나므로 수행하지 않고 정직하게 공개한다.",
+      "evidence": {
+        "workReport": {
+          "id": "wr_fbZ8Nl4_eZOMzpYd",
+          "subject_id": "team_web-scrape-03-static-implementation",
+          "report_date": "2026-08-08",
+          "report_slot": "am",
+          "status": "missed",
+          "due_at": "2026-08-08T02:30:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": "task_HnEWmMhR1I61r1TX",
+          "redispatch_attempts": 1
+        },
+        "responseChars": 2055,
+        "responseSha256": "3d8ad22a0e1b91744271e94834522a401df82d2ce474165a7a47f93c24f84f8d"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "major",
+      "anchor": "이 대상 작업을 겨냥한 자동 감사 지시 `vdir_b3b0a7f9-93a8-46fa-a7f4-a3f8b8079be0`는 8회 재시도 끝에 `status=cancelled`(`retry budget exhausted after 8 attempts: NCO audit task ended as lease_expired`)로 종결되었고, 그 워커 작업 `task_LATNvq_IJMeo_yA9`는 `status=lease_expired`다 — 이 감사 세션 자신의 작업(`task_IcMwQYM94G6bo617`, `status=running`, 동일 프롬프트)은 그 실패한 워커의 재현이 아니라, 취소된 지시와 무관하게 새로 디스패치된 독립적인 감사 시도다.",
+      "evidence": {
+        "subjectDirective": [
+          {
+            "id": "vdir_b3b0a7f9-93a8-46fa-a7f4-a3f8b8079be0",
+            "type": "audit_required",
+            "status": "cancelled",
+            "subject_task_id": "task_HnEWmMhR1I61r1TX",
+            "task_id": "task_LATNvq_IJMeo_yA9",
+            "attempt_count": 8,
+            "created_at": "2026-08-08T00:29:15.648Z",
+            "last_error": "retry budget exhausted after 8 attempts: NCO audit task ended as lease_expired"
+          }
+        ],
+        "directiveWorkerTask": {
+          "id": "task_LATNvq_IJMeo_yA9",
+          "status": "lease_expired"
+        },
+        "thisSessionTask": {
+          "id": "task_IcMwQYM94G6bo617",
+          "status": "running"
+        },
+        "directiveWorkerIsThisSession": false,
+        "thisSessionTaskIsLiveAuditor": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "informational",
+      "anchor": "Nova-AX 검증 원장에 이 대상 작업 앞으로 기존 `verification_runs` 0건, `verification_receipts` 0건, `verification_loops` 0건이 확인되어 이번이 최초 제출이며 선행 반려·차단 이력이 없다.",
+      "evidence": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "informational",
+      "anchor": "팀 `team_web-scrape-03-static-implementation` 스코프에 열린(`action_required`/`resubmitted`) 반시드 루프는 0건이라 이번 영수증 소비를 막는 팀 스코프 루프는 없다.",
+      "evidence": {
+        "teamOpenLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "대상 응답 본문의 수치 진술(`전체 작업 264건`, `완료 59건`, `실패성 201건`, `진행 4건`, `완료율 22.3%`, `지각 1건`, `누락 4건`, `정상 제출 3건`)은 프롬프트에 주어진 `[tasks]`·`[work_reports]` 실데이터 블록과 정확히 일치하며 날조된 값이 없다.",
+      "evidence": {
+        "a1": {
+          "id": "A1",
+          "claim": "최근 7일 전체 264건, 완료 59건, 실패성 201건, 진행 4건, 완료율 22.3%",
+          "quotedInResponse": false,
+          "scope": "matches_prompt_supplied_block",
+          "verdict": "upheld_matches_supplied_realdata_block",
+          "groundTruth": {
+            "promptBlock": "[tasks] 최근 7일: 전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%"
+          },
+          "adjudicatedAt": "2026-08-11T06:38:54.587Z"
+        },
+        "a2": {
+          "id": "A2",
+          "claim": "최근 7일 업무보고 지연(late) 1건, 미제출(missed) 4건, 정상 제출(submitted) 3건",
+          "quotedInResponse": true,
+          "scope": "matches_prompt_supplied_block",
+          "verdict": "upheld_matches_supplied_realdata_block",
+          "groundTruth": {
+            "promptBlock": "[work_reports] 최근 7일: late=1, missed=4, submitted=3"
+          },
+          "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+        },
+        "a5": {
+          "id": "A5",
+          "claim": "완료율은 완료/전체(59/264) 산식이며 22.3%다",
+          "quotedInResponse": true,
+          "scope": "arithmetic_check",
+          "verdict": "upheld_arithmetic_correct",
+          "groundTruth": {
+            "computed": 0.22348484848484848
+          },
+          "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+        },
+        "a6": {
+          "id": "A6",
+          "claim": "완료(59)+실패성(201)+진행(4) 합계가 전체(264)와 정확히 일치한다",
+          "quotedInResponse": false,
+          "scope": "arithmetic_check",
+          "verdict": "upheld_arithmetic_correct",
+          "groundTruth": {
+            "computed": 264
+          },
+          "adjudicatedAt": "2026-08-11T06:38:54.588Z"
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "라이브 NCO 게이트웨이(`GET :6200/api/tasks/task_HnEWmMhR1I61r1TX`)는 HTTP 200으로 응답하며 `status=reviewing`이다 — 1차 결박 경로(`POST :6200/api/tasks/:id/verification`)가 유효할 것으로 예상되며 선행 감사에서 이미 소비된 terminal 상태가 아니다.",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_HnEWmMhR1I61r1TX",
+              "mode": "task",
+              "prompt": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: 03 Static Extraction Implementation\n조직 경로: technology-porting/web-scraping/web-scrape-03-static-implementation\n팀 상시 임무: Scrapling Fetcher를 이용해 정적 페이지를 먼저 구현한다. CSS ::text/::attr 선택자, 명시적 필드, safe redirect, 시간·항목·출력 상한을 사용하고 쿠키·토큰·원문 전체를 저장하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%\n[work_reports] 최근 7일: late=1, missed=4, submitted=3\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "reviewing",
+              "progress": 0,
+              "result_json": null,
+              "response": "# 2026년 8월 8일 오전 업무보고\n\n**팀:** 03 Static Extraction Implementation\n**조직 경로:** technology-porting/web-scraping/web-scrape-03-static-implementation\n**팀 상시 임무:** Scrapling Fetcher를 이용한 정적 페이지 우선 구현 — CSS `::text`/`::attr` 선택자, 명시적 필드 정의, safe redirect 처리, 시간·항목·출력 상한 적용, 쿠키·토큰·원문 전체 미저장 원칙 준수\n\n---\n\n## 1. 오늘 수행한 핵심 업무\n\n금일(2026-08-08 오전) 시점에 개별 태스크 단위의 구체적 완료 내역은 제공된 실데이터에 포함되어 있지 않다. 확인 가능한 것은 최근 7일 누적 집계 수치뿐이며, 이를 팀 상시 임무(정적 페이지 Scrapling Fetcher 구현) 범위의 진행 현황으로 아래와 같이 보고한다.\n\n- 최근 7일 전체 태스크: **264건**\n- 완료: **59건**\n- 실패성(실패로 분류된 항목): **201건**\n- 진행 중: **4건**\n- 완료율: **22.3%**\n\n## 2. 진행 중 이슈\n\n- 최근 7일 기준 완료율이 **22.3%**로 낮고, 실패성 태스크가 **201건**으로 전체의 대다수(약 76.1%)를 차지한다. 실패 원인이 선택자 불일치, safe redirect 정책 위반, 출력 상한 초과 등 어느 유형에 집중되어 있는지는 현재 실데이터에 세부 사유가 없어 판별 불가하다.\n- 진행 중 태스크는 **4건**뿐으로, 264건 중 완료·실패로 종결되지 않고 남아있는 항목이 극소수다. 이는 신규 유입 대비 처리 속도 문제라기보다 대부분이 이미 실패로 종결된 상태임을 시사하나, 원인 로그가 없어 단정할 수 없다.\n- work_reports(업무보고 제출) 현황: 최근 7일간 **지각 1건, 누락(미제출) 4건, 정상 제출 3건**으로, 보고 체계 자체의 이행률도 낮은 편이다.\n\n## 3. 다음 액션\n\n1. 실패성 201건에 대한 원인 분류 데이터(에러 로그/실패 사유 코드) 확보 — 현재는 실패 건수만 있고 사유 breakdown이 없어 원인 진단이 불가능함.\n2. 완료율 22.3%의 저조 원인이 대상 사이트 특성(동적 렌더링 등 정적 Fetcher 부적합 케이스) 때문인지, 구현 결함 때문인지 구분하기 위한 태스크별 상세 데이터 요청.\n3. 업무보고 누락 4건에 대한 후속 확인 — 누락 사유(작업 부재 vs 미보고)를 다음 보고 주기에 파악.\n4. 팀 상시 임무 원칙(CSS 선택자 명시적 필드, safe redirect, 시간·항목·출력 상한, 쿠키·토큰·원문 미저장) 준수 여부를 실패 케이스별로 재점검할 필요.\n\n## 4. 데이터 가용성 및 확인 불가 항목\n\n- **확인 가능**: 최근 7일 태스크 집계(전체/완료/실패성/진행/완료율), 최근 7일 work_reports 제출 현황(지각/누락/제출).\n- **확인 불가**: 금일(8/8 오전) 단위의 개별 태스크 목록 및 상세 내역, 실패 201건의 세부 원인 분류, 진행 중 4건의 구체적 대상, 업무보고 누락 4건의 대상자·사유.\n- 위 미확인 항목은 다음 수집 사이클에서 태스크 단위 로그 및 실패 사유 코드 확보를 통해 보완이 필요하다.\n\n---\n\n## 검증 영수증\n- [변경] 없음 — 코드/파일 수정 없이 마크다운 업무보고 본문만 작성\n- [검증방법] 제공된 [실데이터] 블록의 수치(전체=264, 완료=59, 실패성=201, 진행=4, 완료율=22.3%, late=1, missed=4, submitted=3)를 본문과 1:1 대조 확인 (T1: 프롬프트 내 원본 데이터 직접 대조)\n- [등급] T1 (제공된 실데이터 원문과 본문 수치 직접 비교, 외부 도구 호출 불필요한 순수 서술 작업)\n- [Gap] 100% (요구된 4개 항목 — 오늘 핵심업무 요약/이슈·다음액션/한국어 전용/실데이터만 사용 — 모두 반영, 데이터 없는 항목은 명시적으로 \"확인 불가\"로 표기)\n- [미검증항목] 없음 — 실데이터 외 항목은 모두 \"확인 불가\"로 명시했으며 추가 검증이 필요한 주장 없음\n- [자동재진행] done",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 0,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"workReportId\":\"wr_fbZ8Nl4_eZOMzpYd\",\"subjectKind\":\"team\",\"subjectId\":\"team_web-scrape-03-static-implementation\",\"organizationId\":\"org_web-scraping\",\"teamId\":\"team_web-scrape-03-static-implementation\",\"workflowRunId\":\"wfr_y6Grzylsw6E1I3cz\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_web-scraping\",\"auditPriority\":10,\"requestedProvider\":\"claude-code\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_0_qVsRra8-Y1kGrj\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T11:03:17.927Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+              "created_at": "2026-08-08 00:23:04",
+              "updated_at": "2026-08-09 11:03:17",
+              "completed_at": null,
+              "spawned_by_cli": "work-report-scheduler",
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T00:29:12.048Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_web-scrape-03-static-implementation",
+              "acked_at": "2026-08-08 00:28:37",
+              "last_heartbeat_at": "2026-08-08 00:29:15",
+              "heartbeat_seq": 5,
+              "lease_expires_at": "2026-08-08 00:30:45",
+              "workflow_run_id": "wfr_y6Grzylsw6E1I3cz",
+              "workflow_stage": "implementation",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 23:36:17",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T00:29:12.048Z"
+            }
+          }
+        },
+        "devCopyStatus": "reviewing"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "informational",
+      "anchor": "대상 응답의 마지막 비공백 줄은 `- [자동재진행] done`으로 완결된 문장이며, 잘림 지문 정규식(`/^\\s*[-*]\\s*$/`)에 매치되지 않아 생성 도중 잘리지 않고 완결되었다.",
+      "evidence": {
+        "lastLine": "- [자동재진행] done",
+        "truncationFingerprint": false
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "totals": {
+    "assertions": 8,
+    "assertionsUnadjudicated": 0,
+    "assertionsUpheld": 7,
+    "assertionsContradicted": 1,
+    "requirements": 5,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 7,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

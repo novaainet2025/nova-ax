@@ -1,0 +1,475 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-08-07T19:06:25.234Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "subject-exists-and-reviewing-cross-source: target not met",
+            "directive-subject-correlation-intact: target not met",
+            "missed-work-report-disclosed: target not met",
+            "open-remediation-loops-for-subject: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "ed8c7f023229e7b2888a10235d93b61c4269de800bd38886f54416c60ddd403d",
+    "exitCode": 0,
+    "durationMs": 122,
+    "adjTotals": {
+      "upheld": 12,
+      "contradicted": 0,
+      "unadjudicated": 0,
+      "findings": 6
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 76,
+      "active": 76
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_f00e304a-46ec-4c91-ba21-c378df4dd943",
+        "originalRunId": "vrun_6189bf82-73c9-4c27-b98b-b2f481065b5b",
+        "taskId": "task_Meb5vQmJWBA3JUfm",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-08-delivery-2026",
+        "actorId": "claude-code-audit",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_0f92a962-e0e1-48b0-b568-98f14783b4a2",
+        "createdAt": "2026-08-05T08:20:33.513Z",
+        "updatedAt": "2026-08-05T20:11:02.854Z",
+        "actions": [
+          {
+            "id": "vaction_e8f5dfb3f73b6baed1f3a13bf4abb4ed",
+            "loopId": "vloop_f00e304a-46ec-4c91-ba21-c378df4dd943",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-08-delivery-2026",
+            "institution": "goal",
+            "failure": "req-source-task-retrievable-for-completion is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_877703ad-2e92-47e9-8045-ab9bad02d06b",
+            "loopId": "vloop_f00e304a-46ec-4c91-ba21-c378df4dd943",
+            "iteration": 1,
+            "actorId": "claude-code-audit",
+            "runId": "vrun_0f92a962-e0e1-48b0-b568-98f14783b4a2",
+            "criteria": [
+              {
+                "actionId": "vaction_e8f5dfb3f73b6baed1f3a13bf4abb4ed",
+                "evidenceHashes": [
+                  "4c0a40966e75d3be83b9491c7975854b0aac129e4504afa874364b907fcf6edb",
+                  "6816c8cbd91ded98c1c37cd28b6bb1905ad81114339eb3710341d9859c6dc1c3",
+                  "908b39a296e82c332dcc39a93d2dd5ead9ee2a0e376c15e91fc0ceb8e764f9b1"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T20:11:02.854Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+        "originalRunId": "vrun_3f990549-39cc-46e6-bb81-cf2b859c833c",
+        "taskId": "task_Tax12LpD6fWZZtlY",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-08-delivery-2026",
+        "actorId": "claude-code-audit",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d5779099-d4c6-430c-a13e-585a9d5e0c70",
+        "createdAt": "2026-08-05T07:52:55.498Z",
+        "updatedAt": "2026-08-05T08:09:20.073Z",
+        "actions": [
+          {
+            "id": "vaction_d608bb97aeb1fbac317db05162dfe370",
+            "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-08-delivery-2026",
+            "institution": "goal",
+            "failure": "req-audit-source-task-resolved-not-blocked is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-audit-source-task-resolved-not-blocked is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e1d070296802e6cc3aa27d6933349bb4",
+            "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-08-delivery-2026",
+            "institution": "goal",
+            "failure": "req-current-period-work-report-submitted is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-current-period-work-report-submitted is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_4d4cdf6f-e4f9-46c2-88d3-76c7499f7c2f",
+            "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+            "iteration": 1,
+            "actorId": "claude-code-audit",
+            "runId": "vrun_d5779099-d4c6-430c-a13e-585a9d5e0c70",
+            "criteria": [
+              {
+                "actionId": "vaction_d608bb97aeb1fbac317db05162dfe370",
+                "evidenceHashes": [
+                  "8414c2317f003ae80d10cac831cc5512f6b7b42f66ebc489b94e40563c75f13d",
+                  "6401cae5e390b8c67099cd41e2f30909d8fc00286f0e1d10f88b4af2c7ff67af"
+                ]
+              },
+              {
+                "actionId": "vaction_e1d070296802e6cc3aa27d6933349bb4",
+                "evidenceHashes": [
+                  "6401cae5e390b8c67099cd41e2f30909d8fc00286f0e1d10f88b4af2c7ff67af",
+                  "5b6f7abac58821f76fd7c4565c641e43088055eccdd872a7479617f0232f620b"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T08:09:20.073Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_35549993-309b-494f-92e1-1169ba673d8a",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_5b00735f-a6f2-4a4a-82d0-c1b9dba5d592",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_CzBBcSCtdoGOlRE-",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_5b00735f-a6f2-4a4a-82d0-c1b9dba5d592"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_f00e304a-46ec-4c91-ba21-c378df4dd943",
+        "originalRunId": "vrun_6189bf82-73c9-4c27-b98b-b2f481065b5b",
+        "taskId": "task_Meb5vQmJWBA3JUfm",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-08-delivery-2026",
+        "actorId": "claude-code-audit",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_0f92a962-e0e1-48b0-b568-98f14783b4a2",
+        "createdAt": "2026-08-05T08:20:33.513Z",
+        "updatedAt": "2026-08-05T20:11:02.854Z",
+        "actions": [
+          {
+            "id": "vaction_e8f5dfb3f73b6baed1f3a13bf4abb4ed",
+            "loopId": "vloop_f00e304a-46ec-4c91-ba21-c378df4dd943",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-08-delivery-2026",
+            "institution": "goal",
+            "failure": "req-source-task-retrievable-for-completion is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_877703ad-2e92-47e9-8045-ab9bad02d06b",
+            "loopId": "vloop_f00e304a-46ec-4c91-ba21-c378df4dd943",
+            "iteration": 1,
+            "actorId": "claude-code-audit",
+            "runId": "vrun_0f92a962-e0e1-48b0-b568-98f14783b4a2",
+            "criteria": [
+              {
+                "actionId": "vaction_e8f5dfb3f73b6baed1f3a13bf4abb4ed",
+                "evidenceHashes": [
+                  "4c0a40966e75d3be83b9491c7975854b0aac129e4504afa874364b907fcf6edb",
+                  "6816c8cbd91ded98c1c37cd28b6bb1905ad81114339eb3710341d9859c6dc1c3",
+                  "908b39a296e82c332dcc39a93d2dd5ead9ee2a0e376c15e91fc0ceb8e764f9b1"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T20:11:02.854Z"
+          }
+        ]
+      },
+      {
+        "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+        "originalRunId": "vrun_3f990549-39cc-46e6-bb81-cf2b859c833c",
+        "taskId": "task_Tax12LpD6fWZZtlY",
+        "ownerCompanyId": "org_technology-porting",
+        "ownerTeamId": "team_tech-port-08-delivery-2026",
+        "actorId": "claude-code-audit",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_d5779099-d4c6-430c-a13e-585a9d5e0c70",
+        "createdAt": "2026-08-05T07:52:55.498Z",
+        "updatedAt": "2026-08-05T08:09:20.073Z",
+        "actions": [
+          {
+            "id": "vaction_d608bb97aeb1fbac317db05162dfe370",
+            "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-08-delivery-2026",
+            "institution": "goal",
+            "failure": "req-audit-source-task-resolved-not-blocked is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-audit-source-task-resolved-not-blocked is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e1d070296802e6cc3aa27d6933349bb4",
+            "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+            "iteration": 1,
+            "ownerCompanyId": "org_technology-porting",
+            "ownerTeamId": "team_tech-port-08-delivery-2026",
+            "institution": "goal",
+            "failure": "req-current-period-work-report-submitted is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-current-period-work-report-submitted is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_4d4cdf6f-e4f9-46c2-88d3-76c7499f7c2f",
+            "loopId": "vloop_b945dc6b-f512-4d28-ac00-4aa4fd883ffa",
+            "iteration": 1,
+            "actorId": "claude-code-audit",
+            "runId": "vrun_d5779099-d4c6-430c-a13e-585a9d5e0c70",
+            "criteria": [
+              {
+                "actionId": "vaction_d608bb97aeb1fbac317db05162dfe370",
+                "evidenceHashes": [
+                  "8414c2317f003ae80d10cac831cc5512f6b7b42f66ebc489b94e40563c75f13d",
+                  "6401cae5e390b8c67099cd41e2f30909d8fc00286f0e1d10f88b4af2c7ff67af"
+                ]
+              },
+              {
+                "actionId": "vaction_e1d070296802e6cc3aa27d6933349bb4",
+                "evidenceHashes": [
+                  "6401cae5e390b8c67099cd41e2f30909d8fc00286f0e1d10f88b4af2c7ff67af",
+                  "5b6f7abac58821f76fd7c4565c641e43088055eccdd872a7479617f0232f620b"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-05T08:09:20.073Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 8,
+      "approved": 6,
+      "rejected": 2,
+      "pending": 0,
+      "consumedReceipts": 5,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 2,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 3,
+      "cancelledDirectives": 5,
+      "exhaustedDirectives": 5
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_technology-porting",
+        "teamId": "team_tech-port-08-delivery-2026",
+        "total": 8,
+        "approved": 6,
+        "rejected": 2
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_CzBBcSCtdoGOlRE-",
+    "status": "completed",
+    "completed_at": "2026-08-07 19:06:29",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c",
+      "allowProviderFailover": false,
+      "organizationId": "org_technology-porting",
+      "teamId": "team_tech-port-08-delivery-2026",
+      "workReportId": "wr_hRF-vjilePuuYWpV",
+      "workflowRunId": "wfr_hGIF-jXSp6WkDs88",
+      "workflowStage": "implementation",
+      "modelSelection": "task-type",
+      "modelTaskType": "code",
+      "modelWorkload": "heavy",
+      "modelComplexity": 7,
+      "modelDifficulty": 7,
+      "modelDepth": 5,
+      "modelDemandScore": 7,
+      "modelResolvedProvider": "openclaw",
+      "subjectId": "team_tech-port-08-delivery-2026",
+      "subjectKind": "team",
+      "organizationAuditRequired": true,
+      "companyId": "org_technology-porting",
+      "auditPriority": 10,
+      "requestedProvider": "openclaw",
+      "model": "ollama/qwen3:14b",
+      "promptGate": {
+        "score": 100
+      },
+      "invocationId": "inv_-PiBkb6xZ5KS2xwh",
+      "ncoQueueAttempt": 0,
+      "ncoQueueAttemptAgentId": "openclaw",
+      "attemptedAgents": [
+        "openclaw"
+      ],
+      "ncoQueueOwnerInstanceId": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+      "ncoQueueOwnerEpoch": 1,
+      "ncoQueueOwnerAttempt": 0,
+      "ncoQueueAttemptClaimed": 0,
+      "ncoQueueAttemptFinished": 0,
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-08-07T18:58:49.470Z",
+      "verificationAuditDispatchStatus": "queued",
+      "verificationReceiptId": "vrcpt_5b00735f-a6f2-4a4a-82d0-c1b9dba5d592",
+      "verificationApprovedAt": "2026-08-07T19:06:29.320Z"
+    }
+  }
+}

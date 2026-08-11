@@ -1,0 +1,193 @@
+{
+  "taskId": "task_j-ZnLtgdyXNQRnaC",
+  "companyId": "org_computer-use",
+  "teamId": "team_computer-use-assurance-2026",
+  "actorId": "claude-code-audit",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_computer-use/team_computer-use-assurance-2026/2026-08-08-task_j-ZnLtgdyXNQRnaC-reaudit/audit-report.md",
+    "expectedSha256": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-08-07T22:00:41.105Z",
+      "evidenceHash": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8"
+    }
+  },
+  "measurements": [
+    {
+      "name": "subject-report-assertions-unadjudicated",
+      "unit": "assertions",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "ax-nco-ledger-assertion-adjudicator",
+        "machineProduced": true,
+        "observedAt": "2026-08-07T22:00:41.105Z",
+        "evidenceHash": "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f"
+      }
+    },
+    {
+      "name": "subject-requirements-unadjudicated",
+      "unit": "requirements",
+      "baseline": 6,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "directive-requirement-compliance-probe",
+        "machineProduced": true,
+        "observedAt": "2026-08-07T22:00:41.105Z",
+        "evidenceHash": "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f"
+      }
+    },
+    {
+      "name": "audit-findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 6,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 6,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "artifact-anchor-binding-probe",
+        "machineProduced": true,
+        "observedAt": "2026-08-07T22:00:41.105Z",
+        "evidenceHash": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8"
+      }
+    },
+    {
+      "name": "open-remediation-loops-unrecorded-in-artifact",
+      "unit": "loops",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "remediation-loop-census-probe",
+        "machineProduced": true,
+        "observedAt": "2026-08-07T22:00:41.105Z",
+        "evidenceHash": "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defects",
+      "baseline": 2,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 2,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "bundle-selfcheck-runner",
+        "machineProduced": true,
+        "observedAt": "2026-08-07T22:00:41.105Z",
+        "evidenceHash": "1c0430d8acad3dc8c9baedc28f2e3c2baae64da51fdaac9d5418ed1bcbcf0658"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "computer-use-assurance-completion-gate-purged-subject-audit-suite",
+      "exitCode": 0,
+      "durationMs": 147,
+      "commandHash": "4a4ffcf23b0de00182a8cc67b55c286d72be2243e1a26425b15d7620313a90a8",
+      "outputHash": "f2a8b14512efd466145fc52e4ddda4e1de42b4a4f272f816c8fe9185899ebf80",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-08-07T22:00:41.105Z",
+        "evidenceHash": "f2a8b14512efd466145fc52e4ddda4e1de42b4a4f272f816c8fe9185899ebf80"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "1c0430d8acad3dc8c9baedc28f2e3c2baae64da51fdaac9d5418ed1bcbcf0658",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "bundle-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-08-07T22:00:41.105Z",
+      "evidenceHash": "1c0430d8acad3dc8c9baedc28f2e3c2baae64da51fdaac9d5418ed1bcbcf0658"
+    }
+  },
+  "requirements": [
+    {
+      "id": "every_subject_assertion_adjudicated_against_ground_truth",
+      "satisfied": true,
+      "evidenceHashes": [
+        "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f",
+        "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8"
+      ]
+    },
+    {
+      "id": "every_directive_requirement_adjudicated",
+      "satisfied": true,
+      "evidenceHashes": [
+        "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f",
+        "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8"
+      ]
+    },
+    {
+      "id": "every_finding_recorded_in_published_artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8",
+        "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f"
+      ]
+    },
+    {
+      "id": "every_open_remediation_loop_named_in_published_artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8",
+        "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f"
+      ]
+    },
+    {
+      "id": "evidence_bundle_has_zero_binding_defects",
+      "satisfied": true,
+      "evidenceHashes": [
+        "1c0430d8acad3dc8c9baedc28f2e3c2baae64da51fdaac9d5418ed1bcbcf0658",
+        "70b1b2522e778dbf0f74b89365fa8ff3510d0d50c32d1c1deff152f4ad43d3d8"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-08-07T22:00:41.105Z",
+      "evidenceHash": "150daab3b74617f6d901da0f4fd41aae4e18b93309e478ac2433bd1e4297066f"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "감사 대상은 NCO SQLite 원장의 tasks 행(라이브·개발사본 모두 부재)과 work_reports 행, Nova-AX 원장이고, 이 감사는 그 원장들과 라이브 HTTP 게이트웨이 응답만 읽는 텍스트 보고서다. 대상도 감사도 UI 표면을 렌더링하지 않으며 모든 프로브는 데이터베이스 행·HTTP 응답 본문·파일 바이트만 읽는다.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-08-07T22:00:41.105Z",
+      "evidenceHash": "1c0430d8acad3dc8c9baedc28f2e3c2baae64da51fdaac9d5418ed1bcbcf0658"
+    }
+  }
+}

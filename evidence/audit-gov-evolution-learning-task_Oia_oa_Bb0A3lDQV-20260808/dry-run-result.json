@@ -1,0 +1,184 @@
+{
+  "honest": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "de57fdb6afbd8a5867e2e95905e433a03dad08e703108b08e2bd2854da46183d",
+      "exitCode": 0,
+      "durationMs": 1044,
+      "totals": {
+        "assertions": 10,
+        "assertionsUnadjudicated": 0,
+        "assertionsUpheld": 5,
+        "assertionsContradicted": 5,
+        "requirements": 5,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 10,
+        "findingsUnrecorded": 0,
+        "openLoops": 1,
+        "loopsUnrecorded": 0
+      },
+      "contradictedAssertions": [
+        {
+          "id": "A6",
+          "verdict": "premise_refuted_linked_slot_still_missed"
+        },
+        {
+          "id": "A7",
+          "verdict": "premise_refuted_self_completion_quarantined"
+        },
+        {
+          "id": "A8",
+          "verdict": "premise_refuted_worker_is_this_audit_session"
+        },
+        {
+          "id": "A9",
+          "verdict": "contradicted"
+        },
+        {
+          "id": "A10",
+          "verdict": "premise_refuted_loops_belong_to_other_tasks_or_none_open"
+        }
+      ],
+      "requirementsViolated": [],
+      "openLoops": [
+        {
+          "id": "vloop_556a4fa1-adf5-4976-b63c-598023bf772c",
+          "taskId": "task_7XBvzS34BuAgfXsA",
+          "actor": "nova-ax-gov-evolution-learning-auditor"
+        }
+      ],
+      "liveTaskStatus": "reviewing",
+      "linkedWorkReportSubmitted": false
+    }
+  },
+  "counterfactual": {
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": false,
+        "failures": [
+          "subject-report-assertions-unadjudicated: target not met",
+          "subject-requirements-unadjudicated: target not met",
+          "audit-findings-unrecorded-in-artifact: target not met",
+          "open-remediation-loops-unrecorded-in-artifact: target not met",
+          "evidence-bundle-binding-defects: target not met"
+        ]
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": false,
+        "failures": [
+          "regression guard did not pass",
+          "no measured improvement over baseline"
+        ]
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "de57fdb6afbd8a5867e2e95905e433a03dad08e703108b08e2bd2854da46183d",
+      "exitCode": 0,
+      "durationMs": 186,
+      "totals": {
+        "assertions": 10,
+        "assertionsUnadjudicated": 0,
+        "assertionsUpheld": 5,
+        "assertionsContradicted": 5,
+        "requirements": 5,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 10,
+        "findingsUnrecorded": 0,
+        "openLoops": 1,
+        "loopsUnrecorded": 0
+      },
+      "contradictedAssertions": [
+        {
+          "id": "A6",
+          "verdict": "premise_refuted_linked_slot_still_missed"
+        },
+        {
+          "id": "A7",
+          "verdict": "premise_refuted_self_completion_quarantined"
+        },
+        {
+          "id": "A8",
+          "verdict": "premise_refuted_worker_is_this_audit_session"
+        },
+        {
+          "id": "A9",
+          "verdict": "contradicted"
+        },
+        {
+          "id": "A10",
+          "verdict": "premise_refuted_loops_belong_to_other_tasks_or_none_open"
+        }
+      ],
+      "requirementsViolated": [],
+      "openLoops": [
+        {
+          "id": "vloop_556a4fa1-adf5-4976-b63c-598023bf772c",
+          "taskId": "task_7XBvzS34BuAgfXsA",
+          "actor": "nova-ax-gov-evolution-learning-auditor"
+        }
+      ],
+      "liveTaskStatus": "reviewing",
+      "linkedWorkReportSubmitted": false
+    }
+  },
+  "safeToSubmit": true
+}

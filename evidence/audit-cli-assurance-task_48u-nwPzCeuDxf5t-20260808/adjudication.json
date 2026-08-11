@@ -1,0 +1,638 @@
+{
+  "generatedAt": "2026-08-08T01:36:05.016Z",
+  "subject": {
+    "taskId": "task_48u-nwPzCeuDxf5t",
+    "teamId": "team_cli-assurance-2026",
+    "companyId": "org_nova-cli",
+    "liveTaskExists": false,
+    "liveTaskCount": 0,
+    "devTaskCount": 0
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 404,
+      "body": {
+        "error": "Task not found"
+      }
+    },
+    "workerTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_6hrdAaeLvmuwPC-K",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nova-cli, 범위=team_cli-assurance-2026\n감사 대상 원본 작업=task_48u-nwPzCeuDxf5t\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_48u-nwPzCeuDxf5t/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "claude-code",
+          "delegated_from": null,
+          "status": "running",
+          "progress": 0,
+          "result_json": null,
+          "response": null,
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_48u-nwPzCeuDxf5t\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_nova-cli\",\"subjectKind\":\"team\",\"subjectId\":\"team_cli-assurance-2026\",\"verificationDirectiveId\":\"vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_48u-nwPzCeuDxf5t\",\"teamId\":\"team_cli-assurance-2026\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":null,\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_eSzeDDshmmpvtrlX\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_zxQ6mTCp2z8hfkyJ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+          "created_at": "2026-08-08 01:06:25",
+          "updated_at": "2026-08-08 01:36:00",
+          "completed_at": null,
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T01:36:00.047Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_cli-assurance-2026",
+          "acked_at": "2026-08-08 01:30:13",
+          "last_heartbeat_at": "2026-08-08 01:36:00",
+          "heartbeat_seq": 25,
+          "lease_expires_at": "2026-08-08 01:37:30",
+          "workflow_run_id": "wfr_eSzeDDshmmpvtrlX",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 01:38:00",
+          "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "liveness": "working",
+          "currentStep": "claude-code 응답 생성 중 · 생존신호 #25",
+          "lastActivityAt": "2026-08-08T01:36:00.047Z"
+        }
+      }
+    },
+    "workerIsRunningSelf": true,
+    "subjectActivity": [
+      {
+        "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786152367985",
+        "timestamp": "2026-08-08T01:26:07.985Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786151708034",
+        "timestamp": "2026-08-08T01:15:08.034Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786151103392",
+        "timestamp": "2026-08-08T01:05:03.392Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "a60d0ab4-8aa3-42ac-982f-2b57b91d38ff",
+        "timestamp": "2026-08-08T01:05:03.332Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId"
+      },
+      {
+        "id": "292defc8-6cc9-4415-a1b3-254cdf19fa63",
+        "timestamp": "2026-08-08T01:05:03.277Z",
+        "agent_id": "ollama",
+        "action": "task_chunk",
+        "description": "task:chunk",
+        "result": null
+      },
+      {
+        "id": "79b8b4ba-c2f0-4401-9f3e-2d492a46405f",
+        "timestamp": "2026-08-08T01:04:13.197Z",
+        "agent_id": "ollama",
+        "action": "task_started",
+        "description": "task:started",
+        "result": null
+      },
+      {
+        "id": "1b386940-4c7f-4227-9b39-7d6b96f73924",
+        "timestamp": "2026-08-08T01:04:13.135Z",
+        "agent_id": "ollama",
+        "action": "task_created",
+        "description": "task:created",
+        "result": null
+      }
+    ],
+    "subjectAuditPendingReissues": [
+      {
+        "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786152367985",
+        "timestamp": "2026-08-08T01:26:07.985Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786151708034",
+        "timestamp": "2026-08-08T01:15:08.034Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786151103392",
+        "timestamp": "2026-08-08T01:05:03.392Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+        "result": "verified completion requires receiptId"
+      }
+    ],
+    "mostRecentReissueAt": "2026-08-08T01:26:07.985Z",
+    "selfReportRejection": {
+      "id": "a60d0ab4-8aa3-42ac-982f-2b57b91d38ff",
+      "timestamp": "2026-08-08T01:05:03.332Z",
+      "agent_id": "ollama",
+      "action": "verification_rejected",
+      "description": "task:completed",
+      "result": "verified completion requires companyId, teamId, receiptId"
+    },
+    "directive": {
+      "id": "vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f",
+      "status": "dispatched",
+      "company_id": "org_nova-cli",
+      "team_id": "team_cli-assurance-2026",
+      "subject_task_id": "task_48u-nwPzCeuDxf5t",
+      "attempt_count": 1,
+      "last_error": null,
+      "created_at": "2026-08-08T01:05:03.393Z",
+      "updated_at": "2026-08-08T01:06:25.379Z",
+      "work_report_id": "completion_audit_task_48u-nwPzCeuDxf5t",
+      "task_id": "task_6hrdAaeLvmuwPC-K"
+    },
+    "subjectWorkReportBySource": [],
+    "teamAmSlot": {
+      "id": "wr_giC5eagremfTkq-4",
+      "subject_id": "team_cli-assurance-2026",
+      "report_date": "2026-08-08",
+      "report_slot": "am",
+      "status": "pending",
+      "due_at": "2026-08-08T02:30:00.000Z",
+      "submitted_at": null,
+      "body_len": 0,
+      "source_task_id": null,
+      "redispatch_attempts": 0
+    },
+    "subjectRuns": [],
+    "subjectReceipts": [],
+    "subjectLoops": [],
+    "teamOpenLoops": []
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "라이브 NCO 게이트웨이가 이 대상에 대해 404(task_not_found)를 반환한다",
+      "quotedInResponse": false,
+      "scope": "live_gateway_probe",
+      "verdict": "upheld_live_gateway_returns_404",
+      "groundTruth": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveTaskExists": false,
+        "liveTaskCount": 0
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A2",
+      "claim": "개발 사본 원장에도 이 대상 taskId 행이 0건이다",
+      "quotedInResponse": false,
+      "scope": "dev_copy_ledger",
+      "verdict": "upheld_zero_rows_in_dev_copy",
+      "groundTruth": {
+        "devTaskCount": 0
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A3",
+      "claim": "검증 지시 vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f는 status=dispatched, attempt_count=1인 정상 1차 실행이며, 파견된 워커 작업(task_6hrdAaeLvmuwPC-K)은 라이브 게이트웨이에서 status=running·assigned_to=claude-code로 관측되고 그 프롬프트가 이 대상 taskId를 그대로 포함한다 — 즉 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "quotedInResponse": false,
+      "scope": "directive_and_worker_self_identity",
+      "verdict": "upheld_dispatched_first_attempt_worker_is_this_session",
+      "groundTruth": {
+        "directive": {
+          "id": "vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f",
+          "status": "dispatched",
+          "company_id": "org_nova-cli",
+          "team_id": "team_cli-assurance-2026",
+          "subject_task_id": "task_48u-nwPzCeuDxf5t",
+          "attempt_count": 1,
+          "last_error": null,
+          "created_at": "2026-08-08T01:05:03.393Z",
+          "updated_at": "2026-08-08T01:06:25.379Z",
+          "work_report_id": "completion_audit_task_48u-nwPzCeuDxf5t",
+          "task_id": "task_6hrdAaeLvmuwPC-K"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_6hrdAaeLvmuwPC-K",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nova-cli, 범위=team_cli-assurance-2026\n감사 대상 원본 작업=task_48u-nwPzCeuDxf5t\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_48u-nwPzCeuDxf5t/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_48u-nwPzCeuDxf5t\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_nova-cli\",\"subjectKind\":\"team\",\"subjectId\":\"team_cli-assurance-2026\",\"verificationDirectiveId\":\"vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_48u-nwPzCeuDxf5t\",\"teamId\":\"team_cli-assurance-2026\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":null,\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_eSzeDDshmmpvtrlX\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_zxQ6mTCp2z8hfkyJ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 01:06:25",
+              "updated_at": "2026-08-08 01:36:00",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T01:36:00.047Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_cli-assurance-2026",
+              "acked_at": "2026-08-08 01:30:13",
+              "last_heartbeat_at": "2026-08-08 01:36:00",
+              "heartbeat_seq": 25,
+              "lease_expires_at": "2026-08-08 01:37:30",
+              "workflow_run_id": "wfr_eSzeDDshmmpvtrlX",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 01:38:00",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #25",
+              "lastActivityAt": "2026-08-08T01:36:00.047Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A4",
+      "claim": "지시가 아직 dispatched 상태임에도 Nova-AX activity_log의 격리 재발행 이벤트는 관측 시점까지 약 10분 간격으로 독립적으로 계속 발화하며, 별도로 이 대상의 자체완료 시도(task:completed)는 companyId/teamId/receiptId 누락으로 거부되었다",
+      "quotedInResponse": false,
+      "scope": "quarantine_reissue_ledger",
+      "verdict": "upheld_reissue_and_self_report_rejection_observed",
+      "groundTruth": {
+        "reissueCount": 3,
+        "mostRecentReissueAt": "2026-08-08T01:26:07.985Z",
+        "selfReportRejection": {
+          "id": "a60d0ab4-8aa3-42ac-982f-2b57b91d38ff",
+          "timestamp": "2026-08-08T01:05:03.332Z",
+          "agent_id": "ollama",
+          "action": "verification_rejected",
+          "description": "task:completed",
+          "result": "verified completion requires companyId, teamId, receiptId"
+        }
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A5",
+      "claim": "이 대상 taskId 앞으로 발급된 verification_runs·verification_receipts는 각각 0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "quotedInResponse": false,
+      "scope": "ledger_wide",
+      "verdict": "upheld_zero_prior_runs_and_receipts",
+      "groundTruth": {
+        "subjectRuns": [],
+        "subjectReceipts": []
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A6",
+      "claim": "이 대상 taskId 앞으로 열린 verification_loops 행이 0건이므로, 감사 지시의 반시드 루프 완료 조건은 공집합으로 충족된다",
+      "quotedInResponse": false,
+      "scope": "ledger_wide",
+      "verdict": "upheld_zero_loops_vacuously_satisfied",
+      "groundTruth": {
+        "subjectLoops": []
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A7",
+      "claim": "라이브 work_reports 테이블에 source_task_id가 이 대상인 행이 0건이다",
+      "quotedInResponse": false,
+      "scope": "work_reports_ledger",
+      "verdict": "upheld_zero_work_reports_bound_to_subject",
+      "groundTruth": {
+        "subjectWorkReportBySource": []
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "A8",
+      "claim": "team_cli-assurance-2026 스코프에 이 대상과 무관한 열린(action_required/resubmitted) 반시드 루프도 0건이다",
+      "quotedInResponse": false,
+      "scope": "team_scope_loop_census",
+      "verdict": "upheld_zero_open_team_scope_loops",
+      "groundTruth": {
+        "teamOpenLoops": [],
+        "censusCutoffUtc": "2026-08-08T01:32:01.882Z"
+      },
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Nova-AX 원장이 낸 이 대상에 대한 모든 자체 주장을 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3 에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true (0건이면 공집합으로 충족)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "대상의 영구 삭제 상태가 라이브 원장과 개발 사본 원장 양쪽에서 동일하게 교차 확인되어 있음",
+      "predicate": "A1/A2 verdict 산출 및 해당 finding recordedInArtifact === true (아래 P3 에서 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:36:05.016Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "critical",
+      "anchor": "라이브 NCO 게이트웨이(`GET /api/tasks/task_48u-nwPzCeuDxf5t`)는 404를 반환하고, 라이브 원장 `tasks` 테이블에서 이 taskId 행은 `SELECT COUNT(*)` 기준 0건이다 — 이 대상은 라이브 원장에서 영구 삭제된 상태다",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveTaskExists": false,
+        "liveTaskCount": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "informational",
+      "anchor": "개발 사본 원장(`/Users/nova-ai/project/nco/db/nco.db`)에도 이 taskId 행은 0건이다 — 단순 미동기화가 아니라 두 원장 어디에도 존재하지 않는다",
+      "evidence": {
+        "devTaskCount": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "informational",
+      "anchor": "검증 지시 `vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f`는 `status=dispatched`, `attempt_count=1`인 정상 1차 실행이며(`created_at=2026-08-08T01:05:03.393Z`), 파견된 워커 작업 `task_6hrdAaeLvmuwPC-K`는 라이브 게이트웨이에서 `status=running`·`assigned_to=claude-code`로 관측되고 그 프롬프트가 이 대상 taskId `task_48u-nwPzCeuDxf5t`를 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이므로 \"감사 워커 실패\" 서술은 적용되지 않는다",
+      "evidence": {
+        "directive": {
+          "id": "vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f",
+          "status": "dispatched",
+          "company_id": "org_nova-cli",
+          "team_id": "team_cli-assurance-2026",
+          "subject_task_id": "task_48u-nwPzCeuDxf5t",
+          "attempt_count": 1,
+          "last_error": null,
+          "created_at": "2026-08-08T01:05:03.393Z",
+          "updated_at": "2026-08-08T01:06:25.379Z",
+          "work_report_id": "completion_audit_task_48u-nwPzCeuDxf5t",
+          "task_id": "task_6hrdAaeLvmuwPC-K"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_6hrdAaeLvmuwPC-K",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nova-cli, 범위=team_cli-assurance-2026\n감사 대상 원본 작업=task_48u-nwPzCeuDxf5t\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_48u-nwPzCeuDxf5t/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_48u-nwPzCeuDxf5t\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_nova-cli\",\"subjectKind\":\"team\",\"subjectId\":\"team_cli-assurance-2026\",\"verificationDirectiveId\":\"vdir_56cfd72b-c5fd-42ac-ad67-8ab2bae8856f\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_48u-nwPzCeuDxf5t\",\"teamId\":\"team_cli-assurance-2026\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":null,\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_eSzeDDshmmpvtrlX\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_zxQ6mTCp2z8hfkyJ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 01:06:25",
+              "updated_at": "2026-08-08 01:36:00",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T01:36:00.047Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_cli-assurance-2026",
+              "acked_at": "2026-08-08 01:30:13",
+              "last_heartbeat_at": "2026-08-08 01:36:00",
+              "heartbeat_seq": 25,
+              "lease_expires_at": "2026-08-08 01:37:30",
+              "workflow_run_id": "wfr_eSzeDDshmmpvtrlX",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 01:38:00",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #25",
+              "lastActivityAt": "2026-08-08T01:36:00.047Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "major",
+      "anchor": "지시가 아직 취소되지 않고 `dispatched` 상태임에도 Nova-AX `activity_log`에는 `nco-audit-pending:task_48u-nwPzCeuDxf5t:` 라벨의 격리 재발행 이벤트가 약 10분 간격(01:05:03Z, 01:15:08Z, 01:26:07Z)으로 관측 시점까지 독립적으로 발화하며, 매 건 `result=\"verified completion requires receiptId\"`를 기록한다 — 별도로 이 대상의 자체완료 시도(`action=verification_rejected`, `description=\"task:completed\"`, 01:05:03.332Z)는 `\"verified completion requires companyId, teamId, receiptId\"`로 거부되었다(정확한 재발행 건수는 `evidence.subjectAuditPendingReissues` 참조 — 관측마다 신규 재발행이 추가될 수 있어 앵커에서 건수는 제외한다)",
+      "evidence": {
+        "subjectAuditPendingReissues": [
+          {
+            "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786152367985",
+            "timestamp": "2026-08-08T01:26:07.985Z",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+            "result": "verified completion requires receiptId"
+          },
+          {
+            "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786151708034",
+            "timestamp": "2026-08-08T01:15:08.034Z",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+            "result": "verified completion requires receiptId"
+          },
+          {
+            "id": "nco-audit-pending:task_48u-nwPzCeuDxf5t:1786151103392",
+            "timestamp": "2026-08-08T01:05:03.392Z",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: CLI 독립 검증팀\n조직 경로: nova-cli/cli-qa\n팀 상시 임무: CLI 코어 구현팀과 독립적으로 명령·도구 호출, REST·WebSocket 연동, 타임아웃, 네트워크 장애, 프로바이더 폴백, 빌드 무결성과 핵심 사용자 흐름을 재현 검증한다. 명령 출력과 실패 증거가 없는 완료 주장은 승인하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=17, 완료=0, 실패성=13, 진행=4, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실",
+            "result": "verified completion requires receiptId"
+          }
+        ],
+        "mostRecentReissueAt": "2026-08-08T01:26:07.985Z",
+        "selfReportRejection": {
+          "id": "a60d0ab4-8aa3-42ac-982f-2b57b91d38ff",
+          "timestamp": "2026-08-08T01:05:03.332Z",
+          "agent_id": "ollama",
+          "action": "verification_rejected",
+          "description": "task:completed",
+          "result": "verified completion requires companyId, teamId, receiptId"
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "critical",
+      "anchor": "이 제출 이전 Nova-AX 원장에 이 대상(`task_48u-nwPzCeuDxf5t`) 앞으로 발급된 `verification_runs`·`verification_receipts` 행은 각각 0건·0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "evidence": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "Nova-AX `verification_loops` 테이블에 `task_id=task_48u-nwPzCeuDxf5t`인 행은 0건이다 — 이 대상에 대해 열린 반시드 루프가 한 번도 생성된 적이 없으므로, 감사 지시의 `[검증기준]`(\"열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다\")는 공집합으로 충족된다",
+      "evidence": {
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "informational",
+      "anchor": "라이브 `work_reports` 테이블에 `source_task_id='task_48u-nwPzCeuDxf5t'`인 행은 0건이다 — 이 대상은 삭제되기 전이든 후든 어떤 팀·회사 업무보고 슬롯에도 결박된 적이 없다",
+      "evidence": {
+        "subjectWorkReportBySource": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "marker": "F8",
+      "severity": "informational",
+      "anchor": "관측 시점 기준 `team_cli-assurance-2026` 스코프의 오늘(2026-08-08) 오전 업무보고 슬롯(`wr_giC5eagremfTkq-4`, 마감 02:30Z)은 `status=pending`으로 아직 마감 전이며, `source_task_id`는 비어 있어 이 대상 taskId에 결박되어 있지 않다 — 팀의 보고 슬롯 상태는 이 대상의 삭제와 무관하게 독립적으로 존재한다",
+      "evidence": {
+        "teamAmSlot": {
+          "id": "wr_giC5eagremfTkq-4",
+          "subject_id": "team_cli-assurance-2026",
+          "report_date": "2026-08-08",
+          "report_slot": "am",
+          "status": "pending",
+          "due_at": "2026-08-08T02:30:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": null,
+          "redispatch_attempts": 0
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F9",
+      "marker": "F9",
+      "severity": "informational",
+      "anchor": "관측 시각 기준 `team_cli-assurance-2026` 스코프에 이 대상과 무관한 열린(`action_required`/`resubmitted`) 반시드 루프는 0건이다",
+      "evidence": {
+        "teamOpenLoops": [],
+        "censusCutoffUtc": "2026-08-08T01:32:01.882Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-08T01:32:01.882Z",
+    "loops": [],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 8,
+    "assertionsUnadjudicated": 0,
+    "requirements": 5,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 9,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

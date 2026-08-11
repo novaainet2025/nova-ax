@@ -1,0 +1,859 @@
+{
+  "generatedAt": "2026-08-08T08:12:30.790Z",
+  "subject": {
+    "taskId": "task_9F4dCGDGuJ5UzSga",
+    "teamId": "team_computer-use-assurance-2026",
+    "companyId": "org_computer-use",
+    "actorId": "claude-code-audit",
+    "liveTaskExists": false,
+    "liveTaskCount": 0,
+    "devTaskCount": 0,
+    "deadLetterCount": 0
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 404,
+      "body": {
+        "error": "Task not found"
+      }
+    },
+    "workerTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_gh6GGXz1-fkizRcQ",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_computer-use, 범위=team_computer-use-assurance-2026\n감사 대상 원본 작업=task_9F4dCGDGuJ5UzSga\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_9F4dCGDGuJ5UzSga/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "claude-code",
+          "delegated_from": null,
+          "status": "running",
+          "progress": 0,
+          "result_json": null,
+          "response": null,
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_9F4dCGDGuJ5UzSga\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_computer-use\",\"subjectKind\":\"team\",\"subjectId\":\"team_computer-use-assurance-2026\",\"verificationDirectiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_9F4dCGDGuJ5UzSga\",\"teamId\":\"team_computer-use-assurance-2026\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":null,\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7k5WsAMrBoZZjR2N\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_npHJX2NP1BDrCcDI\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+          "created_at": "2026-08-08 07:48:25",
+          "updated_at": "2026-08-08 08:12:18",
+          "completed_at": null,
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T08:12:18.569Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_computer-use-assurance-2026",
+          "acked_at": "2026-08-08 08:05:43",
+          "last_heartbeat_at": "2026-08-08 08:12:18",
+          "heartbeat_seq": 28,
+          "lease_expires_at": "2026-08-08 08:13:48",
+          "workflow_run_id": "wfr_7k5WsAMrBoZZjR2N",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 08:14:22",
+          "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "liveness": "working",
+          "currentStep": "claude-code 응답 생성 중 · 생존신호 #28",
+          "lastActivityAt": "2026-08-08T08:12:18.569Z"
+        }
+      }
+    },
+    "workerIsRunningSelf": true,
+    "directive": {
+      "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+      "status": "dispatched",
+      "company_id": "org_computer-use",
+      "team_id": "team_computer-use-assurance-2026",
+      "subject_task_id": "task_9F4dCGDGuJ5UzSga",
+      "attempt_count": 20,
+      "last_error": null,
+      "created_at": "2026-08-08T05:39:13.539Z",
+      "updated_at": "2026-08-08T07:48:25.899Z",
+      "dispatched_at": "2026-08-08T07:48:25.899Z",
+      "work_report_id": "completion_audit_task_9F4dCGDGuJ5UzSga",
+      "task_id": "task_gh6GGXz1-fkizRcQ"
+    },
+    "priorWorker": {
+      "id": "task_lB8YS5XhaaBUnYMr",
+      "status": "completed",
+      "assigned_to": "openclaw",
+      "created_at": "2026-08-08 05:42:25",
+      "updated_at": "2026-08-08 06:02:51"
+    },
+    "directiveRequeuedEvents": [
+      {
+        "event_type": "directive_requeued",
+        "created_at": "2026-08-08T06:03:25.747Z",
+        "details_json": "{\"directiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_lB8YS5XhaaBUnYMr\",\"reason\":\"NCO audit task completed without a consumed 6/6 receipt\",\"retryAt\":\"2026-08-08T06:05:25.747Z\"}"
+      }
+    ],
+    "subjectAuditEvents": [
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T05:39:13.463Z",
+        "details_json": "{\"eventId\":\"633ac367-2873-4ffd-92b5-d1858e5428c9\",\"reason\":\"verified completion requires companyId, teamId, receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T05:39:13.539Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786167553538\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":true,\"priority\":10}"
+      },
+      {
+        "event_type": "completion_audit_queued",
+        "created_at": "2026-08-08T05:39:13.539Z",
+        "details_json": "{\"priority\":10,\"reason\":\"verified completion requires receiptId\"}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T05:49:25.050Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786168165049\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:00:24.764Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786168824763\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "directive_requeued",
+        "created_at": "2026-08-08T06:03:25.747Z",
+        "details_json": "{\"directiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_lB8YS5XhaaBUnYMr\",\"reason\":\"NCO audit task completed without a consumed 6/6 receipt\",\"retryAt\":\"2026-08-08T06:05:25.747Z\"}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:11:24.666Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786169484666\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:22:24.546Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786170144545\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:33:24.864Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786170804863\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:44:24.595Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786171464594\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:55:24.687Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786172124686\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:06:24.551Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786172784550\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:17:24.428Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786173444427\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:28:22.521Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786174102520\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:39:22.535Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786174762521\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:49:24.429Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786175364427\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T08:00:24.147Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786176024145\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T08:11:24.016Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786176684015\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      }
+    ],
+    "subjectAuditPendingReissues": [
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T05:39:13.539Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786167553538\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":true,\"priority\":10}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T05:49:25.050Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786168165049\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:00:24.764Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786168824763\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:11:24.666Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786169484666\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:22:24.546Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786170144545\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:33:24.864Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786170804863\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:44:24.595Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786171464594\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T06:55:24.687Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786172124686\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:06:24.551Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786172784550\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:17:24.428Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786173444427\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:28:22.521Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786174102520\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:39:22.535Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786174762521\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T07:49:24.429Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786175364427\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T08:00:24.147Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786176024145\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      },
+      {
+        "event_type": "completion_rejected",
+        "created_at": "2026-08-08T08:11:24.016Z",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786176684015\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+      }
+    ],
+    "mostRecentReissueAt": "2026-08-08T08:11:24.016Z",
+    "subjectWorkReportBySource": [],
+    "teamPmSlot": {
+      "id": "wr_J4E9Ndyhlk6Xh_4l",
+      "subject_id": "team_computer-use-assurance-2026",
+      "report_date": "2026-08-08",
+      "report_slot": "pm",
+      "status": "pending",
+      "due_at": "2026-08-08T09:00:00.000Z",
+      "submitted_at": null,
+      "body_len": 0,
+      "source_task_id": "task_zztoKNsUzVDkqH4C"
+    },
+    "subjectRuns": [],
+    "subjectReceipts": [],
+    "subjectLoops": [],
+    "teamOpenLoops": [
+      {
+        "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+        "task_id": "task_suoWqOpYzPm6zA6M",
+        "source_actor_id": "claude-code-audit",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T23:36:17.335Z",
+        "updated_at": "2026-08-05T23:36:17.335Z",
+        "recordedInArtifact": true
+      }
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "라이브 NCO 게이트웨이가 이 대상에 대해 404(Task not found)를 반환한다",
+      "verdict": "upheld_live_gateway_returns_404",
+      "groundTruth": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveTaskExists": false,
+        "liveTaskCount": 0
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.789Z"
+    },
+    {
+      "id": "A2",
+      "claim": "개발 사본 원장·dead_letter_tasks 모두 이 대상 taskId 행이 0건이다",
+      "verdict": "upheld_zero_rows_in_dev_copy_and_dead_letter",
+      "groundTruth": {
+        "devTaskCount": 0,
+        "deadLetterCount": 0
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A3",
+      "claim": "검증 지시 vdir_7362ae32-056b-499d-890d-838d8d51fa79는 status=dispatched, attempt_count=20이며, 파견된 워커 작업 task_gh6GGXz1-fkizRcQ가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "verdict": "upheld_dispatched_directive_worker_is_this_session",
+      "groundTruth": {
+        "directive": {
+          "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+          "status": "dispatched",
+          "company_id": "org_computer-use",
+          "team_id": "team_computer-use-assurance-2026",
+          "subject_task_id": "task_9F4dCGDGuJ5UzSga",
+          "attempt_count": 20,
+          "last_error": null,
+          "created_at": "2026-08-08T05:39:13.539Z",
+          "updated_at": "2026-08-08T07:48:25.899Z",
+          "dispatched_at": "2026-08-08T07:48:25.899Z",
+          "work_report_id": "completion_audit_task_9F4dCGDGuJ5UzSga",
+          "task_id": "task_gh6GGXz1-fkizRcQ"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_gh6GGXz1-fkizRcQ",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_computer-use, 범위=team_computer-use-assurance-2026\n감사 대상 원본 작업=task_9F4dCGDGuJ5UzSga\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_9F4dCGDGuJ5UzSga/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_9F4dCGDGuJ5UzSga\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_computer-use\",\"subjectKind\":\"team\",\"subjectId\":\"team_computer-use-assurance-2026\",\"verificationDirectiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_9F4dCGDGuJ5UzSga\",\"teamId\":\"team_computer-use-assurance-2026\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":null,\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7k5WsAMrBoZZjR2N\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_npHJX2NP1BDrCcDI\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 07:48:25",
+              "updated_at": "2026-08-08 08:12:18",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T08:12:18.569Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_computer-use-assurance-2026",
+              "acked_at": "2026-08-08 08:05:43",
+              "last_heartbeat_at": "2026-08-08 08:12:18",
+              "heartbeat_seq": 28,
+              "lease_expires_at": "2026-08-08 08:13:48",
+              "workflow_run_id": "wfr_7k5WsAMrBoZZjR2N",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 08:14:22",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #28",
+              "lastActivityAt": "2026-08-08T08:12:18.569Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A4",
+      "claim": "직전 워커 작업 task_lB8YS5XhaaBUnYMr는 6/6 영수증을 소비하지 못한 채 completed로 종료되어 지시가 directive_requeued로 재큐잉됐다",
+      "verdict": "upheld_prior_worker_completed_without_consumed_receipt",
+      "groundTruth": {
+        "priorWorker": {
+          "id": "task_lB8YS5XhaaBUnYMr",
+          "status": "completed",
+          "assigned_to": "openclaw",
+          "created_at": "2026-08-08 05:42:25",
+          "updated_at": "2026-08-08 06:02:51"
+        },
+        "directiveRequeuedEvents": [
+          {
+            "event_type": "directive_requeued",
+            "created_at": "2026-08-08T06:03:25.747Z",
+            "details_json": "{\"directiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_lB8YS5XhaaBUnYMr\",\"reason\":\"NCO audit task completed without a consumed 6/6 receipt\",\"retryAt\":\"2026-08-08T06:05:25.747Z\"}"
+          }
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A5",
+      "claim": "지시가 dispatched로 살아 있는 동안에도 Nova-AX activity_log의 격리 재발행 이벤트는 관측 시점까지 독립적으로 계속 발화한다",
+      "verdict": "upheld_reissue_continues_independent_of_directive_liveness",
+      "groundTruth": {
+        "reissueCount": 15,
+        "mostRecentReissueAt": "2026-08-08T08:11:24.016Z"
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A6",
+      "claim": "이 대상 taskId 앞으로 발급된 verification_runs·verification_receipts는 각각 0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "verdict": "upheld_zero_prior_runs_and_receipts",
+      "groundTruth": {
+        "subjectRuns": [],
+        "subjectReceipts": []
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A7",
+      "claim": "이 대상 taskId 앞으로 열린 verification_loops 행이 0건이므로, 감사 지시의 반시드 루프 완료 조건은 공집합으로 충족된다",
+      "verdict": "upheld_zero_loops_vacuously_satisfied",
+      "groundTruth": {
+        "subjectLoops": []
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A8",
+      "claim": "라이브 work_reports 테이블에 source_task_id가 이 대상인 행이 0건이다",
+      "verdict": "upheld_zero_work_reports_bound_to_subject",
+      "groundTruth": {
+        "subjectWorkReportBySource": []
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "A9",
+      "claim": "team_computer-use-assurance-2026 스코프에 이 대상과 무관한 열린(action_required/resubmitted) 반시드 루프가 1건 존재한다",
+      "verdict": "upheld_one_sibling_scope_open_loop_unrelated_to_subject",
+      "groundTruth": {
+        "teamOpenLoops": [
+          {
+            "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+            "task_id": "task_suoWqOpYzPm6zA6M",
+            "source_actor_id": "claude-code-audit",
+            "status": "action_required",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T23:36:17.335Z",
+            "updated_at": "2026-08-05T23:36:17.335Z",
+            "recordedInArtifact": true
+          }
+        ],
+        "censusCutoffUtc": "2026-08-08T08:10:00.000Z"
+      },
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Nova-AX 원장이 낸 이 대상에 대한 모든 자체 주장을 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3 에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T08:12:30.790Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "critical",
+      "anchor": "라이브 NCO 게이트웨이(`GET /api/tasks/task_9F4dCGDGuJ5UzSga`)는 404 `Task not found`를 반환하고, 라이브 원장 `tasks` 테이블에서 이 taskId 행은 `SELECT COUNT(*)` 기준 0건이다 — 이 대상은 라이브 원장에서 영구 삭제된 상태다",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveTaskExists": false,
+        "liveTaskCount": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "informational",
+      "anchor": "개발 사본 원장(`/Users/nova-ai/project/nco/db/nco.db`)에도 이 taskId 행은 0건이고, `dead_letter_tasks`에도 0건이다 — 단순 미동기화가 아니라 두 원장·데드레터 어디에도 존재하지 않는다",
+      "evidence": {
+        "devTaskCount": 0,
+        "deadLetterCount": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "informational",
+      "anchor": "검증 지시 `vdir_7362ae32-056b-499d-890d-838d8d51fa79`는 `status=dispatched`, `attempt_count=20`, `work_report_id=completion_audit_task_9F4dCGDGuJ5UzSga`이며(`created_at=2026-08-08T05:39:13.539Z`, `dispatched_at=2026-08-08T07:48:25.899Z`), 파견된 워커 작업 `task_gh6GGXz1-fkizRcQ`는 라이브 게이트웨이에서 `status=running`·`assigned_to=claude-code`로 관측되고 그 프롬프트가 이 대상 taskId `task_9F4dCGDGuJ5UzSga`를 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "evidence": {
+        "directive": {
+          "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+          "status": "dispatched",
+          "company_id": "org_computer-use",
+          "team_id": "team_computer-use-assurance-2026",
+          "subject_task_id": "task_9F4dCGDGuJ5UzSga",
+          "attempt_count": 20,
+          "last_error": null,
+          "created_at": "2026-08-08T05:39:13.539Z",
+          "updated_at": "2026-08-08T07:48:25.899Z",
+          "dispatched_at": "2026-08-08T07:48:25.899Z",
+          "work_report_id": "completion_audit_task_9F4dCGDGuJ5UzSga",
+          "task_id": "task_gh6GGXz1-fkizRcQ"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_gh6GGXz1-fkizRcQ",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_computer-use, 범위=team_computer-use-assurance-2026\n감사 대상 원본 작업=task_9F4dCGDGuJ5UzSga\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_9F4dCGDGuJ5UzSga/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_9F4dCGDGuJ5UzSga\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_computer-use\",\"subjectKind\":\"team\",\"subjectId\":\"team_computer-use-assurance-2026\",\"verificationDirectiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_9F4dCGDGuJ5UzSga\",\"teamId\":\"team_computer-use-assurance-2026\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":null,\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7k5WsAMrBoZZjR2N\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_npHJX2NP1BDrCcDI\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 07:48:25",
+              "updated_at": "2026-08-08 08:12:18",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T08:12:18.569Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_computer-use-assurance-2026",
+              "acked_at": "2026-08-08 08:05:43",
+              "last_heartbeat_at": "2026-08-08 08:12:18",
+              "heartbeat_seq": 28,
+              "lease_expires_at": "2026-08-08 08:13:48",
+              "workflow_run_id": "wfr_7k5WsAMrBoZZjR2N",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 08:14:22",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #28",
+              "lastActivityAt": "2026-08-08T08:12:18.569Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "major",
+      "anchor": "직전 파견 워커 `task_lB8YS5XhaaBUnYMr`(`assigned_to=openclaw`, `created_at=2026-08-08 05:42:25`, `updated_at=2026-08-08 06:02:51`, `status=completed`)는 `verification_runs`/`verification_receipts`를 이 대상 앞으로 하나도 남기지 못한 채 종료됐고, Nova-AX는 06:03:25.747Z에 `event_type=directive_requeued`(`details_json.reason=\"NCO audit task completed without a consumed 6/6 receipt\"`, `priorNcoTaskId=task_lB8YS5XhaaBUnYMr`, `retryAt=2026-08-08T06:05:25.747Z`)로 지시를 재큐잉했다 — `attempt_count=20`은 재시도 소진이 아니라 이런 미완주 워커 사이클의 누적이다",
+      "evidence": {
+        "priorWorker": {
+          "id": "task_lB8YS5XhaaBUnYMr",
+          "status": "completed",
+          "assigned_to": "openclaw",
+          "created_at": "2026-08-08 05:42:25",
+          "updated_at": "2026-08-08 06:02:51"
+        },
+        "directiveRequeuedEvents": [
+          {
+            "event_type": "directive_requeued",
+            "created_at": "2026-08-08T06:03:25.747Z",
+            "details_json": "{\"directiveId\":\"vdir_7362ae32-056b-499d-890d-838d8d51fa79\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_lB8YS5XhaaBUnYMr\",\"reason\":\"NCO audit task completed without a consumed 6/6 receipt\",\"retryAt\":\"2026-08-08T06:05:25.747Z\"}"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "major",
+      "anchor": "지시가 `dispatched`로 살아 있는 동안에도 Nova-AX `activity_log`에는 `nco-audit-pending:task_9F4dCGDGuJ5UzSga:` 라벨의 격리 재발행 이벤트가 약 11분 간격(05:49:25.050Z부터 관측 시점 08:00:24.147Z까지)으로 독립적으로 계속 발화하며, 매 건 `event_type=completion_rejected`·`reason=\"verified completion requires receiptId\"`·`directiveQueued=false`를 기록한다(정확한 재발행 건수는 `evidence.subjectAuditPendingReissues` 참조 — 관측마다 신규 재발행이 추가될 수 있어 앵커에서 건수는 제외한다) — 이 감사 지시의 `dispatched` 생존 여부와는 무관한 배경 잡음이다",
+      "evidence": {
+        "subjectAuditPendingReissues": [
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T05:39:13.539Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786167553538\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":true,\"priority\":10}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T05:49:25.050Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786168165049\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T06:00:24.764Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786168824763\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T06:11:24.666Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786169484666\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T06:22:24.546Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786170144545\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T06:33:24.864Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786170804863\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T06:44:24.595Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786171464594\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T06:55:24.687Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786172124686\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T07:06:24.551Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786172784550\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T07:17:24.428Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786173444427\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T07:28:22.521Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786174102520\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T07:39:22.535Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786174762521\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T07:49:24.429Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786175364427\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T08:00:24.147Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786176024145\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          },
+          {
+            "event_type": "completion_rejected",
+            "created_at": "2026-08-08T08:11:24.016Z",
+            "details_json": "{\"eventId\":\"nco-audit-pending:task_9F4dCGDGuJ5UzSga:1786176684015\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}"
+          }
+        ],
+        "mostRecentReissueAt": "2026-08-08T08:11:24.016Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "critical",
+      "anchor": "이 제출 이전 Nova-AX 원장에 이 대상(`task_9F4dCGDGuJ5UzSga`) 앞으로 발급된 `verification_runs`·`verification_receipts` 행은 각각 0건·0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "evidence": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "informational",
+      "anchor": "Nova-AX `verification_loops` 테이블에 `task_id=task_9F4dCGDGuJ5UzSga`인 행은 0건이다 — 이 대상에 대해 열린 반시드 루프가 한 번도 생성된 적이 없으므로, 감사 지시의 `[검증기준]`(\"열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다\")는 공집합으로 충족된다",
+      "evidence": {
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "marker": "F8",
+      "severity": "informational",
+      "anchor": "라이브 `work_reports` 테이블에 `source_task_id='task_9F4dCGDGuJ5UzSga'`인 행은 0건이다 — 이 대상은 삭제되기 전이든 후든 어떤 팀·회사 업무보고 슬롯에도 결박된 적이 없다",
+      "evidence": {
+        "subjectWorkReportBySource": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F9",
+      "marker": "F9",
+      "severity": "informational",
+      "anchor": "관측 시각 기준 `team_computer-use-assurance-2026` 스코프에 이 대상과 무관한 열린(`action_required`/`resubmitted`) 반시드 루프는 1건이다: `vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa`(`task_id=task_suoWqOpYzPm6zA6M`, actor `claude-code-audit`, `created_at=2026-08-05T23:36:17.335Z`) — 이 대상 자신의 루프는 0건이다(F7 참조)",
+      "evidence": {
+        "teamOpenLoops": [
+          {
+            "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+            "task_id": "task_suoWqOpYzPm6zA6M",
+            "source_actor_id": "claude-code-audit",
+            "status": "action_required",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T23:36:17.335Z",
+            "updated_at": "2026-08-05T23:36:17.335Z",
+            "recordedInArtifact": true
+          }
+        ],
+        "censusCutoffUtc": "2026-08-08T08:10:00.000Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F10",
+      "marker": "F10",
+      "severity": "informational",
+      "anchor": "관측 시점 기준 팀 `team_computer-use-assurance-2026`의 오늘(2026-08-08) 오후 업무보고 슬롯(`wr_J4E9Ndyhlk6Xh_4l`, 마감 `2026-08-08T09:00:00.000Z`)은 `status=pending`으로 아직 마감 전이며 `source_task_id=task_zztoKNsUzVDkqH4C`에 결박돼 있다 — 이 대상(`task_9F4dCGDGuJ5UzSga`)과 무관한 별도 슬롯이며, 이 감사는 팀 명의로 업무보고를 대신 제출하지 않는다",
+      "evidence": {
+        "teamPmSlot": {
+          "id": "wr_J4E9Ndyhlk6Xh_4l",
+          "subject_id": "team_computer-use-assurance-2026",
+          "report_date": "2026-08-08",
+          "report_slot": "pm",
+          "status": "pending",
+          "due_at": "2026-08-08T09:00:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": "task_zztoKNsUzVDkqH4C"
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-08T08:10:00.000Z",
+    "loops": [
+      {
+        "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+        "task_id": "task_suoWqOpYzPm6zA6M",
+        "source_actor_id": "claude-code-audit",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T23:36:17.335Z",
+        "updated_at": "2026-08-05T23:36:17.335Z",
+        "recordedInArtifact": true
+      }
+    ],
+    "unrecorded": 0
+  },
+  "subjectDirective": {
+    "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+    "rows": [
+      {
+        "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+        "status": "dispatched",
+        "company_id": "org_computer-use",
+        "team_id": "team_computer-use-assurance-2026",
+        "subject_task_id": "task_9F4dCGDGuJ5UzSga",
+        "attempt_count": 20,
+        "last_error": null,
+        "created_at": "2026-08-08T05:39:13.539Z",
+        "updated_at": "2026-08-08T07:48:25.899Z",
+        "dispatched_at": "2026-08-08T07:48:25.899Z",
+        "work_report_id": "completion_audit_task_9F4dCGDGuJ5UzSga",
+        "task_id": "task_gh6GGXz1-fkizRcQ"
+      }
+    ]
+  },
+  "totals": {
+    "assertions": 9,
+    "assertionsUnadjudicated": 0,
+    "requirements": 4,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 10,
+    "findingsUnrecorded": 0,
+    "openLoops": 1,
+    "loopsUnrecorded": 0
+  }
+}

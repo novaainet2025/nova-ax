@@ -1,0 +1,164 @@
+{
+  "honest": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "484dc82d55bea4d6202e6b3e0f9c7b18d22e1a8ebfc2a3d00bd81672e818337d",
+      "exitCode": 0,
+      "durationMs": 278,
+      "totals": {
+        "assertions": 8,
+        "assertionsUnadjudicated": 0,
+        "assertionsUpheld": 4,
+        "assertionsContradicted": 4,
+        "requirements": 5,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 9,
+        "findingsUnrecorded": 0,
+        "openLoops": 0,
+        "loopsUnrecorded": 0
+      },
+      "contradictedAssertions": [
+        {
+          "id": "A2",
+          "verdict": "premise_refuted_work_report_row_still_missed_with_empty_body"
+        },
+        {
+          "id": "A3",
+          "verdict": "premise_refuted_current_slot_missed"
+        },
+        {
+          "id": "A7",
+          "verdict": "premise_refuted_injected_aggregate_diverges_from_ledger_recount"
+        },
+        {
+          "id": "A8",
+          "verdict": "premise_refuted_injected_aggregate_diverges_from_ledger_recount"
+        }
+      ],
+      "requirementsViolated": [],
+      "openLoops": [],
+      "liveTaskExists": true,
+      "subjectWorkReportStatus": "missed"
+    }
+  },
+  "counterfactual": {
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": false,
+        "failures": [
+          "subject-report-assertions-unadjudicated: target not met",
+          "subject-requirements-unadjudicated: target not met",
+          "audit-findings-unrecorded-in-artifact: target not met",
+          "open-remediation-loops-unrecorded-in-artifact: target not met",
+          "evidence-bundle-binding-defects: target not met"
+        ]
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": false,
+        "failures": [
+          "regression guard did not pass",
+          "no measured improvement over baseline"
+        ]
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "484dc82d55bea4d6202e6b3e0f9c7b18d22e1a8ebfc2a3d00bd81672e818337d",
+      "exitCode": 0,
+      "durationMs": 278,
+      "totals": {
+        "assertions": 8,
+        "assertionsUnadjudicated": 0,
+        "assertionsUpheld": 4,
+        "assertionsContradicted": 4,
+        "requirements": 5,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 9,
+        "findingsUnrecorded": 0,
+        "openLoops": 0,
+        "loopsUnrecorded": 0
+      },
+      "contradictedAssertions": [
+        {
+          "id": "A2",
+          "verdict": "premise_refuted_work_report_row_still_missed_with_empty_body"
+        },
+        {
+          "id": "A3",
+          "verdict": "premise_refuted_current_slot_missed"
+        },
+        {
+          "id": "A7",
+          "verdict": "premise_refuted_injected_aggregate_diverges_from_ledger_recount"
+        },
+        {
+          "id": "A8",
+          "verdict": "premise_refuted_injected_aggregate_diverges_from_ledger_recount"
+        }
+      ],
+      "requirementsViolated": [],
+      "openLoops": [],
+      "liveTaskExists": true,
+      "subjectWorkReportStatus": "missed"
+    }
+  },
+  "safeToSubmit": true
+}

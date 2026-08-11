@@ -1,0 +1,1940 @@
+{
+  "generatedAt": "2026-08-07T16:55:20.901Z",
+  "subject": {
+    "taskId": "task_GSeAJf1EKIlb0aJZ",
+    "teamId": "team_gov-engineering-build",
+    "companyId": "org_nco-engineering",
+    "actorId": "claude-code-audit",
+    "liveRowCount": 1,
+    "liveTaskPresent": true,
+    "subjectStatus": "reviewing",
+    "truncated": false
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_GSeAJf1EKIlb0aJZ",
+          "mode": "task",
+          "prompt": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+          "system_prompt": null,
+          "assigned_to": "openclaw",
+          "delegated_from": null,
+          "status": "reviewing",
+          "progress": 0,
+          "result_json": null,
+          "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\n# 2026년 8월 7일 오후 업무보고  \n**팀**: Build and Automation  \n**조직 경로**: nco-engineering/gov-engineering-build  \n\n---\n\n### 1. 오늘 수행한 핵심 업무  \n- **총 작업 수**: 148건 (최근 7일 기준)  \n- **완료 상태**: 17건 완료 (완료율 11.5%)  \n- **실패 상태**: 131건 실패 (실패율 88.5%)  \n- **진행 중 작업**: 0건  \n- **보고서 상태**: 2건 지연, 5건 누락, 1건 제출 완료  \n\n---\n\n### 2. 진행 중 이슈와 다음 액션  \n**주요 이슈**:  \n- **높은 실패율**: 131건의 실패 작업 중 원인 분석이 미흡하며, 재시도 또는 수정 절차가 필요.  \n- **보고서 누락**: 5건의 누락 및 2건의 지연 보고서로 인해 진행 상황 파악에 어려움 발생.  \n- **진행 중 작업 없음**: 모든 작업이 완료 또는 실패 상태로, 새로운 작업 시작이 지연된 것으로 보임.  \n\n**다음 액션**:  \n- 실패한 131건에 대해 **원인 분석 및 수정 전략 수립** 필요.  \n- **보고서 제출 절차 강화**를 통해 누락 및 지연 방지.  \n- **작업 계획 재검토**를 통해 향후 작업 시작 시점 조율.  \n- **자동화 시스템 점검**으로 실패율 감소를 위한 개선 방안 마련.  \n\n---\n\n### 3. 데이터 가용성 및 추가 수집 요청  \n- 제공된 수치는 **SQLite 재조회** 기반으로, 이전 시도의 실패도 포함되어 있음.  \n- **작업 실패 원인 분석 자료**는 현재 미제공으로, 추가로 수집 필요.  \n- **보고서 누락 사유**에 대한 명확한 설명이 없음. 관련 팀과 협의 후 추가 정보 수집 예정.  \n\n---  \n\n**비고**: 모든 수치는 제공된 실데이터 기반으로 작성하며, 추가 정보 수집을 통해 보고서 정확도를 높이겠습니다.",
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": "task_yvEjkc7wlfdL7GW5",
+          "priority": 0,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"organizationId\":\"org_nco-engineering\",\"teamId\":\"team_gov-engineering-build\",\"workReportId\":\"wr_vG1JfSZHaxBzjTV7\",\"workflowRunId\":\"wfr_N4qKz8kSBCpIbclB\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":6,\"modelDifficulty\":6,\"modelDepth\":4,\"modelDemandScore\":7,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_gov-engineering-build\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-engineering\",\"auditPriority\":10,\"requestedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_t2G6bOiOaRX4LxdK\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-07T16:46:43.419Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+          "created_at": "2026-08-07 11:12:21",
+          "updated_at": "2026-08-07 16:46:43",
+          "completed_at": null,
+          "spawned_by_cli": "work-report-scheduler",
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-07T11:14:01.199Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_gov-engineering-build",
+          "acked_at": "2026-08-07 11:12:41",
+          "last_heartbeat_at": "2026-08-07 11:14:04",
+          "heartbeat_seq": 9,
+          "lease_expires_at": "2026-08-07 11:15:34",
+          "workflow_run_id": "wfr_N4qKz8kSBCpIbclB",
+          "workflow_stage": "implementation",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-07 16:57:14",
+          "queue_executor_instance_id": null,
+          "liveness": "dead",
+          "lastActivityAt": "2026-08-07T11:14:01.199Z"
+        }
+      }
+    },
+    "activityRows": [
+      {
+        "id": "14568ab9-147f-496c-ba43-f201e3cf6ecd",
+        "action": "task_created",
+        "description": "task:created",
+        "result": null,
+        "metadata_json": "{}",
+        "created_at": "2026-08-07 11:12:21"
+      },
+      {
+        "id": "17e7e1a0-a4e2-472d-90e8-e9a1261c47d8",
+        "action": "task_started",
+        "description": "task:started",
+        "result": null,
+        "metadata_json": "{}",
+        "created_at": "2026-08-07 11:12:41"
+      },
+      {
+        "id": "a41ea7cb-46fc-424b-98a9-00e320ddd7d9",
+        "action": "task_chunk",
+        "description": "task:chunk",
+        "result": null,
+        "metadata_json": "{}",
+        "created_at": "2026-08-07 11:14:01"
+      },
+      {
+        "id": "8e90ee54-9950-4343-bb22-3eefd6464d0d",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId",
+        "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:14:04"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101244758",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:14:04"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101868489",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:24:28"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786102468674",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:34:28"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103068929",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:44:28"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103674810",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:54:34"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104274818",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:04:34"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104877865",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:14:37"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786105477899",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:24:37"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106077914",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:34:37"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106736002",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:45:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107336017",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:55:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107938336",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:05:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786108538368",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:15:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109138381",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:25:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109740409",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:35:40"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110340417",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:45:40"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110996421",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:56:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786111596432",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:06:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112196450",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:16:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112798465",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:26:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786113401345",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:36:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114001359",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:46:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114601368",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:56:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115201386",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:06:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115801409",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:16:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786116401429",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:26:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117001439",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:36:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117603226",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:46:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118203348",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:56:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118803362",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:06:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786119403377",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:16:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120003387",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:26:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120603397",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:36:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786121203403",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:46:43"
+      }
+    ],
+    "quarantineEvents": [
+      {
+        "id": "8e90ee54-9950-4343-bb22-3eefd6464d0d",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId",
+        "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:14:04"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101244758",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:14:04"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101868489",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:24:28"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786102468674",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:34:28"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103068929",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:44:28"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103674810",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 11:54:34"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104274818",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:04:34"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104877865",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:14:37"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786105477899",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:24:37"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106077914",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:34:37"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106736002",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:45:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107336017",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 12:55:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107938336",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:05:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786108538368",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:15:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109138381",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:25:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109740409",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:35:40"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110340417",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:45:40"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110996421",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 13:56:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786111596432",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:06:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112196450",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:16:36"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112798465",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:26:38"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786113401345",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:36:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114001359",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:46:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114601368",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 14:56:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115201386",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:06:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115801409",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:16:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786116401429",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:26:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117001439",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:36:41"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117603226",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:46:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118203348",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 15:56:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118803362",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:06:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786119403377",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:16:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120003387",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:26:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120603397",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:36:43"
+      },
+      {
+        "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786121203403",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-07 16:46:43"
+      }
+    ],
+    "directiveRow": {
+      "id": "vdir_cdbe44d8-7114-445f-95a9-f3666f7bccdd",
+      "subject_task_id": "task_GSeAJf1EKIlb0aJZ",
+      "loop_id": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attempt_count": 57,
+      "last_error": null,
+      "dispatched_at": "2026-08-07T16:46:22.871Z",
+      "created_at": "2026-08-07T11:14:04.759Z",
+      "updated_at": "2026-08-07T16:46:22.871Z"
+    },
+    "priorRunsForTask": [],
+    "loopsForTask": [],
+    "teamOpenLoops": [],
+    "teamAndOrgReports": [
+      {
+        "id": "wr_UPacn2McWHs4xK03",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-engineering",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": "2026-08-07T07:07:46.000Z",
+        "source_task_id": "task_qGICfA5wr96HFfcI",
+        "body_len": 2971,
+        "redispatch_attempts": 3
+      },
+      {
+        "id": "wr_vG1JfSZHaxBzjTV7",
+        "subject_kind": "team",
+        "subject_id": "team_gov-engineering-build",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 5
+      },
+      {
+        "id": "wr_4XcTLw85EEGopFku",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-engineering",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 0
+      },
+      {
+        "id": "wr_6AFP_iqQfFRxXYr6",
+        "subject_kind": "team",
+        "subject_id": "team_gov-engineering-build",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 2
+      },
+      {
+        "id": "wr_isM8q9zy0GqD7XCR",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-engineering",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 5
+      },
+      {
+        "id": "wr_zhpz_XEYyEDrbHrF",
+        "subject_kind": "team",
+        "subject_id": "team_gov-engineering-build",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "late",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": "2026-08-06T17:27:02.888Z",
+        "source_task_id": null,
+        "body_len": 1777,
+        "redispatch_attempts": 5
+      },
+      {
+        "id": "wr_P_RHvt6LvdrSKQed",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-engineering",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-06T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 4
+      },
+      {
+        "id": "wr_ANdRQ8kdNIcLeB77",
+        "subject_kind": "team",
+        "subject_id": "team_gov-engineering-build",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-06T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 0
+      }
+    ],
+    "targetSlot": {
+      "id": "wr_vG1JfSZHaxBzjTV7",
+      "subject_id": "team_gov-engineering-build",
+      "report_date": "2026-08-07",
+      "report_slot": "pm",
+      "status": "missed",
+      "due_at": "2026-08-07T09:00:00.000Z",
+      "submitted_at": null,
+      "source_task_id": null,
+      "body_len": 0,
+      "redispatch_attempts": 5
+    },
+    "siblingRow": {
+      "id": "task_g5p3WRvRcU9Ke5cB",
+      "status": "completed",
+      "created_at": "2026-08-07 09:35:21",
+      "completed_at": "2026-08-07 10:47:22",
+      "parent_task_id": "task_710Con407zLrwKWg"
+    },
+    "siblingDirective": {
+      "id": "vdir_3dafab18-9a23-4597-84a3-d6165df37a4d",
+      "subject_task_id": "task_g5p3WRvRcU9Ke5cB",
+      "loop_id": "",
+      "status": "cancelled",
+      "attempt_count": 5,
+      "dispatched_at": "2026-08-07T10:48:21.862Z",
+      "updated_at": "2026-08-07T10:52:21.638Z"
+    }
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "2026-08-07 11:14:04 시점 자기완료 시도/재확인(action=task_completed)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A2",
+      "claim": "2026-08-07 11:14:04 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A3",
+      "claim": "2026-08-07 11:24:28 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A4",
+      "claim": "2026-08-07 11:34:28 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A5",
+      "claim": "2026-08-07 11:44:28 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A6",
+      "claim": "2026-08-07 11:54:34 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A7",
+      "claim": "2026-08-07 12:04:34 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A8",
+      "claim": "2026-08-07 12:14:37 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A9",
+      "claim": "2026-08-07 12:24:37 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A10",
+      "claim": "2026-08-07 12:34:37 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A11",
+      "claim": "2026-08-07 12:45:36 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A12",
+      "claim": "2026-08-07 12:55:36 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A13",
+      "claim": "2026-08-07 13:05:38 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A14",
+      "claim": "2026-08-07 13:15:38 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A15",
+      "claim": "2026-08-07 13:25:38 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A16",
+      "claim": "2026-08-07 13:35:40 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A17",
+      "claim": "2026-08-07 13:45:40 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A18",
+      "claim": "2026-08-07 13:56:36 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A19",
+      "claim": "2026-08-07 14:06:36 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A20",
+      "claim": "2026-08-07 14:16:36 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A21",
+      "claim": "2026-08-07 14:26:38 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A22",
+      "claim": "2026-08-07 14:36:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A23",
+      "claim": "2026-08-07 14:46:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A24",
+      "claim": "2026-08-07 14:56:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A25",
+      "claim": "2026-08-07 15:06:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A26",
+      "claim": "2026-08-07 15:16:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A27",
+      "claim": "2026-08-07 15:26:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A28",
+      "claim": "2026-08-07 15:36:41 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A29",
+      "claim": "2026-08-07 15:46:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A30",
+      "claim": "2026-08-07 15:56:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A31",
+      "claim": "2026-08-07 16:06:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A32",
+      "claim": "2026-08-07 16:16:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A33",
+      "claim": "2026-08-07 16:26:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A34",
+      "claim": "2026-08-07 16:36:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A35",
+      "claim": "2026-08-07 16:46:43 시점 자기완료 시도/재확인(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "대상의 자기완료 주장 전부를 지상 진실(quarantine 사유)과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 confirmed_quarantined",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록 (본 지시 대상 여부와 무관)",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "대상 work_reports 슬롯의 미수신 상태(missed/submitted_at=NULL/source_task_id=NULL)를 findings에 사실대로 명시",
+      "predicate": "targetSlotMissed===true 인 사실이 findings에 존재하고 감사관이 대신 submit 하지 않음",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    },
+    {
+      "id": "REQ-6",
+      "text": "이 감사 지시(vdir_cdbe44d8...)에 loop_id가 없다는 사실(신규 정기 감사, 반시드 아님)을 findings에 명시",
+      "predicate": "directiveRow.loop_id가 falsy이고 findings에 그 사실이 기록",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    },
+    {
+      "id": "REQ-7",
+      "text": "같은 work_reports 슬롯을 목표로 한 형제 태스크(sibling task)의 선행 6/6 결박 사실과, 그 결박이 슬롯을 갱신하지 못해 이 신규 대상이 재파견됐다는 churn 인과관계를 findings에 명시",
+      "predicate": "churnConfirmed===true 인 사실이 findings에 존재",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T16:55:20.901Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "informational",
+      "anchor": "대상 작업 `task_GSeAJf1EKIlb0aJZ`는 라이브 NCO 게이트웨이 원장(`nco.db`)에서 조회 가능하다\n(`GET /api/tasks/task_GSeAJf1EKIlb0aJZ` → 200, `status=\"reviewing\"`). 이 대상은 라이브 원장에 존재한다.",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 200,
+          "taskId": "task_GSeAJf1EKIlb0aJZ",
+          "status": "reviewing"
+        },
+        "liveRowCount": 1
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "major",
+      "anchor": "이 대상은 nco-completion-gate에 의해 자기완료 시도가 2026-08-07 16:50:52 UTC 이전 기준\n**총 35회 격리(quarantine)**됐다: 최초 시도(action=`task_completed`, 사유=`verified\ncompletion requires companyId, teamId, receiptId`) 이후 `nco-audit-pending` 라벨의\n10분 간격 시스템 폴러가 반복 기록(action=`verification_rejected`, 사유=`verified completion\nrequires receiptId`). 전부 receiptId 없이 스스로를 완료로 선언하려 한 시도이거나 그 시도에 대한\n반복 재확인이지 정당한 검증 통과가 아니다.",
+      "evidence": {
+        "quarantineEvents": [
+          {
+            "id": "8e90ee54-9950-4343-bb22-3eefd6464d0d",
+            "action": "verification_rejected",
+            "description": "task:completed",
+            "result": "verified completion requires companyId, teamId, receiptId",
+            "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:14:04"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101244758",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:14:04"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101868489",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:24:28"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786102468674",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:34:28"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103068929",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:44:28"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103674810",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:54:34"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104274818",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:04:34"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104877865",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:14:37"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786105477899",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:24:37"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106077914",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:34:37"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106736002",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:45:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107336017",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:55:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107938336",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:05:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786108538368",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:15:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109138381",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:25:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109740409",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:35:40"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110340417",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:45:40"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110996421",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:56:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786111596432",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:06:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112196450",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:16:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112798465",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:26:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786113401345",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:36:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114001359",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:46:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114601368",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:56:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115201386",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:06:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115801409",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:16:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786116401429",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:26:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117001439",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:36:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117603226",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:46:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118203348",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:56:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118803362",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:06:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786119403377",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:16:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120003387",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:26:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120603397",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:36:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786121203403",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:46:43"
+          }
+        ],
+        "activityRows": [
+          {
+            "id": "14568ab9-147f-496c-ba43-f201e3cf6ecd",
+            "action": "task_created",
+            "description": "task:created",
+            "result": null,
+            "metadata_json": "{}",
+            "created_at": "2026-08-07 11:12:21"
+          },
+          {
+            "id": "17e7e1a0-a4e2-472d-90e8-e9a1261c47d8",
+            "action": "task_started",
+            "description": "task:started",
+            "result": null,
+            "metadata_json": "{}",
+            "created_at": "2026-08-07 11:12:41"
+          },
+          {
+            "id": "a41ea7cb-46fc-424b-98a9-00e320ddd7d9",
+            "action": "task_chunk",
+            "description": "task:chunk",
+            "result": null,
+            "metadata_json": "{}",
+            "created_at": "2026-08-07 11:14:01"
+          },
+          {
+            "id": "8e90ee54-9950-4343-bb22-3eefd6464d0d",
+            "action": "verification_rejected",
+            "description": "task:completed",
+            "result": "verified completion requires companyId, teamId, receiptId",
+            "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:14:04"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101244758",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:14:04"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786101868489",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:24:28"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786102468674",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:34:28"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103068929",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:44:28"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786103674810",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 11:54:34"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104274818",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:04:34"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786104877865",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:14:37"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786105477899",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:24:37"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106077914",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:34:37"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786106736002",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:45:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107336017",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 12:55:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786107938336",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:05:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786108538368",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:15:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109138381",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:25:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786109740409",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:35:40"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110340417",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:45:40"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786110996421",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 13:56:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786111596432",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:06:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112196450",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:16:36"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786112798465",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:26:38"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786113401345",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:36:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114001359",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:46:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786114601368",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 14:56:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115201386",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:06:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786115801409",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:16:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786116401429",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:26:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117001439",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:36:41"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786117603226",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:46:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118203348",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 15:56:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786118803362",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:06:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786119403377",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:16:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120003387",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:26:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786120603397",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:36:43"
+          },
+          {
+            "id": "nco-audit-pending:task_GSeAJf1EKIlb0aJZ:1786121203403",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Build and Automation\n조직 경로: nco-engineering/gov-engineering-build\n팀 상시 임무: 승인된 범위만 최소 변경으로 구현하고 테스트·자동화·마이그레이션·롤백 절차를 함께 만든다. 자기 변경을 최종 승인하지 않으며 planned paths 밖의 사용자 변경을 덮어쓰거나 파괴적 복구 명령을 사용하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=148, 완료=17, 실패성=131, 진행=0, 완료율=11.5%\n[work_reports] 최근 7일: late=2, missed=5, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1.",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-07 16:46:43"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "informational",
+      "anchor": "이 대상에 대한 감사 지시는 `vdir_cdbe44d8-7114-445f-95a9-f3666f7bccdd`\n착수 시점 관측 기준(type=`audit_required`, status=`dispatched`,\n`attempt_count=57`)이다. 이 지시에는 `loop_id`가 없다 — 즉 이 감사는\n반시드 루프 교정이 아니라 **신규 정기 감사**다.",
+      "evidence": {
+        "directiveRow": {
+          "id": "vdir_cdbe44d8-7114-445f-95a9-f3666f7bccdd",
+          "subject_task_id": "task_GSeAJf1EKIlb0aJZ",
+          "loop_id": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "attempt_count": 57,
+          "last_error": null,
+          "dispatched_at": "2026-08-07T16:46:22.871Z",
+          "created_at": "2026-08-07T11:14:04.759Z",
+          "updated_at": "2026-08-07T16:46:22.871Z"
+        },
+        "priorRunsForTask": [],
+        "loopsForTask": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "major",
+      "anchor": "이 대상이 목표로 하는 `work_reports` 슬롯(`team_gov-engineering-build`,\n`report_date=2026-08-07`, `report_slot=pm`, id=`wr_vG1JfSZHaxBzjTV7`)은 조회 시점\n(2026-08-07T16:50:52.000Z) 기준 `status=missed`이며 `due_at=2026-08-07T09:00:00.000Z`로 이미\n마감이 지났고, `submitted_at`과 `source_task_id`가 모두 비어 있으며 `redispatch_attempts=5`이다.\n즉 대상 태스크는 `tasks.response`에 완결된 한국어 보고 본문을 작성했지만, 그 산출물은\n`work_reports` 원장으로 연결·제출되지 않았다 — 업무보고 의무는 미수신 상태다. 이 감사는 그\n팀 명의로 대신 제출하지 않는다.",
+      "evidence": {
+        "targetSlot": {
+          "id": "wr_vG1JfSZHaxBzjTV7",
+          "subject_id": "team_gov-engineering-build",
+          "report_date": "2026-08-07",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-07T09:00:00.000Z",
+          "submitted_at": null,
+          "source_task_id": null,
+          "body_len": 0,
+          "redispatch_attempts": 5
+        },
+        "targetSlotMissed": true,
+        "truncated": false,
+        "subjectStatus": "reviewing"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "이 스코프의 최근 마감(due_at≤조회시점) 업무보고 슬롯 현황: 팀\n`team_gov-engineering-build` 2026-08-07 AM(`status=missed`)·PM(`status=missed`, F4);\n조직 `org_nco-engineering` 2026-08-07 AM(`status=missed`)·PM(`wr_UPacn2McWHs4xK03`,\n`status=submitted`, `submitted_at=2026-08-07T07:07:46.000Z`, `source_task_id=task_qGICfA5wr96HFfcI`,\n`body_len=2971`). 조직 단위 PM 보고는 수신됐고 팀 단위 PM 보고(F4의 대상)는 미수신이다 —\n두 스코프의 상태가 서로 다르므로 뭉뚱그려 보고하지 않는다.",
+      "evidence": {
+        "teamMostRecent": {
+          "id": "wr_vG1JfSZHaxBzjTV7",
+          "subject_kind": "team",
+          "subject_id": "team_gov-engineering-build",
+          "report_date": "2026-08-07",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-07T09:00:00.000Z",
+          "submitted_at": null,
+          "source_task_id": null,
+          "body_len": 0,
+          "redispatch_attempts": 5
+        },
+        "orgMostRecent": {
+          "id": "wr_UPacn2McWHs4xK03",
+          "subject_kind": "organization",
+          "subject_id": "org_nco-engineering",
+          "report_date": "2026-08-07",
+          "report_slot": "pm",
+          "status": "submitted",
+          "due_at": "2026-08-07T09:00:00.000Z",
+          "submitted_at": "2026-08-07T07:07:46.000Z",
+          "source_task_id": "task_qGICfA5wr96HFfcI",
+          "body_len": 2971,
+          "redispatch_attempts": 3
+        },
+        "teamMostRecentReceived": false,
+        "orgMostRecentReceived": true,
+        "teamAndOrgReports": [
+          {
+            "id": "wr_UPacn2McWHs4xK03",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-engineering",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "submitted",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": "2026-08-07T07:07:46.000Z",
+            "source_task_id": "task_qGICfA5wr96HFfcI",
+            "body_len": 2971,
+            "redispatch_attempts": 3
+          },
+          {
+            "id": "wr_vG1JfSZHaxBzjTV7",
+            "subject_kind": "team",
+            "subject_id": "team_gov-engineering-build",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "missed",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 5
+          },
+          {
+            "id": "wr_4XcTLw85EEGopFku",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-engineering",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 0
+          },
+          {
+            "id": "wr_6AFP_iqQfFRxXYr6",
+            "subject_kind": "team",
+            "subject_id": "team_gov-engineering-build",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 2
+          },
+          {
+            "id": "wr_isM8q9zy0GqD7XCR",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-engineering",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "missed",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 5
+          },
+          {
+            "id": "wr_zhpz_XEYyEDrbHrF",
+            "subject_kind": "team",
+            "subject_id": "team_gov-engineering-build",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "late",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": "2026-08-06T17:27:02.888Z",
+            "source_task_id": null,
+            "body_len": 1777,
+            "redispatch_attempts": 5
+          },
+          {
+            "id": "wr_P_RHvt6LvdrSKQed",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-engineering",
+            "report_date": "2026-08-06",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-06T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 4
+          },
+          {
+            "id": "wr_ANdRQ8kdNIcLeB77",
+            "subject_kind": "team",
+            "subject_id": "team_gov-engineering-build",
+            "report_date": "2026-08-06",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-06T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 0
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "이 감사 지시에는 열린 반시드 루프(`loop_id`)가 없다(F3). 팀 스코프 전체를 조회 시점\n(2026-08-07T16:50:52.000Z) 기준 `status IN ('action_required','resubmitted')`으로 조사한 결과\n열린 반시드 루프는 **0건**이다 — 팀 스코프에 잔여 반시드 루프가 없어 이 조건(검증기준 2문)은\n공집합으로 충족된다.",
+      "evidence": {
+        "teamOpenLoops": [],
+        "censusCutoffUtc": "2026-08-07T16:50:52.000Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "major",
+      "anchor": "이 대상은 같은 `work_reports` 슬롯(`wr_vG1JfSZHaxBzjTV7`)을 목표로 한 형제 태스크\n`task_g5p3WRvRcU9Ke5cB`의 재파견이다. 그 형제 태스크는 이전 감사에서 이미 6/6 승인·결박됐다\n(`receiptId=vrcpt_14271f55-17c8-4e00-8fdc-35fe77ea3275`, `completed_at=2026-08-07 10:47:22`,\n지시 `vdir_3dafab18...`는 현재 `status=cancelled`). 그러나 그 결박은\n`work_reports` 원장을 갱신하지 못했고([[project_ax_verification_bind_never_touches_work_reports]]),\n결박 약 25분 뒤(`2026-08-07T11:12:21Z`) work-report-scheduler가 여전히 미수신인 같은 슬롯에\n대해 이 신규 대상 `task_GSeAJf1EKIlb0aJZ`를 다시 파견했다. 이는\n[[project_ax_completion_bridge_churn_distinct_from_audit_run_churn]]이 기록한 패턴의 실측\n재확인이며, 이 신규 대상은 이전 감사의 중복이 아니라 그 결박으로도 해소되지 않은 잔여\n업무보고 의무에서 파생된 독립적으로 새 행이다.",
+      "evidence": {
+        "siblingRow": {
+          "id": "task_g5p3WRvRcU9Ke5cB",
+          "status": "completed",
+          "created_at": "2026-08-07 09:35:21",
+          "completed_at": "2026-08-07 10:47:22",
+          "parent_task_id": "task_710Con407zLrwKWg"
+        },
+        "siblingDirective": {
+          "id": "vdir_3dafab18-9a23-4597-84a3-d6165df37a4d",
+          "subject_task_id": "task_g5p3WRvRcU9Ke5cB",
+          "loop_id": "",
+          "status": "cancelled",
+          "attempt_count": 5,
+          "dispatched_at": "2026-08-07T10:48:21.862Z",
+          "updated_at": "2026-08-07T10:52:21.638Z"
+        },
+        "siblingReceiptId": "vrcpt_14271f55-17c8-4e00-8fdc-35fe77ea3275",
+        "siblingBoundAt": "2026-08-07T10:47:22.000Z",
+        "churnConfirmed": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-07T16:50:52.000Z",
+    "loops": [],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 35,
+    "assertionsUnadjudicated": 0,
+    "requirements": 7,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 7,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

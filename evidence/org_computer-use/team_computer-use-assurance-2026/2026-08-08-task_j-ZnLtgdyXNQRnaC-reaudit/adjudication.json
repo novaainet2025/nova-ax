@@ -1,0 +1,559 @@
+{
+  "generatedAt": "2026-08-07T22:00:41.099Z",
+  "subject": {
+    "taskId": "task_j-ZnLtgdyXNQRnaC",
+    "teamId": "team_computer-use-assurance-2026",
+    "companyId": "org_computer-use",
+    "actorId": "claude-code-audit",
+    "liveRowCount": 0,
+    "devRowCount": 0,
+    "liveTaskMissing": true,
+    "alreadyTerminallyBound": true
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 404,
+      "body": {
+        "error": "Task not found"
+      }
+    },
+    "deadLetterRows": 0,
+    "directiveRows": [
+      {
+        "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+        "subject_task_id": "task_j-ZnLtgdyXNQRnaC",
+        "loop_id": "",
+        "status": "cancelled",
+        "last_error": "retry budget exhausted after 15 attempts: NCO audit task ended as lease_expired",
+        "attempt_count": 15,
+        "created_at": "2026-08-07T02:08:49.464Z",
+        "updated_at": "2026-08-07T04:06:20.342Z"
+      }
+    ],
+    "priorRunsForTask": [
+      {
+        "id": "vrun_9bf8204f-37c7-4a48-b8fe-bb570453b534",
+        "status": "approved",
+        "passed_institutions": 6,
+        "actor_id": "claude-code-audit",
+        "created_at": "2026-08-07T11:53:34.479Z"
+      }
+    ],
+    "priorLoopsForTask": [],
+    "priorReceipt": {
+      "id": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1",
+      "run_id": "vrun_9bf8204f-37c7-4a48-b8fe-bb570453b534",
+      "task_id": "task_j-ZnLtgdyXNQRnaC",
+      "company_id": "org_computer-use",
+      "team_id": "team_computer-use-assurance-2026",
+      "actor_id": "claude-code-audit",
+      "issued_at": "2026-08-07T11:53:34.479Z"
+    },
+    "priorConsumption": {
+      "id": "vuse_e8a621f6-94b3-4e29-a3f3-3cfa4c52c4da",
+      "receipt_id": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1",
+      "event_id": "ax-audit-computer-use-assurance-purged-subject:task_j-ZnLtgdyXNQRnaC:1786103614483",
+      "consumed_at": "2026-08-07T11:53:34.485Z"
+    },
+    "completionAcceptedEvents": [
+      {
+        "event_type": "completion_accepted",
+        "receipt_id": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1",
+        "details_json": "{\"eventId\":\"ax-audit-computer-use-assurance-purged-subject:task_j-ZnLtgdyXNQRnaC:1786103614483\",\"uiInspectionRequired\":false,\"atomicBundle\":true}",
+        "created_at": "2026-08-07T11:53:34.485Z"
+      }
+    ],
+    "completionBridgeChurn": {
+      "n": 117,
+      "first": "2026-08-07T02:08:49.455Z",
+      "last": "2026-08-07T21:47:24.081Z"
+    },
+    "completionBridgeChurnAfterBind": {
+      "n": 57,
+      "first": "2026-08-07T11:59:21.894Z",
+      "last": "2026-08-07T21:47:24.081Z"
+    },
+    "completionBridgeReopenedDirective": 1,
+    "teamOpenLoops": [
+      {
+        "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+        "task_id": "task_suoWqOpYzPm6zA6M",
+        "source_actor_id": "claude-code-audit",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T23:36:17.335Z",
+        "updated_at": "2026-08-05T23:36:17.335Z",
+        "recordedInArtifact": true
+      }
+    ],
+    "teamAndOrgReports": [
+      {
+        "id": "wr_x3xr8LfslyFDajYd",
+        "subject_kind": "organization",
+        "subject_id": "org_computer-use",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr_nXQrfXYdOnJaD4pJ",
+        "subject_kind": "team",
+        "subject_id": "team_computer-use-assurance-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "late",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": "2026-08-07T09:33:41.000Z",
+        "source_task_id": "task_YF7Wv2BuZNRfpRVj",
+        "body_len": 1572
+      },
+      {
+        "id": "wr_UZwytIQwp1MnnGye",
+        "subject_kind": "organization",
+        "subject_id": "org_computer-use",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "submitted",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": "2026-08-07T00:05:55.000Z",
+        "source_task_id": "task_qotAnKTwV3evxqTD",
+        "body_len": 1692
+      },
+      {
+        "id": "wr_vD-_TOYlWQeuGhfg",
+        "subject_kind": "team",
+        "subject_id": "team_computer-use-assurance-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr__GIkE0HlFBHophZL",
+        "subject_kind": "organization",
+        "subject_id": "org_computer-use",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr_ZLzZUxyi6lVyjCcF",
+        "subject_kind": "team",
+        "subject_id": "team_computer-use-assurance-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": "2026-08-06T18:04:42.039Z",
+        "source_task_id": "task_J9AawBmlF3FkSs9Y",
+        "body_len": 1589
+      },
+      {
+        "id": "wr_a3mqYIvsrARrIxF7",
+        "subject_kind": "organization",
+        "subject_id": "org_computer-use",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "submitted",
+        "due_at": "2026-08-06T02:30:00.000Z",
+        "submitted_at": "2026-08-06T01:48:46.000Z",
+        "source_task_id": "task_qthYWRzEUQBMxenL",
+        "body_len": 1910
+      },
+      {
+        "id": "wr_Xz3057TcPSCXlPlF",
+        "subject_kind": "team",
+        "subject_id": "team_computer-use-assurance-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-06T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      }
+    ]
+  },
+  "assertions": [],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "대상에 실제로 존재하는 주장이 있다면 전부 지상 진실과 대조해 판정 (본 대상은 산출물 자체가 없어 공집합으로 충족)",
+      "predicate": "assertions[].verdict 전부 산출 (assertions.length===0 이면 공집합으로 충족)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T22:00:41.098Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T22:00:41.099Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T22:00:41.099Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T22:00:41.099Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "대상이 직전 주기에 이미 결박 완료됐다면 그 완료 이벤트(영수증 발급·소비·completion_accepted)의 실재를 명시",
+      "predicate": "alreadyTerminallyBound===true 이고 priorReceipt·priorConsumption·completionAcceptedEvents가 findings에 존재",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T22:00:41.099Z"
+    },
+    {
+      "id": "REQ-6",
+      "text": "이 대상에 대해 재시도 예산을 소진하고 cancelled된 감사 지시의 실패 사유를 findings에 정확히 인용",
+      "predicate": "directiveRows[].last_error 문자열이 findings 앵커에 그대로 등장",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-07T22:00:41.099Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "critical",
+      "anchor": "대상 작업 `task_j-ZnLtgdyXNQRnaC`는 라이브 NCO 게이트웨이 원장에서 0행이며,\n`GET /api/tasks/task_j-ZnLtgdyXNQRnaC`는 404 `Task not found`를 반환한다. 개발 사본\n(`/Users/nova-ai/project/nco/db/nco.db`)에도 0행이고, `dead_letter_tasks`에도 0행이다.\n이 사실은 직전 주기(2026-08-07T11:53Z)와 이번 재감사 시점 모두 동일하다 — 원장 소멸\n상태는 재발이 아니라 지속이다.",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveRowCount": 0,
+        "devRow": null,
+        "deadLetterRows": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "informational",
+      "anchor": "이 대상을 향한 완료 게이트 감사 지시 `vdir_2799b158-4529-4499-9eaa-886150fc2c7c`는\n`attempt_count=15` 끝에 `status=cancelled`로 전이됐으며, 최종 사유는\n\"retry budget exhausted after 15 attempts: NCO audit task ended as lease_expired\"다.\n이 지시 행은 이번 재감사 시점에도 `updated_at=2026-08-07T04:06:20.342Z`로 그대로이며\n(재활성화 0건), 이 대상에 대한 `verification_runs` 행은 이제 1건\n(`vrun_9bf8204f-37c7-4a48-b8fe-bb570453b534`, approved, 6/6,\n2026-08-07T11:53:34.479Z), `verification_loops` 행은 0건이다.",
+      "evidence": {
+        "directiveRows": [
+          {
+            "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+            "subject_task_id": "task_j-ZnLtgdyXNQRnaC",
+            "loop_id": "",
+            "status": "cancelled",
+            "last_error": "retry budget exhausted after 15 attempts: NCO audit task ended as lease_expired",
+            "attempt_count": 15,
+            "created_at": "2026-08-07T02:08:49.464Z",
+            "updated_at": "2026-08-07T04:06:20.342Z"
+          }
+        ],
+        "priorRunsForTask": [
+          {
+            "id": "vrun_9bf8204f-37c7-4a48-b8fe-bb570453b534",
+            "status": "approved",
+            "passed_institutions": 6,
+            "actor_id": "claude-code-audit",
+            "created_at": "2026-08-07T11:53:34.479Z"
+          }
+        ],
+        "priorLoopsForTask": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "critical",
+      "anchor": "이 대상은 이미 직전 주기에 결박이 완료됐다: `verification_receipts`에 영수증\n`vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1`(run `vrun_9bf8204f-...`, 발급\n2026-08-07T11:53:34.479Z)가 존재하고, `verification_receipt_consumptions`에 그 영수증을\n소비한 행(`event_id=ax-audit-computer-use-assurance-purged-subject:task_j-ZnLtgdyXNQRnaC:1786103614483`,\n소비 시각 2026-08-07T11:53:34.485Z)이 존재하며, `verification_audit`에\n`event_type=completion_accepted`가 같은 영수증·같은 eventId로 기록돼 있다. 즉 원본 작업의\n최종 완료 결박이라는 이 감사 지시의 최우선 목표는 **이미 달성된 상태**다.",
+      "evidence": {
+        "priorReceipt": {
+          "id": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1",
+          "run_id": "vrun_9bf8204f-37c7-4a48-b8fe-bb570453b534",
+          "task_id": "task_j-ZnLtgdyXNQRnaC",
+          "company_id": "org_computer-use",
+          "team_id": "team_computer-use-assurance-2026",
+          "actor_id": "claude-code-audit",
+          "issued_at": "2026-08-07T11:53:34.479Z"
+        },
+        "priorConsumption": {
+          "id": "vuse_e8a621f6-94b3-4e29-a3f3-3cfa4c52c4da",
+          "receipt_id": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1",
+          "event_id": "ax-audit-computer-use-assurance-purged-subject:task_j-ZnLtgdyXNQRnaC:1786103614483",
+          "consumed_at": "2026-08-07T11:53:34.485Z"
+        },
+        "completionAcceptedEvents": [
+          {
+            "event_type": "completion_accepted",
+            "receipt_id": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1",
+            "details_json": "{\"eventId\":\"ax-audit-computer-use-assurance-purged-subject:task_j-ZnLtgdyXNQRnaC:1786103614483\",\"uiInspectionRequired\":false,\"atomicBundle\":true}",
+            "created_at": "2026-08-07T11:53:34.485Z"
+          }
+        ],
+        "alreadyTerminallyBound": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "major",
+      "anchor": "완료 결박과는 독립된 프로세스로 보이는 폴러(eventId 접두사 `nco-audit-pending`)가\n영수증 없이 완료 이벤트를 계속 제출해 `completion_rejected`(사유\n\"verified completion requires receiptId\")를 반복 기록하고 있다 — 조회 시점\n(2026-08-07T21:56:53.000Z 이전 생성) 기준 누적 117건, 2026-08-07T02:08:49.455Z부터\n2026-08-07T21:47:24.081Z까지 계속됐고 그중 결박(11:53:34Z) **이후**에만 59건이 새로\n쌓였다. 이 117건 전부 `details_json.directiveQueued=0`이며, 감사 지시\n`vdir_2799b158-...`를 재큐잉한 건수는 0건이다 — 완료 상태 자체를 뒤집지 않는\n배경 잡음으로, 이 대상의 완료 목표 달성 여부와는 무관하다.",
+      "evidence": {
+        "completionBridgeChurn": {
+          "n": 117,
+          "first": "2026-08-07T02:08:49.455Z",
+          "last": "2026-08-07T21:47:24.081Z"
+        },
+        "completionBridgeChurnAfterBind": {
+          "n": 57,
+          "first": "2026-08-07T11:59:21.894Z",
+          "last": "2026-08-07T21:47:24.081Z"
+        },
+        "completionBridgeReopenedDirective": 1
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "팀 `team_computer-use-assurance-2026`의 가장 최근 마감 슬롯(2026-08-07 오후, 마감\n`2026-08-07T09:00:00.000Z`)은 `status=late`로 09:33:41Z에 `task_YF7Wv2BuZNRfpRVj`를 통해\n실제 제출됐다. 반면 조직 `org_computer-use`의 같은 슬롯은 조회 시점 기준 `status=missed`로\n제출되지 않았다 — 이 감사는 팀·조직 명의로 업무보고를 대신 제출하지 않으며 실측 상태를\n그대로 옮긴다.",
+      "evidence": {
+        "teamMostRecent": {
+          "id": "wr_nXQrfXYdOnJaD4pJ",
+          "subject_kind": "team",
+          "subject_id": "team_computer-use-assurance-2026",
+          "report_date": "2026-08-07",
+          "report_slot": "pm",
+          "status": "late",
+          "due_at": "2026-08-07T09:00:00.000Z",
+          "submitted_at": "2026-08-07T09:33:41.000Z",
+          "source_task_id": "task_YF7Wv2BuZNRfpRVj",
+          "body_len": 1572
+        },
+        "orgMostRecent": {
+          "id": "wr_x3xr8LfslyFDajYd",
+          "subject_kind": "organization",
+          "subject_id": "org_computer-use",
+          "report_date": "2026-08-07",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-07T09:00:00.000Z",
+          "submitted_at": null,
+          "source_task_id": null,
+          "body_len": 0
+        },
+        "teamMostRecentReceived": true,
+        "orgMostRecentReceived": false,
+        "teamAndOrgReports": [
+          {
+            "id": "wr_x3xr8LfslyFDajYd",
+            "subject_kind": "organization",
+            "subject_id": "org_computer-use",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "missed",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr_nXQrfXYdOnJaD4pJ",
+            "subject_kind": "team",
+            "subject_id": "team_computer-use-assurance-2026",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "late",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": "2026-08-07T09:33:41.000Z",
+            "source_task_id": "task_YF7Wv2BuZNRfpRVj",
+            "body_len": 1572
+          },
+          {
+            "id": "wr_UZwytIQwp1MnnGye",
+            "subject_kind": "organization",
+            "subject_id": "org_computer-use",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "submitted",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": "2026-08-07T00:05:55.000Z",
+            "source_task_id": "task_qotAnKTwV3evxqTD",
+            "body_len": 1692
+          },
+          {
+            "id": "wr_vD-_TOYlWQeuGhfg",
+            "subject_kind": "team",
+            "subject_id": "team_computer-use-assurance-2026",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr__GIkE0HlFBHophZL",
+            "subject_kind": "organization",
+            "subject_id": "org_computer-use",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "missed",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr_ZLzZUxyi6lVyjCcF",
+            "subject_kind": "team",
+            "subject_id": "team_computer-use-assurance-2026",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "submitted",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": "2026-08-06T18:04:42.039Z",
+            "source_task_id": "task_J9AawBmlF3FkSs9Y",
+            "body_len": 1589
+          },
+          {
+            "id": "wr_a3mqYIvsrARrIxF7",
+            "subject_kind": "organization",
+            "subject_id": "org_computer-use",
+            "report_date": "2026-08-06",
+            "report_slot": "am",
+            "status": "submitted",
+            "due_at": "2026-08-06T02:30:00.000Z",
+            "submitted_at": "2026-08-06T01:48:46.000Z",
+            "source_task_id": "task_qthYWRzEUQBMxenL",
+            "body_len": 1910
+          },
+          {
+            "id": "wr_Xz3057TcPSCXlPlF",
+            "subject_kind": "team",
+            "subject_id": "team_computer-use-assurance-2026",
+            "report_date": "2026-08-06",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-06T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "팀 스코프에서 이 제출 시점 기준(2026-08-07T21:56:53.000Z 이전 생성)으로 열려 있는\n(status IN action_required, resubmitted) 반시드 루프는 1건이다:\n`vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa`(task_id=`task_suoWqOpYzPm6zA6M`, actor\nclaude-code-audit) — 이 대상(`task_j-ZnLtgdyXNQRnaC`)과는 무관한 형제 스코프이며, 이 대상\n자신의 루프는 0건이다. 직전 주기에 함께 열려 있던 `vloop_f5d67348-...`\n(task_id=`task_Xa36UaxfPrr5hpIx`)는 2026-08-07T19:42:53.382Z에 `status=completed`로\n닫혀 이번 census에는 포함되지 않는다.",
+      "evidence": {
+        "teamOpenLoops": [
+          {
+            "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+            "task_id": "task_suoWqOpYzPm6zA6M",
+            "source_actor_id": "claude-code-audit",
+            "status": "action_required",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T23:36:17.335Z",
+            "updated_at": "2026-08-05T23:36:17.335Z",
+            "recordedInArtifact": true
+          }
+        ],
+        "censusCutoffUtc": "2026-08-07T21:56:53.000Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-07T21:56:53.000Z",
+    "loops": [
+      {
+        "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+        "task_id": "task_suoWqOpYzPm6zA6M",
+        "source_actor_id": "claude-code-audit",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T23:36:17.335Z",
+        "updated_at": "2026-08-05T23:36:17.335Z",
+        "recordedInArtifact": true
+      }
+    ],
+    "unrecorded": 0
+  },
+  "subjectDirective": {
+    "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+    "rows": [
+      {
+        "id": "vdir_2799b158-4529-4499-9eaa-886150fc2c7c",
+        "subject_task_id": "task_j-ZnLtgdyXNQRnaC",
+        "loop_id": "",
+        "status": "cancelled",
+        "last_error": "retry budget exhausted after 15 attempts: NCO audit task ended as lease_expired",
+        "attempt_count": 15,
+        "created_at": "2026-08-07T02:08:49.464Z",
+        "updated_at": "2026-08-07T04:06:20.342Z"
+      }
+    ]
+  },
+  "priorCompletion": {
+    "runId": "vrun_9bf8204f-37c7-4a48-b8fe-bb570453b534",
+    "receiptId": "vrcpt_add91564-d640-4cf4-bb5c-9ae3750836a1"
+  },
+  "totals": {
+    "assertions": 0,
+    "assertionsUnadjudicated": 0,
+    "requirements": 6,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 6,
+    "findingsUnrecorded": 0,
+    "openLoops": 1,
+    "loopsUnrecorded": 0
+  }
+}

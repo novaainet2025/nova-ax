@@ -1,0 +1,102 @@
+{
+  "meta": {
+    "artifactSha": "d01fc0d011ca4ae992425362b847886d5cea3f104604a3050b8b6431b85209b8",
+    "exitCode": 0,
+    "durationMs": 1030,
+    "totals": {
+      "assertions": 5,
+      "assertionsUnadjudicated": 0,
+      "requirements": 7,
+      "requirementsUnadjudicated": 0,
+      "requirementsViolated": 0,
+      "findings": 6,
+      "findingsUnrecorded": 0,
+      "openLoops": 2,
+      "loopsUnrecorded": 0,
+      "quarantineEventsTotal": 5,
+      "pollerEventsTotal": 4
+    },
+    "requirementsViolated": [],
+    "openLoops": [
+      {
+        "id": "vloop_3b5eeb64-4a2c-4eb8-9afa-2ff94b37647a",
+        "taskId": "task_BlGPgfoa6PloCC1a",
+        "actor": "claude-code-nova-ax-audit-2026-08-05"
+      },
+      {
+        "id": "vloop_dbfebb78-ecad-4002-a194-7d05b2dac696",
+        "taskId": "task_BlGPgfoa6PloCC1a",
+        "actor": "claude-code"
+      }
+    ]
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 76,
+      "active": 76
+    }
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_603db5dd-5f0c-4ec5-a511-9a210bce77fe",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_e9fd123b-0ab9-4159-8ab6-a64251d77d92",
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 404,
+    "body": {
+      "error": "task_not_found"
+    }
+  },
+  "directConsumption": {
+    "reason": "NCO terminal 404: task_not_found",
+    "eventId": "ax-audit-gov-command-incident:task_qiK9kbDmHmXqLvnR:1786168129352",
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "id": "ax-audit-gov-command-incident:task_qiK9kbDmHmXqLvnR:1786168129352",
+      "status": "task_complete"
+    }
+  },
+  "scope": {
+    "taskId": "task_qiK9kbDmHmXqLvnR",
+    "companyId": "org_nco-command",
+    "teamId": "team_gov-command-incident",
+    "actorId": "claude-code-audit"
+  }
+}

@@ -1,0 +1,733 @@
+{
+  "generatedAt": "2026-08-08T10:13:02.200Z",
+  "subject": {
+    "taskId": "task_HrT_T90jMf5Le6_Q",
+    "workReportId": "wr_oHKRWVEzr8z0JA2-",
+    "teamId": "team_tech-port-08-delivery-2026",
+    "companyId": "org_technology-porting",
+    "ledgerStatus": "reviewing",
+    "assignedTo": "openclaw",
+    "responseChars": 1466,
+    "responseBytes": 2462,
+    "responseSha256": "c9a209db980275a31506a110b881ab146e79721903b5d954135835cff8142c06"
+  },
+  "groundTruth": {
+    "task": {
+      "id": "task_HrT_T90jMf5Le6_Q",
+      "status": "reviewing",
+      "assigned_to": "openclaw",
+      "created_at": "2026-08-08 09:16:55",
+      "updated_at": "2026-08-08 10:08:57",
+      "completed_at": null,
+      "team_id": "team_tech-port-08-delivery-2026",
+      "spawned_by_cli": "work-report-scheduler",
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"organizationId\":\"org_technology-porting\",\"teamId\":\"team_tech-port-08-delivery-2026\",\"workReportId\":\"wr_oHKRWVEzr8z0JA2-\",\"workflowRunId\":\"wfr_ndZ4I-a0M2ZxupOd\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":7,\"modelDifficulty\":7,\"modelDepth\":5,\"modelDemandScore\":7,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_tech-port-08-delivery-2026\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_technology-porting\",\"auditPriority\":10,\"requestedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_Q7dk6Z8b7DoTwSyZ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-08T10:08:57.701Z\",\"verificationAuditDispatchStatus\":\"queued\"}"
+    },
+    "workReport": {
+      "id": "wr_oHKRWVEzr8z0JA2-",
+      "report_date": "2026-08-08",
+      "report_slot": "pm",
+      "status": "missed",
+      "due_at": "2026-08-08T09:00:00.000Z",
+      "submitted_at": null,
+      "lateness_minutes": 0,
+      "body_len": 0,
+      "title_len": 0,
+      "redispatch_attempts": 5,
+      "source_task_id": null,
+      "org_path": "technology-porting/tech-port-08-migration-implementation",
+      "unit_level": "team",
+      "organization_id": "org_technology-porting",
+      "team_id": "team_tech-port-08-delivery-2026"
+    },
+    "team": {
+      "id": "team_tech-port-08-delivery-2026",
+      "name": "08 Migration Delivery",
+      "organization_id": "org_technology-porting"
+    },
+    "chain": [
+      {
+        "id": "task_hjOPPzu1aN9ub23Z",
+        "status": "failed",
+        "assigned_to": "opencode",
+        "created_at": "2026-08-08 07:15:04",
+        "updated_at": "2026-08-08 07:31:16",
+        "resp_len": 0
+      },
+      {
+        "id": "task_8YNh7IpaLMLMJYy0",
+        "status": "timed_out",
+        "assigned_to": "opencode",
+        "created_at": "2026-08-08 07:33:02",
+        "updated_at": "2026-08-08 07:54:48",
+        "resp_len": 0
+      },
+      {
+        "id": "task_95IBxL70YMuHvWBg",
+        "status": "failed",
+        "assigned_to": "opencode",
+        "created_at": "2026-08-08 09:04:59",
+        "updated_at": "2026-08-08 09:13:04",
+        "resp_len": 0
+      },
+      {
+        "id": "task_HrT_T90jMf5Le6_Q",
+        "status": "reviewing",
+        "assigned_to": "openclaw",
+        "created_at": "2026-08-08 09:16:55",
+        "updated_at": "2026-08-08 10:08:57",
+        "resp_len": 1466
+      }
+    ],
+    "wrWindow": [
+      {
+        "id": "wr_YtXB7hlXnxmv4I5K",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-08T02:30:00.000Z",
+        "submitted_at": null,
+        "lateness_minutes": 0
+      },
+      {
+        "id": "wr_oHKRWVEzr8z0JA2-",
+        "report_date": "2026-08-08",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-08T09:00:00.000Z",
+        "submitted_at": null,
+        "lateness_minutes": 0
+      },
+      {
+        "id": "wr_p5oE9kb7uiBZcSUk",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "lateness_minutes": 0
+      },
+      {
+        "id": "wr_hRF-vjilePuuYWpV",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": null,
+        "lateness_minutes": 0
+      },
+      {
+        "id": "wr_u5xW0XYbP62LguOu",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-06T02:30:00.000Z",
+        "submitted_at": null,
+        "lateness_minutes": 0
+      },
+      {
+        "id": "wr_9dEVWmt2cdR6-j0w",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": null,
+        "lateness_minutes": 0
+      },
+      {
+        "id": "wr_0OBaxCzn1zrWT-S9",
+        "report_date": "2026-08-05",
+        "report_slot": "am",
+        "status": "late",
+        "due_at": "2026-08-05T02:30:00.000Z",
+        "submitted_at": "2026-08-05T08:07:16.884Z",
+        "lateness_minutes": 338
+      },
+      {
+        "id": "wr_gne-jrOQ_Bc5Z4Wo",
+        "report_date": "2026-08-05",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-05T09:00:00.000Z",
+        "submitted_at": "2026-08-05T17:16:20.369Z",
+        "lateness_minutes": 497
+      },
+      {
+        "id": "wr_r-qkwwWISgt53SJt",
+        "report_date": "2026-08-04",
+        "report_slot": "am",
+        "status": "late",
+        "due_at": "2026-08-04T02:30:00.000Z",
+        "submitted_at": "2026-08-05T08:07:16.884Z",
+        "lateness_minutes": 1778
+      },
+      {
+        "id": "wr_9QVaeJ8lKUblPJxG",
+        "report_date": "2026-08-04",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-04T09:00:00.000Z",
+        "submitted_at": "2026-08-05T17:16:19.538Z",
+        "lateness_minutes": 1937
+      }
+    ],
+    "taskWindow": [
+      {
+        "status": "cancelled",
+        "n": 1
+      },
+      {
+        "status": "completed",
+        "n": 44
+      },
+      {
+        "status": "failed",
+        "n": 77
+      },
+      {
+        "status": "lease_expired",
+        "n": 30
+      },
+      {
+        "status": "reviewing",
+        "n": 2
+      },
+      {
+        "status": "running",
+        "n": 1
+      },
+      {
+        "status": "timed_out",
+        "n": 5
+      }
+    ],
+    "sameDaySlots": [
+      {
+        "id": "wr_YtXB7hlXnxmv4I5K",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr_oHKRWVEzr8z0JA2-",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "body_len": 0
+      }
+    ],
+    "companyWideCompliance": {
+      "due": 20,
+      "submittedOrLate": 3,
+      "missed": 17,
+      "receiptRatePercent": 15
+    },
+    "promptData": {
+      "tasks.전체": 157,
+      "tasks.완료": 43,
+      "tasks.실패성": 113,
+      "tasks.진행": 1,
+      "tasks.완료율": 27.4,
+      "work_reports.late": 2,
+      "work_reports.missed": 5,
+      "work_reports.submitted": 2
+    }
+  },
+  "assertions": [
+    {
+      "id": "NUM-1",
+      "kind": "quantity",
+      "claim": "된 작업 수: 43 (완료율 27.4%)",
+      "value": 27.4,
+      "unit": "%",
+      "verdict": "supported_by_supplied_realdata",
+      "groundTruth": {
+        "source": "tasks.prompt [실데이터] block (machine-parsed)",
+        "matchedKeys": [
+          "tasks.완료율"
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T10:13:02.199Z"
+    },
+    {
+      "id": "NUM-2",
+      "kind": "quantity",
+      "claim": "*업무 보고 누락 대응**: 5건의",
+      "value": 5,
+      "unit": "건",
+      "verdict": "supported_by_supplied_realdata",
+      "groundTruth": {
+        "source": "tasks.prompt [실데이터] block (machine-parsed)",
+        "matchedKeys": [
+          "work_reports.missed"
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T10:13:02.199Z"
+    },
+    {
+      "id": "NUM-3",
+      "kind": "quantity",
+      "claim": "- **실패 작업 분석**: 113건의",
+      "value": 113,
+      "unit": "건",
+      "verdict": "supported_by_supplied_realdata",
+      "groundTruth": {
+        "source": "tasks.prompt [실데이터] block (machine-parsed)",
+        "matchedKeys": [
+          "tasks.실패성"
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T10:13:02.199Z"
+    },
+    {
+      "id": "NUM-4",
+      "kind": "quantity",
+      "claim": "**진행 중 작업 점검**: 1건의",
+      "value": 1,
+      "unit": "건",
+      "verdict": "supported_by_supplied_realdata",
+      "groundTruth": {
+        "source": "tasks.prompt [실데이터] block (machine-parsed)",
+        "matchedKeys": [
+          "tasks.진행"
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "ARI-1",
+      "kind": "arithmetic",
+      "claim": "완료율 27.4% == 완료 43 / 전체 157",
+      "verdict": "consistent",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "ARI-2",
+      "kind": "arithmetic",
+      "claim": "전체 157 == 완료 43 + 실패성 113 + 진행 1",
+      "verdict": "consistent",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "ID-1",
+      "kind": "identity",
+      "key": "팀",
+      "value": "08 이식 배포팀",
+      "verdict": "differs_from_ledger_string",
+      "groundTruth": {
+        "ledgerValue": "08 Migration Delivery"
+      },
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "ID-2",
+      "kind": "identity",
+      "key": "조직 경로",
+      "value": "technology-porting/tech-port-08-migration-implementation",
+      "verdict": "matches_ledger_exactly",
+      "groundTruth": {
+        "ledgerValue": "technology-porting/tech-port-08-migration-implementation"
+      },
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "오늘 수행한 핵심 업무를 간단히 정리한다",
+      "predicate": "'핵심 업무' 섹션 존재 + 본문 비어있지 않음",
+      "passed": true,
+      "observed": {
+        "sectionFound": true,
+        "sectionChars": 119
+      },
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "진행 중 이슈와 다음 액션을 명시한다",
+      "predicate": "'진행 중 이슈' 문구를 포함한 섹션 존재 + 빈 불릿으로 끊기지 않음",
+      "passed": true,
+      "observed": {
+        "issuesSectionFound": true,
+        "issuesChars": 299,
+        "truncatedTail": false
+      },
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "결과를 markdown 본문으로 작성한다",
+      "predicate": "'## ' 이상의 마크다운 제목 3개 이상 + 불릿 목록 항목 존재",
+      "passed": true,
+      "observed": {
+        "headingCount": 4,
+        "headings": [
+          "2026년 8월 8일 오후 업무보고",
+          "오늘 수행한 핵심 업무 정리",
+          "진행 중 이슈 및 다음 액션",
+          "데이터 가용성 및 다음 수집 액션"
+        ],
+        "hasBullets": true
+      },
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "본문 전체를 한국어로만 작성한다 (코드/파일명/고유명사 제외, 영어 문장 금지)",
+      "predicate": "본문에서 코드스팬을 제외한 ASCII 단어 중 고유명사/원장 지정 등급라벨 예외를 뺀 나머지가 0개",
+      "passed": false,
+      "observed": {
+        "allAsciiWords": [
+          "SQLite",
+          "ROLLBACK",
+          "DB"
+        ],
+        "allowlisted": [
+          "SQLite"
+        ],
+        "nonAllowlisted": [
+          "ROLLBACK",
+          "DB"
+        ]
+      },
+      "verdict": "violated",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "[실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다",
+      "predicate": "본문 수량 주장 전부가 공급 수치로 추적됨 (산술 유도 없이 원값만 인용)",
+      "passed": true,
+      "observed": {
+        "quantityClaims": 4,
+        "untraceable": []
+      },
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    },
+    {
+      "id": "REQ-6",
+      "text": "데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다",
+      "predicate": "'데이터 가용성' 섹션이 존재하고 본문이 비어있지 않음",
+      "passed": true,
+      "observed": {
+        "availabilitySectionFound": true,
+        "reportBodyChars": 867
+      },
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T10:13:02.200Z"
+    }
+  ],
+  "realdataCoverage": {
+    "supplied": 2,
+    "reflectedByAnyValue": 2,
+    "reflectedByDistinctValue": 2,
+    "blocks": [
+      {
+        "block": "tasks",
+        "reflectedByAnyValue": true,
+        "reflectedByDistinctValue": true
+      },
+      {
+        "block": "work_reports",
+        "reflectedByAnyValue": true,
+        "reflectedByDistinctValue": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "major",
+      "anchor": "대상 작업의 NCO 원장 상태는 reviewing 이고 completed_at 은 비어 있다",
+      "statement": "대상 작업의 NCO 원장 상태는 reviewing 이고 completed_at 은 비어 있다 — 감사 결박 전 상태",
+      "evidence": {
+        "status": "reviewing",
+        "completed_at": null,
+        "updated_at": "2026-08-08 10:08:57"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "informational",
+      "anchor": "잘림 지문 검사에서 응답은 중단되지 않았다",
+      "statement": "잘림 지문 검사에서 응답은 중단되지 않았다 — 마지막 줄이 내용 있는 완결 문장이다",
+      "evidence": {
+        "responseChars": 1466,
+        "responseBytes": 2462,
+        "lastLine": "> **주의사항**: 모든 수치는 SQLite 재조회 기준으로 제공됨. 8월 5일 이전 실패 사례 포함.",
+        "truncatedTail": false,
+        "responseSha256": "c9a209db980275a31506a110b881ab146e79721903b5d954135835cff8142c06",
+        "cliPreamblePresent": true,
+        "cliPreambleChars": 599
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "major",
+      "anchor": "결박 전 시점의 업무보고 원장 행은 missed 상태이며 제출 시각과 본문이 비어 있다",
+      "statement": "결박 전 시점의 업무보고 원장 행은 missed 상태이며 제출 시각과 본문이 비어 있다 — 이 상태 자체를 파이프라인 결함으로 귀속하지 않는다. NCO 결박이 work_reports 를 함께 채우는지 여부는 매번 결박 후 재조회로 실측해야 하며 사전에 보장된 동작으로 가정할 수 없다",
+      "evidence": {
+        "workReportId": "wr_oHKRWVEzr8z0JA2-",
+        "status": "missed",
+        "submitted_at": null,
+        "body_len": 0,
+        "source_task_id": null,
+        "subjectTaskId": "task_HrT_T90jMf5Le6_Q",
+        "subjectResponseChars": 1466,
+        "subjectResponseBytes": 2462
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "major",
+      "anchor": "동일 업무보고 식별자를 공유하는 재배포 체인이 존재하며 이전 시도 전부가 종결 실패로 끝났다",
+      "statement": "동일 업무보고 식별자를 공유하는 재배포 체인이 존재하며 이전 시도 전부가 종결 실패로 끝났다 — 현재 대상만 reviewing 으로 생존해 있다",
+      "evidence": {
+        "chain": [
+          {
+            "id": "task_hjOPPzu1aN9ub23Z",
+            "status": "failed",
+            "assigned_to": "opencode",
+            "created_at": "2026-08-08 07:15:04",
+            "resp_len": 0
+          },
+          {
+            "id": "task_8YNh7IpaLMLMJYy0",
+            "status": "timed_out",
+            "assigned_to": "opencode",
+            "created_at": "2026-08-08 07:33:02",
+            "resp_len": 0
+          },
+          {
+            "id": "task_95IBxL70YMuHvWBg",
+            "status": "failed",
+            "assigned_to": "opencode",
+            "created_at": "2026-08-08 09:04:59",
+            "resp_len": 0
+          },
+          {
+            "id": "task_HrT_T90jMf5Le6_Q",
+            "status": "reviewing",
+            "assigned_to": "openclaw",
+            "created_at": "2026-08-08 09:16:55",
+            "resp_len": 1466
+          }
+        ],
+        "redispatch_attempts": 5,
+        "terminalFailureCount": 3,
+        "chainLength": 4
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "major",
+      "anchor": "같은 팀의 같은 날 오전 슬롯도 감사 시점에 missed 상태다",
+      "statement": "같은 팀의 같은 날 오전 슬롯도 감사 시점에 missed 상태다 — 팀의 당일 의무 수신은 두 슬롯 모두 감사 시점 기준 미충족이다",
+      "evidence": {
+        "sameDaySlots": [
+          {
+            "id": "wr_YtXB7hlXnxmv4I5K",
+            "report_slot": "am",
+            "status": "missed",
+            "submitted_at": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr_oHKRWVEzr8z0JA2-",
+            "report_slot": "pm",
+            "status": "missed",
+            "submitted_at": null,
+            "body_len": 0
+          }
+        ],
+        "teamDayComplianceAtAuditTime": "0/2"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "major",
+      "anchor": "업무보고 원장에서 지연 분류가 lateness_minutes 필드와 체계적으로 불일치한다",
+      "statement": "업무보고 원장에서 지연 분류가 lateness_minutes 필드와 체계적으로 불일치한다 — 최근 7일 창에서 지연 발생 행 일부가 late 로 재분류되지 않고 submitted 로 남아 있다",
+      "evidence": {
+        "mismatchedRows": [
+          {
+            "id": "wr_gne-jrOQ_Bc5Z4Wo",
+            "status": "submitted",
+            "lateness_minutes": 497,
+            "due_at": "2026-08-05T09:00:00.000Z",
+            "submitted_at": "2026-08-05T17:16:20.369Z"
+          },
+          {
+            "id": "wr_9QVaeJ8lKUblPJxG",
+            "status": "submitted",
+            "lateness_minutes": 1937,
+            "due_at": "2026-08-04T09:00:00.000Z",
+            "submitted_at": "2026-08-05T17:16:19.538Z"
+          }
+        ],
+        "windowRows": 10,
+        "lateStatusRows": 2
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "major",
+      "anchor": "회사 스코프의 당일 업무보고 수신율이 감사 시점 기준으로 매우 낮다",
+      "statement": "회사 스코프의 당일 업무보고 수신율이 감사 시점 기준으로 매우 낮다 — 대상 팀 하나만의 표본이 아니라 회사 전체 슬롯을 전수 조회한 수치다",
+      "evidence": {
+        "due": 20,
+        "submittedOrLate": 3,
+        "missed": 17,
+        "receiptRatePercent": 15
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "marker": "F8",
+      "severity": "informational",
+      "anchor": "본문 수량 주장은 전부 공급 수치로 추적되며 수치 날조 소견은 없다",
+      "statement": "본문 수량 주장은 전부 공급 수치로 추적되며 수치 날조 소견은 없다 — 완료율 산술도 정합한다",
+      "evidence": {
+        "quantityClaims": 4,
+        "byVerdict": {
+          "supported_by_supplied_realdata": 4
+        },
+        "arithmetic": [
+          {
+            "id": "ARI-1",
+            "claim": "완료율 27.4% == 완료 43 / 전체 157",
+            "verdict": "consistent"
+          },
+          {
+            "id": "ARI-2",
+            "claim": "전체 157 == 완료 43 + 실패성 113 + 진행 1",
+            "verdict": "consistent"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F9",
+      "marker": "F9",
+      "severity": "informational",
+      "anchor": "공급된 두 실데이터 블록 모두 그 블록에만 속한 고유 수치로 본문에 반영되었다",
+      "statement": "공급된 두 실데이터 블록 모두 그 블록에만 속한 고유 수치로 본문에 반영되었다 — 값이 두 블록에 공유되더라도 각 블록에 고유값이 별도로 존재해 커버리지가 공유값 하나에 기대지 않는다",
+      "evidence": {
+        "supplied": 2,
+        "reflectedByAnyValue": 2,
+        "reflectedByDistinctValue": 2
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F10",
+      "marker": "F10",
+      "severity": "informational",
+      "anchor": "이 대상 응답에는 자가 검증 영수증 선언이 없다",
+      "statement": "이 대상 응답에는 자가 검증 영수증 선언이 없다 — 프로세스 CLI 실행기의 배너/설정경고 프리앰블만 본문 앞에 붙어 있으며, 이 감사는 그 프리앰블을 본문 판정에서 분리했다",
+      "evidence": {
+        "selfDeclaredReceiptPresent": false,
+        "cliPreamblePresent": true,
+        "cliPreambleChars": 599
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F11",
+      "marker": "F11",
+      "severity": "informational",
+      "anchor": "프롬프트 요구사항 6건 전부를 기계 술어로 판정했다",
+      "statement": "프롬프트 요구사항 6건 전부를 기계 술어로 판정했다 — 미판정 항목 없음",
+      "evidence": {
+        "requirements": [
+          {
+            "id": "REQ-1",
+            "verdict": "satisfied",
+            "predicate": "'핵심 업무' 섹션 존재 + 본문 비어있지 않음"
+          },
+          {
+            "id": "REQ-2",
+            "verdict": "satisfied",
+            "predicate": "'진행 중 이슈' 문구를 포함한 섹션 존재 + 빈 불릿으로 끊기지 않음"
+          },
+          {
+            "id": "REQ-3",
+            "verdict": "satisfied",
+            "predicate": "'## ' 이상의 마크다운 제목 3개 이상 + 불릿 목록 항목 존재"
+          },
+          {
+            "id": "REQ-4",
+            "verdict": "violated",
+            "predicate": "본문에서 코드스팬을 제외한 ASCII 단어 중 고유명사/원장 지정 등급라벨 예외를 뺀 나머지가 0개"
+          },
+          {
+            "id": "REQ-5",
+            "verdict": "satisfied",
+            "predicate": "본문 수량 주장 전부가 공급 수치로 추적됨 (산술 유도 없이 원값만 인용)"
+          },
+          {
+            "id": "REQ-6",
+            "verdict": "satisfied",
+            "predicate": "'데이터 가용성' 섹션이 존재하고 본문이 비어있지 않음"
+          }
+        ],
+        "violated": [
+          "REQ-4"
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "totals": {
+    "assertions": 8,
+    "assertionsUnadjudicated": 0,
+    "requirements": 6,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 1,
+    "findings": 11,
+    "findingsUnrecorded": 0
+  }
+}

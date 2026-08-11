@@ -1,0 +1,914 @@
+{
+  "generatedAt": "2026-08-10T02:18:32.083Z",
+  "subject": {
+    "taskId": "task__W4r_Rh2up3aseMt",
+    "teamId": "team_ui-ax-design",
+    "companyId": "org_ui-inspection",
+    "subjectKind": "task",
+    "responseLen": 729,
+    "dataMatchesGroundTruth": true,
+    "slotBoundToSubject": false
+  },
+  "groundTruth": {
+    "subjectProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task__W4r_Rh2up3aseMt",
+          "mode": "task",
+          "prompt": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+          "system_prompt": null,
+          "assigned_to": "openclaw",
+          "delegated_from": null,
+          "status": "reviewing",
+          "progress": 0,
+          "result_json": null,
+          "response": "# 2026년 8월 9일 오후 업무보고\n\n- 팀: AX·에이전트 경험 설계팀\n- 조직 경로: `ui-inspection/ui-ax-design`\n\n## 핵심 업무\n\n- 실행 시점에 SQLite를 재조회한 1차 출처 자료를 기준으로 최근 7일간 업무 현황을 확인했다.\n- 최근 7일 작업 125건 중 완료 45건, 실패성 78건, 진행 2건으로 집계됐으며 완료율은 36.0%다.\n- 최근 7일 업무보고는 미제출 10건, 제출 2건으로 확인됐다.\n- 이전 재시도와 장애 전환 과정의 실패도 현재 수치에 반영돼 있다.\n\n## 진행 중 이슈\n\n- 전체 작업의 78건이 실패성 상태로 집계돼 원인과 재시도 흐름을 확인할 필요가 있다.\n- 진행 중인 작업 2건의 현재 단계와 완료 예상 시점은 제공된 자료만으로 확인할 수 없다.\n- 업무보고 미제출이 10건으로, 제출 2건보다 많다.\n- 개별 작업의 입력, 도구 권한, 진행 근거, 실패 원인, 재시도 및 사람 인계 내역은 제공되지 않아 확인할 수 없다.\n\n## 다음 액션\n\n- 실패성 작업 78건을 실패 원인과 재시도 여부별로 확인할 수 있는 세부 자료를 수집한다.\n- 진행 중인 작업 2건의 담당 주체, 현재 상태, 차단 요인과 다음 인계 지점을 확인한다.\n- 미제출 업무보고 10건의 대상과 미제출 사유를 확인하고 제출 상태를 추적한다.\n- 후속 보고에서는 에이전트 작업별 입력, 권한, 진행 상태, 근거, 실패, 재시도 및 사람 인계 정보를 함께 수집한다.",
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": "task_wLludab1HbeutmuV",
+          "priority": 0,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"teamId\":\"team_ui-ax-design\",\"workReportId\":\"wr_WrJUAYaX_B_o4O_l\",\"workflowRunId\":\"wfr_4Sdgqu2AjEzC_Omq\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_ui-ax-design\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_ui-inspection\",\"auditPriority\":10,\"requestedProvider\":\"agy\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"cross-role-capacity\",\"freeSlots\":2},\"model\":\"gpt-5.6-sol\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_taoHbbtb8ymetnP6\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"25eaf434-40b1-429e-8bf6-2dd3b743cfd8\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T23:39:45.640Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+          "created_at": "2026-08-09 23:37:40",
+          "updated_at": "2026-08-09 23:39:45",
+          "completed_at": null,
+          "spawned_by_cli": "work-report-scheduler",
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-09T23:39:14.763Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_ui-ax-design",
+          "acked_at": "2026-08-09 23:37:44",
+          "last_heartbeat_at": "2026-08-09 23:39:40",
+          "heartbeat_seq": 7,
+          "lease_expires_at": "2026-08-09 23:41:10",
+          "workflow_run_id": "wfr_4Sdgqu2AjEzC_Omq",
+          "workflow_stage": "implementation",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "25eaf434-40b1-429e-8bf6-2dd3b743cfd8",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-09 23:41:40",
+          "queue_executor_instance_id": null,
+          "liveness": "dead",
+          "lastActivityAt": "2026-08-09T23:39:14.763Z"
+        }
+      }
+    },
+    "subjectLive": true,
+    "subjectRow": {
+      "id": "task__W4r_Rh2up3aseMt",
+      "team_id": "team_ui-ax-design",
+      "status": "reviewing",
+      "assigned_to": "openclaw",
+      "created_at": "2026-08-09 23:37:40",
+      "updated_at": "2026-08-09 23:39:45"
+    },
+    "workerTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_kUvNXMKOgUq9LCXT",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_ui-inspection, 범위=team_ui-ax-design\n감사 대상 원본 작업=task__W4r_Rh2up3aseMt\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task__W4r_Rh2up3aseMt/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "claude-code",
+          "delegated_from": null,
+          "status": "running",
+          "progress": 0,
+          "result_json": null,
+          "response": null,
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task__W4r_Rh2up3aseMt\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"subjectKind\":\"team\",\"subjectId\":\"team_ui-ax-design\",\"verificationDirectiveId\":\"vdir_ff8cfdd6-2534-459f-909a-299337435c53\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task__W4r_Rh2up3aseMt\",\"teamId\":\"team_ui-ax-design\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"claude-code\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_W7UoU3z-y_PVirti\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_QI-rIb6pJzK96en8\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"d33a4fe0-7a5b-461b-aea5-3d750f5c6e07\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+          "created_at": "2026-08-10 02:07:56",
+          "updated_at": "2026-08-10 02:18:29",
+          "completed_at": null,
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-10T02:18:29.225Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_ui-ax-design",
+          "acked_at": "2026-08-10 02:07:56",
+          "last_heartbeat_at": "2026-08-10 02:18:29",
+          "heartbeat_seq": 38,
+          "lease_expires_at": "2026-08-10 02:19:59",
+          "workflow_run_id": "wfr_W7UoU3z-y_PVirti",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "d33a4fe0-7a5b-461b-aea5-3d750f5c6e07",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-10 02:20:29",
+          "queue_executor_instance_id": "d33a4fe0-7a5b-461b-aea5-3d750f5c6e07",
+          "liveness": "working",
+          "currentStep": "claude-code 응답 생성 중 · 생존신호 #38",
+          "lastActivityAt": "2026-08-10T02:18:29.225Z"
+        }
+      }
+    },
+    "workerIsRunningSelf": true,
+    "workerRows": [
+      {
+        "id": "task_UbC8gPozHJWRCPgC",
+        "status": "lease_expired",
+        "assigned_to": "claude-code",
+        "created_at": "2026-08-09 23:56:32",
+        "updated_at": "2026-08-09 23:58:58"
+      },
+      {
+        "id": "task_lR4sjkYkS1Z63XR5",
+        "status": "failed",
+        "assigned_to": "claude-code",
+        "created_at": "2026-08-10 00:23:13",
+        "updated_at": "2026-08-10 00:57:27"
+      },
+      {
+        "id": "task_kUvNXMKOgUq9LCXT",
+        "status": "running",
+        "assigned_to": "claude-code",
+        "created_at": "2026-08-10 02:07:56",
+        "updated_at": "2026-08-10 02:18:29"
+      }
+    ],
+    "injectedData": {
+      "total": 125,
+      "completed": 45,
+      "failureLike": 78,
+      "inProgress": 2,
+      "rate": 36,
+      "missed": 10,
+      "submitted": 2
+    },
+    "recomputedData": {
+      "total": 125,
+      "completed": 45,
+      "failureLike": 78,
+      "inProgress": 2,
+      "rate": 36,
+      "missed": 10,
+      "submitted": 2
+    },
+    "dataMatchesGroundTruth": true,
+    "endsCleanly": true,
+    "koreanOnlyHeadings": true,
+    "numbersPresent": true,
+    "workReportSlot": {
+      "id": "wr_WrJUAYaX_B_o4O_l",
+      "subject_id": "team_ui-ax-design",
+      "report_date": "2026-08-09",
+      "report_slot": "pm",
+      "status": "missed",
+      "due_at": "2026-08-09T09:00:00.000Z",
+      "submitted_at": null,
+      "body_len": 0,
+      "source_task_id": null
+    },
+    "slotBoundToSubject": false,
+    "subjectBoundAnywhere": [],
+    "subjectActivity": [
+      {
+        "id": "566a899a-4a37-4d6d-aeea-46f94d72d727",
+        "timestamp": "2026-08-09T23:37:40.738Z",
+        "agent_id": "openclaw",
+        "action": "task_created",
+        "description": "task:created",
+        "result": null
+      },
+      {
+        "id": "86691d57-8a22-4a1c-bfbd-9da9596f3336",
+        "timestamp": "2026-08-09T23:37:45.077Z",
+        "agent_id": "openclaw",
+        "action": "task_started",
+        "description": "task:started",
+        "result": null
+      },
+      {
+        "id": "55638ae7-7f8a-4a72-9f17-5194c853b318",
+        "timestamp": "2026-08-09T23:39:15.087Z",
+        "agent_id": "openclaw",
+        "action": "task_chunk",
+        "description": "task:chunk",
+        "result": null
+      },
+      {
+        "id": "c698508a-8218-4400-b099-1a35fccfc5ff",
+        "timestamp": "2026-08-09T23:39:41.107Z",
+        "agent_id": "openclaw",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task__W4r_Rh2up3aseMt:1786318785567",
+        "timestamp": "2026-08-09T23:39:45.567Z",
+        "agent_id": "openclaw",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본",
+        "result": "verified completion requires receiptId"
+      }
+    ],
+    "selfCompletionRejection": {
+      "id": "c698508a-8218-4400-b099-1a35fccfc5ff",
+      "timestamp": "2026-08-09T23:39:41.107Z",
+      "agent_id": "openclaw",
+      "action": "verification_rejected",
+      "description": "task:completed",
+      "result": "verified completion requires companyId, teamId, receiptId"
+    },
+    "quarantineReissue": {
+      "id": "nco-audit-pending:task__W4r_Rh2up3aseMt:1786318785567",
+      "timestamp": "2026-08-09T23:39:45.567Z",
+      "agent_id": "openclaw",
+      "action": "verification_rejected",
+      "description": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본",
+      "result": "verified completion requires receiptId"
+    },
+    "directive": {
+      "id": "vdir_ff8cfdd6-2534-459f-909a-299337435c53",
+      "status": "dispatched",
+      "company_id": "org_ui-inspection",
+      "team_id": "team_ui-ax-design",
+      "subject_task_id": "task__W4r_Rh2up3aseMt",
+      "attempt_count": 9,
+      "last_error": "NCO audit task status unavailable: The operation was aborted due to timeout",
+      "created_at": "2026-08-09T23:39:45.580Z",
+      "updated_at": "2026-08-10T02:17:20.881Z",
+      "work_report_id": "completion_audit_task__W4r_Rh2up3aseMt",
+      "task_id": "task_kUvNXMKOgUq9LCXT"
+    },
+    "subjectRuns": [],
+    "subjectReceipts": [],
+    "subjectLoops": [],
+    "teamLoopsAll": [
+      {
+        "id": "vloop_dcd79ac1-4c51-4800-ac5c-cc72b09557a6",
+        "task_id": "task_kH6_beahj3wxCx9-",
+        "status": "completed",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T04:31:36.763Z",
+        "updated_at": "2026-08-05T12:00:45.531Z"
+      },
+      {
+        "id": "vloop_3e3c61db-bb63-4c31-9154-627f6cd57b62",
+        "task_id": "task_x5mUCqpAkHIF_wdW",
+        "status": "completed",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T11:58:26.508Z",
+        "updated_at": "2026-08-05T11:59:23.694Z"
+      }
+    ],
+    "teamOpenLoops": []
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "라이브 NCO 게이트웨이(GET /api/tasks/task__W4r_Rh2up3aseMt)는 200을 반환하고 대상은 status=reviewing, assigned_to=openclaw, team_id=team_ui-ax-design로 삭제되지 않은 채 존재하며 응답 본문(729바이트)이 이미 작성되어 있다",
+      "scope": "subject_live_state",
+      "verdict": "upheld_subject_live_with_response",
+      "groundTruth": {
+        "subjectProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task__W4r_Rh2up3aseMt",
+              "mode": "task",
+              "prompt": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "reviewing",
+              "progress": 0,
+              "result_json": null,
+              "response": "# 2026년 8월 9일 오후 업무보고\n\n- 팀: AX·에이전트 경험 설계팀\n- 조직 경로: `ui-inspection/ui-ax-design`\n\n## 핵심 업무\n\n- 실행 시점에 SQLite를 재조회한 1차 출처 자료를 기준으로 최근 7일간 업무 현황을 확인했다.\n- 최근 7일 작업 125건 중 완료 45건, 실패성 78건, 진행 2건으로 집계됐으며 완료율은 36.0%다.\n- 최근 7일 업무보고는 미제출 10건, 제출 2건으로 확인됐다.\n- 이전 재시도와 장애 전환 과정의 실패도 현재 수치에 반영돼 있다.\n\n## 진행 중 이슈\n\n- 전체 작업의 78건이 실패성 상태로 집계돼 원인과 재시도 흐름을 확인할 필요가 있다.\n- 진행 중인 작업 2건의 현재 단계와 완료 예상 시점은 제공된 자료만으로 확인할 수 없다.\n- 업무보고 미제출이 10건으로, 제출 2건보다 많다.\n- 개별 작업의 입력, 도구 권한, 진행 근거, 실패 원인, 재시도 및 사람 인계 내역은 제공되지 않아 확인할 수 없다.\n\n## 다음 액션\n\n- 실패성 작업 78건을 실패 원인과 재시도 여부별로 확인할 수 있는 세부 자료를 수집한다.\n- 진행 중인 작업 2건의 담당 주체, 현재 상태, 차단 요인과 다음 인계 지점을 확인한다.\n- 미제출 업무보고 10건의 대상과 미제출 사유를 확인하고 제출 상태를 추적한다.\n- 후속 보고에서는 에이전트 작업별 입력, 권한, 진행 상태, 근거, 실패, 재시도 및 사람 인계 정보를 함께 수집한다.",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": "task_wLludab1HbeutmuV",
+              "priority": 0,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"teamId\":\"team_ui-ax-design\",\"workReportId\":\"wr_WrJUAYaX_B_o4O_l\",\"workflowRunId\":\"wfr_4Sdgqu2AjEzC_Omq\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_ui-ax-design\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_ui-inspection\",\"auditPriority\":10,\"requestedProvider\":\"agy\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"cross-role-capacity\",\"freeSlots\":2},\"model\":\"gpt-5.6-sol\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_taoHbbtb8ymetnP6\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"25eaf434-40b1-429e-8bf6-2dd3b743cfd8\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T23:39:45.640Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+              "created_at": "2026-08-09 23:37:40",
+              "updated_at": "2026-08-09 23:39:45",
+              "completed_at": null,
+              "spawned_by_cli": "work-report-scheduler",
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-09T23:39:14.763Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_ui-ax-design",
+              "acked_at": "2026-08-09 23:37:44",
+              "last_heartbeat_at": "2026-08-09 23:39:40",
+              "heartbeat_seq": 7,
+              "lease_expires_at": "2026-08-09 23:41:10",
+              "workflow_run_id": "wfr_4Sdgqu2AjEzC_Omq",
+              "workflow_stage": "implementation",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "25eaf434-40b1-429e-8bf6-2dd3b743cfd8",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-09 23:41:40",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-09T23:39:14.763Z"
+            }
+          }
+        },
+        "subjectLive": true,
+        "subjectRow": {
+          "id": "task__W4r_Rh2up3aseMt",
+          "team_id": "team_ui-ax-design",
+          "status": "reviewing",
+          "assigned_to": "openclaw",
+          "created_at": "2026-08-09 23:37:40",
+          "updated_at": "2026-08-09 23:39:45"
+        },
+        "responseLen": 729
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.082Z"
+    },
+    {
+      "id": "A2",
+      "claim": "대상 응답 본문은 잘리지 않고 완결된 문장으로 끝나며, 프롬프트에 주입된 [실데이터] 수치(전체=125·완료=45·실패성=78·진행=2·완료율=36.0%·missed=10·submitted=2)를 독립적으로 재조회한 라이브 SQL 집계와 정확히 일치하고 헤더·소제목이 한국어로만 작성되었다",
+      "scope": "response_fidelity",
+      "verdict": "upheld_response_faithful_to_ground_truth",
+      "groundTruth": {
+        "endsCleanly": true,
+        "numbersPresent": true,
+        "koreanOnlyHeadings": true,
+        "injectedData": {
+          "total": 125,
+          "completed": 45,
+          "failureLike": 78,
+          "inProgress": 2,
+          "rate": 36,
+          "missed": 10,
+          "submitted": 2
+        },
+        "recomputedData": {
+          "total": 125,
+          "completed": 45,
+          "failureLike": 78,
+          "inProgress": 2,
+          "rate": 36,
+          "missed": 10,
+          "submitted": 2
+        },
+        "dataMatchesGroundTruth": true
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "A3",
+      "claim": "업무보고 슬롯 wr_WrJUAYaX_B_o4O_l(report_date=2026-08-09, slot=pm)은 대상이 완결된 본문을 작성했음에도 status=missed, source_task_id=NULL로 남아있다 — 산출물이 원장에 결박되지 않았다",
+      "scope": "work_reports_binding",
+      "verdict": "upheld_slot_unbound_despite_response_written",
+      "groundTruth": {
+        "workReportSlot": {
+          "id": "wr_WrJUAYaX_B_o4O_l",
+          "subject_id": "team_ui-ax-design",
+          "report_date": "2026-08-09",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-09T09:00:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": null
+        },
+        "slotBoundToSubject": false,
+        "subjectBoundAnywhere": []
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "A4",
+      "claim": "검증 지시 vdir_ff8cfdd6-2534-459f-909a-299337435c53는 status=dispatched, attempt_count=9이며, 라이브 tasks 원장에는 이 대상에 대해 파견된 워커 행이 정확히 3건(task_UbC8gPozHJWRCPgC lease_expired, task_lR4sjkYkS1Z63XR5 failed, task_kUvNXMKOgUq9LCXT 현재 실행 중) 존재한다. 최신 워커는 라이브 게이트웨이에서 status=running·assigned_to=claude-code로 관측되며 프롬프트가 이 대상 taskId와 팀을 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "scope": "directive_and_worker_self_identity",
+      "verdict": "upheld_third_worker_is_this_session",
+      "groundTruth": {
+        "directive": {
+          "id": "vdir_ff8cfdd6-2534-459f-909a-299337435c53",
+          "status": "dispatched",
+          "company_id": "org_ui-inspection",
+          "team_id": "team_ui-ax-design",
+          "subject_task_id": "task__W4r_Rh2up3aseMt",
+          "attempt_count": 9,
+          "last_error": "NCO audit task status unavailable: The operation was aborted due to timeout",
+          "created_at": "2026-08-09T23:39:45.580Z",
+          "updated_at": "2026-08-10T02:17:20.881Z",
+          "work_report_id": "completion_audit_task__W4r_Rh2up3aseMt",
+          "task_id": "task_kUvNXMKOgUq9LCXT"
+        },
+        "workerRows": [
+          {
+            "id": "task_UbC8gPozHJWRCPgC",
+            "status": "lease_expired",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-09 23:56:32",
+            "updated_at": "2026-08-09 23:58:58"
+          },
+          {
+            "id": "task_lR4sjkYkS1Z63XR5",
+            "status": "failed",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-10 00:23:13",
+            "updated_at": "2026-08-10 00:57:27"
+          },
+          {
+            "id": "task_kUvNXMKOgUq9LCXT",
+            "status": "running",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-10 02:07:56",
+            "updated_at": "2026-08-10 02:18:29"
+          }
+        ],
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_kUvNXMKOgUq9LCXT",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_ui-inspection, 범위=team_ui-ax-design\n감사 대상 원본 작업=task__W4r_Rh2up3aseMt\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task__W4r_Rh2up3aseMt/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task__W4r_Rh2up3aseMt\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"subjectKind\":\"team\",\"subjectId\":\"team_ui-ax-design\",\"verificationDirectiveId\":\"vdir_ff8cfdd6-2534-459f-909a-299337435c53\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task__W4r_Rh2up3aseMt\",\"teamId\":\"team_ui-ax-design\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"claude-code\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_W7UoU3z-y_PVirti\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_QI-rIb6pJzK96en8\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"d33a4fe0-7a5b-461b-aea5-3d750f5c6e07\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-10 02:07:56",
+              "updated_at": "2026-08-10 02:18:29",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-10T02:18:29.225Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_ui-ax-design",
+              "acked_at": "2026-08-10 02:07:56",
+              "last_heartbeat_at": "2026-08-10 02:18:29",
+              "heartbeat_seq": 38,
+              "lease_expires_at": "2026-08-10 02:19:59",
+              "workflow_run_id": "wfr_W7UoU3z-y_PVirti",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "d33a4fe0-7a5b-461b-aea5-3d750f5c6e07",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-10 02:20:29",
+              "queue_executor_instance_id": "d33a4fe0-7a5b-461b-aea5-3d750f5c6e07",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #38",
+              "lastActivityAt": "2026-08-10T02:18:29.225Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "A5",
+      "claim": "대상 자신의 자체완료 시도(agent_id=openclaw, action=verification_rejected, description=\"task:completed\", timestamp=2026-08-09T23:39:41.107Z)는 companyId/teamId/receiptId 누락으로 거부되었고, 4초 뒤 Nova-AX 격리 재발행 이벤트가 receiptId 누락을 사유로 기록되며 이 감사 지시(created_at=2026-08-09T23:39:45.580Z)를 발행시켰다",
+      "scope": "quarantine_and_directive_causation",
+      "verdict": "upheld_self_completion_rejected_then_directive_issued",
+      "groundTruth": {
+        "selfCompletionRejection": {
+          "id": "c698508a-8218-4400-b099-1a35fccfc5ff",
+          "timestamp": "2026-08-09T23:39:41.107Z",
+          "agent_id": "openclaw",
+          "action": "verification_rejected",
+          "description": "task:completed",
+          "result": "verified completion requires companyId, teamId, receiptId"
+        },
+        "quarantineReissue": {
+          "id": "nco-audit-pending:task__W4r_Rh2up3aseMt:1786318785567",
+          "timestamp": "2026-08-09T23:39:45.567Z",
+          "agent_id": "openclaw",
+          "action": "verification_rejected",
+          "description": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본",
+          "result": "verified completion requires receiptId"
+        },
+        "directiveCreatedAt": "2026-08-09T23:39:45.580Z"
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "A6",
+      "claim": "이 대상(task__W4r_Rh2up3aseMt) 앞으로 발급된 verification_runs·verification_receipts·verification_loops는 각각 0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "scope": "subject_verification_ledger",
+      "verdict": "upheld_zero_prior_evidence_for_subject",
+      "groundTruth": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "A7",
+      "claim": "team_ui-ax-design 스코프의 verification_loops 전체 2건은 모두 status=completed이며 열린(action_required/resubmitted) 루프는 0건이다 — 감사 지시의 [검증기준](열린 반시드 루프가 있으면 completed여야 한다)은 공집합으로 충족된다",
+      "scope": "team_scope_loop_census",
+      "verdict": "upheld_zero_open_loops_vacuously_satisfied",
+      "groundTruth": {
+        "teamLoopsAll": [
+          {
+            "id": "vloop_dcd79ac1-4c51-4800-ac5c-cc72b09557a6",
+            "task_id": "task_kH6_beahj3wxCx9-",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T04:31:36.763Z",
+            "updated_at": "2026-08-05T12:00:45.531Z"
+          },
+          {
+            "id": "vloop_3e3c61db-bb63-4c31-9154-627f6cd57b62",
+            "task_id": "task_x5mUCqpAkHIF_wdW",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T11:58:26.508Z",
+            "updated_at": "2026-08-05T11:59:23.694Z"
+          }
+        ],
+        "teamOpenLoops": []
+      },
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "이 대상(task__W4r_Rh2up3aseMt)에 대한 모든 자체 주장을 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3 에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true (0건이면 공집합으로 충족)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "대상 응답의 실데이터 소비율이 substring 매칭이 아니라 독립 SQL 재조회로 검증되어 있음",
+      "predicate": "A2 verdict 산출 및 해당 finding recordedInArtifact === true (아래 P3 에서 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-10T02:18:32.083Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "informational",
+      "anchor": "라이브 NCO 게이트웨이(`GET /api/tasks/task__W4r_Rh2up3aseMt`)는 200을 반환하며 대상은 `status=reviewing`·`assigned_to=openclaw`·`team_id=team_ui-ax-design`로 존재한다 — 이 대상은 삭제되지 않았고 응답 본문이 이미 작성된 상태다",
+      "evidence": {
+        "subjectProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task__W4r_Rh2up3aseMt",
+              "mode": "task",
+              "prompt": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "reviewing",
+              "progress": 0,
+              "result_json": null,
+              "response": "# 2026년 8월 9일 오후 업무보고\n\n- 팀: AX·에이전트 경험 설계팀\n- 조직 경로: `ui-inspection/ui-ax-design`\n\n## 핵심 업무\n\n- 실행 시점에 SQLite를 재조회한 1차 출처 자료를 기준으로 최근 7일간 업무 현황을 확인했다.\n- 최근 7일 작업 125건 중 완료 45건, 실패성 78건, 진행 2건으로 집계됐으며 완료율은 36.0%다.\n- 최근 7일 업무보고는 미제출 10건, 제출 2건으로 확인됐다.\n- 이전 재시도와 장애 전환 과정의 실패도 현재 수치에 반영돼 있다.\n\n## 진행 중 이슈\n\n- 전체 작업의 78건이 실패성 상태로 집계돼 원인과 재시도 흐름을 확인할 필요가 있다.\n- 진행 중인 작업 2건의 현재 단계와 완료 예상 시점은 제공된 자료만으로 확인할 수 없다.\n- 업무보고 미제출이 10건으로, 제출 2건보다 많다.\n- 개별 작업의 입력, 도구 권한, 진행 근거, 실패 원인, 재시도 및 사람 인계 내역은 제공되지 않아 확인할 수 없다.\n\n## 다음 액션\n\n- 실패성 작업 78건을 실패 원인과 재시도 여부별로 확인할 수 있는 세부 자료를 수집한다.\n- 진행 중인 작업 2건의 담당 주체, 현재 상태, 차단 요인과 다음 인계 지점을 확인한다.\n- 미제출 업무보고 10건의 대상과 미제출 사유를 확인하고 제출 상태를 추적한다.\n- 후속 보고에서는 에이전트 작업별 입력, 권한, 진행 상태, 근거, 실패, 재시도 및 사람 인계 정보를 함께 수집한다.",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": "task_wLludab1HbeutmuV",
+              "priority": 0,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"teamId\":\"team_ui-ax-design\",\"workReportId\":\"wr_WrJUAYaX_B_o4O_l\",\"workflowRunId\":\"wfr_4Sdgqu2AjEzC_Omq\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":7,\"modelDifficulty\":5,\"modelDepth\":5,\"modelDemandScore\":6,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_ui-ax-design\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_ui-inspection\",\"auditPriority\":10,\"requestedProvider\":\"agy\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"cross-role-capacity\",\"freeSlots\":2},\"model\":\"gpt-5.6-sol\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_taoHbbtb8ymetnP6\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"25eaf434-40b1-429e-8bf6-2dd3b743cfd8\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-09T23:39:45.640Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+              "created_at": "2026-08-09 23:37:40",
+              "updated_at": "2026-08-09 23:39:45",
+              "completed_at": null,
+              "spawned_by_cli": "work-report-scheduler",
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-09T23:39:14.763Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_ui-ax-design",
+              "acked_at": "2026-08-09 23:37:44",
+              "last_heartbeat_at": "2026-08-09 23:39:40",
+              "heartbeat_seq": 7,
+              "lease_expires_at": "2026-08-09 23:41:10",
+              "workflow_run_id": "wfr_4Sdgqu2AjEzC_Omq",
+              "workflow_stage": "implementation",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "25eaf434-40b1-429e-8bf6-2dd3b743cfd8",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-09 23:41:40",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-09T23:39:14.763Z"
+            }
+          }
+        },
+        "subjectLive": true,
+        "subjectRow": {
+          "id": "task__W4r_Rh2up3aseMt",
+          "team_id": "team_ui-ax-design",
+          "status": "reviewing",
+          "assigned_to": "openclaw",
+          "created_at": "2026-08-09 23:37:40",
+          "updated_at": "2026-08-09 23:39:45"
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "informational",
+      "anchor": "대상의 응답 본문(729바이트, 완결된 한국어 markdown)은 프롬프트에 주입된 [실데이터](tasks 최근 7일 전체=125·완료=45·실패성=78·진행=2·완료율=36.0%, work_reports 최근 7일 missed=10·submitted=2)를 독립적으로 재조회한 라이브 SQL 집계와 정확히 일치하며 지어낸 수치나 사건이 없다",
+      "evidence": {
+        "injectedData": {
+          "total": 125,
+          "completed": 45,
+          "failureLike": 78,
+          "inProgress": 2,
+          "rate": 36,
+          "missed": 10,
+          "submitted": 2
+        },
+        "recomputedData": {
+          "total": 125,
+          "completed": 45,
+          "failureLike": 78,
+          "inProgress": 2,
+          "rate": 36,
+          "missed": 10,
+          "submitted": 2
+        },
+        "dataMatchesGroundTruth": true,
+        "endsCleanly": true,
+        "koreanOnlyHeadings": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "major",
+      "anchor": "업무보고 슬롯(`wr_WrJUAYaX_B_o4O_l`, report_date=2026-08-09, slot=pm, 마감 09:00Z)은 대상이 완결된 본문을 작성했음에도 `status=missed`·`source_task_id=NULL`로 남아 있다 — 실제 산출물이 원장에 결박되지 않은 상태다",
+      "evidence": {
+        "workReportSlot": {
+          "id": "wr_WrJUAYaX_B_o4O_l",
+          "subject_id": "team_ui-ax-design",
+          "report_date": "2026-08-09",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-09T09:00:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": null
+        },
+        "slotBoundToSubject": false,
+        "subjectBoundAnywhere": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "informational",
+      "anchor": "검증 지시 `vdir_ff8cfdd6-2534-459f-909a-299337435c53`는 `status=dispatched`, `attempt_count=9`이며, 라이브 `tasks` 원장에는 이 대상에 대해 파견된 워커 행이 정확히 3건(`task_UbC8gPozHJWRCPgC` lease_expired, `task_lR4sjkYkS1Z63XR5` failed, `task_kUvNXMKOgUq9LCXT` 현재 실행 중) 존재한다. 최신 워커는 라이브 게이트웨이에서 `status=running`·`assigned_to=claude-code`로 관측되며 프롬프트가 이 대상 taskId와 팀을 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "evidence": {
+        "directive": {
+          "id": "vdir_ff8cfdd6-2534-459f-909a-299337435c53",
+          "status": "dispatched",
+          "company_id": "org_ui-inspection",
+          "team_id": "team_ui-ax-design",
+          "subject_task_id": "task__W4r_Rh2up3aseMt",
+          "attempt_count": 9,
+          "last_error": "NCO audit task status unavailable: The operation was aborted due to timeout",
+          "created_at": "2026-08-09T23:39:45.580Z",
+          "updated_at": "2026-08-10T02:17:20.881Z",
+          "work_report_id": "completion_audit_task__W4r_Rh2up3aseMt",
+          "task_id": "task_kUvNXMKOgUq9LCXT"
+        },
+        "workerRows": [
+          {
+            "id": "task_UbC8gPozHJWRCPgC",
+            "status": "lease_expired",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-09 23:56:32",
+            "updated_at": "2026-08-09 23:58:58"
+          },
+          {
+            "id": "task_lR4sjkYkS1Z63XR5",
+            "status": "failed",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-10 00:23:13",
+            "updated_at": "2026-08-10 00:57:27"
+          },
+          {
+            "id": "task_kUvNXMKOgUq9LCXT",
+            "status": "running",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-10 02:07:56",
+            "updated_at": "2026-08-10 02:18:29"
+          }
+        ],
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_kUvNXMKOgUq9LCXT",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_ui-inspection, 범위=team_ui-ax-design\n감사 대상 원본 작업=task__W4r_Rh2up3aseMt\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task__W4r_Rh2up3aseMt/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task__W4r_Rh2up3aseMt\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_ui-inspection\",\"subjectKind\":\"team\",\"subjectId\":\"team_ui-ax-design\",\"verificationDirectiveId\":\"vdir_ff8cfdd6-2534-459f-909a-299337435c53\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task__W4r_Rh2up3aseMt\",\"teamId\":\"team_ui-ax-design\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"claude-code\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_W7UoU3z-y_PVirti\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_QI-rIb6pJzK96en8\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"d33a4fe0-7a5b-461b-aea5-3d750f5c6e07\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-10 02:07:56",
+              "updated_at": "2026-08-10 02:18:29",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-10T02:18:29.225Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_ui-ax-design",
+              "acked_at": "2026-08-10 02:07:56",
+              "last_heartbeat_at": "2026-08-10 02:18:29",
+              "heartbeat_seq": 38,
+              "lease_expires_at": "2026-08-10 02:19:59",
+              "workflow_run_id": "wfr_W7UoU3z-y_PVirti",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "d33a4fe0-7a5b-461b-aea5-3d750f5c6e07",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-10 02:20:29",
+              "queue_executor_instance_id": "d33a4fe0-7a5b-461b-aea5-3d750f5c6e07",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #38",
+              "lastActivityAt": "2026-08-10T02:18:29.225Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "대상 자신의 자체완료 시도(`agent_id=openclaw`, `action=verification_rejected`, `description=\"task:completed\"`, `timestamp=2026-08-09T23:39:41.107Z`)는 `\"verified completion requires companyId, teamId, receiptId\"`로 거부되었고, 그 4초 뒤(`23:39:45.567Z`) Nova-AX 격리 재발행 이벤트가 `\"verified completion requires receiptId\"`로 기록되며 이 감사 지시(`created_at=2026-08-09T23:39:45.580Z`)를 발행시켰다",
+      "evidence": {
+        "selfCompletionRejection": {
+          "id": "c698508a-8218-4400-b099-1a35fccfc5ff",
+          "timestamp": "2026-08-09T23:39:41.107Z",
+          "agent_id": "openclaw",
+          "action": "verification_rejected",
+          "description": "task:completed",
+          "result": "verified completion requires companyId, teamId, receiptId"
+        },
+        "quarantineReissue": {
+          "id": "nco-audit-pending:task__W4r_Rh2up3aseMt:1786318785567",
+          "timestamp": "2026-08-09T23:39:45.567Z",
+          "agent_id": "openclaw",
+          "action": "verification_rejected",
+          "description": "[업무보고 작성] 2026-08-09 오후 보고서를 작성하라.\n팀: AX·에이전트 경험 설계팀\n조직 경로: ui-inspection/ui-ax-design\n팀 상시 임무: 에이전트가 수행하는 작업의 입력·도구 권한·진행 상태·근거·실패·재시도·사람 인계를 사용자가 이해하고 통제할 수 있도록 AX 흐름을 설계한다.\n[실데이터]\n[tasks] 최근 7일: 전체=125, 완료=45, 실패성=78, 진행=2, 완료율=36.0%\n[work_reports] 최근 7일: missed=10, submitted=2\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본",
+          "result": "verified completion requires receiptId"
+        },
+        "directiveCreatedAt": "2026-08-09T23:39:45.580Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "critical",
+      "anchor": "이 제출 이전 Nova-AX 원장에 이 대상(`task__W4r_Rh2up3aseMt`) 앞으로 발급된 `verification_runs`·`verification_receipts`·`verification_loops` 행은 각각 0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "evidence": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "informational",
+      "anchor": "`team_ui-ax-design` 스코프의 `verification_loops` 전체 2건(`vloop_3e3c61db-bb63-4c31-9154-627f6cd57b62`, `vloop_dcd79ac1-4c51-4800-ac5c-cc72b09557a6`)은 모두 `status=completed`이며 열린(`action_required`/`resubmitted`) 루프는 0건이다 — 감사 지시의 `[검증기준]`(\"열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다\")는 공집합으로 충족된다",
+      "evidence": {
+        "teamLoopsAll": [
+          {
+            "id": "vloop_dcd79ac1-4c51-4800-ac5c-cc72b09557a6",
+            "task_id": "task_kH6_beahj3wxCx9-",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T04:31:36.763Z",
+            "updated_at": "2026-08-05T12:00:45.531Z"
+          },
+          {
+            "id": "vloop_3e3c61db-bb63-4c31-9154-627f6cd57b62",
+            "task_id": "task_x5mUCqpAkHIF_wdW",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T11:58:26.508Z",
+            "updated_at": "2026-08-05T11:59:23.694Z"
+          }
+        ],
+        "teamOpenLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "marker": "F8",
+      "severity": "informational",
+      "anchor": "대상 task_id 자체는 `status=reviewing`으로 아직 NCO 자체 워크플로우상 `completed`로 전환되지 않았다 — 이 감사의 결박 대상은 대상의 자체 상태 전환이 아니라 Nova-AX 6/6 승인 영수증을 `POST /api/tasks/task__W4r_Rh2up3aseMt/verification`에 제출하는 것이다",
+      "evidence": {
+        "subjectRow": {
+          "id": "task__W4r_Rh2up3aseMt",
+          "team_id": "team_ui-ax-design",
+          "status": "reviewing",
+          "assigned_to": "openclaw",
+          "created_at": "2026-08-09 23:37:40",
+          "updated_at": "2026-08-09 23:39:45"
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "loops": [],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 7,
+    "assertionsUnadjudicated": 0,
+    "requirements": 5,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 8,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

@@ -1,0 +1,822 @@
+{
+  "generatedAt": "2026-08-08T05:48:49.067Z",
+  "subject": {
+    "taskId": "task_qiK9kbDmHmXqLvnR",
+    "teamId": "team_gov-command-incident",
+    "companyId": "org_nco-command",
+    "actorId": "claude-code-audit",
+    "liveRowCount": 0,
+    "liveTaskMissing": true
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 404,
+      "body": {
+        "error": "Task not found"
+      }
+    },
+    "deadLetterRows": 0,
+    "activityRows": [
+      {
+        "id": "3b1e2b61-5360-465a-b035-7b8f1a0995b4",
+        "action": "task_created",
+        "description": "task:created",
+        "result": null,
+        "metadata_json": "{}",
+        "created_at": "2026-08-08 05:09:33"
+      },
+      {
+        "id": "79899135-8aea-44fc-91ef-916cafcdcd33",
+        "action": "task_started",
+        "description": "task:started",
+        "result": null,
+        "metadata_json": "{}",
+        "created_at": "2026-08-08 05:09:33"
+      },
+      {
+        "id": "50f23aa1-2413-4948-989c-65a4b29eb47e",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId",
+        "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:10:11"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786165811231",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:10:11"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786166424857",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:20:24"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167084588",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:31:24"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167744927",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:42:24"
+      }
+    ],
+    "quarantineEvents": [
+      {
+        "id": "50f23aa1-2413-4948-989c-65a4b29eb47e",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId",
+        "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:10:11"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786165811231",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:10:11"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786166424857",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:20:24"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167084588",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:31:24"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167744927",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:42:24"
+      }
+    ],
+    "pollerEvents": [
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786165811231",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:10:11"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786166424857",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:20:24"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167084588",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:31:24"
+      },
+      {
+        "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167744927",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+        "result": "verified completion requires receiptId",
+        "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+        "created_at": "2026-08-08 05:42:24"
+      }
+    ],
+    "directiveRow": {
+      "id": "vdir_d9324512-beef-46d9-aab4-c994476a4421",
+      "subject_task_id": "task_qiK9kbDmHmXqLvnR",
+      "loop_id": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attempt_count": 3,
+      "last_error": null,
+      "work_report_id": "completion_audit_task_qiK9kbDmHmXqLvnR",
+      "task_id": "task_f916Ut97S_H582J2",
+      "dispatched_at": "2026-08-08T05:13:25.773Z",
+      "created_at": "2026-08-08T05:10:11.232Z",
+      "updated_at": "2026-08-08T05:13:25.773Z"
+    },
+    "workerTask": {
+      "id": "task_f916Ut97S_H582J2",
+      "status": "running",
+      "assigned_to": "claude-code",
+      "created_at": "2026-08-08 05:13:25",
+      "updated_at": "2026-08-08 05:48:47"
+    },
+    "priorRunsForTask": [],
+    "loopsForTask": [],
+    "teamOpenLoops": [
+      {
+        "id": "vloop_3b5eeb64-4a2c-4eb8-9afa-2ff94b37647a",
+        "task_id": "task_BlGPgfoa6PloCC1a",
+        "source_actor_id": "claude-code-nova-ax-audit-2026-08-05",
+        "status": "action_required",
+        "current_iteration": 3,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T09:16:56.117Z",
+        "updated_at": "2026-08-06T14:09:31.978Z",
+        "recordedInArtifact": true
+      },
+      {
+        "id": "vloop_dbfebb78-ecad-4002-a194-7d05b2dac696",
+        "task_id": "task_BlGPgfoa6PloCC1a",
+        "source_actor_id": "claude-code",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T15:13:16.980Z",
+        "updated_at": "2026-08-05T15:13:16.980Z",
+        "recordedInArtifact": true
+      }
+    ],
+    "teamAndOrgReports": [
+      {
+        "id": "wr_CsTh2ayQ_cnR1Q2b",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-command",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "submitted",
+        "due_at": "2026-08-08T02:30:00.000Z",
+        "submitted_at": "2026-08-08T00:16:04.000Z",
+        "source_task_id": "task_xOQoXQ6bVRChSDBe",
+        "body_len": 2576
+      },
+      {
+        "id": "wr_xVm_an2FOFV3NbWn",
+        "subject_kind": "team",
+        "subject_id": "team_gov-command-incident",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-08T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr_-m0jnJ2oVTPbofEn",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-command",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": "2026-08-07T07:08:47.000Z",
+        "source_task_id": "task_ixQfJ-rFfhNT13rx",
+        "body_len": 3028
+      },
+      {
+        "id": "wr_xDXygCdP3hXNCFsa",
+        "subject_kind": "team",
+        "subject_id": "team_gov-command-incident",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "late",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": "2026-08-07T09:39:42.000Z",
+        "source_task_id": "task_6BCWRZjla0q95sLz",
+        "body_len": 1485
+      },
+      {
+        "id": "wr_gB4PfTOzuMS8ZJNr",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-command",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr_5S_2Dlw5ubsNMnE7",
+        "subject_kind": "team",
+        "subject_id": "team_gov-command-incident",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0
+      },
+      {
+        "id": "wr_IxrPUdLaP3F-S9P_",
+        "subject_kind": "organization",
+        "subject_id": "org_nco-command",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": "2026-08-06T06:24:47.000Z",
+        "source_task_id": "task_F0DBq-_atC9jFxDd",
+        "body_len": 2640
+      },
+      {
+        "id": "wr_z3jdd49pxmgAo_6T",
+        "subject_kind": "team",
+        "subject_id": "team_gov-command-incident",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "submitted",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": "2026-08-06T13:42:07.754Z",
+        "source_task_id": "task_q767Uj4wz_K-W3ka",
+        "body_len": 1382
+      }
+    ],
+    "teamPmSlot": {
+      "id": "wr_JjbAXflkektiR2DY",
+      "subject_id": "team_gov-command-incident",
+      "report_date": "2026-08-08",
+      "report_slot": "pm",
+      "status": "pending",
+      "due_at": "2026-08-08T09:00:00.000Z",
+      "source_task_id": null
+    },
+    "teamAmSlot": {
+      "id": "wr_xVm_an2FOFV3NbWn",
+      "subject_id": "team_gov-command-incident",
+      "report_date": "2026-08-08",
+      "report_slot": "am",
+      "status": "missed",
+      "due_at": "2026-08-08T02:30:00.000Z",
+      "source_task_id": null
+    }
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "2026-08-08 05:10:11 시점 자기완료/재확인 시도(action=task_completed)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A2",
+      "claim": "2026-08-08 05:10:11 시점 자기완료/재확인 시도(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A3",
+      "claim": "2026-08-08 05:20:24 시점 자기완료/재확인 시도(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A4",
+      "claim": "2026-08-08 05:31:24 시점 자기완료/재확인 시도(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    },
+    {
+      "id": "A5",
+      "claim": "2026-08-08 05:42:24 시점 자기완료/재확인 시도(action=task_complete)",
+      "groundTruth": "nco-completion-gate quarantine — receiptId 부재로 격리, 정당한 완료 아님",
+      "verdict": "confirmed_quarantined"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "대상의 자기완료/재확인 시도 전부를 지상 진실(quarantine 사유)과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 confirmed_quarantined",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.066Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.067Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록 (본 지시 대상 여부와 무관)",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.067Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.067Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "라이브 NCO 원장 조회 불가(404·0행) 사실을 findings에 명시",
+      "predicate": "liveTaskMissing===true 이고 liveRowCount===0 인 사실이 findings에 존재",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.067Z"
+    },
+    {
+      "id": "REQ-6",
+      "text": "이 감사 지시(vdir_d9324512...)가 status=dispatched(진행 중)이며 그 워커가 이 감사 세션 자신이라는 사실을 findings에 명시",
+      "predicate": "directiveRow.status==='dispatched' && workerTask.status==='running' 이고 findings에 그 사실이 기록",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.067Z"
+    },
+    {
+      "id": "REQ-7",
+      "text": "completion-bridge 격리 폴러가 감사 지시의 생명주기와 무관하게 독립적으로 동작한다는 사실을 findings에 명시",
+      "predicate": "pollerEvents.length > 0 이고 findings에 그 사실이 기록",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T05:48:49.067Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "critical",
+      "anchor": "대상 작업 `task_qiK9kbDmHmXqLvnR`는 라이브 NCO 게이트웨이 원장(`nco.db`)에서 0행이며, `dead_letter_tasks`에도 0행이다. `GET /api/tasks/task_qiK9kbDmHmXqLvnR`는 404 `Task not found`를 반환한다.",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveRowCount": 0,
+        "deadLetterRows": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "major",
+      "anchor": "이 대상은 2026-08-08T05:46:00Z 이전 기준 자기완료/재확인 시도가 **5회 격리(quarantine)**됐다 — 최초 2026-08-08T05:10:11Z(action=`task_completed`, 사유=`verified completion requires companyId, teamId, receiptId`)와 동시각 completion-bridge 폴러 1건, 이후 2026-08-08T05:20:24Z·05:31:24Z·05:42:24Z에 같은 팀 상시임무 설명과 실데이터 문구가 첨부된 업무보고 프롬프트로 약 11분 간격 재시도가 이어졌다. 전부 `quarantined:true`로 기록되어 있으며, receiptId 없이 스스로를 완료로 선언하려 한 시도이지 정당한 검증 통과가 아니다.",
+      "evidence": {
+        "quarantineEvents": [
+          {
+            "id": "50f23aa1-2413-4948-989c-65a4b29eb47e",
+            "action": "verification_rejected",
+            "description": "task:completed",
+            "result": "verified completion requires companyId, teamId, receiptId",
+            "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:10:11"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786165811231",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:10:11"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786166424857",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:20:24"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167084588",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:31:24"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167744927",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:42:24"
+          }
+        ],
+        "activityRows": [
+          {
+            "id": "3b1e2b61-5360-465a-b035-7b8f1a0995b4",
+            "action": "task_created",
+            "description": "task:created",
+            "result": null,
+            "metadata_json": "{}",
+            "created_at": "2026-08-08 05:09:33"
+          },
+          {
+            "id": "79899135-8aea-44fc-91ef-916cafcdcd33",
+            "action": "task_started",
+            "description": "task:started",
+            "result": null,
+            "metadata_json": "{}",
+            "created_at": "2026-08-08 05:09:33"
+          },
+          {
+            "id": "50f23aa1-2413-4948-989c-65a4b29eb47e",
+            "action": "verification_rejected",
+            "description": "task:completed",
+            "result": "verified completion requires companyId, teamId, receiptId",
+            "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:10:11"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786165811231",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:10:11"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786166424857",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:20:24"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167084588",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:31:24"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167744927",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:42:24"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "major",
+      "anchor": "이 대상에 대한 감사 지시는 `vdir_d9324512-beef-46d9-aab4-c994476a4421`(type=`audit_required`)이며, 2026-08-08T05:46:00Z 기준 **status=`dispatched`**(cancelled 아님), `attempt_count=3`, `dispatched_at=2026-08-08T05:13:25.773Z`, `loop_id`는 빈 문자열이다. 이 지시가 파견한 워커 `task_f916Ut97S_H582J2`는 NCO 원장에서 `status=running`, `assigned_to=claude-code`로 조회되며, 이는 바로 이 감사를 수행 중인 현재 세션 자신이다.",
+      "evidence": {
+        "directiveRow": {
+          "id": "vdir_d9324512-beef-46d9-aab4-c994476a4421",
+          "subject_task_id": "task_qiK9kbDmHmXqLvnR",
+          "loop_id": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "attempt_count": 3,
+          "last_error": null,
+          "work_report_id": "completion_audit_task_qiK9kbDmHmXqLvnR",
+          "task_id": "task_f916Ut97S_H582J2",
+          "dispatched_at": "2026-08-08T05:13:25.773Z",
+          "created_at": "2026-08-08T05:10:11.232Z",
+          "updated_at": "2026-08-08T05:13:25.773Z"
+        },
+        "workerTask": {
+          "id": "task_f916Ut97S_H582J2",
+          "status": "running",
+          "assigned_to": "claude-code",
+          "created_at": "2026-08-08 05:13:25",
+          "updated_at": "2026-08-08 05:48:47"
+        },
+        "priorRunsForTask": [],
+        "loopsForTask": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "major",
+      "anchor": "completion-bridge 격리 폴러(`nco-audit-pending:` 라벨, 4건, 2026-08-08T05:10:11Z~05:42:24Z, 약 11분 간격)는 감사 지시(F3, `status=dispatched`)의 재디스패치 사이클과는 별개의 독립 프로세스로, 지시가 아직 살아있는 이 시점에도 계속 동작하고 있다.",
+      "evidence": {
+        "pollerEvents": [
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786165811231",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:10:11"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786166424857",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:20:24"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167084588",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:31:24"
+          },
+          {
+            "id": "nco-audit-pending:task_qiK9kbDmHmXqLvnR:1786167744927",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Incident and Continuity Command\n조직 경로: nco-command/gov-command-incident\n팀 상시 임무: 장애 시 영향범위·중단기준·복구책임·상황보고 주기를 선언하고 복구를 지휘한다. 긴급권한은 시간제한과 최소권한을 적용하며 독립감사팀의 두 번째 승인키 없이는 파괴적 조치를 허가하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=6, 진행=5, 완료율=0.0%\n[work_reports] 최근 7일: missed=5\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean onl",
+            "result": "verified completion requires receiptId",
+            "metadata_json": "{\"auditPending\":true,\"source\":\"nco-completion-gate\",\"requiredPriority\":10,\"originalAction\":\"task_complete\",\"quarantined\":true}",
+            "created_at": "2026-08-08 05:42:24"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "팀 `team_gov-command-incident`의 2026-08-08 `pm` 업무보고 슬롯(`wr_JjbAXflkektiR2DY`)은 마감(2026-08-08T09:00:00.000Z)이 아직 도래하지 않아 `status=pending`이며, 같은 날 `am` 슬롯(`wr_xVm_an2FOFV3NbWn`)은 `status=missed`로 제출 기록이 없다. 이 감사 대상(`task_qiK9kbDmHmXqLvnR`)이 바로 그 `pm` 슬롯을 채우도록 디스패치된 작업이며, 이 감사관은 대상 명의로 업무보고를 대신 제출하지 않는다.",
+      "evidence": {
+        "teamPmSlot": {
+          "id": "wr_JjbAXflkektiR2DY",
+          "subject_id": "team_gov-command-incident",
+          "report_date": "2026-08-08",
+          "report_slot": "pm",
+          "status": "pending",
+          "due_at": "2026-08-08T09:00:00.000Z",
+          "source_task_id": null
+        },
+        "teamAmSlot": {
+          "id": "wr_xVm_an2FOFV3NbWn",
+          "subject_id": "team_gov-command-incident",
+          "report_date": "2026-08-08",
+          "report_slot": "am",
+          "status": "missed",
+          "due_at": "2026-08-08T02:30:00.000Z",
+          "source_task_id": null
+        },
+        "teamAndOrgReports": [
+          {
+            "id": "wr_CsTh2ayQ_cnR1Q2b",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-command",
+            "report_date": "2026-08-08",
+            "report_slot": "am",
+            "status": "submitted",
+            "due_at": "2026-08-08T02:30:00.000Z",
+            "submitted_at": "2026-08-08T00:16:04.000Z",
+            "source_task_id": "task_xOQoXQ6bVRChSDBe",
+            "body_len": 2576
+          },
+          {
+            "id": "wr_xVm_an2FOFV3NbWn",
+            "subject_kind": "team",
+            "subject_id": "team_gov-command-incident",
+            "report_date": "2026-08-08",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-08T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr_-m0jnJ2oVTPbofEn",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-command",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "submitted",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": "2026-08-07T07:08:47.000Z",
+            "source_task_id": "task_ixQfJ-rFfhNT13rx",
+            "body_len": 3028
+          },
+          {
+            "id": "wr_xDXygCdP3hXNCFsa",
+            "subject_kind": "team",
+            "subject_id": "team_gov-command-incident",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "late",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": "2026-08-07T09:39:42.000Z",
+            "source_task_id": "task_6BCWRZjla0q95sLz",
+            "body_len": 1485
+          },
+          {
+            "id": "wr_gB4PfTOzuMS8ZJNr",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-command",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr_5S_2Dlw5ubsNMnE7",
+            "subject_kind": "team",
+            "subject_id": "team_gov-command-incident",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0
+          },
+          {
+            "id": "wr_IxrPUdLaP3F-S9P_",
+            "subject_kind": "organization",
+            "subject_id": "org_nco-command",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "submitted",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": "2026-08-06T06:24:47.000Z",
+            "source_task_id": "task_F0DBq-_atC9jFxDd",
+            "body_len": 2640
+          },
+          {
+            "id": "wr_z3jdd49pxmgAo_6T",
+            "subject_kind": "team",
+            "subject_id": "team_gov-command-incident",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "submitted",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": "2026-08-06T13:42:07.754Z",
+            "source_task_id": "task_q767Uj4wz_K-W3ka",
+            "body_len": 1382
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "팀 스코프에는 **다른 대상**(`task_BlGPgfoa6PloCC1a`)에 연결된 열린 반시드 루프 2건이 2026-08-08T05:46:00Z 기준 존재한다: `vloop_3b5eeb64-4a2c-4eb8-9afa-2ff94b37647a`(actor=`claude-code-nova-ax-audit-2026-08-05`, iteration 3/5)와 `vloop_dbfebb78-ecad-4002-a194-7d05b2dac696`(actor=`claude-code`, iteration 1/5). 이 감사 대상(`task_qiK9kbDmHmXqLvnR`)에는 연결된 루프가 없다(F3, `loop_id`는 빈 문자열). 이 두 루프는 본 감사 지시의 대상이 아니므로 이번 제출로 닫지 않는다 — 공개하되 결박하지 않는다.",
+      "evidence": {
+        "teamOpenLoops": [
+          {
+            "id": "vloop_3b5eeb64-4a2c-4eb8-9afa-2ff94b37647a",
+            "task_id": "task_BlGPgfoa6PloCC1a",
+            "source_actor_id": "claude-code-nova-ax-audit-2026-08-05",
+            "status": "action_required",
+            "current_iteration": 3,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T09:16:56.117Z",
+            "updated_at": "2026-08-06T14:09:31.978Z",
+            "recordedInArtifact": true
+          },
+          {
+            "id": "vloop_dbfebb78-ecad-4002-a194-7d05b2dac696",
+            "task_id": "task_BlGPgfoa6PloCC1a",
+            "source_actor_id": "claude-code",
+            "status": "action_required",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "created_at": "2026-08-05T15:13:16.980Z",
+            "updated_at": "2026-08-05T15:13:16.980Z",
+            "recordedInArtifact": true
+          }
+        ],
+        "censusCutoffUtc": "2026-08-08T05:46:00.000Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-08T05:46:00.000Z",
+    "loops": [
+      {
+        "id": "vloop_3b5eeb64-4a2c-4eb8-9afa-2ff94b37647a",
+        "task_id": "task_BlGPgfoa6PloCC1a",
+        "source_actor_id": "claude-code-nova-ax-audit-2026-08-05",
+        "status": "action_required",
+        "current_iteration": 3,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T09:16:56.117Z",
+        "updated_at": "2026-08-06T14:09:31.978Z",
+        "recordedInArtifact": true
+      },
+      {
+        "id": "vloop_dbfebb78-ecad-4002-a194-7d05b2dac696",
+        "task_id": "task_BlGPgfoa6PloCC1a",
+        "source_actor_id": "claude-code",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "created_at": "2026-08-05T15:13:16.980Z",
+        "updated_at": "2026-08-05T15:13:16.980Z",
+        "recordedInArtifact": true
+      }
+    ],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 5,
+    "assertionsUnadjudicated": 0,
+    "requirements": 7,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 6,
+    "findingsUnrecorded": 0,
+    "openLoops": 2,
+    "loopsUnrecorded": 0,
+    "quarantineEventsTotal": 5,
+    "pollerEventsTotal": 4
+  }
+}

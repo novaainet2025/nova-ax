@@ -1,0 +1,117 @@
+{
+  "schema": "nova-ax.gov-command-incident.subject-purged-in-flight-directive-audit.v1",
+  "observedAt": "2026-08-08T01:14:29.192Z",
+  "evidenceTier": "T1 direct sqlite3 read-only re-query (2 DBs) + T1 direct live HTTP GET",
+  "taskId": "task_piqPtjgtAXegoehi",
+  "companyId": "org_nco-command",
+  "teamId": "team_gov-command-incident",
+  "directiveId": "vdir_f5150909-ac03-47f5-acd5-6edba57b1513",
+  "dispatchedWorkerTaskId": "task_7OTji5fVEYw2nxIv",
+  "currentPeriodDate": "2026-08-08",
+  "facts": {
+    "subjectRowPresent": false,
+    "liveGetTaskPresent": false,
+    "liveGetTaskHttpStatus": 404,
+    "directiveRowRaw": "vdir_f5150909-ac03-47f5-acd5-6edba57b1513|org_nco-command|team_gov-command-incident|task_piqPtjgtAXegoehi||audit_required|dispatched|completion_audit_task_piqPtjgtAXegoehi|task_7OTji5fVEYw2nxIv|2026-08-08T00:52:25.290Z||5||2026-08-08T00:06:44.109Z|2026-08-08T00:52:25.290Z",
+    "directiveStatus": "dispatched",
+    "directiveAttemptCount": 5,
+    "directiveLoopId": "",
+    "directiveHasNoLoop": true,
+    "directiveWorkReportIdField": "completion_audit_task_piqPtjgtAXegoehi",
+    "directiveWorkReportIdFieldIsRealWrId": false,
+    "directiveDispatchedTaskId": "task_7OTji5fVEYw2nxIv",
+    "workerStatus": "running",
+    "workerAssignedTo": "claude-code",
+    "workerIsThisAuditRun": true,
+    "noLoopsForThisTask": true,
+    "noPriorRunsForThisTask": true,
+    "churnCount": 8,
+    "churnFirstAt": "2026-08-08 00:06:44",
+    "churnLastAt": "2026-08-08 01:10:08",
+    "churnCutoffUtc": "2026-08-08 01:12:30",
+    "churnLiveCount": 8,
+    "churnLiveLastAt": "2026-08-08 01:10:08",
+    "churnStillGrowingPastCutoff": false,
+    "openLoopIds": [
+      "vloop_3b5eeb64-4a2c-4eb8-9afa-2ff94b37647a",
+      "vloop_dbfebb78-ecad-4002-a194-7d05b2dac696"
+    ],
+    "openLoopCount": 2,
+    "openLoopsAllForOtherSubject": true,
+    "noWorkReportTargetsThisSubject": true,
+    "teamAmStatus": "pending",
+    "teamPmStatus": null,
+    "orgAmStatus": "submitted",
+    "orgPmStatus": null,
+    "hasPriorApprovedConsumption": true,
+    "concurrentOtherActiveDirectives": [
+      "vdir_53686972-2fe0-4c1d-a172-af1982cdc11b"
+    ],
+    "concurrentOtherActiveDirectiveCount": 1
+  },
+  "hashes": {
+    "ncoGetTaskResponse": "eb005706798399b1d5ee34b4be13daa5fa433b72792d8e978e737fa2535f8bfa",
+    "subjectTaskRow": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "directiveCheck": "3646212194db3816df9ac2b969b2d28c5ef1140b5a00b5a0f6bea755987dba37",
+    "dispatchedWorkerTaskRow": "bf376fe7284fbaf148a6932a78903bfb2f3a1a8f633c1172c4a61a26dbffea94",
+    "loopsForTask": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "priorRunsForTask": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "completionQuarantineChurn": "a891b7b6854f48f5b660f309aea27968e8c614dbfab2acbe9a40917d9111239d",
+    "completionQuarantineChurnLive": "a9d0c9a9541f8213f6af289580434f6e90cc96c4d2f37c11cdbdc41b74bcd00e",
+    "openLoopsCheck": "ada642a9d078ff57b10ccab73516f7af12f4855e784f4c8f7e86bf37a716cc24",
+    "targetWorkReportSlotBySourceTask": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "workReportsCurrentPeriod": "d7e84518a79445b66fac9e3ea97f251312bfb1d936501c098ef01242f22841fb",
+    "teamScopeReceiptConsumptions": "cf7b4292275347511d23a1201d87307237260d686c624b34bbd971a29db96b7f",
+    "teamScopeRecentDirectives": "e0dfb073072ca53b94600315b276568829d34174de0e198fc6b4236a28d638ec"
+  },
+  "probes": {
+    "subjectRowProbe": {
+      "exitCode": 0,
+      "durationMs": 11
+    },
+    "directiveProbe": {
+      "exitCode": 0,
+      "durationMs": 5
+    },
+    "dispatchedWorkerProbe": {
+      "exitCode": 0,
+      "durationMs": 7
+    },
+    "loopsForTaskProbe": {
+      "exitCode": 0,
+      "durationMs": 5
+    },
+    "priorRunsProbe": {
+      "exitCode": 0,
+      "durationMs": 7
+    },
+    "churnProbe": {
+      "exitCode": 0,
+      "durationMs": 397
+    },
+    "churnLiveProbe": {
+      "exitCode": 0,
+      "durationMs": 36
+    },
+    "openLoopsProbe": {
+      "exitCode": 0,
+      "durationMs": 4
+    },
+    "targetSlotProbe": {
+      "exitCode": 0,
+      "durationMs": 6
+    },
+    "currentPeriodProbe": {
+      "exitCode": 0,
+      "durationMs": 5
+    },
+    "consumptionsProbe": {
+      "exitCode": 0,
+      "durationMs": 5
+    },
+    "teamDirectivesProbe": {
+      "exitCode": 0,
+      "durationMs": 5
+    }
+  }
+}

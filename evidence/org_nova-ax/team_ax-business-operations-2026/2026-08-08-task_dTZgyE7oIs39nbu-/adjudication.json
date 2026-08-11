@@ -1,0 +1,623 @@
+{
+  "generatedAt": "2026-08-08T01:44:50.311Z",
+  "subject": {
+    "taskId": "task_dTZgyE7oIs39nbu-",
+    "teamId": "team_ax-business-operations-2026",
+    "companyId": "org_nova-ax",
+    "actorId": "claude-code-audit",
+    "auditTaskId": "task_A5ZLF5G3WCaoV6ko",
+    "directiveId": "vdir_d94f3af1-66e0-45d8-9549-683006db5cdc",
+    "liveRowCount": 0,
+    "liveTaskMissing": true
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 404,
+      "body": {
+        "error": "Task not found"
+      }
+    },
+    "likeRows": [],
+    "claimRows": [
+      {
+        "id": "923372d6-95fd-4518-b7aa-6d6711d063b9",
+        "timestamp": "2026-08-08 01:07:08",
+        "agent_id": "ollama",
+        "action": "task_created",
+        "description": "task:created"
+      },
+      {
+        "id": "5ff8efef-df97-4514-afc7-1708d9ffec44",
+        "timestamp": "2026-08-08 01:07:08",
+        "agent_id": "ollama",
+        "action": "task_started",
+        "description": "task:started"
+      },
+      {
+        "id": "380ca72e-f03d-406f-9ac5-dc396291d6ac",
+        "timestamp": "2026-08-08 01:10:15",
+        "agent_id": "ollama",
+        "action": "task_chunk",
+        "description": "task:chunk"
+      },
+      {
+        "id": "750d135e-5253-4fe6-915d-d6dc9cdb0dc3",
+        "timestamp": "2026-08-08 01:10:15",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "task:completed"
+      },
+      {
+        "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786151415804",
+        "timestamp": "2026-08-08 01:10:15",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+      },
+      {
+        "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152067991",
+        "timestamp": "2026-08-08 01:21:07",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+      },
+      {
+        "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152668064",
+        "timestamp": "2026-08-08 01:31:08",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+      },
+      {
+        "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786153268105",
+        "timestamp": "2026-08-08 01:41:08",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+      }
+    ],
+    "directiveRow": {
+      "id": "vdir_d94f3af1-66e0-45d8-9549-683006db5cdc",
+      "company_id": "org_nova-ax",
+      "team_id": "team_ax-business-operations-2026",
+      "subject_task_id": "task_dTZgyE7oIs39nbu-",
+      "loop_id": "",
+      "type": "audit_required",
+      "status": "dispatched",
+      "work_report_id": "completion_audit_task_dTZgyE7oIs39nbu-",
+      "task_id": "task_A5ZLF5G3WCaoV6ko",
+      "dispatched_at": "2026-08-08T01:19:26.883Z",
+      "last_error": null,
+      "attempt_count": 5,
+      "created_at": "2026-08-08T01:10:15.805Z",
+      "updated_at": "2026-08-08T01:19:26.883Z"
+    },
+    "workerTaskRow": {
+      "id": "task_A5ZLF5G3WCaoV6ko",
+      "status": "running",
+      "assigned_to": "claude-code",
+      "prompt_head": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nova-ax, 범위=team_ax-business-operations-2026\n감사 대상 원본 작업=task_dTZgyE7oIs39nb",
+      "created_at": "2026-08-08 01:19:26",
+      "updated_at": "2026-08-08 01:44:45"
+    },
+    "priorRunsForTask": [],
+    "priorLoopsForTask": [],
+    "completionBridgeChurn": {
+      "n": 4,
+      "first": "2026-08-08T01:10:15.745Z",
+      "last": "2026-08-08T01:31:08.065Z"
+    },
+    "teamOpenLoops": [],
+    "teamReports": [
+      {
+        "id": "wr_WQk5MNijoT9mbJXI",
+        "subject_kind": "team",
+        "subject_id": "team_ax-business-operations-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "pending",
+        "due_at": "2026-08-08T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 0
+      },
+      {
+        "id": "wr_iC0UdszlG7-7_EWw",
+        "subject_kind": "team",
+        "subject_id": "team_ax-business-operations-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-07T09:00:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 0
+      },
+      {
+        "id": "wr_0hmdm977Wm_a7DlN",
+        "subject_kind": "team",
+        "subject_id": "team_ax-business-operations-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "due_at": "2026-08-07T02:30:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 0
+      },
+      {
+        "id": "wr_kN-duJgrUlfvdAlZ",
+        "subject_kind": "team",
+        "subject_id": "team_ax-business-operations-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "due_at": "2026-08-06T09:00:00.000Z",
+        "submitted_at": null,
+        "source_task_id": null,
+        "body_len": 0,
+        "redispatch_attempts": 1
+      }
+    ],
+    "currentSlot": {
+      "id": "wr_WQk5MNijoT9mbJXI",
+      "subject_kind": "team",
+      "subject_id": "team_ax-business-operations-2026",
+      "report_date": "2026-08-08",
+      "report_slot": "am",
+      "status": "pending",
+      "due_at": "2026-08-08T02:30:00.000Z",
+      "submitted_at": null,
+      "source_task_id": null,
+      "body_len": 0,
+      "redispatch_attempts": 0
+    },
+    "currentSlotOverdue": false,
+    "currentSlotLinkedToSubject": false,
+    "companyCompliance": {
+      "total": 24,
+      "received": 8
+    }
+  },
+  "assertions": [
+    {
+      "seq": 0,
+      "id": "923372d6-95fd-4518-b7aa-6d6711d063b9",
+      "action": "task_created",
+      "timestamp": "2026-08-08 01:07:08",
+      "verdict": "unverifiable_deliverable_absent",
+      "basis": "라이브 NCO tasks 원장에 해당 id 행이 없어(0행, 404) lifecycle 주장의 시작점을 대조할 지상 진실이 없다"
+    },
+    {
+      "seq": 1,
+      "id": "5ff8efef-df97-4514-afc7-1708d9ffec44",
+      "action": "task_started",
+      "timestamp": "2026-08-08 01:07:08",
+      "verdict": "unverifiable_deliverable_absent",
+      "basis": "라이브 NCO tasks 원장에 해당 id 행이 없어(0행, 404) lifecycle 주장의 시작점을 대조할 지상 진실이 없다"
+    },
+    {
+      "seq": 2,
+      "id": "380ca72e-f03d-406f-9ac5-dc396291d6ac",
+      "action": "task_chunk",
+      "timestamp": "2026-08-08 01:10:15",
+      "verdict": "unverifiable_deliverable_absent",
+      "basis": "라이브 NCO tasks 원장에 해당 id 행이 없어 대조할 지상 진실이 없다"
+    },
+    {
+      "seq": 3,
+      "id": "750d135e-5253-4fe6-915d-d6dc9cdb0dc3",
+      "action": "verification_rejected",
+      "timestamp": "2026-08-08 01:10:15",
+      "verdict": "confirmed_by_ledger",
+      "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+    },
+    {
+      "seq": 4,
+      "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786151415804",
+      "action": "verification_rejected",
+      "timestamp": "2026-08-08 01:10:15",
+      "verdict": "confirmed_by_ledger",
+      "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+    },
+    {
+      "seq": 5,
+      "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152067991",
+      "action": "verification_rejected",
+      "timestamp": "2026-08-08 01:21:07",
+      "verdict": "confirmed_by_ledger",
+      "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+    },
+    {
+      "seq": 6,
+      "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152668064",
+      "action": "verification_rejected",
+      "timestamp": "2026-08-08 01:31:08",
+      "verdict": "confirmed_by_ledger",
+      "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+    },
+    {
+      "seq": 7,
+      "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786153268105",
+      "action": "verification_rejected",
+      "timestamp": "2026-08-08 01:41:08",
+      "verdict": "confirmed_by_ledger",
+      "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "대상에 대해 AX 원장이 남긴 주장을 전부 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:44:50.311Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:44:50.311Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:44:50.311Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:44:50.311Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "라이브 NCO 원장 조회 불가(404·0행)를 findings에 명시",
+      "predicate": "liveTaskMissing===true 이고 liveRowCount===0 인 사실이 findings에 존재",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:44:50.311Z"
+    },
+    {
+      "id": "REQ-6",
+      "text": "이 대상 업무보고 슬롯의 실제 제출 상태(마감 전/후, 제출 여부, 원본 task 연결 여부)와 completion-bridge 독립 churn 건수를 findings에 정확히 기록",
+      "predicate": "currentSlot 값과 currentSlotOverdue/currentSlotLinkedToSubject 판정, completionBridgeChurn.n 값이 findings에 존재",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T01:44:50.311Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "critical",
+      "anchor": "대상 작업 `task_dTZgyE7oIs39nbu-`는 라이브 NCO 게이트웨이 원장(tasks)에서 0행이며, `GET /api/tasks/task_dTZgyE7oIs39nbu-`는 404 `Task not found`를 반환한다. `id LIKE '%dTZgyE7oIs39nbu-%'` 근사 검색도 0행이다.",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 404,
+          "body": {
+            "error": "Task not found"
+          }
+        },
+        "liveRowCount": 0,
+        "likeRows": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "major",
+      "anchor": "이 대상을 겨눈 감사 지시 `vdir_d94f3af1-66e0-45d8-9549-683006db5cdc`는 status=`dispatched`(cancelled 아님, attempt_count=5)이며, 그 워커 task `task_A5ZLF5G3WCaoV6ko`를 라이브 NCO 원장에서 조회하면 status=`running`, assigned_to=`claude-code`, prompt가 이 감사 세션 자신의 지시문과 정확히 일치한다 — 즉 이 dispatched worker task는 바로 이 감사를 수행 중인 현재 세션 자신이다.",
+      "evidence": {
+        "directiveRow": {
+          "id": "vdir_d94f3af1-66e0-45d8-9549-683006db5cdc",
+          "company_id": "org_nova-ax",
+          "team_id": "team_ax-business-operations-2026",
+          "subject_task_id": "task_dTZgyE7oIs39nbu-",
+          "loop_id": "",
+          "type": "audit_required",
+          "status": "dispatched",
+          "work_report_id": "completion_audit_task_dTZgyE7oIs39nbu-",
+          "task_id": "task_A5ZLF5G3WCaoV6ko",
+          "dispatched_at": "2026-08-08T01:19:26.883Z",
+          "last_error": null,
+          "attempt_count": 5,
+          "created_at": "2026-08-08T01:10:15.805Z",
+          "updated_at": "2026-08-08T01:19:26.883Z"
+        },
+        "workerTaskRow": {
+          "id": "task_A5ZLF5G3WCaoV6ko",
+          "status": "running",
+          "assigned_to": "claude-code",
+          "prompt_head": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nova-ax, 범위=team_ax-business-operations-2026\n감사 대상 원본 작업=task_dTZgyE7oIs39nb",
+          "created_at": "2026-08-08 01:19:26",
+          "updated_at": "2026-08-08 01:44:45"
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "major",
+      "anchor": "완료-브리지 폴러(감사 지시와 독립된 메커니즘)의 `completion_rejected` 이벤트가 이 제출 시점 기준(2026-08-08T01:41:00.000Z 이전 생성) 4건 누적됐다(2026-08-08T01:10:15.745Z → 2026-08-08T01:31:08.065Z, 약 10분 간격) — AX activity_log는 대상에 대해 task_created→task_started→task_chunk→verification_rejected(검역된 task:completed 포함)의 lifecycle을 주장하지만, 라이브 NCO 원장에 대응 행이 없어 이 주장들을 확인할 지상 진실이 존재하지 않는다.",
+      "evidence": {
+        "claimRows": [
+          {
+            "id": "923372d6-95fd-4518-b7aa-6d6711d063b9",
+            "timestamp": "2026-08-08 01:07:08",
+            "agent_id": "ollama",
+            "action": "task_created",
+            "description": "task:created"
+          },
+          {
+            "id": "5ff8efef-df97-4514-afc7-1708d9ffec44",
+            "timestamp": "2026-08-08 01:07:08",
+            "agent_id": "ollama",
+            "action": "task_started",
+            "description": "task:started"
+          },
+          {
+            "id": "380ca72e-f03d-406f-9ac5-dc396291d6ac",
+            "timestamp": "2026-08-08 01:10:15",
+            "agent_id": "ollama",
+            "action": "task_chunk",
+            "description": "task:chunk"
+          },
+          {
+            "id": "750d135e-5253-4fe6-915d-d6dc9cdb0dc3",
+            "timestamp": "2026-08-08 01:10:15",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "task:completed"
+          },
+          {
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786151415804",
+            "timestamp": "2026-08-08 01:10:15",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+          },
+          {
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152067991",
+            "timestamp": "2026-08-08 01:21:07",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+          },
+          {
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152668064",
+            "timestamp": "2026-08-08 01:31:08",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+          },
+          {
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786153268105",
+            "timestamp": "2026-08-08 01:41:08",
+            "agent_id": "ollama",
+            "action": "verification_rejected",
+            "description": "[업무보고 작성] 2026-08-08 오전 보고서를 작성하라.\n팀: Business Operations & Revenue Intelligence\n조직 경로: nova-ax/ax-business-operations\n팀 상시 임무: 회사 KPI, 비용·예산, 수요 예측, 영업 파이프라인과 고객·매출 신호를 하나의 근거 체계로 운영한다. 지표 정의와 분모를 명시하고 마케팅·지원·재무 데이터를 교차검증하며 근거 없는 매출 전망이나 비용 절감을 성과로 보고하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=11, 완료=0, 실패성=5, 진행=6, 완료율=0.0%\n[work_reports] 최근 7일: missed=6\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). W"
+          }
+        ],
+        "assertions": [
+          {
+            "seq": 0,
+            "id": "923372d6-95fd-4518-b7aa-6d6711d063b9",
+            "action": "task_created",
+            "timestamp": "2026-08-08 01:07:08",
+            "verdict": "unverifiable_deliverable_absent",
+            "basis": "라이브 NCO tasks 원장에 해당 id 행이 없어(0행, 404) lifecycle 주장의 시작점을 대조할 지상 진실이 없다"
+          },
+          {
+            "seq": 1,
+            "id": "5ff8efef-df97-4514-afc7-1708d9ffec44",
+            "action": "task_started",
+            "timestamp": "2026-08-08 01:07:08",
+            "verdict": "unverifiable_deliverable_absent",
+            "basis": "라이브 NCO tasks 원장에 해당 id 행이 없어(0행, 404) lifecycle 주장의 시작점을 대조할 지상 진실이 없다"
+          },
+          {
+            "seq": 2,
+            "id": "380ca72e-f03d-406f-9ac5-dc396291d6ac",
+            "action": "task_chunk",
+            "timestamp": "2026-08-08 01:10:15",
+            "verdict": "unverifiable_deliverable_absent",
+            "basis": "라이브 NCO tasks 원장에 해당 id 행이 없어 대조할 지상 진실이 없다"
+          },
+          {
+            "seq": 3,
+            "id": "750d135e-5253-4fe6-915d-d6dc9cdb0dc3",
+            "action": "verification_rejected",
+            "timestamp": "2026-08-08 01:10:15",
+            "verdict": "confirmed_by_ledger",
+            "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+          },
+          {
+            "seq": 4,
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786151415804",
+            "action": "verification_rejected",
+            "timestamp": "2026-08-08 01:10:15",
+            "verdict": "confirmed_by_ledger",
+            "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+          },
+          {
+            "seq": 5,
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152067991",
+            "action": "verification_rejected",
+            "timestamp": "2026-08-08 01:21:07",
+            "verdict": "confirmed_by_ledger",
+            "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+          },
+          {
+            "seq": 6,
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786152668064",
+            "action": "verification_rejected",
+            "timestamp": "2026-08-08 01:31:08",
+            "verdict": "confirmed_by_ledger",
+            "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+          },
+          {
+            "seq": 7,
+            "id": "nco-audit-pending:task_dTZgyE7oIs39nbu-:1786153268105",
+            "action": "verification_rejected",
+            "timestamp": "2026-08-08 01:41:08",
+            "verdict": "confirmed_by_ledger",
+            "basis": "completion-gate/completion-bridge 폴러가 이 주장 자체를 verification_rejected로 기록하고 있어 AX 원장 스스로가 반려 사실을 확인해준다"
+          }
+        ],
+        "completionBridgeChurn": {
+          "n": 4,
+          "first": "2026-08-08T01:10:15.745Z",
+          "last": "2026-08-08T01:31:08.065Z"
+        },
+        "priorRunsForTask": [],
+        "priorLoopsForTask": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "informational",
+      "anchor": "팀 `team_ax-business-operations-2026`의 대상이 목표로 한 업무보고 슬롯(2026-08-08 오전, `wr_WQk5MNijoT9mbJXI`)의 실측 상태를 그대로 옮긴다 — 마감(due_at=2026-08-08T02:30:00.000Z) 전이며 아직 제출되지 않았고(submitted_at=null), source_task_id는 null이라 이 대상 task와 아직 연결되지 않았다.",
+      "evidence": {
+        "currentSlot": {
+          "id": "wr_WQk5MNijoT9mbJXI",
+          "subject_kind": "team",
+          "subject_id": "team_ax-business-operations-2026",
+          "report_date": "2026-08-08",
+          "report_slot": "am",
+          "status": "pending",
+          "due_at": "2026-08-08T02:30:00.000Z",
+          "submitted_at": null,
+          "source_task_id": null,
+          "body_len": 0,
+          "redispatch_attempts": 0
+        },
+        "currentSlotOverdue": false,
+        "currentSlotLinkedToSubject": false,
+        "teamReports": [
+          {
+            "id": "wr_WQk5MNijoT9mbJXI",
+            "subject_kind": "team",
+            "subject_id": "team_ax-business-operations-2026",
+            "report_date": "2026-08-08",
+            "report_slot": "am",
+            "status": "pending",
+            "due_at": "2026-08-08T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 0
+          },
+          {
+            "id": "wr_iC0UdszlG7-7_EWw",
+            "subject_kind": "team",
+            "subject_id": "team_ax-business-operations-2026",
+            "report_date": "2026-08-07",
+            "report_slot": "pm",
+            "status": "missed",
+            "due_at": "2026-08-07T09:00:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 0
+          },
+          {
+            "id": "wr_0hmdm977Wm_a7DlN",
+            "subject_kind": "team",
+            "subject_id": "team_ax-business-operations-2026",
+            "report_date": "2026-08-07",
+            "report_slot": "am",
+            "status": "missed",
+            "due_at": "2026-08-07T02:30:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 0
+          },
+          {
+            "id": "wr_kN-duJgrUlfvdAlZ",
+            "subject_kind": "team",
+            "subject_id": "team_ax-business-operations-2026",
+            "report_date": "2026-08-06",
+            "report_slot": "pm",
+            "status": "missed",
+            "due_at": "2026-08-06T09:00:00.000Z",
+            "submitted_at": null,
+            "source_task_id": null,
+            "body_len": 0,
+            "redispatch_attempts": 1
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "팀 스코프에서 이 제출 시점 기준(2026-08-08T01:41:00.000Z 이전 생성)으로 열려 있는 반시드 루프는 0건이다 — 공백이 아니라 '없음' 판정으로 기록한다.",
+      "evidence": {
+        "teamOpenLoops": [],
+        "censusCutoffUtc": "2026-08-08T01:41:00.000Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "이 감사는 팀의 업무보고를 대신 제출하지 않는다 — 조직 스코프 7일 업무보고 수신율(직교 지표, 이 대상의 결과와 독립, 24건 중 8건 수신)만 공시값으로 기록한다.",
+      "evidence": {
+        "companyCompliance": {
+          "total": 24,
+          "received": 8
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-08T01:41:00.000Z",
+    "loops": [],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 8,
+    "assertionsUnadjudicated": 0,
+    "requirements": 6,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 6,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

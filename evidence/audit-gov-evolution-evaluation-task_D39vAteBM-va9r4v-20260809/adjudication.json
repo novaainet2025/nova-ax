@@ -1,0 +1,845 @@
+{
+  "generatedAt": "2026-08-08T17:51:17.419Z",
+  "subject": {
+    "taskId": "task_D39vAteBM-va9r4v",
+    "teamId": "team_gov-evolution-evaluation",
+    "companyId": "org_nco-evolution",
+    "liveTaskExists": true,
+    "liveTaskStatus": "reviewing",
+    "workReportId": "wr_jL3iBkzBVw-bEJk2",
+    "obligationFulfilled": false
+  },
+  "groundTruth": {
+    "liveTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_D39vAteBM-va9r4v",
+          "mode": "task",
+          "prompt": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+          "system_prompt": null,
+          "assigned_to": "ollama",
+          "delegated_from": null,
+          "status": "reviewing",
+          "progress": 0,
+          "result_json": null,
+          "response": "# 평가 및 시뮬레이션 팀 2026년 8월 8일 보고서\n\n## 1. 핵심 업무 요약\n- 최근 7일 작업 현황: 총 작업 수 144건, 완료 45건(31.3%), 실패 97건, 진행 중 2건\n- 최근 7일 작업 보고서 제출 현황: 제출 4건, 누락 6건\n\n## 2. 진행 중 이슈 및 다음 액션\n- 작업 완료율이 31.3%로 낮게 나타나 정확한 원인 분석을 위한 보고서 누락률 조사 진행 중\n- 누락 보고서 6건에 대한 보완 처리 계획 수립 (24시간 내 보완 완료 예정)\n- 보고서 제출 체계 개선을 위한 신규 절차 설계 준비 중\n\n## 3. 데이터 가용성 및 다음 수집 액션\n- 작업 데이터는 SQLite 재조회를 통해 최신 상태로 확인됨\n- 누락 보고서 원인 확인을 위한 추가 데이터 수집 계획 수립\n- 다음 수집 일정: 8월 9일 오전까지 보고서 보완 완료 및 재제출 수행",
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": "task_6FkGMogUgPONxvOC",
+          "priority": 0,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"organizationId\":\"org_nco-evolution\",\"teamId\":\"team_gov-evolution-evaluation\",\"workReportId\":\"wr_jL3iBkzBVw-bEJk2\",\"workflowRunId\":\"wfr_Nb28JMVYxJmQiKmL\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"ollama\",\"subjectId\":\"team_gov-evolution-evaluation\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-evolution\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"model\":\"qwen3:30b-a3b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_-QkUP373y1UqGpEm\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"ollama\",\"attemptedAgents\":[\"ollama\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-08T17:45:01.414Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+          "created_at": "2026-08-08 17:23:56",
+          "updated_at": "2026-08-08 17:45:01",
+          "completed_at": null,
+          "spawned_by_cli": "work-report-scheduler",
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T17:24:32.764Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_gov-evolution-evaluation",
+          "acked_at": "2026-08-08 17:23:56",
+          "last_heartbeat_at": "2026-08-08 17:24:32",
+          "heartbeat_seq": 4,
+          "lease_expires_at": "2026-08-08 17:26:02",
+          "workflow_run_id": "wfr_Nb28JMVYxJmQiKmL",
+          "workflow_stage": "implementation",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 17:53:10",
+          "queue_executor_instance_id": null,
+          "liveness": "dead",
+          "lastActivityAt": "2026-08-08T17:24:32.764Z"
+        }
+      }
+    },
+    "workerTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_gPN2xNLTQWuQYanV",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nco-evolution, 범위=team_gov-evolution-evaluation\n감사 대상 원본 작업=task_D39vAteBM-va9r4v\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_D39vAteBM-va9r4v/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "claude-code",
+          "delegated_from": null,
+          "status": "running",
+          "progress": 0,
+          "result_json": null,
+          "response": null,
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_D39vAteBM-va9r4v\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_nco-evolution\",\"subjectKind\":\"team\",\"subjectId\":\"team_gov-evolution-evaluation\",\"verificationDirectiveId\":\"vdir_e93de645-91a2-4518-974b-f989e619b3d2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_D39vAteBM-va9r4v\",\"teamId\":\"team_gov-evolution-evaluation\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"claude-code\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_QlHKr2BOwgFpXUMV\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_HFMFWiOqeBtAWgeQ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+          "created_at": "2026-08-08 17:44:27",
+          "updated_at": "2026-08-08 17:51:05",
+          "completed_at": null,
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T17:51:05.611Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_gov-evolution-evaluation",
+          "acked_at": "2026-08-08 17:44:27",
+          "last_heartbeat_at": "2026-08-08 17:51:05",
+          "heartbeat_seq": 28,
+          "lease_expires_at": "2026-08-08 17:52:35",
+          "workflow_run_id": "wfr_QlHKr2BOwgFpXUMV",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 17:53:10",
+          "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "liveness": "working",
+          "currentStep": "claude-code 응답 생성 중 · 생존신호 #28",
+          "lastActivityAt": "2026-08-08T17:51:05.611Z"
+        }
+      }
+    },
+    "workerIsRunningSelf": true,
+    "subjectActivity": [
+      {
+        "id": "nco-audit-pending:task_D39vAteBM-va9r4v:1786211101412",
+        "timestamp": "2026-08-08T17:45:01.412Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_D39vAteBM-va9r4v:1786210501491",
+        "timestamp": "2026-08-08T17:35:01.491Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_D39vAteBM-va9r4v:1786209873714",
+        "timestamp": "2026-08-08T17:24:33.714Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "33db6c7f-dc0b-4ffd-8398-527e5d8f5952",
+        "timestamp": "2026-08-08T17:24:33.524Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "result": "verified completion requires companyId, teamId, receiptId"
+      },
+      {
+        "id": "bbe4fbb1-88a6-4896-b83f-8bee3a28f65b",
+        "timestamp": "2026-08-08T17:24:32.765Z",
+        "agent_id": "ollama",
+        "action": "task_chunk",
+        "description": "task:chunk",
+        "result": null
+      },
+      {
+        "id": "f2513145-4da2-4d11-a55f-c8c1e734b481",
+        "timestamp": "2026-08-08T17:23:56.644Z",
+        "agent_id": "ollama",
+        "action": "task_started",
+        "description": "task:started",
+        "result": null
+      },
+      {
+        "id": "eac67bbd-6755-4138-aa3e-ad835f5e1781",
+        "timestamp": "2026-08-08T17:23:56.532Z",
+        "agent_id": "ollama",
+        "action": "task_created",
+        "description": "task:created",
+        "result": null
+      }
+    ],
+    "subjectAuditPendingReissues": [
+      {
+        "id": "nco-audit-pending:task_D39vAteBM-va9r4v:1786211101412",
+        "timestamp": "2026-08-08T17:45:01.412Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_D39vAteBM-va9r4v:1786210501491",
+        "timestamp": "2026-08-08T17:35:01.491Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간",
+        "result": "verified completion requires receiptId"
+      },
+      {
+        "id": "nco-audit-pending:task_D39vAteBM-va9r4v:1786209873714",
+        "timestamp": "2026-08-08T17:24:33.714Z",
+        "agent_id": "ollama",
+        "action": "verification_rejected",
+        "description": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간",
+        "result": "verified completion requires receiptId"
+      }
+    ],
+    "mostRecentReissueAt": "2026-08-08T17:45:01.412Z",
+    "selfReportRejection": {
+      "id": "33db6c7f-dc0b-4ffd-8398-527e5d8f5952",
+      "timestamp": "2026-08-08T17:24:33.524Z",
+      "agent_id": "ollama",
+      "action": "verification_rejected",
+      "description": "task:completed",
+      "result": "verified completion requires companyId, teamId, receiptId"
+    },
+    "directive": {
+      "id": "vdir_e93de645-91a2-4518-974b-f989e619b3d2",
+      "status": "dispatched",
+      "company_id": "org_nco-evolution",
+      "team_id": "team_gov-evolution-evaluation",
+      "subject_task_id": "task_D39vAteBM-va9r4v",
+      "attempt_count": 4,
+      "last_error": null,
+      "created_at": "2026-08-08T17:24:33.716Z",
+      "updated_at": "2026-08-08T17:44:27.910Z",
+      "work_report_id": "completion_audit_task_D39vAteBM-va9r4v",
+      "task_id": "task_gPN2xNLTQWuQYanV"
+    },
+    "workReportRow": {
+      "id": "wr_jL3iBkzBVw-bEJk2",
+      "subject_id": "team_gov-evolution-evaluation",
+      "report_date": "2026-08-08",
+      "report_slot": "pm",
+      "status": "missed",
+      "due_at": "2026-08-08T09:00:00.000Z",
+      "submitted_at": null,
+      "body_len": 0,
+      "source_task_id": null,
+      "redispatch_attempts": 4
+    },
+    "workReportBySource": [],
+    "subjectRuns": [],
+    "subjectReceipts": [],
+    "subjectLoops": [],
+    "teamOpenLoops": [],
+    "teamAllLoops": [
+      {
+        "id": "vloop_8f7c56e8-236b-4608-875c-a4d11db3062a",
+        "task_id": "task_Cmr_aD1t-XCmcqAU",
+        "status": "completed",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "updated_at": "2026-08-06T15:03:54.104Z"
+      }
+    ],
+    "realDataBlocks": {
+      "tasks": {
+        "전체": 144,
+        "완료": 45,
+        "실패성": 97,
+        "진행": 2,
+        "완료율": 31.3
+      },
+      "work_reports": {
+        "missed": 6,
+        "submitted": 4
+      }
+    },
+    "extractedQuantities": [
+      144,
+      45,
+      31.3,
+      97,
+      2,
+      4,
+      6,
+      31.3,
+      6
+    ],
+    "blocksReflected": [
+      "tasks",
+      "work_reports"
+    ],
+    "blocksReflectedCount": 2,
+    "totalBlocks": 2
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "라이브 NCO 게이트웨이가 이 대상에 대해 200을 반환하며 대상은 라이브 원장에서 삭제되지 않고 status=reviewing으로 존재한다",
+      "scope": "live_gateway_probe",
+      "verdict": "upheld_subject_exists_live_reviewing",
+      "groundTruth": {
+        "liveTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_D39vAteBM-va9r4v",
+              "mode": "task",
+              "prompt": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+              "system_prompt": null,
+              "assigned_to": "ollama",
+              "delegated_from": null,
+              "status": "reviewing",
+              "progress": 0,
+              "result_json": null,
+              "response": "# 평가 및 시뮬레이션 팀 2026년 8월 8일 보고서\n\n## 1. 핵심 업무 요약\n- 최근 7일 작업 현황: 총 작업 수 144건, 완료 45건(31.3%), 실패 97건, 진행 중 2건\n- 최근 7일 작업 보고서 제출 현황: 제출 4건, 누락 6건\n\n## 2. 진행 중 이슈 및 다음 액션\n- 작업 완료율이 31.3%로 낮게 나타나 정확한 원인 분석을 위한 보고서 누락률 조사 진행 중\n- 누락 보고서 6건에 대한 보완 처리 계획 수립 (24시간 내 보완 완료 예정)\n- 보고서 제출 체계 개선을 위한 신규 절차 설계 준비 중\n\n## 3. 데이터 가용성 및 다음 수집 액션\n- 작업 데이터는 SQLite 재조회를 통해 최신 상태로 확인됨\n- 누락 보고서 원인 확인을 위한 추가 데이터 수집 계획 수립\n- 다음 수집 일정: 8월 9일 오전까지 보고서 보완 완료 및 재제출 수행",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": "task_6FkGMogUgPONxvOC",
+              "priority": 0,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"organizationId\":\"org_nco-evolution\",\"teamId\":\"team_gov-evolution-evaluation\",\"workReportId\":\"wr_jL3iBkzBVw-bEJk2\",\"workflowRunId\":\"wfr_Nb28JMVYxJmQiKmL\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"ollama\",\"subjectId\":\"team_gov-evolution-evaluation\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-evolution\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"model\":\"qwen3:30b-a3b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_-QkUP373y1UqGpEm\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"ollama\",\"attemptedAgents\":[\"ollama\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-08T17:45:01.414Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+              "created_at": "2026-08-08 17:23:56",
+              "updated_at": "2026-08-08 17:45:01",
+              "completed_at": null,
+              "spawned_by_cli": "work-report-scheduler",
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T17:24:32.764Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_gov-evolution-evaluation",
+              "acked_at": "2026-08-08 17:23:56",
+              "last_heartbeat_at": "2026-08-08 17:24:32",
+              "heartbeat_seq": 4,
+              "lease_expires_at": "2026-08-08 17:26:02",
+              "workflow_run_id": "wfr_Nb28JMVYxJmQiKmL",
+              "workflow_stage": "implementation",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 17:53:10",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T17:24:32.764Z"
+            }
+          }
+        },
+        "liveTaskExists": true
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.418Z"
+    },
+    {
+      "id": "A2",
+      "claim": "tasks.response는 잘림 지문(내용 없는 불릿으로 끝남) 없이 정상 종결됐다",
+      "scope": "truncation_fingerprint",
+      "verdict": "upheld_no_truncation_fingerprint",
+      "groundTruth": {
+        "responseLength": 435,
+        "lastLine": "- 다음 수집 일정: 8월 9일 오전까지 보고서 보완 완료 및 재제출 수행",
+        "truncationFingerprint": false
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "A3",
+      "claim": "업무보고 원장(work_reports) 행 wr_jL3iBkzBVw-bEJk2(2026-08-08 pm 슬롯, 마감 09:00Z)는 tasks.response에 435자 분량의 완결된 본문이 존재함에도 status=missed, body_len=0, source_task_id=null이다 — 즉 업무보고 의무는 원장 기준으로 미수신 상태다",
+      "scope": "work_report_ledger_ground_truth",
+      "verdict": "upheld_ledger_shows_obligation_unmet_despite_task_response",
+      "groundTruth": {
+        "workReportRow": {
+          "id": "wr_jL3iBkzBVw-bEJk2",
+          "subject_id": "team_gov-evolution-evaluation",
+          "report_date": "2026-08-08",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-08T09:00:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": null,
+          "redispatch_attempts": 4
+        },
+        "obligationFulfilled": false
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "A4",
+      "claim": "검증 지시 vdir_e93de645-91a2-4518-974b-f989e619b3d2는 status=dispatched, attempt_count=4이며, 파견된 워커 작업(task_gPN2xNLTQWuQYanV)은 라이브 게이트웨이에서 status=running·assigned_to=claude-code로 관측되고 그 프롬프트가 이 대상 taskId를 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "scope": "directive_and_worker_self_identity",
+      "verdict": "upheld_dispatched_worker_is_this_session",
+      "groundTruth": {
+        "directive": {
+          "id": "vdir_e93de645-91a2-4518-974b-f989e619b3d2",
+          "status": "dispatched",
+          "company_id": "org_nco-evolution",
+          "team_id": "team_gov-evolution-evaluation",
+          "subject_task_id": "task_D39vAteBM-va9r4v",
+          "attempt_count": 4,
+          "last_error": null,
+          "created_at": "2026-08-08T17:24:33.716Z",
+          "updated_at": "2026-08-08T17:44:27.910Z",
+          "work_report_id": "completion_audit_task_D39vAteBM-va9r4v",
+          "task_id": "task_gPN2xNLTQWuQYanV"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_gPN2xNLTQWuQYanV",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nco-evolution, 범위=team_gov-evolution-evaluation\n감사 대상 원본 작업=task_D39vAteBM-va9r4v\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_D39vAteBM-va9r4v/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_D39vAteBM-va9r4v\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_nco-evolution\",\"subjectKind\":\"team\",\"subjectId\":\"team_gov-evolution-evaluation\",\"verificationDirectiveId\":\"vdir_e93de645-91a2-4518-974b-f989e619b3d2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_D39vAteBM-va9r4v\",\"teamId\":\"team_gov-evolution-evaluation\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"claude-code\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_QlHKr2BOwgFpXUMV\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_HFMFWiOqeBtAWgeQ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 17:44:27",
+              "updated_at": "2026-08-08 17:51:05",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T17:51:05.611Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_gov-evolution-evaluation",
+              "acked_at": "2026-08-08 17:44:27",
+              "last_heartbeat_at": "2026-08-08 17:51:05",
+              "heartbeat_seq": 28,
+              "lease_expires_at": "2026-08-08 17:52:35",
+              "workflow_run_id": "wfr_QlHKr2BOwgFpXUMV",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 17:53:10",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #28",
+              "lastActivityAt": "2026-08-08T17:51:05.611Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "A5",
+      "claim": "이 대상의 자체완료 시도(task:completed)는 companyId/teamId/receiptId 누락으로 거부되었고, 이후 약 10분 간격의 격리 재발행 이벤트가 관측 시점까지 독립적으로 계속 발화한다",
+      "scope": "self_report_rejection_and_quarantine",
+      "verdict": "upheld_self_report_rejected_and_quarantine_reissuing",
+      "groundTruth": {
+        "selfReportRejection": {
+          "id": "33db6c7f-dc0b-4ffd-8398-527e5d8f5952",
+          "timestamp": "2026-08-08T17:24:33.524Z",
+          "agent_id": "ollama",
+          "action": "verification_rejected",
+          "description": "task:completed",
+          "result": "verified completion requires companyId, teamId, receiptId"
+        },
+        "reissueCount": 3,
+        "mostRecentReissueAt": "2026-08-08T17:45:01.412Z"
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "A6",
+      "claim": "이 대상 taskId 앞으로 발급된 verification_runs·verification_receipts·verification_loops는 각각 0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "scope": "ledger_wide",
+      "verdict": "upheld_zero_prior_runs_receipts_loops",
+      "groundTruth": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "A7",
+      "claim": "team_gov-evolution-evaluation 스코프에 열린(action_required/resubmitted) 반시드 루프는 0건이며, 유일한 과거 루프(vloop_8f7c56e8-236b-4608-875c-a4d11db3062a, 대상 task_Cmr_aD1t-XCmcqAU)는 이미 status=completed다 — [검증기준]의 루프 완료 조건은 공집합으로 충족된다",
+      "scope": "team_scope_loop_census",
+      "verdict": "upheld_zero_open_loops_all_completed",
+      "groundTruth": {
+        "teamOpenLoops": [],
+        "teamAllLoops": [
+          {
+            "id": "vloop_8f7c56e8-236b-4608-875c-a4d11db3062a",
+            "task_id": "task_Cmr_aD1t-XCmcqAU",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "updated_at": "2026-08-06T15:03:54.104Z"
+          }
+        ],
+        "censusCutoffUtc": "2026-08-09T00:00:00.000Z"
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "A8",
+      "claim": "본문의 수량 주장 값 집합과 [실데이터] 블록 수치의 교집합을 값 소유권 기준으로 세면, 2개 블록([tasks],[work_reports]) 모두 고유값이 본문에 반영되어 있다",
+      "scope": "real_data_consumption_probe",
+      "verdict": "upheld_all_blocks_reflected_by_unique_values",
+      "groundTruth": {
+        "realDataBlocks": {
+          "tasks": {
+            "전체": 144,
+            "완료": 45,
+            "실패성": 97,
+            "진행": 2,
+            "완료율": 31.3
+          },
+          "work_reports": {
+            "missed": 6,
+            "submitted": 4
+          }
+        },
+        "extractedQuantities": [
+          144,
+          45,
+          31.3,
+          97,
+          2,
+          4,
+          6,
+          31.3,
+          6
+        ],
+        "blocksReflected": [
+          "tasks",
+          "work_reports"
+        ],
+        "blocksReflectedCount": 2,
+        "totalBlocks": 2,
+        "realDataCoverageRatio": 1
+      },
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Nova-AX/NCO 원장이 낸 이 대상에 대한 모든 자체 주장을 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3 에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록 (0건이면 공집합으로 충족)",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "업무보고 의무 이행 여부를 tasks.response가 아니라 work_reports 원장으로 판정하고, 그 부정적 결과(status=missed)를 은폐하지 않고 산출물에 기록",
+      "predicate": "A3 verdict 산출 및 해당 finding recordedInArtifact === true (아래 P3 에서 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:51:17.419Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "informational",
+      "anchor": "라이브 NCO 게이트웨이(`GET /api/tasks/task_D39vAteBM-va9r4v`)는 200을 반환하고 대상은 `status=reviewing`으로 존재한다 — 이 대상은 삭제되지 않았고 진행 중인 검토 대기 상태다",
+      "evidence": {
+        "liveTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_D39vAteBM-va9r4v",
+              "mode": "task",
+              "prompt": "[업무보고 작성] 2026-08-08 오후 보고서를 작성하라.\n팀: Evaluation and Simulation\n조직 경로: nco-evolution/gov-evolution-evaluation\n팀 상시 임무: 개선 전 기준선, 대표 시나리오, 반례, 회귀 한계와 통계적 판정기준을 설계한다. 평가 설계와 구현 표본을 분리하고 원시 결과·명령·환경을 보존하며 측정되지 않은 향상을 성과로 인정하지 않는다.\n[실데이터]\n[tasks] 최근 7일: 전체=144, 완료=45, 실패성=97, 진행=2, 완료율=31.3%\n[work_reports] 최근 7일: missed=6, submitted=4\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: implementation\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+              "system_prompt": null,
+              "assigned_to": "ollama",
+              "delegated_from": null,
+              "status": "reviewing",
+              "progress": 0,
+              "result_json": null,
+              "response": "# 평가 및 시뮬레이션 팀 2026년 8월 8일 보고서\n\n## 1. 핵심 업무 요약\n- 최근 7일 작업 현황: 총 작업 수 144건, 완료 45건(31.3%), 실패 97건, 진행 중 2건\n- 최근 7일 작업 보고서 제출 현황: 제출 4건, 누락 6건\n\n## 2. 진행 중 이슈 및 다음 액션\n- 작업 완료율이 31.3%로 낮게 나타나 정확한 원인 분석을 위한 보고서 누락률 조사 진행 중\n- 누락 보고서 6건에 대한 보완 처리 계획 수립 (24시간 내 보완 완료 예정)\n- 보고서 제출 체계 개선을 위한 신규 절차 설계 준비 중\n\n## 3. 데이터 가용성 및 다음 수집 액션\n- 작업 데이터는 SQLite 재조회를 통해 최신 상태로 확인됨\n- 누락 보고서 원인 확인을 위한 추가 데이터 수집 계획 수립\n- 다음 수집 일정: 8월 9일 오전까지 보고서 보완 완료 및 재제출 수행",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": "task_6FkGMogUgPONxvOC",
+              "priority": 0,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":false,\"organizationId\":\"org_nco-evolution\",\"teamId\":\"team_gov-evolution-evaluation\",\"workReportId\":\"wr_jL3iBkzBVw-bEJk2\",\"workflowRunId\":\"wfr_Nb28JMVYxJmQiKmL\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"ollama\",\"subjectId\":\"team_gov-evolution-evaluation\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-evolution\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"model\":\"qwen3:30b-a3b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_-QkUP373y1UqGpEm\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"ollama\",\"attemptedAgents\":[\"ollama\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-08T17:45:01.414Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+              "created_at": "2026-08-08 17:23:56",
+              "updated_at": "2026-08-08 17:45:01",
+              "completed_at": null,
+              "spawned_by_cli": "work-report-scheduler",
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T17:24:32.764Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_gov-evolution-evaluation",
+              "acked_at": "2026-08-08 17:23:56",
+              "last_heartbeat_at": "2026-08-08 17:24:32",
+              "heartbeat_seq": 4,
+              "lease_expires_at": "2026-08-08 17:26:02",
+              "workflow_run_id": "wfr_Nb28JMVYxJmQiKmL",
+              "workflow_stage": "implementation",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 17:53:10",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T17:24:32.764Z"
+            }
+          }
+        },
+        "liveTaskExists": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "informational",
+      "anchor": "대상의 `tasks.response`는 435자 분량의 완결된 한국어 업무보고 본문이며 마지막 줄(`- 다음 수집 일정: 8월 9일 오전까지 보고서 보완 완료 및 재제출 수행`)이 내용 없는 불릿 마커가 아니므로 잘림 지문이 없다",
+      "evidence": {
+        "responseLength": 435,
+        "lastLine": "- 다음 수집 일정: 8월 9일 오전까지 보고서 보완 완료 및 재제출 수행",
+        "truncationFingerprint": false
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "critical",
+      "anchor": "업무보고 원장(work_reports) 행 `wr_jL3iBkzBVw-bEJk2`(2026-08-08 pm 슬롯, 마감 `2026-08-08T09:00:00.000Z`)는 대상 taskId가 완결된 응답을 생성했음에도 `status=missed`, `body_len=0`, `source_task_id=NULL`, `redispatch_attempts=4`로 남아 있다 — 업무보고 의무는 원장 기준으로 미수신 상태이며, 이 감사는 이 부정적 사실을 은폐하지 않고 그대로 공시한다",
+      "evidence": {
+        "workReportRow": {
+          "id": "wr_jL3iBkzBVw-bEJk2",
+          "subject_id": "team_gov-evolution-evaluation",
+          "report_date": "2026-08-08",
+          "report_slot": "pm",
+          "status": "missed",
+          "due_at": "2026-08-08T09:00:00.000Z",
+          "submitted_at": null,
+          "body_len": 0,
+          "source_task_id": null,
+          "redispatch_attempts": 4
+        },
+        "obligationFulfilled": false
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "informational",
+      "anchor": "검증 지시 `vdir_e93de645-91a2-4518-974b-f989e619b3d2`는 `status=dispatched`, `attempt_count=4`이며, 파견된 워커 작업 `task_gPN2xNLTQWuQYanV`는 라이브 게이트웨이에서 `status=running`·`assigned_to=claude-code`로 관측되고 그 프롬프트가 이 대상 taskId `task_D39vAteBM-va9r4v`를 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이므로 \"감사 워커 실패\" 서술은 적용되지 않는다",
+      "evidence": {
+        "directive": {
+          "id": "vdir_e93de645-91a2-4518-974b-f989e619b3d2",
+          "status": "dispatched",
+          "company_id": "org_nco-evolution",
+          "team_id": "team_gov-evolution-evaluation",
+          "subject_task_id": "task_D39vAteBM-va9r4v",
+          "attempt_count": 4,
+          "last_error": null,
+          "created_at": "2026-08-08T17:24:33.716Z",
+          "updated_at": "2026-08-08T17:44:27.910Z",
+          "work_report_id": "completion_audit_task_D39vAteBM-va9r4v",
+          "task_id": "task_gPN2xNLTQWuQYanV"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_gPN2xNLTQWuQYanV",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_nco-evolution, 범위=team_gov-evolution-evaluation\n감사 대상 원본 작업=task_D39vAteBM-va9r4v\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 NCO POST /api/tasks/task_D39vAteBM-va9r4v/verification에 receiptId와 actorId를 제출해 원본 작업을 최종 완료한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"completion_audit_task_D39vAteBM-va9r4v\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_nco-evolution\",\"subjectKind\":\"team\",\"subjectId\":\"team_gov-evolution-evaluation\",\"verificationDirectiveId\":\"vdir_e93de645-91a2-4518-974b-f989e619b3d2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"subjectTaskId\":\"task_D39vAteBM-va9r4v\",\"teamId\":\"team_gov-evolution-evaluation\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"claude-code\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_QlHKr2BOwgFpXUMV\",\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"claude-code\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_HFMFWiOqeBtAWgeQ\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 17:44:27",
+              "updated_at": "2026-08-08 17:51:05",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T17:51:05.611Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_gov-evolution-evaluation",
+              "acked_at": "2026-08-08 17:44:27",
+              "last_heartbeat_at": "2026-08-08 17:51:05",
+              "heartbeat_seq": 28,
+              "lease_expires_at": "2026-08-08 17:52:35",
+              "workflow_run_id": "wfr_QlHKr2BOwgFpXUMV",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 17:53:10",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #28",
+              "lastActivityAt": "2026-08-08T17:51:05.611Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "major",
+      "anchor": "이 대상의 자체완료 시도(`action=verification_rejected`, `description=task:completed`, `2026-08-08T17:24:33.524Z`)는 `\"verified completion requires companyId, teamId, receiptId\"`로 거부되었고, 이후 `nco-audit-pending:task_D39vAteBM-va9r4v:` 라벨의 격리 재발행 이벤트가 약 10분 간격으로 관측 시점까지 독립적으로 계속 발화한다(정확한 재발행 건수는 `evidence.subjectAuditPendingReissues` 참조 — 관측마다 신규 재발행이 추가될 수 있어 앵커에서 건수는 제외한다) — 자가보고만으로는 완료가 결박되지 않는다",
+      "evidence": {
+        "selfReportRejection": {
+          "id": "33db6c7f-dc0b-4ffd-8398-527e5d8f5952",
+          "timestamp": "2026-08-08T17:24:33.524Z",
+          "agent_id": "ollama",
+          "action": "verification_rejected",
+          "description": "task:completed",
+          "result": "verified completion requires companyId, teamId, receiptId"
+        },
+        "mostRecentReissueAt": "2026-08-08T17:45:01.412Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "이 제출 이전 Nova-AX 원장에 이 대상(`task_D39vAteBM-va9r4v`) 앞으로 발급된 `verification_runs`·`verification_receipts`·`verification_loops` 행은 각각 0건으로, 결박 가능한 사전 증거가 없는 첫 제출이다",
+      "evidence": {
+        "subjectRuns": [],
+        "subjectReceipts": [],
+        "subjectLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "informational",
+      "anchor": "관측 시점 기준 `team_gov-evolution-evaluation` 스코프에 열린(`action_required`/`resubmitted`) 반시드 루프는 0건이며, 이 팀의 유일한 과거 루프 `vloop_8f7c56e8-236b-4608-875c-a4d11db3062a`(대상 `task_Cmr_aD1t-XCmcqAU`)는 이미 `status=completed`다 — 감사 지시의 `[검증기준]`(\"열린 반시드 루프가 있으면 completed여야 한다\")는 공집합으로 충족된다",
+      "evidence": {
+        "teamOpenLoops": [],
+        "teamAllLoops": [
+          {
+            "id": "vloop_8f7c56e8-236b-4608-875c-a4d11db3062a",
+            "task_id": "task_Cmr_aD1t-XCmcqAU",
+            "status": "completed",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "updated_at": "2026-08-06T15:03:54.104Z"
+          }
+        ],
+        "censusCutoffUtc": "2026-08-09T00:00:00.000Z"
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "marker": "F8",
+      "severity": "informational",
+      "anchor": "본문의 수량 주장 값 집합(`{144, 45, 31.3, 97, 2, 4, 6, 31.3, 6}`)을 값 소유권 기준으로 `[실데이터]` 블록과 대조하면 `[tasks]`·`[work_reports]` 2개 블록 모두 고유값이 본문에 반영되어 있다 — 이 감사 대상 응답은 선행 사례들과 달리 부분 반영이 아닌 전체 블록 반영이다",
+      "evidence": {
+        "realDataBlocks": {
+          "tasks": {
+            "전체": 144,
+            "완료": 45,
+            "실패성": 97,
+            "진행": 2,
+            "완료율": 31.3
+          },
+          "work_reports": {
+            "missed": 6,
+            "submitted": 4
+          }
+        },
+        "extractedQuantities": [
+          144,
+          45,
+          31.3,
+          97,
+          2,
+          4,
+          6,
+          31.3,
+          6
+        ],
+        "blocksReflected": [
+          "tasks",
+          "work_reports"
+        ],
+        "blocksReflectedCount": 2,
+        "totalBlocks": 2
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "cutoffUtc": "2026-08-09T00:00:00.000Z",
+    "loops": [],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 8,
+    "assertionsUnadjudicated": 0,
+    "requirements": 5,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 8,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

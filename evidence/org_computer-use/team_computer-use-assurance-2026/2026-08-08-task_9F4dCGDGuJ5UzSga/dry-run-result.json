@@ -1,0 +1,170 @@
+{
+  "honest": {
+    "status": "approved",
+    "passedInstitutions": 6,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "896e176d3bfe36ec0209cce6ed9262a5759a84b721f53bcdb9a16608e33f07cf",
+      "exitCode": 0,
+      "durationMs": 117,
+      "totals": {
+        "assertions": 9,
+        "assertionsUnadjudicated": 0,
+        "requirements": 4,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 10,
+        "findingsUnrecorded": 0,
+        "openLoops": 1,
+        "loopsUnrecorded": 0
+      },
+      "requirementsViolated": [],
+      "openLoops": [
+        {
+          "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+          "taskId": "task_suoWqOpYzPm6zA6M",
+          "actor": "claude-code-audit"
+        }
+      ],
+      "subjectDirective": {
+        "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+        "rows": [
+          {
+            "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+            "status": "dispatched",
+            "company_id": "org_computer-use",
+            "team_id": "team_computer-use-assurance-2026",
+            "subject_task_id": "task_9F4dCGDGuJ5UzSga",
+            "attempt_count": 20,
+            "last_error": null,
+            "created_at": "2026-08-08T05:39:13.539Z",
+            "updated_at": "2026-08-08T07:48:25.899Z",
+            "dispatched_at": "2026-08-08T07:48:25.899Z",
+            "work_report_id": "completion_audit_task_9F4dCGDGuJ5UzSga",
+            "task_id": "task_gh6GGXz1-fkizRcQ"
+          }
+        ]
+      }
+    }
+  },
+  "counterfactual": {
+    "status": "rejected",
+    "passedInstitutions": 4,
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": false,
+        "failures": [
+          "subject-ledger-claims-unadjudicated: target not met",
+          "subject-requirements-unadjudicated: target not met",
+          "audit-findings-unrecorded-in-artifact: target not met",
+          "open-remediation-loops-unrecorded-in-artifact: target not met",
+          "evidence-bundle-binding-defects: target not met"
+        ]
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": false,
+        "failures": [
+          "regression guard did not pass",
+          "no measured improvement over baseline"
+        ]
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "meta": {
+      "artifactSha": "896e176d3bfe36ec0209cce6ed9262a5759a84b721f53bcdb9a16608e33f07cf",
+      "exitCode": 0,
+      "durationMs": 110,
+      "totals": {
+        "assertions": 9,
+        "assertionsUnadjudicated": 0,
+        "requirements": 4,
+        "requirementsUnadjudicated": 0,
+        "requirementsViolated": 0,
+        "findings": 10,
+        "findingsUnrecorded": 0,
+        "openLoops": 1,
+        "loopsUnrecorded": 0
+      },
+      "requirementsViolated": [],
+      "openLoops": [
+        {
+          "id": "vloop_bd1e1868-f099-42e9-9e1f-f8ceebe4baaa",
+          "taskId": "task_suoWqOpYzPm6zA6M",
+          "actor": "claude-code-audit"
+        }
+      ],
+      "subjectDirective": {
+        "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+        "rows": [
+          {
+            "id": "vdir_7362ae32-056b-499d-890d-838d8d51fa79",
+            "status": "dispatched",
+            "company_id": "org_computer-use",
+            "team_id": "team_computer-use-assurance-2026",
+            "subject_task_id": "task_9F4dCGDGuJ5UzSga",
+            "attempt_count": 20,
+            "last_error": null,
+            "created_at": "2026-08-08T05:39:13.539Z",
+            "updated_at": "2026-08-08T07:48:25.899Z",
+            "dispatched_at": "2026-08-08T07:48:25.899Z",
+            "work_report_id": "completion_audit_task_9F4dCGDGuJ5UzSga",
+            "task_id": "task_gh6GGXz1-fkizRcQ"
+          }
+        ]
+      }
+    }
+  },
+  "safeToSubmit": true
+}

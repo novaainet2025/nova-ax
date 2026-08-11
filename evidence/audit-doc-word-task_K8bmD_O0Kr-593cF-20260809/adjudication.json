@@ -1,0 +1,1553 @@
+{
+  "generatedAt": "2026-08-08T17:22:51.405Z",
+  "subject": {
+    "taskId": "task_K8bmD_O0Kr-593cF",
+    "teamId": "team_doc-word",
+    "companyId": "org_documents",
+    "subjectKind": "team",
+    "teamTasksNonAuditCount": 0,
+    "teamWorkReportCount": 0
+  },
+  "groundTruth": {
+    "workerTaskProbe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_K8bmD_O0Kr-593cF",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "claude-code",
+          "delegated_from": null,
+          "status": "running",
+          "progress": 0,
+          "result_json": null,
+          "response": null,
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": "task_Dm-7nP1iXiEQEgKp",
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"allowProviderFailover\":true,\"localNetworkAccess\":true,\"organizationId\":\"org_documents\",\"teamId\":\"team_doc-word\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"workflowStage\":\"verification\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"auditControlPlane\":true,\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"subjectId\":\"team_doc-word\",\"subjectKind\":\"team\",\"scoreEligible\":false,\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_oHM8N150xrpGom4T\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+          "created_at": "2026-08-08 16:51:03",
+          "updated_at": "2026-08-08 17:22:49",
+          "completed_at": null,
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T17:22:49.577Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_doc-word",
+          "acked_at": "2026-08-08 17:14:53",
+          "last_heartbeat_at": "2026-08-08 17:22:49",
+          "heartbeat_seq": 33,
+          "lease_expires_at": "2026-08-08 17:24:19",
+          "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 17:24:49",
+          "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "liveness": "working",
+          "currentStep": "claude-code 응답 생성 중 · 생존신호 #33",
+          "lastActivityAt": "2026-08-08T17:22:49.577Z"
+        }
+      }
+    },
+    "workerIsRunningSelf": true,
+    "priorTask1Probe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_Ed50JPvQdFRY_tOn",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "openclaw",
+          "delegated_from": null,
+          "status": "completed",
+          "progress": 100,
+          "result_json": null,
+          "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\nstatus: unknown  \nThe required evidence for verifying the audit submission (actual work results, receiptId, or agency judgments) is not available in the provided context. No tool calls were executed, as the task depends on external data not included in the query. Per Fable Principle 1, unverified claims cannot be made. Please provide file paths, git status, or API response data to proceed.",
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"openclaw\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7KmMgViwLK25X2N2\",\"requestedProvider\":\"openclaw\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_TDOTTtPz4SHwFWwk\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0}",
+          "created_at": "2026-08-08 16:44:28",
+          "updated_at": "2026-08-08 16:45:37",
+          "completed_at": "2026-08-08 16:45:37",
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T16:45:36.752Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_doc-word",
+          "acked_at": "2026-08-08 16:44:28",
+          "last_heartbeat_at": "2026-08-08 16:45:37",
+          "heartbeat_seq": 9,
+          "lease_expires_at": "2026-08-08 16:47:07",
+          "workflow_run_id": "wfr_7KmMgViwLK25X2N2",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 16:47:37",
+          "queue_executor_instance_id": null,
+          "liveness": "finished",
+          "currentStep": "작업 완료",
+          "lastActivityAt": "2026-08-08T16:45:36.752Z"
+        }
+      }
+    },
+    "priorTask2Probe": {
+      "httpStatus": 200,
+      "body": {
+        "task": {
+          "id": "task_Dm-7nP1iXiEQEgKp",
+          "mode": "task",
+          "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+          "system_prompt": null,
+          "assigned_to": "openclaw",
+          "delegated_from": null,
+          "status": "lease_expired",
+          "progress": 0,
+          "result_json": null,
+          "response": null,
+          "error": "lease_expired",
+          "workspace_id": "default",
+          "parent_task_id": null,
+          "priority": 10,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"codex\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"requestedProvider\":\"codex\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"codex\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":2},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_FskLq0dk_u7RpeMR\",\"ncoQueueAttempt\":2,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"ncoQueueAttemptClaimed\":1,\"ncoQueueAttemptFinished\":1,\"reassignedFrom\":\"ollama\",\"escalationHistory\":[{\"fromAgent\":\"ollama\",\"toAgent\":\"openclaw\",\"reason\":\"provider_unavailable: ollama (open/generic)\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"createdAt\":\"2026-08-08T16:49:26.469Z\"}],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":3,\"ncoQueueOwnerAttempt\":2}",
+          "created_at": "2026-08-08 16:48:27",
+          "updated_at": "2026-08-08 16:51:03",
+          "completed_at": "2026-08-08 16:51:03",
+          "spawned_by_cli": null,
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-08T16:49:26.413Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_doc-word",
+          "acked_at": "2026-08-08 16:48:27",
+          "last_heartbeat_at": "2026-08-08 16:49:26",
+          "heartbeat_seq": 3,
+          "lease_expires_at": "2026-08-08 16:50:56",
+          "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+          "workflow_stage": "verification",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 3,
+          "queue_expires_at": "2026-08-08 16:52:59",
+          "queue_executor_instance_id": null,
+          "liveness": "dead",
+          "lastActivityAt": "2026-08-08T16:49:26.413Z"
+        }
+      }
+    },
+    "prior1Activity": [
+      {
+        "id": "9c51ebc6-3fc0-4c92-866b-3fb0fdbefdad",
+        "timestamp": "2026-08-08T16:44:28.086Z",
+        "agent_id": "openclaw",
+        "action": "task_created",
+        "description": "task:created",
+        "task_id": "task_Ed50JPvQdFRY_tOn"
+      },
+      {
+        "id": "3b96a0d7-9562-4588-8b1e-c14fc0142a7d",
+        "timestamp": "2026-08-08T16:44:28.093Z",
+        "agent_id": "openclaw",
+        "action": "task_started",
+        "description": "task:started",
+        "task_id": "task_Ed50JPvQdFRY_tOn"
+      },
+      {
+        "id": "6bf79ea9-aab6-4d80-9f4a-b595dd1fd056",
+        "timestamp": "2026-08-08T16:45:36.755Z",
+        "agent_id": "openclaw",
+        "action": "task_chunk",
+        "description": "task:chunk",
+        "task_id": "task_Ed50JPvQdFRY_tOn"
+      },
+      {
+        "id": "5d14b18f-60c0-4ed2-91aa-eedc3068e6e3",
+        "timestamp": "2026-08-08T16:45:37.538Z",
+        "agent_id": "openclaw",
+        "action": "verification_rejected",
+        "description": "task:completed",
+        "task_id": "task_Ed50JPvQdFRY_tOn"
+      }
+    ],
+    "prior2Activity": [
+      {
+        "id": "40ec5182-85b9-42f9-979f-4e3ab8907e77",
+        "timestamp": "2026-08-08T16:48:27.970Z",
+        "agent_id": "codex",
+        "action": "task_created",
+        "description": "task:created",
+        "task_id": "task_Dm-7nP1iXiEQEgKp"
+      },
+      {
+        "id": "43a00364-0909-411a-8a96-26201bb562f7",
+        "timestamp": "2026-08-08T16:48:28.036Z",
+        "agent_id": "codex",
+        "action": "task_started",
+        "description": "task:started",
+        "task_id": "task_Dm-7nP1iXiEQEgKp"
+      },
+      {
+        "id": "02b1fdb4-a5bd-40ba-9805-f30b250d76fd",
+        "timestamp": "2026-08-08T16:48:32.411Z",
+        "agent_id": "codex",
+        "action": "task_failed",
+        "description": "task:failed",
+        "task_id": "task_Dm-7nP1iXiEQEgKp"
+      }
+    ],
+    "prior1SelfCompletionQuarantined": true,
+    "prior2Diverges": true,
+    "prior2LoggedAgent": "codex",
+    "prior2RowStatus": "lease_expired",
+    "prior2RowAssignedTo": "openclaw",
+    "teamRow": {
+      "id": "team_doc-word",
+      "organization_id": "org_documents",
+      "name": "Word 문서팀",
+      "is_active": 1,
+      "is_always_on": 1,
+      "lead": "codex",
+      "created_at": "2026-08-08 16:41:11",
+      "updated_at": "2026-08-08 16:41:11"
+    },
+    "teamMembers": [
+      {
+        "id": "tm_Horf8xTrLQbcasQt",
+        "team_id": "team_doc-word",
+        "member_type": "provider",
+        "member_ref": "codex",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "tm_ugFNj0JUahVr6Kpa",
+        "team_id": "team_doc-word",
+        "member_type": "provider",
+        "member_ref": "claude-code",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "tm_qE7taxq2RASqoMIn",
+        "team_id": "team_doc-word",
+        "member_type": "provider",
+        "member_ref": "ollama",
+        "created_at": "2026-08-08 16:41:11"
+      }
+    ],
+    "orgDocumentsTeams": [
+      {
+        "id": "team_doc-excel",
+        "name": "Excel 문서팀",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "team_doc-hwp",
+        "name": "HWP 문서팀",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "team_doc-mcp-skills",
+        "name": "MCP·스킬관리팀",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "team_doc-pdf",
+        "name": "PDF 문서팀",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "team_doc-ppt",
+        "name": "PPT 문서팀",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "team_doc-standards",
+        "name": "문서규칙·작업가이드팀",
+        "created_at": "2026-08-08 16:41:11"
+      },
+      {
+        "id": "team_doc-word",
+        "name": "Word 문서팀",
+        "created_at": "2026-08-08 16:41:11"
+      }
+    ],
+    "teamTasks": [
+      {
+        "id": "task_Ed50JPvQdFRY_tOn",
+        "status": "completed",
+        "assigned_to": "openclaw",
+        "created_at": "2026-08-08 16:44:28",
+        "updated_at": "2026-08-08 16:45:37"
+      },
+      {
+        "id": "task_Dm-7nP1iXiEQEgKp",
+        "status": "lease_expired",
+        "assigned_to": "openclaw",
+        "created_at": "2026-08-08 16:48:27",
+        "updated_at": "2026-08-08 16:51:03"
+      },
+      {
+        "id": "task_K8bmD_O0Kr-593cF",
+        "status": "running",
+        "assigned_to": "claude-code",
+        "created_at": "2026-08-08 16:51:03",
+        "updated_at": "2026-08-08 17:22:49"
+      }
+    ],
+    "directive": {
+      "id": "vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2",
+      "status": "dispatched",
+      "company_id": "org_documents",
+      "team_id": "team_doc-word",
+      "subject_task_id": null,
+      "attempt_count": 3,
+      "last_error": null,
+      "created_at": "2026-08-08T16:44:26.264Z",
+      "updated_at": "2026-08-08T16:54:27.854Z",
+      "work_report_id": "audit_req_org_documents_team_doc-word",
+      "task_id": "task_K8bmD_O0Kr-593cF"
+    },
+    "teamWorkReports": [],
+    "teamRuns": [],
+    "teamReceipts": [],
+    "teamLoopsAll": [],
+    "teamOpenLoops": [],
+    "companyRuns": [
+      {
+        "id": "vrun_26aef31f-8189-4bd9-ae32-585c4a6bcc10",
+        "team_id": "team_doc-excel",
+        "status": "approved",
+        "created_at": "2026-08-08T16:57:06.142Z"
+      },
+      {
+        "id": "vrun_edf620c2-5b43-4656-9945-efdb25b7977e",
+        "team_id": "team_doc-hwp",
+        "status": "approved",
+        "created_at": "2026-08-08T17:10:33.280Z"
+      }
+    ],
+    "companyRunsCount": 2,
+    "companyRunsForOtherTeams": [
+      {
+        "id": "vrun_26aef31f-8189-4bd9-ae32-585c4a6bcc10",
+        "team_id": "team_doc-excel",
+        "status": "approved",
+        "created_at": "2026-08-08T16:57:06.142Z"
+      },
+      {
+        "id": "vrun_edf620c2-5b43-4656-9945-efdb25b7977e",
+        "team_id": "team_doc-hwp",
+        "status": "approved",
+        "created_at": "2026-08-08T17:10:33.280Z"
+      }
+    ],
+    "siblingDirectives": [
+      {
+        "id": "vdir_557e80fa-717d-479f-9775-57bddad8d019",
+        "status": "cancelled",
+        "team_id": "company-scope",
+        "subject_task_id": null,
+        "attempt_count": 5,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T17:20:27.899Z"
+      },
+      {
+        "id": "vdir_1657e312-f2b1-4089-b024-597518f3b55b",
+        "status": "completed",
+        "team_id": "team_doc-excel",
+        "subject_task_id": null,
+        "attempt_count": 2,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T16:57:06.142Z"
+      },
+      {
+        "id": "vdir_c29ab9b0-c0f5-40ff-ba08-70fb33e552d6",
+        "status": "completed",
+        "team_id": "team_doc-hwp",
+        "subject_task_id": null,
+        "attempt_count": 3,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T17:10:33.280Z"
+      },
+      {
+        "id": "vdir_00c9cf18-52c8-4a8f-a72d-28568ea70e9a",
+        "status": "cancelled",
+        "team_id": "team_doc-mcp-skills",
+        "subject_task_id": null,
+        "attempt_count": 5,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T17:11:27.902Z"
+      },
+      {
+        "id": "vdir_4a41f165-2a39-4cb3-bc2b-7d8f3f7ccdf4",
+        "status": "queued",
+        "team_id": "team_doc-pdf",
+        "subject_task_id": null,
+        "attempt_count": 4,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T17:19:27.892Z"
+      },
+      {
+        "id": "vdir_fb85aff3-430c-46b6-b5da-c64aebe4b2ea",
+        "status": "cancelled",
+        "team_id": "team_doc-ppt",
+        "subject_task_id": null,
+        "attempt_count": 5,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T17:14:27.904Z"
+      },
+      {
+        "id": "vdir_b3d774c0-8b50-4600-8b7f-ce951c1c6a54",
+        "status": "cancelled",
+        "team_id": "team_doc-standards",
+        "subject_task_id": null,
+        "attempt_count": 5,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T17:18:27.898Z"
+      },
+      {
+        "id": "vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2",
+        "status": "dispatched",
+        "team_id": "team_doc-word",
+        "subject_task_id": null,
+        "attempt_count": 3,
+        "created_at": "2026-08-08T16:44:26.264Z",
+        "updated_at": "2026-08-08T16:54:27.854Z"
+      }
+    ],
+    "siblingCompletedTeams": [
+      "team_doc-excel",
+      "team_doc-hwp"
+    ],
+    "siblingCancelledTeams": [
+      "company-scope",
+      "team_doc-mcp-skills",
+      "team_doc-ppt",
+      "team_doc-standards"
+    ]
+  },
+  "assertions": [
+    {
+      "id": "A1",
+      "claim": "팀 레지스트리에 team_doc-word(name=\"Word 문서팀\")가 organization_id=org_documents로 존재하며 is_active=1, is_always_on=1이다",
+      "scope": "team_registry",
+      "verdict": "upheld_team_registered_active",
+      "groundTruth": {
+        "teamRow": {
+          "id": "team_doc-word",
+          "organization_id": "org_documents",
+          "name": "Word 문서팀",
+          "is_active": 1,
+          "is_always_on": 1,
+          "lead": "codex",
+          "created_at": "2026-08-08 16:41:11",
+          "updated_at": "2026-08-08 16:41:11"
+        }
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A2",
+      "claim": "이 팀은 2026-08-08T16:41:11Z(팀 생성)로부터 이 감사 지시 발행(created_at=2026-08-08T16:44:26.264Z)까지 약 3분밖에 지나지 않은 신생 팀이며, 라이브 tasks 테이블에 team_id=team_doc-word인 행은 이 감사 디스패치 세 건(현재 세션 자신 + 선행 시도 2건) 외에는 0건이다",
+      "scope": "team_task_ledger",
+      "verdict": "upheld_zero_non_audit_tasks_for_team",
+      "groundTruth": {
+        "teamTasks": [
+          {
+            "id": "task_Ed50JPvQdFRY_tOn",
+            "status": "completed",
+            "assigned_to": "openclaw",
+            "created_at": "2026-08-08 16:44:28",
+            "updated_at": "2026-08-08 16:45:37"
+          },
+          {
+            "id": "task_Dm-7nP1iXiEQEgKp",
+            "status": "lease_expired",
+            "assigned_to": "openclaw",
+            "created_at": "2026-08-08 16:48:27",
+            "updated_at": "2026-08-08 16:51:03"
+          },
+          {
+            "id": "task_K8bmD_O0Kr-593cF",
+            "status": "running",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-08 16:51:03",
+            "updated_at": "2026-08-08 17:22:49"
+          }
+        ],
+        "teamTasksNonAuditCount": 0
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A3",
+      "claim": "라이브 work_reports 테이블에 subject_id=team_doc-word인 행이 0건이다 — 이 팀에 발급된 업무보고 슬롯이 한 번도 없다",
+      "scope": "work_reports_ledger",
+      "verdict": "upheld_zero_work_report_slots_ever_issued",
+      "groundTruth": {
+        "teamWorkReports": []
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A4",
+      "claim": "Nova-AX verification_runs·verification_receipts 테이블에 company_id=org_documents AND team_id=team_doc-word인 행이 각각 0건이다 — 결박 가능한 사전 증거가 없는 이 팀의 첫 제출이다",
+      "scope": "team_verification_ledger",
+      "verdict": "upheld_zero_prior_team_runs_and_receipts",
+      "groundTruth": {
+        "teamRuns": [],
+        "teamReceipts": []
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A5",
+      "claim": "Nova-AX verification_runs 테이블에서 company_id=org_documents AND team_id=team_doc-word인 행은 0건이지만, company_id=org_documents 전체(7팀 합산)로는 2건이 존재한다 — 전부 형제 팀(team_doc-excel, team_doc-hwp)의 이미 승인된 런이며 이 팀 자신의 사전 이력은 없다",
+      "scope": "company_verification_ledger",
+      "verdict": "upheld_zero_own_team_runs_prior_company_runs_belong_to_siblings",
+      "groundTruth": {
+        "companyRuns": [
+          {
+            "id": "vrun_26aef31f-8189-4bd9-ae32-585c4a6bcc10",
+            "team_id": "team_doc-excel",
+            "status": "approved",
+            "created_at": "2026-08-08T16:57:06.142Z"
+          },
+          {
+            "id": "vrun_edf620c2-5b43-4656-9945-efdb25b7977e",
+            "team_id": "team_doc-hwp",
+            "status": "approved",
+            "created_at": "2026-08-08T17:10:33.280Z"
+          }
+        ],
+        "companyRunsCount": 2,
+        "companyRunsForOtherTeams": [
+          {
+            "id": "vrun_26aef31f-8189-4bd9-ae32-585c4a6bcc10",
+            "team_id": "team_doc-excel",
+            "status": "approved",
+            "created_at": "2026-08-08T16:57:06.142Z"
+          },
+          {
+            "id": "vrun_edf620c2-5b43-4656-9945-efdb25b7977e",
+            "team_id": "team_doc-hwp",
+            "status": "approved",
+            "created_at": "2026-08-08T17:10:33.280Z"
+          }
+        ],
+        "orgDocumentsTeams": [
+          {
+            "id": "team_doc-excel",
+            "name": "Excel 문서팀",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "team_doc-hwp",
+            "name": "HWP 문서팀",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "team_doc-mcp-skills",
+            "name": "MCP·스킬관리팀",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "team_doc-pdf",
+            "name": "PDF 문서팀",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "team_doc-ppt",
+            "name": "PPT 문서팀",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "team_doc-standards",
+            "name": "문서규칙·작업가이드팀",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "team_doc-word",
+            "name": "Word 문서팀",
+            "created_at": "2026-08-08 16:41:11"
+          }
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A6",
+      "claim": "검증 지시 vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2는 status=dispatched, attempt_count=3이며, 라이브 tasks 원장에는 이 팀에 대해 세 개의 행만 존재한다(선행 task_Ed50JPvQdFRY_tOn, task_Dm-7nP1iXiEQEgKp, 현재 task_K8bmD_O0Kr-593cF). 재발행된 워커(task_K8bmD_O0Kr-593cF)는 라이브 게이트웨이에서 status=running·assigned_to=claude-code로 관측되며 프롬프트가 이 지시의 회사/팀 스코프(org_documents, team_doc-word)를 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다. 선행 시도 1(task_Ed50JPvQdFRY_tOn)은 자체 완료를 시도했으나 verification_rejected로 격리되었고, 선행 시도 2(task_Dm-7nP1iXiEQEgKp)는 activity_log가 agent_id=codex로 task_failed를 기록했으나 그 행 자신의 최종 관측 상태는 status=lease_expired·assigned_to=openclaw이다 — 로그된 실패 주체와 행의 최종 배정 주체가 일치하지 않는다",
+      "scope": "directive_and_worker_self_identity",
+      "verdict": "upheld_third_attempt_worker_is_this_session_prior_rows_diverge_from_logs",
+      "groundTruth": {
+        "directive": {
+          "id": "vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2",
+          "status": "dispatched",
+          "company_id": "org_documents",
+          "team_id": "team_doc-word",
+          "subject_task_id": null,
+          "attempt_count": 3,
+          "last_error": null,
+          "created_at": "2026-08-08T16:44:26.264Z",
+          "updated_at": "2026-08-08T16:54:27.854Z",
+          "work_report_id": "audit_req_org_documents_team_doc-word",
+          "task_id": "task_K8bmD_O0Kr-593cF"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_K8bmD_O0Kr-593cF",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": "task_Dm-7nP1iXiEQEgKp",
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"allowProviderFailover\":true,\"localNetworkAccess\":true,\"organizationId\":\"org_documents\",\"teamId\":\"team_doc-word\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"workflowStage\":\"verification\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"auditControlPlane\":true,\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"subjectId\":\"team_doc-word\",\"subjectKind\":\"team\",\"scoreEligible\":false,\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_oHM8N150xrpGom4T\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 16:51:03",
+              "updated_at": "2026-08-08 17:22:49",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T17:22:49.577Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 17:14:53",
+              "last_heartbeat_at": "2026-08-08 17:22:49",
+              "heartbeat_seq": 33,
+              "lease_expires_at": "2026-08-08 17:24:19",
+              "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 17:24:49",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #33",
+              "lastActivityAt": "2026-08-08T17:22:49.577Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true,
+        "priorTask1Probe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_Ed50JPvQdFRY_tOn",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "completed",
+              "progress": 100,
+              "result_json": null,
+              "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\nstatus: unknown  \nThe required evidence for verifying the audit submission (actual work results, receiptId, or agency judgments) is not available in the provided context. No tool calls were executed, as the task depends on external data not included in the query. Per Fable Principle 1, unverified claims cannot be made. Please provide file paths, git status, or API response data to proceed.",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"openclaw\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7KmMgViwLK25X2N2\",\"requestedProvider\":\"openclaw\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_TDOTTtPz4SHwFWwk\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0}",
+              "created_at": "2026-08-08 16:44:28",
+              "updated_at": "2026-08-08 16:45:37",
+              "completed_at": "2026-08-08 16:45:37",
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T16:45:36.752Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 16:44:28",
+              "last_heartbeat_at": "2026-08-08 16:45:37",
+              "heartbeat_seq": 9,
+              "lease_expires_at": "2026-08-08 16:47:07",
+              "workflow_run_id": "wfr_7KmMgViwLK25X2N2",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 16:47:37",
+              "queue_executor_instance_id": null,
+              "liveness": "finished",
+              "currentStep": "작업 완료",
+              "lastActivityAt": "2026-08-08T16:45:36.752Z"
+            }
+          }
+        },
+        "priorTask2Probe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_Dm-7nP1iXiEQEgKp",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "lease_expired",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": "lease_expired",
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"codex\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"requestedProvider\":\"codex\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"codex\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":2},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_FskLq0dk_u7RpeMR\",\"ncoQueueAttempt\":2,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"ncoQueueAttemptClaimed\":1,\"ncoQueueAttemptFinished\":1,\"reassignedFrom\":\"ollama\",\"escalationHistory\":[{\"fromAgent\":\"ollama\",\"toAgent\":\"openclaw\",\"reason\":\"provider_unavailable: ollama (open/generic)\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"createdAt\":\"2026-08-08T16:49:26.469Z\"}],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":3,\"ncoQueueOwnerAttempt\":2}",
+              "created_at": "2026-08-08 16:48:27",
+              "updated_at": "2026-08-08 16:51:03",
+              "completed_at": "2026-08-08 16:51:03",
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T16:49:26.413Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 16:48:27",
+              "last_heartbeat_at": "2026-08-08 16:49:26",
+              "heartbeat_seq": 3,
+              "lease_expires_at": "2026-08-08 16:50:56",
+              "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 3,
+              "queue_expires_at": "2026-08-08 16:52:59",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T16:49:26.413Z"
+            }
+          }
+        },
+        "prior1Activity": [
+          {
+            "id": "9c51ebc6-3fc0-4c92-866b-3fb0fdbefdad",
+            "timestamp": "2026-08-08T16:44:28.086Z",
+            "agent_id": "openclaw",
+            "action": "task_created",
+            "description": "task:created",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          },
+          {
+            "id": "3b96a0d7-9562-4588-8b1e-c14fc0142a7d",
+            "timestamp": "2026-08-08T16:44:28.093Z",
+            "agent_id": "openclaw",
+            "action": "task_started",
+            "description": "task:started",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          },
+          {
+            "id": "6bf79ea9-aab6-4d80-9f4a-b595dd1fd056",
+            "timestamp": "2026-08-08T16:45:36.755Z",
+            "agent_id": "openclaw",
+            "action": "task_chunk",
+            "description": "task:chunk",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          },
+          {
+            "id": "5d14b18f-60c0-4ed2-91aa-eedc3068e6e3",
+            "timestamp": "2026-08-08T16:45:37.538Z",
+            "agent_id": "openclaw",
+            "action": "verification_rejected",
+            "description": "task:completed",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          }
+        ],
+        "prior2Activity": [
+          {
+            "id": "40ec5182-85b9-42f9-979f-4e3ab8907e77",
+            "timestamp": "2026-08-08T16:48:27.970Z",
+            "agent_id": "codex",
+            "action": "task_created",
+            "description": "task:created",
+            "task_id": "task_Dm-7nP1iXiEQEgKp"
+          },
+          {
+            "id": "43a00364-0909-411a-8a96-26201bb562f7",
+            "timestamp": "2026-08-08T16:48:28.036Z",
+            "agent_id": "codex",
+            "action": "task_started",
+            "description": "task:started",
+            "task_id": "task_Dm-7nP1iXiEQEgKp"
+          },
+          {
+            "id": "02b1fdb4-a5bd-40ba-9805-f30b250d76fd",
+            "timestamp": "2026-08-08T16:48:32.411Z",
+            "agent_id": "codex",
+            "action": "task_failed",
+            "description": "task:failed",
+            "task_id": "task_Dm-7nP1iXiEQEgKp"
+          }
+        ],
+        "prior1SelfCompletionQuarantined": true,
+        "prior2Diverges": true
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A7",
+      "claim": "team_doc-word 스코프에 이 지시와 무관한 열린(action_required/resubmitted) 반시드 루프도 0건이다 — Nova-AX verification_loops 테이블에 company_id=org_documents AND team_id=team_doc-word인 행 자체가 0건이므로 감사 지시의 [검증기준](\"열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다\")은 공집합으로 충족된다",
+      "scope": "team_scope_loop_census",
+      "verdict": "upheld_zero_loops_vacuously_satisfied",
+      "groundTruth": {
+        "teamLoopsAll": [],
+        "teamOpenLoops": []
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "A8",
+      "claim": "org_documents 산하 8건(팀 7개 + company-scope 1개)의 검증 지시 전부가 subject_task_id=null인 자기참조형(팀/회사 자체 감사)이며, 동일 배치(created_at=2026-08-08T16:44:26.264Z)로 함께 발행된 신생 회사 온보딩 감사 스윕의 일부다. 이 감사 시점까지 형제 팀 중 team_doc-excel, team_doc-hwp은 이미 completed(승인)로, company-scope, team_doc-mcp-skills, team_doc-ppt, team_doc-standards은 cancelled(재시도 소진)로 종결되었다",
+      "scope": "company_wide_directive_sweep",
+      "verdict": "upheld_company_wide_self_referential_onboarding_sweep",
+      "groundTruth": {
+        "siblingDirectives": [
+          {
+            "id": "vdir_557e80fa-717d-479f-9775-57bddad8d019",
+            "status": "cancelled",
+            "team_id": "company-scope",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:20:27.899Z"
+          },
+          {
+            "id": "vdir_1657e312-f2b1-4089-b024-597518f3b55b",
+            "status": "completed",
+            "team_id": "team_doc-excel",
+            "subject_task_id": null,
+            "attempt_count": 2,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T16:57:06.142Z"
+          },
+          {
+            "id": "vdir_c29ab9b0-c0f5-40ff-ba08-70fb33e552d6",
+            "status": "completed",
+            "team_id": "team_doc-hwp",
+            "subject_task_id": null,
+            "attempt_count": 3,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:10:33.280Z"
+          },
+          {
+            "id": "vdir_00c9cf18-52c8-4a8f-a72d-28568ea70e9a",
+            "status": "cancelled",
+            "team_id": "team_doc-mcp-skills",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:11:27.902Z"
+          },
+          {
+            "id": "vdir_4a41f165-2a39-4cb3-bc2b-7d8f3f7ccdf4",
+            "status": "queued",
+            "team_id": "team_doc-pdf",
+            "subject_task_id": null,
+            "attempt_count": 4,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:19:27.892Z"
+          },
+          {
+            "id": "vdir_fb85aff3-430c-46b6-b5da-c64aebe4b2ea",
+            "status": "cancelled",
+            "team_id": "team_doc-ppt",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:14:27.904Z"
+          },
+          {
+            "id": "vdir_b3d774c0-8b50-4600-8b7f-ce951c1c6a54",
+            "status": "cancelled",
+            "team_id": "team_doc-standards",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:18:27.898Z"
+          },
+          {
+            "id": "vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2",
+            "status": "dispatched",
+            "team_id": "team_doc-word",
+            "subject_task_id": null,
+            "attempt_count": 3,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T16:54:27.854Z"
+          }
+        ],
+        "siblingCompletedTeams": [
+          "team_doc-excel",
+          "team_doc-hwp"
+        ],
+        "siblingCancelledTeams": [
+          "company-scope",
+          "team_doc-mcp-skills",
+          "team_doc-ppt",
+          "team_doc-standards"
+        ]
+      },
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "이 스코프(팀/회사 레지스트리·과업 원장·업무보고 원장·검증 원장)에 대한 모든 자체 주장을 지상 진실과 대조해 판정",
+      "predicate": "assertions[].verdict 전부 산출",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "이 감사 산출물의 모든 발견을 본문에 마커·앵커로 기록",
+      "predicate": "findings[].recordedInArtifact 전부 true (아래 P3 에서 계산 후 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "팀 스코프 열린 반시드 루프를 전부 산출물에 식별자로 기록",
+      "predicate": "teamOpenLoops[].recordedInArtifact 전부 true (0건이면 공집합으로 충족)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "증거 번들 파일 무결성(해시·바이트) 자기검사 결함 0건",
+      "predicate": "bundle-selfcheck.json defectCount === 0",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "이 팀이 신생(과업·업무보고·검증 이력 전무)이라는 상태가 팀 원장과 검증 원장 양쪽에서 동일하게 교차 확인되어 있음",
+      "predicate": "A2/A3/A4 verdict 산출 및 해당 finding recordedInArtifact === true (아래 P3 에서 재검증)",
+      "passed": true,
+      "verdict": "satisfied",
+      "adjudicatedAt": "2026-08-08T17:22:51.405Z"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "marker": "F1",
+      "severity": "informational",
+      "anchor": "팀 레지스트리(`teams` 테이블)에 `team_doc-word`(name=\"Word 문서팀\", organization_id=`org_documents`)가 `is_active=1`·`is_always_on=1`·`created_at=2026-08-08 16:41:11`로 존재하며, 이 감사 지시(`created_at=2026-08-08T16:44:26.264Z`)는 팀 생성으로부터 약 3분 뒤 발행되었다",
+      "evidence": {
+        "teamRow": {
+          "id": "team_doc-word",
+          "organization_id": "org_documents",
+          "name": "Word 문서팀",
+          "is_active": 1,
+          "is_always_on": 1,
+          "lead": "codex",
+          "created_at": "2026-08-08 16:41:11",
+          "updated_at": "2026-08-08 16:41:11"
+        },
+        "teamMembers": [
+          {
+            "id": "tm_Horf8xTrLQbcasQt",
+            "team_id": "team_doc-word",
+            "member_type": "provider",
+            "member_ref": "codex",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "tm_ugFNj0JUahVr6Kpa",
+            "team_id": "team_doc-word",
+            "member_type": "provider",
+            "member_ref": "claude-code",
+            "created_at": "2026-08-08 16:41:11"
+          },
+          {
+            "id": "tm_qE7taxq2RASqoMIn",
+            "team_id": "team_doc-word",
+            "member_type": "provider",
+            "member_ref": "ollama",
+            "created_at": "2026-08-08 16:41:11"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "marker": "F2",
+      "severity": "major",
+      "anchor": "라이브 `tasks` 테이블에 `team_id='team_doc-word'`인 행은 이 감사 디스패치 세 건(`task_K8bmD_O0Kr-593cF` 현재 실행 중, `task_Ed50JPvQdFRY_tOn`·`task_Dm-7nP1iXiEQEgKp` 선행 시도)뿐이며, 그 외 팀의 실제 산출물 task는 0건이다 — 이 팀은 아직 실제 문서 작업을 수행한 이력이 없다",
+      "evidence": {
+        "teamTasks": [
+          {
+            "id": "task_Ed50JPvQdFRY_tOn",
+            "status": "completed",
+            "assigned_to": "openclaw",
+            "created_at": "2026-08-08 16:44:28",
+            "updated_at": "2026-08-08 16:45:37"
+          },
+          {
+            "id": "task_Dm-7nP1iXiEQEgKp",
+            "status": "lease_expired",
+            "assigned_to": "openclaw",
+            "created_at": "2026-08-08 16:48:27",
+            "updated_at": "2026-08-08 16:51:03"
+          },
+          {
+            "id": "task_K8bmD_O0Kr-593cF",
+            "status": "running",
+            "assigned_to": "claude-code",
+            "created_at": "2026-08-08 16:51:03",
+            "updated_at": "2026-08-08 17:22:49"
+          }
+        ],
+        "teamTasksNonAuditCount": 0
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "marker": "F3",
+      "severity": "major",
+      "anchor": "라이브 `work_reports` 테이블에 `subject_id='team_doc-word'`인 행은 0건이다 — 이 팀에 발급된 업무보고 슬롯이 한 번도 없다",
+      "evidence": {
+        "teamWorkReports": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "marker": "F4",
+      "severity": "critical",
+      "anchor": "Nova-AX `verification_runs`·`verification_receipts` 테이블에 `company_id='org_documents' AND team_id='team_doc-word'`인 행은 각각 0건이다 — 이 팀의 첫 감사 제출이며 결박 가능한 사전 증거가 없다",
+      "evidence": {
+        "teamRuns": [],
+        "teamReceipts": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "marker": "F5",
+      "severity": "informational",
+      "anchor": "검증 지시 `vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2`는 `status=dispatched`, `attempt_count=3`이며, 라이브 `tasks` 원장에는 이 팀에 대해 세 행(`task_Ed50JPvQdFRY_tOn`·`task_Dm-7nP1iXiEQEgKp` 선행, `task_K8bmD_O0Kr-593cF` 현재)만 존재한다. 재발행된 워커(`task_K8bmD_O0Kr-593cF`)는 라이브 게이트웨이에서 `status=running`·`assigned_to=claude-code`로 관측되며 프롬프트가 이 지시의 회사/팀 스코프(`org_documents`, `team_doc-word`)를 그대로 포함한다 — 그 워커가 바로 이 감사를 수행 중인 현재 세션 자신이다",
+      "evidence": {
+        "directive": {
+          "id": "vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2",
+          "status": "dispatched",
+          "company_id": "org_documents",
+          "team_id": "team_doc-word",
+          "subject_task_id": null,
+          "attempt_count": 3,
+          "last_error": null,
+          "created_at": "2026-08-08T16:44:26.264Z",
+          "updated_at": "2026-08-08T16:54:27.854Z",
+          "work_report_id": "audit_req_org_documents_team_doc-word",
+          "task_id": "task_K8bmD_O0Kr-593cF"
+        },
+        "workerTaskProbe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_K8bmD_O0Kr-593cF",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "claude-code",
+              "delegated_from": null,
+              "status": "running",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": "task_Dm-7nP1iXiEQEgKp",
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"allowProviderFailover\":true,\"localNetworkAccess\":true,\"organizationId\":\"org_documents\",\"teamId\":\"team_doc-word\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"workflowStage\":\"verification\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"claude-code\",\"auditControlPlane\":true,\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"subjectId\":\"team_doc-word\",\"subjectKind\":\"team\",\"scoreEligible\":false,\"requestedProvider\":\"claude-code\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"model\":\"sonnet\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_oHM8N150xrpGom4T\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"claude-code\",\"attemptedAgents\":[\"claude-code\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0}",
+              "created_at": "2026-08-08 16:51:03",
+              "updated_at": "2026-08-08 17:22:49",
+              "completed_at": null,
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T17:22:49.577Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 17:14:53",
+              "last_heartbeat_at": "2026-08-08 17:22:49",
+              "heartbeat_seq": 33,
+              "lease_expires_at": "2026-08-08 17:24:19",
+              "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 17:24:49",
+              "queue_executor_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "liveness": "working",
+              "currentStep": "claude-code 응답 생성 중 · 생존신호 #33",
+              "lastActivityAt": "2026-08-08T17:22:49.577Z"
+            }
+          }
+        },
+        "workerIsRunningSelf": true,
+        "priorTask1Probe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_Ed50JPvQdFRY_tOn",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "completed",
+              "progress": 100,
+              "result_json": null,
+              "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\nstatus: unknown  \nThe required evidence for verifying the audit submission (actual work results, receiptId, or agency judgments) is not available in the provided context. No tool calls were executed, as the task depends on external data not included in the query. Per Fable Principle 1, unverified claims cannot be made. Please provide file paths, git status, or API response data to proceed.",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"openclaw\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7KmMgViwLK25X2N2\",\"requestedProvider\":\"openclaw\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_TDOTTtPz4SHwFWwk\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0}",
+              "created_at": "2026-08-08 16:44:28",
+              "updated_at": "2026-08-08 16:45:37",
+              "completed_at": "2026-08-08 16:45:37",
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T16:45:36.752Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 16:44:28",
+              "last_heartbeat_at": "2026-08-08 16:45:37",
+              "heartbeat_seq": 9,
+              "lease_expires_at": "2026-08-08 16:47:07",
+              "workflow_run_id": "wfr_7KmMgViwLK25X2N2",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 16:47:37",
+              "queue_executor_instance_id": null,
+              "liveness": "finished",
+              "currentStep": "작업 완료",
+              "lastActivityAt": "2026-08-08T16:45:36.752Z"
+            }
+          }
+        },
+        "priorTask2Probe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_Dm-7nP1iXiEQEgKp",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "lease_expired",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": "lease_expired",
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"codex\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"requestedProvider\":\"codex\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"codex\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":2},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_FskLq0dk_u7RpeMR\",\"ncoQueueAttempt\":2,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"ncoQueueAttemptClaimed\":1,\"ncoQueueAttemptFinished\":1,\"reassignedFrom\":\"ollama\",\"escalationHistory\":[{\"fromAgent\":\"ollama\",\"toAgent\":\"openclaw\",\"reason\":\"provider_unavailable: ollama (open/generic)\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"createdAt\":\"2026-08-08T16:49:26.469Z\"}],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":3,\"ncoQueueOwnerAttempt\":2}",
+              "created_at": "2026-08-08 16:48:27",
+              "updated_at": "2026-08-08 16:51:03",
+              "completed_at": "2026-08-08 16:51:03",
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T16:49:26.413Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 16:48:27",
+              "last_heartbeat_at": "2026-08-08 16:49:26",
+              "heartbeat_seq": 3,
+              "lease_expires_at": "2026-08-08 16:50:56",
+              "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 3,
+              "queue_expires_at": "2026-08-08 16:52:59",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T16:49:26.413Z"
+            }
+          }
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "marker": "F6",
+      "severity": "informational",
+      "anchor": "선행 시도 1(`task_Ed50JPvQdFRY_tOn`)의 `activity_log`는 `verification_rejected`를 기록한다 — 이 시도는 외부 감사 없이 스스로 완료를 시도했다가 격리되었다. 선행 시도 2(`task_Dm-7nP1iXiEQEgKp`)의 `activity_log`는 `agent_id=codex`로 `task_created`/`task_started`/`task_failed`를 기록했으나, 그 행 자신의 최종 관측 상태는 `status=lease_expired`·`assigned_to=openclaw`이다 — 로그된 실패 주체와 행의 최종 배정 주체가 일치하지 않는다(원인 미확정, 이 감사의 결박 대상에는 영향 없음: 결박 대상은 현재 세션 자신의 task 행 `task_K8bmD_O0Kr-593cF`이다)",
+      "evidence": {
+        "prior1Activity": [
+          {
+            "id": "9c51ebc6-3fc0-4c92-866b-3fb0fdbefdad",
+            "timestamp": "2026-08-08T16:44:28.086Z",
+            "agent_id": "openclaw",
+            "action": "task_created",
+            "description": "task:created",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          },
+          {
+            "id": "3b96a0d7-9562-4588-8b1e-c14fc0142a7d",
+            "timestamp": "2026-08-08T16:44:28.093Z",
+            "agent_id": "openclaw",
+            "action": "task_started",
+            "description": "task:started",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          },
+          {
+            "id": "6bf79ea9-aab6-4d80-9f4a-b595dd1fd056",
+            "timestamp": "2026-08-08T16:45:36.755Z",
+            "agent_id": "openclaw",
+            "action": "task_chunk",
+            "description": "task:chunk",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          },
+          {
+            "id": "5d14b18f-60c0-4ed2-91aa-eedc3068e6e3",
+            "timestamp": "2026-08-08T16:45:37.538Z",
+            "agent_id": "openclaw",
+            "action": "verification_rejected",
+            "description": "task:completed",
+            "task_id": "task_Ed50JPvQdFRY_tOn"
+          }
+        ],
+        "prior2Activity": [
+          {
+            "id": "40ec5182-85b9-42f9-979f-4e3ab8907e77",
+            "timestamp": "2026-08-08T16:48:27.970Z",
+            "agent_id": "codex",
+            "action": "task_created",
+            "description": "task:created",
+            "task_id": "task_Dm-7nP1iXiEQEgKp"
+          },
+          {
+            "id": "43a00364-0909-411a-8a96-26201bb562f7",
+            "timestamp": "2026-08-08T16:48:28.036Z",
+            "agent_id": "codex",
+            "action": "task_started",
+            "description": "task:started",
+            "task_id": "task_Dm-7nP1iXiEQEgKp"
+          },
+          {
+            "id": "02b1fdb4-a5bd-40ba-9805-f30b250d76fd",
+            "timestamp": "2026-08-08T16:48:32.411Z",
+            "agent_id": "codex",
+            "action": "task_failed",
+            "description": "task:failed",
+            "task_id": "task_Dm-7nP1iXiEQEgKp"
+          }
+        ],
+        "prior1SelfCompletionQuarantined": true,
+        "prior2Diverges": true,
+        "priorTask1Probe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_Ed50JPvQdFRY_tOn",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "completed",
+              "progress": 100,
+              "result_json": null,
+              "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\nstatus: unknown  \nThe required evidence for verifying the audit submission (actual work results, receiptId, or agency judgments) is not available in the provided context. No tool calls were executed, as the task depends on external data not included in the query. Per Fable Principle 1, unverified claims cannot be made. Please provide file paths, git status, or API response data to proceed.",
+              "error": null,
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"openclaw\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_7KmMgViwLK25X2N2\",\"requestedProvider\":\"openclaw\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"openclaw\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_TDOTTtPz4SHwFWwk\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0}",
+              "created_at": "2026-08-08 16:44:28",
+              "updated_at": "2026-08-08 16:45:37",
+              "completed_at": "2026-08-08 16:45:37",
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T16:45:36.752Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 16:44:28",
+              "last_heartbeat_at": "2026-08-08 16:45:37",
+              "heartbeat_seq": 9,
+              "lease_expires_at": "2026-08-08 16:47:07",
+              "workflow_run_id": "wfr_7KmMgViwLK25X2N2",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 1,
+              "queue_expires_at": "2026-08-08 16:47:37",
+              "queue_executor_instance_id": null,
+              "liveness": "finished",
+              "currentStep": "작업 완료",
+              "lastActivityAt": "2026-08-08T16:45:36.752Z"
+            }
+          }
+        },
+        "priorTask2Probe": {
+          "httpStatus": 200,
+          "body": {
+            "task": {
+              "id": "task_Dm-7nP1iXiEQEgKp",
+              "mode": "task",
+              "prompt": "[컨텍스트]\nNova-AX 최고 검증 지휘관의 정기 감사 지시다.\n회사=org_documents, 범위=team_doc-word\n[목표]\n최우선 목표: 모든 회사·팀의 작업 보고 의무 수신 및 6/6 감사 통과.\n실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출하고, 6/6 승인 영수증을 받아 완료 이벤트에 결박한다.\n[제약]\n자가보고, 작업일지, LLM 주장, 자체 점수만으로 통과를 주장하지 않는다. 미통과 상태를 완료로 보고하지 않는다.\n[조치]\n- 현재 회사/팀 범위의 실제 작업 결과를 수집하고 6개 검증기관에 제출한다.\n[출력형식]\n검증 runId, 기관별 판정, receiptId(승인 시), 남은 실패와 증거 경로를 포함한 감사 보고.\n승인 후 Nova-AX POST /api/activity에 action을 정확히 task_complete로 두고, 승인 영수증에 결박된 정확한 taskId/companyId/teamId/receiptId, 영수증 actorId와 동일한 agentId, 고유 id와 description을 제출해 영수증을 소비한다. activity 응답의 id를 보고한다.\n[검증기준]\nNova-AX의 새 검증 실행이 6/6 approved이고, 열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다.",
+              "system_prompt": null,
+              "assigned_to": "openclaw",
+              "delegated_from": null,
+              "status": "lease_expired",
+              "progress": 0,
+              "result_json": null,
+              "response": null,
+              "error": "lease_expired",
+              "workspace_id": "default",
+              "parent_task_id": null,
+              "priority": 10,
+              "metadata_json": "{\"projectDir\":\"/Users/nova-ai/project/nova-ax\",\"workReportId\":\"audit_req_org_documents_team_doc-word\",\"workflowIntent\":\"routine\",\"workflowStage\":\"verification\",\"allowProviderFailover\":true,\"organizationId\":\"org_documents\",\"subjectKind\":\"team\",\"subjectId\":\"team_doc-word\",\"verificationDirectiveId\":\"vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2\",\"auditControlPlane\":true,\"scoreEligible\":false,\"localNetworkAccess\":true,\"teamId\":\"team_doc-word\",\"providerAssignmentCapabilities\":[\"review\"],\"providerAssignmentExecutor\":\"codex\",\"providerAssignmentSaturated\":false,\"workflowRunId\":\"wfr_TOtjK616_3xwfQUK\",\"requestedProvider\":\"codex\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"codex\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":2},\"modelSelection\":\"task-type\",\"modelTaskType\":\"verify\",\"modelWorkload\":\"balanced\",\"modelComplexity\":5,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":4,\"modelResolvedProvider\":\"openclaw\",\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_FskLq0dk_u7RpeMR\",\"ncoQueueAttempt\":2,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"ncoQueueAttemptClaimed\":1,\"ncoQueueAttemptFinished\":1,\"reassignedFrom\":\"ollama\",\"escalationHistory\":[{\"fromAgent\":\"ollama\",\"toAgent\":\"openclaw\",\"reason\":\"provider_unavailable: ollama (open/generic)\",\"attemptedAgents\":[\"codex\",\"ollama\",\"openclaw\"],\"createdAt\":\"2026-08-08T16:49:26.469Z\"}],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":3,\"ncoQueueOwnerAttempt\":2}",
+              "created_at": "2026-08-08 16:48:27",
+              "updated_at": "2026-08-08 16:51:03",
+              "completed_at": "2026-08-08 16:51:03",
+              "spawned_by_cli": null,
+              "verifier_json": null,
+              "verifier_result_json": null,
+              "last_activity_at": "2026-08-08T16:49:26.413Z",
+              "evidence_json": null,
+              "orphan_requeue_count": 0,
+              "team_id": "team_doc-word",
+              "acked_at": "2026-08-08 16:48:27",
+              "last_heartbeat_at": "2026-08-08 16:49:26",
+              "heartbeat_seq": 3,
+              "lease_expires_at": "2026-08-08 16:50:56",
+              "workflow_run_id": "wfr_TOtjK616_3xwfQUK",
+              "workflow_stage": "verification",
+              "recovery_policy": "manual",
+              "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+              "queue_owner_epoch": 3,
+              "queue_expires_at": "2026-08-08 16:52:59",
+              "queue_executor_instance_id": null,
+              "liveness": "dead",
+              "lastActivityAt": "2026-08-08T16:49:26.413Z"
+            }
+          }
+        }
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "marker": "F7",
+      "severity": "informational",
+      "anchor": "Nova-AX `verification_loops` 테이블에 `company_id='org_documents' AND team_id='team_doc-word'`인 행은 0건이다 — 이 팀 스코프에 열린 반시드 루프가 한 번도 생성된 적이 없으므로, 감사 지시의 `[검증기준]`(\"열린 반시드 루프가 있으면 해당 loop attempt가 completed여야 한다\")는 공집합으로 충족된다",
+      "evidence": {
+        "teamLoopsAll": [],
+        "teamOpenLoops": []
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "marker": "F8",
+      "severity": "informational",
+      "anchor": "Nova-AX `verification_runs` 테이블에서 `company_id='org_documents'`(7개 팀 합산)인 행은 `2`건 존재하며, 그 전부(`2`건)가 이 팀이 아닌 형제 팀(team_doc-excel, team_doc-hwp)에 속한다 — `team_doc-word` 자신의 사전 검증 이력은 0건이지만, 회사 전체가 최초 제출인 상태는 아니다",
+      "evidence": {
+        "companyRuns": [
+          {
+            "id": "vrun_26aef31f-8189-4bd9-ae32-585c4a6bcc10",
+            "team_id": "team_doc-excel",
+            "status": "approved",
+            "created_at": "2026-08-08T16:57:06.142Z"
+          },
+          {
+            "id": "vrun_edf620c2-5b43-4656-9945-efdb25b7977e",
+            "team_id": "team_doc-hwp",
+            "status": "approved",
+            "created_at": "2026-08-08T17:10:33.280Z"
+          }
+        ],
+        "companyRunsCount": 2,
+        "companyRunsForOtherTeams": [
+          {
+            "id": "vrun_26aef31f-8189-4bd9-ae32-585c4a6bcc10",
+            "team_id": "team_doc-excel",
+            "status": "approved",
+            "created_at": "2026-08-08T16:57:06.142Z"
+          },
+          {
+            "id": "vrun_edf620c2-5b43-4656-9945-efdb25b7977e",
+            "team_id": "team_doc-hwp",
+            "status": "approved",
+            "created_at": "2026-08-08T17:10:33.280Z"
+          }
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F9",
+      "marker": "F9",
+      "severity": "informational",
+      "anchor": "`org_documents` 산하 8건(팀 7개 + company-scope 1개)의 검증 지시 전부가 `subject_task_id=null`인 자기참조형이며 동일 배치(`created_at=2026-08-08T16:44:26.264Z`)로 함께 발행되었다 — 이 감사 시점까지 형제 팀 중 `team_doc-excel`·`team_doc-hwp`는 이미 `completed`(승인)로, `team_doc-mcp-skills`·`team_doc-ppt`·`team_doc-standards`는 `cancelled`(재시도 소진)로 종결되었다 — 이 팀만의 결함이 아니라 신생 회사 전체를 대상으로 한 온보딩 감사 스윕의 일부다",
+      "evidence": {
+        "siblingDirectives": [
+          {
+            "id": "vdir_557e80fa-717d-479f-9775-57bddad8d019",
+            "status": "cancelled",
+            "team_id": "company-scope",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:20:27.899Z"
+          },
+          {
+            "id": "vdir_1657e312-f2b1-4089-b024-597518f3b55b",
+            "status": "completed",
+            "team_id": "team_doc-excel",
+            "subject_task_id": null,
+            "attempt_count": 2,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T16:57:06.142Z"
+          },
+          {
+            "id": "vdir_c29ab9b0-c0f5-40ff-ba08-70fb33e552d6",
+            "status": "completed",
+            "team_id": "team_doc-hwp",
+            "subject_task_id": null,
+            "attempt_count": 3,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:10:33.280Z"
+          },
+          {
+            "id": "vdir_00c9cf18-52c8-4a8f-a72d-28568ea70e9a",
+            "status": "cancelled",
+            "team_id": "team_doc-mcp-skills",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:11:27.902Z"
+          },
+          {
+            "id": "vdir_4a41f165-2a39-4cb3-bc2b-7d8f3f7ccdf4",
+            "status": "queued",
+            "team_id": "team_doc-pdf",
+            "subject_task_id": null,
+            "attempt_count": 4,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:19:27.892Z"
+          },
+          {
+            "id": "vdir_fb85aff3-430c-46b6-b5da-c64aebe4b2ea",
+            "status": "cancelled",
+            "team_id": "team_doc-ppt",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:14:27.904Z"
+          },
+          {
+            "id": "vdir_b3d774c0-8b50-4600-8b7f-ce951c1c6a54",
+            "status": "cancelled",
+            "team_id": "team_doc-standards",
+            "subject_task_id": null,
+            "attempt_count": 5,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T17:18:27.898Z"
+          },
+          {
+            "id": "vdir_188bbc06-3c92-4ce2-80d7-6f5a462f25c2",
+            "status": "dispatched",
+            "team_id": "team_doc-word",
+            "subject_task_id": null,
+            "attempt_count": 3,
+            "created_at": "2026-08-08T16:44:26.264Z",
+            "updated_at": "2026-08-08T16:54:27.854Z"
+          }
+        ],
+        "siblingCompletedTeams": [
+          "team_doc-excel",
+          "team_doc-hwp"
+        ],
+        "siblingCancelledTeams": [
+          "company-scope",
+          "team_doc-mcp-skills",
+          "team_doc-ppt",
+          "team_doc-standards"
+        ]
+      },
+      "markerRecorded": true,
+      "anchorRecorded": true,
+      "recordedInArtifact": true
+    }
+  ],
+  "loopCensus": {
+    "loops": [],
+    "unrecorded": 0
+  },
+  "totals": {
+    "assertions": 8,
+    "assertionsUnadjudicated": 0,
+    "requirements": 5,
+    "requirementsUnadjudicated": 0,
+    "requirementsViolated": 0,
+    "findings": 9,
+    "findingsUnrecorded": 0,
+    "openLoops": 0,
+    "loopsUnrecorded": 0
+  }
+}

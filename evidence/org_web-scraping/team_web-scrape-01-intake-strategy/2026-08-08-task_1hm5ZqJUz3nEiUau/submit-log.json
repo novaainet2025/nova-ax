@@ -1,0 +1,413 @@
+{
+  "dryRun": {
+    "checkedAt": "2026-08-07T18:30:04.374Z",
+    "honest": {
+      "status": "approved",
+      "passed": 6,
+      "failures": []
+    },
+    "counterfactualForcedSatisfied": {
+      "status": "rejected",
+      "passed": 4,
+      "failures": [
+        {
+          "institution": "measurement",
+          "failures": [
+            "subject-exists-and-reviewing-cross-source: target not met",
+            "directive-subject-correlation-intact: target not met",
+            "missed-work-report-disclosed: target not met",
+            "open-remediation-loops-for-subject: target not met",
+            "claims-unadjudicated: target not met",
+            "independent-http-probes-ok: target not met"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "failures": [
+            "no measured improvement over baseline"
+          ]
+        }
+      ]
+    },
+    "counterfactualCorruptedArtifact": {
+      "status": "rejected",
+      "passed": 5,
+      "failures": [
+        {
+          "institution": "inspection",
+          "failures": [
+            "artifact hash mismatch"
+          ]
+        }
+      ]
+    },
+    "safeToSubmit": true
+  },
+  "meta": {
+    "artifactSha": "728997573a832fd1b63a20506b75c0f50217850d5e151bf5926154ad75b54623",
+    "exitCode": 0,
+    "durationMs": 119,
+    "adjTotals": {
+      "upheld": 10,
+      "contradicted": 0,
+      "unadjudicated": 1,
+      "findings": 5
+    },
+    "honestOk": true
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 76,
+      "active": 76
+    }
+  },
+  "loopsBefore": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+        "originalRunId": "vrun_c2bf2890-3183-4a05-b8a8-4d6e65808922",
+        "taskId": "task_-8_B9xYUMqfegTrU",
+        "ownerCompanyId": "org_web-scraping",
+        "ownerTeamId": "team_web-scrape-01-intake-strategy",
+        "actorId": "claude-code-audit",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_1936d865-b4b7-446f-9da4-1ab6fdf8b654",
+        "createdAt": "2026-08-06T07:13:47.589Z",
+        "updatedAt": "2026-08-06T07:40:15.585Z",
+        "actions": [
+          {
+            "id": "vaction_078fdc396bf0a72599df4786092c1660",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-01-intake-strategy",
+            "institution": "goal",
+            "failure": "req-source-task-retrievable-for-completion is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_fb6e9253ad228d23d6cbcf7d626aa671",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-01-intake-strategy",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_5f36d8c9d8030ad298a71798008dcec6",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-01-intake-strategy",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_957ee1c6-8d21-4367-b124-f84e89021245",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "actorId": "claude-code-audit",
+            "runId": "vrun_1936d865-b4b7-446f-9da4-1ab6fdf8b654",
+            "criteria": [
+              {
+                "actionId": "vaction_078fdc396bf0a72599df4786092c1660",
+                "evidenceHashes": [
+                  "3e39aa5376b18a192fb51e0d8a545f1249e7830744bcfbd216b5438b42c431c0",
+                  "44163cab526eadc1b0bd720b39b8b296b5f9fe0d9a43fe4d17ad367ba27b0fb5",
+                  "1aea6da35c17fb2a8607973b6287f1de4398171552a1e41833cb85b76f044472"
+                ]
+              },
+              {
+                "actionId": "vaction_fb6e9253ad228d23d6cbcf7d626aa671",
+                "evidenceHashes": [
+                  "44163cab526eadc1b0bd720b39b8b296b5f9fe0d9a43fe4d17ad367ba27b0fb5"
+                ]
+              },
+              {
+                "actionId": "vaction_5f36d8c9d8030ad298a71798008dcec6",
+                "evidenceHashes": [
+                  "44163cab526eadc1b0bd720b39b8b296b5f9fe0d9a43fe4d17ad367ba27b0fb5"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-06T07:40:15.585Z"
+          }
+        ]
+      }
+    ]
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_9a77c7dc-eb28-42f3-8a24-90ed7ed45642",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_d78ae382-37cf-418e-b0d1-1dda7e56d2d9",
+    "results": [
+      {
+        "institution": "inspection",
+        "name": "검사기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "name": "검증기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "name": "실측기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "name": "성능테스트기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "name": "최적화기관",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "name": "목표달성 체크기관",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_1hm5ZqJUz3nEiUau",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_d78ae382-37cf-418e-b0d1-1dda7e56d2d9"
+    }
+  },
+  "loopsAfter": {
+    "status": 200,
+    "body": [
+      {
+        "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+        "originalRunId": "vrun_c2bf2890-3183-4a05-b8a8-4d6e65808922",
+        "taskId": "task_-8_B9xYUMqfegTrU",
+        "ownerCompanyId": "org_web-scraping",
+        "ownerTeamId": "team_web-scrape-01-intake-strategy",
+        "actorId": "claude-code-audit",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_1936d865-b4b7-446f-9da4-1ab6fdf8b654",
+        "createdAt": "2026-08-06T07:13:47.589Z",
+        "updatedAt": "2026-08-06T07:40:15.585Z",
+        "actions": [
+          {
+            "id": "vaction_078fdc396bf0a72599df4786092c1660",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-01-intake-strategy",
+            "institution": "goal",
+            "failure": "req-source-task-retrievable-for-completion is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_fb6e9253ad228d23d6cbcf7d626aa671",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-01-intake-strategy",
+            "institution": "inspection",
+            "failure": "artifact observation failed: artifact path is outside approved verification roots",
+            "action": "Correct the directly observed artifact, publication state, content floor, or artifact hash. Reported failure: artifact observation failed: artifact path is outside approved verification roots",
+            "passCriteria": "A later verification run for the same task must return passed=true for inspection; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "directly observed artifact SHA-256",
+              "new inspection result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_5f36d8c9d8030ad298a71798008dcec6",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "ownerCompanyId": "org_web-scraping",
+            "ownerTeamId": "team_web-scrape-01-intake-strategy",
+            "institution": "validation",
+            "failure": "independent attestation does not match the observed artifact",
+            "action": "Replace invalid, stale, dependent, or mismatched integrity attestation evidence. Reported failure: independent attestation does not match the observed artifact",
+            "passCriteria": "A later verification run for the same task must return passed=true for validation; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "independent integrity attestation SHA-256",
+              "new validation result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_957ee1c6-8d21-4367-b124-f84e89021245",
+            "loopId": "vloop_0809b32e-3366-4d28-a5f6-abebcd784bd3",
+            "iteration": 1,
+            "actorId": "claude-code-audit",
+            "runId": "vrun_1936d865-b4b7-446f-9da4-1ab6fdf8b654",
+            "criteria": [
+              {
+                "actionId": "vaction_078fdc396bf0a72599df4786092c1660",
+                "evidenceHashes": [
+                  "3e39aa5376b18a192fb51e0d8a545f1249e7830744bcfbd216b5438b42c431c0",
+                  "44163cab526eadc1b0bd720b39b8b296b5f9fe0d9a43fe4d17ad367ba27b0fb5",
+                  "1aea6da35c17fb2a8607973b6287f1de4398171552a1e41833cb85b76f044472"
+                ]
+              },
+              {
+                "actionId": "vaction_fb6e9253ad228d23d6cbcf7d626aa671",
+                "evidenceHashes": [
+                  "44163cab526eadc1b0bd720b39b8b296b5f9fe0d9a43fe4d17ad367ba27b0fb5"
+                ]
+              },
+              {
+                "actionId": "vaction_5f36d8c9d8030ad298a71798008dcec6",
+                "evidenceHashes": [
+                  "44163cab526eadc1b0bd720b39b8b296b5f9fe0d9a43fe4d17ad367ba27b0fb5"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-06T07:40:15.585Z"
+          }
+        ]
+      }
+    ]
+  },
+  "oversightAfter": {
+    "status": 200,
+    "totals": {
+      "total": 9,
+      "approved": 7,
+      "rejected": 2,
+      "pending": 0,
+      "consumedReceipts": 7,
+      "activeScopes": 1,
+      "compliantScopes": 1,
+      "unverifiedScopes": 0,
+      "failedScopes": 0,
+      "activeRemediationLoops": 0,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 1,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 2,
+      "cancelledDirectives": 10,
+      "exhaustedDirectives": 10
+    },
+    "activeRemediationLoops": 0,
+    "scope": [
+      {
+        "companyId": "org_web-scraping",
+        "teamId": "team_web-scrape-01-intake-strategy",
+        "total": 9,
+        "approved": 7,
+        "rejected": 2
+      }
+    ]
+  },
+  "ncoTaskAfter": {
+    "httpStatus": 200,
+    "id": "task_1hm5ZqJUz3nEiUau",
+    "status": "completed",
+    "completed_at": "2026-08-07 18:30:09",
+    "metadata": {
+      "projectDir": "/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c",
+      "allowProviderFailover": false,
+      "organizationId": "org_web-scraping",
+      "teamId": "team_web-scrape-01-intake-strategy",
+      "workReportId": "wr_ALacxUI8m55QMxcv",
+      "workflowRunId": "wfr_e4pjiV6qzoZMnYxx",
+      "workflowStage": "implementation",
+      "modelSelection": "task-type",
+      "modelTaskType": "code",
+      "modelWorkload": "balanced",
+      "modelComplexity": 7,
+      "modelDifficulty": 5,
+      "modelDepth": 7,
+      "modelDemandScore": 6,
+      "modelResolvedProvider": "openclaw",
+      "subjectId": "team_web-scrape-01-intake-strategy",
+      "subjectKind": "team",
+      "organizationAuditRequired": true,
+      "companyId": "org_web-scraping",
+      "auditPriority": 10,
+      "requestedProvider": "openclaw",
+      "model": "ollama/qwen3:14b",
+      "promptGate": {
+        "score": 100
+      },
+      "invocationId": "inv_tRvLgw0-belHi_LH",
+      "ncoQueueAttempt": 0,
+      "ncoQueueAttemptAgentId": "openclaw",
+      "attemptedAgents": [
+        "openclaw"
+      ],
+      "ncoQueueOwnerInstanceId": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+      "ncoQueueOwnerEpoch": 1,
+      "ncoQueueOwnerAttempt": 0,
+      "ncoQueueAttemptClaimed": 0,
+      "ncoQueueAttemptFinished": 0,
+      "verificationStatus": "approved",
+      "verificationAuditQueuedAt": "2026-08-07T18:28:49.388Z",
+      "verificationAuditDispatchStatus": "queued",
+      "verificationReceiptId": "vrcpt_d78ae382-37cf-418e-b0d1-1dda7e56d2d9",
+      "verificationApprovedAt": "2026-08-07T18:30:09.116Z"
+    }
+  }
+}

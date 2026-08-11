@@ -1,0 +1,148 @@
+{
+  "subject": {
+    "id": "task_1hm5ZqJUz3nEiUau",
+    "status": "reviewing",
+    "hasResponse": true,
+    "httpStatus": "200"
+  },
+  "directive": {
+    "id": "vdir_6a2df098-8ddf-4e09-ac40-454a5bfca70b",
+    "status": "dispatched",
+    "task_id": "task_J-hIn4lDn5xKt9F3",
+    "work_report_id": "completion_audit_task_1hm5ZqJUz3nEiUau",
+    "subject_task_id": "task_1hm5ZqJUz3nEiUau",
+    "type": "audit_required",
+    "dispatched_at": "2026-08-07T18:25:23.849Z",
+    "attempt_count": 11,
+    "last_error": null
+  },
+  "dispatchWorkerRow": {
+    "id": "task_J-hIn4lDn5xKt9F3",
+    "status": "running",
+    "error": null,
+    "created_at": "2026-08-07 18:25:23",
+    "updated_at": "2026-08-07 18:30:04"
+  },
+  "workReport": {
+    "id": "wr_ALacxUI8m55QMxcv",
+    "status": "missed",
+    "report_date": "2026-08-07",
+    "team_id": "team_web-scrape-01-intake-strategy",
+    "source_task_id": null,
+    "has_body": 0
+  },
+  "taskCounts7d": {
+    "total": 172,
+    "completed": 54,
+    "failedish": 110,
+    "reviewing": 4,
+    "progressing": 1
+  },
+  "wrCounts7d": {
+    "total": 8,
+    "submitted": 4,
+    "late": 2,
+    "missed": 2,
+    "pending": 0
+  },
+  "axRunsSubject": [],
+  "openLoopsTeam": 0,
+  "openLoopsSubject": 0,
+  "teamRunsRecent": [
+    {
+      "id": "vrun_d41ee837-7300-4219-8846-32607298f1d4",
+      "status": "approved",
+      "passed_institutions": 6,
+      "task_id": "task_sAJ9k46S157mdF6m",
+      "actor_id": "claude-code-audit",
+      "created_at": "2026-08-07T16:12:01.404Z"
+    },
+    {
+      "id": "vrun_21b58131-f51c-47ef-9c1c-4d7bd18c24c5",
+      "status": "approved",
+      "passed_institutions": 6,
+      "task_id": "task_3GG0peB1ApmhhfZG",
+      "actor_id": "claude-code",
+      "created_at": "2026-08-07T14:38:28.876Z"
+    },
+    {
+      "id": "vrun_55626d95-332e-484d-8e3d-454dc0ceb7c0",
+      "status": "approved",
+      "passed_institutions": 6,
+      "task_id": "task_E6W1zK5hTFybDmLJ",
+      "actor_id": "claude-code",
+      "created_at": "2026-08-07T00:03:20.179Z"
+    },
+    {
+      "id": "vrun_5e06ce02-1862-4baf-ab58-b5909e2c94a6",
+      "status": "approved",
+      "passed_institutions": 6,
+      "task_id": "task_8WEV06928Cy7IXvS",
+      "actor_id": "claude-code",
+      "created_at": "2026-08-06T14:20:32.576Z"
+    },
+    {
+      "id": "vrun_1936d865-b4b7-446f-9da4-1ab6fdf8b654",
+      "status": "approved",
+      "passed_institutions": 6,
+      "task_id": "task_-8_B9xYUMqfegTrU",
+      "actor_id": "claude-code-audit",
+      "created_at": "2026-08-06T07:40:15.579Z"
+    }
+  ],
+  "duplicateDispatches": [],
+  "dossierFieldsPresent": {
+    "hasUrl": false,
+    "hasShaOrVersion": true
+  },
+  "executions": [
+    {
+      "name": "sqlite3 nco subject task (live path)",
+      "exitCode": 0,
+      "durationMs": 8,
+      "commandHash": "2d05e1d0aa201b9fec64d37541bdc2aac299236e34a0b58ed0968255eabc8beb",
+      "outputHash": "d5771188fd855b14d261c1ea3bef85d4af470dbe8cd3767036f227983aede016",
+      "outputBytes": 11
+    },
+    {
+      "name": "sqlite3 nco work_report (live path)",
+      "exitCode": 0,
+      "durationMs": 6,
+      "commandHash": "d6b899e9037bed8da4f137a94a61164e562bd5a160df93dc080a79a82fbddfeb",
+      "outputHash": "41743289d168b1d3cdc40473a4ef08810f8117e463329434b0ba586041f558b2",
+      "outputBytes": 20
+    },
+    {
+      "name": "sqlite3 ax directive (live path)",
+      "exitCode": 0,
+      "durationMs": 5,
+      "commandHash": "53fc49d510778b75238bab812ebe2fb0be9ba95b1e70987e834b1dccc1b621c5",
+      "outputHash": "1a5f98f2cce4707fbdf0aa35f61d094ecb79946a243d9f6fb6cb814c7549145f",
+      "outputBytes": 57
+    },
+    {
+      "name": "sqlite3 ax open_loops (live path)",
+      "exitCode": 0,
+      "durationMs": 4,
+      "commandHash": "261f45c8f857fe6996faf6e9db5aba7b9a9e9438087115d0c94231ba96451731",
+      "outputHash": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "outputBytes": 2
+    },
+    {
+      "name": "curl nco subject task",
+      "exitCode": 0,
+      "durationMs": 8,
+      "commandHash": "fb66e2849c05928c717f5a1262dcdc1d406d4a363e32d6d88030ee01c5f35341",
+      "outputHash": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf",
+      "outputBytes": 3
+    },
+    {
+      "name": "curl ax oversight",
+      "exitCode": 0,
+      "durationMs": 11,
+      "commandHash": "36ddb25003e0578f14ea3092a79e38114e69acd8020f6ac888073eaa40a41549",
+      "outputHash": "e04014d4e41c8aa854e1a54f5fbcbe8c69e6e7252647fc5885d3c8c6ef46981b",
+      "outputBytes": 12495
+    }
+  ]
+}

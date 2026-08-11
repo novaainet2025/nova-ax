@@ -1,0 +1,118 @@
+{
+  "meta": {
+    "artifactSha": "de57fdb6afbd8a5867e2e95905e433a03dad08e703108b08e2bd2854da46183d",
+    "exitCode": 0,
+    "durationMs": 171,
+    "totals": {
+      "assertions": 10,
+      "assertionsUnadjudicated": 0,
+      "assertionsUpheld": 5,
+      "assertionsContradicted": 5,
+      "requirements": 5,
+      "requirementsUnadjudicated": 0,
+      "requirementsViolated": 0,
+      "findings": 10,
+      "findingsUnrecorded": 0,
+      "openLoops": 1,
+      "loopsUnrecorded": 0
+    },
+    "contradictedAssertions": [
+      {
+        "id": "A6",
+        "verdict": "premise_refuted_linked_slot_still_missed"
+      },
+      {
+        "id": "A7",
+        "verdict": "premise_refuted_self_completion_quarantined"
+      },
+      {
+        "id": "A8",
+        "verdict": "premise_refuted_worker_is_this_audit_session"
+      },
+      {
+        "id": "A9",
+        "verdict": "contradicted"
+      },
+      {
+        "id": "A10",
+        "verdict": "premise_refuted_loops_belong_to_other_tasks_or_none_open"
+      }
+    ],
+    "requirementsViolated": [],
+    "openLoops": [
+      {
+        "id": "vloop_556a4fa1-adf5-4976-b63c-598023bf772c",
+        "taskId": "task_7XBvzS34BuAgfXsA",
+        "actor": "nova-ax-gov-evolution-learning-auditor"
+      }
+    ],
+    "liveTaskStatus": "reviewing",
+    "linkedWorkReportSubmitted": false
+  },
+  "scopeSync": {
+    "status": 200,
+    "body": {
+      "synced": 76,
+      "active": 76
+    }
+  },
+  "run": {
+    "httpStatus": 200,
+    "runId": "vrun_fae103d5-22ed-4266-8f0f-27600176a6ee",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "receiptId": "vrcpt_17de9a9c-b6cf-4e34-a507-4dec122eefc1",
+    "results": [
+      {
+        "institution": "inspection",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "validation",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "measurement",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "performance",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "optimization",
+        "passed": true,
+        "failures": []
+      },
+      {
+        "institution": "goal",
+        "passed": true,
+        "failures": []
+      }
+    ],
+    "remediationLoop": null
+  },
+  "ncoBinding": {
+    "httpStatus": 200,
+    "body": {
+      "ok": true,
+      "taskId": "task_Oia_oa_Bb0A3lDQV",
+      "status": "completed",
+      "verificationStatus": "approved",
+      "receiptId": "vrcpt_17de9a9c-b6cf-4e34-a507-4dec122eefc1"
+    }
+  },
+  "directConsumption": {
+    "skipped": "NCO gateway bound the receipt; direct consumption would 409"
+  },
+  "scope": {
+    "taskId": "task_Oia_oa_Bb0A3lDQV",
+    "companyId": "org_nco-evolution",
+    "teamId": "team_gov-evolution-learning",
+    "actorId": "nco-ax-gov-evolution-learning-completion-auditor"
+  }
+}

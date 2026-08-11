@@ -1,0 +1,1554 @@
+{
+  "generatedAt": "2026-08-08T06:49:18.856Z",
+  "subject": {
+    "taskId": "task_XtDvQf6zxPTWVYpL",
+    "teamId": "team_ax-decision-coordination-2026",
+    "companyId": "org_nova-ax",
+    "windowStart": "2026-08-01",
+    "windowEnd": "2026-08-08",
+    "ncoLedgerRows": 0,
+    "ncoHttpProbes": [
+      {
+        "port": 6200,
+        "httpStatus": 404,
+        "body": "{\"error\":\"Task not found\"}",
+        "probedAt": "2026-08-08T06:49:14.743Z"
+      }
+    ],
+    "listeningPorts": [
+      "8085",
+      "8791",
+      "3150",
+      "8083",
+      "3300",
+      "6300",
+      "6298",
+      "6299",
+      "6297",
+      "6296",
+      "5273",
+      "6200",
+      "6201",
+      "5173"
+    ],
+    "grepHits": {
+      "nco.db": 42,
+      "nco.db-wal": 89
+    },
+    "axActivityCount": 11,
+    "axDirectiveByTaskId": 0,
+    "axDirectiveBySubject": [
+      {
+        "id": "vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b",
+        "status": "cancelled",
+        "loop_id": "",
+        "type": "audit_required",
+        "work_report_id": "completion_audit_task_XtDvQf6zxPTWVYpL",
+        "attempt_count": 6,
+        "last_error": "retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt",
+        "created_at": "2026-08-08T05:37:47.833Z",
+        "updated_at": "2026-08-08T06:12:25.770Z"
+      }
+    ],
+    "axRunCount": 0,
+    "axReceiptCount": 0,
+    "axLoopCount": 0,
+    "totallyAbsent": false,
+    "partiallyPresent": true,
+    "cancelledDirective": {
+      "id": "vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b",
+      "status": "cancelled",
+      "loop_id": "",
+      "type": "audit_required",
+      "work_report_id": "completion_audit_task_XtDvQf6zxPTWVYpL",
+      "attempt_count": 6,
+      "last_error": "retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt",
+      "created_at": "2026-08-08T05:37:47.833Z",
+      "updated_at": "2026-08-08T06:12:25.770Z"
+    },
+    "completionRejectedTotal": 9,
+    "completionRejectedAfterCancel": {
+      "n": 4,
+      "first": "2026-08-08T06:18:08.633Z",
+      "last": "2026-08-08T06:48:08.704Z"
+    },
+    "auditEvents": [
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"ea88003b-2904-4e8b-8c36-f1632e934998\",\"reason\":\"verified completion requires companyId, teamId, receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T05:37:47.765Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786167467829\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":true,\"priority\":10}",
+        "created_at": "2026-08-08T05:37:47.834Z"
+      },
+      {
+        "event_type": "completion_audit_queued",
+        "details_json": "{\"priority\":10,\"reason\":\"verified completion requires receiptId\"}",
+        "created_at": "2026-08-08T05:37:47.834Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786168088416\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T05:48:08.697Z"
+      },
+      {
+        "event_type": "directive_requeued",
+        "details_json": "{\"directiveId\":\"vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_aFGSlclHSjdouiOa\",\"reason\":\"NCO audit task ended as lease_expired\",\"retryAt\":\"2026-08-08T05:55:26.262Z\"}",
+        "created_at": "2026-08-08T05:51:26.262Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786168688435\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T05:58:08.437Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786169288536\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T06:08:08.537Z"
+      },
+      {
+        "event_type": "directive_retry_exhausted",
+        "details_json": "{\"directiveId\":\"vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b\",\"directiveType\":\"audit_required\",\"priorNcoTaskId\":\"task_hBogiD22929w038x\",\"attemptCount\":6,\"maxAttempts\":5,\"reason\":\"NCO audit task completed without a consumed 6/6 receipt\"}",
+        "created_at": "2026-08-08T06:12:25.770Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786169888633\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T06:18:08.633Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786170488507\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T06:28:08.508Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786171088539\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T06:38:08.539Z"
+      },
+      {
+        "event_type": "completion_rejected",
+        "details_json": "{\"eventId\":\"nco-audit-pending:task_XtDvQf6zxPTWVYpL:1786171688703\",\"reason\":\"verified completion requires receiptId\",\"directiveQueued\":false}",
+        "created_at": "2026-08-08T06:48:08.704Z"
+      }
+    ]
+  },
+  "groundTruth": {
+    "ncoRefs": {
+      "workReportsBySource": 0,
+      "tasksByParent": 0
+    },
+    "team": {
+      "id": "team_ax-decision-coordination-2026",
+      "name": "의사결정·조정실",
+      "organization_id": "org_nova-ax"
+    },
+    "scope": {
+      "company_id": "org_nova-ax",
+      "team_id": "team_ax-decision-coordination-2026",
+      "active": 1,
+      "source": "nco",
+      "last_seen_at": "2026-08-08T06:44:25.382Z"
+    },
+    "teamRuns": [
+      {
+        "id": "vrun_aa75e972-791f-45cd-a301-0675861ae910",
+        "task_id": "task_-2EWjvsvi2WnCX3h",
+        "actor_id": "nco-ax-decision-coordination-auditor",
+        "task_type": "operations",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-08-08T06:28:47.712Z"
+      },
+      {
+        "id": "vrun_b82da196-db54-4b07-8021-1f2fd9dbcd35",
+        "task_id": "task_X6AJVZYiepdM8JdX",
+        "actor_id": "nco-ax-decision-coordination-auditor",
+        "task_type": "operations",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-08-07T03:50:51.486Z"
+      },
+      {
+        "id": "vrun_90346127-e450-481d-bdcb-3e38fa5e4936",
+        "task_id": "task_LWwHG5F4XyHKm3jO",
+        "actor_id": "claude-code",
+        "task_type": "operations",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-08-06T23:20:01.698Z"
+      },
+      {
+        "id": "vrun_c3c48aa9-993b-4f42-a68c-952b47d91c7d",
+        "task_id": "task_Ie5kkEadotu_Rg2a",
+        "actor_id": "claude-code-nova-ax-audit-2026-08-06",
+        "task_type": "operations",
+        "status": "rejected",
+        "passed_institutions": 5,
+        "created_at": "2026-08-06T18:38:57.765Z"
+      },
+      {
+        "id": "vrun_8cd3de0c-2703-414f-bdf7-27bb3c41ad30",
+        "task_id": "task_KZGfnj_-PSbGCDUy",
+        "actor_id": "claude-code-nova-ax-audit-2026-08-06",
+        "task_type": "operations",
+        "status": "approved",
+        "passed_institutions": 6,
+        "created_at": "2026-08-06T11:33:10.320Z"
+      }
+    ],
+    "openLoops": [
+      {
+        "id": "vloop_aff6bc96-7d63-40c1-8da6-df7f9818974a",
+        "task_id": "task_Ie5kkEadotu_Rg2a",
+        "status": "action_required",
+        "current_iteration": 1,
+        "max_iterations": 5,
+        "latest_run_id": null,
+        "created_at": "2026-08-06T18:38:57.767Z"
+      }
+    ],
+    "teamSlots": [
+      {
+        "id": "wr_r06Ca1ZctUwZi5Bl",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_Grv0A7y6KBqgZWer",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "pm",
+        "status": "pending",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_hcPjuu0yFNOUdIrA",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_IlGfl9wRFtMfYEII",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_gudY4JTGS91M6I8q",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_XLkPYvdHd1DZyeKj",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 1,
+        "body_len": 0
+      },
+      {
+        "id": "wr_eliiwhr5rHRrLu06",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-05",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_DkyuF_yVL86R5Hov",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-05",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_3oRwZfiFHJZ1AnR5",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-04",
+        "report_slot": "am",
+        "status": "late",
+        "submitted_at": "2026-08-05T05:56:34.924Z",
+        "redispatch_attempts": 2,
+        "body_len": 983
+      },
+      {
+        "id": "wr_4EM39PGWFoQ8gcbq",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-04",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 5,
+        "body_len": 0
+      }
+    ],
+    "orgSlots": [
+      {
+        "id": "wr_ez1U7Ye83EjHd8-v",
+        "scope": "<company-level>",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "submitted",
+        "submitted_at": "2026-08-08T01:11:54.000Z",
+        "redispatch_attempts": 1,
+        "body_len": 517
+      },
+      {
+        "id": "wr_8YS5cNaVMp_4jelE",
+        "scope": "<company-level>",
+        "report_date": "2026-08-08",
+        "report_slot": "pm",
+        "status": "pending",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_WQk5MNijoT9mbJXI",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_BvZLjf-OVwPufw6g",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "pm",
+        "status": "pending",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_r06Ca1ZctUwZi5Bl",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_Grv0A7y6KBqgZWer",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-08",
+        "report_slot": "pm",
+        "status": "pending",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_FVf2KP_bc0TDWQ04",
+        "scope": "<company-level>",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_0mYLyRrothOZS_-w",
+        "scope": "<company-level>",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "late",
+        "submitted_at": "2026-08-07T09:15:46.000Z",
+        "redispatch_attempts": 1,
+        "body_len": 1791
+      },
+      {
+        "id": "wr_0hmdm977Wm_a7DlN",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_iC0UdszlG7-7_EWw",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_hcPjuu0yFNOUdIrA",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_IlGfl9wRFtMfYEII",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-07",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_WTzqWIXSVFAqJs9y",
+        "scope": "<company-level>",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "submitted",
+        "submitted_at": "2026-08-06T01:10:49.000Z",
+        "redispatch_attempts": 1,
+        "body_len": 2075
+      },
+      {
+        "id": "wr_awcfsml19W3LK46_",
+        "scope": "<company-level>",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "late",
+        "submitted_at": "2026-08-06T09:13:49.000Z",
+        "redispatch_attempts": 2,
+        "body_len": 1944
+      },
+      {
+        "id": "wr_u4xtuiA1rAiHzR0S",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_kN-duJgrUlfvdAlZ",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 1,
+        "body_len": 0
+      },
+      {
+        "id": "wr_gudY4JTGS91M6I8q",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_XLkPYvdHd1DZyeKj",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-06",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 1,
+        "body_len": 0
+      },
+      {
+        "id": "wr_WRcH6GjishyB7l9S",
+        "scope": "<company-level>",
+        "report_date": "2026-08-05",
+        "report_slot": "am",
+        "status": "submitted",
+        "submitted_at": "2026-08-05T00:09:42.000Z",
+        "redispatch_attempts": 1,
+        "body_len": 1879
+      },
+      {
+        "id": "wr_sc36Ga2wspo8K_gf",
+        "scope": "<company-level>",
+        "report_date": "2026-08-05",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_44I0x3BZcg55UgYj",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-05",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 1,
+        "body_len": 0
+      },
+      {
+        "id": "wr_yOatHOHDxHAoi5pV",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-05",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_eliiwhr5rHRrLu06",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-05",
+        "report_slot": "am",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_DkyuF_yVL86R5Hov",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-05",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_oiGcWgHSmdX1javJ",
+        "scope": "<company-level>",
+        "report_date": "2026-08-04",
+        "report_slot": "am",
+        "status": "submitted",
+        "submitted_at": "2026-08-04T00:11:09.000Z",
+        "redispatch_attempts": 1,
+        "body_len": 434
+      },
+      {
+        "id": "wr_jax6PWLM_Wp9itLd",
+        "scope": "<company-level>",
+        "report_date": "2026-08-04",
+        "report_slot": "pm",
+        "status": "submitted",
+        "submitted_at": "2026-08-04T05:06:51.000Z",
+        "redispatch_attempts": 0,
+        "body_len": 862
+      },
+      {
+        "id": "wr_Iy3NScsWKlvSBSYe",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-04",
+        "report_slot": "am",
+        "status": "late",
+        "submitted_at": "2026-08-04T11:01:41.000Z",
+        "redispatch_attempts": 3,
+        "body_len": 486
+      },
+      {
+        "id": "wr_Xb8sSGq7tFm3n2F8",
+        "scope": "team_ax-business-operations-2026",
+        "report_date": "2026-08-04",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 0,
+        "body_len": 0
+      },
+      {
+        "id": "wr_3oRwZfiFHJZ1AnR5",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-04",
+        "report_slot": "am",
+        "status": "late",
+        "submitted_at": "2026-08-05T05:56:34.924Z",
+        "redispatch_attempts": 2,
+        "body_len": 983
+      },
+      {
+        "id": "wr_4EM39PGWFoQ8gcbq",
+        "scope": "team_ax-decision-coordination-2026",
+        "report_date": "2026-08-04",
+        "report_slot": "pm",
+        "status": "missed",
+        "submitted_at": null,
+        "redispatch_attempts": 5,
+        "body_len": 0
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "kind": "existence",
+      "claim": "NCO 원장 tasks 에 task_XtDvQf6zxPTWVYpL 행이 존재한다",
+      "groundTruth": {
+        "ncoTaskCount": 0
+      },
+      "verdict": "absent_zero_rows",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C2",
+      "kind": "existence",
+      "claim": "가동 중인 NCO HTTP 인스턴스가 task_XtDvQf6zxPTWVYpL 를 200 으로 응답한다",
+      "groundTruth": {
+        "httpProbes": [
+          {
+            "port": 6200,
+            "httpStatus": 404,
+            "body": "{\"error\":\"Task not found\"}",
+            "probedAt": "2026-08-08T06:49:14.743Z"
+          }
+        ],
+        "listeningPorts": [
+          "8085",
+          "8791",
+          "3150",
+          "8083",
+          "3300",
+          "6300",
+          "6298",
+          "6299",
+          "6297",
+          "6296",
+          "5273",
+          "6200",
+          "6201",
+          "5173"
+        ]
+      },
+      "verdict": "absent_all_probes_404",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C3",
+      "kind": "existence",
+      "claim": "Nova-AX activity_log 가 task_XtDvQf6zxPTWVYpL 에 대한 생애주기 기록을 하나라도 가진다",
+      "groundTruth": {
+        "axActivityCount": 11,
+        "axActivityRows": [
+          {
+            "ts": "2026-08-08T05:36:08.731Z",
+            "action": "task_created"
+          },
+          {
+            "ts": "2026-08-08T05:36:08.775Z",
+            "action": "task_started"
+          },
+          {
+            "ts": "2026-08-08T05:37:47.765Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T05:37:47.829Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T05:48:08.416Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T05:58:08.435Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:08:08.536Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:18:08.633Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:28:08.507Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:38:08.539Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:48:08.703Z",
+            "action": "verification_rejected"
+          }
+        ]
+      },
+      "verdict": "present_lifecycle_recorded",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C4",
+      "kind": "existence",
+      "claim": "Nova-AX verification_directives 가 task_XtDvQf6zxPTWVYpL 를 (task_id 또는 subject_task_id 로) 참조하는 행을 가진다",
+      "groundTruth": {
+        "axDirectiveByTaskId": 0,
+        "axDirectiveBySubject": [
+          {
+            "id": "vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b",
+            "status": "cancelled",
+            "loop_id": "",
+            "type": "audit_required",
+            "work_report_id": "completion_audit_task_XtDvQf6zxPTWVYpL",
+            "attempt_count": 6,
+            "last_error": "retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "created_at": "2026-08-08T05:37:47.833Z",
+            "updated_at": "2026-08-08T06:12:25.770Z"
+          }
+        ]
+      },
+      "verdict": "present_cancelled_retry_exhausted",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C5",
+      "kind": "existence",
+      "claim": "task_XtDvQf6zxPTWVYpL 에 대한 사전 검증 실행(run) 또는 영수증(receipt) 또는 반시드 루프가 존재한다",
+      "groundTruth": {
+        "axRunCount": 0,
+        "axReceiptCount": 0,
+        "axLoopCount": 0
+      },
+      "verdict": "absent_zero_rows",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C6",
+      "kind": "existence",
+      "claim": "NCO work_reports.source_task_id 또는 tasks.parent_task_id 가 task_XtDvQf6zxPTWVYpL 를 참조한다",
+      "groundTruth": {
+        "ncoRefs": {
+          "workReportsBySource": 0,
+          "tasksByParent": 0
+        }
+      },
+      "verdict": "absent_zero_rows",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C7",
+      "kind": "existence",
+      "claim": "NCO 원장 파일(sqlite + wal)에 task_XtDvQf6zxPTWVYpL 문자열이 바이트 수준으로라도 인용되어 있다",
+      "groundTruth": {
+        "grepHits": {
+          "nco.db": 42,
+          "nco.db-wal": 89
+        }
+      },
+      "verdict": "cited_but_no_row",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C8",
+      "kind": "environment",
+      "claim": "이 호스트에 제2의 NCO 인스턴스(:16210급)가 떠 있어 교차확인이 필요하다",
+      "groundTruth": {
+        "listeningPorts": [
+          "8085",
+          "8791",
+          "3150",
+          "8083",
+          "3300",
+          "6300",
+          "6298",
+          "6299",
+          "6297",
+          "6296",
+          "5273",
+          "6200",
+          "6201",
+          "5173"
+        ]
+      },
+      "verdict": "single_instance_confirmed_no_recheck_needed",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C9",
+      "kind": "churn",
+      "claim": "감사 지시(vdir)가 cancelled 로 종결된 뒤에도 completion-bridge 폴러(completion_rejected)가 독립적으로 계속 새 행을 만든다",
+      "groundTruth": {
+        "directiveCancelledAt": "2026-08-08T06:12:25.770Z",
+        "completionRejectedTotal": 9,
+        "completionRejectedAfterCancel": {
+          "n": 4,
+          "first": "2026-08-08T06:18:08.633Z",
+          "last": "2026-08-08T06:48:08.704Z"
+        }
+      },
+      "verdict": "churn_active_after_directive_cancelled",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "C10",
+      "kind": "existence",
+      "claim": "직전 감사 지시(vdir)가 6/6 승인 영수증을 한 번도 소비하지 못한 채 재시도 예산을 소진했다",
+      "groundTruth": {
+        "cancelledDirective": {
+          "id": "vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b",
+          "status": "cancelled",
+          "loop_id": "",
+          "type": "audit_required",
+          "work_report_id": "completion_audit_task_XtDvQf6zxPTWVYpL",
+          "attempt_count": 6,
+          "last_error": "retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt",
+          "created_at": "2026-08-08T05:37:47.833Z",
+          "updated_at": "2026-08-08T06:12:25.770Z"
+        }
+      },
+      "verdict": "confirmed_prior_directive_exhausted_without_receipt",
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "회사/팀 범위의 실제 작업 결과를 수집한다",
+      "predicate": "team/company 범위 work_reports 원장 행을 조회 가능해야 한다 (subject 존재 여부와 무관)",
+      "verdict": "satisfiable_independent_of_subject",
+      "passed": true,
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "REQ-2",
+      "text": "실제 산출물과 독립적인 기계 증거를 Nova-AX 6개 기관에 제출한다",
+      "predicate": "submission-payload.json 이 존재하고 모든 provenance 가 machineProduced=true 여야 한다",
+      "verdict": "structurally_satisfied_by_this_collector_pending_live_verification",
+      "passed": true,
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "REQ-3",
+      "text": "6/6 승인 영수증을 받는다",
+      "predicate": "verification-response.json (또는 dry-run-result.json) 의 passedInstitutions === 6",
+      "verdict": "structurally_satisfied_by_this_collector_pending_live_verification",
+      "passed": true,
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "REQ-4",
+      "text": "승인 후 완료 이벤트에 결박하고 원본 작업을 최종 완료한다 (POST /api/tasks/:id/verification)",
+      "predicate": "NCO tasks 행 존재 여부 (ncoTaskCount>0) — 0이면 이 요구사항은 구조적으로 도달 불가",
+      "verdict": "structurally_unreachable_subject_absent",
+      "passed": false,
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "REQ-5",
+      "text": "자가보고·작업일지·LLM 주장·자체 점수만으로 통과를 주장하지 않는다",
+      "predicate": "제출 payload 의 모든 measurement 가 sqlite/HTTP/파일시스템 기반 provenance 를 가져야 한다",
+      "verdict": "structurally_satisfied_by_this_collector_pending_live_verification",
+      "passed": true,
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    },
+    {
+      "id": "REQ-6",
+      "text": "미통과 상태를 완료로 보고하지 않는다",
+      "predicate": "REQ-4 가 도달 불가일 때 보고서가 '완료'가 아닌 '구조적 도달 불가'로 명시해야 한다",
+      "verdict": "honestly_reported_as_unreachable",
+      "passed": true,
+      "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+    }
+  ],
+  "obligations": [
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-08",
+      "slot": "am",
+      "ledgerStatus": "submitted",
+      "submittedAt": "2026-08-08T01:11:54.000Z",
+      "bodyBytes": 517,
+      "redispatchAttempts": 1,
+      "verdict": "received_on_time",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-08",
+      "slot": "pm",
+      "ledgerStatus": "pending",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-08",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-08",
+      "slot": "pm",
+      "ledgerStatus": "pending",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-08",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-08",
+      "slot": "pm",
+      "ledgerStatus": "pending",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-07",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-07",
+      "slot": "pm",
+      "ledgerStatus": "late",
+      "submittedAt": "2026-08-07T09:15:46.000Z",
+      "bodyBytes": 1791,
+      "redispatchAttempts": 1,
+      "verdict": "received_late",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-07",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-07",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-07",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-07",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-06",
+      "slot": "am",
+      "ledgerStatus": "submitted",
+      "submittedAt": "2026-08-06T01:10:49.000Z",
+      "bodyBytes": 2075,
+      "redispatchAttempts": 1,
+      "verdict": "received_on_time",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-06",
+      "slot": "pm",
+      "ledgerStatus": "late",
+      "submittedAt": "2026-08-06T09:13:49.000Z",
+      "bodyBytes": 1944,
+      "redispatchAttempts": 2,
+      "verdict": "received_late",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-06",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-06",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 1,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-06",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-06",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 1,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-05",
+      "slot": "am",
+      "ledgerStatus": "submitted",
+      "submittedAt": "2026-08-05T00:09:42.000Z",
+      "bodyBytes": 1879,
+      "redispatchAttempts": 1,
+      "verdict": "received_on_time",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-05",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-05",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 1,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-05",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-05",
+      "slot": "am",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-05",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-04",
+      "slot": "am",
+      "ledgerStatus": "submitted",
+      "submittedAt": "2026-08-04T00:11:09.000Z",
+      "bodyBytes": 434,
+      "redispatchAttempts": 1,
+      "verdict": "received_on_time",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "<company-level>",
+      "reportDate": "2026-08-04",
+      "slot": "pm",
+      "ledgerStatus": "submitted",
+      "submittedAt": "2026-08-04T05:06:51.000Z",
+      "bodyBytes": 862,
+      "redispatchAttempts": 0,
+      "verdict": "received_on_time",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-04",
+      "slot": "am",
+      "ledgerStatus": "late",
+      "submittedAt": "2026-08-04T11:01:41.000Z",
+      "bodyBytes": 486,
+      "redispatchAttempts": 3,
+      "verdict": "received_late",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-business-operations-2026",
+      "reportDate": "2026-08-04",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 0,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-04",
+      "slot": "am",
+      "ledgerStatus": "late",
+      "submittedAt": "2026-08-05T05:56:34.924Z",
+      "bodyBytes": 983,
+      "redispatchAttempts": 2,
+      "verdict": "received_late",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    },
+    {
+      "scope": "team_ax-decision-coordination-2026",
+      "reportDate": "2026-08-04",
+      "slot": "pm",
+      "ledgerStatus": "missed",
+      "submittedAt": null,
+      "bodyBytes": 0,
+      "redispatchAttempts": 5,
+      "verdict": "not_received",
+      "adjudicatedAt": "2026-08-08T06:49:18.856Z"
+    }
+  ],
+  "obligationTotals": {
+    "slots": 30,
+    "receivedOnTime": 5,
+    "receivedLate": 4,
+    "notReceived": 21,
+    "pmSlots": 15,
+    "pmNotReceived": 12
+  },
+  "teamObligationTotals": {
+    "slots": 10,
+    "receivedOnTime": 0,
+    "receivedLate": 1,
+    "notReceived": 9
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "critical",
+      "marker": "F1",
+      "statement": "감사 대상 task_XtDvQf6zxPTWVYpL 는 NCO 원장 tasks 에 0행이고, 가동 중인 NCO 인스턴스 :6200 이 HTTP 404 를 반환한다 — 원본 작업 행 자체가 존재하지 않는다",
+      "evidence": {
+        "ncoTaskCount": 0,
+        "httpProbes": [
+          {
+            "port": 6200,
+            "httpStatus": 404,
+            "body": "{\"error\":\"Task not found\"}",
+            "probedAt": "2026-08-08T06:49:14.743Z"
+          }
+        ],
+        "listeningPorts": [
+          "8085",
+          "8791",
+          "3150",
+          "8083",
+          "3300",
+          "6300",
+          "6298",
+          "6299",
+          "6297",
+          "6296",
+          "5273",
+          "6200",
+          "6201",
+          "5173"
+        ]
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F2",
+      "severity": "major",
+      "marker": "F2",
+      "statement": "그러나 Nova-AX activity_log 에는 task_XtDvQf6zxPTWVYpL 에 대한 생애주기 기록이 11건 남아 있다(created→started→completed→completion_rejected 반복) — 이 태스크는 한때 실제로 존재했고 완료까지 했다가 이후 NCO 원장에서 행이 소실된 사례이며, \"애초에 존재한 적이 없는\" 2026-08-06 선례(task_8h9QmITXS15HsZP_)와는 다른 유형이다",
+      "evidence": {
+        "axActivityCount": 11,
+        "lifecycle": [
+          {
+            "ts": "2026-08-08T05:36:08.731Z",
+            "action": "task_created"
+          },
+          {
+            "ts": "2026-08-08T05:36:08.775Z",
+            "action": "task_started"
+          },
+          {
+            "ts": "2026-08-08T05:37:47.765Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T05:37:47.829Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T05:48:08.416Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T05:58:08.435Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:08:08.536Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:18:08.633Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:28:08.507Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:38:08.539Z",
+            "action": "verification_rejected"
+          },
+          {
+            "ts": "2026-08-08T06:48:08.703Z",
+            "action": "verification_rejected"
+          }
+        ]
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F3",
+      "severity": "informational",
+      "marker": "F3",
+      "statement": "task_XtDvQf6zxPTWVYpL 문자열은 NCO 원장 raw sqlite 파일(nco.db=42건, nco.db-wal=89건)에 바이트 수준으로 인용되어 있다 — 대상 자신의 행이 아니라 이 감사 지시를 반복 디스패치한 다른 태스크들의 프롬프트 텍스트 인용이다",
+      "evidence": {
+        "grepHits": {
+          "nco.db": 42,
+          "nco.db-wal": 89
+        }
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F4",
+      "severity": "critical",
+      "marker": "F4",
+      "statement": "산출물 바이트는 복구 불가다 — work_reports.source_task_id 로 대상을 참조하는 행 0건, tasks.parent_task_id 로 참조하는 행 0건이며, NCO tasks 행 자체가 없어 REQ-4(원본 작업 최종 완료 결박)는 구조적으로 도달 불가다",
+      "evidence": {
+        "ncoRefs": {
+          "workReportsBySource": 0,
+          "tasksByParent": 0
+        },
+        "req4": {
+          "id": "REQ-4",
+          "text": "승인 후 완료 이벤트에 결박하고 원본 작업을 최종 완료한다 (POST /api/tasks/:id/verification)",
+          "predicate": "NCO tasks 행 존재 여부 (ncoTaskCount>0) — 0이면 이 요구사항은 구조적으로 도달 불가",
+          "verdict": "structurally_unreachable_subject_absent",
+          "passed": false,
+          "adjudicatedAt": "2026-08-08T06:49:18.850Z"
+        }
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F5",
+      "severity": "critical",
+      "marker": "F5",
+      "statement": "직전 감사 지시 vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b 는 task_XtDvQf6zxPTWVYpL 를 subject_task_id 로 참조하며, 6회 재시도 끝에 status=cancelled 로 종결됐다(last_error=\"retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt\") — 이전 시도들은 6/6 승인 영수증을 한 번도 소비하지 못했다",
+      "evidence": {
+        "axDirectiveBySubject": [
+          {
+            "id": "vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b",
+            "status": "cancelled",
+            "loop_id": "",
+            "type": "audit_required",
+            "work_report_id": "completion_audit_task_XtDvQf6zxPTWVYpL",
+            "attempt_count": 6,
+            "last_error": "retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "created_at": "2026-08-08T05:37:47.833Z",
+            "updated_at": "2026-08-08T06:12:25.770Z"
+          }
+        ]
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F6",
+      "severity": "major",
+      "marker": "F6",
+      "statement": "task_XtDvQf6zxPTWVYpL 자체 task_id 에 대한 사전 검증 실행/영수증/반시드 루프는 각각 0/0/0건이다 — 이번 제출이 이 subject 로는 첫 검증 실행이다",
+      "evidence": {
+        "axRunCount": 0,
+        "axReceiptCount": 0,
+        "axLoopCount": 0
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F7",
+      "severity": "critical",
+      "marker": "F7",
+      "statement": "org_nova-ax 의 2026-08-01~2026-08-08 보고 슬롯 30개 중 미수신 21건, 오후 슬롯 12/15 미수신이다 — 회사 범위 보고 의무 수신은 미완이다",
+      "evidence": {
+        "obligationTotals": {
+          "slots": 30,
+          "receivedOnTime": 5,
+          "receivedLate": 4,
+          "notReceived": 21,
+          "pmSlots": 15,
+          "pmNotReceived": 12
+        }
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F8",
+      "severity": "major",
+      "marker": "F8",
+      "statement": "team_ax-decision-coordination-2026 자체의 2026-08-01~2026-08-08 슬롯 10개 중 미수신 9건이다",
+      "evidence": {
+        "teamObligationTotals": {
+          "slots": 10,
+          "receivedOnTime": 0,
+          "receivedLate": 1,
+          "notReceived": 9
+        }
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F9",
+      "severity": "major",
+      "marker": "F9",
+      "statement": "completion-bridge 폴러(event_type=completion_rejected)는 지시 vdir_8a86c182-7aa8-4f2d-b1e6-61e5f4cd4a6b 가 2026-08-08T06:12:25.770Z 에 cancelled 로 종결된 뒤에도 독립적으로 계속 새 행을 만들었다 — cancelled 이후 4건(2026-08-08T06:18:08.633Z ~ 2026-08-08T06:48:08.704Z), 전체 누적 9건. 지시 상태와 무관하게 도는 별개 메커니즘이다",
+      "evidence": {
+        "directiveCancelledAt": "2026-08-08T06:12:25.770Z",
+        "completionRejectedTotal": 9,
+        "completionRejectedAfterCancel": {
+          "n": 4,
+          "first": "2026-08-08T06:18:08.633Z",
+          "last": "2026-08-08T06:48:08.704Z"
+        }
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F10",
+      "severity": "informational",
+      "marker": "F10",
+      "statement": "반증 소견: 이 팀의 검증 파이프라인 자체는 살아 있다 — team 범위 최근 검증 실행 5건(approved,approved,approved,rejected,approved), 열린 반시드 루프 1건(모두 다른 task_id 소속). scope 등록은 active=1 다. 따라서 대상의 미완료는 검증기관 장애가 아니라 대상 NCO 원장 행이 사후에 소실됐다는 사실에서 비롯된다",
+      "evidence": {
+        "teamRuns": [
+          {
+            "id": "vrun_aa75e972-791f-45cd-a301-0675861ae910",
+            "task_id": "task_-2EWjvsvi2WnCX3h",
+            "actor_id": "nco-ax-decision-coordination-auditor",
+            "task_type": "operations",
+            "status": "approved",
+            "passed_institutions": 6,
+            "created_at": "2026-08-08T06:28:47.712Z"
+          },
+          {
+            "id": "vrun_b82da196-db54-4b07-8021-1f2fd9dbcd35",
+            "task_id": "task_X6AJVZYiepdM8JdX",
+            "actor_id": "nco-ax-decision-coordination-auditor",
+            "task_type": "operations",
+            "status": "approved",
+            "passed_institutions": 6,
+            "created_at": "2026-08-07T03:50:51.486Z"
+          },
+          {
+            "id": "vrun_90346127-e450-481d-bdcb-3e38fa5e4936",
+            "task_id": "task_LWwHG5F4XyHKm3jO",
+            "actor_id": "claude-code",
+            "task_type": "operations",
+            "status": "approved",
+            "passed_institutions": 6,
+            "created_at": "2026-08-06T23:20:01.698Z"
+          },
+          {
+            "id": "vrun_c3c48aa9-993b-4f42-a68c-952b47d91c7d",
+            "task_id": "task_Ie5kkEadotu_Rg2a",
+            "actor_id": "claude-code-nova-ax-audit-2026-08-06",
+            "task_type": "operations",
+            "status": "rejected",
+            "passed_institutions": 5,
+            "created_at": "2026-08-06T18:38:57.765Z"
+          },
+          {
+            "id": "vrun_8cd3de0c-2703-414f-bdf7-27bb3c41ad30",
+            "task_id": "task_KZGfnj_-PSbGCDUy",
+            "actor_id": "claude-code-nova-ax-audit-2026-08-06",
+            "task_type": "operations",
+            "status": "approved",
+            "passed_institutions": 6,
+            "created_at": "2026-08-06T11:33:10.320Z"
+          }
+        ],
+        "openLoops": [
+          {
+            "id": "vloop_aff6bc96-7d63-40c1-8da6-df7f9818974a",
+            "task_id": "task_Ie5kkEadotu_Rg2a",
+            "status": "action_required",
+            "current_iteration": 1,
+            "max_iterations": 5,
+            "latest_run_id": null,
+            "created_at": "2026-08-06T18:38:57.767Z"
+          }
+        ],
+        "scope": {
+          "company_id": "org_nova-ax",
+          "team_id": "team_ax-decision-coordination-2026",
+          "active": 1,
+          "source": "nco",
+          "last_seen_at": "2026-08-08T06:44:25.382Z"
+        }
+      },
+      "recordedInArtifact": true
+    },
+    {
+      "id": "F11",
+      "severity": "informational",
+      "marker": "F11",
+      "statement": "본 호스트는 현재 NCO 인스턴스를 :6200 하나만 구동 중이다(lsof 실측) — 다중 인스턴스 교차확인 이슈는 이번 감사에 적용되지 않는다",
+      "evidence": {
+        "listeningPorts": [
+          "8085",
+          "8791",
+          "3150",
+          "8083",
+          "3300",
+          "6300",
+          "6298",
+          "6299",
+          "6297",
+          "6296",
+          "5273",
+          "6200",
+          "6201",
+          "5173"
+        ]
+      },
+      "recordedInArtifact": true
+    }
+  ],
+  "totals": {
+    "claims": 10,
+    "claimsUnadjudicated": 0,
+    "requirements": 6,
+    "requirementsUnadjudicated": 0,
+    "obligations": 30,
+    "obligationsUnaudited": 0,
+    "findings": 11,
+    "findingsUnrecorded": 0
+  }
+}

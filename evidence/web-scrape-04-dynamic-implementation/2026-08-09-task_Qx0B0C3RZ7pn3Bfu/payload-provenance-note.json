@@ -1,0 +1,15 @@
+{
+  "note": "submission-payload.json was written by dry-run.mjs's honest branch, which calls buildSubmission({counterfactual:false}) and persists that call's output. submit.mjs calls buildSubmission() AGAIN for the live POST but does not persist that second call's request body -- only the response (submission-attempt.json, submit-log.json). buildSubmission() reads observedAt=new Date().toISOString() fresh on every call, and observedAt feeds optimization.evidenceHash and goalAttestation.provenance.evidenceHash. Those two hashes therefore differ between the stored file and the actual live request. All other fields (artifact hash, measurement/testRun evidence hashes) are deterministic from measurements.json and are identical across calls -- confirmed by diffing against the live run's own results_json.evidenceRefs below.",
+  "confirmedIdentical": {
+    "inspection": "90ee55180eed5326135808c6ae7836fe53b4a3cc114681ad84f4c810ec8a230c",
+    "validation": "90ee55180eed5326135808c6ae7836fe53b4a3cc114681ad84f4c810ec8a230c",
+    "measurement": "8522f4724ba16edb844d70bdaff81252421698ab63cd7e29d6133da57feeaa66",
+    "performance": ["6c2858f6d19f91157142e9ba6804ed3bccdbb564890fb3790e427b2e98042c45", "12fa7123186c2986e0d4dde9e678690d7efb84007b0de62adbaee60a400c7b7c"]
+  },
+  "confirmedDrifted": {
+    "optimization": { "storedInSubmissionPayloadJson": "ca51f30c5f887c9e2fa5a90493c5e79b8d0e287eadb7bb176377b2939985ce04", "actualLiveRunEvidenceRef": "48b75b1d06d4a69df997bb637aeaacefdfb958f2ebbff4550b22d1fdb985eeda" },
+    "goal": { "storedInSubmissionPayloadJsonGoalAttestationHash": "06439a3a4096b580b9fecdcadd078eab02a557ce996df82b498cca2f425fe021", "actualLiveRunEvidenceRefs": ["90ee55180eed5326135808c6ae7836fe53b4a3cc114681ad84f4c810ec8a230c", "8522f4724ba16edb844d70bdaff81252421698ab63cd7e29d6133da57feeaa66", "6c2858f6d19f91157142e9ba6804ed3bccdbb564890fb3790e427b2e98042c45", "12fa7123186c2986e0d4dde9e678690d7efb84007b0de62adbaee60a400c7b7c", "48b75b1d06d4a69df997bb637aeaacefdfb958f2ebbff4550b22d1fdb985eeda", "e9c110161015905b8272a368ccff3b8207118b026cb202372ee732e21f552272"] }
+  },
+  "conclusion": "The live run's own institution verdicts (results_json in verification_runs, queried directly via SQLite) are the ground truth for what was actually judged 6/6 approved -- not submission-payload.json, which is a dry-run snapshot with drifted observedAt-derived hashes on 2 of 6 institutions. No re-submission was performed to 'fix' this file, per the never-rerun-submit lesson; this note discloses the drift instead.",
+  "recordedBy": "claude-code-nova-ax-audit-2026-08-09-task-qx0b"
+}
