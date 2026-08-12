@@ -71,3 +71,14 @@ The team's most recent work-report slot (AM, due 09:00 UTC) was **submitted** (5
 ## Verdict
 
 6/6 approved, receipt issued and consumed via `task_complete`, NCO subject task `completed`/`verificationStatus=approved`, no open verification loop, team work-report obligation met for its latest due slot. Directive `vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7` remains `status=dispatched` at report time (attempt_count=3, static across two checks) — its closure is not asserted, only the subject-task bind is.
+
+## Addendum — directive re-dispatch attempt 4 (2026-08-12T13:46:42Z recheck)
+
+The predicted-but-unconfirmed risk in the prior section became observed fact: the same directive re-dispatched a **new** worker task (`task_rohwyxqZGoS1Q6Ux`, this attempt) at `2026-08-12T13:45:43.342Z`, `attempt_count` advancing `3→4`, immediately after the *previous* worker task (`task_55C4zlAa8B-eOINE`) reached NCO `status=completed` at `13:41:41`. The subject task's own state did not move at all in that window — full detail in `directive-status-recheck-attempt4.json`:
+
+- Subject `task_RqrXgFUm-ufRKUMb`: still `status=completed`, `verificationStatus=approved`, same `verificationReceiptId`/`verificationApprovedAt` as originally recorded (T1, re-read live at `:6200` a second time, 40 minutes after the original bind — no drift).
+- `verification_runs` for this subject: still exactly **1** row (`vrun_061cca75-...`, 6/6). No second run was created.
+- `verification_loops` for this subject: still no row.
+- Team's latest work-report slot: unchanged (`wr_AkNjb-...`, submitted).
+
+This confirms, with reproduction evidence rather than inference, that the churn is caused entirely by the requeue poller watching the *worker* task's lifecycle instead of the *subject* task's — the directive keeps re-dispatching fresh audit sessions against an already-closed subject. Per project memory (`ax_duplicate_completion_replay_requeues_directive`, `ax_nco_worker_dispatch_replays_closed_subject`), this is not grounds to re-run the collect-and-submit script or mint a new receipt: doing so against an unchanged subject would fabricate a redundant verification event rather than reflect real work. This attempt therefore performs no new submission and reports the recheck only.

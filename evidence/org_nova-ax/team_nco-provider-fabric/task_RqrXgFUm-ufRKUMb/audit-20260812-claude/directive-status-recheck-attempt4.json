@@ -1,0 +1,44 @@
+{
+  "recheckedAt": "2026-08-12T13:46:42Z",
+  "purpose": "Re-verify subject state before acting on directive re-dispatch attempt 4; confirm no new submission is warranted.",
+  "directive": {
+    "id": "vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7",
+    "status": "dispatched",
+    "attempt_count": 4,
+    "dispatched_at": "2026-08-12T13:45:43.342Z",
+    "task_id_this_attempt": "task_rohwyxqZGoS1Q6Ux",
+    "task_id_prior_attempt": "task_55C4zlAa8B-eOINE",
+    "note": "attempt_count advanced 3->4 and a new worker task was spawned even though the subject bind (receipt vrcpt_f6c4c529-...) completed at 2026-08-12T13:06:45Z, well before this re-dispatch. Confirms project memory ax_directive_requeue_checks_worker_task_not_subject: the requeue poller closes/reopens based on worker-task completion (task_55C4zlAa8B-eOINE completed_at=2026-08-12 13:41:41), not subject state."
+  },
+  "worker_task_this_attempt": {
+    "id": "task_rohwyxqZGoS1Q6Ux",
+    "status_at_recheck": "running",
+    "assigned_to": "claude-code",
+    "created_at": "2026-08-12 13:45:43",
+    "prompt_matches_directive_verbatim": true
+  },
+  "subject_task": {
+    "id": "task_RqrXgFUm-ufRKUMb",
+    "status": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_f6c4c529-4fb1-41f2-bd31-5e47a0441aea",
+    "verificationApprovedAt": "2026-08-12T13:06:45.147Z",
+    "source": "GET :6200/api/tasks/task_RqrXgFUm-ufRKUMb at 2026-08-12T13:46:42Z (T1, live)"
+  },
+  "verification_runs_for_subject": {
+    "count": 1,
+    "rows": [
+      { "id": "vrun_061cca75-918f-4369-b929-642f463ce1db", "status": "approved", "passed_institutions": 6, "created_at": "2026-08-12T13:06:26.428Z" }
+    ],
+    "note": "Still exactly one run. No second submission was made during this attempt."
+  },
+  "verification_loops_for_subject": { "rows": [], "note": "still no row; nothing to close" },
+  "work_report_latest_for_team": {
+    "id": "wr_AkNjb-URwmTv7EaR",
+    "status": "late",
+    "due_at": "2026-08-12T09:00:00.000Z",
+    "submitted_at": "2026-08-12T09:52:48.443Z",
+    "note": "unchanged since attempt 3; team's latest due slot was submitted"
+  },
+  "decision": "Do NOT resubmit to the 6 institutions and do NOT self-consume any receipt on this attempt. The subject is already NCO-completed with an approved 6/6 verification bound to it (T1-confirmed at both 2026-08-12T13:06:45Z and again now at 13:46:42Z, no drift). Re-running the collect-and-submit script against an already-bound subject would only fabricate a redundant verification_run/receipt for no live change in the subject artifact — the pattern this codebase's own memory (ax_duplicate_completion_replay_requeues_directive, ax_nco_worker_dispatch_replays_closed_subject) warns is a known churn source, not a real audit finding. This attempt's contribution is confirming, with fresh T1 evidence, that the subject bind is stable and that the churn is caused by the directive requeue poller alone."
+}
