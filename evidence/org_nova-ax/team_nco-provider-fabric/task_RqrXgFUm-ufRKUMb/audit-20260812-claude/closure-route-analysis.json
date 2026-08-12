@@ -1,0 +1,28 @@
+{
+  "purpose": "Zero-side-effect source read to answer: is there any route to flip vdir_ebe7be5c dispatched->completed using the already-issued receipt, without minting a new verification_run?",
+  "method": "Read src/core/verification-authority.ts directly (this audit runs inside the nova-ax source repo). No HTTP probes were made against :6300 for this check.",
+  "findings": [
+    {
+      "file": "src/core/verification-authority.ts",
+      "lines": "2560-2601 (consumeReceipt path, action=task_complete)",
+      "finding": "The ONLY code path that sets verification_directives.status='completed' for a subject-scoped audit_required directive runs inside the receipt-consumption transaction. It is gated by an early check (lines ~2560-2565): if a row already exists in verification_receipt_consumptions for this receipt_id, it sets reason='verification receipt has already been consumed' and returns WITHOUT running the UPDATE. Our receipt vrcpt_f6c4c529-... already has exactly one consumption row (event_id nco-audit-approved:task_RqrXgFUm-ufRKUMb:1786540005136, 2026-08-12T13:06:45.143Z). Re-submitting the same receiptId (even with a different eventId) cannot reach the UPDATE — it is structurally blocked, not just discouraged."
+    },
+    {
+      "file": "src/core/verification-authority.ts",
+      "lines": "1701-1828 (reconcileDispatchedDirectives)",
+      "finding": "This is the mechanism actually firing on vdir_ebe7be5c. It selects status='dispatched' directives, calls client.getTask(row.task_id) against the WORKER task (the NCO audit-session task this directive last dispatched), never reads row.subject_task_id. If the worker task's status is terminal ('completed' after a 60s grace period), it sets status='queued' (attempt_count untouched) with reason 'NCO audit task completed without a consumed 6/6 receipt' -- a label applied unconditionally whenever the worker reaches 'completed', not because any receipt check actually ran. Every claude-code task naturally reaches 'completed' when the assigned session finishes its turn, so this fires on every single audit attempt regardless of whether the subject was ever bound. This matches project memory ax_directive_requeue_checks_worker_task_not_subject exactly, now confirmed at the source line level rather than by behavioral inference alone."
+    },
+    {
+      "file": "src/core/verification-authority.ts",
+      "lines": "1850-2050 (dispatch loop)",
+      "finding": "Only dispatches status='queued' rows, and on success sets status='dispatched', attempt_count=attempt_count+1. This is what turned attempt_count 3 (queued by reconcileDispatchedDirectives) into 4 (this session's dispatch, task_id=task_rohwyxqZGoS1Q6Ux)."
+    },
+    {
+      "file": "src/core/verification-authority.ts",
+      "lines": "1570-1650 (reconcileFalselyCompletedTaskAuditDirectives)",
+      "finding": "A separate self-heal path that reopens status='completed' rows (resetting attempt_count=0) if no approved receipt exists for the exact subject/company/team scope. Not applicable here: vdir_ebe7be5c is 'dispatched', not 'completed', and attempt_count is NOT resetting to 0 across attempts (3->4, not 0->1) — ruling this path out as the active mechanism."
+    }
+  ],
+  "conclusion_on_forcing_closure": "No route exists to close vdir_ebe7be5c using the existing receipt without a new verification_run, and a new run's receipt could not be self-consumed either: this subject is NCO status='completed' (task-state.ts ALLOWED_TRANSITIONS['completed'] = empty set), so a bind attempt would 409, and per project memory (completed_subject_makes_reaudit_receipt_unconsumable, duplicate_completion_replay_requeues_directive) self-consuming a fresh receipt for an already-bound subject is explicitly prohibited (it mints a duplicate task_complete event and is the exact anti-pattern that spawns further churn). This is now an evidenced 'cannot force' claim, not an assumed one.",
+  "why_not_rerun_the_collector_anyway_for_a_fresh_record": "scripts/collect-and-submit-nco-provider-fabric-task-RqrXgFUm-audit.mjs writes into a hardcoded evidenceDir (evidence/org_nova-ax/team_nco-provider-fabric/task_RqrXgFUm-ufRKUMb/audit-20260812-claude/) shared with attempts 1-3, already committed to git. Re-running it would overwrite artifact.md/source-task.json/etc. in place with a fresh timestamp/hash for byte-identical subject content, and if any step throws partway (e.g. the previously-disclosed broken nco repo build), it would leave the already-committed evidence trail in a partially-clobbered state -- project memory ax_harness_reruns_clobber_evidence documents exactly this failure mode. Since section above shows a rerun cannot advance directive closure either, the expected value is strictly negative: real risk to already-verified evidence integrity for zero closure benefit."
+}
