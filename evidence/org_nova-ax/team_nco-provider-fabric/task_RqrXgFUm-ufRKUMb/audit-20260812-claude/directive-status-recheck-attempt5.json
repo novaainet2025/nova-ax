@@ -1,0 +1,52 @@
+{
+  "recheckedAt": "2026-08-12T14:08:01Z",
+  "purpose": "Re-verify subject state before acting on directive re-dispatch attempt 5; confirm no new submission is warranted, no drift since attempt 4.",
+  "directive": {
+    "id": "vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7",
+    "status": "dispatched",
+    "attempt_count": 5,
+    "dispatched_at": "2026-08-12T14:05:43.369Z",
+    "task_id_this_attempt": "task_LN5GGBB0xUQX46Lw",
+    "task_id_prior_attempt": "task_rohwyxqZGoS1Q6Ux",
+    "note": "attempt_count advanced 4->5, a fifth worker task was spawned even though the subject bind (receipt vrcpt_f6c4c529-...) has been stable since 2026-08-12T13:06:45Z. Same mechanism as attempt 4: reconcileDispatchedDirectives requeues once the worker task reaches status='completed' (task_rohwyxqZGoS1Q6Ux), independent of subject_task_id state. No new code path fired; the source-level analysis in closure-route-analysis.json (from attempt 4) still applies unchanged."
+  },
+  "worker_task_this_attempt": {
+    "id": "task_LN5GGBB0xUQX46Lw",
+    "status_at_recheck": "running",
+    "assigned_to": "claude-code",
+    "created_at": "2026-08-12 14:05:43",
+    "prompt_matches_directive_verbatim": true,
+    "note": "this is the current audit session issuing this recheck"
+  },
+  "subject_task": {
+    "id": "task_RqrXgFUm-ufRKUMb",
+    "status": "completed",
+    "metadata_json.verificationStatus": "approved",
+    "metadata_json.verificationReceiptId": "vrcpt_f6c4c529-4fb1-41f2-bd31-5e47a0441aea",
+    "metadata_json.verificationApprovedAt": "2026-08-12T13:06:45.147Z",
+    "source": "GET :6200/api/tasks/task_RqrXgFUm-ufRKUMb at recheck time (T1, live, full record read including metadata_json — these fields are nested in metadata_json, not top-level API keys; a naive top-level field read returns null and is a parsing trap, not evidence of drift)",
+    "no_drift_since_attempt4": true
+  },
+  "verification_runs_for_subject": {
+    "count": 1,
+    "rows": [
+      { "id": "vrun_061cca75-918f-4369-b929-642f463ce1db", "status": "approved", "passed_institutions": 6, "created_at": "2026-08-12T13:06:26.428Z" }
+    ],
+    "note": "Still exactly one run, unchanged since original bind and attempt 4. No second submission was made."
+  },
+  "verification_loops_for_subject": { "rows": [], "note": "still no row; nothing to close" },
+  "verification_receipt_consumptions": {
+    "rows": [
+      { "receipt_id": "vrcpt_f6c4c529-4fb1-41f2-bd31-5e47a0441aea", "event_id": "nco-audit-approved:task_RqrXgFUm-ufRKUMb:1786540005136", "consumed_at": "2026-08-12T13:06:45.143Z" }
+    ],
+    "note": "Still exactly one consumption row. No duplicate-completion replay was triggered by this attempt."
+  },
+  "work_report_latest_for_team": {
+    "id": "wr_AkNjb-URwmTv7EaR",
+    "status": "late",
+    "due_at": "2026-08-12T09:00:00.000Z",
+    "submitted_at": "2026-08-12T09:52:48.443Z",
+    "note": "unchanged since attempt 3/4; team's latest due slot was submitted"
+  },
+  "decision": "Do NOT resubmit to the 6 institutions and do NOT self-consume any receipt on this attempt. Ground truth is unchanged from attempt 4's recheck: subject remains NCO-completed with an approved 6/6 verification bound, one verification_run row, one receipt consumption row, no open loop. Re-running collect-and-submit against an unchanged, already-bound subject would fabricate a redundant verification_run for zero real-world change (ax_duplicate_completion_replay_requeues_directive, ax_harness_reruns_clobber_evidence). This attempt's sole contribution is a fifth independent confirmation that closure-route-analysis.json's conclusion (no legitimate code path closes vdir_ebe7be5c from an audit session; reconcileDispatchedDirectives checks worker task not subject) continues to hold, and that the churn is self-sustaining (each attempt's own worker task, once it finishes, becomes the next attempt's trigger)."
+}
