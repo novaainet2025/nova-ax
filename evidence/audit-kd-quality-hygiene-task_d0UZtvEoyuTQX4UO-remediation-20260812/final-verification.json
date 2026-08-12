@@ -1,0 +1,410 @@
+{
+  "verifiedAt": "2026-08-12T02:24:44.994Z",
+  "ok": true,
+  "checks": {
+    "originalReplacedFailClosed": true,
+    "successorCompleted": true,
+    "originalRunApproved6of6": true,
+    "successorRunApproved6of6": true,
+    "loopCompleted": true,
+    "loopAttemptApproved": true,
+    "receiptConsumedForSuccessor": true,
+    "workReportSubmitted": true,
+    "directiveCompleted": true,
+    "scopeNoLongerCountsThisLoopActive": true
+  },
+  "groundTruth": {
+    "originalTask": {
+      "id": "task_d0UZtvEoyuTQX4UO",
+      "mode": "task",
+      "prompt": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Quality and Hygiene\n조직 경로: knowledge-diet/kd-quality-hygiene\n팀 상시 임무: 지식 다이어트의 품질과 위생을 관리한다. 중복되거나 불필요한 맥락을 제거하고 고품질 지식만 선별하여 AI가 섭취하도록 보장한다.\n[실데이터]\n[tasks] 최근 7일: 전체=155, 완료=56, 실패성=98, 진행=1, 완료율=36.1%\n[work_reports] 최근 7일: missed=5, submitted=3\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+      "system_prompt": null,
+      "assigned_to": "openclaw",
+      "delegated_from": null,
+      "status": "failed",
+      "progress": 0,
+      "result_json": null,
+      "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\n## 2026년 8월 7일 오후 업무보고  \n**팀:** Quality and Hygiene  \n**조직 경로:** knowledge-diet/kd-quality-hygiene  \n\n---\n\n### 🔹 오늘 수행한 핵심 업무  \n- **업무 수행률 분석**: 최근 7일 간 전체 작업량(155건) 중 완료율은 36.1%에 달하며, 이는 56건의 완료 작업을 기반으로 산출된 수치이다.  \n- **실패 작업 점검**: 실패 작업 수(98건)가 전체 작업량의 약 63%를 차지하며, 이에 대한 원인 분석이 필요한 상태이다.  \n- **작업 보고 상태 확인**: 최근 7일 간 작업 보고서 제출 현황은 3건 완료, 5건 미제출로, 총 8건의 보고 의무가 발생한 것으로 파악되었다.  \n\n---\n\n### 🔹 진행 중 이슈 및 다음 액션  \n- **주요 이슈**  \n  - **높은 실패율**: 실패 작업(98건)의 원인에 대한 세부 분석 자료가 부족하여, 이에 대한 개선 방안 수립이 지연되고 있다.  \n  - **작업 보고 미비**: 작업 보고서 미제출 건수(5건)가 팀 내 협업 및 품질 관리에 부정적인 영향을 미칠 수 있음.  \n\n- **다음 액션**  \n  - 실패 작업 98건에 대한 **원인 분석 및 데이터 수집**을 진행하여, 개선 방안을 수립할 예정이다.  \n  - 미제출된 작업 보고서(5건)에 대해 **작업자와의 추가 협의**를 통해 보고 의무 이행 여부를 확인하고, 필요한 경우 리마인드를 진행할 예정이다.  \n  - **작업 수행률 향상 방안**을 모색하기 위해, 완료된 56건의 작업에 대한 성공 요인을 정리하여 팀 내 공유할 예정이다.  \n\n---\n\n### 🔹 데이터 가용성 및 확인 불가 항목  \n- **확인된 데이터**:  \n  - [tasks] 최근 7일: 전체=155, 완료=56, 실패성=98, 진행=1, 완료율=36.1%  \n  - [work_reports] 최근 7일: missed=5, submitted=3  \n- **확인 불가 항목**:  \n  - 실패 작업의 세부 원인(예: 기술적 오류, 절차 위반 등)  \n  - 미제출된 작업 보고서의 구체적 사유  \n\n- **다음 수집 액션**:  \n  - 실패 작업 관련 **로그 및 오류 메시지** 수집  \n  - 미제출 작업 보고서의 **작업자 피드백** 수집  \n\n---  \n\n**비고**: 위 수치는 SQLite 재조회 기반의 실시간 데이터로, 이전 시도의 실패 내역도 반영된 상태이다.",
+      "error": "replaced by explicit active-task recovery retry",
+      "workspace_id": "default",
+      "parent_task_id": "task_KxZZVxyeyiz7QX7U",
+      "priority": 0,
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_knowledge-diet\",\"teamId\":\"team_kd-quality-hygiene\",\"workReportId\":\"wr_Y26GXs28fmPwv0d5\",\"workflowRunId\":\"wfr_AQk9ZZ-XVEUbRwqW\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_kd-quality-hygiene\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_knowledge-diet\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_ZyY6242ZOWv_xvr-\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-11T13:40:42.535Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+      "created_at": "2026-08-07 14:45:23",
+      "updated_at": "2026-08-12 02:10:10",
+      "completed_at": "2026-08-12 02:10:10",
+      "spawned_by_cli": "work-report-scheduler",
+      "verifier_json": null,
+      "verifier_result_json": null,
+      "last_activity_at": "2026-08-07T14:48:22.434Z",
+      "evidence_json": null,
+      "orphan_requeue_count": 0,
+      "team_id": "team_kd-quality-hygiene",
+      "acked_at": "2026-08-07 14:47:23",
+      "last_heartbeat_at": "2026-08-07 14:48:26",
+      "heartbeat_seq": 8,
+      "lease_expires_at": "2026-08-07 14:49:56",
+      "workflow_run_id": "wfr_AQk9ZZ-XVEUbRwqW",
+      "workflow_stage": "implementation",
+      "recovery_policy": "manual",
+      "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+      "queue_owner_epoch": 1,
+      "queue_expires_at": "2026-08-08 23:36:17",
+      "queue_executor_instance_id": null,
+      "liveness": "failed",
+      "currentStep": "작업 실패",
+      "lastActivityAt": "2026-08-07T14:48:22.434Z"
+    },
+    "successorTask": {
+      "id": "task_9MKojVJD0RatyDNE",
+      "mode": "task",
+      "prompt": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Quality and Hygiene\n조직 경로: knowledge-diet/kd-quality-hygiene\n팀 상시 임무: 지식 다이어트의 품질과 위생을 관리한다. 중복되거나 불필요한 맥락을 제거하고 고품질 지식만 선별하여 AI가 섭취하도록 보장한다.\n[실데이터]\n[tasks] 최근 7일: 전체=163, 완료=58, 실패성=102, 진행=3, 완료율=35.6%\n[work_reports] 최근 7일: missed=9, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+      "system_prompt": null,
+      "assigned_to": "codex",
+      "delegated_from": null,
+      "status": "completed",
+      "progress": 100,
+      "result_json": null,
+      "response": "# 2026-08-07 오후 업무보고\n\n## 핵심 업무\n\n- 최근 7일 업무 및 업무보고 현황을 SQLite 재조회 기준으로 확인했다.\n- 전체 163건 중 완료 58건, 실패성 102건, 진행 3건을 확인했다.\n- 최근 7일 업무보고는 미제출 9건, 제출 1건으로 확인됐다.\n\n## 진행 이슈 및 다음 조치\n\n- 완료율은 35.6%이며 실패성 항목이 102건으로 높다.\n- 업무보고 미제출 건이 9건으로 확인됐다.\n- 다음으로 실패성 항목과 미제출 업무보고의 세부 원인을 수집·확인하고, 중복되거나 불필요한 맥락을 점검한다.",
+      "error": null,
+      "workspace_id": "default",
+      "parent_task_id": "task_KxZZVxyeyiz7QX7U",
+      "priority": 0,
+      "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_knowledge-diet\",\"teamId\":\"team_kd-quality-hygiene\",\"workReportId\":\"wr_Y26GXs28fmPwv0d5\",\"workflowRunId\":\"wfr_AQk9ZZ-XVEUbRwqW\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"codex\",\"subjectId\":\"team_kd-quality-hygiene\",\"subjectKind\":\"team\",\"novaAxProviderScope\":{\"source\":\"explicit\",\"policyVersion\":1,\"mandatory\":true,\"failClosed\":true,\"ownershipOnly\":false},\"organizationAuditRequired\":true,\"companyId\":\"org_knowledge-diet\",\"auditPriority\":10,\"requestedProvider\":\"codex\",\"providerAssignmentId\":\"pas_PLAa1hBDymwq_PcH\",\"providerRegistryRevision\":\"sha256:1bb87c5a17ba38dc1e56ed85299d80a621ba6eb48553785f5c20d65135f2da60\",\"providerPolicyFingerprint\":\"db74e3b47a81d008ef3a5f225923b6c91d085cdc3cf89ccebd98879755805d32\",\"providerAssignmentProviderIds\":[\"codex\"],\"providerAssignmentValidUntil\":\"2026-08-12T02:11:12.932Z\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"codex\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"model\":\"gpt-5.6-terra\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_ATV_o_MsZbfscMqp\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"codex\",\"attemptedAgents\":[\"codex\"],\"ncoQueueOwnerInstanceId\":\"65999d24-0782-49fe-b8d5-d85d5ff57243\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"approved\",\"verificationAuditQueuedAt\":\"2026-08-12T02:11:44.561Z\",\"verificationAuditDispatchStatus\":\"queued\",\"verificationReceiptId\":\"vrcpt_649b0bdb-ed2f-478b-a241-584dfae786f0\",\"verificationApprovedAt\":\"2026-08-12T02:19:22.515Z\"}",
+      "created_at": "2026-08-12 02:10:10",
+      "updated_at": "2026-08-12 02:19:22",
+      "completed_at": "2026-08-12 02:19:22",
+      "spawned_by_cli": "work-report-scheduler",
+      "verifier_json": null,
+      "verifier_result_json": null,
+      "last_activity_at": "2026-08-12T02:10:34.697Z",
+      "evidence_json": null,
+      "orphan_requeue_count": 0,
+      "team_id": "team_kd-quality-hygiene",
+      "acked_at": "2026-08-12 02:10:10",
+      "last_heartbeat_at": "2026-08-12 02:11:14",
+      "heartbeat_seq": 5,
+      "lease_expires_at": "2026-08-12 02:12:44",
+      "workflow_run_id": "wfr_AQk9ZZ-XVEUbRwqW",
+      "workflow_stage": "implementation",
+      "recovery_policy": "manual",
+      "queue_owner_instance_id": "65999d24-0782-49fe-b8d5-d85d5ff57243",
+      "queue_owner_epoch": 1,
+      "queue_expires_at": "2026-08-12 02:13:40",
+      "queue_executor_instance_id": null,
+      "liveness": "finished",
+      "currentStep": "작업 완료",
+      "lastActivityAt": "2026-08-12T02:10:34.697Z"
+    },
+    "originalRun": {
+      "id": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+      "sequence": 634,
+      "taskId": "task_d0UZtvEoyuTQX4UO",
+      "companyId": "org_knowledge-diet",
+      "teamId": "team_kd-quality-hygiene",
+      "actorId": "claude-code",
+      "taskType": "operations",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "evidenceDigest": "07cc92179293b909ed41e9d9365dc1d82b6fad87e06dba7999dda5497c2692ab",
+      "evidenceSummary": {
+        "artifact": {
+          "sha256": "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+          "byteSize": 1303,
+          "visibleCharacters": 744,
+          "contentType": "application/octet-stream",
+          "statusCode": 200,
+          "observedAt": "2026-08-12T02:19:22.450Z",
+          "draftSignals": []
+        },
+        "claimedArtifactHash": "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+        "measurementEvidence": [
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+        ],
+        "testEvidence": [
+          "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+        ],
+        "requirementEvidence": [
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+        ],
+        "uiInspection": {
+          "required": false,
+          "reason": "감사 대상은 NCO 업무보고 마크다운 응답과 SQLite·HTTP 원장이다. UI 렌더링 표면이 없고 모든 판정은 응답 바이트, 원장 행, 해시와 HTTP 본문을 직접 사용한다.",
+          "provenance": {
+            "kind": "independent_verifier",
+            "producer": "ui-classification-probe",
+            "machineProduced": true,
+            "observedAt": "2026-08-12T02:19:22.389Z",
+            "evidenceHash": "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          },
+          "artifactSignalsUi": false,
+          "workEvidenceDigest": null
+        },
+        "ignoredClaims": {
+          "selfReportedScorePresent": false,
+          "workJournalPresent": false
+        }
+      },
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+            "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        }
+      ],
+      "createdAt": "2026-08-12T02:19:22.443Z",
+      "requiredInstitutions": 6
+    },
+    "successorRun": {
+      "id": "vrun_7f8951a7-84da-4c96-8a0b-529f14fcfec9",
+      "sequence": 635,
+      "taskId": "task_9MKojVJD0RatyDNE",
+      "companyId": "org_knowledge-diet",
+      "teamId": "team_kd-quality-hygiene",
+      "actorId": "codex-remediation-auditor-20260812",
+      "taskType": "operations",
+      "status": "approved",
+      "passedInstitutions": 6,
+      "evidenceDigest": "5592fcdee9a44625cb1524f93e99c3b661d136cf9f6f3ed4ad0a8d094eb770a8",
+      "evidenceSummary": {
+        "artifact": {
+          "sha256": "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+          "byteSize": 1303,
+          "visibleCharacters": 744,
+          "contentType": "application/octet-stream",
+          "statusCode": 200,
+          "observedAt": "2026-08-12T02:19:22.491Z",
+          "draftSignals": []
+        },
+        "claimedArtifactHash": "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+        "measurementEvidence": [
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+        ],
+        "testEvidence": [
+          "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+        ],
+        "requirementEvidence": [
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+          "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+          "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+        ],
+        "uiInspection": {
+          "required": false,
+          "reason": "감사 대상은 NCO 업무보고 마크다운 응답과 SQLite·HTTP 원장이다. UI 렌더링 표면이 없고 모든 판정은 응답 바이트, 원장 행, 해시와 HTTP 본문을 직접 사용한다.",
+          "provenance": {
+            "kind": "independent_verifier",
+            "producer": "ui-classification-probe",
+            "machineProduced": true,
+            "observedAt": "2026-08-12T02:19:22.389Z",
+            "evidenceHash": "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          },
+          "artifactSignalsUi": false,
+          "workEvidenceDigest": null
+        },
+        "ignoredClaims": {
+          "selfReportedScorePresent": false,
+          "workJournalPresent": false
+        }
+      },
+      "results": [
+        {
+          "institution": "inspection",
+          "name": "검사기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+          ]
+        },
+        {
+          "institution": "validation",
+          "name": "검증기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+          ]
+        },
+        {
+          "institution": "measurement",
+          "name": "실측기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        },
+        {
+          "institution": "performance",
+          "name": "성능테스트기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        },
+        {
+          "institution": "optimization",
+          "name": "최적화기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        },
+        {
+          "institution": "goal",
+          "name": "목표달성 체크기관",
+          "passed": true,
+          "failures": [],
+          "evidenceRefs": [
+            "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+            "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+            "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+          ]
+        }
+      ],
+      "createdAt": "2026-08-12T02:19:22.484Z",
+      "requiredInstitutions": 6
+    },
+    "loop": {
+      "id": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+      "status": "completed",
+      "current_iteration": 1,
+      "latest_run_id": "vrun_b2372920-99c0-462b-a17d-b53df384c743"
+    },
+    "attempt": {
+      "id": "vattempt_b2df72ae-7ced-4e96-a911-3ecd97a2388e",
+      "loop_id": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+      "iteration": 1,
+      "run_id": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+      "decision": "approved"
+    },
+    "receiptUse": {
+      "id": "vuse_a4fb17b6-ab6f-41f2-9f9e-4f09fd6033f0",
+      "receipt_id": "vrcpt_649b0bdb-ed2f-478b-a241-584dfae786f0",
+      "event_id": "nco-audit-approved:task_9MKojVJD0RatyDNE:1786501162497",
+      "consumed_at": "2026-08-12T02:19:22.509Z"
+    },
+    "workReport": {
+      "id": "wr_Y26GXs28fmPwv0d5",
+      "status": "submitted",
+      "submitted_at": "2026-08-12T02:24:40.060Z",
+      "body_md": "# 2026-08-07 오후 업무보고\n\n## 핵심 업무\n\n- 최근 7일 업무 및 업무보고 현황을 SQLite 재조회 기준으로 확인했다.\n- 전체 163건 중 완료 58건, 실패성 102건, 진행 3건을 확인했다.\n- 최근 7일 업무보고는 미제출 9건, 제출 1건으로 확인됐다.\n\n## 진행 이슈 및 다음 조치\n\n- 완료율은 35.6%이며 실패성 항목이 102건으로 높다.\n- 업무보고 미제출 건이 9건으로 확인됐다.\n- 다음으로 실패성 항목과 미제출 업무보고의 세부 원인을 수집·확인하고, 중복되거나 불필요한 맥락을 점검한다.",
+      "summary_json": "{\"sourceTaskId\":\"task_9MKojVJD0RatyDNE\",\"retryOfTaskId\":\"task_d0UZtvEoyuTQX4UO\",\"verificationReceiptId\":\"vrcpt_649b0bdb-ed2f-478b-a241-584dfae786f0\",\"remediationLoopId\":\"vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d\",\"recovery\":\"official replacement retry followed by 6-of-6 verification\",\"was_missed\":true}",
+      "source_task_id": null,
+      "submitter_kind": "team",
+      "submitter_id": "team_kd-quality-hygiene"
+    },
+    "directive": {
+      "id": "vdir_d0b14430-700f-44e5-918f-91399c702b8b",
+      "status": "completed",
+      "subject_task_id": "task_9MKojVJD0RatyDNE",
+      "task_id": null,
+      "last_error": null
+    },
+    "scopeTotals": {
+      "total": 13,
+      "approved": 9,
+      "rejected": 4,
+      "pending": 0,
+      "consumedReceipts": 8,
+      "activeScopes": 1,
+      "compliantScopes": 0,
+      "unverifiedScopes": 1,
+      "failedScopes": 1,
+      "activeRemediationLoops": 3,
+      "completedRemediationLoops": 1,
+      "exhaustedRemediationLoops": 0,
+      "queuedDirectives": 0,
+      "dispatchedDirectives": 0,
+      "completedDirectives": 2,
+      "cancelledDirectives": 20,
+      "exhaustedDirectives": 20
+    }
+  },
+  "fileHashes": {
+    "audit-report.md": "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+    "evidence.json": "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+    "bundle-selfcheck.json": "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31",
+    "submission-original.json": "cf707be97bcd6628ead880c55e8a750ee81a4ab062c7a541688a68477f9ae36f",
+    "submission-successor.json": "77089e05cf4cb3c786841303b9d3f5fa7ba6587e978f4a1a11a4b1416f0cff94",
+    "verification-original.json": "e6f04c8d5b35647e39e526bc141d2441c063061a10827358d8e613aebe1d6a1a",
+    "loop-attempt.json": "076fe7360cf3575117624414ca1c2954420564f619e592f23bb6e5acfc7da886",
+    "verification-successor.json": "fa2383c3b21c6a03560dcbff992104fa348d8bf2d74b0aef8c41373f4682ed35",
+    "submit-log.json": "0e93c6c3dfd30d8d8e538fbbeb3e705cdb3a3bd6c57e8d1f776beeee591b699f",
+    "run.mjs": "59925014b58780655fe1e2ba268e1dfb7354d5832d8c268456077a904757cfc0",
+    "verify.mjs": "48326e81e7b903a7b72ecf8596b15ce1b0668d4e2cb09252a17c9d38059b843a",
+    "finalize.mjs": "e6ec9c1d0b14cffd623fceff8ccb47addc1fe30f1f79d4c0e58db6a30927abc9",
+    "work-report-submission.json": "1307b69b08f2af7447c11dab727daa5612a610d69c4219e4cf06998ccc321779",
+    "submission-finalizer.json": "3b51b2d3e47867005d5c1b10b0825f014f58f7604ff3baab545a9d0a543f5d1f",
+    "verification-finalizer.json": "e0a69cd25f678acb653f9f223c16373358d721f131e0092d4347cdbbeb22ad4d",
+    "directive-completion.json": "16eec063793621d6d98d4fa4d60feb6f012ab22cafae5e1e99c308386c2c1418",
+    "finalization-log.json": "ac9a9f5ae210ddaaf3b22c9efe9a078c6620d27d5ff57ea2609cb31412404557"
+  }
+}

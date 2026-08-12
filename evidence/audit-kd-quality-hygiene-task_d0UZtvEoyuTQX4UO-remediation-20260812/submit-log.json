@@ -1,0 +1,3717 @@
+{
+  "observedAt": "2026-08-12T02:19:22.389Z",
+  "selfcheck": {
+    "ok": true,
+    "checks": {
+      "markdownStartsImmediately": true,
+      "koreanOnly": true,
+      "allValuesPresent": true
+    },
+    "evidenceHash": "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+    "artifactHash": "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+    "observedAt": "2026-08-12T02:19:22.389Z"
+  },
+  "operations": {
+    "scopeSync": {
+      "status": 200,
+      "body": {
+        "synced": 114,
+        "active": 111
+      }
+    },
+    "originalRun": {
+      "status": 200,
+      "body": {
+        "runId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+        "status": "approved",
+        "passedInstitutions": 6,
+        "requiredInstitutions": 6,
+        "results": [
+          {
+            "institution": "inspection",
+            "name": "검사기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+            ]
+          },
+          {
+            "institution": "validation",
+            "name": "검증기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+            ]
+          },
+          {
+            "institution": "measurement",
+            "name": "실측기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "institution": "performance",
+            "name": "성능테스트기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "institution": "optimization",
+            "name": "최적화기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "institution": "goal",
+            "name": "목표달성 체크기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          }
+        ],
+        "evidenceDigest": "07cc92179293b909ed41e9d9365dc1d82b6fad87e06dba7999dda5497c2692ab",
+        "receiptId": "vrcpt_1d16d52d-93af-4fd1-a850-1be9e7126c17",
+        "issuedAt": "2026-08-12T02:19:22.443Z"
+      }
+    },
+    "loopAttempt": {
+      "status": 200,
+      "body": {
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "originalRunId": "vrun_28197878-fff6-44c4-82c4-dc7975ef07b2",
+        "taskId": "task_d0UZtvEoyuTQX4UO",
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "actorId": "claude-code",
+        "status": "completed",
+        "currentIteration": 1,
+        "maxIterations": 5,
+        "latestRunId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+        "createdAt": "2026-08-07T20:53:13.823Z",
+        "updatedAt": "2026-08-12T02:19:22.477Z",
+        "actions": [
+          {
+            "id": "vaction_3be18fd949cb29b235ecfea4ba9d289d",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "response_korean_only_no_english_leakage is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_korean_only_no_english_leakage is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_7afe0539b8acf0ffee97a18cabdf3a18",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "response_matches_prompt_snapshot_realdata is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_matches_prompt_snapshot_realdata is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_e905f0efc28261bd7c87e224b190dec7",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "measurement",
+            "failure": "response-cites-prompt-snapshot-realdata: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-cites-prompt-snapshot-realdata: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_d518ec1ff68ba17878c991f46d967f4f",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "measurement",
+            "failure": "response-korean-only-english-word-leakage: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-korean-only-english-word-leakage: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_da06deca6fa12e7463f22043cec6da79",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "resolved"
+          },
+          {
+            "id": "vaction_b9054d1264b91a7a03eaa15006240611",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "performance",
+            "failure": "subject-assertion-adjudication-suite: exitCode 1",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: subject-assertion-adjudication-suite: exitCode 1",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "resolved"
+          }
+        ],
+        "attempts": [
+          {
+            "id": "vattempt_b2df72ae-7ced-4e96-a911-3ecd97a2388e",
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "iteration": 1,
+            "actorId": "claude-code",
+            "runId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+            "criteria": [
+              {
+                "actionId": "vaction_3be18fd949cb29b235ecfea4ba9d289d",
+                "evidenceHashes": [
+                  "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                  "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+                  "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                ]
+              },
+              {
+                "actionId": "vaction_7afe0539b8acf0ffee97a18cabdf3a18",
+                "evidenceHashes": [
+                  "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                  "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+                  "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                ]
+              },
+              {
+                "actionId": "vaction_e905f0efc28261bd7c87e224b190dec7",
+                "evidenceHashes": [
+                  "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                  "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                ]
+              },
+              {
+                "actionId": "vaction_d518ec1ff68ba17878c991f46d967f4f",
+                "evidenceHashes": [
+                  "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                  "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                ]
+              },
+              {
+                "actionId": "vaction_da06deca6fa12e7463f22043cec6da79",
+                "evidenceHashes": [
+                  "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                ]
+              },
+              {
+                "actionId": "vaction_b9054d1264b91a7a03eaa15006240611",
+                "evidenceHashes": [
+                  "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                ]
+              }
+            ],
+            "decision": "approved",
+            "createdAt": "2026-08-12T02:19:22.477Z"
+          }
+        ]
+      }
+    },
+    "successorRun": {
+      "status": 200,
+      "body": {
+        "runId": "vrun_7f8951a7-84da-4c96-8a0b-529f14fcfec9",
+        "status": "approved",
+        "passedInstitutions": 6,
+        "requiredInstitutions": 6,
+        "results": [
+          {
+            "institution": "inspection",
+            "name": "검사기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+            ]
+          },
+          {
+            "institution": "validation",
+            "name": "검증기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71"
+            ]
+          },
+          {
+            "institution": "measurement",
+            "name": "실측기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "institution": "performance",
+            "name": "성능테스트기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "institution": "optimization",
+            "name": "최적화기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "institution": "goal",
+            "name": "목표달성 체크기관",
+            "passed": true,
+            "failures": [],
+            "evidenceRefs": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          }
+        ],
+        "evidenceDigest": "5592fcdee9a44625cb1524f93e99c3b661d136cf9f6f3ed4ad0a8d094eb770a8",
+        "receiptId": "vrcpt_649b0bdb-ed2f-478b-a241-584dfae786f0",
+        "issuedAt": "2026-08-12T02:19:22.484Z"
+      }
+    },
+    "successorBinding": {
+      "status": 200,
+      "body": {
+        "ok": true,
+        "taskId": "task_9MKojVJD0RatyDNE",
+        "status": "completed",
+        "verificationStatus": "approved",
+        "receiptId": "vrcpt_649b0bdb-ed2f-478b-a241-584dfae786f0"
+      }
+    },
+    "originalAfter": {
+      "status": 200,
+      "body": {
+        "task": {
+          "id": "task_d0UZtvEoyuTQX4UO",
+          "mode": "task",
+          "prompt": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Quality and Hygiene\n조직 경로: knowledge-diet/kd-quality-hygiene\n팀 상시 임무: 지식 다이어트의 품질과 위생을 관리한다. 중복되거나 불필요한 맥락을 제거하고 고품질 지식만 선별하여 AI가 섭취하도록 보장한다.\n[실데이터]\n[tasks] 최근 7일: 전체=155, 완료=56, 실패성=98, 진행=1, 완료율=36.1%\n[work_reports] 최근 7일: missed=5, submitted=3\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+          "system_prompt": null,
+          "assigned_to": "openclaw",
+          "delegated_from": null,
+          "status": "failed",
+          "progress": 0,
+          "result_json": null,
+          "response": "│\n◇  Config warnings ───────────────────────────────────────────────────────╮\n│                                                                         │\n│  - plugins.entries.clickclack: plugin not installed: clickclack —       │\n│    install the official external plugin with: openclaw plugins install  │\n│    @openclaw/clickclack                                                 │\n│                                                                         │\n├─────────────────────────────────────────────────────────────────────────╯\nmodel.run via local\nprovider: ollama\nmodel: qwen3:14b\noutputs: 1\n## 2026년 8월 7일 오후 업무보고  \n**팀:** Quality and Hygiene  \n**조직 경로:** knowledge-diet/kd-quality-hygiene  \n\n---\n\n### 🔹 오늘 수행한 핵심 업무  \n- **업무 수행률 분석**: 최근 7일 간 전체 작업량(155건) 중 완료율은 36.1%에 달하며, 이는 56건의 완료 작업을 기반으로 산출된 수치이다.  \n- **실패 작업 점검**: 실패 작업 수(98건)가 전체 작업량의 약 63%를 차지하며, 이에 대한 원인 분석이 필요한 상태이다.  \n- **작업 보고 상태 확인**: 최근 7일 간 작업 보고서 제출 현황은 3건 완료, 5건 미제출로, 총 8건의 보고 의무가 발생한 것으로 파악되었다.  \n\n---\n\n### 🔹 진행 중 이슈 및 다음 액션  \n- **주요 이슈**  \n  - **높은 실패율**: 실패 작업(98건)의 원인에 대한 세부 분석 자료가 부족하여, 이에 대한 개선 방안 수립이 지연되고 있다.  \n  - **작업 보고 미비**: 작업 보고서 미제출 건수(5건)가 팀 내 협업 및 품질 관리에 부정적인 영향을 미칠 수 있음.  \n\n- **다음 액션**  \n  - 실패 작업 98건에 대한 **원인 분석 및 데이터 수집**을 진행하여, 개선 방안을 수립할 예정이다.  \n  - 미제출된 작업 보고서(5건)에 대해 **작업자와의 추가 협의**를 통해 보고 의무 이행 여부를 확인하고, 필요한 경우 리마인드를 진행할 예정이다.  \n  - **작업 수행률 향상 방안**을 모색하기 위해, 완료된 56건의 작업에 대한 성공 요인을 정리하여 팀 내 공유할 예정이다.  \n\n---\n\n### 🔹 데이터 가용성 및 확인 불가 항목  \n- **확인된 데이터**:  \n  - [tasks] 최근 7일: 전체=155, 완료=56, 실패성=98, 진행=1, 완료율=36.1%  \n  - [work_reports] 최근 7일: missed=5, submitted=3  \n- **확인 불가 항목**:  \n  - 실패 작업의 세부 원인(예: 기술적 오류, 절차 위반 등)  \n  - 미제출된 작업 보고서의 구체적 사유  \n\n- **다음 수집 액션**:  \n  - 실패 작업 관련 **로그 및 오류 메시지** 수집  \n  - 미제출 작업 보고서의 **작업자 피드백** 수집  \n\n---  \n\n**비고**: 위 수치는 SQLite 재조회 기반의 실시간 데이터로, 이전 시도의 실패 내역도 반영된 상태이다.",
+          "error": "replaced by explicit active-task recovery retry",
+          "workspace_id": "default",
+          "parent_task_id": "task_KxZZVxyeyiz7QX7U",
+          "priority": 0,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_knowledge-diet\",\"teamId\":\"team_kd-quality-hygiene\",\"workReportId\":\"wr_Y26GXs28fmPwv0d5\",\"workflowRunId\":\"wfr_AQk9ZZ-XVEUbRwqW\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"openclaw\",\"subjectId\":\"team_kd-quality-hygiene\",\"subjectKind\":\"team\",\"organizationAuditRequired\":true,\"companyId\":\"org_knowledge-diet\",\"auditPriority\":10,\"requestedProvider\":\"ollama\",\"providerRouting\":{\"kind\":\"fallback\",\"reason\":\"all-candidates-saturated\",\"freeSlots\":0},\"model\":\"ollama/qwen3:14b\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_ZyY6242ZOWv_xvr-\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"3b6818e1-b2fc-4aac-923f-93e7d927307c\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-11T13:40:42.535Z\",\"verificationAuditDispatchStatus\":\"queued\"}",
+          "created_at": "2026-08-07 14:45:23",
+          "updated_at": "2026-08-12 02:10:10",
+          "completed_at": "2026-08-12 02:10:10",
+          "spawned_by_cli": "work-report-scheduler",
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-07T14:48:22.434Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_kd-quality-hygiene",
+          "acked_at": "2026-08-07 14:47:23",
+          "last_heartbeat_at": "2026-08-07 14:48:26",
+          "heartbeat_seq": 8,
+          "lease_expires_at": "2026-08-07 14:49:56",
+          "workflow_run_id": "wfr_AQk9ZZ-XVEUbRwqW",
+          "workflow_stage": "implementation",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "3b6818e1-b2fc-4aac-923f-93e7d927307c",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-08 23:36:17",
+          "queue_executor_instance_id": null,
+          "liveness": "failed",
+          "currentStep": "작업 실패",
+          "lastActivityAt": "2026-08-07T14:48:22.434Z"
+        }
+      }
+    },
+    "successorAfter": {
+      "status": 200,
+      "body": {
+        "task": {
+          "id": "task_9MKojVJD0RatyDNE",
+          "mode": "task",
+          "prompt": "[업무보고 작성] 2026-08-07 오후 보고서를 작성하라.\n팀: Quality and Hygiene\n조직 경로: knowledge-diet/kd-quality-hygiene\n팀 상시 임무: 지식 다이어트의 품질과 위생을 관리한다. 중복되거나 불필요한 맥락을 제거하고 고품질 지식만 선별하여 AI가 섭취하도록 보장한다.\n[실데이터]\n[tasks] 최근 7일: 전체=163, 완료=58, 실패성=102, 진행=3, 완료율=35.6%\n[work_reports] 최근 7일: missed=9, submitted=1\n[snapshot_refreshed] source_tier=T1(SQLite 재조회) — 위 [실데이터]는 이 실행 시점에 다시 읽은 값이다. 이전 시도(failover/retry)의 동결 스냅샷이 아니므로, 앞선 시도의 실패도 위 수치에 반영되어 있다.\n요구사항:\n1. 오늘 수행한 핵심 업무를 간단히 정리한다.\n2. 진행 중 이슈와 다음 액션을 명시한다.\n3. 결과를 markdown 본문으로 작성한다.\n4. 본문 전체를 반드시 한국어로만 작성한다. 제목·소제목·불릿 포함 영어 문장 금지 (코드/파일명/고유명사 제외). Write the ENTIRE report in Korean only.\n5. [실데이터]에 있는 값만 사실로 사용하고 없는 수치·사건·완료 상태를 지어내지 않는다.\n6. 데이터가 없더라도 빈 응답을 내지 말고 데이터 가용성, 확인 불가 항목, 다음 수집 액션을 본문에 명시한다.\n--- 자동 보강 ---\n[컨텍스트] 프로젝트: /Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c / 작업 유형: (미지정)\n[목표] (자동 보강) 위 요청 내용을 단일 목표로 간주하고 수행.\n[제약] (자동 보강) 요청 범위 밖 파일 수정 금지. 기존 동작 회귀 금지.\n[출력형식] (자동 보강) 요구된 Markdown 업무보고 본문.\n[검증기준] (자동 보강) 본문 서술이 제공된 실데이터 수치·사실과 일치하는지 대조 확인 (파일 변경 없음 — 빌드/타입체크 불필요).",
+          "system_prompt": null,
+          "assigned_to": "codex",
+          "delegated_from": null,
+          "status": "completed",
+          "progress": 100,
+          "result_json": null,
+          "response": "# 2026-08-07 오후 업무보고\n\n## 핵심 업무\n\n- 최근 7일 업무 및 업무보고 현황을 SQLite 재조회 기준으로 확인했다.\n- 전체 163건 중 완료 58건, 실패성 102건, 진행 3건을 확인했다.\n- 최근 7일 업무보고는 미제출 9건, 제출 1건으로 확인됐다.\n\n## 진행 이슈 및 다음 조치\n\n- 완료율은 35.6%이며 실패성 항목이 102건으로 높다.\n- 업무보고 미제출 건이 9건으로 확인됐다.\n- 다음으로 실패성 항목과 미제출 업무보고의 세부 원인을 수집·확인하고, 중복되거나 불필요한 맥락을 점검한다.",
+          "error": null,
+          "workspace_id": "default",
+          "parent_task_id": "task_KxZZVxyeyiz7QX7U",
+          "priority": 0,
+          "metadata_json": "{\"projectDir\":\"/Users/nova-ai/.nova/nova-suite/activations/nco/ce38971389a29ea0b19017ff9ec05345aa1922d0-7109ce89eb08-8d0d1351329c\",\"allowProviderFailover\":true,\"organizationId\":\"org_knowledge-diet\",\"teamId\":\"team_kd-quality-hygiene\",\"workReportId\":\"wr_Y26GXs28fmPwv0d5\",\"workflowRunId\":\"wfr_AQk9ZZ-XVEUbRwqW\",\"workflowStage\":\"implementation\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":4,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"codex\",\"subjectId\":\"team_kd-quality-hygiene\",\"subjectKind\":\"team\",\"novaAxProviderScope\":{\"source\":\"explicit\",\"policyVersion\":1,\"mandatory\":true,\"failClosed\":true,\"ownershipOnly\":false},\"organizationAuditRequired\":true,\"companyId\":\"org_knowledge-diet\",\"auditPriority\":10,\"requestedProvider\":\"codex\",\"providerAssignmentId\":\"pas_PLAa1hBDymwq_PcH\",\"providerRegistryRevision\":\"sha256:1bb87c5a17ba38dc1e56ed85299d80a621ba6eb48553785f5c20d65135f2da60\",\"providerPolicyFingerprint\":\"db74e3b47a81d008ef3a5f225923b6c91d085cdc3cf89ccebd98879755805d32\",\"providerAssignmentProviderIds\":[\"codex\"],\"providerAssignmentValidUntil\":\"2026-08-12T02:11:12.932Z\",\"providerRouting\":{\"kind\":\"selected\",\"agentId\":\"codex\",\"reason\":\"requested-provider-capacity\",\"freeSlots\":1},\"model\":\"gpt-5.6-terra\",\"promptGate\":{\"score\":100},\"invocationId\":\"inv_ATV_o_MsZbfscMqp\",\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"codex\",\"attemptedAgents\":[\"codex\"],\"ncoQueueOwnerInstanceId\":\"65999d24-0782-49fe-b8d5-d85d5ff57243\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"approved\",\"verificationAuditQueuedAt\":\"2026-08-12T02:11:44.561Z\",\"verificationAuditDispatchStatus\":\"queued\",\"verificationReceiptId\":\"vrcpt_649b0bdb-ed2f-478b-a241-584dfae786f0\",\"verificationApprovedAt\":\"2026-08-12T02:19:22.515Z\"}",
+          "created_at": "2026-08-12 02:10:10",
+          "updated_at": "2026-08-12 02:19:22",
+          "completed_at": "2026-08-12 02:19:22",
+          "spawned_by_cli": "work-report-scheduler",
+          "verifier_json": null,
+          "verifier_result_json": null,
+          "last_activity_at": "2026-08-12T02:10:34.697Z",
+          "evidence_json": null,
+          "orphan_requeue_count": 0,
+          "team_id": "team_kd-quality-hygiene",
+          "acked_at": "2026-08-12 02:10:10",
+          "last_heartbeat_at": "2026-08-12 02:11:14",
+          "heartbeat_seq": 5,
+          "lease_expires_at": "2026-08-12 02:12:44",
+          "workflow_run_id": "wfr_AQk9ZZ-XVEUbRwqW",
+          "workflow_stage": "implementation",
+          "recovery_policy": "manual",
+          "queue_owner_instance_id": "65999d24-0782-49fe-b8d5-d85d5ff57243",
+          "queue_owner_epoch": 1,
+          "queue_expires_at": "2026-08-12 02:13:40",
+          "queue_executor_instance_id": null,
+          "liveness": "finished",
+          "currentStep": "작업 완료",
+          "lastActivityAt": "2026-08-12T02:10:34.697Z"
+        }
+      }
+    },
+    "workReportsAfter": {
+      "status": 200,
+      "body": {
+        "filters": {
+          "date": "2026-08-12",
+          "slot": "am",
+          "org": null,
+          "status": null
+        },
+        "reports": [],
+        "coverage": {
+          "totals": {
+            "total": 0,
+            "pending": 0,
+            "submitted": 0,
+            "late": 0,
+            "missed": 0,
+            "waived": 0,
+            "completed": 0,
+            "expected": 0,
+            "completionRate": 0
+          },
+          "visibleCount": 0,
+          "organizations": [
+            {
+              "id": "org_computer-use",
+              "name": "Computer Use 회사",
+              "slug": "computer-use",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_computer-use-control",
+                  "name": "Computer Use 제어 코디네이터팀",
+                  "slug": "computer-use-control",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_computer-use-queue",
+                  "name": "Computer Use 요청·대기·보고팀",
+                  "slug": "computer-use-queue",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_computer-use-assurance-2026",
+                  "name": "Computer Use 독립 안전·감사팀",
+                  "slug": "computer-use-safety",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_knowledge-diet",
+              "name": "Knowledge Diet",
+              "slug": "knowledge-diet",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_hr-incubator-2026-w30",
+                  "name": "HR Incubator 2026-W30",
+                  "slug": "hr-incubator-2026-w30",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_kd-quality-hygiene",
+                  "name": "Quality and Hygiene",
+                  "slug": "kd-quality-hygiene",
+                  "lead": "ollama",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nco-government",
+              "name": "NCO AI Governance and Public Administration Company",
+              "slug": "nco-government",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_gov-government-constitution",
+                  "name": "Constitution and Policy",
+                  "slug": "gov-government-constitution",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-government-hr",
+                  "name": "HR Capability and Lifecycle",
+                  "slug": "gov-government-hr",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-government-rights",
+                  "name": "Rights Ethics and Human Sovereignty",
+                  "slug": "gov-government-rights",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-government-transparency",
+                  "name": "Transparency Appeals and Public Record",
+                  "slug": "gov-government-transparency",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-government-treasury",
+                  "name": "Treasury and Resource Stewardship",
+                  "slug": "gov-government-treasury",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nco-command",
+              "name": "NCO Executive Command and Orchestration Company",
+              "slug": "nco-command",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_gov-command-collaboration",
+                  "name": "Collaboration Mesh and Protocol",
+                  "slug": "gov-command-collaboration",
+                  "lead": "ollama",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-command-incident",
+                  "name": "Incident and Continuity Command",
+                  "slug": "gov-command-incident",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-command-intake",
+                  "name": "Mission Intake and Portfolio",
+                  "slug": "gov-command-intake",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-command-routing",
+                  "name": "Orchestrator and Adaptive Routing",
+                  "slug": "gov-command-routing",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-command-strategic",
+                  "name": "Strategic Command",
+                  "slug": "gov-command-strategic",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nco-engineering",
+              "name": "NCO Expert Engineering Company",
+              "slug": "nco-engineering",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_gov-engineering-build",
+                  "name": "Build and Automation",
+                  "slug": "gov-engineering-build",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-engineering-experts",
+                  "name": "Expert Council and Research",
+                  "slug": "gov-engineering-experts",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-engineering-release",
+                  "name": "Integration and Release",
+                  "slug": "gov-engineering-release",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-engineering-reliability",
+                  "name": "Platform Reliability and Operations",
+                  "slug": "gov-engineering-reliability",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-engineering-architecture",
+                  "name": "Systems Architecture",
+                  "slug": "gov-engineering-architecture",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nco-assurance",
+              "name": "NCO Independent Assurance and Safety Company",
+              "slug": "nco-assurance",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_gov-assurance-audit",
+                  "name": "Evidence Audit and Compliance",
+                  "slug": "gov-assurance-audit",
+                  "lead": "ollama",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-assurance-verification",
+                  "name": "Independent Verification",
+                  "slug": "gov-assurance-verification",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-assurance-redteam",
+                  "name": "Red Team and Adversarial Review",
+                  "slug": "gov-assurance-redteam",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-assurance-resilience",
+                  "name": "Reliability and Resilience Review",
+                  "slug": "gov-assurance-resilience",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-assurance-safety",
+                  "name": "Security Privacy and Safety",
+                  "slug": "gov-assurance-safety",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nco-evolution",
+              "name": "NCO Learning and Evolution Company",
+              "slug": "nco-evolution",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_gov-evolution-learning",
+                  "name": "Continuous Learning",
+                  "slug": "gov-evolution-learning",
+                  "lead": "ollama",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-evolution-evaluation",
+                  "name": "Evaluation and Simulation",
+                  "slug": "gov-evolution-evaluation",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-evolution-memory",
+                  "name": "Knowledge and Memory Stewardship",
+                  "slug": "gov-evolution-memory",
+                  "lead": "ollama",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-evolution-improvement",
+                  "name": "Self-Improvement Laboratory",
+                  "slug": "gov-evolution-improvement",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_gov-evolution-skills",
+                  "name": "Skill Academy and Capability Transfer",
+                  "slug": "gov-evolution-skills",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nco-triad-ultra",
+              "name": "NCO Triad Ultra Performance Company",
+              "slug": "nco-triad-ultra",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_triad-build-verify",
+                  "name": "Triad Build & Verify",
+                  "slug": "triad-build-verify",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_triad-command-judge",
+                  "name": "Triad Command & Judge",
+                  "slug": "triad-command-judge",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_triad-experience-challenge",
+                  "name": "Triad Experience Challenge",
+                  "slug": "triad-experience-challenge",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nova-cli",
+              "name": "NOVA CLI 회사",
+              "slug": "nova-cli",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_cli-core",
+                  "name": "CLI 코어 개발팀",
+                  "slug": "cli-core",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_cli-experience-2026",
+                  "name": "CLI 경험 설계팀",
+                  "slug": "cli-design",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_cli-assurance-2026",
+                  "name": "CLI 독립 검증팀",
+                  "slug": "cli-qa",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_sns-blog",
+              "name": "SNS 블로그 회사",
+              "slug": "sns-blog",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_sns",
+                  "name": "SNS 블로그 홍보팀",
+                  "slug": "sns",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_content-quality",
+                  "name": "고품질 검수팀",
+                  "slug": "content-quality",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_content-build",
+                  "name": "고품질 콘텐츠 제작팀",
+                  "slug": "content-build",
+                  "lead": "codex",
+                  "isActive": false,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_content-strategy-2026",
+                  "name": "콘텐츠 전략·근거기획팀",
+                  "slug": "content-planning",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_technology-porting",
+              "name": "Technology Porting Company",
+              "slug": "technology-porting",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [
+                {
+                  "id": "org_web-scraping",
+                  "name": "NCO Web Scraping Company",
+                  "slug": "web-scraping",
+                  "parentId": "org_technology-porting",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  },
+                  "children": [],
+                  "teams": [
+                    {
+                      "id": "team_web-scrape-01-intake-strategy",
+                      "name": "01 Intake Strategy and Compliance",
+                      "slug": "web-scrape-01-intake-strategy",
+                      "lead": "codex",
+                      "isActive": false,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_web-scrape-02-source-discovery",
+                      "name": "02 Source Discovery and Mapping",
+                      "slug": "web-scrape-02-source-discovery",
+                      "lead": "codex",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_web-scrape-03-static-implementation",
+                      "name": "03 Static Extraction Implementation",
+                      "slug": "web-scrape-03-static-implementation",
+                      "lead": "codex",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_web-scrape-04-dynamic-implementation",
+                      "name": "04 Dynamic Browser Implementation",
+                      "slug": "web-scrape-04-dynamic-implementation",
+                      "lead": "claude-code",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_web-scrape-05-data-analysis",
+                      "name": "05 Data Analysis and Normalization",
+                      "slug": "web-scrape-05-data-analysis",
+                      "lead": "hermes",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_web-scrape-06-verification-quality",
+                      "name": "06 Verification and Data Quality",
+                      "slug": "web-scrape-06-verification-quality",
+                      "lead": "cursor-agent",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_web-scrape-07-report-delivery",
+                      "name": "07 Reporting and Delivery",
+                      "slug": "web-scrape-07-report-delivery",
+                      "lead": "codex",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "teams": [
+                {
+                  "id": "team_tech-port-01-source-discovery",
+                  "name": "01 Source Discovery",
+                  "slug": "tech-port-01-source-discovery",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-02-safety-license",
+                  "name": "02 Safety and License",
+                  "slug": "tech-port-02-safety-license",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-03-recovery-checkpoint",
+                  "name": "03 Recovery Checkpoint",
+                  "slug": "tech-port-03-recovery-checkpoint",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-04-baseline-benchmark",
+                  "name": "04 Baseline Benchmark",
+                  "slug": "tech-port-04-baseline-benchmark",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-05-upgrade-regression",
+                  "name": "05 Upgrade Regression",
+                  "slug": "tech-port-05-upgrade-regression",
+                  "lead": "codex",
+                  "isActive": false,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-06-decision-2026",
+                  "name": "06 Porting Decision Council",
+                  "slug": "tech-port-06-improvement-debate",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-07-value-gate-report",
+                  "name": "07 Value Gate Report",
+                  "slug": "tech-port-07-value-gate-report",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-08-delivery-2026",
+                  "name": "08 Migration Delivery",
+                  "slug": "tech-port-08-migration-implementation",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_tech-port-09-post-migration-verify",
+                  "name": "09 Post-migration Verification",
+                  "slug": "tech-port-09-post-migration-verify",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_nova-ax",
+              "name": "노바 AX 회사",
+              "slug": "nova-ax",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [
+                {
+                  "id": "org_nco-self",
+                  "name": "nco-self개선 회사",
+                  "slug": "nco-self",
+                  "parentId": "org_nova-ax",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  },
+                  "children": [],
+                  "teams": [
+                    {
+                      "id": "team_self-learning",
+                      "name": "자가학습팀",
+                      "slug": "self-learning",
+                      "lead": "agy",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_self-improvement",
+                      "name": "자가개선팀",
+                      "slug": "self-improvement",
+                      "lead": "codex",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    },
+                    {
+                      "id": "team_error-prevention",
+                      "name": "중복에러방지팀",
+                      "slug": "error-prevention",
+                      "lead": "cursor-agent",
+                      "isActive": true,
+                      "report": null,
+                      "aggregate": {
+                        "total": 0,
+                        "pending": 0,
+                        "submitted": 0,
+                        "late": 0,
+                        "missed": 0,
+                        "waived": 0,
+                        "completed": 0,
+                        "expected": 0,
+                        "completionRate": 0
+                      }
+                    }
+                  ]
+                }
+              ],
+              "teams": [
+                {
+                  "id": "team_governance-officer",
+                  "name": "거버넌스 감사팀",
+                  "slug": "governance-officer",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-security",
+                  "name": "보안 검사팀",
+                  "slug": "ax-security",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_hr-director",
+                  "name": "팀 생애주기 인사팀",
+                  "slug": "hr-director",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-git",
+                  "name": "Git 형상관리팀",
+                  "slug": "ax-git",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_marketing-lead",
+                  "name": "마케팅 운영팀",
+                  "slug": "marketing-lead",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-docs",
+                  "name": "문서·명세 관리팀",
+                  "slug": "ax-docs",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-expert-security",
+                  "name": "보안 전문가팀",
+                  "slug": "ax-expert-security",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_infra-engineer",
+                  "name": "인프라 운영팀",
+                  "slug": "infra-engineer",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-research",
+                  "name": "조사·연구팀",
+                  "slug": "ax-research",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_support-lead",
+                  "name": "지원 운영팀",
+                  "slug": "support-lead",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-business-operations-2026",
+                  "name": "사업운영·매출분석팀",
+                  "slug": "ax-business-operations",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ax-decision-coordination-2026",
+                  "name": "의사결정·조정실",
+                  "slug": "ax-decision-coordination",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_nco-provider-fabric",
+                  "name": "NCO Provider Fabric",
+                  "slug": "nco-provider-fabric",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_research",
+              "name": "리서치 컴퍼니 (Research Co.)",
+              "slug": "research",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_research-discovery",
+                  "name": "탐색·수집팀 (Discovery)",
+                  "slug": "research-discovery",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_research-analysis",
+                  "name": "분석·추론팀 (Analysis)",
+                  "slug": "research-analysis",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_research-verification",
+                  "name": "검증·팩트체크팀 (Verify)",
+                  "slug": "research-verification",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_research-writing",
+                  "name": "집필·리포팅팀 (Report)",
+                  "slug": "research-writing",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_research-visualization",
+                  "name": "시각화·미디어팀 (Viz)",
+                  "slug": "research-visualization",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_research-strategy-2026",
+                  "name": "리서치 전략·방법론팀",
+                  "slug": "research-strategy",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_ui-inspection",
+              "name": "UI회사",
+              "slug": "ui-inspection",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_ui-ai-interaction-design",
+                  "name": "AI 상호작용 설계팀",
+                  "slug": "ui-ai-interaction-design",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-ax-design",
+                  "name": "AX·에이전트 경험 설계팀",
+                  "slug": "ui-ax-design",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-audit-approval",
+                  "name": "UI 독립 감사 승인팀",
+                  "slug": "ui-audit-approval",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-visual-design",
+                  "name": "UI·비주얼 시스템 설계팀",
+                  "slug": "ui-visual-design",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-ux-design",
+                  "name": "UX·사용성 설계팀",
+                  "slug": "ui-ux-design",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-visual-regression",
+                  "name": "가독성·디자인 검사팀",
+                  "slug": "ui-visual-regression",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-e2e-verification",
+                  "name": "기능 E2E 확인팀",
+                  "slug": "ui-e2e-verification",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-function-design",
+                  "name": "기능·정보구조 설계팀",
+                  "slug": "ui-function-design",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_ui-accessibility",
+                  "name": "접근성·사용성 검사팀",
+                  "slug": "ui-accessibility",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_documents",
+              "name": "노바 도큐먼트 회사",
+              "slug": "documents",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_doc-excel",
+                  "name": "Excel 문서팀",
+                  "slug": "doc-excel",
+                  "lead": "hermes",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_doc-hwp",
+                  "name": "HWP 문서팀",
+                  "slug": "doc-hwp",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_doc-mcp-skills",
+                  "name": "MCP·스킬관리팀",
+                  "slug": "doc-mcp-skills",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_doc-pdf",
+                  "name": "PDF 문서팀",
+                  "slug": "doc-pdf",
+                  "lead": "claude-code",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_doc-ppt",
+                  "name": "PPT 문서팀",
+                  "slug": "doc-ppt",
+                  "lead": "agy",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_doc-word",
+                  "name": "Word 문서팀",
+                  "slug": "doc-word",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_doc-standards",
+                  "name": "문서규칙·작업가이드팀",
+                  "slug": "doc-standards",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            },
+            {
+              "id": "org_obsidian-data-quality",
+              "name": "Obsidian 데이터 품질 회사",
+              "slug": "obsidian-data-quality",
+              "parentId": null,
+              "isActive": true,
+              "report": null,
+              "aggregate": {
+                "total": 0,
+                "pending": 0,
+                "submitted": 0,
+                "late": 0,
+                "missed": 0,
+                "waived": 0,
+                "completed": 0,
+                "expected": 0,
+                "completionRate": 0
+              },
+              "children": [],
+              "teams": [
+                {
+                  "id": "team_obsidian-clean-assurance",
+                  "name": "Obsidian 독립 품질·검증팀",
+                  "slug": "obsidian-clean-assurance",
+                  "lead": "cursor-agent",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                },
+                {
+                  "id": "team_obsidian-clean-operations",
+                  "name": "Obsidian 정제·태그 운영팀",
+                  "slug": "obsidian-clean-operations",
+                  "lead": "codex",
+                  "isActive": true,
+                  "report": null,
+                  "aggregate": {
+                    "total": 0,
+                    "pending": 0,
+                    "submitted": 0,
+                    "late": 0,
+                    "missed": 0,
+                    "waived": 0,
+                    "completed": 0,
+                    "expected": 0,
+                    "completionRate": 0
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "oversightAfter": {
+      "status": 200,
+      "body": {
+        "commander": "Supreme Verification Commander",
+        "topPriority": {
+          "rank": 1,
+          "absolute": true,
+          "rule": "전 조직 감사 준수 — 6/6 통과 전 완료·점수 반영 금지",
+          "ncoPriority": 10
+        },
+        "institutions": [
+          {
+            "id": "inspection",
+            "name": "검사기관",
+            "mandate": "산출물을 직접 열어 존재·상태·내용·해시를 검사"
+          },
+          {
+            "id": "validation",
+            "name": "검증기관",
+            "mandate": "실측 해시와 독립 증명의 무결성·독립성을 검증"
+          },
+          {
+            "id": "measurement",
+            "name": "실측기관",
+            "mandate": "신선한 기계 실측값·표본·목표 달성을 검증"
+          },
+          {
+            "id": "performance",
+            "name": "성능테스트기관",
+            "mandate": "실행된 테스트의 종료코드·시간·출력 증거를 검증"
+          },
+          {
+            "id": "optimization",
+            "name": "최적화기관",
+            "mandate": "기준선 대비 개선과 무회귀를 검증"
+          },
+          {
+            "id": "goal",
+            "name": "목표달성 체크기관",
+            "mandate": "모든 요구사항과 실제 증거의 연결을 검증"
+          }
+        ],
+        "policy": "6/6 unanimous approval per task; any unresolved task failure makes the scope non-compliant",
+        "totals": {
+          "total": 12,
+          "approved": 8,
+          "rejected": 4,
+          "pending": 0,
+          "consumedReceipts": 7,
+          "activeScopes": 1,
+          "compliantScopes": 0,
+          "unverifiedScopes": 1,
+          "failedScopes": 1,
+          "activeRemediationLoops": 3,
+          "completedRemediationLoops": 1,
+          "exhaustedRemediationLoops": 0,
+          "queuedDirectives": 1,
+          "dispatchedDirectives": 0,
+          "completedDirectives": 1,
+          "cancelledDirectives": 20,
+          "exhaustedDirectives": 20
+        },
+        "scopes": [
+          {
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "total": 12,
+            "approved": 8,
+            "rejected": 4
+          }
+        ],
+        "historicalRejectedRuns": [
+          {
+            "runId": "vrun_28197878-fff6-44c4-82c4-dc7975ef07b2",
+            "taskId": "task_d0UZtvEoyuTQX4UO",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code",
+            "passedInstitutions": 2,
+            "createdAt": "2026-08-07T20:53:13.820Z"
+          },
+          {
+            "runId": "vrun_41388532-5e5d-4691-b974-3a00e4957581",
+            "taskId": "task_QSaTAJaM9eFPgxE3",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code",
+            "passedInstitutions": 2,
+            "createdAt": "2026-08-06T08:53:12.359Z"
+          },
+          {
+            "runId": "vrun_7e284af5-3400-4a87-b351-484741675384",
+            "taskId": "task_OeoF3_Na9CpnPbJs",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code-nova-ax-audit-2026-08-06",
+            "passedInstitutions": 5,
+            "createdAt": "2026-08-05T16:26:50.945Z"
+          },
+          {
+            "runId": "vrun_b561dbce-f70e-4d90-8893-d98ce96978a2",
+            "taskId": "task_V76yygjT_jvBGGi1",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code-nova-ax-audit-2026-08-05",
+            "passedInstitutions": 5,
+            "createdAt": "2026-08-05T15:40:45.692Z"
+          }
+        ],
+        "failureQueue": [
+          {
+            "runId": "vrun_41388532-5e5d-4691-b974-3a00e4957581",
+            "taskId": "task_QSaTAJaM9eFPgxE3",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code",
+            "passedInstitutions": 2,
+            "createdAt": "2026-08-06T08:53:12.359Z"
+          },
+          {
+            "runId": "vrun_7e284af5-3400-4a87-b351-484741675384",
+            "taskId": "task_OeoF3_Na9CpnPbJs",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code-nova-ax-audit-2026-08-06",
+            "passedInstitutions": 5,
+            "createdAt": "2026-08-05T16:26:50.945Z"
+          },
+          {
+            "runId": "vrun_b561dbce-f70e-4d90-8893-d98ce96978a2",
+            "taskId": "task_V76yygjT_jvBGGi1",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code-nova-ax-audit-2026-08-05",
+            "passedInstitutions": 5,
+            "createdAt": "2026-08-05T15:40:45.692Z"
+          }
+        ],
+        "unverifiedScopeQueue": [
+          {
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "teamName": "Quality and Hygiene",
+            "scopeType": "team",
+            "latestStatus": "rejected",
+            "unresolvedFailures": 3,
+            "lastSeenAt": "2026-08-12T02:19:22.428Z"
+          }
+        ],
+        "remediationLoops": [
+          {
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "originalRunId": "vrun_28197878-fff6-44c4-82c4-dc7975ef07b2",
+            "taskId": "task_d0UZtvEoyuTQX4UO",
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code",
+            "status": "completed",
+            "currentIteration": 1,
+            "maxIterations": 5,
+            "latestRunId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+            "createdAt": "2026-08-07T20:53:13.823Z",
+            "updatedAt": "2026-08-12T02:19:22.477Z",
+            "actions": [
+              {
+                "id": "vaction_3be18fd949cb29b235ecfea4ba9d289d",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "response_korean_only_no_english_leakage is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_korean_only_no_english_leakage is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "resolved"
+              },
+              {
+                "id": "vaction_7afe0539b8acf0ffee97a18cabdf3a18",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "response_matches_prompt_snapshot_realdata is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_matches_prompt_snapshot_realdata is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "resolved"
+              },
+              {
+                "id": "vaction_e905f0efc28261bd7c87e224b190dec7",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "measurement",
+                "failure": "response-cites-prompt-snapshot-realdata: target not met",
+                "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-cites-prompt-snapshot-realdata: target not met",
+                "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "machine-produced measurement SHA-256",
+                  "new measurement result evidence reference"
+                ],
+                "priority": "medium",
+                "status": "resolved"
+              },
+              {
+                "id": "vaction_d518ec1ff68ba17878c991f46d967f4f",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "measurement",
+                "failure": "response-korean-only-english-word-leakage: target not met",
+                "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-korean-only-english-word-leakage: target not met",
+                "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "machine-produced measurement SHA-256",
+                  "new measurement result evidence reference"
+                ],
+                "priority": "medium",
+                "status": "resolved"
+              },
+              {
+                "id": "vaction_da06deca6fa12e7463f22043cec6da79",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "optimization",
+                "failure": "regression guard did not pass",
+                "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+                "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "optimization or regression-guard SHA-256",
+                  "new optimization result evidence reference"
+                ],
+                "priority": "medium",
+                "status": "resolved"
+              },
+              {
+                "id": "vaction_b9054d1264b91a7a03eaa15006240611",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "performance",
+                "failure": "subject-assertion-adjudication-suite: exitCode 1",
+                "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: subject-assertion-adjudication-suite: exitCode 1",
+                "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "test output SHA-256",
+                  "new performance result evidence reference"
+                ],
+                "priority": "high",
+                "status": "resolved"
+              }
+            ],
+            "attempts": [
+              {
+                "id": "vattempt_b2df72ae-7ced-4e96-a911-3ecd97a2388e",
+                "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+                "iteration": 1,
+                "actorId": "claude-code",
+                "runId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+                "criteria": [
+                  {
+                    "actionId": "vaction_3be18fd949cb29b235ecfea4ba9d289d",
+                    "evidenceHashes": [
+                      "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                      "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+                      "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                    ]
+                  },
+                  {
+                    "actionId": "vaction_7afe0539b8acf0ffee97a18cabdf3a18",
+                    "evidenceHashes": [
+                      "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                      "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+                      "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                    ]
+                  },
+                  {
+                    "actionId": "vaction_e905f0efc28261bd7c87e224b190dec7",
+                    "evidenceHashes": [
+                      "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                      "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                    ]
+                  },
+                  {
+                    "actionId": "vaction_d518ec1ff68ba17878c991f46d967f4f",
+                    "evidenceHashes": [
+                      "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+                      "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                    ]
+                  },
+                  {
+                    "actionId": "vaction_da06deca6fa12e7463f22043cec6da79",
+                    "evidenceHashes": [
+                      "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                    ]
+                  },
+                  {
+                    "actionId": "vaction_b9054d1264b91a7a03eaa15006240611",
+                    "evidenceHashes": [
+                      "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+                    ]
+                  }
+                ],
+                "decision": "approved",
+                "createdAt": "2026-08-12T02:19:22.477Z"
+              }
+            ]
+          },
+          {
+            "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+            "originalRunId": "vrun_41388532-5e5d-4691-b974-3a00e4957581",
+            "taskId": "task_QSaTAJaM9eFPgxE3",
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code",
+            "status": "action_required",
+            "currentIteration": 1,
+            "maxIterations": 5,
+            "createdAt": "2026-08-06T08:53:12.363Z",
+            "updatedAt": "2026-08-06T08:53:12.363Z",
+            "actions": [
+              {
+                "id": "vaction_c4a3744721c06b7ebb5ec98d59649c4d",
+                "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "response_korean_only_no_english_leakage is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_korean_only_no_english_leakage is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "pending"
+              },
+              {
+                "id": "vaction_88c30912668b907c212722c6709813d0",
+                "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "measurement",
+                "failure": "response-korean-only-english-word-leakage: target not met",
+                "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-korean-only-english-word-leakage: target not met",
+                "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "machine-produced measurement SHA-256",
+                  "new measurement result evidence reference"
+                ],
+                "priority": "medium",
+                "status": "pending"
+              },
+              {
+                "id": "vaction_b693c0490f609f5ef620d84f25740588",
+                "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "optimization",
+                "failure": "regression guard did not pass",
+                "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+                "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "optimization or regression-guard SHA-256",
+                  "new optimization result evidence reference"
+                ],
+                "priority": "medium",
+                "status": "pending"
+              },
+              {
+                "id": "vaction_63bdf0193057d93eabee37935571e522",
+                "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "performance",
+                "failure": "subject-assertion-adjudication-suite: exitCode 1",
+                "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: subject-assertion-adjudication-suite: exitCode 1",
+                "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "test output SHA-256",
+                  "new performance result evidence reference"
+                ],
+                "priority": "high",
+                "status": "pending"
+              }
+            ],
+            "attempts": []
+          },
+          {
+            "loopId": "vloop_70a39923-f4b1-402f-8423-8501956aba51",
+            "originalRunId": "vrun_7e284af5-3400-4a87-b351-484741675384",
+            "taskId": "task_OeoF3_Na9CpnPbJs",
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code-nova-ax-audit-2026-08-06",
+            "status": "action_required",
+            "currentIteration": 1,
+            "maxIterations": 5,
+            "createdAt": "2026-08-05T16:26:50.949Z",
+            "updatedAt": "2026-08-05T16:26:50.949Z",
+            "actions": [
+              {
+                "id": "vaction_4b03ffa7e4f5fdc164316d6fc5355ab6",
+                "loopId": "vloop_70a39923-f4b1-402f-8423-8501956aba51",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "req-source-task-retrievable-for-completion is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "pending"
+              },
+              {
+                "id": "vaction_a9409161214a6c86157c28347cda6a0a",
+                "loopId": "vloop_70a39923-f4b1-402f-8423-8501956aba51",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "req-team-current-period-work-report-submitted is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-team-current-period-work-report-submitted is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "pending"
+              }
+            ],
+            "attempts": []
+          },
+          {
+            "loopId": "vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6",
+            "originalRunId": "vrun_b561dbce-f70e-4d90-8893-d98ce96978a2",
+            "taskId": "task_V76yygjT_jvBGGi1",
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "actorId": "claude-code-nova-ax-audit-2026-08-05",
+            "status": "action_required",
+            "currentIteration": 1,
+            "maxIterations": 5,
+            "createdAt": "2026-08-05T15:40:45.693Z",
+            "updatedAt": "2026-08-05T15:40:45.693Z",
+            "actions": [
+              {
+                "id": "vaction_ede5f65300b7adce918133cdad19956b",
+                "loopId": "vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "req-source-task-retrievable-for-completion is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "pending"
+              },
+              {
+                "id": "vaction_dca96ed6bd53071c1179b7728a1b527d",
+                "loopId": "vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6",
+                "iteration": 1,
+                "ownerCompanyId": "org_knowledge-diet",
+                "ownerTeamId": "team_kd-quality-hygiene",
+                "institution": "goal",
+                "failure": "req-team-current-period-work-report-submitted is not satisfied",
+                "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-team-current-period-work-report-submitted is not satisfied",
+                "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+                "evidenceRequired": [
+                  "requirement evidence SHA-256",
+                  "new goal result evidence reference"
+                ],
+                "priority": "high",
+                "status": "pending"
+              }
+            ],
+            "attempts": []
+          }
+        ],
+        "nextActions": [
+          {
+            "id": "vaction_c4a3744721c06b7ebb5ec98d59649c4d",
+            "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "response_korean_only_no_english_leakage is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_korean_only_no_english_leakage is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_88c30912668b907c212722c6709813d0",
+            "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "measurement",
+            "failure": "response-korean-only-english-word-leakage: target not met",
+            "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-korean-only-english-word-leakage: target not met",
+            "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "machine-produced measurement SHA-256",
+              "new measurement result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_b693c0490f609f5ef620d84f25740588",
+            "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "optimization",
+            "failure": "regression guard did not pass",
+            "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+            "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "optimization or regression-guard SHA-256",
+              "new optimization result evidence reference"
+            ],
+            "priority": "medium",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_63bdf0193057d93eabee37935571e522",
+            "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "performance",
+            "failure": "subject-assertion-adjudication-suite: exitCode 1",
+            "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: subject-assertion-adjudication-suite: exitCode 1",
+            "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "test output SHA-256",
+              "new performance result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_4b03ffa7e4f5fdc164316d6fc5355ab6",
+            "loopId": "vloop_70a39923-f4b1-402f-8423-8501956aba51",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "req-source-task-retrievable-for-completion is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_a9409161214a6c86157c28347cda6a0a",
+            "loopId": "vloop_70a39923-f4b1-402f-8423-8501956aba51",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "req-team-current-period-work-report-submitted is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-team-current-period-work-report-submitted is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_ede5f65300b7adce918133cdad19956b",
+            "loopId": "vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "req-source-task-retrievable-for-completion is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-source-task-retrievable-for-completion is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          },
+          {
+            "id": "vaction_dca96ed6bd53071c1179b7728a1b527d",
+            "loopId": "vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6",
+            "iteration": 1,
+            "ownerCompanyId": "org_knowledge-diet",
+            "ownerTeamId": "team_kd-quality-hygiene",
+            "institution": "goal",
+            "failure": "req-team-current-period-work-report-submitted is not satisfied",
+            "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: req-team-current-period-work-report-submitted is not satisfied",
+            "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+            "evidenceRequired": [
+              "requirement evidence SHA-256",
+              "new goal result evidence reference"
+            ],
+            "priority": "high",
+            "status": "pending"
+          }
+        ],
+        "directives": [
+          {
+            "id": "vdir_d0b14430-700f-44e5-918f-91399c702b8b",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_9MKojVJD0RatyDNE",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "queued",
+            "workReportId": "completion_audit_task_9MKojVJD0RatyDNE",
+            "taskId": null,
+            "dispatchedAt": null,
+            "lastError": "verification receipt subject mismatch",
+            "attemptCount": 2,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_60e8eb8f-1789-4e22-82fa-c7707396847e",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_zwfyzCnFXPXINDE1",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_zwfyzCnFXPXINDE1",
+            "taskId": "task_cwYH_0d_FHygWWvC",
+            "dispatchedAt": "2026-08-09T06:18:50.565Z",
+            "lastError": "retry budget exhausted after 8 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "attemptCount": 8,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_87db87a9-aab4-4ca2-bc72-3f2f76414e43",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_UMjaoy-x-h8li-uC",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_UMjaoy-x-h8li-uC",
+            "taskId": "task_h8SslmOSUVzTyaiT",
+            "dispatchedAt": "2026-08-08T09:51:24.112Z",
+            "lastError": "retry budget exhausted after 9 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "attemptCount": 9,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_3b681571-e683-476f-9370-8f8b00653ed3",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_jmUamCaWZ2xmJQkm",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_jmUamCaWZ2xmJQkm",
+            "taskId": "task_BpqsUPWiXOvbBl9z",
+            "dispatchedAt": "2026-08-08T10:03:24.094Z",
+            "lastError": "retry budget exhausted after 29 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 29,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_d83d1fba-a8ff-4c44-bbe8-24f1d09f5982",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_QpUqjVqcvq0vtGQA",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_QpUqjVqcvq0vtGQA",
+            "taskId": "task_ugpNJiM9yBTG8OGK",
+            "dispatchedAt": "2026-08-08T07:11:25.872Z",
+            "lastError": "retry budget exhausted after 19 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "attemptCount": 19,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_e7ccec58-2465-4846-a098-dee89cd8925e",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_98a4ksqBycU1v6_N",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_98a4ksqBycU1v6_N",
+            "taskId": "task_WDEEhsyFz8yVTLYI",
+            "dispatchedAt": "2026-08-08T03:32:25.657Z",
+            "lastError": "retry budget exhausted after 27 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "attemptCount": 27,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_b20915a4-74a8-4020-826d-a521803f2ef0",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_hNci6hw1qoKfqkV8",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_hNci6hw1qoKfqkV8",
+            "taskId": null,
+            "dispatchedAt": null,
+            "lastError": "retry budget exhausted after 7 attempts: verified completion requires receiptId",
+            "attemptCount": 7,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_3116863c-9ae0-4752-ad40-ddaf29bb7c4b",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": null,
+            "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+            "type": "remediation",
+            "status": "cancelled",
+            "workReportId": "remediation_vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d_1",
+            "taskId": "task_Kh27NzTB34xoJ9If",
+            "dispatchedAt": "2026-08-07T21:10:24.703Z",
+            "lastError": "retry budget exhausted after 6 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "attemptCount": 6,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_e0ea7207-aa04-4aa8-8b28-7e752163ce2c",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_d0UZtvEoyuTQX4UO",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_d0UZtvEoyuTQX4UO",
+            "taskId": "task_0tf_fmqTgKthrzCM",
+            "dispatchedAt": "2026-08-07T16:10:23.210Z",
+            "lastError": "retry budget exhausted after 17 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 17,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_57de7e18-1f74-4ed0-9b5e-e4fd9acda32e",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_3jr_jKcrxob-8slv",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_3jr_jKcrxob-8slv",
+            "taskId": "task_MzNoKNzOxT7N4D-v",
+            "dispatchedAt": "2026-08-07T06:46:21.495Z",
+            "lastError": "retry budget exhausted after 6 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 6,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_0b5153b2-3f66-4003-bc7c-e53f9906f185",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_Oy4zWN6Nccq9IRGW",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_Oy4zWN6Nccq9IRGW",
+            "taskId": "task_2qkpIalyCWlobVAa",
+            "dispatchedAt": "2026-08-07T07:34:21.485Z",
+            "lastError": "retry budget exhausted after 9 attempts: NCO audit task ended as failed",
+            "attemptCount": 9,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_567b5a86-f26d-4f6b-b0a4-e86a1478b3dd",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_TBicojW0ny115jEZ",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_TBicojW0ny115jEZ",
+            "taskId": "task_FDlPj_jY4c1eiuah",
+            "dispatchedAt": "2026-08-07T01:12:20.099Z",
+            "lastError": "retry budget exhausted after 6 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 6,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_bbdfff4f-83f2-4a8a-a0dd-fe0428366e08",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_gg5jAQp2xij9AISC",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_gg5jAQp2xij9AISC",
+            "taskId": "task_cvQJWDaSTO3BG5A7",
+            "dispatchedAt": "2026-08-07T00:41:20.213Z",
+            "lastError": "retry budget exhausted after 6 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 6,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_5efe1f08-5855-4229-b6df-31d29f93a648",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": null,
+            "loopId": "vloop_87b19807-5064-46f9-a457-63976e8a922b",
+            "type": "remediation",
+            "status": "cancelled",
+            "workReportId": "remediation_vloop_87b19807-5064-46f9-a457-63976e8a922b_1",
+            "taskId": "task_JMxbXCdLquIaymc-",
+            "dispatchedAt": "2026-08-06T09:12:38.925Z",
+            "lastError": "retry budget exhausted after 5 attempts: NCO audit task completed without a consumed 6/6 receipt",
+            "attemptCount": 5,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_99cf4519-e6a7-4444-bc40-1a0ca23ec53a",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_QSaTAJaM9eFPgxE3",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_QSaTAJaM9eFPgxE3",
+            "taskId": "task_czPUtWRkjlQRxw_V",
+            "dispatchedAt": "2026-08-06T10:10:40.389Z",
+            "lastError": "retry budget exhausted after 17 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 17,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_2b72a839-eeaa-464d-b042-f8855989d314",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": null,
+            "loopId": "vloop_70a39923-f4b1-402f-8423-8501956aba51",
+            "type": "remediation",
+            "status": "cancelled",
+            "workReportId": "remediation_vloop_70a39923-f4b1-402f-8423-8501956aba51_1",
+            "taskId": null,
+            "dispatchedAt": null,
+            "lastError": "retry budget exhausted after 16 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 16,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_1ac03ab0-2cc5-4b96-bb73-14390a12e840",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": null,
+            "loopId": "vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6",
+            "type": "remediation",
+            "status": "cancelled",
+            "workReportId": "remediation_vloop_2d9aa33b-d8a3-4bd3-8510-659715e49ec6_1",
+            "taskId": "task__Kvr8qSr1WLuqyzO",
+            "dispatchedAt": "2026-08-06T03:33:37.934Z",
+            "lastError": "retry budget exhausted after 21 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 21,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_cdc119e4-9f10-4fc4-ab9c-d8253fcfc81c",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_OeoF3_Na9CpnPbJs",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_OeoF3_Na9CpnPbJs",
+            "taskId": null,
+            "dispatchedAt": null,
+            "lastError": "retry budget exhausted after 19 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 19,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_efb6e7aa-ddcd-4cb3-aa67-056b92f62a79",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_V76yygjT_jvBGGi1",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_V76yygjT_jvBGGi1",
+            "taskId": "task_QpKCTOlszlygcE2R",
+            "dispatchedAt": "2026-08-06T05:08:38.726Z",
+            "lastError": "retry budget exhausted after 26 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 26,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_5e25dfe3-a1c7-4877-8ad6-cb3f4da2dbeb",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_VBwpRkchz66CLqIb",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "completed",
+            "workReportId": "completion_audit_task_VBwpRkchz66CLqIb",
+            "taskId": null,
+            "dispatchedAt": null,
+            "lastError": null,
+            "attemptCount": 19,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_91d3b739-ed29-4708-9944-e16c97bc0566",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": "task_z9U7gbyTU-MdzyJ3",
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "completion_audit_task_z9U7gbyTU-MdzyJ3",
+            "taskId": "task_JjjIx5N7OZKktLF2",
+            "dispatchedAt": "2026-08-06T03:00:38.379Z",
+            "lastError": "retry budget exhausted after 54 attempts: NCO audit task ended as failed",
+            "attemptCount": 54,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          },
+          {
+            "id": "vdir_26776a55-854b-4e36-adb6-96417fab5584",
+            "companyId": "org_knowledge-diet",
+            "teamId": "team_kd-quality-hygiene",
+            "subjectTaskId": null,
+            "loopId": "",
+            "type": "audit_required",
+            "status": "cancelled",
+            "workReportId": "audit_req_org_knowledge-diet_team_kd-quality-hygiene",
+            "taskId": "task_iPvi8ccKtvCaq2Ze",
+            "dispatchedAt": "2026-08-06T03:31:38.199Z",
+            "lastError": "retry budget exhausted after 19 attempts: NCO audit task ended as lease_expired",
+            "attemptCount": 19,
+            "nextAttemptAt": null,
+            "scopeType": "team"
+          }
+        ],
+        "enforcement": {
+          "mandatory": true,
+          "failClosed": true,
+          "priority": 10,
+          "unverifiedScopes": 1,
+          "coveredByDirectiveOrLoop": 1,
+          "uncoveredScopes": 0,
+          "coverageComplete": true
+        },
+        "runtime": {
+          "scopeRegistryReady": true,
+          "scopeRegistryLastSyncedAt": "2026-08-12T02:19:22.440Z",
+          "scopeRegistryCoverage": {
+            "complete": true,
+            "expectedActiveScopes": 111,
+            "registeredActiveScopes": 111,
+            "missingScopes": [],
+            "unexpectedScopes": [],
+            "error": null
+          },
+          "enforcementActive": true
+        }
+      }
+    }
+  }
+}

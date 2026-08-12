@@ -1,0 +1,176 @@
+{
+  "status": 200,
+  "body": {
+    "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+    "originalRunId": "vrun_28197878-fff6-44c4-82c4-dc7975ef07b2",
+    "taskId": "task_d0UZtvEoyuTQX4UO",
+    "ownerCompanyId": "org_knowledge-diet",
+    "ownerTeamId": "team_kd-quality-hygiene",
+    "actorId": "claude-code",
+    "status": "completed",
+    "currentIteration": 1,
+    "maxIterations": 5,
+    "latestRunId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+    "createdAt": "2026-08-07T20:53:13.823Z",
+    "updatedAt": "2026-08-12T02:19:22.477Z",
+    "actions": [
+      {
+        "id": "vaction_3be18fd949cb29b235ecfea4ba9d289d",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "institution": "goal",
+        "failure": "response_korean_only_no_english_leakage is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_korean_only_no_english_leakage is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_7afe0539b8acf0ffee97a18cabdf3a18",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "institution": "goal",
+        "failure": "response_matches_prompt_snapshot_realdata is not satisfied",
+        "action": "Satisfy every failed requirement and bind each requirement to actual evidence. Reported failure: response_matches_prompt_snapshot_realdata is not satisfied",
+        "passCriteria": "A later verification run for the same task must return passed=true for goal; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "requirement evidence SHA-256",
+          "new goal result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_e905f0efc28261bd7c87e224b190dec7",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "institution": "measurement",
+        "failure": "response-cites-prompt-snapshot-realdata: target not met",
+        "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-cites-prompt-snapshot-realdata: target not met",
+        "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "machine-produced measurement SHA-256",
+          "new measurement result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_d518ec1ff68ba17878c991f46d967f4f",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "institution": "measurement",
+        "failure": "response-korean-only-english-word-leakage: target not met",
+        "action": "Produce a fresh machine measurement that meets the declared target with a valid sample. Reported failure: response-korean-only-english-word-leakage: target not met",
+        "passCriteria": "A later verification run for the same task must return passed=true for measurement; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "machine-produced measurement SHA-256",
+          "new measurement result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_da06deca6fa12e7463f22043cec6da79",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "institution": "optimization",
+        "failure": "regression guard did not pass",
+        "action": "Remove the measured regression and pass the regression guard against the declared baseline. Reported failure: regression guard did not pass",
+        "passCriteria": "A later verification run for the same task must return passed=true for optimization; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "optimization or regression-guard SHA-256",
+          "new optimization result evidence reference"
+        ],
+        "priority": "medium",
+        "status": "resolved"
+      },
+      {
+        "id": "vaction_b9054d1264b91a7a03eaa15006240611",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "ownerCompanyId": "org_knowledge-diet",
+        "ownerTeamId": "team_kd-quality-hygiene",
+        "institution": "performance",
+        "failure": "subject-assertion-adjudication-suite: exitCode 1",
+        "action": "Run the required test suite successfully with valid command, output, and duration evidence. Reported failure: subject-assertion-adjudication-suite: exitCode 1",
+        "passCriteria": "A later verification run for the same task must return passed=true for performance; the new institution decision, not a company claim, resolves this action.",
+        "evidenceRequired": [
+          "test output SHA-256",
+          "new performance result evidence reference"
+        ],
+        "priority": "high",
+        "status": "resolved"
+      }
+    ],
+    "attempts": [
+      {
+        "id": "vattempt_b2df72ae-7ced-4e96-a911-3ecd97a2388e",
+        "loopId": "vloop_81e5ff4d-e192-4e4c-9036-51e896f6501d",
+        "iteration": 1,
+        "actorId": "claude-code",
+        "runId": "vrun_b2372920-99c0-462b-a17d-b53df384c743",
+        "criteria": [
+          {
+            "actionId": "vaction_3be18fd949cb29b235ecfea4ba9d289d",
+            "evidenceHashes": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "actionId": "vaction_7afe0539b8acf0ffee97a18cabdf3a18",
+            "evidenceHashes": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "7a445cdedb41be50c5439c4e3501162cf3cd31e92f76f1825b8094d4596dee71",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "actionId": "vaction_e905f0efc28261bd7c87e224b190dec7",
+            "evidenceHashes": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "actionId": "vaction_d518ec1ff68ba17878c991f46d967f4f",
+            "evidenceHashes": [
+              "3b1549e4c6875587a7c473d0b872407733c8a2653f8e35bb05f5ffb44f012477",
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "actionId": "vaction_da06deca6fa12e7463f22043cec6da79",
+            "evidenceHashes": [
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          },
+          {
+            "actionId": "vaction_b9054d1264b91a7a03eaa15006240611",
+            "evidenceHashes": [
+              "4b6af32928f9d93091af9505ee4545989e929f98665c9463c1d49f28bad2ad31"
+            ]
+          }
+        ],
+        "decision": "approved",
+        "createdAt": "2026-08-12T02:19:22.477Z"
+      }
+    ]
+  }
+}
