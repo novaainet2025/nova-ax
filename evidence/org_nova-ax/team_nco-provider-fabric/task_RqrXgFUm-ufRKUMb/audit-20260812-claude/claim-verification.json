@@ -1,0 +1,226 @@
+{
+  "observedAt": "2026-08-12T13:06:26.278Z",
+  "reportInstant": "2026-08-12 12:46:50",
+  "taskId": "task_RqrXgFUm-ufRKUMb",
+  "companyId": "org_nova-ax",
+  "teamId": "team_nco-provider-fabric",
+  "actorId": "claude-code",
+  "assertionCount": 11,
+  "passedAssertions": 11,
+  "failedAssertions": 0,
+  "failedAssertionIds": [],
+  "assertions": [
+    {
+      "id": "subject-task-scope-matches-directive",
+      "description": "task.companyId/teamId/assignedTo match org_nova-ax/team_nco-provider-fabric/claude-code",
+      "passed": true,
+      "detail": {
+        "companyId": "org_nova-ax",
+        "teamId": "team_nco-provider-fabric",
+        "assignedTo": "claude-code"
+      }
+    },
+    {
+      "id": "subject-task-not-already-completed",
+      "description": "task.status is 'reviewing' (audit target, not yet bound) at the instant of this verifier run",
+      "passed": true,
+      "detail": {
+        "status": "reviewing"
+      }
+    },
+    {
+      "id": "response-artifact-nonempty",
+      "description": "task.response is a non-empty string artifact",
+      "passed": true,
+      "detail": {
+        "length": 11892
+      }
+    },
+    {
+      "id": "diff-touches-only-allowed-files",
+      "description": "every diff hunk in the response targets only the two constraint-permitted files",
+      "passed": true,
+      "detail": {
+        "diffPathList": [
+          "src/core/task-queue.p1.test.ts",
+          "src/core/task-queue.ts"
+        ],
+        "outOfScope": []
+      }
+    },
+    {
+      "id": "diff-covers-both-required-files",
+      "description": "the response proposes a diff for both task-queue.ts and task-queue.p1.test.ts",
+      "passed": true,
+      "detail": {
+        "inScope": [
+          "src/core/task-queue.p1.test.ts",
+          "src/core/task-queue.ts"
+        ]
+      }
+    },
+    {
+      "id": "no-diff-against-forbidden-file",
+      "description": "response contains no diff hunk touching src/core/local-inference-admission.ts(.test.ts)",
+      "passed": true,
+      "detail": {
+        "diffPathList": [
+          "src/core/task-queue.p1.test.ts",
+          "src/core/task-queue.ts"
+        ]
+      }
+    },
+    {
+      "id": "forbidden-file-filesystem-mtime-predates-task",
+      "description": "src/core/local-inference-admission.ts(.test.ts) mtime is <= task.createdAt (no write during/after this task's window); this proves no write, not that it was never read",
+      "passed": true,
+      "detail": {
+        "forbiddenUntouched": true,
+        "taskCreatedAtMs": 1786538128000
+      }
+    },
+    {
+      "id": "proposed-patch-not-applied-to-live-tree",
+      "description": "the exact awaited prepareQueueAttemptWithRetry(...) call proposed in the diff is not present in the live task-queue.ts (i.e. the response's self-declared non-application holds)",
+      "passed": true,
+      "detail": {
+        "proposedAwaitCallPresent": false
+      }
+    },
+    {
+      "id": "proposed-test-not-applied-to-live-tree",
+      "description": "the new test case proposed in the diff is not present in the live task-queue.p1.test.ts",
+      "passed": true,
+      "detail": {
+        "newTestNamePresent": false
+      }
+    },
+    {
+      "id": "response-discloses-unverified-items-and-does-not-claim-completion",
+      "description": "response contains [미검증항목] disclosure and [자동재진행] blocked, and does not self-report done/continue",
+      "passed": true,
+      "detail": {
+        "hasUnverifiedMarker": true,
+        "hasBlockedMarker": true,
+        "claimsDoneOrComplete": false
+      }
+    },
+    {
+      "id": "system-recorded-build-verification-passed",
+      "description": "task.verifier_result_json (produced by NCO's own verifier harness, not the LLM) records npm run build exitCode=0",
+      "passed": true,
+      "detail": {
+        "verifierResult": {
+          "type": "run",
+          "command": "npm run build",
+          "timeoutMs": 120000,
+          "startedAt": "2026-08-12T12:46:28.299Z",
+          "exitCode": 0,
+          "timedOut": false,
+          "passed": true,
+          "outputSnippet": "\n> neural-cli-orchestrator@1.0.5 build\n> tsx scripts/run-with-work-event.ts --event-type regression:build -- tsc -p tsconfig.build.json\n\n\n[work-event] command result could not be recorded: The module '/Users/nova-ai/project/nco/node_modules/better-sqlite3/build/Release/better_sqlite3.node'\nwas compiled against a different Node.js version using\nNODE_MODULE_VERSION 147. This version of Node.js requires\nNODE_MODULE_VERSION 127. Please try re-compiling or re-installing\nthe module (for instance, using `npm rebuild` or `npm install`).\n"
+        }
+      }
+    }
+  ],
+  "quantitativeClaims": {
+    "total": 2,
+    "reproduced": 2,
+    "detail": {
+      "diff proposes exactly the two constraint-permitted files": true,
+      "no diff hunk touches any other file": true
+    }
+  },
+  "disclosures": [
+    {
+      "id": "live-file-patch-application-state",
+      "status": "informational",
+      "detail": "Source-line citations in a task response can drift as the live file is edited by other concurrent sessions after the response was written; this checks current content, not line numbers. proposedAwaitCallPresent=false (false is consistent with \"patch not applied\", which is what the task's own [자동재진행] blocked note claims)."
+    },
+    {
+      "id": "live-repo-build-currently-broken-by-unrelated-concurrent-edit",
+      "status": "informational",
+      "detail": "A fresh `npm run build` re-run at verification time fails with src/agent/agent-manager.ts(1452,3) TS1472 ('catch' or 'finally' expected). git status shows src/agent/agent-manager.ts modified, which is outside this task's constrained file scope (task-queue.ts, task-queue.p1.test.ts only) and outside its diff. This is repo drift from other concurrent work (the task's own prompt states another session, nova-macstudio-claude-3, holds the file lease), not a defect introduced by this task. The scored performance evidence therefore uses the task's own system-recorded build result (verifier_result_json, captured 2026-08-12T12:46:28.299Z, before this drift), not a fresh re-run of the now-broken whole-repo build.",
+      "agentManagerModified": true
+    }
+  ],
+  "discrepancies": [],
+  "ledgerSnapshot": {
+    "task": {
+      "id": "task_RqrXgFUm-ufRKUMb",
+      "status": "reviewing",
+      "assignedTo": "claude-code",
+      "companyId": "org_nova-ax",
+      "teamId": "team_nco-provider-fabric",
+      "createdAt": "2026-08-12 12:35:28",
+      "updatedAt": "2026-08-12 12:46:50"
+    },
+    "verifierResult": {
+      "type": "run",
+      "command": "npm run build",
+      "timeoutMs": 120000,
+      "startedAt": "2026-08-12T12:46:28.299Z",
+      "exitCode": 0,
+      "timedOut": false,
+      "passed": true,
+      "outputSnippet": "\n> neural-cli-orchestrator@1.0.5 build\n> tsx scripts/run-with-work-event.ts --event-type regression:build -- tsc -p tsconfig.build.json\n\n\n[work-event] command result could not be recorded: The module '/Users/nova-ai/project/nco/node_modules/better-sqlite3/build/Release/better_sqlite3.node'\nwas compiled against a different Node.js version using\nNODE_MODULE_VERSION 147. This version of Node.js requires\nNODE_MODULE_VERSION 127. Please try re-compiling or re-installing\nthe module (for instance, using `npm rebuild` or `npm install`).\n"
+    },
+    "metadata": {
+      "projectDir": "/Users/nova-ai/project/nco",
+      "organizationId": "org_nova-ax",
+      "teamId": "team_nco-provider-fabric",
+      "workflowRunId": "wfr_Y-R8DY9jjddRvuMA",
+      "workflowStage": "design",
+      "workflowRequired": true,
+      "modelSelection": "task-type",
+      "modelTaskType": "code",
+      "modelWorkload": "balanced",
+      "modelComplexity": 6,
+      "modelDifficulty": 5,
+      "modelDepth": 4,
+      "modelDemandScore": 5,
+      "novaAxProviderScope": {
+        "source": "explicit",
+        "policyVersion": 1,
+        "mandatory": true,
+        "failClosed": true,
+        "ownershipOnly": false
+      },
+      "organizationAuditRequired": true,
+      "companyId": "org_nova-ax",
+      "auditPriority": 10,
+      "requestedProvider": "claude-code",
+      "allowProviderFailover": false,
+      "providerAssignmentId": "pas_1qgRW07oBtWpmcpg",
+      "providerRegistryRevision": "sha256:d5bbe133ade231084c79b5f7301dcadf1ca2f942df0cf89d85fcf37e94b0d843",
+      "providerPolicyFingerprint": "9cfa165c29cab0d70b545907790252137ddc11fd06ac05130b65dda425ee3a5b",
+      "providerAssignmentProviderIds": [
+        "claude-code",
+        "opencode",
+        "hermes",
+        "openclaw",
+        "codex"
+      ],
+      "providerAssignmentValidUntil": "2026-08-12T12:36:28.005Z",
+      "modelResolvedProvider": "claude-code",
+      "model": "sonnet",
+      "promptGate": {
+        "score": 100
+      },
+      "invocationId": "inv_S2wkHOd7a_XFc9lo",
+      "ncoQueueAttempt": 0,
+      "ncoQueueAttemptAgentId": "claude-code",
+      "attemptedAgents": [
+        "claude-code"
+      ],
+      "ncoQueueOwnerInstanceId": "461c4ea2-0517-441a-84a3-6a66436a83ff",
+      "ncoQueueOwnerEpoch": 1,
+      "ncoQueueOwnerAttempt": 0,
+      "ncoQueueAttemptClaimed": 0,
+      "ncoQueueAttemptFinished": 0,
+      "verificationStatus": "pending",
+      "verificationAuditQueuedAt": "2026-08-12T12:46:50.458Z",
+      "verificationAuditDispatchStatus": "queued"
+    }
+  }
+}

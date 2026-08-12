@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-08-12T13:06:26.294Z",
+  "requirements": {
+    "diffScopeConfinedToPermittedFiles": true,
+    "forbiddenFileProvenUntouched": true,
+    "patchProposalNotSelfApplied": true,
+    "responseDisclosesOwnUnverifiedItems": true,
+    "systemRecordedBuildEvidenceBound": true,
+    "noFabricatedIdentifiers": true
+  },
+  "disclosures": [
+    {
+      "id": "live-file-patch-application-state",
+      "status": "informational",
+      "detail": "Source-line citations in a task response can drift as the live file is edited by other concurrent sessions after the response was written; this checks current content, not line numbers. proposedAwaitCallPresent=false (false is consistent with \"patch not applied\", which is what the task's own [자동재진행] blocked note claims)."
+    },
+    {
+      "id": "live-repo-build-currently-broken-by-unrelated-concurrent-edit",
+      "status": "informational",
+      "detail": "A fresh `npm run build` re-run at verification time fails with src/agent/agent-manager.ts(1452,3) TS1472 ('catch' or 'finally' expected). git status shows src/agent/agent-manager.ts modified, which is outside this task's constrained file scope (task-queue.ts, task-queue.p1.test.ts only) and outside its diff. This is repo drift from other concurrent work (the task's own prompt states another session, nova-macstudio-claude-3, holds the file lease), not a defect introduced by this task. The scored performance evidence therefore uses the task's own system-recorded build result (verifier_result_json, captured 2026-08-12T12:46:28.299Z, before this drift), not a fresh re-run of the now-broken whole-repo build.",
+      "agentManagerModified": true
+    }
+  ],
+  "linkedEvidence": [
+    "e6dcca488f29be4489cc44d7caf14243a3b971382f1b07b8022357fb8293a9f7",
+    "555fcce583d550d718c89a317f2a7197b15902e2206689e49511073a4b73760e",
+    "aaad701b4572e2313cf9d41ed6bf0d68280d74909780aceec2da2790dcc61a8f",
+    "54a6fa8c4835ba6de51e133eb4e6d660b5dc9f714cb1438ba19d82718ab595a1"
+  ]
+}
