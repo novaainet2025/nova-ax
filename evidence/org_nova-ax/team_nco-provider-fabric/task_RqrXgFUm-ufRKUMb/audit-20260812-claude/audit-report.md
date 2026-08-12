@@ -40,11 +40,34 @@ The NCO `POST /api/tasks/task_RqrXgFUm-ufRKUMb/verification` bind this directive
 
 `verification_loops` has **no row** for `task_id='task_RqrXgFUm-ufRKUMb'` (query returned empty), and the dispatched directive `vdir_ebe7be5c-...` has `loop_id=''` (not tied to a remediation loop — it is a fresh `audit_required` directive). The verification criterion "if an open reseed loop exists, its attempt must be completed" is therefore vacuously satisfied: there is no open loop to close.
 
+## Directive status (disclosed, not asserted as closed)
+
+Directive `vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7` (subject `task_RqrXgFUm-ufRKUMb`, worker `task_55C4zlAa8B-eOINE`) was re-read directly from `verification_directives` at two points during this audit, both returning:
+
+```
+status=dispatched  attempt_count=3  dispatched_at=2026-08-12T13:32:43.330Z
+next_attempt_at=(null)  updated_at=2026-08-12T13:32:43.330Z  last_error=(null)
+```
+
+This is **static, not closed** — the directive remains `dispatched` even though the subject task's receipt was consumed 26 minutes earlier (13:06:45). Per project memory (`ax_directive_requeue_checks_worker_task_not_subject`), the requeue poller inspects the *worker* task's completion, not the subject's — so this directive's status transition, if any, is not guaranteed to happen on subject bind and is not something this audit can force or fabricate. This audit does not claim directive closure; it reports the subject-task bind as the fact it can prove, and leaves the directive's own lifecycle as an open, honestly-disclosed item.
+
+## Work report obligation (직접 조회, not fabricated)
+
+The subject task's `metadata_json.workReportId` is unset (`None`) — no work-report slot is linked to this specific task. Querying `nco.db.work_reports` by `team_id='team_nco-provider-fabric'` (the correct lookup per `ax_work_report_redispatch_orphans_source_task_id` / `ax_work_report_limit_query_must_exclude_pending`, since `source_task_id` alone can miss superseded slots) finds exactly one row:
+
+```
+wr_AkNjb-URwmTv7EaR | status=late | source_task_id=(empty) | due_at=2026-08-12T09:00:00Z
+submitted_at=2026-08-12T09:52:48.443Z | body_md length=512
+```
+
+The team's most recent work-report slot (AM, due 09:00 UTC) was **submitted** (52 min late, non-empty 512-char body) — not `missed`/`pending`. It is not linked to this subject task specifically (`source_task_id` empty), so it does not certify *this* task's report, but it does mean the team-level "작업 보고 의무 수신" obligation was met for its most recent due slot. This audit does not submit or alter any `work_reports` row on the subject's behalf (per `ax_auditor_must_not_fabricate_subject_work_report`).
+
 ## Remaining/unverified items
 
+- Directive `vdir_ebe7be5c-...` lifecycle closure is unconfirmed (see above) — a live, disclosed open item, not a failure of the 6/6 result.
 - No bind-step script file was preserved in `scripts/` (the collector's own comment defers binding to a separate main-shell step); the bind is proven via direct DB/API ground truth above rather than by re-reading a script, which is the stronger form of evidence available.
 - The nco repo's own `npm run build` was broken by an unrelated concurrent edit at collection time (disclosed as informational in the claim-verification bundle; does not affect this task's diff-only artifact, which was never applied to the live tree).
 
 ## Verdict
 
-6/6 approved, receipt issued and consumed via `task_complete`, NCO subject task `completed`/`verificationStatus=approved`, no open loop. Directive `vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7` is satisfied by this state; closing on completion of worker task `task_55C4zlAa8B-eOINE`.
+6/6 approved, receipt issued and consumed via `task_complete`, NCO subject task `completed`/`verificationStatus=approved`, no open verification loop, team work-report obligation met for its latest due slot. Directive `vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7` remains `status=dispatched` at report time (attempt_count=3, static across two checks) — its closure is not asserted, only the subject-task bind is.

@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-08-12T13:33:00Z",
+  "directiveId": "vdir_ebe7be5c-1763-46a6-a8bf-bca48af550f7",
+  "queries": [
+    {
+      "table": "verification_directives",
+      "result": {
+        "status": "dispatched",
+        "attempt_count": 3,
+        "dispatched_at": "2026-08-12T13:32:43.330Z",
+        "next_attempt_at": null,
+        "updated_at": "2026-08-12T13:32:43.330Z",
+        "last_error": null
+      }
+    },
+    {
+      "table": "nco.tasks",
+      "field": "metadata_json.workReportId",
+      "result": null
+    },
+    {
+      "table": "nco.work_reports",
+      "filter": "team_id='team_nco-provider-fabric'",
+      "result": {
+        "id": "wr_AkNjb-URwmTv7EaR",
+        "status": "late",
+        "source_task_id": "",
+        "due_at": "2026-08-12T09:00:00.000Z",
+        "submitted_at": "2026-08-12T09:52:48.443Z",
+        "body_md_length": 512
+      }
+    }
+  ],
+  "conclusion": "Directive vdir_ebe7be5c-... remains status=dispatched (not closed) despite subject-task receipt consumption at 13:06:45. Team work-report obligation was met for its latest due slot (late, non-empty). Neither fact is fabricated or forced; both are disclosed as-observed."
+}
