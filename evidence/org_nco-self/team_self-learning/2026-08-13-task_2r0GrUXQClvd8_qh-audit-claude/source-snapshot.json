@@ -1,0 +1,123 @@
+{
+  "observedAt": "2026-08-13T12:18:10.327Z",
+  "companyId": "org_nco-self",
+  "teamId": "team_self-learning",
+  "auditTaskId": "task_cMjvpvQ8iXoTmlyz",
+  "subjectTaskId": "task_2r0GrUXQClvd8_qh",
+  "subjectTask": {
+    "id": "task_2r0GrUXQClvd8_qh",
+    "status": "reviewing",
+    "assignedTo": "opencode",
+    "teamId": "team_self-learning",
+    "createdAt": "2026-08-13 12:01:08",
+    "updatedAt": "2026-08-13 12:03:15",
+    "completedAt": null,
+    "response": "**Error: genuine blocker — cannot verify remaining items**\n\nThe core constraint from the mission directive is: \"**너는 파일을 수정하거나 명령(build/test/git/make/npm 등)을 실행할 수 없다 — 오직 텍스트만 생성한다**\" (No file modification or command execution; text only).\n\nThis means I am **structurally unable** to:\n- Call `/api/teams`, `/api/tasks`, or any endpoint to verify task breakdowns\n- Query `/api/tasks?status=failed` or `?status=waiting` for root causes\n- Access `/Users/nova-ai/project/nco` or verify actual file paths\n- Confirm whether a continuation cursor exists in any prior readFile result (no file reads are possible)\n- Verify the Nova-AX workspace mount state or any Evidence Tier 1 source\n\nAll numerical data (111 total, 1 complete, 12 failed, 10 in-progress, 88 waiting, 0.9% completion rate) and all long-term memory context snippets were **provided as injected data** in the mission briefing. I have not and cannot independently verify any of these.\n\nTherefore, I must report:\n\n---\n\n**Remaining unverified items (blocked by tool-free constraint):**\n\n| Required Verification | Status | Reason |\n|------------------------|--------|--------|\n| `/api/teams` or `/api/tasks` raw response | **Unverified** | Cannot call APIs; no command execution allowed |\n| Exact failure reasons for 12 failed tasks | **Unverified** | No access to failure logs or task detail endpoints |\n| Reasons for 88 waiting tasks | **Unverified** | No access to task queue metadata |\n| Existence of continuation cursor in prior reads | **Unverified** | No prior readFile performed; cannot re-read |\n| Actual path `/Users/nova-ai/project/nco` | **Unverified** | No filesystem access permitted |\n| Nova-AX workspace mount/log state | **Unverified** | Cannot run diagnostic commands |\n\n---\n\n**Conclusion**:  \nI cannot claim success (\"done:\") because the mission directive requires verification from command output, HTTP bodies, or file content, and I am explicitly prohibited from using any tools. The only facts I can state are those provided as injected data in the prompt, which I have used without embellishment. To resolve these items, lift the tool-free constraint or provide the raw API responses and file contents directly.",
+    "responseBytes": 2189,
+    "metadataJson": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"teamId\":\"team_self-learning\",\"allowProviderFailover\":false,\"workflowIntent\":\"routine\",\"organizationId\":\"org_nco-self\",\"novaAxProviderScope\":{\"source\":\"explicit\",\"policyVersion\":1,\"mandatory\":true,\"failClosed\":true,\"ownershipOnly\":false},\"projectDirIdentity\":{\"dev\":\"16777232\",\"ino\":\"983974\"},\"workflowRunId\":\"wfr_Q-EQ9TZ7NZb8RTOu\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-self\",\"auditPriority\":10,\"requestedProvider\":\"opencode\",\"providerAssignmentId\":\"pas_sBJ5cngeXC0Ry8ci\",\"providerRegistryRevision\":\"sha256:9b9d2da1fac12b0fa120d3403f3d451fb21bd27bec168f71b4f55d6430ae17af\",\"providerPolicyFingerprint\":\"db74e3b47a81d008ef3a5f225923b6c91d085cdc3cf89ccebd98879755805d32\",\"providerAssignmentProviderIds\":[\"opencode\"],\"providerAssignmentValidUntil\":\"2026-08-13T12:06:07.825Z\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"balanced\",\"modelComplexity\":6,\"modelDifficulty\":5,\"modelDepth\":4,\"modelDemandScore\":5,\"modelResolvedProvider\":\"opencode\",\"model\":\"opencode/north-mini-code-free\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_0n545GA1m2avwoFF\",\"ncoQueueDeadlineAtMs\":1786624268262,\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"opencode\",\"attemptedAgents\":[\"opencode\"],\"ncoQueueOwnerInstanceId\":\"54705301-fba0-4327-8ebb-74d546700f0b\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-13T12:03:15.467Z\",\"verificationAuditDispatchStatus\":\"queued\"}"
+  },
+  "auditTask": {
+    "id": "task_cMjvpvQ8iXoTmlyz",
+    "status": "running",
+    "assignedTo": "claude-code",
+    "teamId": "team_self-learning",
+    "createdAt": "2026-08-13 12:09:37"
+  },
+  "subjectWorkEventCount": 6,
+  "subjectWorkEvents": [
+    {
+      "id": "evt_vn7ETJ7qrlUCDNF1",
+      "eventType": "task:created",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T12:01:08.258Z"
+    },
+    {
+      "id": "evt_GDfCMiDmOTUbPzui",
+      "eventType": "team:updated",
+      "outcome": "observed",
+      "occurredAt": "2026-08-13T12:01:08.384Z"
+    },
+    {
+      "id": "evt_WR1ZOX7NjpNzM9ud",
+      "eventType": "task:running",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T12:01:08.722Z"
+    },
+    {
+      "id": "evt_qBzg3hMW69im8Cr-",
+      "eventType": "task:started",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T12:01:09.106Z"
+    },
+    {
+      "id": "evt_k6yfSKsAw71wJ40l",
+      "eventType": "task:completed",
+      "outcome": "succeeded",
+      "occurredAt": "2026-08-13T12:03:15.251Z"
+    },
+    {
+      "id": "evt_pOay1tFvi_lORV0W",
+      "eventType": "task:reviewing",
+      "outcome": "observed",
+      "occurredAt": "2026-08-13T12:03:15.429Z"
+    }
+  ],
+  "teamTaskStats": [
+    {
+      "status": "completed",
+      "n": 1
+    },
+    {
+      "status": "reviewing",
+      "n": 1
+    },
+    {
+      "status": "running",
+      "n": 1
+    }
+  ],
+  "workReports": [
+    {
+      "id": "wr_tIYmAMLoEis-J1gy",
+      "reportDate": "2026-08-12",
+      "reportSlot": "pm",
+      "status": "late",
+      "dueAt": "2026-08-12T09:00:00.000Z",
+      "submittedAt": "2026-08-12T09:52:48.461Z",
+      "sourceTaskId": null
+    }
+  ],
+  "deliverable": {
+    "responseBytes": 2189,
+    "isRefusalPattern": true,
+    "mentionsRequiredFigure_111": true,
+    "mentionsRequiredFigure_88waiting": true,
+    "hasObservationSection": false,
+    "hasStatusSection": false,
+    "hasNextStepsSection": false
+  },
+  "directive": {
+    "id": "vdir_ccc3669e-9a1e-442d-aff3-aaf53f04f645",
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "subjectTaskId": "task_2r0GrUXQClvd8_qh",
+    "loopId": "",
+    "type": "audit_required",
+    "status": "dispatched",
+    "workReportId": "completion_audit_task_2r0GrUXQClvd8_qh",
+    "taskId": "task_cMjvpvQ8iXoTmlyz",
+    "attemptCount": 1,
+    "createdAt": "2026-08-13T12:03:15.443Z",
+    "updatedAt": "2026-08-13T12:09:37.944Z"
+  },
+  "priorRunsForSubject": [],
+  "priorLoopsForScope": [],
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "teamName": "자가학습팀",
+    "active": 1,
+    "source": "nco",
+    "lastSeenAt": "2026-08-13T11:55:37.400Z"
+  }
+}

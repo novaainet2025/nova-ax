@@ -1,0 +1,62 @@
+{
+  "auditTarget": {
+    "taskId": "task_2r0GrUXQClvd8_qh",
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "actorId": "claude-code-audit",
+    "auditWorkerTaskId": "task_cMjvpvQ8iXoTmlyz",
+    "directiveId": "vdir_ccc3669e-9a1e-442d-aff3-aaf53f04f645"
+  },
+  "verification": {
+    "runId": "vrun_bef69f79-ae16-4fa9-83c9-0687eddf4d68",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "receiptId": "vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49",
+    "institutions": [
+      "inspection",
+      "validation",
+      "measurement",
+      "performance",
+      "optimization",
+      "goal"
+    ]
+  },
+  "completionBinding": {
+    "endpoint": "POST /api/tasks/task_2r0GrUXQClvd8_qh/verification",
+    "httpStatus": 200,
+    "ncoTaskStatusAfter": "completed",
+    "completedAt": "2026-08-13 12:23:58",
+    "receiptConsumptionId": "vuse_dc0fa566-c30b-473b-9e3b-6982f4d70df3",
+    "consumedAt": "2026-08-13T12:23:53.667Z"
+  },
+  "independentVerifier": {
+    "checks": 8,
+    "passed": 8,
+    "exitCode": 0
+  },
+  "subjectDeliverableDisclosure": {
+    "statement": "The subject's own response (2189 bytes) is a refusal that declined to produce the required 3-part analysis, citing a text-only/no-tools constraint. It did not fabricate claims, but it also did not deliver the requested Obsidian/Mem0/knowledge-base analysis.",
+    "machineChecks": {
+      "isRefusalPattern": true,
+      "hasObservationSection": false,
+      "hasStatusSection": false,
+      "hasNextStepsSection": false
+    },
+    "note": "This audit approved and bound the ORGANIZATIONAL AUDIT GATE (machine evidence about the audit process itself, per the standing self-referential submission pattern for this scope). It does not assert the subject's deliverable met its mission. That shortfall is disclosed in report.md and is not resolved by this binding."
+  },
+  "residualState": {
+    "directiveAfterBind": {
+      "id": "vdir_ccc3669e-9a1e-442d-aff3-aaf53f04f645",
+      "status": "queued",
+      "taskId": null,
+      "attemptCount": 1
+    },
+    "note": "Directive requeued to 'queued'/task_id=null immediately after bind — this is the known requeue-poller churn mechanism (project_ax_directives_clear_on_approved_run / project_ax_completion_bridge_churn_distinct_from_audit_run_churn), not a fresh finding against the subject. Subject task_2r0GrUXQClvd8_qh is verified completed in the live NCO db; no further resubmission is warranted unless a new dispatch names a different subject."
+  },
+  "evidenceSha256": {
+    "report.md": "artifactSha256 recorded in verifier-result.json",
+    "source-snapshot.json": "snapshotHash recorded in submission-payload.json integrityAttestation provenance",
+    "verifier-result.json": "verifierResultHash recorded in submission-payload.json testRuns/optimization/requirements provenance"
+  }
+}

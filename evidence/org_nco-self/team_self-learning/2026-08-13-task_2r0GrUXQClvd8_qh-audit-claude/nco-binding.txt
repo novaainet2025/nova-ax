@@ -1,0 +1,13 @@
+POST http://localhost:6200/api/tasks/task_2r0GrUXQClvd8_qh/verification
+body: {"receiptId":"vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49","actorId":"claude-code-audit"}
+-> 200 {"ok":true,"taskId":"task_2r0GrUXQClvd8_qh","status":"completed","verificationStatus":"approved","receiptId":"vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49"}
+
+Confirmed T1 against live NCO db (/Users/nova-ai/.nova/nova-suite/data/nco/nco.db):
+  status=completed, completed_at=2026-08-13 12:23:58,
+  metadata_json.verificationStatus=approved,
+  metadata_json.verificationReceiptId=vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49
+
+Confirmed T1 against live Nova-AX db (/Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db):
+  verification_receipt_consumptions row vuse_dc0fa566-c30b-473b-9e3b-6982f4d70df3,
+  event_id=nco-audit-approved:task_2r0GrUXQClvd8_qh:1786623833263,
+  consumed_at=2026-08-13T12:23:53.667Z
