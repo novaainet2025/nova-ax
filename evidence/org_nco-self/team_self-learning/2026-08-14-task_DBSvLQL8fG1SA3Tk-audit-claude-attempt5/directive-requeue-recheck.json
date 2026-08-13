@@ -1,0 +1,57 @@
+{
+  "directive_live_state": [
+    {
+      "id": "vdir_a2edb04e-6e83-40e0-b9b3-d3e0e35e755f",
+      "status": "dispatched",
+      "subject_task_id": "task_DBSvLQL8fG1SA3Tk",
+      "attempt_count": 5,
+      "task_id": "task_zqcZIW1LAvjQo_KM",
+      "updated_at": "2026-08-13T18:04:40.376Z"
+    }
+  ],
+  "receipt_consumption_ledger": [
+    {
+      "id": "vuse_1835ca80-2338-4ccc-a53d-a54b8e77bca7",
+      "receipt_id": "vrcpt_ac2241a1-289f-4b82-a252-2fb1472b8759",
+      "event_id": "nco-audit-approved:task_DBSvLQL8fG1SA3Tk:1786639626094",
+      "consumed_at": "2026-08-13T16:47:06.105Z"
+    }
+  ],
+  "worker_task_id": "task_zqcZIW1LAvjQo_KM",
+  "worker_task_created_at": "2026-08-13 18:04:40",
+  "worker_task_status": "running",
+  "worker_task_assigned_to": "claude-code",
+  "subject_task_id": "task_DBSvLQL8fG1SA3Tk",
+  "subject_task_status": "completed",
+  "subject_verification_status": "approved",
+  "subject_verification_receipt_id": "vrcpt_ac2241a1-289f-4b82-a252-2fb1472b8759",
+  "subject_verification_approved_at": "2026-08-13T16:47:06.107Z",
+  "verification_run": {
+    "id": "vrun_6427ebae-4203-4868-bb96-4109ed90518f",
+    "task_id": "task_DBSvLQL8fG1SA3Tk",
+    "status": "approved",
+    "passed_institutions": 6,
+    "created_at": "2026-08-13T16:47:00.665Z"
+  },
+  "institution_verdicts": [
+    { "institution": "inspection", "name": "검사기관", "passed": true, "failures": [] },
+    { "institution": "validation", "name": "검증기관", "passed": true, "failures": [] },
+    { "institution": "measurement", "name": "실측기관", "passed": true, "failures": [] },
+    { "institution": "performance", "name": "성능테스트기관", "passed": true, "failures": [] },
+    { "institution": "optimization", "name": "최적화기관", "passed": true, "failures": [] },
+    { "institution": "goal", "name": "목표달성 체크기관", "passed": true, "failures": [] }
+  ],
+  "open_reseeded_loop_check": {
+    "query": "SELECT * FROM verification_loops WHERE task_id='task_DBSvLQL8fG1SA3Tk'",
+    "rows_found": 0,
+    "conclusion": "no verification_loops row exists for this subject task_id — original run vrun_6427ebae was approved on first submission (6/6), so no action_required/resubmitted loop was ever opened. [검증기준]의 '열린 반시드 루프가 있으면' 조건이 공허하게 충족됨(vacuously satisfied) — 닫아야 할 열린 루프 자체가 없음."
+  },
+  "max_attempts_boundary_check": {
+    "source": "/Users/nova-ai/project/nova-ax/dist/core/verification-authority.js (live-running build, PID 38195)",
+    "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS_default": 5,
+    "env_override_present": false,
+    "comparison_at_requeue_check": "attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS (line ~1323) -> exhaustDirective(row, attemptCount, reason)",
+    "conclusion": "attempt_count is now 5, satisfying attemptCount >= 5. On the NEXT requeue-poller status check of worker task task_zqcZIW1LAvjQo_KM (whenever it produces a requeue 'reason'), the poller will call exhaustDirective instead of requeuing to attempt 6, terminating the directive as 'cancelled'/exhausted rather than churning further. Verified against the actual running dist build, not from memory alone."
+  },
+  "note": "attempt_count now 5/5 (MAX_ATTEMPTS reached; was 4 at prior audit-claude-attempt4, checked 2026-08-13T17:44:40Z). requeue-poller fired again; this session (task_zqcZIW1LAvjQo_KM) is the dispatched worker for attempt 5. Subject unchanged: still completed/approved/receipt-consumed since 2026-08-13T16:47:06Z, single unchanged consumption row. This is the final attempt before exhaustDirective is expected to auto-cancel the directive on any subsequent requeue check; confirmed against live dist source, not memory."
+}
