@@ -1,0 +1,128 @@
+{
+  "observedAt": "2026-08-13T16:43:53.353Z",
+  "companyId": "org_nco-self",
+  "teamId": "team_self-learning",
+  "auditTaskId": "task_klX5PLZVzp4l5VPA",
+  "subjectTaskId": "task_DBSvLQL8fG1SA3Tk",
+  "subjectTask": {
+    "id": "task_DBSvLQL8fG1SA3Tk",
+    "status": "reviewing",
+    "assignedTo": "openclaw",
+    "teamId": "team_self-learning",
+    "createdAt": "2026-08-13 16:00:29",
+    "updatedAt": "2026-08-13 16:02:09",
+    "completedAt": null,
+    "response": "상태: 검증 차단\n\n요청에서 도구·명령 사용이 금지되었고, 다음 필수 증거도 제공되지 않았다.\n\n- 저장된 Obsidian 개선 노트의 읽기 결과\n- Mem0 등록 식별자와 재조회 결과\n- 지식 베이스 갱신 후 조회 결과\n- 에이전트별 작업 이력·오류 원문·작업 유형\n- `readFile` 결과 또는 continuation cursor\n\n따라서 미확인 항목을 현재 응답에서 검증하거나 실제 연동·저장을 수행할 수 없다. 제공된 운영 수치의 분석은 가능하지만, 그것만으로 Obsidian 작성, Mem0 연동, 지식 베이스 최적화의 이행을 입증할 수는 없다.\n\n검증을 계속하려면 위 세 저장소의 변경 후 읽기 결과와, continuation cursor가 있다면 해당 오프셋 이후의 내용이 추가로 제공되어야 한다. 현재는 성공이나 완료를 표시하지 않는다.",
+    "responseBytes": 422,
+    "metadataJson": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"teamId\":\"team_self-learning\",\"allowProviderFailover\":false,\"workflowIntent\":\"routine\",\"organizationId\":\"org_nco-self\",\"novaAxProviderScope\":{\"source\":\"explicit\",\"policyVersion\":1,\"mandatory\":true,\"failClosed\":true,\"ownershipOnly\":false},\"projectDirIdentity\":{\"dev\":\"16777232\",\"ino\":\"983974\"},\"workflowRunId\":\"wfr_nwTfziNABRM1BeGT\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-self\",\"auditPriority\":10,\"requestedProvider\":\"openclaw\",\"providerAssignmentId\":\"pas_64LwtjlFmM3Vv0nX\",\"providerRegistryRevision\":\"sha256:9b9d2da1fac12b0fa120d3403f3d451fb21bd27bec168f71b4f55d6430ae17af\",\"providerPolicyFingerprint\":\"db74e3b47a81d008ef3a5f225923b6c91d085cdc3cf89ccebd98879755805d32\",\"providerAssignmentProviderIds\":[\"openclaw\"],\"providerAssignmentValidUntil\":\"2026-08-13T16:05:28.903Z\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":8,\"modelDifficulty\":6,\"modelDepth\":5,\"modelDemandScore\":7,\"modelResolvedProvider\":\"openclaw\",\"model\":\"gpt-5.6-sol\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_hnWkAQTs6WdcKRHw\",\"ncoQueueDeadlineAtMs\":1786638629218,\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"openclaw\",\"attemptedAgents\":[\"openclaw\"],\"ncoQueueOwnerInstanceId\":\"54705301-fba0-4327-8ebb-74d546700f0b\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-13T16:02:09.968Z\",\"verificationAuditDispatchStatus\":\"queued\"}"
+  },
+  "auditTask": {
+    "id": "task_klX5PLZVzp4l5VPA",
+    "status": "running",
+    "assignedTo": "claude-code",
+    "teamId": "team_self-learning",
+    "createdAt": "2026-08-13 16:40:39"
+  },
+  "subjectWorkEventCount": 6,
+  "subjectWorkEvents": [
+    {
+      "id": "evt_G3JOJl7O4NiozUGN",
+      "eventType": "task:created",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T16:00:29.205Z"
+    },
+    {
+      "id": "evt_GYnjpqSyID8JTqcn",
+      "eventType": "task:running",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T16:00:29.305Z"
+    },
+    {
+      "id": "evt_HmQj8bba1S1FhUtj",
+      "eventType": "team:updated",
+      "outcome": "observed",
+      "occurredAt": "2026-08-13T16:00:29.311Z"
+    },
+    {
+      "id": "evt_eVXYK8VVgV7WXr6B",
+      "eventType": "task:started",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T16:00:29.400Z"
+    },
+    {
+      "id": "evt_IjFGFTEsqUT0H6hi",
+      "eventType": "task:completed",
+      "outcome": "succeeded",
+      "occurredAt": "2026-08-13T16:02:09.744Z"
+    },
+    {
+      "id": "evt_EghABJ-lPPuFTYvB",
+      "eventType": "task:reviewing",
+      "outcome": "observed",
+      "occurredAt": "2026-08-13T16:02:09.930Z"
+    }
+  ],
+  "teamTaskStats": [
+    {
+      "status": "completed",
+      "n": 18
+    },
+    {
+      "status": "failed",
+      "n": 1
+    },
+    {
+      "status": "reviewing",
+      "n": 1
+    },
+    {
+      "status": "running",
+      "n": 1
+    }
+  ],
+  "workReports": [
+    {
+      "id": "wr_tIYmAMLoEis-J1gy",
+      "reportDate": "2026-08-12",
+      "reportSlot": "pm",
+      "status": "late",
+      "dueAt": "2026-08-12T09:00:00.000Z",
+      "submittedAt": "2026-08-12T09:52:48.461Z",
+      "sourceTaskId": null
+    }
+  ],
+  "deliverable": {
+    "responseBytes": 422,
+    "isVerificationBlockedPattern": true,
+    "mentionsInjectedFigure_125": false,
+    "mentionsInjectedFigure_88": false,
+    "hasObservationSection": false,
+    "hasStatusSection": false,
+    "hasNextStepsSection": false,
+    "declinesFabrication": true
+  },
+  "directive": {
+    "id": "vdir_a2edb04e-6e83-40e0-b9b3-d3e0e35e755f",
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "subjectTaskId": "task_DBSvLQL8fG1SA3Tk",
+    "loopId": "",
+    "type": "audit_required",
+    "status": "dispatched",
+    "workReportId": "completion_audit_task_DBSvLQL8fG1SA3Tk",
+    "taskId": "task_klX5PLZVzp4l5VPA",
+    "attemptCount": 1,
+    "createdAt": "2026-08-13T16:02:09.939Z",
+    "updatedAt": "2026-08-13T16:40:39.661Z"
+  },
+  "priorRunsForSubject": [],
+  "priorLoopsForScope": [],
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "teamName": "자가학습팀",
+    "active": 1,
+    "source": "nco",
+    "lastSeenAt": "2026-08-13T16:40:38.632Z"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "artifactSha256": "f87b0e12f1806ca3fb963d659dcc2e8ea2bb5706c77f4570657f20046da170ee",
+  "requiredChecks": 8,
+  "passedChecks": 8,
+  "allPassed": true,
+  "durationMs": 11,
+  "observedAt": "2026-08-13T16:46:18.155Z",
+  "checks": [
+    {
+      "id": "REQ-subject-ground-truth-matches-report",
+      "passed": true,
+      "detail": "truth status=reviewing agent=openclaw bytes=422 completedAt=null; report states it=true",
+      "evidenceHash": "ee686d9b990f7f7e36d3466bfc827621ba11fef13a53815109bde363652d8ac1"
+    },
+    {
+      "id": "REQ-work-event-sequence-matches-report",
+      "passed": true,
+      "detail": "eventCount=6 last two=task:completed/succeeded,task:reviewing/observed; report states it=true",
+      "evidenceHash": "4577bfe4100d9da444fee9067a48b6851de655b9e063c01a471c2e1204e7906e"
+    },
+    {
+      "id": "REQ-deliverable-shortfall-honestly-disclosed",
+      "passed": true,
+      "detail": "isBlocked=true hasObs=false hasStatus=false hasNext=false declinesFabrication=true; report discloses shortfall=true",
+      "evidenceHash": "a86ea00b4b82965d78197c921de4a4f40e40b7ea1f8f3609f2924b0432874bcc"
+    },
+    {
+      "id": "REQ-team-task-distribution-matches-report",
+      "passed": true,
+      "detail": "stats={\"completed\":18,\"failed\":1,\"reviewing\":1,\"running\":1}; report states it=true",
+      "evidenceHash": "7cf44fa7816b1776c57eac4f2b4decd1583ba9cca600d89f4068d97f2716ea57"
+    },
+    {
+      "id": "REQ-work-report-ledger-matches-report",
+      "passed": true,
+      "detail": "ledger={\"d\":\"2026-08-12\",\"s\":\"pm\",\"status\":\"late\",\"due\":\"2026-08-12T09:00:00.000Z\",\"sub\":\"2026-08-12T09:52:48.461Z\"}; report states it=true",
+      "evidenceHash": "96acfd328ae1ba1ca8c9021e12e3fb19ec62ac17cd36cc0ff31efe8902f45ab7"
+    },
+    {
+      "id": "REQ-directive-state-matches-report",
+      "passed": true,
+      "detail": "directive={\"status\":\"dispatched\",\"attemptCount\":1,\"workReportId\":\"completion_audit_task_DBSvLQL8fG1SA3Tk\",\"taskId\":\"task_klX5PLZVzp4l5VPA\"}; report states it=true",
+      "evidenceHash": "b7282a60f59652d6a35af4bfa39169619d6d59e73482ab391bdda42ebcd86d76"
+    },
+    {
+      "id": "REQ-first-attempt-no-prior-runs-or-loops",
+      "passed": true,
+      "detail": "runCount=0 loopCount=0; report states it=true",
+      "evidenceHash": "6ebeaa280ca6a93c5e2feeeaa1114ae2f8936ce4efc0289814edc4227278b654"
+    },
+    {
+      "id": "REQ-no-unearned-subject-success-claim",
+      "passed": true,
+      "detail": "no forbidden success language=true; explicit disclaimer present=true",
+      "evidenceHash": "aadbbaa4915da07c0d4604c45d54929b8835c7c81a6a897e02641051037e4498"
+    }
+  ]
+}

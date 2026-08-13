@@ -1,0 +1,153 @@
+{
+  "taskId": "task_DBSvLQL8fG1SA3Tk",
+  "companyId": "org_nco-self",
+  "teamId": "team_self-learning",
+  "actorId": "claude-code-audit",
+  "taskType": "general",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/org_nco-self/team_self-learning/2026-08-14-task_DBSvLQL8fG1SA3Tk-audit-claude/report.md",
+    "expectedSha256": "f87b0e12f1806ca3fb963d659dcc2e8ea2bb5706c77f4570657f20046da170ee",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "f87b0e12f1806ca3fb963d659dcc2e8ea2bb5706c77f4570657f20046da170ee",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-sqlite-integrity-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T16:47:00.087Z",
+      "evidenceHash": "34b717d1e815fc9bb362a0e7a070ef7b6d200cd2552ba6938da43249b83d4816"
+    }
+  },
+  "measurements": [
+    {
+      "name": "audit-report-claims-independently-reproduced",
+      "unit": "requirements",
+      "baseline": 0,
+      "current": 8,
+      "target": 8,
+      "direction": "higher_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "node-requirement-counter",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T16:47:00.087Z",
+        "evidenceHash": "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "task-DBSvLQL8fG1SA3Tk-audit-independent-verifier",
+      "exitCode": 0,
+      "durationMs": 11,
+      "commandHash": "bd56004df2a3739eaf5966f78e71494f3031af110d68fa9a24528e711ef304c9",
+      "outputHash": "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T16:47:00.087Z",
+        "evidenceHash": "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T16:47:00.087Z",
+      "evidenceHash": "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-subject-ground-truth-matches-report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "ee686d9b990f7f7e36d3466bfc827621ba11fef13a53815109bde363652d8ac1",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-work-event-sequence-matches-report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "4577bfe4100d9da444fee9067a48b6851de655b9e063c01a471c2e1204e7906e",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-deliverable-shortfall-honestly-disclosed",
+      "satisfied": true,
+      "evidenceHashes": [
+        "a86ea00b4b82965d78197c921de4a4f40e40b7ea1f8f3609f2924b0432874bcc",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-team-task-distribution-matches-report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "7cf44fa7816b1776c57eac4f2b4decd1583ba9cca600d89f4068d97f2716ea57",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-work-report-ledger-matches-report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "96acfd328ae1ba1ca8c9021e12e3fb19ec62ac17cd36cc0ff31efe8902f45ab7",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-directive-state-matches-report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "b7282a60f59652d6a35af4bfa39169619d6d59e73482ab391bdda42ebcd86d76",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-first-attempt-no-prior-runs-or-loops",
+      "satisfied": true,
+      "evidenceHashes": [
+        "6ebeaa280ca6a93c5e2feeeaa1114ae2f8936ce4efc0289814edc4227278b654",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    },
+    {
+      "id": "REQ-no-unearned-subject-success-claim",
+      "satisfied": true,
+      "evidenceHashes": [
+        "aadbbaa4915da07c0d4604c45d54929b8835c7c81a6a897e02641051037e4498",
+        "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-goal-mapper",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T16:47:00.087Z",
+      "evidenceHash": "21d8e5b4682fed273fec9b51f2acd74f83bd9e528aff551442b8906b188ba07e"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "비사용자 인터페이스 마크다운 감사 보고 산출물",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-artifact-classifier",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T16:47:00.087Z",
+      "evidenceHash": "08bbc8d687adc48f38040e6aa8773afeeeaa777540c5d70177bc041e9b8d18f5"
+    }
+  }
+}
