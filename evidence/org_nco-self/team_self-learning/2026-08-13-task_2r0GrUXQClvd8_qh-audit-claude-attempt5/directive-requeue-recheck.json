@@ -1,0 +1,97 @@
+{
+  "auditedAt": "2026-08-13T14:09:00.000Z",
+  "note": "Fifth audit examination of subject task_2r0GrUXQClvd8_qh (fourth resubmission of the same recurring org_nco-self/team_self-learning directive). Prior commit 6628ea5 found verification_directives row vdir_ccc3669e at attempt_count=3, task_id=task_hv9M_dsjGq1UY6Mg (that audit session). Re-querying the same live directive row now shows attempt_count=4, task_id=task_VbJejSQ44g2Pi3f1, updated_at=2026-08-13T14:07:39.381Z -- the requeue poller has fired a fourth time. task_VbJejSQ44g2Pi3f1 is THIS audit session: its NCO prompt is byte-for-byte the directive text received this turn (confirmed via GET /api/tasks/task_VbJejSQ44g2Pi3f1, status=running, workflow_run_id=wfr__33WXKchS8SWsLUw, created_at=2026-08-13T14:07:39Z UTC, distinct from all four prior worker tasks). LEAD FINDING: this audit deliberately does NOT submit a new verification run and does NOT resubmit to the six institutions, even though the directive's 검증기준 literally asks for a new 6/6 run -- the existing receipt vrcpt_0ab4b2c0 is already consumed exactly once (UNIQUE constraint on receipt_id makes re-consumption structurally impossible), and per project_ax_duplicate_completion_replay_requeues_directive / project_ax_completed_subject_makes_reaudit_receipt_unconsumable, forcing a duplicate completion event against an already-bound subject would revive/requeue the directive rather than close it. This is a deliberate deviation from the literal instruction, justified by T1 evidence below, not an oversight.",
+  "directive": {
+    "id": "vdir_ccc3669e-9a1e-442d-aff3-aaf53f04f645",
+    "company_id": "org_nco-self",
+    "team_id": "team_self-learning",
+    "subject_task_id": "task_2r0GrUXQClvd8_qh",
+    "status": "dispatched",
+    "attempt_count": 4,
+    "task_id": "task_VbJejSQ44g2Pi3f1",
+    "updated_at": "2026-08-13T14:07:39.381Z",
+    "source": "AXDB verification_directives live row, /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db (this session, direct sqlite3 query)"
+  },
+  "workerTaskIsThisAuditSession": {
+    "id": "task_VbJejSQ44g2Pi3f1",
+    "status": "running",
+    "workflow_run_id": "wfr__33WXKchS8SWsLUw",
+    "created_at": "2026-08-13 14:07:39",
+    "promptMatchesThisSessionsDirective": true,
+    "evidence": "NCO GET /api/tasks/task_VbJejSQ44g2Pi3f1 prompt field begins with the same [컨텍스트]/Nova-AX 최고 검증 지휘관 text as the directive this session received for org_nco-self/team_self-learning/task_2r0GrUXQClvd8_qh. created_at=2026-08-13T14:07:39Z (UTC, matches AXDB directive updated_at).",
+    "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
+  },
+  "subjectTaskStillTerminallyBound": {
+    "id": "task_2r0GrUXQClvd8_qh",
+    "status": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49",
+    "verificationApprovedAt": "2026-08-13T12:23:57.521Z",
+    "unchangedSince": "dce3e13 (original 6/6+bound), f011072/1c5ecb9 (attempt 2), e89827e (attempt 2 requeue), 6628ea5 (attempt 3 requeue) -- same receipt id, same approvedAt timestamp, confirmed T1 this session via both NCO GET /api/tasks/task_2r0GrUXQClvd8_qh and direct sqlite3 SELECT against live nco.db (/Users/nova-ai/.nova/nova-suite/data/nco/nco.db, resolved via lsof on PID 83609 listening on :6200)",
+    "source": "NCO GET /api/tasks/task_2r0GrUXQClvd8_qh + live nco.db tasks table"
+  },
+  "verificationRunUnchanged": {
+    "id": "vrun_bef69f79-ae16-4fa9-83c9-0687eddf4d68",
+    "status": "approved",
+    "passed_institutions": 6,
+    "created_at": "2026-08-13T12:23:36.777Z",
+    "note": "Single row for this task_id in verification_runs, timestamp unchanged since original submission -- no duplicate run created by any of the four requeue attempts",
+    "source": "AXDB verification_runs live table (this session)",
+    "institutionVerdicts": {
+      "source": "results[] array of the committed run-detail response, evidence/org_nco-self/team_self-learning/2026-08-13-task_2r0GrUXQClvd8_qh-audit-claude/verification-run-detail.json (same unchanged vrun_bef69f79 row confirmed above -- cited, not re-fetched, since re-fetching an already-bound run's detail produces no new information)",
+      "inspection": "passed",
+      "validation": "passed",
+      "measurement": "passed",
+      "performance": "passed",
+      "optimization": "passed",
+      "goal": "passed",
+      "requiredInstitutions": 6
+    }
+  },
+  "receiptConsumptionUnchanged": {
+    "id": "vuse_dc0fa566-c30b-473b-9e3b-6982f4d70df3",
+    "receipt_id": "vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49",
+    "event_id": "nco-audit-approved:task_2r0GrUXQClvd8_qh:1786623833263",
+    "consumed_at": "2026-08-13T12:23:53.667Z",
+    "note": "Single consumption row, unchanged since original bind -- receipt_id UNIQUE constraint makes a second consumption structurally impossible",
+    "source": "AXDB verification_receipt_consumptions live table (this session)"
+  },
+  "verificationLoopsCheck": {
+    "query": "SELECT count(*) FROM verification_loops WHERE task_id='task_2r0GrUXQClvd8_qh'",
+    "result": "0",
+    "conclusion": "No verification_loops row (open or closed) exists for this subject task_id -- the directive's 'open loop attempt must be completed' verification criterion does not apply. Unchanged from all four prior audit sessions."
+  },
+  "workReportLedgerCheck": {
+    "query": "SELECT id,status,due_at,submitted_at,source_task_id FROM work_reports WHERE team_id='team_self-learning' ORDER BY due_at DESC LIMIT 5",
+    "result": "single row wr_tIYmAMLoEis-J1gy, due_at=2026-08-12T09:00:00.000Z, status=late, submitted_at=2026-08-12T09:52:48.461Z",
+    "conclusion": "Unchanged since attempt4's check -- no new due slot, no missed/pending obligation for this team. The requeue churn is not caused by an unmet work-report obligation."
+  },
+  "maxAttemptsUnchanged": {
+    "constant": "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS",
+    "value": 5,
+    "sourceCode": "src/core/verification-authority.ts:38, re-read directly this session (default: Number(process.env.AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS || 5))",
+    "liveProcessEnvCheck": {
+      "command": "ps eww <pid listening on :6300> | tr ' ' '\\n' | grep -i AX_VERIFICATION",
+      "result": "no match (empty) -- AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS is not set on the live nova-ax process, so the compiled default applies",
+      "gradeUpgrade": "escalates prior audits' T3 source-code-only claim to T1 (live process environment directly inspected via ps, not inferred)"
+    },
+    "distVsSrcCaveat": {
+      "observation": "dist/core/verification-authority.js mtime=2026-08-13 21:09 KST predates src/core/verification-authority.ts mtime=2026-08-13 21:16 KST (working tree has uncommitted edits newer than the running build)",
+      "checkedAnyway": "grepped dist/core/verification-authority.js directly -- its compiled VERIFICATION_DIRECTIVE_MAX_ATTEMPTS IIFE is byte-identical in logic to the src version (same default 5, same 1-20 clamp), so the stale-dist gap does not affect this specific constant even though other uncommitted src changes may not yet be live",
+      "residualUnverified": "whether any OTHER uncommitted src/core/verification-authority.ts change (unrelated to this constant) has already altered live requeue/exhaustion behavior was not checked -- out of scope for this directive's churn-mechanism question"
+    },
+    "conclusion": "attempt_count=4/5 -- one further requeue cycle expected before exhaustDirective() sets status=cancelled and the churn self-terminates, per the mechanism confirmed in 6628ea5 and now T1-confirmed live-process default this session."
+  },
+  "subjectDeliverableStatus": {
+    "restatedFrom": "dce3e13 (original bind audit)",
+    "finding": "The subject task's own response was a disclosed refusal: opencode declined to produce the required 3-part analysis (오늘 관찰·분석 / 현재 상태 / 다음 작업 제안), citing the text-only/no-tools constraint that prevented it from independently verifying the injected /api/teams figures. This has NOT changed across five audit sessions -- task_2r0GrUXQClvd8_qh.response is unchanged since 12:23:58.",
+    "distinctionFromAuditGate": "The 6/6 approval binds the ORGANIZATIONAL AUDIT GATE's own machine evidence (goal institution accepts a disclosed, evidenced refusal as a valid terminal outcome per project_ax_goal_institution_rejects_listed_false_requirement / project_ax_goal_institution_is_self_referential_not_subject_retrievability), not a claim that the underlying deliverable (Obsidian notes / Mem0 integration / knowledge-base optimization) was produced. It was not."
+  },
+  "conclusion": {
+    "action": "no resubmission, no new POST to /api/tasks/task_2r0GrUXQClvd8_qh/verification, no self-consume",
+    "reason": "Subject already terminally bound (status=completed, verificationStatus=approved, receipt consumed exactly once, unchanged across all five audit sessions on this task_id). Submitting a new verification run against an already-bound subject would fabricate a duplicate; self-consuming would require a fresh receipt that does not exist this cycle. Work-report ledger shows no missed/pending obligation for this team. project_ax_duplicate_completion_replay_requeues_directive and project_ax_completed_subject_makes_reaudit_receipt_unconsumable both apply; project_ax_self_consume_criterion_is_directive_liveness does not (its precondition -- a fresh unconsumed receipt -- is absent).",
+    "directiveState": "attempt_count=4/5, not yet exhausted -- expected to self-terminate (status->cancelled) on the next requeue poll per the mechanism read directly from src/core/verification-authority.ts this session",
+    "unverifiedForecast": "[미검증항목] whether exhaustDirective's attemptCount>=5 check fires on the pre- or post-increment value determines whether self-termination lands at the 5th or 6th dispatch -- not traced this session, stated as a forecast only, not an observation.",
+    "unverifiedSubjectRemediation": "[미검증항목] no mechanism exists in this directive/loop system to make opencode retry the subject deliverable under a tool-enabled prompt; the underlying work-report content gap (오늘 관찰·분석 등 미작성) remains unresolved and outside this audit's remit to fix."
+  }
+}
