@@ -1,0 +1,68 @@
+{
+  "auditedAtUtc": "2026-08-13T17:38:06.620Z",
+  "note": "Fifth occurrence of the same directive (org_nova-cli/team_cli-core, subject task_3qSOPbMKXRvYwdSx) within this session-chain. Attempt 1 was bound live (vrun_077a7578, receipt vrcpt_f911c737 consumed, NCO bind -> completed at 2026-08-13T16:17:42Z). Attempts 2 (commit 8226c0b), 3 (commit dd9046b) and 4 (commit 3abe4bd) were re-received and confirmed as bounded worker-task requeue churn. Attempt 4's pinned forecast explicitly predicted this exact attempt 5 as the final permitted dispatch cycle before exhaustDirective() cancels the directive.",
+  "directive": {
+    "id": "vdir_c353d1f8-20cc-4c9e-a840-4f718743d156",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-core",
+    "subject_task_id": "task_3qSOPbMKXRvYwdSx",
+    "status": "dispatched",
+    "attempt_count": 5,
+    "task_id": "task_doZplcWCBd8OJ-VH",
+    "created_at": "2026-08-13T15:02:24.821Z",
+    "updated_at": "2026-08-13T17:37:40.110Z",
+    "source": "AXDB verification_directives live row, /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db, direct sqlite3 query this session"
+  },
+  "workerTaskIsThisAuditSession": {
+    "id": "task_doZplcWCBd8OJ-VH",
+    "status": "running",
+    "created_at": "2026-08-13 17:37:40",
+    "matchesDirectiveUpdatedAtExactly": true,
+    "evidence": "curl GET /api/tasks/task_doZplcWCBd8OJ-VH against live nco.db: created_at (2026-08-13 17:37:40) matches AXDB directive updated_at exactly (2026-08-13T17:37:40.110Z) -- this worker task IS this audit session.",
+    "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
+  },
+  "subjectTaskStillTerminallyBound": {
+    "id": "task_3qSOPbMKXRvYwdSx",
+    "status": "completed",
+    "completed_at": "2026-08-13 16:17:42",
+    "verificationReceiptId": "vrcpt_f911c737-dbe3-4b78-9871-2246439e496f",
+    "source": "live curl GET /api/tasks/task_3qSOPbMKXRvYwdSx this session + direct sqlite3 SELECT against nco.db",
+    "unchangedSince": "identical to the state recorded at attempt-1 bind time (addendum-binding.md) and attempts 2/3/4 rechecks; no state has moved since."
+  },
+  "verificationRunsCountForSubject": {
+    "query": "SELECT id,status,passed_institutions,created_at FROM verification_runs WHERE task_id='task_3qSOPbMKXRvYwdSx'",
+    "result": [
+      { "id": "vrun_077a7578-c488-4038-aa57-a83ca9453af6", "status": "approved", "passed_institutions": 6, "created_at": "2026-08-13T16:17:41.869Z" }
+    ],
+    "count": 1,
+    "conclusion": "Still exactly one run for this subject -- the attempt-1 run. No new run was created between attempt 4 and attempt 5."
+  },
+  "receiptConsumptionUnchanged": {
+    "receipt_id": "vrcpt_f911c737-dbe3-4b78-9871-2246439e496f",
+    "consumptionCountForReceipt": 1,
+    "source": "AXDB verification_receipt_consumptions live table, direct sqlite3 query this session: SELECT COUNT(*) FROM verification_receipt_consumptions WHERE receipt_id='vrcpt_f911c737-dbe3-4b78-9871-2246439e496f' -> 1"
+  },
+  "verificationLoopsCheck": {
+    "query": "SELECT COUNT(*) FROM verification_loops WHERE task_id='task_3qSOPbMKXRvYwdSx'",
+    "result": "0 rows",
+    "conclusion": "No verification_loops row for this subject -- vacuously satisfies the directive's loop-completion criterion. Cross-checked via GET /api/verification/loops?companyId=org_nova-cli&teamId=team_cli-core this session -> [] (0 loops)."
+  },
+  "workReportLedgerCheck": {
+    "query": "SELECT id,status,team_id,source_task_id,due_at,submitted_at FROM work_reports WHERE team_id='team_cli-core' ORDER BY due_at DESC LIMIT 5 (live nco.db)",
+    "result": "single row wr_ISQSUAbSxT_7XD8m, source_task_id=task_L6dEGB4uk5ogm8-W, due_at=2026-08-12T09:00:00.000Z, status=late, submitted_at=2026-08-12T09:52:48.475Z",
+    "conclusion": "Unchanged from attempts 2/3/4's rechecks. No pending/missed work-report obligation for team_cli-core as of this audit turn."
+  },
+  "maxAttemptsAndExhaustionMechanism": {
+    "constant": "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS",
+    "value": 5,
+    "envOverride": "AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS unset -- default 5 applies",
+    "attemptCountNow": 5,
+    "confirmsAttempt4Forecast": "attempt_count is exactly 5 == VERIFICATION_DIRECTIVE_MAX_ATTEMPTS, matching attempt 4's pinned forecast (directive-requeue-recheck-attempt4.json:65) that this would be the final permitted dispatch cycle.",
+    "expectedNextTransition": "When this worker task (task_doZplcWCBd8OJ-VH, this audit session) reaches a terminal NCO status, reconcileDispatchedDirectives() will see attempt_count=5 >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS=5 (verification-authority.ts:1795-1799) and call exhaustDirective(), setting status='cancelled'. No further audit turns should be dispatched for this directive after that point -- self-termination, not this session's action."
+  },
+  "conclusion": {
+    "action": "no resubmission, no new POST to /api/tasks/task_3qSOPbMKXRvYwdSx/verification, no self-consume, no harness re-run",
+    "reason": "Subject already terminally bound (status=completed since 2026-08-13T16:17:42Z, receipt vrcpt_f911c737 consumed exactly once, exactly one verification run exists). Re-submitting against an already-completed subject would risk duplicate completion replay / spurious loop creation per project_ax_completed_subject_makes_reaudit_receipt_unconsumable and project_ax_duplicate_completion_replay_requeues_directive.",
+    "directiveState": "attempt_count=5/5 -- final permitted attempt reached exactly as forecast. Expect exhaustDirective() to cancel vdir_c353d1f8 on its next reconcile pass; no further action required from any session for this directive."
+  }
+}
