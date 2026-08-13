@@ -1,0 +1,45 @@
+{
+  "recheckedAtUtc": "2026-08-13T09:23:00Z",
+  "directive": {
+    "id": "vdir_cf82092f-b35f-4177-893f-5061853b80f3",
+    "status": "dispatched",
+    "subject_task_id": "task_SKRCgKtPBCJHs0Wq",
+    "task_id": "task_Z7qH_rnCM49jj9MQ",
+    "attempt_count": 2,
+    "created_at": "2026-08-13T09:06:16.203Z",
+    "dispatched_at": "2026-08-13T09:18:51.297Z"
+  },
+  "attempt1Worker": {
+    "id": "task_8xIRnVcAqTdUPqOQ",
+    "status": "completed",
+    "completed_at": "2026-08-13 09:17:34"
+  },
+  "attempt2Worker": {
+    "id": "task_Z7qH_rnCM49jj9MQ",
+    "status": "running",
+    "note": "this audit session"
+  },
+  "subjectRecheck": {
+    "taskId": "task_SKRCgKtPBCJHs0Wq",
+    "status": "completed",
+    "completed_at": "2026-08-13 09:15:46",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b",
+    "verificationApprovedAt": "2026-08-13T09:15:46.042Z",
+    "unchangedSinceAttempt1Bind": true
+  },
+  "ledgerCounts": {
+    "verification_runs": 1,
+    "verification_receipt_consumptions": 1,
+    "verification_loops": 0
+  },
+  "activityLogRows": [
+    {"timestamp": "2026-08-13T09:04:38.519Z", "action": "task_created", "agent_id": "claude-code"},
+    {"timestamp": "2026-08-13T09:04:38.596Z", "action": "task_started", "agent_id": "claude-code"},
+    {"timestamp": "2026-08-13T09:06:15.840Z", "action": "verification_rejected", "agent_id": "claude-code"},
+    {"timestamp": "2026-08-13T09:06:16.198Z", "action": "verification_rejected", "agent_id": "claude-code"},
+    {"timestamp": "2026-08-13T09:15:46.038Z", "action": "task_complete", "agent_id": "claude-code-audit", "receipt_id": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b"},
+    {"timestamp": "2026-08-13T09:15:46.047Z", "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b"}
+  ],
+  "decision": "no resubmission; churn only"
+}

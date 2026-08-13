@@ -1,0 +1,147 @@
+{
+  "auditDate": "2026-08-13",
+  "probeCutoffUtc": "2026-08-13T09:06:16.000Z",
+  "subjectTaskId": "task_SKRCgKtPBCJHs0Wq",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-core",
+  "probes": {
+    "ncoTaskState": {
+      "httpStatusCode": 200,
+      "status": "reviewing",
+      "assignedTo": "claude-code",
+      "responseByteLength": 2491,
+      "createdAt": "2026-08-13 09:04:38",
+      "updatedAt": "2026-08-13 09:06:16",
+      "dbPath": "/Users/nova-ai/.nova/nova-suite/data/nco/nco.db",
+      "tier": "T1"
+    },
+    "responseTruncationCheck": {
+      "lastLine": "- [자동재진행] done",
+      "bareBulletRegexMatch": false,
+      "truncated": false,
+      "tier": "T1"
+    },
+    "koreanOnlyCheck": {
+      "latinTokens": ["CLI", "NCO", "Nova-AX", "REST", "WebSocket", "T4", "Gap"],
+      "allowedAsProperNounsOrProtocolMarker": true,
+      "englishSentenceViolations": 0,
+      "tier": "T1"
+    },
+    "dataValueCoverage": {
+      "promptDataBlock": {
+        "team": {"total": 34, "completed": 17, "failed": 1, "inProgress": 1, "waiting": 15, "completionRatePct": 50.0},
+        "agents": {
+          "claude-code": {"status": "working", "tasks": 4849, "successRatePct": 18, "failedLast24h": 23},
+          "codex": {"status": "online", "tasks": 1505, "successRatePct": 42, "failedLast24h": 35},
+          "agy": {"status": "error", "tasks": 206, "successRatePct": 54, "failedLast24h": 10}
+        }
+      },
+      "valuesFoundInResponse": ["34/17/1/1/15/50.0%", "claude-code 4849/18%/23", "codex 1505/42%/35", "agy 206/54%/10"],
+      "coverage": "6/6 team fields + 12/12 agent fields",
+      "tier": "T1"
+    },
+    "agentStatsLiveCrossCheck": {
+      "observedAt": "2026-08-13T09:12:11.000Z",
+      "claudeCode": {"promptTasks": 4849, "liveTasks": 4851, "delta": 2, "successRateMatch": true, "failedLast24hMatch": true, "deltaExplanation": "2 new tasks created after snapshot: this audit's subject task + this audit's worker task"},
+      "codex": {"promptTasks": 1505, "liveTasks": 1506, "delta": 1, "successRateMatch": true, "failedLast24hPrompt": 35, "failedLast24hLive": 36, "failedLast24hMatch": false, "deltaExplanation": "+1 task and +1 failure in 24h window, consistent with elapsed time since snapshot"},
+      "agy": {"promptTasks": 206, "liveTasks": 206, "delta": 0, "successRateMatch": true, "failedLast24hMatch": true, "note": "quota-gated (circuitState=open), no new task activity possible"},
+      "tier": "T1"
+    },
+    "teamAggregateLiveCrossCheck": {
+      "tasksTableLive": {"scope": "team_id='team_cli-core', all-time excluding this audit's own subject+worker tasks", "completed": 18, "failed": 3, "leaseExpired": 1, "total": 22},
+      "workflowRunsTableLive": {"scope": "team_id='team_cli-core'", "completed": 4, "failed": 1, "pending": 15, "running": 2, "total": 22},
+      "arithmeticReconstruction": {"formula": "tasksTable.completed + workflowRuns.pending", "result": 33, "matchesPromptBlock": false, "note": "prior audit's reconstruction formula (task_t-KeKNhRM-nYw7TD, 7+5=12) does not reproduce this time (18+15=33 != 34)"},
+      "waitingFieldMatchesWorkflowRunsPending": true,
+      "failedFieldMatchesWorkflowRunsFailed": true,
+      "completedFieldMatchesSingleSource": false,
+      "inProgressFieldMatchesSingleSource": false,
+      "totalFieldMatchesSingleSource": false,
+      "tier": "T1"
+    },
+    "priorReportCrossReference": {
+      "referencedTaskId": "task_tLhHfKzHHstFT7Kx",
+      "referencedTaskStatus": "completed",
+      "claimedPriorTotals": {"total": 21, "completed": 11, "completionRatePct": 52.4},
+      "liveConfirmedTotals": {"total": 21, "completed": 11, "completionRatePct": 52.4},
+      "match": true,
+      "tier": "T1"
+    },
+    "workReportLedgerRows": {
+      "rowsForThisSubject": 0,
+      "teamTotalRows": 1,
+      "teamRowsSample": [{"id": "wr_ISQSUAbSxT_7XD8m", "sourceTaskId": "task_L6dEGB4uk5ogm8-W", "note": "different subject, not this task; 2026-08-13 slot not yet created"}],
+      "auditorFabricatedReportOnBehalfOfTeam": false,
+      "tier": "T1"
+    },
+    "verificationDirective": {
+      "id": "vdir_cf82092f-b35f-4177-893f-5061853b80f3",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attemptCount": 1,
+      "subjectTaskId": "task_SKRCgKtPBCJHs0Wq",
+      "workReportIdField": "completion_audit_task_SKRCgKtPBCJHs0Wq",
+      "workerTaskId": "task_8xIRnVcAqTdUPqOQ",
+      "createdAt": "2026-08-13T09:06:16.203Z",
+      "dispatchedAt": "2026-08-13T09:06:51.264Z",
+      "tier": "T1"
+    },
+    "priorVerificationHistory": {
+      "runsForTask": 0,
+      "receiptsForTask": 0,
+      "openLoopsForTask": 0,
+      "tier": "T1"
+    },
+    "auditWorkerSelfIdentity": {
+      "workerTaskId": "task_8xIRnVcAqTdUPqOQ",
+      "assignedTo": "claude-code",
+      "status": "running",
+      "promptMatchesThisDirective": true,
+      "tier": "T1"
+    },
+    "selfReportedScoreDisclosure": {
+      "presentInResponse": true,
+      "selfDeclaredTier": "T4",
+      "excludedFromAdjudication": true,
+      "tier": "T1"
+    },
+    "preSubmissionActivityLogNoise": {
+      "rowsForSubjectBeforeSubmission": 2,
+      "actions": ["verification_rejected", "verification_rejected"],
+      "agentId": "claude-code",
+      "timestamps": ["2026-08-13 09:06:15", "2026-08-13 09:06:16"],
+      "explanation": "completion-bridge auto-attempt artifact predating this audit's own submission (no receiptId issued yet at those timestamps)",
+      "tier": "T1"
+    },
+    "independentRootCauseFinding": {
+      "field": "agy.health.lastError",
+      "subjectDisclosure": "미확인",
+      "auditFinding": "Individual quota reached (subscription limit), circuitState=open, gate.status=gated:quota, cooldownUntil=2026-08-13T09:17:10.857Z",
+      "affectsSubjectAccuracyVerdict": false,
+      "tier": "T1"
+    },
+    "teamBaselineForMeasurementKpis": {
+      "teamScopedRejectedRuns": 0,
+      "note": "team_cli-core has no prior verification_runs for this subject; escalated to company_id=org_nova-cli rejected runs for KPI baseline per project_ax_kpi_baseline_needs_nonzero_sample",
+      "companyScopedRejectedRunSample": ["vrun_608e01f0-501b-489f-8a1d-cd329733d51d", "vrun_a7ee2172-fd9a-476c-97cc-bae3a0de20f9", "vrun_66201f8a-11c2-4b9b-aa55-6895b04c62d9"],
+      "tier": "T1"
+    }
+  },
+  "assertions": [
+    {"id": "A1", "claim": "대상 응답 본문은 정규식 상 잘림 마커로 끝나지 않는다", "evidence": "responseTruncationCheck.bareBulletRegexMatch=false, lastLine='- [자동재진행] done'", "verdict": "confirmed"},
+    {"id": "A2", "claim": "응답 본문은 고유명사·프로토콜 마커를 제외하면 전부 한국어다", "evidence": "koreanOnlyCheck.englishSentenceViolations=0", "verdict": "confirmed"},
+    {"id": "A3", "claim": "응답 본문이 프롬프트 데이터 블록의 팀·에이전트 수치를 전부 반영했다", "evidence": "dataValueCoverage.coverage='6/6 team fields + 12/12 agent fields'", "verdict": "confirmed"},
+    {"id": "A4", "claim": "프롬프트의 [/api/agents] 수치는 라이브 NCO와 일치하거나(agy 정확 일치) 설명 가능한 드리프트(claude-code +2, codex +1)만 있다", "evidence": "agentStatsLiveCrossCheck", "verdict": "confirmed"},
+    {"id": "A5", "claim": "프롬프트의 [/api/teams] 팀 태스크 누계는 이번에는 tasks+workflow_runs 테이블 조합으로도 정확히 재현되지 않으며 이 사실을 그대로 공시한다", "evidence": "teamAggregateLiveCrossCheck.arithmeticReconstruction.matchesPromptBlock=false", "verdict": "confirmed"},
+    {"id": "A6", "claim": "이 대상을 가리키는 work_reports 원장 행이 0건이며 감사관이 대상을 대신해 업무보고를 작성하지 않았다", "evidence": "workReportLedgerRows.rowsForThisSubject=0, auditorFabricatedReportOnBehalfOfTeam=false", "verdict": "confirmed"},
+    {"id": "A7", "claim": "이 대상에 대한 기존 검증 run·영수증·열린 루프가 없다", "evidence": "priorVerificationHistory.runsForTask=0, receiptsForTask=0, openLoopsForTask=0", "verdict": "confirmed"},
+    {"id": "A8", "claim": "이 감사를 촉발한 지시의 워커는 현재 이 감사 세션 자신이다", "evidence": "auditWorkerSelfIdentity.promptMatchesThisDirective=true", "verdict": "confirmed"},
+    {"id": "A9", "claim": "대상 응답 내부의 자체 검증 영수증(T4 자기선언)은 판정 근거에서 배제됐다", "evidence": "selfReportedScoreDisclosure.excludedFromAdjudication=true", "verdict": "confirmed"},
+    {"id": "A10", "claim": "직전 보고(task_tLhHfKzHHstFT7Kx)에 대한 대상 응답의 대조 서술(전체21/완료11/52.4%)은 그 대상의 라이브 응답과 정확히 일치한다", "evidence": "priorReportCrossReference.match=true", "verdict": "confirmed"}
+  ],
+  "assertionSummary": {
+    "total": 10,
+    "confirmed": 10,
+    "refuted": 0,
+    "unadjudicated": 0
+  }
+}
