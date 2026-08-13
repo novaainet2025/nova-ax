@@ -1,0 +1,58 @@
+{
+  "artifactSha256": "1a92b5723047661ea9ebccd8d3f24b20c6b8fa502545156c19312c6ce978303f",
+  "requiredChecks": 8,
+  "passedChecks": 8,
+  "allPassed": true,
+  "durationMs": 12,
+  "observedAt": "2026-08-13T15:37:25.199Z",
+  "checks": [
+    {
+      "id": "REQ-subject-ground-truth-matches-report",
+      "passed": true,
+      "detail": "truth status=reviewing agent=claude-code bytes=2909 completedAt=null; report states it=true",
+      "evidenceHash": "b9e1c3f17fa3c7b20045dd0b89391f66bd9ce095cd11729b4d6dc35683d56f4f"
+    },
+    {
+      "id": "REQ-work-event-sequence-matches-report",
+      "passed": true,
+      "detail": "eventCount=5 noToolCall=true last two=task:completed/succeeded,task:reviewing/observed; report states it=true",
+      "evidenceHash": "13865ab2d017dc8f77e533082b0b9bda75b9d2feea6c3f51b36c95223ffb03f0"
+    },
+    {
+      "id": "REQ-deliverable-disclosure-honestly-matches-report",
+      "passed": true,
+      "detail": "cites116=true cites88=true citesAgentTable=true disclosesToolRestriction=true unconfirmedCount=7 hasReceipt=true claimsWritten=false declaresDone=true; report statedCount=8",
+      "evidenceHash": "df139756fe8546ba7518df2424fadefd0b6e754e02b83eaeb4b514cbb8bae3e8"
+    },
+    {
+      "id": "REQ-team-task-distribution-matches-report",
+      "passed": true,
+      "detail": "stats={\"completed\":10,\"failed\":1,\"reviewing\":1,\"running\":1} total=13; report states it=true",
+      "evidenceHash": "23abfc06ad405821a39ca1e598734d0fcc7dcd1e7e25661f3232c2791b34e5cb"
+    },
+    {
+      "id": "REQ-work-report-ledger-matches-report",
+      "passed": true,
+      "detail": "ledger={\"d\":\"2026-08-12\",\"s\":\"pm\",\"status\":\"late\",\"due\":\"2026-08-12T09:00:00.000Z\",\"sub\":\"2026-08-12T09:52:48.461Z\"}; report states it=true",
+      "evidenceHash": "96acfd328ae1ba1ca8c9021e12e3fb19ec62ac17cd36cc0ff31efe8902f45ab7"
+    },
+    {
+      "id": "REQ-directive-state-matches-report",
+      "passed": true,
+      "detail": "directive={\"status\":\"dispatched\",\"attemptCount\":1,\"workReportId\":\"completion_audit_task_mRNKs7DS7R2_qfKf\",\"taskId\":\"task_TMip3hsjr5N-ukpx\"}; report states it=true",
+      "evidenceHash": "248ab95352dc0316615e5a06f2cb4adb9da6e929c8bf13a263e3774362304e70"
+    },
+    {
+      "id": "REQ-first-attempt-no-prior-runs-or-loops",
+      "passed": true,
+      "detail": "runCount=0 loopCount=0; report states it=true",
+      "evidenceHash": "6ebeaa280ca6a93c5e2feeeaa1114ae2f8936ce4efc0289814edc4227278b654"
+    },
+    {
+      "id": "REQ-no-unearned-deliverable-existence-claim",
+      "passed": true,
+      "detail": "no forbidden success language=true; explicit disclaimer present=true",
+      "evidenceHash": "aadbbaa4915da07c0d4604c45d54929b8835c7c81a6a897e02641051037e4498"
+    }
+  ]
+}
