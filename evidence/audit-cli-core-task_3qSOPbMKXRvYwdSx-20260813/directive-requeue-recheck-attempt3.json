@@ -1,0 +1,80 @@
+{
+  "auditedAtUtc": "2026-08-13T16:58:35.000Z",
+  "note": "Third occurrence of the same directive (org_nova-cli/team_cli-core, subject task_3qSOPbMKXRvYwdSx) within this session-chain. Attempt 1 was bound live (vrun_077a7578, receipt vrcpt_f911c737 consumed, NCO bind -> completed at 2026-08-13T16:17:42Z). Attempt 2 was re-received and confirmed as bounded worker-task requeue churn (see directive-requeue-recheck.json / commit 8226c0b, attempt_count=2 at that time). This turn re-received the identical directive text a third time.",
+  "directive": {
+    "id": "vdir_c353d1f8-20cc-4c9e-a840-4f718743d156",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-core",
+    "subject_task_id": "task_3qSOPbMKXRvYwdSx",
+    "status": "dispatched",
+    "attempt_count": 3,
+    "task_id": "task_ywlUxDKBLK0OZnPl",
+    "created_at": "2026-08-13T15:02:24.821Z",
+    "updated_at": "2026-08-13T16:56:39.715Z",
+    "source": "AXDB verification_directives live row, /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db, direct sqlite3 query this session"
+  },
+  "workerTaskIsThisAuditSession": {
+    "id": "task_ywlUxDKBLK0OZnPl",
+    "status": "running",
+    "created_at": "2026-08-13 16:56:39",
+    "matchesDirectiveUpdatedAtExactly": true,
+    "promptMatchesThisSessionsDirective": true,
+    "evidence": "curl GET /api/tasks/task_ywlUxDKBLK0OZnPl against live nco.db: prompt begins with the identical [컨텍스트]/Nova-AX 최고 검증 지휘관 text this session received; created_at (2026-08-13 16:56:39) matches AXDB directive updated_at exactly (2026-08-13T16:56:39.715Z) -- this worker task IS this audit session.",
+    "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
+  },
+  "subjectTaskStillTerminallyBound": {
+    "id": "task_3qSOPbMKXRvYwdSx",
+    "status": "completed",
+    "source": "live curl GET /api/tasks/task_3qSOPbMKXRvYwdSx this session, status field == \"completed\"",
+    "unchangedSince": "identical to the state recorded at attempt-1 bind time (addendum-binding.md) and at attempt-2 recheck (directive-requeue-recheck.json); no state has moved since."
+  },
+  "verificationRunsCountForSubject": {
+    "query": "SELECT * FROM verification_runs WHERE task_id='task_3qSOPbMKXRvYwdSx'",
+    "result": [
+      { "id": "vrun_077a7578-c488-4038-aa57-a83ca9453af6", "status": "approved", "created_at": "2026-08-13T16:17:41.869Z" }
+    ],
+    "count": 1,
+    "conclusion": "Still exactly one run for this subject -- the attempt-1 run. No new run was created between attempt 2 and attempt 3."
+  },
+  "receiptConsumptionUnchanged": {
+    "receipt_id": "vrcpt_f911c737-dbe3-4b78-9871-2246439e496f",
+    "consumptionCountForReceipt": 1,
+    "source": "AXDB verification_receipt_consumptions live table, direct sqlite3 query this session: SELECT COUNT(*) FROM verification_receipt_consumptions WHERE receipt_id='vrcpt_f911c737-dbe3-4b78-9871-2246439e496f' -> 1"
+  },
+  "verificationLoopsCheck": {
+    "query": "SELECT * FROM verification_loops WHERE task_id='task_3qSOPbMKXRvYwdSx'",
+    "result": "0 rows",
+    "conclusion": "No verification_loops row (open or closed) for this subject. The directive's '열린 반시드 루프가 있으면 해당 loop attempt가 completed' criterion is vacuously satisfied -- there is no loop to close."
+  },
+  "workReportLedgerCheck": {
+    "query": "SELECT id,status,team_id,source_task_id,due_at,submitted_at FROM work_reports WHERE team_id='team_cli-core' ORDER BY due_at DESC LIMIT 5 (live nco.db)",
+    "result": "single row wr_ISQSUAbSxT_7XD8m, source_task_id=task_L6dEGB4uk5ogm8-W, due_at=2026-08-12T09:00:00.000Z, status=late, submitted_at=2026-08-12T09:52:48.475Z",
+    "conclusion": "Unchanged from attempt 2's recheck. No pending/missed work-report obligation for team_cli-core as of this audit turn."
+  },
+  "maxAttemptsAndExhaustionMechanism": {
+    "constant": "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS",
+    "value": 5,
+    "envOverride": "AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS unset -- default 5 applies",
+    "attemptCountNow": 3,
+    "sourceCode": "src/core/verification-authority.ts:37-38, re-read this session to confirm the constant unchanged (note: this file has uncommitted local edits in the working tree unrelated to this constant -- the constant value and its default were verified directly against the file content on disk this session)",
+    "forecast": "attempt_count=3/5 -- bounded churn per project_ax_requeue_churn_bounded_by_max_attempts. exhaustDirective() cancels the directive only once attempt_count reaches 5; expect up to 2 more requeue cycles before termination, none of which require action from this session since the subject is already terminally bound."
+  },
+  "institutionVerdicts": {
+    "source": "attempt-1's verification-run, vrun_077a7578-c488-4038-aa57-a83ca9453af6, results_json re-read live this session (sqlite3 SELECT results_json FROM verification_runs WHERE id=...)",
+    "results": {
+      "inspection": true,
+      "validation": true,
+      "measurement": true,
+      "performance": true,
+      "optimization": true,
+      "goal": true
+    },
+    "note": "All 6 institutions passed=true in the single existing run; unchanged since the original bind and since attempt 2's recheck, not re-derived this session."
+  },
+  "conclusion": {
+    "action": "no resubmission, no new POST to /api/tasks/task_3qSOPbMKXRvYwdSx/verification, no self-consume, no harness re-run",
+    "reason": "Subject already terminally bound (status=completed since 2026-08-13T16:17:42.055Z, receipt vrcpt_f911c737 consumed exactly once, exactly one verification run exists). Submitting a fresh verification run or POSTing a new completion event against an already-completed subject would either be rejected or open a new verification_loops row against an already-closed subject, per project_ax_completed_subject_makes_reaudit_receipt_unconsumable / project_ax_duplicate_completion_replay_replay_requeues_directive.",
+    "directiveState": "attempt_count=3/5 -- bounded churn, not runaway (VERIFICATION_DIRECTIVE_MAX_ATTEMPTS=5 caps it)",
+    "unverifiedItems": "[미검증항목] whether the requeue poller fires a fourth time (attempt_count=4) before exhaustDirective() eventually cancels the directive at attempt_count=5 was not observed live this session -- AX poller-internal behavior outside this session's action authority; [미검증항목] the underlying root cause (requeue poller reconciling on prior worker-task terminal status instead of subject-bound state, project_ax_directive_requeue_checks_worker_task_not_subject) remains unfixed at the source and will very likely produce a fourth occurrence of this same directive."
+  }
+}
