@@ -1,0 +1,30 @@
+{
+  "directive_live_state": [
+    {
+      "id": "vdir_a2edb04e-6e83-40e0-b9b3-d3e0e35e755f",
+      "status": "dispatched",
+      "subject_task_id": "task_DBSvLQL8fG1SA3Tk",
+      "attempt_count": 4,
+      "task_id": "task_GOK6U_TIjVkmmTJ4",
+      "updated_at": "2026-08-13T17:44:40.117Z"
+    }
+  ],
+  "receipt_consumption_ledger": [
+    {
+      "id": "vuse_1835ca80-2338-4ccc-a53d-a54b8e77bca7",
+      "receipt_id": "vrcpt_ac2241a1-289f-4b82-a252-2fb1472b8759",
+      "event_id": "nco-audit-approved:task_DBSvLQL8fG1SA3Tk:1786639626094",
+      "consumed_at": "2026-08-13T16:47:06.105Z"
+    }
+  ],
+  "worker_task_id": "task_GOK6U_TIjVkmmTJ4",
+  "worker_task_created_at": "2026-08-13 17:44:40",
+  "worker_task_status": "running",
+  "worker_task_assigned_to": "claude-code",
+  "subject_task_id": "task_DBSvLQL8fG1SA3Tk",
+  "subject_task_status": "completed",
+  "subject_verification_status": "approved",
+  "subject_verification_receipt_id": "vrcpt_ac2241a1-289f-4b82-a252-2fb1472b8759",
+  "subject_verification_approved_at": "2026-08-13T16:47:06.107Z",
+  "note": "attempt_count now 4 (was 3 at prior audit-claude-attempt3, checked 2026-08-13T17:22:40Z). requeue-poller fired again; this session (task_GOK6U_TIjVkmmTJ4) is the dispatched worker for attempt 4. Subject unchanged: still completed/approved/receipt-consumed since 2026-08-13T16:47:06Z. attempt_count 4/5 (MAX_ATTEMPTS=5) — one more requeue before exhaustDirective auto-cancels."
+}
