@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-08-13T08:31:00Z",
+  "directive": {
+    "id": "vdir_92d126a7-508e-40f6-83d4-1a1416bd3e63",
+    "companyId": "org_nova-cli",
+    "teamId": "team_cli-core",
+    "subjectTaskId": "task_tLhHfKzHHstFT7Kx",
+    "type": "audit_required",
+    "status": "dispatched",
+    "attemptCount": 3,
+    "workerTaskId": "task_UWPgameZvGznNI24",
+    "dispatchedAt": "2026-08-13T08:30:51.225Z"
+  },
+  "workerTask": {
+    "id": "task_UWPgameZvGznNI24",
+    "status": "running",
+    "note": "This is the current audit session itself, dispatched by reconcileDispatchedDirectives after the prior worker task reached a terminal status. Per project_ax_dispatched_directive_worker_task_can_be_this_audit_session."
+  },
+  "subjectTask": {
+    "id": "task_tLhHfKzHHstFT7Kx",
+    "status": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_84205236-c446-4e5a-99b8-796d8eee48ea",
+    "verificationApprovedAt": "2026-08-13T08:15:08.420Z"
+  },
+  "verificationRun": {
+    "id": "vrun_3cd7f349-0f06-4062-8085-5f3124c98261",
+    "status": "approved",
+    "passedInstitutions": 6,
+    "createdAt": "2026-08-13T08:15:08.376Z"
+  },
+  "receiptConsumption": {
+    "id": "vuse_f1877847-7e76-4178-8451-44035af9eda2",
+    "receiptId": "vrcpt_84205236-c446-4e5a-99b8-796d8eee48ea",
+    "eventId": "nco-audit-approved:task_tLhHfKzHHstFT7Kx:1786608908411",
+    "consumedAt": "2026-08-13T08:15:08.417Z"
+  },
+  "openVerificationLoop": null,
+  "conclusion": "Directive attempt 3 (same mechanism as attempt 2 in b886ea0): reconcileDispatchedDirectives (verification-authority.ts:1698-1716+) checks the worker task's status, not subject_task_id. When the attempt-2 worker task reached a terminal status, the poller requeued the directive and dispatched a brand-new worker task, which is this very audit session. The subject task remains completed, approved, with exactly one verification_run and one receipt consumption already bound (a5b48fc), and no open verification_loop. There is no new work to audit and nothing to resubmit; resubmitting would create a duplicate submission against an already-closed subject."
+}
