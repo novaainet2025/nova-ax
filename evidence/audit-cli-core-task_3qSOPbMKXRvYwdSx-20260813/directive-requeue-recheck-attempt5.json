@@ -18,7 +18,8 @@
     "status": "running",
     "created_at": "2026-08-13 17:37:40",
     "matchesDirectiveUpdatedAtExactly": true,
-    "evidence": "curl GET /api/tasks/task_doZplcWCBd8OJ-VH against live nco.db: created_at (2026-08-13 17:37:40) matches AXDB directive updated_at exactly (2026-08-13T17:37:40.110Z) -- this worker task IS this audit session.",
+    "promptMatchesThisSessionsDirective": true,
+    "evidence": "curl GET /api/tasks/task_doZplcWCBd8OJ-VH against live nco.db: created_at (2026-08-13 17:37:40) matches AXDB directive updated_at exactly (2026-08-13T17:37:40.110Z); prompt field begins with the identical [컨텍스트]/Nova-AX 최고 검증 지휘관/org_nova-cli/team_cli-core/task_3qSOPbMKXRvYwdSx text this session received (fetched and compared this turn) -- this worker task IS this audit session, confirmed by two independent discriminators, not timestamp coincidence alone.",
     "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
   },
   "subjectTaskStillTerminallyBound": {
@@ -60,9 +61,37 @@
     "confirmsAttempt4Forecast": "attempt_count is exactly 5 == VERIFICATION_DIRECTIVE_MAX_ATTEMPTS, matching attempt 4's pinned forecast (directive-requeue-recheck-attempt4.json:65) that this would be the final permitted dispatch cycle.",
     "expectedNextTransition": "When this worker task (task_doZplcWCBd8OJ-VH, this audit session) reaches a terminal NCO status, reconcileDispatchedDirectives() will see attempt_count=5 >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS=5 (verification-authority.ts:1795-1799) and call exhaustDirective(), setting status='cancelled'. No further audit turns should be dispatched for this directive after that point -- self-termination, not this session's action."
   },
+  "siblingScopeDirective_notActedOn": {
+    "id": "vdir_5758f256-b9b9-469c-b688-eb8e49dc884e",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-core",
+    "subject_task_id": "task_ZWrRr6I0NOTAodKz",
+    "status": "queued",
+    "attempt_count": 1,
+    "task_id": null,
+    "last_error": "verification receipt subject mismatch",
+    "updated_at": "2026-08-13T17:34:53.881Z",
+    "source": "AXDB verification_directives live row, direct sqlite3 query this session",
+    "changedSinceAttempt4": "attempt_count went 0->1 (it has now been dispatched at least once and requeued on a 'receipt subject mismatch' error). Its subject, task_ZWrRr6I0NOTAodKz, is no longer 'reviewing'/pending as reported in attempt 4 -- it is now status=completed (completed_at 2026-08-13T17:34:53) and per commit 2cf9d32 was 6/6 approved and bound in a separate audit turn. Attempt 4's stated justification ('subject genuinely still reviewing/pending') is now stale; the correct current framing is: subject already bound and completed, and this sibling directive is itself bounded worker-task/receipt-subject-mismatch churn on task_ZWrRr6I0NOTAodKz's own attempt counter (1/5), independent of task_3qSOPbMKXRvYwdSx.",
+    "disclosureOnly": true,
+    "reasonNotActedOn": "This audit turn's directive names task_3qSOPbMKXRvYwdSx as the sole subject. Self-initiating action on vdir_5758f256 (a different subject, already bound elsewhere) would manufacture out-of-scope churn per project_ax_directive_requeue_checks_worker_task_not_subject / project_ax_requeue_churn_bounded_by_max_attempts. Disclosed here per the [출력형식] requirement to report remaining items in the audited team scope; not remediated by this session."
+  },
+  "institutionVerdicts": {
+    "provenanceThisTurn": "INHERITED, NOT NEWLY ESTABLISHED. No new verification run was created this turn -- these 6 verdicts are quoted verbatim (sqlite3 SELECT results_json FROM verification_runs WHERE id='vrun_077a7578-c488-4038-aa57-a83ca9453af6') from the single run created at attempt 1 (2026-08-13T16:17:41.869Z). This turn only re-read the existing row; it did not run the 6 institutions again. The directive's [검증기준] literally asks for 'Nova-AX의 새 검증 실행'(a NEW run) to be 6/6 approved -- that criterion is NOT literally satisfied this turn (no new run exists), by deliberate choice: creating one against an already-completed subject risks duplicate completion replay (see conclusion below).",
+    "results": {
+      "inspection": { "passed": true, "failures": [] },
+      "validation": { "passed": true, "failures": [] },
+      "measurement": { "passed": true, "failures": [] },
+      "performance": { "passed": true, "failures": [] },
+      "optimization": { "passed": true, "failures": [] },
+      "goal": { "passed": true, "failures": [] }
+    },
+    "passedCount": "6/6 (inherited from vrun_077a7578, not re-derived this session)"
+  },
   "conclusion": {
     "action": "no resubmission, no new POST to /api/tasks/task_3qSOPbMKXRvYwdSx/verification, no self-consume, no harness re-run",
     "reason": "Subject already terminally bound (status=completed since 2026-08-13T16:17:42Z, receipt vrcpt_f911c737 consumed exactly once, exactly one verification run exists). Re-submitting against an already-completed subject would risk duplicate completion replay / spurious loop creation per project_ax_completed_subject_makes_reaudit_receipt_unconsumable and project_ax_duplicate_completion_replay_requeues_directive.",
-    "directiveState": "attempt_count=5/5 -- final permitted attempt reached exactly as forecast. Expect exhaustDirective() to cancel vdir_c353d1f8 on its next reconcile pass; no further action required from any session for this directive."
+    "directiveState": "attempt_count=5/5 -- final permitted attempt reached exactly as forecast. exhaustDirective() cancelling vdir_c353d1f8 on its next reconcile pass is a FORECAST from source (verification-authority.ts:1795-1799), not yet observed -- listed under 미검증항목 below.",
+    "verificationCriterionStatus": "NOT literally met this turn (no new verification run created) -- deliberately not met, per the reasoning above. The 6/6 approved state is carried over from attempt 1, not re-established."
   }
 }
