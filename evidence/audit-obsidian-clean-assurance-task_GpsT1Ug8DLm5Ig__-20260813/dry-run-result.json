@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-08-13T21:06:48.416Z",
+  "honest": {
+    "status": "approved",
+    "passed": 6,
+    "failures": []
+  },
+  "counterfactualForcedSatisfied": {
+    "status": "rejected",
+    "passed": 4,
+    "failures": [
+      {
+        "institution": "measurement",
+        "failures": [
+          "assertions-unadjudicated: target not met",
+          "findings-unrecorded-in-artifact: target not met",
+          "fabricated-receipt-claims-unflagged: target not met"
+        ]
+      },
+      {
+        "institution": "optimization",
+        "failures": [
+          "no measured improvement over baseline"
+        ]
+      }
+    ]
+  },
+  "counterfactualCorruptedArtifact": {
+    "status": "rejected",
+    "passed": 5,
+    "failures": [
+      {
+        "institution": "inspection",
+        "failures": [
+          "artifact hash mismatch"
+        ]
+      }
+    ]
+  },
+  "safeToSubmit": true
+}

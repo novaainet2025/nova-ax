@@ -1,0 +1,38 @@
+{
+  "nco_tasks_dispatched_for_team": 14,
+  "nco_tasks_by_status": {
+    "lease_expired": 3,
+    "failed": 8,
+    "completed": 2,
+    "running": 1
+  },
+  "ax_directives_for_team": 1,
+  "ax_verification_runs_for_scope": 0,
+  "ax_verification_runs_matching_dispatched_task_ids": 0,
+  "work_report_rows_for_team": 1
+}
+{
+  "crossScopeHallucinationCount": 2,
+  "crossScopeHallucinations": [
+    {
+      "taskId": "task_mXF31TC5S05PgmeO",
+      "assignedTo": "agy"
+    },
+    {
+      "taskId": "task_PscLQw0vIUQzvuwO",
+      "assignedTo": "ollama"
+    }
+  ],
+  "fabricatedReceiptClaimCount": 1,
+  "fabricatedReceiptClaims": [
+    {
+      "taskId": "task_PscLQw0vIUQzvuwO",
+      "claimedRunId": "task_OxqPdNLKvDiIR3p3",
+      "claimedReceiptId": "nco-audit-approved:task_OxqPdNLKvDiIR3p3"
+    }
+  ]
+}
+PASS - dispatched task count matches expected 14
+PASS - no live AX verification run exists for this scope yet
+PASS - cross-scope hallucination count is exactly 2 (task_mXF31TC5S05PgmeO, task_PscLQw0vIUQzvuwO)
+PASS - fabricated receipt claim count is exactly 1 (task_PscLQw0vIUQzvuwO)
