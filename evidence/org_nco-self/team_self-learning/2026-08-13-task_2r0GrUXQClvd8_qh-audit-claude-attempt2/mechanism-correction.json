@@ -1,0 +1,33 @@
+{
+  "correctedAt": "2026-08-13T12:40:00Z",
+  "correctsCommit": "f011072",
+  "whatWasWrong": "f011072 (and directive-status-recheck.json) attributed the new worker task_FZBLozPd2V54ZKUC to project_ax_directive_requeue_checks_worker_task_not_subject (AX reconcileDispatchedDirectives reacting to worker-task liveness). That is unsupported: a fresh, unfiltered query of verification_directives WHERE team_id='team_self-learning' shows only 2 rows total, and vdir_ccc3669e (the only one for this subject) still has task_id=null, attempt_count=1, updated_at frozen at the 12:23:58.997Z bind time. If the AX requeue poller had fired, task_id and attempt_count would have moved (as they did in the task_ybQg8PdY50cUCq1k precedent: attempt_count 1->5, task_id populated each time). They did not move here.",
+  "actualMechanism": {
+    "finding": "task_FZBLozPd2V54ZKUC and task_cMjvpvQ8iXoTmlyz share the identical workflowRunId (wfr_gGuwk4JzmWgoa2Uj) in tasks.metadata_json -- this is an NCO-side task retry/redispatch of the same workflow run, not an AX-directive-triggered churn.",
+    "task_cMjvpvQ8iXoTmlyz": {
+      "status": "failed",
+      "response": "error: workspace tool protocol was requested, but no tool result was returned for the required `SECOND-BRAIN.md` read. The Nova-AX verification API/run evidence is therefore unknown.\n\nunverified/remaining: collect task evidence, run the six-agency verification, submit approved receipt(s), and confirm the original task completion event.",
+      "metadata_ncoQueueAttempt": 1,
+      "note": "This task DID produce commit dce3e13 (the successful 6/6 audit + bind) earlier in its lifetime. Its final recorded response/status=failed reflects a later protocol-level fault (a required tool-result read that never returned) in the same session, unrelated to the substantive audit outcome it already committed."
+    },
+    "task_FZBLozPd2V54ZKUC": {
+      "status": "running",
+      "metadata_ncoQueueAttempt": 0,
+      "workflowRunId": "wfr_gGuwk4JzmWgoa2Uj",
+      "note": "This session -- a fresh dispatch under the same workflowRunId, invocationId inv_qQ5c3mcr-nrNno73 (distinct from the prior attempt's inv_MWf8OQyeMxyQuPzg). Consistent with project_ax_nco_worker_dispatch_replays_closed_subject: the NCO scheduling layer independently re-selected/redispatched this workflow run after the prior attempt ended in status=failed, even though both AX pollers (directive requeue, completion bridge) were otherwise quiet on this subject."
+    },
+    "correctedAttribution": "NCO task-level retry of workflowRunId wfr_gGuwk4JzmWgoa2Uj (project_ax_nco_worker_dispatch_replays_closed_subject), not AX verification_directives reconciliation (project_ax_directive_requeue_checks_worker_task_not_subject does not apply -- that citation is withdrawn)."
+  },
+  "riskNote": "Unlike the task_ybQg8PdY50cUCq1k precedent, this directive's attempt_count is not advancing (stuck at 1), so it will never hit VERIFICATION_DIRECTIVE_MAX_ATTEMPTS/exhaustDirective self-termination. The AX directive itself is not what's redispatching workers, so nothing bounds this NCO-side retry cycle from an AX standpoint. This is a live open risk, not remediated by this audit -- flagged here, no code change made.",
+  "institutionVerdictsPerInstitution": {
+    "source": "sqlite direct read, verification_runs.results_json WHERE id='vrun_bef69f79-ae16-4fa9-83c9-0687eddf4d68'",
+    "verdicts": [
+      { "institution": "inspection", "name": "검사기관", "passed": true },
+      { "institution": "validation", "name": "검증기관", "passed": true },
+      { "institution": "measurement", "name": "실측기관", "passed": true },
+      { "institution": "performance", "name": "성능테스트기관", "passed": true },
+      { "institution": "optimization", "name": "최적화기관", "passed": true },
+      { "institution": "goal", "name": "목표달성 체크기관", "passed": true }
+    ]
+  }
+}
