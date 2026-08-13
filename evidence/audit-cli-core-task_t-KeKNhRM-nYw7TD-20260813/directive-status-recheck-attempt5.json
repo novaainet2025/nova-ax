@@ -1,0 +1,63 @@
+{
+  "recheckedAt": "2026-08-13T08:19:31Z",
+  "purpose": "Re-verify subject state before acting on directive re-dispatch attempt 5; confirm no new submission is warranted, no drift since attempt 1's successful bind at 07:10:43Z (attempts 2, 3 and 4 already re-verified zero drift at 07:20:00Z, 07:38:00Z and 07:52:00Z respectively).",
+  "directive": {
+    "id": "vdir_fce6eabb-72d9-4d7b-8822-4345bb0b1479",
+    "status": "dispatched",
+    "attempt_count": 5,
+    "dispatched_at": "2026-08-13T08:18:51.266Z",
+    "task_id_this_attempt": "task_L0rpTcZ6X4tCWnY4",
+    "task_id_prior_attempt": "task_u7bQmN5H1avaA3eM",
+    "source": "sqlite3 direct read of live nova-ax.db (lsof-confirmed PID bound to :6300), table verification_directives, row keyed by id",
+    "note": "attempt_count advanced 4->5. Prior attempt's worker task_u7bQmN5H1avaA3eM reached a terminal status, which re-triggers reconcileDispatchedDirectives's requeue-on-worker-completion path (src/core/verification-authority.ts:1698-1716): it queries client.getTask(row.task_id) i.e. the worker task, never row.subject_task_id -- same self-sustaining mechanism documented in attempts 2/3/4's rechecks."
+  },
+  "worker_task_this_attempt": {
+    "id": "task_L0rpTcZ6X4tCWnY4",
+    "status_at_recheck": "running",
+    "note": "this is the current audit session issuing this recheck"
+  },
+  "subject_task": {
+    "id": "task_t-KeKNhRM-nYw7TD",
+    "status": "completed",
+    "metadata_json.verificationStatus": "approved",
+    "metadata_json.verificationReceiptId": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6",
+    "metadata_json.verificationApprovedAt": "2026-08-13T07:10:43.545Z",
+    "source": "GET :6200/api/tasks/task_t-KeKNhRM-nYw7TD at recheck time (T1, live, full record read including metadata_json)",
+    "no_drift_since_attempt1_bind": true,
+    "no_drift_since_attempt2_recheck": true,
+    "no_drift_since_attempt3_recheck": true,
+    "no_drift_since_attempt4_recheck": true
+  },
+  "verification_runs_for_subject": {
+    "count": 1,
+    "rows": [
+      { "id": "vrun_269bee3a-cd11-40a9-a812-31ee240202c1", "status": "approved", "created_at": "2026-08-13T07:10:43.511Z" }
+    ],
+    "source": "sqlite3 direct read of live nova-ax.db, table verification_runs WHERE task_id='task_t-KeKNhRM-nYw7TD'",
+    "note": "Exactly one run, unchanged since attempt 1. No second submission was made by this attempt."
+  },
+  "verification_loops_for_subject": {
+    "rows": [],
+    "source": "sqlite3 direct read of live nova-ax.db, table verification_loops WHERE task_id='task_t-KeKNhRM-nYw7TD'",
+    "note": "no row; nothing to close (directive.loop_id empty -- fresh audit_required, not a remediation loop)"
+  },
+  "verification_receipt_consumptions": {
+    "rows": [
+      { "receipt_id": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6", "event_id": "nco-audit-approved:task_t-KeKNhRM-nYw7TD:1786605043536", "consumed_at": "2026-08-13T07:10:43.541Z" }
+    ],
+    "source": "sqlite3 direct read of live nova-ax.db, table verification_receipt_consumptions WHERE receipt_id='vrcpt_b81da6ae-...'",
+    "note": "Exactly one consumption row, unchanged. No duplicate-completion self-consume was triggered by this attempt."
+  },
+  "activity_log_for_subject": {
+    "rows": [
+      { "action": "task_created", "agent_id": "claude-code", "created_at": "2026-08-13 07:00:08" },
+      { "action": "task_started", "agent_id": "claude-code", "created_at": "2026-08-13 07:00:08" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": null, "created_at": "2026-08-13 07:01:48" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": null, "created_at": "2026-08-13 07:01:48" },
+      { "action": "task_complete", "agent_id": "claude-code-audit", "receipt_id": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6", "created_at": "2026-08-13 07:10:43" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6", "created_at": "2026-08-13 07:10:43" }
+    ],
+    "note": "unchanged row set since attempts 1-4 rechecks. task_complete at 07:10:43 remains the sole genuine gateway bind; no new activity_log rows accrued between attempt 4's recheck (07:52:00Z) and this attempt's dispatch (08:18:51Z) or recheck (08:19:31Z)."
+  },
+  "decision": "Do NOT resubmit to the 6 institutions and do NOT self-consume any receipt on this attempt. Ground truth is unchanged from attempt 1's bind and attempts 2/3/4's rechecks: subject remains NCO-completed with an approved 6/6 verification bound, one verification_run row, one receipt consumption row, one task_complete activity_log row, no open loop. This is the fifth occurrence of the same self-sustaining requeue: each attempt's worker task, once it reaches a terminal status, triggers reconcileDispatchedDirectives to dispatch the next attempt against the same already-bound subject, independent of subject_task_id state (verification-authority.ts:1698-1716). Re-running the collector or resubmitting would fabricate a redundant verification_run for zero real-world change and risk clobbering the already-committed evidence files in this directory. No legitimate audit-session code path exists to force this directive to 'completed' once its subject is bound. NCO POST /api/tasks/task_t-KeKNhRM-nYw7TD/verification is NOT called this attempt: the subject already carries verificationReceiptId=vrcpt_b81da6ae-... and status=completed from attempt 1; re-posting would be a duplicate-completion replay against an already-bound subject, not a new completion."
+}
