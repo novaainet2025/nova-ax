@@ -1,0 +1,63 @@
+{
+  "recheckedAt": "2026-08-13T12:36:00Z",
+  "reason": "Second audit directive dispatch fired for org_nco-self/team_self-learning, subject task_2r0GrUXQClvd8_qh, already 6/6 approved and bound at 2026-08-13T12:23:58Z (commit dce3e13, receipt vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49). This is a worker-task churn recheck, not a new audit -- re-ran the same T1 queries instead of resubmitting.",
+  "directive": {
+    "id": "vdir_ccc3669e-9a1e-442d-aff3-aaf53f04f645",
+    "status": "queued",
+    "task_id_field": null,
+    "attempt_count": 1,
+    "last_error": "verification receipt subject mismatch",
+    "updated_at": "2026-08-13T12:23:58.997Z",
+    "note": "attempt_count and updated_at unchanged since the successful bind (12:23:58Z) -- this directive row itself never advanced. last_error is the AX completion-bridge replaying the completed subject as assignee and getting rejected because the receipt is already consumed (project_ax_bridge_replays_completion_as_assignee), not a new failure."
+  },
+  "workerTasks": {
+    "priorAuditWorker": {
+      "id": "task_cMjvpvQ8iXoTmlyz",
+      "status": "failed",
+      "created_at": "2026-08-13 12:09:37",
+      "updated_at": "2026-08-13 12:32:08",
+      "note": "This is the worker task that produced commit dce3e13 (6/6 approved, receipt bound at 12:23:58). It transitioned to status=failed at 12:32:08, ~8 minutes after it had already finished its work and committed evidence -- likely a post-completion session-lifecycle timeout unrelated to the audit outcome."
+    },
+    "currentAuditWorker": {
+      "id": "task_FZBLozPd2V54ZKUC",
+      "status": "running",
+      "created_at": "2026-08-13 12:32:08",
+      "note": "This session. Created at the exact moment task_cMjvpvQ8iXoTmlyz flipped to failed, consistent with project_ax_directive_requeue_checks_worker_task_not_subject -- a new worker was dispatched because the prior worker's task-level status changed, not because the subject or the verification outcome changed."
+    }
+  },
+  "subjectTaskRecheck": {
+    "source": "NCO REST read, GET /api/tasks/task_2r0GrUXQClvd8_qh on 127.0.0.1:6200 (health-confirmed live, PID 83609 listening on 6200)",
+    "id": "task_2r0GrUXQClvd8_qh",
+    "status": "completed",
+    "completed_at": "2026-08-13 12:23:58",
+    "updated_at": "2026-08-13 12:23:58",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49",
+    "verificationApprovedAt": "2026-08-13T12:23:57.521Z",
+    "unchangedSinceBind": true
+  },
+  "institutionVerdicts": {
+    "source": "sqlite direct read, verification_runs WHERE task_id='task_2r0GrUXQClvd8_qh' (nova-ax.db, lsof-confirmed listener PID 38195 on 127.0.0.1:6300)",
+    "runId": "vrun_bef69f79-ae16-4fa9-83c9-0687eddf4d68",
+    "status": "approved",
+    "passed_institutions": 6,
+    "createdAt": "2026-08-13T12:23:36.777Z",
+    "rowCount": 1,
+    "unchangedSinceBind": true
+  },
+  "receiptConsumptionRecheck": {
+    "source": "sqlite direct read, verification_receipt_consumptions WHERE receipt_id='vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49'",
+    "rowCount": 1,
+    "row": {
+      "id": "vuse_dc0fa566-c30b-473b-9e3b-6982f4d70df3",
+      "event_id": "nco-audit-approved:task_2r0GrUXQClvd8_qh:1786623833263",
+      "consumed_at": "2026-08-13T12:23:53.667Z"
+    }
+  },
+  "verificationLoopsRecheck": {
+    "source": "sqlite direct read, verification_loops WHERE task_id='task_2r0GrUXQClvd8_qh'",
+    "rowCount": 0,
+    "note": "No open reseed loop exists for this subject, so the [검증기준] clause requiring a loop attempt to be completed does not apply here."
+  },
+  "conclusion": "No new evidence collected, no resubmission, no new POST to /api/tasks/task_2r0GrUXQClvd8_qh/verification. The subject is already 6/6 approved and bound; a second submission would fabricate a duplicate verification_run and risks the duplicate-completion-replay requeue path (project_ax_duplicate_completion_replay_requeues_directive). This directive dispatch is worker-task churn from the prior worker (task_cMjvpvQ8iXoTmlyz) reaching status=failed after already completing its audit, not a subject-side regression."
+}
