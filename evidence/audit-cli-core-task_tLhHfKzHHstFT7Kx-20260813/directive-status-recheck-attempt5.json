@@ -1,0 +1,66 @@
+{
+  "recheckedAt": "2026-08-13T08:53:20Z",
+  "purpose": "Re-verify subject state before acting on directive re-dispatch attempt 5; confirm no new submission is warranted and no drift since attempt 1's successful bind at 08:15:08.420Z (recorded in commit a5b48fc).",
+  "directive": {
+    "id": "vdir_92d126a7-508e-40f6-83d4-1a1416bd3e63",
+    "status": "dispatched",
+    "attempt_count": 5,
+    "dispatched_at": "2026-08-13T08:52:51.292Z",
+    "task_id_this_attempt": "task_pxAqTP8Ry838c-VT",
+    "source": "sqlite3 direct read of live nova-ax.db (path /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db, project_ax_live_db_path_differs_from_repo_db), table verification_directives, row keyed by id",
+    "note": "attempt_count advanced 4->5. Attempt-4 worker (task_AJrFDtfsCJX0Tvos, which was that attempt's own audit session) reached a terminal status, which re-triggered reconcileDispatchedDirectives's requeue-on-worker-completion path (src/core/verification-authority.ts:1698-1716, confirmed unchanged at this line range this attempt): it queries client.getTask(row.task_id) i.e. the worker task, never row.subject_task_id -- same self-sustaining mechanism as attempts 2, 3, and 4."
+  },
+  "worker_task_this_attempt": {
+    "id": "task_pxAqTP8Ry838c-VT",
+    "status_at_recheck": "running",
+    "prompt_matches_this_session_verbatim": true,
+    "note": "this is the current audit session issuing this recheck"
+  },
+  "subject_task": {
+    "id": "task_tLhHfKzHHstFT7Kx",
+    "status": "completed",
+    "metadata_json.verificationStatus": "approved",
+    "metadata_json.verificationReceiptId": "vrcpt_84205236-c446-4e5a-99b8-796d8eee48ea",
+    "metadata_json.verificationApprovedAt": "2026-08-13T08:15:08.420Z",
+    "source": "GET :6200/api/tasks/task_tLhHfKzHHstFT7Kx at recheck time (T1, live, full record read including metadata_json)",
+    "no_drift_since_attempt1_bind": true
+  },
+  "verification_runs_for_subject": {
+    "count": 1,
+    "rows": [
+      { "id": "vrun_3cd7f349-0f06-4062-8085-5f3124c98261", "status": "approved", "passed_institutions": 6, "created_at": "2026-08-13T08:15:08.376Z" }
+    ],
+    "source": "sqlite3 direct read of live nova-ax.db, table verification_runs WHERE task_id='task_tLhHfKzHHstFT7Kx'",
+    "note": "Exactly one run, unchanged since attempt 1. No second/third/fourth/fifth submission was made."
+  },
+  "verification_loops_for_subject": {
+    "rows": [],
+    "source": "sqlite3 direct read of live nova-ax.db, table verification_loops WHERE task_id='task_tLhHfKzHHstFT7Kx'",
+    "note": "no row; nothing to close (directive.loop_id empty -- fresh audit_required, not a remediation loop)"
+  },
+  "verification_receipt_consumptions": {
+    "rows": [
+      { "receipt_id": "vrcpt_84205236-c446-4e5a-99b8-796d8eee48ea", "event_id": "nco-audit-approved:task_tLhHfKzHHstFT7Kx:1786608908411", "consumed_at": "2026-08-13T08:15:08.417Z" }
+    ],
+    "source": "sqlite3 direct read of live nova-ax.db, table verification_receipt_consumptions WHERE receipt_id='vrcpt_84205236-...'",
+    "note": "Exactly one consumption row, unchanged. No duplicate-completion self-consume was triggered by this attempt."
+  },
+  "activity_log_for_subject": {
+    "rows": [
+      { "action": "task_created", "agent_id": "claude-code", "created_at": "2026-08-13 08:00:11" },
+      { "action": "task_started", "agent_id": "claude-code", "created_at": "2026-08-13 08:00:14" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": null, "created_at": "2026-08-13 08:02:17" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": null, "created_at": "2026-08-13 08:02:18" },
+      { "action": "task_complete", "agent_id": "claude-code-audit", "receipt_id": "vrcpt_84205236-c446-4e5a-99b8-796d8eee48ea", "created_at": "2026-08-13 08:15:08" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": "vrcpt_84205236-c446-4e5a-99b8-796d8eee48ea", "created_at": "2026-08-13 08:15:08" }
+    ],
+    "note": "unchanged row set since attempt 1's bind. No new activity_log rows accrued through attempts 2, 3, 4, and this attempt 5's dispatch/recheck."
+  },
+  "decision": "Do NOT resubmit to the 6 institutions and do NOT self-consume any receipt on this attempt. Ground truth is unchanged from attempt 1's bind: subject remains NCO-completed with an approved 6/6 verification bound, one verification_run row, one receipt consumption row, one task_complete activity_log row, no open loop. Self-consume is also structurally unavailable, not merely discouraged: verification_receipt_consumptions.receipt_id is UNIQUE and vrcpt_84205236-... already has consumption row vuse_f1877847-...; there is no unconsumed receipt to spend. This is the fourth repeat occurrence (5th overall attempt) of the same self-sustaining requeue: each prior attempt's worker task, once it reached a terminal status, triggered reconcileDispatchedDirectives to dispatch a new attempt against the same already-bound subject, independent of subject_task_id state (verification-authority.ts:1698-1716). Re-running the collector or resubmitting would fabricate a redundant verification_run for zero real-world change and risk clobbering the already-committed evidence files in this directory. NCO POST /api/tasks/task_tLhHfKzHHstFT7Kx/verification is NOT called this attempt: the subject already carries verificationReceiptId=vrcpt_84205236-... and status=completed from attempt 1; re-posting would be a duplicate-completion replay against an already-bound subject, not a new completion (project_ax_duplicate_completion_replay_requeues_directive).",
+  "exhaust_path_check": {
+    "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS": 5,
+    "source": "src/core/verification-authority.ts:37-38 -- `Number(process.env.AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS || 5)`; confirmed no override present via `ps eww -p 72249` (live nova-ax PM2 process) and `pm2 env nova-ax`, both greped for the var name with zero matches, so the default 5 is in effect.",
+    "current_directive_attempt_count": 5,
+    "conclusion": "attempt_count (5) has now reached VERIFICATION_DIRECTIVE_MAX_ATTEMPTS (5). Per verification-authority.ts:1747-1791, reconcileDispatchedDirectives only requeues when `attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS` is false; once true it calls exhaustDirective(row, attemptCount, reason) instead, which sets verification_directives.status='cancelled' (verification-authority.ts:1676-1681) -- a terminal status the reconcile loop's own WHERE clause (status='dispatched') no longer matches. This means: once this attempt-5 worker task (task_pxAqTP8Ry838c-VT, this session) reaches a terminal NCO status, the NEXT reconcile pass will cancel/exhaust this directive rather than dispatch attempt 6. Attempts 2 through 5 were not a permanent loop -- they were bounded by MAX_ATTEMPTS=5 and this is the last one. No attempt 6 is expected. This self-terminating property was not established in attempts 2-4's addenda; it is the one new fact this attempt contributes."
+  }
+}
