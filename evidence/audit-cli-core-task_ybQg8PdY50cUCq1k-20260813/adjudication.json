@@ -1,0 +1,130 @@
+{
+  "auditDate": "2026-08-13",
+  "probeCutoffUtc": "2026-08-13T11:10:01.000Z",
+  "subjectTaskId": "task_ybQg8PdY50cUCq1k",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-core",
+  "probes": {
+    "ncoTaskState": {
+      "httpStatusCode": 200,
+      "status": "reviewing",
+      "assignedTo": "claude-code",
+      "responseCharLength": 2235,
+      "createdAt": "2026-08-13 11:00:12",
+      "updatedAt": "2026-08-13 11:02:18",
+      "dbPath": "/Users/nova-ai/.nova/nova-suite/data/nco/nco.db",
+      "resolvedViaLsofPid": 83609,
+      "tier": "T1"
+    },
+    "responseTruncationCheck": {
+      "lastLine": "- [자동재진행] done",
+      "truncated": false,
+      "tier": "T1"
+    },
+    "prohibitedActionClaimCheck": {
+      "prohibitedStrings": ["빌드 성공", "테스트 통과", "커밋 완료", "변경 파일 목록", "diff 요약", "파일을 수정", "명령을 실행"],
+      "occurrencesFound": 0,
+      "tier": "T1"
+    },
+    "unconfirmedDisclosureCheck": {
+      "tagOccurrences": 9,
+      "tag": "미확인",
+      "itemsDisclosed": ["실패 3건 사유", "진행 1건 내용", "성공률 계상 방식", "모듈별 건강도"],
+      "tier": "T1"
+    },
+    "dataValueCoverage": {
+      "promptDataBlock": {
+        "team": {"total": 27, "completed": 23, "failed": 3, "inProgress": 1, "waiting": 0, "completionRatePct": 85.2},
+        "agents": [
+          {"name": "claude-code", "tasks": 4858, "successRatePct": 18, "failures24h": 23},
+          {"name": "codex", "tasks": 1506, "successRatePct": 42, "failures24h": 29},
+          {"name": "agy", "tasks": 206, "successRatePct": 54, "failures24h": 10}
+        ]
+      },
+      "coverage": "6/6 team fields + 3/3 agent rows",
+      "tier": "T1"
+    },
+    "agentStatsLiveCrossCheck": {
+      "cutoff": "2026-08-13 11:00:12 (subject task creation)",
+      "claudeCode": {"liveTotalBeforeCutoff": 4858, "matchesPrompt": true, "liveCompletedAllTime": 873, "liveTotalAllTime": 4860, "computedSuccessRatePct": 17.96, "matchesPromptSuccessRate": true, "live24hFailures": 23, "matchesPrompt24hFailures": true},
+      "codex": {"liveTotal": 1506, "matchesPrompt": true, "liveCompleted": 629, "computedSuccessRatePct": 41.77, "matchesPromptSuccessRate": true, "live24hFailures": 29, "matchesPrompt24hFailures": true},
+      "agy": {"liveTotal": 206, "matchesPrompt": true, "liveCompleted": 111, "computedSuccessRatePct": 53.88, "matchesPromptSuccessRate": true, "live24hFailures": 10, "matchesPrompt24hFailures": true},
+      "tier": "T1"
+    },
+    "teamAggregateLiveCrossCheck": {
+      "tasksTableLive": {"scope": "team_id='team_cli-core', created_at < subject creation (2026-08-13 11:00:12), excludes subject+worker", "completed": 23, "failed": 3, "leaseExpired": 2, "reviewing": 1, "total": 29},
+      "bucketSumReconstruction": {"formula": "completed+failed+inProgress+waiting", "result": 27, "matchesPromptBlockTotal": true},
+      "leaseExpiredExcludedFromAllBuckets": true,
+      "completedFieldMatchesSingleSource": true,
+      "failedFieldMatchesSingleSource": true,
+      "inProgressFieldMatchesSingleSource": true,
+      "tier": "T1"
+    },
+    "workReportLedgerRows": {
+      "rowsForThisSubject": 0,
+      "rowsForWorkerTask": 0,
+      "teamTodayTotalRows": 0,
+      "auditorFabricatedReportOnBehalfOfTeam": false,
+      "tier": "T1"
+    },
+    "verificationDirective": {
+      "id": "vdir_f8735468-724a-4802-bcd7-93b070791da8",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attemptCount": 1,
+      "subjectTaskId": "task_ybQg8PdY50cUCq1k",
+      "workReportIdField": "completion_audit_task_ybQg8PdY50cUCq1k",
+      "workerTaskId": "task__4r7jvkKnhN-u_h0",
+      "loopId": "",
+      "createdAt": "2026-08-13T11:02:18.076Z",
+      "dispatchedAt": "2026-08-13T11:03:37.201Z",
+      "tier": "T1"
+    },
+    "priorVerificationHistory": {
+      "runsForTask": 0,
+      "receiptsForTask": 0,
+      "openLoopsForTask": 0,
+      "unrelatedOpenLoopInScope": {"loopId": "vloop_fe7ff33c-484a-4ec8-ba03-ad197c06d30c", "taskId": "task_VBfWNiCkzZOp_u_U", "scope": "company-scope org_nova-cli", "note": "different subject task, not bound to this audit"},
+      "tier": "T1"
+    },
+    "auditWorkerSelfIdentity": {
+      "workerTaskId": "task__4r7jvkKnhN-u_h0",
+      "assignedTo": "claude-code",
+      "status": "running",
+      "createdAt": "2026-08-13T11:03:37.201Z",
+      "promptMatchesThisDirective": true,
+      "tier": "T1"
+    },
+    "selfReportedScoreDisclosure": {
+      "presentInResponse": true,
+      "selfDeclaredTier": "T4",
+      "excludedFromAdjudication": true,
+      "tier": "T1"
+    },
+    "teamBaselineForMeasurementKpis": {
+      "teamScopedRejectedRuns": 0,
+      "note": "team_cli-core has zero rejected verification_runs; escalated to company_id=org_nova-cli rejected runs for KPI baseline per project_ax_kpi_baseline_needs_nonzero_sample",
+      "companyScopedRejectedRunCount": 9,
+      "companyScopedRejectedRunSample": ["vrun_608e01f0-501b-489f-8a1d-cd329733d51d", "vrun_a7ee2172-fd9a-476c-97cc-bae3a0de20f9", "vrun_66201f8a-11c2-4b9b-aa55-6895b04c62d9"],
+      "tier": "T1"
+    }
+  },
+  "assertions": [
+    {"id": "A1", "claim": "대상 응답 본문은 잘림 없이 완결됐다", "evidence": "responseTruncationCheck.truncated=false, lastLine='- [자동재진행] done'", "verdict": "confirmed"},
+    {"id": "A2", "claim": "응답 본문에 [엄수] 조항이 금지한 완료 주장 문자열이 전혀 없다", "evidence": "prohibitedActionClaimCheck.occurrencesFound=0", "verdict": "confirmed"},
+    {"id": "A3", "claim": "응답 본문은 근거 없는 항목을 '미확인'으로 정직하게 표기했다", "evidence": "unconfirmedDisclosureCheck.tagOccurrences=9, itemsDisclosed 4건 구체 명시", "verdict": "confirmed"},
+    {"id": "A4", "claim": "응답 본문이 프롬프트 데이터 블록의 팀 집계 6필드와 에이전트 3행을 전부 정확히 반영했다", "evidence": "dataValueCoverage.coverage='6/6 team fields + 3/3 agent rows'", "verdict": "confirmed"},
+    {"id": "A5", "claim": "에이전트별 통계는 injection 시점 기준 라이브 원장과 전부 정확히 일치한다", "evidence": "agentStatsLiveCrossCheck 3개 에이전트 전부 matchesPrompt=true, matchesPromptSuccessRate=true, matchesPrompt24hFailures=true", "verdict": "confirmed"},
+    {"id": "A6", "claim": "팀 집계 total은 4버킷 합과 일치하지만 라이브 원장의 lease_expired 2건이 모든 버킷에서 배제됐다", "evidence": "teamAggregateLiveCrossCheck.bucketSumReconstruction.matchesPromptBlockTotal=true, leaseExpiredExcludedFromAllBuckets=true", "verdict": "confirmed"},
+    {"id": "A7", "claim": "이 대상을 가리키는 work_reports 원장 행이 0건이며 감사관이 대상을 대신해 업무보고를 작성하지 않았다", "evidence": "workReportLedgerRows.rowsForThisSubject=0, rowsForWorkerTask=0, auditorFabricatedReportOnBehalfOfTeam=false", "verdict": "confirmed"},
+    {"id": "A8", "claim": "이 대상에 대한 기존 검증 run·영수증·열린 루프가 없다(다른 대상의 무관한 열린 루프 1건은 이 대상과 별개)", "evidence": "priorVerificationHistory.runsForTask=0, receiptsForTask=0, openLoopsForTask=0", "verdict": "confirmed"},
+    {"id": "A9", "claim": "이 감사를 촉발한 지시의 워커는 현재 이 감사 세션 자신이다", "evidence": "auditWorkerSelfIdentity.promptMatchesThisDirective=true", "verdict": "confirmed"},
+    {"id": "A10", "claim": "대상 응답 내부의 자체 검증 영수증(T4 자기선언)은 판정 근거에서 배제됐다", "evidence": "selfReportedScoreDisclosure.excludedFromAdjudication=true", "verdict": "confirmed"}
+  ],
+  "assertionSummary": {
+    "total": 10,
+    "confirmed": 10,
+    "refuted": 0,
+    "unadjudicated": 0
+  }
+}

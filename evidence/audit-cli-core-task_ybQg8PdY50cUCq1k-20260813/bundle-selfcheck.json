@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-08-13T11:13:16.992Z",
+  "artifactPath": "evidence/audit-cli-core-task_ybQg8PdY50cUCq1k-20260813/audit-report.md",
+  "artifactHash": "a7031a0b18d40abaf2059ae8dcaae65de5095c91833b8e8329ead2bce11ff52d",
+  "adjudicationHash": "3e07e275c6a4e96e380ae414f71bc833bf9b05eebbb0fd5cf88bf86bea74c8d8",
+  "findingAnchors": [
+    {
+      "id": "F1",
+      "anchor": "대상 task_ybQg8PdY50cUCq1k의 응답은 잘림 없이 완결됐다(길이 2235자",
+      "found": true
+    },
+    {
+      "id": "F2",
+      "anchor": "완료 주장 문자열(빌드 성공/테스트 통과/커밋 완료/변경 파일 목록/diff 요약/파일을 수정/명령을 실행) 7종을 응답 본문에서 전수 검색한 결과 전부 0건",
+      "found": true
+    },
+    {
+      "id": "F3",
+      "anchor": "응답 본문에 '미확인' 태그가 9회 사용됐고",
+      "found": true
+    },
+    {
+      "id": "F4",
+      "anchor": "프롬프트 데이터 블록의 [/api/teams] 팀 태스크 누계 6개 필드(전체=27, 완료=23, 실패=3, 진행=1, 대기=0, 완료율=85.2%)",
+      "found": true
+    },
+    {
+      "id": "F5",
+      "anchor": "에이전트별 통계는 대상 task 생성 시각(2026-08-13 11:00:12) 이전 라이브 원장과 전부 정확히 일치했다",
+      "found": true
+    },
+    {
+      "id": "F6",
+      "anchor": "lease_expired 2건은 어느 버킷에도 포함되지 않았다",
+      "found": true
+    },
+    {
+      "id": "F7",
+      "anchor": "이 대상에 대한 work_reports 원장 행은 0건이다",
+      "found": true
+    },
+    {
+      "id": "F8",
+      "anchor": "이 대상에 대해 기존 검증 run·영수증·열린 반시드 루프가 전혀 없어 이번이 첫 제출이다",
+      "found": true
+    },
+    {
+      "id": "F9",
+      "anchor": "워커 태스크(task__4r7jvkKnhN-u_h0, 생성 2026-08-13T11:03:37.201Z",
+      "found": true
+    },
+    {
+      "id": "F10",
+      "anchor": "이는 자가보고성 자기점수이므로 이 감사의 승인 판정 근거에서 배제했다",
+      "found": true
+    }
+  ],
+  "findingAnchorsMissing": 0,
+  "defects": [],
+  "defectCount": 0
+}
