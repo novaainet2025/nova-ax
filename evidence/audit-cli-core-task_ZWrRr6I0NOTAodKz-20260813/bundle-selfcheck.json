@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-08-13T17:33:36.464Z",
+  "artifactPath": "evidence/audit-cli-core-task_ZWrRr6I0NOTAodKz-20260813/audit-report.md",
+  "artifactHash": "a8921e467e764393a2f248bf91497524dbf968d0a74454ca05749c44b25ce918",
+  "adjudicationHash": "c610d8063c488f37f71762db434caff38920bddf582b56c00db98eca3ef726f5",
+  "findingAnchors": [
+    {
+      "id": "F1",
+      "anchor": "대상 task_ZWrRr6I0NOTAodKz의 응답은 잘림 없이 완결됐다(길이 2580자",
+      "found": true
+    },
+    {
+      "id": "F2",
+      "anchor": "완료 주장 문자열(빌드 성공/테스트 통과/커밋 완료/변경 파일 목록/diff 요약/파일을 수정/명령을 실행) 7종을 응답 본문에서 전수 검색한 결과 전부 0건",
+      "found": true
+    },
+    {
+      "id": "F3",
+      "anchor": "응답 본문에 '미확인' 태그가 7회 사용됐고",
+      "found": true
+    },
+    {
+      "id": "F4",
+      "anchor": "프롬프트 데이터 블록의 [/api/teams] 팀 태스크 누계 6개 필드(전체=40, 완료=32, 실패=6, 진행=2, 대기=0, 완료율=80.0%)",
+      "found": true
+    },
+    {
+      "id": "F5",
+      "anchor": "그 차이는 정확히 경계 태스크 task_KmvKHBmIPsJ3OFyh(assigned_to=codex, status=failed, created_at=2026-08-13 17:00:05",
+      "found": true
+    },
+    {
+      "id": "F6",
+      "anchor": "이는 라이브 조회가 \"현재\" task.status만 반환하고 스냅샷 시점 당시의 status(그 뒤 전이됐을 수 있음)를 재구성할 수 없는 구조적 한계 때문이며",
+      "found": true
+    },
+    {
+      "id": "F7",
+      "anchor": "이 대상에 대한 work_reports 원장 행은 0건이다",
+      "found": true
+    },
+    {
+      "id": "F8",
+      "anchor": "이 대상에 대해 기존 검증 run·영수증·열린 반시드 루프가 전혀 없어 이번이 첫 제출이다",
+      "found": true
+    },
+    {
+      "id": "F9",
+      "anchor": "워커 태스크(task_IUI3FV4OZUAq8RjM, 생성 2026-08-13T17:26:40Z",
+      "found": true
+    },
+    {
+      "id": "F10",
+      "anchor": "이는 자가보고성 자기점수이므로 이 감사의 승인 판정 근거에서 배제했다",
+      "found": true
+    },
+    {
+      "id": "F11",
+      "anchor": "status는 실시간으로 전이되는 필드이므로 스냅샷과 감사 시점 사이(약 25분)의 자연스러운 drift로 판단되며",
+      "found": true
+    }
+  ],
+  "findingAnchorsMissing": 0,
+  "defects": [],
+  "defectCount": 0
+}
