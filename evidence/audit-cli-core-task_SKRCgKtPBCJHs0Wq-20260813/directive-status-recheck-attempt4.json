@@ -1,0 +1,36 @@
+{
+  "recheckAt": "2026-08-13T09:52:30.000Z",
+  "purpose": "Fourth dispatch of the same audit_required directive for task_SKRCgKtPBCJHs0Wq. Confirming whether ledger state changed since attempt3 recheck before deciding resubmission.",
+  "directive": {
+    "id": "vdir_cf82092f-b35f-4177-893f-5061853b80f3",
+    "status": "dispatched",
+    "attempt_count": 4,
+    "dispatched_at": "2026-08-13T09:50:52.921Z",
+    "task_id": "task_z32sI4BylodiRvJN",
+    "note": "task_id matches this session's own NCO worker task (status=running, created_at=2026-08-13 09:50:51, prompt verbatim-identical to the directive received this turn) -- confirms this is the requeue poller re-dispatching a fresh worker for the same subject, not a new subject or new evidence requirement."
+  },
+  "subjectTask": {
+    "id": "task_SKRCgKtPBCJHs0Wq",
+    "liveStatus": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b",
+    "verificationApprovedAt": "2026-08-13T09:15:46.042Z",
+    "unchangedSinceAttempt3": true,
+    "note": "NCO REST API returned status=completed / verificationStatus=approved / receiptId=vrcpt_d3371aa0... at the first read (~09:51:40Z, before the backend stalled). A later HTTP recheck of this same task_id and a team-task listing both returned {\"error\":\"nco_backend_stalled\",\"status\":\"stalled\",\"retryable\":true}, so the value was independently re-confirmed by a direct sqlite read of the live NCO ledger (~/.nova/nova-suite/data/nco/nco.db, lsof-confirmed listener PID 51119): status|verificationStatus|verificationReceiptId|verificationApprovedAt = completed|approved|vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b|2026-08-13T09:15:46.042Z, byte-identical to the HTTP response. Worker-task facts (task_z32sI4BylodiRvJN) were read from the same sqlite ledger."
+  },
+  "ledger": {
+    "verification_runs_for_task": 1,
+    "run_id": "vrun_4cfa3191-4c52-404d-8ae6-432416d02f2d",
+    "run_status": "approved",
+    "passed_institutions": 6,
+    "run_created_at": "2026-08-13T09:15:46.021Z",
+    "verification_loops_for_task": 0,
+    "receipt_consumption": {
+      "receipt_id": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b",
+      "event_id": "nco-audit-approved:task_SKRCgKtPBCJHs0Wq:1786612546038",
+      "consumed_at": "2026-08-13T09:15:46.040Z"
+    },
+    "note": "Same single run as attempt1/attempt2/attempt3 recheck -- no new run, no open remediation loop, receipt still consumed exactly once. Nothing to resubmit."
+  },
+  "decision": "No resubmission. This is directive attempt 4, the same worker-task-completion-triggered requeue churn documented at attempts 2 and 3 (project_ax_directive_requeue_checks_worker_task_not_subject). The subject's single verification_run remains 6/6 approved with its receipt already bound and consumed against the live NCO task (status=completed, matching receiptId, matching consumption event_id). Submitting a new run against an already-bound, unchanged subject would create a duplicate run without any new evidence and risks the harness-rerun evidence-clobber failure mode (project_ax_harness_reruns_clobber_evidence) already observed once in this task's history. attempt_count=4 of MAX_ATTEMPTS=5 (project_ax_requeue_churn_bounded_by_max_attempts) -- churn is bounded; if attempt 5 recurs unchanged, exhaustDirective should terminate it on the next reconcile pass, matching the precedent at task_tLhHfKzHHstFT7Kx."
+}
