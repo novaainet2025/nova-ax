@@ -1,0 +1,60 @@
+{
+  "recheckedAt": "2026-08-13T11:58:26Z",
+  "reason": "Fifth audit directive fired for org_nova-cli/team_cli-core, subject task_ybQg8PdY50cUCq1k, already 6/6 approved and bound at attempt 1 (2026-08-13T11:14:19Z) and rechecked unchanged at attempt 2 (directive-status-recheck-attempt2.json), attempt 3 (directive-status-recheck-attempt3.json), and attempt 4 (directive-status-recheck-attempt4.json). Re-ran the same T1 queries again instead of resubmitting.",
+  "directive": {
+    "id": "vdir_f8735468-724a-4802-bcd7-93b070791da8",
+    "status": "dispatched",
+    "attempt_count": 5,
+    "subject_task_id": "task_ybQg8PdY50cUCq1k",
+    "task_id_worker": "task_aWGNKDoCZS6CWl8T",
+    "dispatched_at": "2026-08-13T11:57:39.153Z",
+    "updated_at": "2026-08-13T11:57:39.153Z",
+    "note": "task_id_worker (this audit session) is status=running in NCO at recheck time, created 2026-08-13 11:57:38. Attempt 4's worker task_LVTo5WsqLaAWKm1k reached status=completed at 2026-08-13 11:47:18 -- that worker reaching completed is what triggered this attempt-5 requeue to a new worker task_aWGNKDoCZS6CWl8T, consistent with project_ax_directive_requeue_checks_worker_task_not_subject (requeue poller checks worker-task liveness, not subject state)."
+  },
+  "subjectTaskRecheck": {
+    "source": "NCO REST read, GET /api/tasks/task_ybQg8PdY50cUCq1k on 127.0.0.1:6200 (health-confirmed live); binding fields live in tasks.metadata_json, not top-level columns",
+    "id": "task_ybQg8PdY50cUCq1k",
+    "status": "completed",
+    "completed_at": "2026-08-13 11:14:19",
+    "updated_at": "2026-08-13 11:14:19",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_a4974359-3f77-42fb-ad2a-073d08aabd9f",
+    "verificationApprovedAt": "2026-08-13T11:14:19.729Z",
+    "unchangedSinceAttempt1": true
+  },
+  "institutionVerdicts": {
+    "source": "sqlite direct read, verification_runs WHERE task_id='task_ybQg8PdY50cUCq1k' (nova-ax.db, lsof-confirmed listener PID 38195 on 127.0.0.1:6300)",
+    "runId": "vrun_74377f30-150b-4a13-9d7b-c856482ca8f7",
+    "status": "approved",
+    "createdAt": "2026-08-13T11:14:19.687Z",
+    "rowCount": 1,
+    "unchangedSinceAttempt1": true
+  },
+  "receiptConsumptionRecheck": {
+    "source": "sqlite direct read, verification_receipt_consumptions WHERE receipt_id='vrcpt_a4974359-3f77-42fb-ad2a-073d08aabd9f'",
+    "rowCount": 1,
+    "row": {
+      "id": "vuse_f2e3f064-123e-4c00-9998-7bd81abf768d",
+      "receipt_id": "vrcpt_a4974359-3f77-42fb-ad2a-073d08aabd9f",
+      "event_id": "nco-audit-approved:task_ybQg8PdY50cUCq1k:1786619659722",
+      "consumed_at": "2026-08-13T11:14:19.726Z"
+    },
+    "unchangedSinceAttempt1": true
+  },
+  "verificationRunsRecheck": {
+    "subjectTaskId": "task_ybQg8PdY50cUCq1k",
+    "rowCount": 1,
+    "note": "Exactly one verification_run row exists for this subject; no duplicate/new run was created by this attempt-5 recheck.",
+    "unchangedSinceAttempt1": true
+  },
+  "verificationLoopsRecheck": {
+    "subjectTaskId": "task_ybQg8PdY50cUCq1k",
+    "count": 0,
+    "note": "No verification_loops row exists at all for this task_id -- verification criterion 'if an open loop exists, its attempt must be completed' is vacuously satisfied, unchanged from attempts 1-4."
+  },
+  "conclusion": {
+    "action": "no_resubmission",
+    "rationale": "Subject task, bound receipt, receipt-consumption row, and verification_run set are all byte-identical to attempts 1-4. Resubmitting against an unchanged, already-bound subject would fabricate a duplicate verification_run and risks reopening a loop via project_ax_duplicate_completion_replay_requeues_directive. Not POSTing to /api/tasks/task_ybQg8PdY50cUCq1k/verification again for the same reason -- the receipt is already consumed and bound.",
+    "attemptCount": "5 of MAX_ATTEMPTS=5 (VERIFICATION_DIRECTIVE_MAX_ATTEMPTS, src/core/verification-authority.ts:38) -- churn ceiling reached. Source read of reconcileDispatchedDirectives (verification-authority.ts:1793-1797) confirms: when this worker task_aWGNKDoCZS6CWl8T next reaches completed and the requeue poller fires, attemptCount(5) >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS(5) routes to exhaustDirective() instead of another requeue, setting status='cancelled' (verification-authority.ts:1668-1699). The directive self-terminates on the next reconcile cycle; no further intervention needed, matching precedent at task_SKRCgKtPBCJHs0Wq (attempts 2-4) and task_tLhHfKzHHstFT7Kx (attempt 5, MAX_ATTEMPTS reached, commit 92081ea)."
+  }
+}
