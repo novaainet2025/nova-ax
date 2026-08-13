@@ -1,0 +1,84 @@
+{
+  "auditedAtUtc": "2026-08-13T16:34:30.000Z",
+  "note": "This directive (org_nova-cli/team_cli-core, subject task_3qSOPbMKXRvYwdSx) was already resolved earlier this session-chain: submit-log.json / verification-response.json / addendum-binding.md in this same evidence directory record a live 6/6-approved run (vrun_077a7578-c488-4038-aa57-a83ca9453af6) and a live NCO bind (POST /api/tasks/task_3qSOPbMKXRvYwdSx/verification -> 200, status:completed) at 2026-08-13T16:17:41-42Z. This audit turn re-received the identical directive text as a fresh worker dispatch. Re-querying the live directive row now shows attempt_count=2, status=dispatched, updated_at=2026-08-13T16:33:39.644Z -- the AX requeue poller fired again after the original bind, per project_ax_directive_requeue_checks_worker_task_not_subject (poller reconciles on the PRIOR WORKER TASK's terminal NCO status, not on the subject's already-bound state).",
+  "directive": {
+    "id": "vdir_c353d1f8-20cc-4c9e-a840-4f718743d156",
+    "company_id": "org_nova-cli",
+    "team_id": "team_cli-core",
+    "subject_task_id": "task_3qSOPbMKXRvYwdSx",
+    "status": "dispatched",
+    "attempt_count": 2,
+    "work_report_id": "completion_audit_task_3qSOPbMKXRvYwdSx",
+    "work_report_id_note": "Not a wr_-prefixed ledger id -- a synthetic completion-audit label distinct from the work_reports table's primary key. See workReportLedgerCheck below for the actual ledger row.",
+    "task_id": "task__upfm6MMZ5aAlkEk",
+    "created_at": "2026-08-13T15:02:24.821Z",
+    "updated_at": "2026-08-13T16:33:39.644Z",
+    "source": "AXDB verification_directives live row, /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db, resolved via lsof on PID 38195 listening on 127.0.0.1:6300 (this session, direct sqlite3 query)"
+  },
+  "workerTaskIsThisAuditSession": {
+    "id": "task__upfm6MMZ5aAlkEk",
+    "status": "running",
+    "created_at": "2026-08-13 16:33:39",
+    "promptMatchesThisSessionsDirective": true,
+    "evidence": "curl GET /api/tasks/task__upfm6MMZ5aAlkEk against live nco.db: prompt field begins with the same [컨텍스트]/Nova-AX 최고 검증 지휘관 text as the directive this session received for org_nova-cli/team_cli-core/task_3qSOPbMKXRvYwdSx; created_at (2026-08-13 16:33:39) matches AXDB directive updated_at exactly (2026-08-13T16:33:39.644Z).",
+    "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
+  },
+  "subjectTaskStillTerminallyBound": {
+    "id": "task_3qSOPbMKXRvYwdSx",
+    "status": "completed",
+    "updated_at": "2026-08-13 16:17:42",
+    "metadata_verificationStatus": "approved",
+    "metadata_verificationReceiptId": "vrcpt_f911c737-dbe3-4b78-9871-2246439e496f",
+    "metadata_verificationApprovedAt": "2026-08-13T16:17:42.055Z",
+    "source": "live nco.db (/Users/nova-ai/.nova/nova-suite/data/nco/nco.db) tasks table, direct curl GET /api/tasks/task_3qSOPbMKXRvYwdSx this session",
+    "unchangedSince": "the original bind recorded in addendum-binding.md this same directory -- status, updated_at, and verification metadata are byte-identical to the values recorded at bind time; no state has moved since."
+  },
+  "newVerificationRunCriterionSatisfiedByAttempt1NotPending": {
+    "criterion": "검증기준: Nova-AX의 새 검증 실행이 6/6 approved",
+    "ordering": "vdir_c353d1f8.created_at = 2026-08-13T15:02:24.821Z (this directive's dispatch) precedes vrun_077a7578.created_at = 2026-08-13T16:17:41.869Z (the 6/6 run). The run is downstream of THIS SAME directive id, produced on attempt 1 of its dispatch lifecycle -- not a stale/unrelated prior run. attempt_count=2 is a worker-task requeue of an already-satisfied directive, not a new audit mandate requiring a second run.",
+    "verificationRunsCountForSubject": 1,
+    "source": "AXDB verification_runs live table, direct sqlite3 query this session: SELECT COUNT(*) FROM verification_runs WHERE task_id='task_3qSOPbMKXRvYwdSx' -> 1"
+  },
+  "receiptConsumptionUnchanged": {
+    "receipt_id": "vrcpt_f911c737-dbe3-4b78-9871-2246439e496f",
+    "event_id": "nco-audit-approved:task_3qSOPbMKXRvYwdSx:1786637862050",
+    "consumed_at": "2026-08-13T16:17:42.053Z",
+    "consumptionCountForReceipt": 1,
+    "source": "AXDB verification_receipt_consumptions live table, direct sqlite3 query this session: SELECT COUNT(*) FROM verification_receipt_consumptions WHERE receipt_id='vrcpt_f911c737-dbe3-4b78-9871-2246439e496f' -> 1"
+  },
+  "verificationLoopsCheck": {
+    "query": "SELECT COUNT(*) FROM verification_loops WHERE task_id='task_3qSOPbMKXRvYwdSx'",
+    "result": "0 rows",
+    "conclusion": "No verification_loops row (open or closed) for this subject. The directive's '열린 반시드 루프가 있으면 해당 loop attempt가 completed' criterion is vacuously satisfied -- there is no loop to close."
+  },
+  "workReportLedgerCheck": {
+    "query": "SELECT id,status,team_id,source_task_id,due_at,submitted_at FROM work_reports WHERE team_id='team_cli-core' ORDER BY due_at DESC LIMIT 5 (live nco.db)",
+    "result": "single row wr_ISQSUAbSxT_7XD8m, source_task_id=task_L6dEGB4uk5ogm8-W, due_at=2026-08-12T09:00:00.000Z, status=late, submitted_at=2026-08-12T09:52:48.475Z",
+    "conclusion": "No pending/missed work-report obligation for team_cli-core as of this audit. The directive field 'work_report_id=completion_audit_task_3qSOPbMKXRvYwdSx' is a synthetic label, not this ledger row's id -- do not conflate the two."
+  },
+  "maxAttemptsAndExhaustionMechanism": {
+    "constant": "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS",
+    "value": 5,
+    "attemptCountNow": 2,
+    "sourceCode": "src/core/verification-authority.ts:37-38 (default 5, env AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS unset), re-read this session to confirm the constant unchanged",
+    "forecast": "attempt_count=2/5 -- bounded churn per project_ax_requeue_churn_bounded_by_max_attempts. exhaustDirective() cancels the directive only once attempt_count reaches 5; expect up to 3 more requeue cycles before termination, none of which require action from this session since the subject is already terminally bound."
+  },
+  "institutionVerdicts": {
+    "source": "attempt-1's verification-run, vrun_077a7578-c488-4038-aa57-a83ca9453af6, results_json re-read live this session",
+    "results": {
+      "inspection": true,
+      "validation": true,
+      "measurement": true,
+      "performance": true,
+      "optimization": true,
+      "goal": true
+    },
+    "note": "All 6 institutions passed=true in the single existing run; unchanged since the original bind, not re-derived this session."
+  },
+  "conclusion": {
+    "action": "no resubmission, no new POST to /api/tasks/task_3qSOPbMKXRvYwdSx/verification, no self-consume, no harness re-run (selfcheck.mjs/dry-run.mjs/submit.mjs left untouched to avoid clobbering the artifactHash that the live 6/6 run attests to, per project_ax_harness_reruns_clobber_evidence)",
+    "reason": "Subject already terminally bound (status=completed since 2026-08-13T16:17:42.055Z, receipt vrcpt_f911c737 consumed exactly once). Submitting a fresh verification run or POSTing a new completion event against an already-completed subject would either be rejected or open a new verification_loops row against an already-closed subject, per project_ax_completed_subject_makes_reaudit_receipt_unconsumable / project_ax_duplicate_completion_replay_requeues_directive.",
+    "directiveState": "attempt_count=2/5 -- bounded churn, not runaway (VERIFICATION_DIRECTIVE_MAX_ATTEMPTS=5 caps it)",
+    "unverifiedItems": "[미검증항목] whether the requeue poller fires again (attempt_count=3) before exhaustDirective() eventually cancels the directive at attempt_count=5 was not observed live this session -- that is AX poller-internal behavior outside this session's action authority; [미검증항목] the underlying root cause (requeue poller reconciling on prior worker-task terminal status instead of subject-bound state) remains unfixed at the source, matching project_ax_directive_requeue_checks_worker_task_not_subject."
+  }
+}
