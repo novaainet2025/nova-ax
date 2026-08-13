@@ -1,0 +1,65 @@
+{
+  "recheckedAt": "2026-08-13T07:20:00Z",
+  "purpose": "Re-verify subject state before acting on directive re-dispatch attempt 2; confirm no new submission is warranted, no drift since attempt 1's successful bind at 07:10:43Z.",
+  "directive": {
+    "id": "vdir_fce6eabb-72d9-4d7b-8822-4345bb0b1479",
+    "status": "dispatched",
+    "attempt_count": 2,
+    "dispatched_at": "2026-08-13T07:12:50.443Z",
+    "task_id_this_attempt": "task_BBsc6isCGKjTgynx",
+    "task_id_prior_attempt": "task_IA7QAmgEG_EQ_Ah4",
+    "note": "attempt_count advanced 1->2, a second worker task was spawned even though the subject bind (receipt vrcpt_b81da6ae-...) has been stable since 2026-08-13T07:10:43.511Z, two minutes before this attempt's dispatched_at. Same mechanism previously documented for task_RqrXgFUm-ufRKUMb attempts 4/5 (project memory ax_directive_requeue_checks_worker_task_not_subject, ax_nco_worker_dispatch_replays_closed_subject): reconcileDispatchedDirectives requeues once the prior worker task reaches status='completed', independent of subject_task_id state."
+  },
+  "worker_task_this_attempt": {
+    "id": "task_BBsc6isCGKjTgynx",
+    "status_at_recheck": "running",
+    "assigned_to": "claude-code",
+    "created_at": "2026-08-13 07:12:50",
+    "prompt_matches_directive_verbatim": true,
+    "note": "this is the current audit session issuing this recheck"
+  },
+  "subject_task": {
+    "id": "task_t-KeKNhRM-nYw7TD",
+    "status": "completed",
+    "metadata_json.verificationStatus": "approved",
+    "metadata_json.verificationReceiptId": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6",
+    "metadata_json.verificationApprovedAt": "2026-08-13T07:10:43.545Z",
+    "source": "GET :6200/api/tasks/task_t-KeKNhRM-nYw7TD at recheck time (T1, live, full record read including metadata_json)",
+    "no_drift_since_attempt1_bind": true
+  },
+  "verification_runs_for_subject": {
+    "count": 1,
+    "rows": [
+      { "id": "vrun_269bee3a-cd11-40a9-a812-31ee240202c1", "status": "approved", "passed_institutions": 6, "created_at": "2026-08-13T07:10:43.511Z" }
+    ],
+    "note": "Exactly one run. No second submission was made by this attempt."
+  },
+  "verification_loops_for_subject": { "rows": [], "note": "no row; nothing to close (directive.loop_id is empty — fresh audit_required, not a remediation loop)" },
+  "verification_receipt_consumptions": {
+    "rows": [
+      { "receipt_id": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6", "event_id": "nco-audit-approved:task_t-KeKNhRM-nYw7TD:1786605043536", "consumed_at": "2026-08-13T07:10:43.541Z" }
+    ],
+    "note": "Exactly one consumption row. No duplicate-completion replay was triggered by this attempt."
+  },
+  "activity_log_for_subject": {
+    "rows": [
+      { "action": "task_created", "agent_id": "claude-code", "created_at": "2026-08-13 07:00:08" },
+      { "action": "task_started", "agent_id": "claude-code", "created_at": "2026-08-13 07:00:08" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": null, "created_at": "2026-08-13 07:01:48" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": null, "created_at": "2026-08-13 07:01:48" },
+      { "action": "task_complete", "agent_id": "claude-code-audit", "receipt_id": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6", "created_at": "2026-08-13 07:10:43" },
+      { "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": "vrcpt_b81da6ae-e392-44a7-8424-883bad0ac8c6", "created_at": "2026-08-13 07:10:43" }
+    ],
+    "note": "action='task_complete' at 07:10:43 (agent_id=claude-code-audit, receipt_id=vrcpt_b81da6ae-...) is the discriminator for a genuine gateway bind (project memory ax_completion_action_string: 'completed' alone is not sufficient, task_complete is). The same-timestamp verification_rejected row is the known completion-bridge duplicate-replay artifact (ax_completion_bridge_churn_distinct_from_audit_run_churn), not a second failed attempt."
+  },
+  "work_report_latest_for_team": {
+    "id": "wr_ISQSUAbSxT_7XD8m",
+    "status": "late",
+    "source_task_id": "task_L6dEGB4uk5ogm8-W",
+    "due_at": "2026-08-12T09:00:00.000Z",
+    "submitted_at": "2026-08-12T09:52:48.475Z",
+    "body_len": 493,
+    "note": "unchanged since attempt 1's F5 finding; not linked to this subject task specifically, but the team's latest due slot was submitted, not missed"
+  },
+  "decision": "Do NOT resubmit to the 6 institutions and do NOT self-consume any receipt on this attempt. Ground truth is unchanged from attempt 1's bind: subject remains NCO-completed with an approved 6/6 verification bound, one verification_run row, one receipt consumption row, one task_complete activity_log row, no open loop. Re-running the collector against an unchanged, already-bound subject would fabricate a redundant verification_run for zero real-world change and risk clobbering the already-committed evidence files in this same directory (ax_duplicate_completion_replay_requeues_directive, ax_harness_reruns_clobber_evidence). This attempt's sole contribution is a second confirmation, independently re-derived at the source-code level (src/core/verification-authority.ts:1698 reconcileDispatchedDirectives still checks the worker task's row.task_id via client.getTask, not row.subject_task_id, as of this repo's current HEAD — same mechanism previously documented for task_RqrXgFUm-ufRKUMb), that no legitimate audit-session code path exists to force this directive to 'completed' once its subject is already bound; the requeue is self-sustaining because each attempt's own worker task, once it finishes, becomes the next attempt's trigger."
+}
