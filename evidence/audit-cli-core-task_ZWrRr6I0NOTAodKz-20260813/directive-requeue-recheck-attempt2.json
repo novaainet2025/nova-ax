@@ -1,0 +1,52 @@
+{
+  "purpose": "Re-received directive vdir_5758f256-b9b9-469c-b688-eb8e49dc884e for the same subject task_ZWrRr6I0NOTAodKz that was already verified 6/6 and bound in this session (commit 2cf9d32). Confirming this is bounded worker-task requeue churn, not a genuine new audit need, before deciding not to resubmit.",
+  "checkedAt": "2026-08-13T17:49:xxZ (wall-clock at audit time; see individual query timestamps below)",
+  "subjectTask": {
+    "endpoint": "GET http://localhost:6200/api/tasks/task_ZWrRr6I0NOTAodKz",
+    "status": "completed",
+    "note": "Live NCO task status queried fresh this turn (T1 HTTP body), matches prior bind result."
+  },
+  "verificationRuns": {
+    "query": "SELECT COUNT(*) FROM verification_runs WHERE task_id='task_ZWrRr6I0NOTAodKz'",
+    "count": 1,
+    "row": {
+      "id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "status": "approved",
+      "passed_institutions": 6,
+      "receipt_evidence_digest": "f50e092799b2aa72a76413afe4e1e7886d25f1c8af9c022792c71174f89ae460",
+      "created_at": "2026-08-13T17:34:53.844Z"
+    }
+  },
+  "receiptConsumption": {
+    "query": "SELECT * FROM verification_receipt_consumptions WHERE receipt_id='vrcpt_cbe0ff46-6a0c-4556-90ee-bd88cb36cc23'",
+    "rowCount": 1,
+    "row": {
+      "id": "vuse_b768ddf7-c42a-420b-91a0-f2607a613e09",
+      "receipt_id": "vrcpt_cbe0ff46-6a0c-4556-90ee-bd88cb36cc23",
+      "event_id": "nco-audit-approved:task_ZWrRr6I0NOTAodKz:1786642493867",
+      "consumed_at": "2026-08-13T17:34:53.869Z"
+    },
+    "note": "Consumption is corroborated by NCO's own POST /verification response (httpStatus 200, status=completed, verificationStatus=approved) recorded in submit-log.json — not relying on the event_id prefix alone per project_ax_gateway_event_id_prefix_is_spoofable."
+  },
+  "verificationLoops": {
+    "query": "SELECT COUNT(*) FROM verification_loops WHERE task_id='task_ZWrRr6I0NOTAodKz'",
+    "count": 0,
+    "note": "No open re-seed loop bound to this subject; the loop-attempt completion criterion in the directive's [검증기준] does not apply."
+  },
+  "directiveRow": {
+    "query": "SELECT * FROM verification_directives WHERE subject_task_id='task_ZWrRr6I0NOTAodKz'",
+    "row": {
+      "id": "vdir_5758f256-b9b9-469c-b688-eb8e49dc884e",
+      "status": "dispatched",
+      "attempt_count": 2,
+      "dispatched_at": "2026-08-13T17:48:40.129Z",
+      "task_id": "task_aTq5Gh7PSJnn_d1N"
+    }
+  },
+  "workerTask": {
+    "endpoint": "GET http://localhost:6200/api/tasks/task_aTq5Gh7PSJnn_d1N",
+    "status": "running",
+    "promptMatch": "Prompt body is byte-identical to the directive text this audit turn received (org_nova-cli/team_cli-core, subject=task_ZWrRr6I0NOTAodKz, 6-institution goal). Combined with dispatched_at (17:48:40.129Z) landing seconds before this audit turn started, this worker task is this audit session itself, per project_ax_dispatched_directive_worker_task_can_be_this_audit_session."
+  },
+  "conclusion": "Subject remains terminally bound (status=completed, single approved run, single consumed receipt, zero open loops). The dispatched directive is requeue-poller churn driven by the worker task lifecycle, not the subject state, per project_ax_directive_requeue_checks_worker_task_not_subject / project_ax_dispatched_directive_becomes_queued_not_completed_after_bind. No new verification run was submitted this turn — a second submission against an already-completed, already-consumed subject would risk project_ax_duplicate_completion_replay_requeues_directive without changing ground truth. attempt_count=2 of VERIFICATION_DIRECTIVE_MAX_ATTEMPTS=5 (project_ax_requeue_churn_bounded_by_max_attempts); expect up to 3 more bounded requeue cycles before exhaustDirective() cancels vdir_5758f256."
+}
