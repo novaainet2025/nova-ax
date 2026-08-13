@@ -1476,10 +1476,10 @@ describe("resolveDirectiveExecutor", () => {
 
   test("uses the capability-scoped assignment when one exists", async () => {
     const client = clientWith((capabilities) => capabilities.includes("review")
-      ? { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "cursor-agent" } } }
+      ? { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "grok" } } }
       : { status: 200, body: { assignment: { status: "assigned", primaryProviderId: "opencode" } } });
     const resolved = await resolveDirectiveExecutor(client, "team", "team-x", ["review"]);
-    assert.strictEqual(resolved.executor, "cursor-agent");
+    assert.strictEqual(resolved.executor, "grok");
     assert.strictEqual(resolved.saturated, false);
     assert.strictEqual(scopedCalls.length, 1);
   });

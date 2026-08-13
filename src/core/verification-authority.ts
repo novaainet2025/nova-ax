@@ -311,7 +311,7 @@ export const DIRECTIVE_TASK_CAPABILITIES: Readonly<Record<string, readonly strin
  * Nova-AX 는 provider 를 스스로 고르지 않는다 — provider-control-governance 가
  * positive pinning 을 거부하고, NCO 가 유일한 selector 다. 배정이 없거나 조회가
  * 실패하면 provider 를 비운 채 디스패치해 NCO 라우터가 살아있는 실행자를 고르게 한다.
- * 과거처럼 codex/cursor-agent 를 소스에 박으면 해당 provider 가 offline 일 때
+ * 과거처럼 codex/grok 을 소스에 박으면 해당 provider 가 offline 일 때
  * 지시가 통째로 실패한다.
  */
 export interface DirectiveExecutorResolution {

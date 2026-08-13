@@ -22,7 +22,7 @@ test("Korean Nova-AX names and the expanded UI company are idempotently ensured"
     name: "Governance Officer",
     description: null,
     color: null,
-    lead: "cursor-agent",
+    lead: "grok",
     isAlwaysOn: true,
     isActive: true,
     status: "idle",

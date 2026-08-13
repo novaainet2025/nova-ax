@@ -53,7 +53,7 @@ function task(
     id,
     status,
     prompt: "do work",
-    assigned_to: "cursor-agent",
+    assigned_to: "grok",
     created_at: new Date(0).toISOString(),
     metadata_json: metadata ? JSON.stringify(metadata) : null,
     ...rest,
@@ -70,7 +70,7 @@ function createHarness(options?: {
   const createCalls: Array<Record<string, unknown>> = [];
   const cancelCalls: string[] = [];
   let providers = options?.providers ?? {
-    "cursor-agent": { status: "online", health: { circuitState: "closed" } },
+    "grok": { status: "online", health: { circuitState: "closed" } },
     opencode: { status: "online", health: { circuitState: "closed" } },
     codex: { status: "online", health: { circuitState: "closed" } },
     "claude-code": { status: "online", health: { circuitState: "closed" } },
@@ -177,7 +177,7 @@ function createHarness(options?: {
 
 test("1 orphan cancelled auto recovery + provider rotation + newTaskId", async () => {
   const h = createHarness();
-  h.addTask(task("task-orphan", "cancelled", { error: "SIGINT orphaned", assigned_to: "cursor-agent" }));
+  h.addTask(task("task-orphan", "cancelled", { error: "SIGINT orphaned", assigned_to: "grok" }));
 
   await h.engine.tick();
   const registered = h.getCaseByRoot("task-orphan");
@@ -228,7 +228,7 @@ test("3 restart with same SQLite DB does not duplicate successor or audit", asyn
   createVerificationSchema(db);
   let mockTime = 1_000_000;
   const fakeTasks = new Map<string, NCOTaskRecord>();
-  fakeTasks.set("task-restart", task("task-restart", "failed", { assigned_to: "cursor-agent" }));
+  fakeTasks.set("task-restart", task("task-restart", "failed", { assigned_to: "grok" }));
 
   const nco: RecoveryNCOClient = {
     getTasks: async () => ({ tasks: [...fakeTasks.values()] }),
@@ -252,7 +252,7 @@ test("3 restart with same SQLite DB does not duplicate successor or audit", asyn
     cancelTask: async () => ({ ok: true }),
     providersStatus: async () => ({
       providers: {
-        "cursor-agent": { status: "online", health: { circuitState: "closed" } },
+        "grok": { status: "online", health: { circuitState: "closed" } },
         opencode: { status: "online", health: { circuitState: "closed" } },
       },
     }),
@@ -279,7 +279,7 @@ test("3 restart with same SQLite DB does not duplicate successor or audit", asyn
 test("4 tick mutex and retry batch size 5", async () => {
   const h = createHarness();
   for (let i = 0; i < 10; i += 1) {
-    h.addTask(task(`task-batch-${i}`, "failed", { assigned_to: "cursor-agent" }));
+    h.addTask(task(`task-batch-${i}`, "failed", { assigned_to: "grok" }));
   }
   await h.engine.tick();
   h.advance(BACKOFF_MS[0]! + 1_000);
@@ -495,7 +495,7 @@ test("9 remediation loop statuses action_required/resubmitted/completed/exhauste
 test("10 provider health excludes offline/disabled/open-circuit", async () => {
   const h = createHarness({
     providers: {
-      "cursor-agent": { status: "offline", health: { circuitState: "closed" } },
+      "grok": { status: "offline", health: { circuitState: "closed" } },
       opencode: { status: "disabled", health: { circuitState: "closed" } },
       codex: { status: "online", health: { circuitState: "open" } },
       "claude-code": { status: "online", health: { circuitState: "closed" } },
@@ -504,7 +504,7 @@ test("10 provider health excludes offline/disabled/open-circuit", async () => {
       ollama: { status: "online", health: { circuitState: "closed" } },
     },
   });
-  h.addTask(task("task-provider", "failed", { assigned_to: "cursor-agent" }));
+  h.addTask(task("task-provider", "failed", { assigned_to: "grok" }));
   await h.engine.tick();
   h.advance(BACKOFF_MS[0]! + 1_000);
   await h.engine.tick();
@@ -515,7 +515,7 @@ test("11 no healthy provider is visible and backed off without dispatch", async 
   const h = createHarness({
     providers: Object.fromEntries(
       [
-        "cursor-agent",
+        "grok",
         "opencode",
         "codex",
         "claude-code",

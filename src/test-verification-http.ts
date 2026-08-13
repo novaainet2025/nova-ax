@@ -199,7 +199,7 @@ assert.equal(afterMissingUi.body.totalTasks, beforeMissingUi.body.totalTasks);
 const uiApprovalPayload = structuredClone(uiWorkPayload);
 uiApprovalPayload.companyId = "org_ui-inspection";
 uiApprovalPayload.teamId = "team_ui-audit-approval";
-uiApprovalPayload.actorId = "cursor-agent";
+uiApprovalPayload.actorId = "grok";
 uiApprovalPayload.uiInspection.provenance = {
   ...source("http-ui-approval-classifier"),
   kind: "independent_verifier",

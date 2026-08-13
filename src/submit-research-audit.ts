@@ -45,7 +45,7 @@ const testSource = source("research-ci-runner");
 const taskId = "task_VJhDU_SSEpuCn0rn";
 const companyId = "org_research";
 const teamId = "team_research-analysis";
-const actorId = "cursor-agent";
+const actorId = "grok";
 
 const payload = {
   taskId,

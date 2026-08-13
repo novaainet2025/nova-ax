@@ -3,7 +3,7 @@ import crypto from "crypto";
 import { NCORequestError } from "./nco-client.js";
 
 export const DEFAULT_PROVIDER_CHAIN = [
-  "cursor-agent",
+  "grok",
   "opencode",
   "codex",
   "claude-code",
