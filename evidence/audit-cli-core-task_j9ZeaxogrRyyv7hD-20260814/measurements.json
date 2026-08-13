@@ -1,0 +1,38 @@
+{
+  "artifactHash": "3fbfbec5d7321c381b8bd5d71130f591dbecc3daf1741d9564318a74c3a8f45e",
+  "adjudicationHash": "fdad549ee08ab434f2af76ced2384e0d79090e9da14c680eeb6d148fef9c632b",
+  "metrics": [
+    {
+      "name": "assertions-unadjudicated",
+      "baseline": 9,
+      "current": 0,
+      "target": 0,
+      "sampleSize": 9,
+      "note": "9 independent machine probes (F1-F9) all adjudicated in adjudication.json; 0 left unadjudicated"
+    },
+    {
+      "name": "findings-unrecorded-in-artifact",
+      "baseline": 9,
+      "current": 0,
+      "target": 0,
+      "sampleSize": 9,
+      "note": "selfcheck.mjs confirmed 9/9 finding anchors present verbatim, unwrapped, in audit-report.md"
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "sampleSize": 3,
+      "note": "3 defect categories checked (missing anchors, hash mismatch, requirement inconsistency) — bundle-selfcheck.json defectCount=0"
+    },
+    {
+      "name": "prior-verification-history-rows-unaccounted",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "sampleSize": 3,
+      "note": "3 AX ledger tables directly queried for task_j9ZeaxogrRyyv7hD (verification_runs, verification_loops, verification_receipts) — all 0 rows, all 3 documented in adjudication.json"
+    }
+  ]
+}
