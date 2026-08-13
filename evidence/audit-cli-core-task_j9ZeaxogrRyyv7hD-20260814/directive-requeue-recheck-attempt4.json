@@ -1,0 +1,109 @@
+{
+  "auditTurn": "attempt4",
+  "timestampUtc": "2026-08-13T20:48:23Z (this turn, T1 `date -u`; worker task created_at=2026-08-13 20:47:40, updated_at=2026-08-13 20:48:38)",
+  "note_on_timestamp": "host local time reads 2026-08-14 KST; the UTC values embedded in the DB rows below are authoritative (project_ax_evidence_timestamps_must_be_utc caution applied)",
+  "org": "org_nova-cli",
+  "team": "team_cli-core",
+  "subjectTaskId": "task_j9ZeaxogrRyyv7hD",
+  "subjectNcoStatus": {
+    "status": "completed",
+    "completed_at": "2026-08-13 20:09:57",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_f1e694b5-ce73-44a5-8da3-bf348945e312",
+    "source": "GET http://localhost:6200/api/tasks/task_j9ZeaxogrRyyv7hD (T1 HTTP body, this turn)",
+    "unchangedFromBindCommit": true,
+    "bindCommit": "0af4ec7793e2cdd7ca398cefdcc67f752797a6fd"
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_52c508db-c428-47a4-8c00-63fa6c5f2cef",
+      "task_id": "task_j9ZeaxogrRyyv7hD",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-08-13T20:09:57.144Z",
+      "note": "still exactly one row for this subject; no new run minted this turn",
+      "source": "sqlite3 SELECT against live nova-ax.db (/Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db), this turn"
+    }
+  ],
+  "rejectedRunsForSubject": {
+    "count": 0,
+    "note": "SELECT COUNT(*) FROM verification_runs WHERE task_id='task_j9ZeaxogrRyyv7hD' AND status='rejected' — 0, this turn"
+  },
+  "verificationReceipts": {
+    "countForSubject": 1,
+    "id": "vrcpt_f1e694b5-ce73-44a5-8da3-bf348945e312",
+    "run_id": "vrun_52c508db-c428-47a4-8c00-63fa6c5f2cef"
+  },
+  "verificationReceiptConsumptions": {
+    "count": 1,
+    "row": {
+      "id": "vuse_41f50e7c-e39d-4cdd-a0ff-013a8c15de7d",
+      "event_id": "nco-audit-approved:task_j9ZeaxogrRyyv7hD:1786651797264",
+      "receipt_id": "vrcpt_f1e694b5-ce73-44a5-8da3-bf348945e312",
+      "consumed_at": "2026-08-13T20:09:57.268Z"
+    },
+    "source": "sqlite3 SELECT against live nova-ax.db, this turn — unchanged from bind commit and attempt2/attempt3 rechecks"
+  },
+  "activityLogForSubject": {
+    "query": "SELECT id, timestamp, agent_id, action, receipt_id FROM activity_log WHERE task_id='task_j9ZeaxogrRyyv7hD' AND action='task_complete'",
+    "rows": [
+      {
+        "id": "nco-audit-approved:task_j9ZeaxogrRyyv7hD:1786651797264",
+        "timestamp": "2026-08-13T20:09:57.264Z",
+        "agent_id": "claude-code-audit",
+        "action": "task_complete",
+        "receipt_id": "vrcpt_f1e694b5-ce73-44a5-8da3-bf348945e312"
+      }
+    ],
+    "note": "exactly 1 task_complete row, unchanged from bind commit and attempts 2-3 — no duplicate bind occurred"
+  },
+  "verificationLoopsForSubject": {
+    "query": "SELECT id, task_id, status, current_iteration, max_iterations FROM verification_loops WHERE task_id='task_j9ZeaxogrRyyv7hD'",
+    "rows": [],
+    "note": "zero rows, this turn — the loop-attempt clause in this directive's [검증기준] does not apply"
+  },
+  "directive": {
+    "id": "vdir_49d6fd58-0f71-4394-a0b1-6c6d8dca47d7",
+    "subject_task_id": "task_j9ZeaxogrRyyv7hD",
+    "type": "audit_required",
+    "status": "dispatched",
+    "attempt_count": 5,
+    "task_id": "task_b42l0AcevJH5Y8jj",
+    "dispatched_at": "2026-08-13T20:47:40.911Z",
+    "last_error": null,
+    "maxAttemptsDefault": 5,
+    "note": "attempt_count advanced 3→5 (skipped past the predicted 4 between rechecks, or an intermediate attempt-4 cycle ran and requeued unobserved) — this IS the MAX_ATTEMPTS=5 ceiling. worker task changed to task_b42l0AcevJH5Y8jj — requeue poller re-dispatching against the still-open directive row (project_ax_directive_requeue_checks_worker_task_not_subject), not new independent work."
+  },
+  "workerTask": {
+    "id": "task_b42l0AcevJH5Y8jj",
+    "status": "running",
+    "created_at": "2026-08-13 20:47:40",
+    "updated_at": "2026-08-13 20:48:38",
+    "note": "prompt matches this turn's directive verbatim (project_ax_dispatched_directive_worker_task_can_be_this_audit_session) — this audit session itself, not independent new work"
+  },
+  "scopeWideQueuedOrDispatchedDirectives": {
+    "query": "SELECT id,status,attempt_count,subject_task_id,task_id FROM verification_directives WHERE company_id='org_nova-cli' AND team_id='team_cli-core' AND status IN ('queued','dispatched')",
+    "rows": [
+      { "id": "vdir_49d6fd58-0f71-4394-a0b1-6c6d8dca47d7", "status": "dispatched", "attempt_count": 5, "subject_task_id": "task_j9ZeaxogrRyyv7hD", "task_id": "task_b42l0AcevJH5Y8jj" }
+    ],
+    "note": "only this one subject-scoped row in scope; no separate in-scope obligation being missed"
+  },
+  "workReportsInformational": {
+    "query": "SELECT id, team_id, source_task_id, status, submitted_at FROM work_reports WHERE team_id='team_cli-core' ORDER BY submitted_at DESC LIMIT 5 -- against nco.db, this turn",
+    "rows": [
+      {
+        "id": "wr_ISQSUAbSxT_7XD8m",
+        "team_id": "team_cli-core",
+        "status": "late",
+        "source_task_id": "task_L6dEGB4uk5ogm8-W",
+        "submitted_at": "2026-08-12T09:52:48.475Z"
+      }
+    ],
+    "note": "unchanged — still one row, already submitted, unrelated subject; no pending slot, nothing fabricated on the subject's behalf"
+  },
+  "conclusion": {
+    "resubmitted": false,
+    "reason": "subject remains completed and bound with exactly one run/receipt/consumption/task_complete entry, all consistent this turn (identical to the attempt-2 and attempt-3 rechecks); re-POSTing completion or minting a new verification run against an already-completed, already-consumed subject risks project_ax_duplicate_completion_replay_requeues_directive and project_ax_completed_subject_makes_reaudit_receipt_unconsumable without changing ground truth",
+    "expectedNextState": "attempt_count is now 5 = MAX_ATTEMPTS (project_ax_requeue_churn_bounded_by_max_attempts). Worker task_b42l0AcevJH5Y8jj completing should cause the requeue poller to hit the attempt ceiling and self-terminate the directive to status=cancelled — which, per project_ax_cancelled_directive_stays_cancelled_after_direct_consumption / project_ax_cancelled_directive_does_not_block_new_self_referential_submission, would not indicate a real problem since the subject is already correctly bound; this directive row has simply exhausted its own retry budget auditing an already-closed subject."
+  }
+}
