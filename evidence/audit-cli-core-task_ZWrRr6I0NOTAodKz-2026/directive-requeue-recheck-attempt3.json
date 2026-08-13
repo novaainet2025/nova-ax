@@ -1,0 +1,53 @@
+{
+  "auditTurn": "attempt3",
+  "timestampUtc": "2026-08-13T18:12:00Z",
+  "org": "org_nova-cli",
+  "team": "team_cli-core",
+  "subjectTaskId": "task_ZWrRr6I0NOTAodKz",
+  "subjectNcoStatus": {
+    "status": "completed",
+    "updated_at": "2026-08-13 17:34:53",
+    "completed_at": "2026-08-13 17:34:53",
+    "source": "GET http://localhost:6200/api/tasks/task_ZWrRr6I0NOTAodKz (T1 HTTP body)"
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "task_id": "task_ZWrRr6I0NOTAodKz",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-08-13T17:34:53.844Z"
+    }
+  ],
+  "verificationReceipts": [
+    {
+      "id": "vrcpt_cbe0ff46-6a0c-4556-90ee-bd88cb36cc23",
+      "run_id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "task_id": "task_ZWrRr6I0NOTAodKz",
+      "issued_at": "2026-08-13T17:34:53.844Z",
+      "note": "already consumed at original bind (2026-08-13T17:34:53Z, commit 2cf9d32) -- corroborated by NCO task status=completed, not just the event_id string"
+    }
+  ],
+  "verificationLoopsForSubject": [],
+  "directive": {
+    "id": "vdir_5758f256-b9b9-469c-b688-eb8e49dc884e",
+    "subject_task_id": "task_ZWrRr6I0NOTAodKz",
+    "type": "audit_required",
+    "status": "dispatched",
+    "attempt_count": 3,
+    "task_id": "task_ebs7gUCwsPZAigsM",
+    "maxAttempts": 5
+  },
+  "workerTask": {
+    "id": "task_ebs7gUCwsPZAigsM",
+    "status": "running",
+    "created_at": "2026-08-13 18:11:40",
+    "promptMatchesThisDirective": true,
+    "conclusion": "this worker task IS this audit session -- not independent new work"
+  },
+  "conclusion": "Bounded worker-task requeue churn (attempt 3 of 5, project_ax_requeue_churn_bounded_by_max_attempts). Subject already completed with a single approved 6/6 run and a single consumed receipt. No resubmission made -- re-binding an already-completed subject risks project_ax_duplicate_completion_replay_requeues_directive without changing ground truth.",
+  "queries": {
+    "db": "/Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db",
+    "evidenceTier": "T1 (direct sqlite3 against live db + direct NCO HTTP response bodies, same turn)"
+  }
+}
