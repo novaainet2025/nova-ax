@@ -1,0 +1,135 @@
+{
+  "observedAt": "2026-08-13T15:16:20.000Z",
+  "companyId": "org_nco-self",
+  "teamId": "team_self-learning",
+  "auditTaskId": "task_BH5ergjUheLp4jc4",
+  "subjectTaskId": "task_ZBoLFZPJJNbCfxkM",
+  "subjectTask": {
+    "id": "task_ZBoLFZPJJNbCfxkM",
+    "status": "reviewing",
+    "assignedTo": "opencode",
+    "teamId": "team_self-learning",
+    "createdAt": "2026-08-13 13:04:22",
+    "updatedAt": "2026-08-13 13:18:58",
+    "completedAt": null,
+    "response": "**status: genuine blocker — cannot produce requested analysis deliverables in text-only mode**\n\n### Evidence Tier 1 (verified — provided real data)\n| Agent | State | Tasks | Success Rate | 24h Failures |\n|-------|-------|-------|-------------|--------------|\n| claude-code | working | 4870 | 18% | 22 |\n| opencode | online | 2084 | 3% | 20 |\n| agy | error | 206 | 54% | 8 |\n| openclaw | online | 3575 | 60% | 19 |\n\n**Team task totals:** 전체=115, 완료=4, 실패=12, 진행=11, 대기=88, 완료율=3.5%\n\n### Evidence Tier 3 (unverified — inference only, no file/API evidence)\n- **opencode**: 3% success rate with 20 recent failures suggests persistent task routing or execution bug → *requires failure log sample to confirm*\n- **agy**: error state despite highest success rate (54%) implies infrastructure/service outage, not logic failure → *requires error detail string to confirm*\n- **88 대기 태스크**: bottleneck likely at task dispatch layer given low throughput → *requires assignment metadata to confirm*\n- **claude-code**: high task volume (4870) with only 18% success and 22 failures in 24h suggests capacity or quality degradation → *requires per-task outcome breakdown*\n\n### Unresolved (genuine blocker — text-only constraint)\n| Item | Reason Blocked | Action Needed |\n|------|---------------|---------------|\n| Obsidian note | Cannot access filesystem or vault path | Grant file-read or allow tool use |\n| Mem0 integration | Cannot verify API response body or memory write | Grant API inspection access |\n| Failure root-cause | Cannot read logs, error strings, or task details | Provide failure sample or enable log access |\n\n**Requested deliverable (Obsidian improvement note draft — inference only, not verified):**\n\n```\n# NCO Agent Performance Analysis — 2026-08-13\n\n## Key Finding\nopencode exhibits critical performance degradation (3% success, 20 failures/24h).\nagy is in error state despite highest success rate — likely infrastructure outage.\n\n## Priority Actions\n1. Investigate opencode failure patterns (requires log access)\n2. Diagnose agy service health (requires error detail)\n3. Review 88 pending task dispatch (requires assignment data)\n\n## Memory Integration\nPending Mem0 write — blocked by API access restriction.\n```\n\n**End — no tool use performed. No files modified. No claims of completion.**",
+    "responseBytes": 2296,
+    "metadataJson": "{\"projectDir\":\"/Users/nova-ai/project/nco\",\"teamId\":\"team_self-learning\",\"allowProviderFailover\":false,\"workflowIntent\":\"routine\",\"organizationId\":\"org_nco-self\",\"novaAxProviderScope\":{\"source\":\"explicit\",\"policyVersion\":1,\"mandatory\":true,\"failClosed\":true,\"ownershipOnly\":false},\"projectDirIdentity\":{\"dev\":\"16777232\",\"ino\":\"983974\"},\"workflowRunId\":\"wfr_0utRrZH63YOxwj3C\",\"workflowStage\":\"implementation\",\"organizationAuditRequired\":true,\"companyId\":\"org_nco-self\",\"auditPriority\":10,\"requestedProvider\":\"opencode\",\"providerAssignmentId\":\"pas_XyZt2BikbZP2UKjs\",\"providerRegistryRevision\":\"sha256:9b9d2da1fac12b0fa120d3403f3d451fb21bd27bec168f71b4f55d6430ae17af\",\"providerPolicyFingerprint\":\"db74e3b47a81d008ef3a5f225923b6c91d085cdc3cf89ccebd98879755805d32\",\"providerAssignmentProviderIds\":[\"opencode\"],\"providerAssignmentValidUntil\":\"2026-08-13T13:09:22.147Z\",\"modelSelection\":\"task-type\",\"modelTaskType\":\"code\",\"modelWorkload\":\"heavy\",\"modelComplexity\":8,\"modelDifficulty\":6,\"modelDepth\":5,\"modelDemandScore\":7,\"modelResolvedProvider\":\"opencode\",\"model\":\"opencode/north-mini-code-free\",\"promptGate\":{\"score\":0,\"missing\":[\"컨텍스트\",\"목표\",\"제약\",\"출력형식\",\"검증기준\"],\"enriched\":true},\"invocationId\":\"inv_Nf8uzXVJiOrmI2U9\",\"ncoQueueDeadlineAtMs\":1786628062531,\"ncoQueueAttempt\":0,\"ncoQueueAttemptAgentId\":\"opencode\",\"attemptedAgents\":[\"opencode\"],\"ncoQueueOwnerInstanceId\":\"54705301-fba0-4327-8ebb-74d546700f0b\",\"ncoQueueOwnerEpoch\":1,\"ncoQueueOwnerAttempt\":0,\"ncoQueueAttemptClaimed\":0,\"ncoQueueAttemptFinished\":0,\"verificationStatus\":\"pending\",\"verificationAuditQueuedAt\":\"2026-08-13T13:18:58.315Z\",\"verificationAuditDispatchStatus\":\"queued\"}"
+  },
+  "auditTask": {
+    "id": "task_BH5ergjUheLp4jc4",
+    "status": "running",
+    "assignedTo": "claude-code",
+    "teamId": "team_self-learning",
+    "createdAt": "2026-08-13 15:11:39"
+  },
+  "subjectWorkEventCount": 6,
+  "subjectWorkEvents": [
+    {
+      "id": "evt_lYROQfy9v_A1bd5p",
+      "eventType": "task:created",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T13:04:22.458Z"
+    },
+    {
+      "id": "evt_suKr0um5MGNpTpfg",
+      "eventType": "team:updated",
+      "outcome": "observed",
+      "occurredAt": "2026-08-13T13:04:22.568Z"
+    },
+    {
+      "id": "evt_gpz6WfXEixLUmSBQ",
+      "eventType": "task:running",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T13:04:22.912Z"
+    },
+    {
+      "id": "evt_uXnEzB4lr03-KkBg",
+      "eventType": "task:started",
+      "outcome": "started",
+      "occurredAt": "2026-08-13T13:04:23.126Z"
+    },
+    {
+      "id": "evt__ICSh4atCfOGlV9u",
+      "eventType": "task:completed",
+      "outcome": "succeeded",
+      "occurredAt": "2026-08-13T13:18:57.744Z"
+    },
+    {
+      "id": "evt_RFUzbRMLGMjCVZ5F",
+      "eventType": "task:reviewing",
+      "outcome": "observed",
+      "occurredAt": "2026-08-13T13:18:58.257Z"
+    }
+  ],
+  "teamTaskStats": [
+    {
+      "status": "completed",
+      "n": 7
+    },
+    {
+      "status": "failed",
+      "n": 1
+    },
+    {
+      "status": "reviewing",
+      "n": 2
+    },
+    {
+      "status": "running",
+      "n": 1
+    }
+  ],
+  "workReports": [
+    {
+      "id": "wr_tIYmAMLoEis-J1gy",
+      "reportDate": "2026-08-12",
+      "reportSlot": "pm",
+      "status": "late",
+      "dueAt": "2026-08-12T09:00:00.000Z",
+      "submittedAt": "2026-08-12T09:52:48.461Z",
+      "sourceTaskId": null
+    }
+  ],
+  "deliverable": {
+    "responseBytes": 2296,
+    "isGenuineBlockerPattern": true,
+    "citesInjectedFigure_115": true,
+    "citesInjectedFigure_88waiting": true,
+    "claimsFileModified": false,
+    "disclosesNoFilesModified": true,
+    "disclosesNoToolUse": true,
+    "obsidianMarkedBlocked": true,
+    "mem0MarkedBlocked": true,
+    "hasEvidenceTier1Table": true,
+    "hasEvidenceTier3Disclosure": true
+  },
+  "directive": {
+    "id": "vdir_f8042769-792a-40be-a8ff-80a660dea3b0",
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "subjectTaskId": "task_ZBoLFZPJJNbCfxkM",
+    "loopId": "",
+    "type": "audit_required",
+    "status": "dispatched",
+    "workReportId": "completion_audit_task_ZBoLFZPJJNbCfxkM",
+    "taskId": "task_BH5ergjUheLp4jc4",
+    "attemptCount": 1,
+    "createdAt": "2026-08-13T13:18:58.297Z",
+    "updatedAt": "2026-08-13T15:11:39.466Z"
+  },
+  "priorRunsForSubject": [],
+  "priorLoopsForScope": [],
+  "scope": {
+    "companyId": "org_nco-self",
+    "teamId": "team_self-learning",
+    "teamName": "자가학습팀",
+    "active": 1,
+    "source": "nco",
+    "lastSeenAt": "2026-08-13T12:45:45.824Z"
+  },
+  "executionWindow": {
+    "startMs": 1786626262000,
+    "endMs": 1786627138000
+  }
+}

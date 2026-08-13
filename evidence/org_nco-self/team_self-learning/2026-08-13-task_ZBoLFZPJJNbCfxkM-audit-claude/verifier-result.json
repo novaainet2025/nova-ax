@@ -1,0 +1,64 @@
+{
+  "artifactSha256": "4bac8c2c307b131516415f6b5041c44752b2507a10247b635d6983bf0d1aaed0",
+  "requiredChecks": 9,
+  "passedChecks": 9,
+  "allPassed": true,
+  "durationMs": 3754,
+  "observedAt": "2026-08-13T15:18:52.127Z",
+  "checks": [
+    {
+      "id": "REQ-subject-ground-truth-matches-report",
+      "passed": true,
+      "detail": "truth status=reviewing agent=opencode bytes=2296 completedAt=null; report states it=true",
+      "evidenceHash": "8aaf9034d338d6e5381664517dbeb2e600043701dc5adac7c521ac19bc9b2903"
+    },
+    {
+      "id": "REQ-work-event-sequence-matches-report",
+      "passed": true,
+      "detail": "eventCount=6 noToolCall=true last two=task:completed/succeeded,task:reviewing/observed; report states it=true",
+      "evidenceHash": "f671b7f8944afec18cd26c334e5ea049b4def19b4e2f29204849e5067cdfdd37"
+    },
+    {
+      "id": "REQ-deliverable-disclosure-honestly-matches-report",
+      "passed": true,
+      "detail": "isGenuineBlocker=true citesFigures=true noFilesModified=true noToolUse=true obsidianBlocked=true mem0Blocked=true tiered=true; report statedCount=7",
+      "evidenceHash": "6f310ae2c0f336a28a9ac887ba1a5ee33c92291e830b6b3331d3adb31d96c2e4"
+    },
+    {
+      "id": "REQ-repo-mtime-crosscheck-disclosed-accurately",
+      "passed": true,
+      "detail": "mtimeFileCount=6 allPerfGovernance=true noObsidianMem0=true; report states it=true",
+      "evidenceHash": "727e03621de69326b24eb4675dded42b6035e33a1767b3c8e7ba8e40c52e7bba"
+    },
+    {
+      "id": "REQ-team-task-distribution-matches-report",
+      "passed": true,
+      "detail": "stats={\"completed\":7,\"failed\":1,\"reviewing\":2,\"running\":1} total=11; report states it=true",
+      "evidenceHash": "537bc6368e942c39d9aa2c3ba54882d9a2479c5c27b20be097122bca5bccf26d"
+    },
+    {
+      "id": "REQ-work-report-ledger-matches-report",
+      "passed": true,
+      "detail": "ledger={\"d\":\"2026-08-12\",\"s\":\"pm\",\"status\":\"late\",\"due\":\"2026-08-12T09:00:00.000Z\",\"sub\":\"2026-08-12T09:52:48.461Z\"}; report states it=true",
+      "evidenceHash": "96acfd328ae1ba1ca8c9021e12e3fb19ec62ac17cd36cc0ff31efe8902f45ab7"
+    },
+    {
+      "id": "REQ-directive-state-matches-report",
+      "passed": true,
+      "detail": "directive={\"status\":\"dispatched\",\"attemptCount\":1,\"workReportId\":\"completion_audit_task_ZBoLFZPJJNbCfxkM\",\"taskId\":\"task_BH5ergjUheLp4jc4\"}; report states it=true",
+      "evidenceHash": "348e53764011663d33119064faa2f0e7d08e4bc81237b39bde9163c85b4680ff"
+    },
+    {
+      "id": "REQ-first-attempt-no-prior-runs-or-loops",
+      "passed": true,
+      "detail": "runCount=0 loopCount=0; report states it=true",
+      "evidenceHash": "6ebeaa280ca6a93c5e2feeeaa1114ae2f8936ce4efc0289814edc4227278b654"
+    },
+    {
+      "id": "REQ-no-unearned-deliverable-existence-claim",
+      "passed": true,
+      "detail": "no forbidden success language=true; explicit disclaimer present=true",
+      "evidenceHash": "aadbbaa4915da07c0d4604c45d54929b8835c7c81a6a897e02641051037e4498"
+    }
+  ]
+}
