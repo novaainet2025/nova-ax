@@ -1,0 +1,117 @@
+{
+  "auditedAt": "2026-08-13T15:42:30.000Z",
+  "note": "Third audit examination of subject task_ZBoLFZPJJNbCfxkM. Prior commit 1159b30 bound the subject 6/6 approved at 2026-08-13T15:19:36.977Z via receipt vrcpt_49edae8c-f4f6-4675-8441-5685e04fc184. Prior commit 9e1770f (evidence dir '...-attempt2') confirmed attempt_count=2 was bounded worker-task churn, no resubmission. Re-querying the same live directive row now shows status=dispatched, attempt_count=3, task_id=task_P_wfpeSTP3ctL5vj, dispatched_at/updated_at=2026-08-13T15:41:39.536Z -- the requeue poller fired a third time, ~18 minutes after the attempt-2 worker task (task_3Zblh3UeWUxuYLM6) resolved. task_P_wfpeSTP3ctL5vj is THIS audit session (confirmed via direct sqlite3 SELECT against live nco.db tasks table: created_at=2026-08-13 15:41:39, team_id=team_self-learning, prompt begins with the same [컨텍스트]/Nova-AX 최고 검증 지휘관 text this session received). Matches project_ax_dispatched_directive_worker_task_can_be_this_audit_session and project_ax_directive_requeue_checks_worker_task_not_subject: the requeue poller evaluates the prior worker task's terminal NCO status, not the subject's already-bound state.",
+  "directive": {
+    "id": "vdir_f8042769-792a-40be-a8ff-80a660dea3b0",
+    "company_id": "org_nco-self",
+    "team_id": "team_self-learning",
+    "subject_task_id": "task_ZBoLFZPJJNbCfxkM",
+    "status": "dispatched",
+    "attempt_count": 3,
+    "task_id": "task_P_wfpeSTP3ctL5vj",
+    "dispatched_at": "2026-08-13T15:41:39.536Z",
+    "updated_at": "2026-08-13T15:41:39.536Z",
+    "created_at": "2026-08-13T13:18:58.297Z",
+    "source": "AXDB verification_directives live row, /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db, resolved via lsof on PID 38195 listening on 127.0.0.1:6300 (this session, direct sqlite3 query)"
+  },
+  "workerTaskIsThisAuditSession": {
+    "id": "task_P_wfpeSTP3ctL5vj",
+    "status": "running",
+    "created_at": "2026-08-13 15:41:39",
+    "promptMatchesThisSessionsDirective": true,
+    "evidence": "sqlite3 SELECT against live nco.db tasks table (resolved via lsof on PID 83609 listening on :6200): prompt field begins with the same [컨텍스트]/Nova-AX 최고 검증 지휘관 text as the directive this session received for org_nco-self/team_self-learning/task_ZBoLFZPJJNbCfxkM, team_id=team_self-learning. created_at matches AXDB directive dispatched_at/updated_at exactly (2026-08-13T15:41:39.536Z / '2026-08-13 15:41:39').",
+    "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
+  },
+  "subjectTaskStillTerminallyBound": {
+    "id": "task_ZBoLFZPJJNbCfxkM",
+    "status": "completed",
+    "completed_at": "2026-08-13 15:19:36",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_49edae8c-f4f6-4675-8441-5685e04fc184",
+    "verificationApprovedAt": "2026-08-13T15:19:36.977Z",
+    "source": "live nco.db tasks table, direct sqlite3 + curl GET /api/tasks/task_ZBoLFZPJJNbCfxkM this session",
+    "unchangedSince": "1159b30 (original 6/6+bound) and 9e1770f (attempt-2 recheck) -- status, verificationApprovedAt timestamp, and receiptId are byte-identical across all three checks; no state has moved since the original bind"
+  },
+  "verificationRunUnchanged": {
+    "id": "vrun_35e853b7-b435-432e-bde3-d29dd8c1cb5f",
+    "status": "approved",
+    "passed_institutions": 6,
+    "created_at": "2026-08-13T15:19:30.893Z",
+    "note": "Single row for this task_id in verification_runs (AXDB) -- no duplicate run created by this third requeue attempt",
+    "source": "AXDB verification_runs live table, direct sqlite3 query this session"
+  },
+  "receiptConsumptionUnchanged": {
+    "id": "vuse_a7f7b307-bf6e-4fed-81d1-2b4eb349a8f9",
+    "event_id": "nco-audit-approved:task_ZBoLFZPJJNbCfxkM:1786634376909",
+    "consumed_at": "2026-08-13T15:19:36.943Z",
+    "note": "Single consumption row (UNIQUE receipt_id), unchanged since original bind and the attempt-2 recheck",
+    "source": "AXDB verification_receipt_consumptions live table, direct sqlite3 query this session"
+  },
+  "verificationLoopsCheck": {
+    "query": "SELECT * FROM verification_loops WHERE task_id='task_ZBoLFZPJJNbCfxkM'",
+    "result": "0 rows",
+    "conclusion": "No verification_loops row (open or closed) exists for this subject task_id -- the directive's 'open loop attempt must be completed' verification criterion does not apply."
+  },
+  "workReportLedgerCheck": {
+    "query": "SELECT id,status,team_id,source_task_id,due_at,submitted_at FROM work_reports WHERE team_id='team_self-learning' ORDER BY due_at DESC",
+    "result": "single row wr_tIYmAMLoEis-J1gy, due_at=2026-08-12T09:00:00.000Z, status=late, submitted_at=2026-08-12T09:52:48.461Z",
+    "conclusion": "Unchanged -- no new due slot as of this audit, no missed/pending obligation for this team."
+  },
+  "maxAttemptsAndExhaustionMechanism": {
+    "constant": "VERIFICATION_DIRECTIVE_MAX_ATTEMPTS",
+    "value": 5,
+    "attemptCountNow": 3,
+    "sourceCode": "src/core/verification-authority.ts:37-38 (`Number(process.env.AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS || 5)`), re-grepped live against the working-tree file this session (file shows as modified in git status, but the constant/default is unchanged from prior audits)",
+    "envOverrideCheck": "AX_VERIFICATION_DIRECTIVE_MAX_ATTEMPTS unset in this shell's env this session (checked via `env | grep -i AX_VERIFICATION`) -- effective value is the default 5",
+    "forecast": "attempt_count=3/5 -- two more requeues (attempt 4, then attempt 5) before exhaustDirective() cancels the directive per line 1796 (`if (attemptCount >= VERIFICATION_DIRECTIVE_MAX_ATTEMPTS)`). Same bounded churn pattern already closed out for task_2r0GrUXQClvd8_qh (attempts 2-5) and for this same subject's attempt 2 (commit 9e1770f)."
+  },
+  "unconsumedReceiptDiscriminatorCheck": {
+    "purpose": "If a second, unconsumed verification_receipts row existed for this task_id while the directive is status=dispatched, project_ax_self_consume_criterion_is_directive_liveness would apply and self-consumption could close the live churn now instead of waiting for attempt 5. Checked this explicitly rather than assuming.",
+    "query": "SELECT * FROM verification_receipts WHERE task_id='task_ZBoLFZPJJNbCfxkM'",
+    "result": "exactly 1 row: vrcpt_49edae8c-f4f6-4675-8441-5685e04fc184, run_id=vrun_35e853b7-b435-432e-bde3-d29dd8c1cb5f, issued_at=2026-08-13T15:19:30.893Z",
+    "consumptionCrossCheck": "that same receipt_id has exactly 1 row in verification_receipt_consumptions (vuse_a7f7b307, consumed_at=2026-08-13T15:19:36.943Z)",
+    "conclusion": "No unconsumed receipt exists. The discriminator confirms the no-resubmission decision -- there is nothing left to self-consume, and generating a new run would be the only way to produce a fresh receipt, which is the action this audit declines to take."
+  },
+  "institutionVerdicts": {
+    "source": "AXDB verification_runs live table, results_json column for vrun_35e853b7-b435-432e-bde3-d29dd8c1cb5f, direct sqlite3 query this session (not restated from a prior commit's file)",
+    "results": {
+      "inspection": { "passed": true, "failures": [] },
+      "validation": { "passed": true, "failures": [] },
+      "measurement": { "passed": true, "failures": [] },
+      "performance": { "passed": true, "failures": [] },
+      "optimization": { "passed": true, "failures": [] },
+      "goal": { "passed": true, "failures": [] }
+    },
+    "note": "All 6 institutions passed=true, each with an empty failures[] array, per the live results_json blob -- unchanged since 1159b30's run but re-derived from the live DB this session rather than trusted from a prior file."
+  },
+  "siblingDirectiveInSameScopeNowResolved": {
+    "id": "vdir_6346df6d-e061-411b-8fbc-e237cd1f5ade",
+    "subject_task_id": "task_mRNKs7DS7R2_qfKf",
+    "directiveRowStillShows": "status=queued, attempt_count=1, updated_at=2026-08-13T15:38:54.406Z (directive row itself has not been closed out yet -- per project_ax_directives_clear_on_approved_run this clears in a later batch, not immediately)",
+    "subjectLiveStateNow": {
+      "status": "completed",
+      "verificationStatus": "approved",
+      "verificationReceiptId": "vrcpt_d0fa9f5e-d71d-455b-8440-92125bd13b93",
+      "verificationApprovedAt": "2026-08-13T15:38:54.395Z",
+      "source": "curl GET /api/tasks/task_mRNKs7DS7R2_qfKf this session"
+    },
+    "verificationRun": {
+      "id": "vrun_050f4265-b312-4e75-b1fa-0f928b33df78",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-08-13T15:38:49.213Z"
+    },
+    "bindingCommitVerified": "git show fb5ab3f --stat this session: commit message and diff confirm it is the 'task_mRNKs7DS7R2_qfKf 6/6 approved + bound' audit (receipt vrcpt_d0fa9f5e-d71d-455b-8440-92125bd13b93 bound via NCO POST /api/tasks/task_mRNKs7DS7R2_qfKf/verification -> status=completed), not just inferred from the commit subject line.",
+    "conclusion": "Already independently audited and bound this session's predecessor turn (commit fb5ab3f, verified above). Since attempt-2 (9e1770f) this sibling moved from status=reviewing/0-runs to completed/6-6-approved/bound -- no action needed here, restated only for scope completeness."
+  },
+  "subjectDeliverableStatus": {
+    "restatedFrom": "1159b30 (original bind audit)",
+    "finding": "Subject task's own response remains an honest disclosed refusal (opencode declined the requested Obsidian note / Mem0 write, citing the text-only/no-tools constraint). Unchanged; the 6/6 approval binds the audit gate's own machine evidence (9/9 verifier checks including a repo-mtime cross-check), not a claim the underlying deliverable was produced."
+  },
+  "conclusion": {
+    "action": "no resubmission, no new POST to /api/tasks/task_ZBoLFZPJJNbCfxkM/verification, no self-consume",
+    "reason": "Subject already terminally bound (status=completed, receipt vrcpt_49edae8c consumed exactly once, verificationApprovedAt unchanged across three separate checks). Submitting a new verification run or POSTing a fresh completion event against an already-bound subject would either be structurally rejected (UNIQUE receipt_id) or revive/requeue the directive per project_ax_duplicate_completion_replay_requeues_directive / project_ax_completed_subject_makes_reaudit_receipt_unconsumable.",
+    "directiveState": "attempt_count=3/5 -- bounded churn, not runaway (VERIFICATION_DIRECTIVE_MAX_ATTEMPTS=5, env override unset; exactly 2 more requeues, attempt 4 then attempt 5, before exhaustDirective() cancels vdir_f8042769)",
+    "unverifiedItems": "[미검증항목] whether the requeue poller fires a fourth time before attempt_count=5 was not observed live this session (depends on when worker task task_P_wfpeSTP3ctL5vj resolves to a terminal NCO status post-turn); [미검증항목] no mechanism exists in this directive/loop system to make opencode retry the subject deliverable under a tool-enabled prompt -- the underlying work-report content gap remains unresolved and outside this audit's remit; [미검증항목] whether the requeue-on-worker-completion behavior at the source (verification-authority.ts / subagent-recovery-engine.ts requeue poller) will be fixed before this directive exhausts at attempt 5 -- not something this audit turn can change."
+  }
+}
