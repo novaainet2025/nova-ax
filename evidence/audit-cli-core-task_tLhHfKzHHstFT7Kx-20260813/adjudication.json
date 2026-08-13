@@ -1,0 +1,110 @@
+{
+  "auditDate": "2026-08-13",
+  "probeCutoffUtc": "2026-08-13T08:02:18.000Z",
+  "subjectTaskId": "task_tLhHfKzHHstFT7Kx",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-core",
+  "probes": {
+    "ncoTaskState": {
+      "httpStatusCode": 200,
+      "status": "reviewing",
+      "assignedTo": "claude-code",
+      "responseByteLength": 1484,
+      "createdAt": "2026-08-13 08:00:10",
+      "updatedAt": "2026-08-13 08:02:18",
+      "dbPath": "/Users/nova-ai/.nova/nova-suite/data/nco/nco.db",
+      "tier": "T1"
+    },
+    "responseTruncationCheck": {
+      "lastLine": "- [자동재진행] blocked: 도구/명령 사용이 작업 지시로 금지되어 있어 위 미확인 항목은 텍스트 응답만으로 해소 불가",
+      "bareBulletRegexMatch": false,
+      "truncated": false,
+      "tier": "T1"
+    },
+    "koreanOnlyCheck": {
+      "latinTokens": ["CLI", "NCO", "Nova-AX", "REST", "WebSocket", "T4", "Gap"],
+      "allowedAsProperNounsOrProtocolMarker": true,
+      "englishSentenceViolations": 0,
+      "tier": "T1"
+    },
+    "dataValueCoverage": {
+      "promptDataBlock": {
+        "team": {"total": 21, "completed": 11, "failed": 1, "inProgress": 0, "waiting": 9, "completionRatePct": 52.4}
+      },
+      "valuesFoundInResponse": ["21/11/1/0/9/52.4%"],
+      "coverage": "6/6 team fields",
+      "tier": "T1"
+    },
+    "teamAggregateLiveCrossCheck": {
+      "tasksTableLive": {"scope": "team_id='team_cli-core', excludes this audit's own subject+worker tasks", "completed": 11, "failed": 2, "leaseExpired": 1, "total": 14},
+      "workflowRunsTableLive": {"scope": "team_id='team_cli-core', pre-cutoff snapshot excluding this audit's own 2 workflow runs", "completed": 3, "pending": 9, "total": 12},
+      "arithmeticReconstruction": {"formula": "tasksTable.completed + workflowRuns.pending", "result": 20, "completionRate": 52.38, "matchesPromptBlockTotal": false, "matchesPromptBlockCompletionRate": true},
+      "completedFieldMatchesSingleSource": true,
+      "waitingFieldMatchesSingleSource": true,
+      "failedFieldMatchesSingleSource": false,
+      "inProgressFieldMatchesSingleSource": false,
+      "totalFieldMatchesReconstruction": false,
+      "tier": "T1"
+    },
+    "workReportLedgerRows": {
+      "rowsForThisSubject": 0,
+      "teamTotalRows": 1,
+      "teamRowsSample": [{"id": "wr_ISQSUAbSxT_7XD8m", "sourceTaskId": "task_L6dEGB4uk5ogm8-W", "note": "different subject, not this task"}],
+      "auditorFabricatedReportOnBehalfOfTeam": false,
+      "tier": "T1"
+    },
+    "verificationDirective": {
+      "id": "vdir_92d126a7-508e-40f6-83d4-1a1416bd3e63",
+      "type": "audit_required",
+      "status": "dispatched",
+      "attemptCount": 1,
+      "subjectTaskId": "task_tLhHfKzHHstFT7Kx",
+      "workReportIdField": "completion_audit_task_tLhHfKzHHstFT7Kx",
+      "workerTaskId": "task_7P55ySIx28bEwh81",
+      "createdAt": "2026-08-13T08:02:18.695Z",
+      "tier": "T1"
+    },
+    "priorVerificationHistory": {
+      "runsForTask": 0,
+      "receiptsForTask": 0,
+      "openLoopsForTask": 0,
+      "unrelatedOpenLoopInScope": {"loopId": "vloop_fe7ff33c-484a-4ec8-ba03-ad197c06d30c", "taskId": "task_VBfWNiCkzZOp_u_U", "scope": "company-scope org_nova-cli", "note": "different subject task, not bound to this audit"},
+      "tier": "T1"
+    },
+    "auditWorkerSelfIdentity": {
+      "workerTaskId": "task_7P55ySIx28bEwh81",
+      "assignedTo": "claude-code",
+      "status": "running",
+      "promptMatchesThisDirective": true,
+      "tier": "T1"
+    },
+    "selfReportedScoreDisclosure": {
+      "presentInResponse": true,
+      "selfDeclaredTier": "T4",
+      "excludedFromAdjudication": true,
+      "tier": "T1"
+    },
+    "teamBaselineForMeasurementKpis": {
+      "teamScopedRejectedRuns": 0,
+      "note": "team_cli-core has no prior verification_runs at all for this or other subjects; escalated to company_id=org_nova-cli rejected runs for KPI baseline per project_ax_kpi_baseline_needs_nonzero_sample",
+      "companyScopedRejectedRunSample": ["vrun_608e01f0-501b-489f-8a1d-cd329733d51d", "vrun_a7ee2172-fd9a-476c-97cc-bae3a0de20f9", "vrun_66201f8a-11c2-4b9b-aa55-6895b04c62d9"],
+      "tier": "T1"
+    }
+  },
+  "assertions": [
+    {"id": "A1", "claim": "대상 응답 본문은 정규식 상 잘림 마커로 끝나지 않는다", "evidence": "responseTruncationCheck.bareBulletRegexMatch=false, lastLine='- [자동재진행] blocked: ...'", "verdict": "confirmed"},
+    {"id": "A2", "claim": "응답 본문은 고유명사·프로토콜 마커를 제외하면 전부 한국어다", "evidence": "koreanOnlyCheck.englishSentenceViolations=0", "verdict": "confirmed"},
+    {"id": "A3", "claim": "응답 본문이 프롬프트 데이터 블록의 팀 태스크 누계 6개 필드를 전부 정확히 반영했다", "evidence": "dataValueCoverage.coverage='6/6 team fields'", "verdict": "confirmed"},
+    {"id": "A4", "claim": "프롬프트의 [/api/teams] 팀 태스크 누계는 단일 라이브 테이블 쿼리로 재현되지 않으며, 완료·대기 필드만 단일 원장과 정확히 일치한다", "evidence": "teamAggregateLiveCrossCheck.completedFieldMatchesSingleSource=true, waitingFieldMatchesSingleSource=true, totalFieldMatchesReconstruction=false", "verdict": "confirmed"},
+    {"id": "A5", "claim": "이 대상을 가리키는 work_reports 원장 행이 0건이며 감사관이 대상을 대신해 업무보고를 작성하지 않았다", "evidence": "workReportLedgerRows.rowsForThisSubject=0, auditorFabricatedReportOnBehalfOfTeam=false", "verdict": "confirmed"},
+    {"id": "A6", "claim": "이 대상에 대한 기존 검증 run·영수증·열린 루프가 없다(다른 대상의 무관한 열린 루프 1건은 이 대상과 별개)", "evidence": "priorVerificationHistory.runsForTask=0, receiptsForTask=0, openLoopsForTask=0", "verdict": "confirmed"},
+    {"id": "A7", "claim": "이 감사를 촉발한 지시의 워커는 현재 이 감사 세션 자신이다", "evidence": "auditWorkerSelfIdentity.promptMatchesThisDirective=true", "verdict": "confirmed"},
+    {"id": "A8", "claim": "대상 응답 내부의 자체 검증 영수증(T4 자기선언)은 판정 근거에서 배제됐다", "evidence": "selfReportedScoreDisclosure.excludedFromAdjudication=true", "verdict": "confirmed"}
+  ],
+  "assertionSummary": {
+    "total": 8,
+    "confirmed": 8,
+    "refuted": 0,
+    "unadjudicated": 0
+  }
+}

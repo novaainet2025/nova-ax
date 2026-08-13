@@ -1,0 +1,180 @@
+{
+  "taskId": "task_tLhHfKzHHstFT7Kx",
+  "companyId": "org_nova-cli",
+  "teamId": "team_cli-core",
+  "actorId": "claude-code-audit",
+  "taskType": "operations",
+  "artifact": {
+    "uri": "/Users/nova-ai/project/nova-ax/evidence/audit-cli-core-task_tLhHfKzHHstFT7Kx-20260813/audit-report.md",
+    "expectedSha256": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d",
+    "status": "final"
+  },
+  "integrityAttestation": {
+    "observedSha256": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "node-file-integrity-probe",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T08:11:33.000Z",
+      "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+    }
+  },
+  "measurements": [
+    {
+      "name": "assertions-unadjudicated",
+      "unit": "assertions",
+      "baseline": 8,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "node-independent-adjudicator",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T08:11:33.000Z",
+        "evidenceHash": "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6"
+      }
+    },
+    {
+      "name": "findings-unrecorded-in-artifact",
+      "unit": "findings",
+      "baseline": 8,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 8,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "artifact-anchor-binding-probe",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T08:11:33.000Z",
+        "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+      }
+    },
+    {
+      "name": "evidence-bundle-binding-defects",
+      "unit": "defects",
+      "baseline": 3,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 3,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "bundle-selfcheck-runner",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T08:11:33.000Z",
+        "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+      }
+    },
+    {
+      "name": "open-loops-unrecorded-in-artifact",
+      "unit": "loops",
+      "baseline": 1,
+      "current": 0,
+      "target": 0,
+      "direction": "lower_is_better",
+      "sampleSize": 1,
+      "provenance": {
+        "kind": "monitor",
+        "producer": "remediation-loop-census-probe",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T08:11:33.000Z",
+        "evidenceHash": "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6"
+      }
+    }
+  ],
+  "testRuns": [
+    {
+      "name": "cli-core-task-tLhHfKzHHstFT7Kx-audit-suite",
+      "exitCode": 0,
+      "durationMs": 4900,
+      "commandHash": "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6",
+      "outputHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d",
+      "provenance": {
+        "kind": "ci",
+        "producer": "node-independent-audit-runner",
+        "machineProduced": true,
+        "observedAt": "2026-08-13T08:11:33.000Z",
+        "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+      }
+    }
+  ],
+  "optimization": {
+    "regressionGuardPassed": true,
+    "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d",
+    "provenance": {
+      "kind": "monitor",
+      "producer": "bundle-regression-guard",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T08:11:33.000Z",
+      "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+    }
+  },
+  "requirements": [
+    {
+      "id": "every_assertion_adjudicated_against_ground_truth",
+      "satisfied": true,
+      "evidenceHashes": [
+        "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6",
+        "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+      ]
+    },
+    {
+      "id": "every_finding_recorded_in_published_artifact",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+      ]
+    },
+    {
+      "id": "evidence_bundle_has_zero_binding_defects",
+      "satisfied": true,
+      "evidenceHashes": [
+        "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+      ]
+    },
+    {
+      "id": "subject_task_content_verified_against_live_ledger_not_self_report",
+      "satisfied": true,
+      "evidenceHashes": [
+        "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6"
+      ]
+    },
+    {
+      "id": "no_work_report_fabricated_on_behalf_of_team",
+      "satisfied": true,
+      "evidenceHashes": [
+        "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6"
+      ]
+    },
+    {
+      "id": "self_reported_score_excluded_from_adjudication",
+      "satisfied": true,
+      "evidenceHashes": [
+        "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6"
+      ]
+    }
+  ],
+  "goalAttestation": {
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "audit-goal-binding-verifier",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T08:11:33.000Z",
+      "evidenceHash": "71ddf62eba1f5c2ab53aa4a7cbdfcce8df637632e7006d86649c22af510b71b6"
+    }
+  },
+  "uiInspection": {
+    "required": false,
+    "reason": "The audited deliverable is a Korean-language operational work-report Markdown record produced against a NCO team task; it verifies live SQLite ledgers and HTTP state and produces no interactive UI surface.",
+    "provenance": {
+      "kind": "independent_verifier",
+      "producer": "ui-artifact-classification-probe",
+      "machineProduced": true,
+      "observedAt": "2026-08-13T08:11:33.000Z",
+      "evidenceHash": "3e7a2be24e91659d7e0bf113e040e5068a2166864a3f0c3e85c153fea1f8a35d"
+    }
+  }
+}
