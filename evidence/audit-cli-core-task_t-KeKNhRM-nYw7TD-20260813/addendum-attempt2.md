@@ -48,3 +48,16 @@ not be modified post-approval. This addendum is a separate file so that
 - `src/core/verification-authority.ts:1698` 부근 재확인 — 현재 워킹트리에 커밋되지 않은 무관한 diff(리컨사일 배치 `limit` 파라미터화)가 있으나, 핵심 로직(워커 태스크 `row.task_id`를 `client.getTask`로 조회하고 `row.subject_task_id`는 보지 않음)은 attempt 1/2와 동일하게 불변 — 소스 재확인, 추정 아님.
 
 **결정:** 재제출하지 않는다. attempt 2와 동일한 판단 근거가 그대로 적용된다 — 이미 결박된 대상에 세 번째 재제출은 중복 `verification_run` 날조와 기존 증거 파일 훼손 위험만 낳는다. 이 attempt도 재확인만 수행했다. 동일 메커니즘(워커 태스크 종결 → `reconcileDispatchedDirectives` 재큐잉, subject 상태 무관)이 반복되고 있으며, 이를 구조적으로 끊는 수정은 이 감사 지시의 범위를 벗어난 nova-ax 소스 변경 사항이다.
+
+## Addendum — directive re-dispatch attempt 4 (2026-08-13T07:52:00Z recheck)
+
+지시가 네 번째로 재발화했다: `attempt_count`가 `3→4`로 진행(`dispatched_at=2026-08-13T07:49:50.513Z`), attempt-3 워커(`task_KI4VMQb3b_c-OihQ`)가 종결 상태(`completed`)에 도달한 직후 새 워커 `task_u7bQmN5H1avaA3eM`(이 세션)를 스폰했다 — 상세는 `directive-status-recheck-attempt4.json`. 라이브 `nova-ax.db`를 다시 sqlite3로 직접 재조회한 결과, attempt 1 결박 이후 완전히 무변화:
+
+- 대상 `task_t-KeKNhRM-nYw7TD`: 여전히 `status=completed`, `verificationStatus=approved`, 동일 `verificationReceiptId`(`vrcpt_b81da6ae-...`)/`verificationApprovedAt`(`2026-08-13T07:10:43.545Z`).
+- `verification_runs`: 여전히 정확히 **1**건(`vrun_269bee3a-...`, 6/6, approved).
+- `verification_receipt_consumptions`: 여전히 정확히 **1**건.
+- `verification_loops`: 여전히 0건.
+- `activity_log`: attempt 3 재확인 이후 새 행 없음(마지막 행 여전히 `task_complete`@07:10:43).
+- `src/core/verification-authority.ts:1698-1716`의 `reconcileDispatchedDirectives` 재확인 — `client.getTask(row.task_id)`로 워커 태스크만 조회하고 `row.subject_task_id`는 여전히 보지 않음. attempt 1/2/3과 동일, 소스 재확인.
+
+**결정:** 재제출하지 않는다. NCO `POST /api/tasks/task_t-KeKNhRM-nYw7TD/verification`도 호출하지 않는다 — 대상은 attempt 1에서 이미 `verificationReceiptId=vrcpt_b81da6ae-...`로 완료 결박되어 있으며, 지금 다시 제출하면 이미 결박된 대상에 대한 중복 완료 replay가 되어 지시를 되살릴 뿐이다(`ax_duplicate_completion_replay_requeues_directive`). 동일 메커니즘(워커 태스크 종결 → `reconcileDispatchedDirectives` 재큐잉, subject 상태 무관)이 네 번째로 반복되고 있으며, 구조적 수정은 이 감사 지시의 범위를 벗어난다.
