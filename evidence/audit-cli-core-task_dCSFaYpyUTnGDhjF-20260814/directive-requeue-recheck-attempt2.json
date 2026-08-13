@@ -1,0 +1,89 @@
+{
+  "auditTurn": "attempt2",
+  "timestampUtc": "2026-08-13T18:35:00Z",
+  "org": "org_nova-cli",
+  "team": "team_cli-core",
+  "subjectTaskId": "task_dCSFaYpyUTnGDhjF",
+  "subjectNcoStatus": {
+    "status": "completed",
+    "updated_at": "2026-08-13 18:26:06",
+    "completed_at": "2026-08-13 18:26:06",
+    "metadataVerificationStatus": "approved",
+    "metadataVerificationReceiptId": "vrcpt_5f9f4644-44eb-4263-bdcf-18d2653d2f76",
+    "metadataVerificationApprovedAt": "2026-08-13T18:26:06.889Z",
+    "source": "GET http://localhost:6200/api/tasks/task_dCSFaYpyUTnGDhjF (T1 HTTP body, this turn)"
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_123be32d-1b1b-4750-8ed6-1ab15592cf75",
+      "task_id": "task_dCSFaYpyUTnGDhjF",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-08-13T18:26:06.861Z",
+      "note": "predates this directive's worker task (created 18:32:40) — the existing approved run for this subject, no new run minted this turn",
+      "source": "sqlite3 SELECT against live nova-ax.db, this turn"
+    }
+  ],
+  "verificationReceipts": [
+    {
+      "id": "vrcpt_5f9f4644-44eb-4263-bdcf-18d2653d2f76",
+      "run_id": "vrun_123be32d-1b1b-4750-8ed6-1ab15592cf75",
+      "task_id": "task_dCSFaYpyUTnGDhjF",
+      "actor_id": "claude-code-audit",
+      "issued_at": "2026-08-13T18:26:06.861Z"
+    }
+  ],
+  "verificationReceiptConsumptions": [
+    {
+      "id": "vuse_08ff1bb7-f9f8-4553-8bbe-ab791885dd72",
+      "event_id": "nco-audit-approved:task_dCSFaYpyUTnGDhjF:1786645566885",
+      "receipt_id": "vrcpt_5f9f4644-44eb-4263-bdcf-18d2653d2f76",
+      "consumed_at": "2026-08-13T18:26:06.887Z",
+      "note": "exactly one consumption row — already consumed at original bind, not just an event_id string match"
+    }
+  ],
+  "activityLogTaskComplete": {
+    "action": "task_complete",
+    "agent_id": "claude-code-audit",
+    "task_id": "task_dCSFaYpyUTnGDhjF",
+    "receipt_id": "vrcpt_5f9f4644-44eb-4263-bdcf-18d2653d2f76",
+    "created_at": "2026-08-13 18:26:06"
+  },
+  "verificationLoopsForSubject": [],
+  "verificationLoopsQuery": "SELECT * FROM verification_loops WHERE task_id='task_dCSFaYpyUTnGDhjF' -- zero rows, this turn; loop-attempt clause in [검증기준] does not apply",
+  "directive": {
+    "id": "vdir_d529b6f0-f5ad-4288-83ad-dd701ee9d4be",
+    "subject_task_id": "task_dCSFaYpyUTnGDhjF",
+    "type": "audit_required",
+    "status": "dispatched",
+    "attempt_count": 2,
+    "task_id": "task_-47BhdNIWEc0eLIJ",
+    "maxAttemptsDefault": 5,
+    "maxAttemptsSource": "src/core/verification-authority.ts:37-38 VERIFICATION_DIRECTIVE_MAX_ATTEMPTS default (env override not checked, reporting default only)"
+  },
+  "workerTask": {
+    "id": "task_-47BhdNIWEc0eLIJ",
+    "status": "running",
+    "created_at": "2026-08-13 18:32:40",
+    "note": "prompt matches this turn's directive verbatim — this is the current audit session itself, not independent new work"
+  },
+  "workReportsInformational": {
+    "query": "SELECT * FROM work_reports WHERE team_id='team_cli-core' ORDER BY due_at DESC LIMIT 10 -- against nco.db, this turn, no status filter applied",
+    "rows": [
+      {
+        "id": "wr_ISQSUAbSxT_7XD8m",
+        "team_id": "team_cli-core",
+        "status": "late",
+        "source_task_id": "task_L6dEGB4uk5ogm8-W",
+        "due_at": "2026-08-12T09:00:00.000Z",
+        "submitted_at": "2026-08-12T09:52:48.475Z"
+      }
+    ],
+    "note": "only one work_reports row exists for team_cli-core, already submitted, for a different subject task. No pending/unsubmitted slot found this turn. This directive's [검증기준] gates only the verification run and loop-attempt clauses, not work_reports state, so this is reported informationally and no report was fabricated on the subject's behalf (project_ax_auditor_must_not_fabricate_subject_work_report)."
+  },
+  "conclusion": {
+    "resubmitted": false,
+    "reason": "subject already completed and bound (run+receipt+consumption+activity_log all agree, exactly once each); re-submitting or re-POSTing completion against an already-consumed subject risks project_ax_duplicate_completion_replay_requeues_directive and project_ax_completed_subject_makes_reaudit_receipt_unconsumable without changing ground truth",
+    "expectedNextState": "this worker task (task_-47BhdNIWEc0eLIJ) will complete this turn, which is expected to trigger the requeue poller (project_ax_directive_requeue_checks_worker_task_not_subject) and dispatch attempt 3 of the bounded directive vdir_d529b6f0 — this is known bounded churn (project_ax_requeue_churn_bounded_by_max_attempts), not an open task"
+  }
+}
