@@ -1,0 +1,30 @@
+{
+  "recheckAt": "2026-08-13T09:39:40.000Z",
+  "purpose": "Third dispatch of the same audit_required directive for task_SKRCgKtPBCJHs0Wq. Confirming whether ledger state changed since attempt2 recheck before deciding resubmission.",
+  "directive": {
+    "id": "vdir_cf82092f-b35f-4177-893f-5061853b80f3",
+    "status": "dispatched",
+    "attempt_count": 3,
+    "dispatched_at": "2026-08-13T09:36:51.335Z",
+    "task_id": "task_ibJV8BfQcOKWmicN",
+    "note": "task_id matches this session's own NCO worker task (status=running, prompt verbatim-identical to the directive received this turn) -- confirms this is the requeue poller re-dispatching a fresh worker for the same subject, not a new subject or new evidence requirement."
+  },
+  "subjectTask": {
+    "id": "task_SKRCgKtPBCJHs0Wq",
+    "liveStatus": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b",
+    "verificationApprovedAt": "2026-08-13T09:15:46.042Z",
+    "unchangedSinceAttempt2": true
+  },
+  "ledger": {
+    "verification_runs_for_task": 1,
+    "run_id": "vrun_4cfa3191-4c52-404d-8ae6-432416d02f2d",
+    "run_status": "approved",
+    "passed_institutions": 6,
+    "run_created_at": "2026-08-13T09:15:46.021Z",
+    "verification_loops_for_task": 0,
+    "note": "Same single run as attempt1/attempt2 recheck -- no new run, no open remediation loop. Nothing to resubmit."
+  },
+  "decision": "No resubmission. This is directive attempt 3, the same worker-task-completion-triggered requeue churn documented at attempt 2 (project_ax_directive_requeue_checks_worker_task_not_subject). The subject's single verification_run remains 6/6 approved with its receipt already bound to the live NCO task (status=completed, matching receiptId). Submitting a new run against an already-bound, unchanged subject would create a duplicate run without any new evidence and risks the harness-rerun evidence-clobber failure mode (project_ax_harness_reruns_clobber_evidence) already observed once in this task's history. attempt_count=3 of MAX_ATTEMPTS=5 (project_ax_requeue_churn_bounded_by_max_attempts) -- churn is bounded and will self-terminate via exhaustDirective if it continues unresolved through attempt 5."
+}
