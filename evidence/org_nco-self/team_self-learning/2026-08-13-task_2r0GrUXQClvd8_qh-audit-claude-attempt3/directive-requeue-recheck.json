@@ -1,0 +1,66 @@
+{
+  "auditedAt": "2026-08-13T12:47:27.000Z",
+  "note": "This is the third audit examination of subject task_2r0GrUXQClvd8_qh, but the FIRST time the AX directive vdir_ccc3669e itself has genuinely advanced past attempt_count=1. 1c5ecb9 (prior commit) found the directive frozen at attempt_count=1/task_id=null and attributed an earlier churn episode to NCO-side task retry (shared workflowRunId between task_FZBLozPd2V54ZKUC and task_cMjvpvQ8iXoTmlyz), not AX directive requeue. This audit re-queried the same directive row live and found attempt_count now =2, task_id populated with a fresh worker task, and updated_at moved forward -- i.e. the AX directive requeue poller has now genuinely fired, independent of that earlier NCO-retry episode.",
+  "directive": {
+    "id": "vdir_ccc3669e-9a1e-442d-aff3-aaf53f04f645",
+    "company_id": "org_nco-self",
+    "team_id": "team_self-learning",
+    "subject_task_id": "task_2r0GrUXQClvd8_qh",
+    "status": "dispatched",
+    "attempt_count": 2,
+    "task_id": "task_JFiR8WeuJnr8fQ4B",
+    "created_at": "2026-08-13T12:03:15.443Z",
+    "updated_at": "2026-08-13T12:46:39.342Z",
+    "source": "AXDB verification_directives live row, /Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db"
+  },
+  "workerTaskIsThisAuditSession": {
+    "id": "task_JFiR8WeuJnr8fQ4B",
+    "status": "running",
+    "assigned_to": "claude-code",
+    "workflow_run_id": "wfr_eN6McEAM1VDYYz2-",
+    "created_at": "2026-08-13 12:46:39",
+    "promptMatchesThisSessionsDirective": true,
+    "evidence": "prompt column in NCO tasks table (live nco.db) is byte-for-byte the same [컨텍스트]/[목표]/[제약] text as the directive this session received; distinct workflowRunId from both the subject's original run (wfr_Q-EQ9TZ7NZb8RTOu) and the earlier NCO-retry pair (wfr_gGuwk4JzmWgoa2Uj) examined in 1c5ecb9",
+    "matchesPattern": "project_ax_dispatched_directive_worker_task_can_be_this_audit_session"
+  },
+  "subjectTaskAlreadyBound": {
+    "id": "task_2r0GrUXQClvd8_qh",
+    "status": "completed",
+    "verificationStatus": "approved",
+    "verificationReceiptId": "vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49",
+    "verificationApprovedAt": "2026-08-13T12:23:57.521Z",
+    "source": "NCO GET /api/tasks/task_2r0GrUXQClvd8_qh, live nco.db"
+  },
+  "run": {
+    "id": "vrun_bef69f79-ae16-4fa9-83c9-0687eddf4d68",
+    "status": "approved",
+    "created_at": "2026-08-13T12:23:36.777Z",
+    "passedInstitutions": 6,
+    "requiredInstitutions": 6,
+    "perInstitutionVerdicts": [
+      { "institution": "inspection", "name": "검사기관", "passed": true },
+      { "institution": "validation", "name": "검증기관", "passed": true },
+      { "institution": "measurement", "name": "실측기관", "passed": true },
+      { "institution": "performance", "name": "성능테스트기관", "passed": true },
+      { "institution": "optimization", "name": "최적화기관", "passed": true },
+      { "institution": "goal", "name": "목표달성 체크기관", "passed": true }
+    ]
+  },
+  "receiptConsumption": {
+    "id": "vuse_dc0fa566-c30b-473b-9e3b-6982f4d70df3",
+    "receipt_id": "vrcpt_0ab4b2c0-4389-4e56-9f0a-5b47193c5b49",
+    "event_id": "nco-audit-approved:task_2r0GrUXQClvd8_qh:1786623833263",
+    "consumed_at": "2026-08-13T12:23:53.667Z",
+    "source": "verification_receipt_consumptions table, live AXDB -- direct row, not an event_id-prefix inference (see project_ax_gateway_event_id_prefix_is_spoofable caveat)"
+  },
+  "openLoopCheck": {
+    "query": "SELECT * FROM verification_loops WHERE task_id='task_2r0GrUXQClvd8_qh'",
+    "result": "0 rows -- no open anti-seed (반시드) loop exists for this subject; the [검증기준] clause about an open loop's attempt needing to be completed does not apply",
+    "source": "live AXDB"
+  },
+  "decision": {
+    "resubmitted": false,
+    "reason": "Subject task_2r0GrUXQClvd8_qh is already terminally completed with a consumed 6/6-approved receipt bound via NCO POST /api/tasks/.../verification. This directive attempt (attempt_count=2) is AX-side requeue churn dispatching a fresh worker (this session) against an already-closed subject, not a new work item. Resubmitting fresh audit evidence would fabricate a duplicate verification_run against an already-bound subject and risks the duplicate-completion-replay requeue path (project_ax_duplicate_completion_replay_requeues_directive). No new NCO POST to /api/tasks/task_2r0GrUXQClvd8_qh/verification was made.",
+    "attemptCountVsMaxAttempts": "2/5 -- directive not yet exhausted; will self-terminate via exhaustDirective if AX requeue poller keeps firing without a new subject completion event to close it"
+  }
+}
