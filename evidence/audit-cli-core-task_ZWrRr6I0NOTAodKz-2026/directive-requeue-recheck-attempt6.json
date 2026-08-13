@@ -1,0 +1,76 @@
+{
+  "auditTurn": "attempt6",
+  "timestampUtc": "2026-08-13T18:49:03Z",
+  "org": "org_nova-cli",
+  "team": "team_cli-core",
+  "subjectTaskId": "task_ZWrRr6I0NOTAodKz",
+  "subjectNcoStatus": {
+    "status": "completed",
+    "updated_at": "2026-08-13 17:34:53",
+    "completed_at": "2026-08-13 17:34:53",
+    "source": "GET http://localhost:6200/api/tasks/task_ZWrRr6I0NOTAodKz (T1 HTTP body, this turn)"
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "task_id": "task_ZWrRr6I0NOTAodKz",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-08-13T17:34:53.844Z",
+      "source": "sqlite3 SELECT against live nova-ax.db, this turn"
+    }
+  ],
+  "verificationReceipts": [
+    {
+      "id": "vrcpt_cbe0ff46-6a0c-4556-90ee-bd88cb36cc23",
+      "run_id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "task_id": "task_ZWrRr6I0NOTAodKz",
+      "actor_id": "claude-code-audit",
+      "issued_at": "2026-08-13T17:34:53.844Z",
+      "note": "consumption verified directly this turn (project_ax_completed_loop_can_hide_unconsumed_receipt warns task/loop completion alone is not proof) -- see consumptionEvidence below. Still exactly one receipt row -- unchanged since attempt3/attempt4 rechecks."
+    }
+  ],
+  "consumptionEvidence": {
+    "query": "SELECT id, action, task_id, receipt_id, created_at, metadata_json FROM activity_log WHERE receipt_id='vrcpt_cbe0ff46-6a0c-4556-90ee-bd88cb36cc23'",
+    "rows": [
+      {
+        "id": "nco-audit-approved:task_ZWrRr6I0NOTAodKz:1786642493867",
+        "action": "task_complete",
+        "created_at": "2026-08-13 17:34:53",
+        "metadata_json": "{\"verificationRunId\":\"vrun_f330c290-5413-4eda-8577-502152cad80a\",\"uiInspectionRequired\":false}",
+        "note": "action='task_complete' (not merely 'completed'/'task_completed') is the consuming action per project_ax_completion_action_string. Timestamp matches NCO subject completed_at exactly (17:34:53)."
+      },
+      {
+        "id": "130acadc-1543-4ad5-ade5-c122d322ad8c",
+        "action": "verification_rejected",
+        "created_at": "2026-08-13 17:34:53",
+        "metadata_json": "{\"originalAction\":\"task_completed\",\"quarantined\":true}",
+        "note": "a same-second duplicate completion replay (originalAction='task_completed', the 'd' variant, distinct from the consuming 'task_complete') was quarantined/rejected -- matches project_ax_bridge_replays_completion_as_assignee and project_ax_duplicate_completion_replay_requeues_directive. Confirms the receipt was genuinely consumed once and a replay was correctly blocked, not that it sits unconsumed."
+      }
+    ]
+  },
+  "verificationLoopsForSubject": [],
+  "verificationLoopsQuery": "SELECT * FROM verification_loops WHERE task_id='task_ZWrRr6I0NOTAodKz' -- zero rows, this turn",
+  "directive": {
+    "id": "vdir_5758f256-b9b9-469c-b688-eb8e49dc884e",
+    "subject_task_id": "task_ZWrRr6I0NOTAodKz",
+    "type": "audit_required",
+    "status": "dispatched",
+    "attempt_count": 6,
+    "task_id": "task_C1oTzKy1ffq0_aCr",
+    "maxAttempts": 5,
+    "note": "attempt_count(6) now exceeds VERIFICATION_DIRECTIVE_MAX_ATTEMPTS(5, src/core/verification-authority.ts:38). Read verification-authority.ts:1705-1798 this turn (not just the exhaust check in isolation): reconcileDispatchedDirectives computes `reason` per dispatched directive from this worker task's own NCO status. While this worker task is 'running' (its current status), reason stays empty and line 1793 `if (!reason) continue;` skips exhaustion entirely -- no action fires yet. Once this worker task reaches a terminal NCO status (expected: 'completed' when this audit session's own task record closes) AND more than 60s have elapsed since that completion (the ageMs<60_000 exemption at line 1748), reason is set to the fixed string 'NCO audit task completed without a consumed 6/6 receipt' (line 1749-1750) -- that reason is about THIS cycle's worker task producing no new receipt, not a claim about the subject's pre-existing one. With attempt_count(6) already >= MAX_ATTEMPTS(5), that reason then satisfies the check at line 1796 and exhaustDirective() cancels vdir_5758f256 on that future reconcile pass. This is grounded in the source read this turn, not a forward guess; it has not yet happened as of this evidence snapshot."
+  },
+  "workerTask": {
+    "id": "task_C1oTzKy1ffq0_aCr",
+    "status": "running",
+    "created_at": "2026-08-13 18:46:40",
+    "promptMatchesThisDirective": true,
+    "conclusion": "this worker task IS this audit session -- not independent new work"
+  },
+  "conclusion": "Bounded worker-task requeue churn, now past MAX_ATTEMPTS=5 (attempt_count=6). Subject task_ZWrRr6I0NOTAodKz remains completed with the single approved 6/6 verification run and single consumed receipt (consumption directly verified this turn via activity_log action='task_complete', not inferred from NCO status alone) established at the original bind (commit 2cf9d32); zero verification_loops rows exist for the subject so the directive's [검증기준] loop-attempt clause does not apply. No new verification run was minted this cycle -- the 6/6 reported here is vrun_f330c290 from the original bind, not an achievement of this cycle. Declining to mint a fresh run is not merely risk-averse: per project_ax_never_rerun_submit_for_exit_code, resubmitting against an already-completed subject produces a REJECTED run and opens a new verification_loop -- which would itself violate this same directive's [검증기준] ('열린 반시드 루프가 있으면 해당 loop attempt가 completed'). Declining is the only action that keeps the criterion satisfiable. This directive (vdir_5758f256) will become eligible for exhaustDirective() cancellation once this worker task's own NCO status reaches a terminal state and >60s elapse (verification-authority.ts:1705-1798, read this turn) -- that transition and the cancellation itself are AX-scheduler actions on a future reconcile pass, not something this audit session can or should force by mutating directive state directly.",
+  "queries": {
+    "db": "/Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db",
+    "evidenceTier": "T1 (direct sqlite3 against live db + direct NCO HTTP response bodies + direct source read of verification-authority.ts, same turn)"
+  }
+}
