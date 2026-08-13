@@ -41,5 +41,14 @@
     {"timestamp": "2026-08-13T09:15:46.038Z", "action": "task_complete", "agent_id": "claude-code-audit", "receipt_id": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b"},
     {"timestamp": "2026-08-13T09:15:46.047Z", "action": "verification_rejected", "agent_id": "claude-code", "receipt_id": "vrcpt_d3371aa0-ad93-4a80-ab8f-dec4902d2a9b"}
   ],
-  "decision": "no resubmission; churn only"
+  "decision": "no resubmission; churn only",
+  "artifactHashDrift": {
+    "file": "audit-report.md",
+    "recordedHash": "12d8ed6eb7ff617d7ae3b0416ef5fee1e7b8394ffa9fa7bf8a8b11cf932c4832",
+    "onDiskHashAtRecheck": "01b3667fd38a4272e7b9a11c05ab9a141e26ce2627fc1c95e754015d10329eb6",
+    "adjudicationJsonHashMatches": true,
+    "gitDiffAgainstHead": "empty",
+    "impact": "local artifact file no longer reproduces submitted evidence bytes; verification_runs/receipt_consumptions/activity_log/NCO status ledger facts unaffected and independently re-confirmed",
+    "recovery": "no pristine pre-drift copy available; disclosed, not restored"
+  }
 }

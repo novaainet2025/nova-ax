@@ -4,7 +4,33 @@
 in `verification-response.json`'s `evidenceRefs` and in
 `verification_runs.artifact_json` for `vrun_4cfa3191-...`. It must not be
 modified post-approval. This addendum is a separate file so that
-`audit-report.md` continues to reproduce its submitted hash byte-for-byte.
+`audit-report.md` is not touched by this attempt-2 recheck.
+
+**Correction (this recheck):** a fresh `shasum -a 256` of the on-disk
+`audit-report.md` (and an independent Node `crypto.createHash("sha256")`
+over the same UTF-8 text, matching `selfcheck.mjs`'s own hashing method)
+returns `01b3667fd38a4272e7b9a11c05ab9a141e26ce2627fc1c95e754015d10329eb6`,
+**not** the `12d8ed6eb7ff617d7ae3b0416ef5fee1e7b8394ffa9fa7bf8a8b11cf932c4832`
+recorded in `bundle-selfcheck.json`/`verification-response.json.evidenceRefs`/
+`submission-payload.json.artifact.expectedSha256`. `git diff HEAD --
+audit-report.md` is empty (the committed blob matches the working tree), so
+this is not something this session altered — the file drifted between the
+`bundle-selfcheck.json` run (`2026-08-13T09:14:35.516Z`) and whatever wrote
+the version now on disk, before this addendum was authored. By contrast
+`adjudication.json` reproduces its recorded hash
+(`a496d74e25107541213ed5b4ad846300347e6e8c3e1d5fedffa38e24b2cff3a3`) exactly,
+which confirms the hashing method itself is sound and the drift is specific
+to `audit-report.md`. No pristine copy of the originally-submitted bytes is
+available in `.backup/` or elsewhere in this repo to restore from, so this
+is disclosed rather than silently fixed
+(`project_ax_harness_reruns_clobber_evidence`, 4th variant). This does not
+affect the validity of the approval or binding: the institution decision
+(`verification_runs` row) and the NCO completion bind
+(`verification_receipt_consumptions` row, `activity_log` `task_complete`
+row, live NCO `status=completed`) are ledger facts independent of the
+current file bytes, and were re-confirmed live in this recheck (see
+`directive-status-recheck-attempt2.json`) — only the local artifact file's
+byte-for-byte reproducibility of the submitted evidence is broken.
 
 ## Addendum — directive re-dispatch attempt 2 (2026-08-13T09:23:00Z recheck)
 
