@@ -1,0 +1,56 @@
+{
+  "auditTurn": "attempt4",
+  "timestampUtc": "2026-08-13T18:30:30Z",
+  "org": "org_nova-cli",
+  "team": "team_cli-core",
+  "subjectTaskId": "task_ZWrRr6I0NOTAodKz",
+  "subjectNcoStatus": {
+    "status": "completed",
+    "updated_at": "2026-08-13 17:34:53",
+    "completed_at": "2026-08-13 17:34:53",
+    "source": "GET http://localhost:6200/api/tasks/task_ZWrRr6I0NOTAodKz (T1 HTTP body, this turn)"
+  },
+  "verificationRuns": [
+    {
+      "id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "task_id": "task_ZWrRr6I0NOTAodKz",
+      "status": "approved",
+      "passed_institutions": 6,
+      "created_at": "2026-08-13T17:34:53.844Z",
+      "source": "sqlite3 SELECT against live nova-ax.db, this turn"
+    }
+  ],
+  "verificationReceipts": [
+    {
+      "id": "vrcpt_cbe0ff46-6a0c-4556-90ee-bd88cb36cc23",
+      "run_id": "vrun_f330c290-5413-4eda-8577-502152cad80a",
+      "task_id": "task_ZWrRr6I0NOTAodKz",
+      "actor_id": "claude-code-audit",
+      "issued_at": "2026-08-13T17:34:53.844Z",
+      "note": "already consumed at original bind (2026-08-13T17:34:53Z, commit 2cf9d32); NCO task status=completed corroborates, not just the event_id string"
+    }
+  ],
+  "verificationLoopsForSubject": [],
+  "verificationLoopsQuery": "SELECT * FROM verification_loops WHERE task_id='task_ZWrRr6I0NOTAodKz' -- zero rows, this turn",
+  "directive": {
+    "id": "vdir_5758f256-b9b9-469c-b688-eb8e49dc884e",
+    "subject_task_id": "task_ZWrRr6I0NOTAodKz",
+    "type": "audit_required",
+    "status": "dispatched",
+    "attempt_count": 4,
+    "task_id": "task_iIeaVQwc0A_4J7hJ",
+    "maxAttempts": 5
+  },
+  "workerTask": {
+    "id": "task_iIeaVQwc0A_4J7hJ",
+    "status": "running",
+    "created_at": "2026-08-13 18:29:40",
+    "promptMatchesThisDirective": true,
+    "conclusion": "this worker task IS this audit session -- not independent new work"
+  },
+  "conclusion": "Bounded worker-task requeue churn (attempt 4 of 5, project_ax_requeue_churn_bounded_by_max_attempts). Subject already completed with a single approved 6/6 run and a single consumed receipt; zero verification_loops rows exist for the subject so the [검증기준] loop-attempt clause does not apply. No resubmission made -- re-POSTing completion or minting a new verification run against an already-completed, already-consumed subject risks project_ax_duplicate_completion_replay_requeues_directive without changing ground truth. One attempt remains before MAX_ATTEMPTS=5, at which point exhaustDirective cancels vdir_5758f256 (project_ax_requeue_churn_bounded_by_max_attempts).",
+  "queries": {
+    "db": "/Users/nova-ai/.nova/nova-suite/data/nova-ax/nova-ax.db",
+    "evidenceTier": "T1 (direct sqlite3 against live db + direct NCO HTTP response bodies, same turn)"
+  }
+}
